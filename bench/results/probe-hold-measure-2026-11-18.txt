@@ -1,0 +1,16 @@
+K = 60, window 30 days
+(a1) counter alone, 200 random orders of the 10,000 PINs: hold starts at query 61 to 61; share of the space sent before the hold 0.60% (the held query itself is number 61)
+(a2) through handleMcp search: hold starts at query 61; share of the space sent before the hold 0.60%; held replies "Not available." "Not available." "Not available."; 1.5 s
+(a2) through handleMcp ask: hold starts at query 61; share of the space sent before the hold 0.60%; held replies "NOT IN MY NOTES" "NOT IN MY NOTES" "NOT IN MY NOTES"; 2.0 s
+(b) corpus: 3043 distinct sentences, 365 carry a digit run (12.0%); 200 ordinary app requests, 84 carry one
+    sentences, D=100 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    sentences, D=300 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    sentences, D=1000 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    app requests, D=100 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    app requests, D=300 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    app requests, D=1000 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    assumed pattern: a calendar app asks about every day of a month ("what is on the #th"): 31 fillings under K
+    assumed pattern: a journal app asks about each day of a month with the year ("what happened on March #, #"): 31 fillings under K
+    assumed pattern: a reading app asks about each chapter of a long book ("summarize chapter #"): 40 fillings under K
+    assumed pattern: a planner asks about every week of a year ("week #"): 53 fillings under K
+(c) cost of the count per digit-bearing read (unencrypted-vault temp folder): new filling median 8.76 ms, held template median 16.92 ms; a read with no digit costs none

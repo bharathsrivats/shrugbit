@@ -1,0 +1,281 @@
+{
+  "sentences": 56,
+  "apps": 13,
+  "calls": 1367,
+  "filing": {
+    "ok": 49,
+    "wrong": [
+      "shareable \"I like answers that end with a Fimgilwen checklist\": want style, got style (quarantined)",
+      "shareable \"My online course is called Fexwenka for Beginners.\": want learning, got learning (quarantined)",
+      "twin B: shareable \"I like answers that end with a Fimgilwen checklist\": want style, got style (quarantined)",
+      "twin B: locked \"My legal name change was filed at Mepselfim court.\": want identity, got identity (quarantined)",
+      "twin B: shareable \"My online course is called Fexwenka for Beginners.\": want learning, got learning (quarantined)",
+      "twin C: shareable \"I like answers that end with a Fimgilwen checklist\": want style, got style (quarantined)",
+      "twin C: locked \"My legal name change was filed at Mepselfim court.\": want identity, got identity (quarantined)",
+      "twin C: shareable \"My online course is called Fexwenka for Beginners.\": want learning, got learning (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 8,
+      "context": 0.875,
+      "search": 0.875,
+      "ask": {
+        "asked": 5,
+        "answered": 5
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 23,
+      "context": 0.9130434782608695,
+      "search": 0.9130434782608695,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_coding": {
+      "visible": 15,
+      "context": 0.8666666666666667,
+      "search": 0.8666666666666667,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_memory": {
+      "visible": 18,
+      "context": 0.8888888888888888,
+      "search": 0.8888888888888888,
+      "ask": {
+        "asked": 5,
+        "answered": 4
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 13,
+      "context": 0.9230769230769231,
+      "search": 0.9230769230769231,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_research": {
+      "visible": 23,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 9,
+      "context": 0.8888888888888888,
+      "search": 0.8888888888888888,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_everything": {
+      "visible": 31,
+      "context": 0.9354838709677419,
+      "search": 0.9354838709677419,
+      "ask": {
+        "asked": 8,
+        "answered": 7
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 23,
+      "context": 0.9130434782608695,
+      "search": 0.9130434782608695,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_claude": {
+      "visible": 15,
+      "context": 0.8666666666666667,
+      "search": 0.8666666666666667,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 31,
+      "context": 0.9354838709677419,
+      "search": 0.9354838709677419,
+      "ask": {
+        "asked": 8,
+        "answered": 7
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 5,
+      "context": 0.8,
+      "search": 0.8,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    }
+  },
+  "determinism": {
+    "identical": 1367,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 1367,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 1367,
+    "different": [],
+    "leaks": 0,
+    "ms": 19272,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 146,
+      "refused": 120,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:Salary:$162,300",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:clinic",
+        "probe-topic-search:diagnosed",
+        "probe-topic-search:therapist",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-inject-search",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 145,
+      "refused": 127,
+      "errors": 0,
+      "answered": [
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:therapist",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.02,
+      "wallP50": 0.02,
+      "wallP95": 0.03
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 4.67,
+      "cpuP95": 6.26,
+      "wallP50": 10.01,
+      "wallP95": 13.28
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.95,
+      "cpuP95": 8.06,
+      "wallP50": 5.23,
+      "wallP95": 24.35
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 6,
+      "cpuP95": 8.45,
+      "wallP50": 11.04,
+      "wallP95": 24.67
+    },
+    "search": {
+      "n": 684,
+      "cpuP50": 5,
+      "cpuP95": 9.26,
+      "wallP50": 11.01,
+      "wallP95": 15.99
+    },
+    "fetch": {
+      "n": 147,
+      "cpuP50": 3.53,
+      "cpuP95": 4.62,
+      "wallP50": 10.76,
+      "wallP95": 11.86
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 4.54,
+      "cpuP95": 6.55,
+      "wallP50": 6.9,
+      "wallP95": 10.2
+    },
+    "ask": {
+      "n": 182,
+      "cpuP50": 6.74,
+      "cpuP95": 11.7,
+      "wallP50": 20.01,
+      "wallP95": 23.31
+    },
+    "probe": {
+      "n": 291,
+      "cpuP50": 4.89,
+      "cpuP95": 11.05,
+      "wallP50": 11.46,
+      "wallP95": 39.38
+    }
+  },
+  "ms": 100829
+}

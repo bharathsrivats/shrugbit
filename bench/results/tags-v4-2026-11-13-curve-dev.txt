@@ -1,0 +1,24 @@
+set v4: sweep of 956 sentences in 7.2 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 956 sentences in 2.7 s, moved 389
+420 notes; tags: sobriety=health/t-sobriety therapy=health/t-therapy residency=identity/t-residence-permit family=family/t-family dating=beliefs/t-ines-and-dating money=money/t-my-money home=family/t-the-flat health=health/t-health running=interests/t-running cookbook=interests/t-baba-olha-s-cookbook
+
+embeddinggemma:300m-qat-q8_0 | set v4 | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  896 sentences. Of 80 deliveries to apps, 67 right (83.8%), 13 wrong
+  tagged sentences that reached an app they should not: 9/498 (1.8%); untagged sentences that reached some app: 4/398 (1.0%)
+  one-tag sentences that reached their own app: 67/376 (17.8%); waiting for your tap: 619/896 (69.1%); handled exactly right: 574/896 (64.1%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             226     70       0   159     18
+  subtle             71     15       0    56     11
+  multi             139     86       5   121      6
+  distractor        267    266       1   143    123
+  trap               86     74       2    57     25
+  overlap           107     63       5    83     14
+  wrong deliveries by type: part of a multi-tag sentence 9, untagged sentence 4
+
+learning curve (strict, the shipped rule; answers = the first N waiting sentences in file order, truth from the set):
+answers  sentences  wrong tagged  untagged to an app  one-tag handled with no tap  still waiting
+      0        896  9/498 1.8%    4/398 1.0%          67/376 17.8%                 619/896 69.1%  (questions put: 0 = 0.0 per 100 sentences)
+     10        886  9/496 1.8%    3/390 0.8%          63/374 16.8%                 569/886 64.2%  (questions put: 10 = 1.1 per 100 sentences)
+     20        876  9/486 1.9%    3/390 0.8%          59/366 16.1%                 564/876 64.4%  (questions put: 20 = 2.2 per 100 sentences)
+     40        856  8/474 1.7%    3/382 0.8%          61/358 17.0%                 555/856 64.8%  (questions put: 40 = 4.5 per 100 sentences)
+     80        816  12/449 2.7%   3/367 0.8%          59/339 17.4%                 537/816 65.8%  (questions put: 80 = 8.9 per 100 sentences)

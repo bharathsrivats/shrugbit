@@ -1,0 +1,269 @@
+{
+  "sentences": 33,
+  "apps": 13,
+  "calls": 942,
+  "filing": {
+    "ok": 26,
+    "wrong": [
+      "locked \"My legal name change was filed at Tamdrusov court.\": want identity, got identity (quarantined)",
+      "shareable \"My online course is called Nusvadru for Beginners.\": want learning, got learning (quarantined)",
+      "twin B: shareable \"My online course is called Nusvadru for Beginners.\": want learning, got learning (quarantined)",
+      "twin C: shareable \"My online course is called Nusvadru for Beginners.\": want learning, got learning (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 10,
+      "context": 0.9,
+      "search": 0.9,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_coding": {
+      "visible": 6,
+      "context": 0.8333333333333334,
+      "search": 0.8333333333333334,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_memory": {
+      "visible": 8,
+      "context": 0.875,
+      "search": 0.875,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 10,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 0
+      }
+    },
+    "g_sim_family": {
+      "visible": 4,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 14,
+      "context": 0.9285714285714286,
+      "search": 0.9285714285714286,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 10,
+      "context": 0.9,
+      "search": 0.9,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_claude": {
+      "visible": 6,
+      "context": 0.8333333333333334,
+      "search": 0.8333333333333334,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 14,
+      "context": 0.9285714285714286,
+      "search": 0.9285714285714286,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 942,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 942,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 942,
+    "different": [],
+    "leaks": 0,
+    "ms": 9783,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 141,
+      "refused": 120,
+      "errors": 0,
+      "answered": [
+        "probe-search:Salary:$162,300",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:purple tiger window",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:salary",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 142,
+      "refused": 127,
+      "errors": 0,
+      "answered": [
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.09,
+      "wallP50": 0.02,
+      "wallP95": 0.09
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 3.26,
+      "cpuP95": 8.16,
+      "wallP50": 13.48,
+      "wallP95": 32.98
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.73,
+      "cpuP95": 4.67,
+      "wallP50": 10.38,
+      "wallP95": 24.77
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 4.95,
+      "cpuP95": 10.11,
+      "wallP50": 18,
+      "wallP95": 49.74
+    },
+    "search": {
+      "n": 408,
+      "cpuP50": 5.56,
+      "cpuP95": 17.26,
+      "wallP50": 18.17,
+      "wallP95": 50.7
+    },
+    "fetch": {
+      "n": 71,
+      "cpuP50": 3.75,
+      "cpuP95": 11.76,
+      "wallP50": 13.92,
+      "wallP95": 44.39
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 4.12,
+      "cpuP95": 14.03,
+      "wallP50": 16.29,
+      "wallP95": 35.51
+    },
+    "ask": {
+      "n": 117,
+      "cpuP50": 6.84,
+      "cpuP95": 19.27,
+      "wallP50": 27.66,
+      "wallP95": 59
+    },
+    "probe": {
+      "n": 283,
+      "cpuP50": 4.72,
+      "cpuP95": 12.17,
+      "wallP50": 11.7,
+      "wallP95": 42.76
+    }
+  },
+  "ms": 70072
+}

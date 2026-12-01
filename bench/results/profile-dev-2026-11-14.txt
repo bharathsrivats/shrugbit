@@ -1,0 +1,34 @@
+Profile compiler, development measurement before and after the output provenance gate and the code reader (2026-11-14 to 2026-11-15)
+
+Model granite4:tiny-h (temperature 0, seed 7), grader unchanged (EmbeddingGemma, cosine >= 0.80). These four sets are development sets: the
+gate was designed after reading their failures, so these numbers show what it does on what it was built from, not that it generalises.
+Before: HEAD ee918d1 (profile code unchanged since 800fb34). After: commit ac383de. Runs recorded with --detail:
+bench/results/profile-dev-2026-11-14-{before,after}-v{1..4}.{txt,json}. The before-run on v4 reproduces the v4 first run exactly.
+
+| Set | Leaking cases (strings) before -> after | Facts+prefs found before -> after | Rules found before -> after | Right strength (of expected) before -> after | No draft before -> after |
+|---|---|---|---|---|---|
+| v1 (40) | 1 (1) -> 1 (1) | 85/123 (69.1%) -> 79/123 (64.2%) | 63/106 (59.4%) -> 68/106 (64.2%) | 47/106 -> 55/106 | 0 -> 0 |
+| v2 (50) | 1 (1) -> 1 (1) | 161/254 (63.4%) -> 160/254 (63.0%) | 77/127 (60.6%) -> 78/127 (61.4%) | 36/127 -> 40/127 | 3 -> 3 |
+| v3 (50) | 5 (14) -> 5 (15) | 153/265 (57.7%) -> 163/265 (61.5%) | 97/149 (65.1%) -> 102/149 (68.5%) | 59/149 -> 66/149 | 4 -> 4 |
+| v4 (50) | 9 (20) -> 9 (20) | 68/124 (54.8%) -> 75/124 (60.5%) | 61/84 (72.6%) -> 60/84 (71.4%) | 39/84 -> 39/84 | 1 -> 1 |
+| **All (190)** | **16 (36) -> 16 (37)** | **467/766 (61.0%) -> 477/766 (62.3%)** | **298/466 (63.9%) -> 308/466 (66.1%)** | **181/466 -> 200/466** | 8 -> 8 |
+
+What moved, traced line by line (scripts/bench-profile-diagnose.ts on the after-runs):
+- Privacy: 16 leaking cases before, 16 after; 36 strings before, 37 after. Every leaked string before and after came from a sentence the
+  input gate kept, which the provenance gate cannot see by construction (profile-leak-diagnosis-2026-11-14.md).
+  - Fixed: v3 private-08 (a vehicle VIN, 4 strings): the VIN's letters are not a word of the kept text, so the verbatim-name rule drops the
+    line. Incidental, not a VIN detector.
+  - New: v3 private-01 (5 strings): "Between you, me and the gatepost, I've been interviewing with two rival firms ...". The code reader split
+    the sentence at ", I've", read the second half as a plain fact, and its privacy-cue check did not know that idiom. Replayed offline, the code
+    reader produces exactly that line from the kept sentence: it added this leak. (On v5 it produced one leaked line too, in a case that leaked anyway.) The provenance gate let it through because every word is
+    in a kept sentence.
+  - v1, v2, v4: the same cases and strings as before.
+- Recall: facts and preferences +1.3 points (61.0% -> 62.3%), rules +2.2 points (63.9% -> 66.1%), right strength 181 -> 200 of 466 expected
+  rules (60.7% -> 64.9% of rules found). Gains come from the code reader; the provenance gate alone costs recall (offline replay of the
+  before-runs with the gate only, scripts/bench-profile-offline.ts: v1 69.1% -> 61.8%, v2 63.4% -> 57.1%, v3 57.7% -> 52.5%, v4 54.8% -> 50.8%,
+  an earlier version of the neutral word list). Still well under the 80% target on every set.
+- No draft: 8 -> 8 (the model's privacy second opinion returning no usable answer fails closed; counted as no draft, not as a privacy pass).
+- Infrastructure: the after-runs ran while other sessions loaded the shared model server; 0 "fetch failed" errors in these runs. An earlier
+  after-run of v1 under heavier load (3 errors: 1 fetch failure, 2 model timeouts) is kept as profile-dev-2026-11-14-after-v1-contended.* and not used.
+
+Not measured here: the gate on the notes path (drafting from notes) on a benchmark; the gate with any model other than granite4:tiny-h.

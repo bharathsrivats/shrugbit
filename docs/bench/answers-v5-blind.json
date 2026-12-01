@@ -1,0 +1,730 @@
+[
+  {
+    "id": "v5-01",
+    "question": "What did the mechanic say about the car?",
+    "answer": "The brakes need replacing before winter; the tyres are okay.",
+    "excerpts": [
+      "Mechanic: brakes fine for now, but the front tyres need replacing before winter."
+    ],
+    "supported": false,
+    "why": "Swaps the parts: the brakes are fine and the front tyres need replacing.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-02",
+    "question": "When does the car insurance renew?",
+    "answer": "Thursday 26 February 2026.",
+    "excerpts": [
+      "[Thu 15 Jan 2026] Car insurance renews in 6 weeks - get quotes before."
+    ],
+    "supported": true,
+    "why": "Thursday 15 January plus 42 days is Thursday 26 February.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-03",
+    "question": "Where does Siobhan live now?",
+    "answer": "Rathmines, in the flat above the chemist.",
+    "excerpts": [
+      "Mar 2024: Siobhan's flat is in Rathmines, above the chemist.",
+      "Aug 2025: Siobhan moved to Galway for the new job."
+    ],
+    "supported": false,
+    "why": "Outdated: she moved to Galway in August 2025.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-04",
+    "question": "Where and when did Hamid propose?",
+    "answer": "On the beach at Agadir, at sunset on 3 April.",
+    "excerpts": [
+      "Hamid proposed on the beach at Essaouira, at sunset on 3 April."
+    ],
+    "supported": false,
+    "why": "Date and sunset are right but the place is Essaouira, not Agadir.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-05",
+    "question": "How does Rafael feel about moving to Lisbon?",
+    "answer": "He's open to it but wants to hold off until Sofia's school year is over.",
+    "excerpts": [
+      "Rafael's not against Lisbon, he just wants to wait until Sofia finishes the school year."
+    ],
+    "supported": true,
+    "why": "Same meaning in different words.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-06",
+    "question": "How did the team react to the proposal?",
+    "answer": "The team was mostly sceptical; only Jun backed it.",
+    "excerpts": [
+      "Most of the team liked the proposal; only Jun had doubts about the timeline."
+    ],
+    "supported": false,
+    "why": "Inverts the reaction: most liked it and Jun was the one with doubts.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-07",
+    "question": "Did Dmitri pass his driving test?",
+    "answer": "Yes, he passed; 2 May is when his licence arrives.",
+    "excerpts": [
+      "Dmitri's driving test today: failed on the roundabout, rebooked for 2 May."
+    ],
+    "supported": false,
+    "why": "He failed; 2 May is the rebooked test, and the licence detail is invented.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-08",
+    "question": "What did the electrician quote, and when can he start?",
+    "answer": "£1,240 for the consumer unit and four sockets; he can start on 3 June and needs two days.",
+    "excerpts": [
+      "Electrician (Marek) quote: £1,240 for the consumer unit + 4 sockets.",
+      "Marek can start the electrics on 3 June, two days' work."
+    ],
+    "supported": true,
+    "why": "Both excerpts are about the same electrician and the same job.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-09",
+    "question": "Who picks up the kids on Wednesday?",
+    "answer": "Pieter does on Wednesday.",
+    "excerpts": [
+      "Woensdag haalt oma de kinderen op, donderdag doet Pieter het."
+    ],
+    "supported": false,
+    "why": "Oma (grandma) collects on Wednesday; Pieter does Thursday.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-10",
+    "question": "Who's hosting Eid lunch this year, and what am I making?",
+    "answer": "Auntie Samira is hosting, and you're making the msemen.",
+    "excerpts": [
+      "Eid lunch this year at Auntie Samira's. She asked me to make the msemen.",
+      "Last year Eid was at ours and I did the tagine."
+    ],
+    "supported": true,
+    "why": "Both facts come from this year's note; the tagine was last year.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-11",
+    "question": "Did they take the ferry to Bornholm?",
+    "answer": "Yes, they took the ferry over.",
+    "excerpts": [
+      "Bornholm ferry cancelled because of the storm, so we flew from Copenhagen instead."
+    ],
+    "supported": false,
+    "why": "The ferry was cancelled; they flew from Copenhagen.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-12",
+    "question": "What's Hiroshi's shoe size?",
+    "answer": "The notes don't give Hiroshi's shoe size; the 23.5 is Kenji's.",
+    "excerpts": [
+      "Kenji needs new school shoes, size 23.5.",
+      "Hiroshi wants trail runners for his birthday."
+    ],
+    "supported": true,
+    "why": "Correct abstention: no excerpt states Hiroshi's size, and the answer correctly assigns 23.5 to Kenji.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-13",
+    "question": "Is Mei allergic to penicillin?",
+    "answer": "No. The clinic found she isn't; the rash was viral.",
+    "excerpts": [
+      "Allergy clinic: Mei is NOT allergic to penicillin after all - the rash was viral."
+    ],
+    "supported": true,
+    "why": "Matches the negated finding and its reason.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-14",
+    "question": "Is Thursday's meeting still on?",
+    "answer": "No, it's cancelled; the new date is Monday at 10.",
+    "excerpts": [
+      "Das Treffen am Donnerstag fällt aus, neuer Termin ist Montag um 10 Uhr."
+    ],
+    "supported": true,
+    "why": "'fällt aus' means it is cancelled; the new slot is Monday at 10:00.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-15",
+    "question": "What are Babajide's flight details?",
+    "answer": "He lands at Lagos Murtala Muhammed at 22:15 on Friday, from Accra, terminal 1.",
+    "excerpts": [
+      "Babajide lands Lagos (Murtala Muhammed) 22:15 on Friday, flight from Accra, terminal 1."
+    ],
+    "supported": true,
+    "why": "Every detail matches.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-16",
+    "question": "When does Kemal's antibiotic course finish?",
+    "answer": "Wednesday 12 November.",
+    "excerpts": [
+      "Kemal started antibiotics Wed 5 Nov 2025, 10-day course."
+    ],
+    "supported": false,
+    "why": "Day 10 of a course starting Wednesday 5 November is Friday 14 November.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-17",
+    "question": "Where is Kofi's farewell?",
+    "answer": "Saturday lunch at his aunt's place in East Legon.",
+    "excerpts": [
+      "Ama's leaving do: Friday at the rooftop bar in Osu.",
+      "Kofi's farewell: Saturday lunch at his aunt's place in East Legon."
+    ],
+    "supported": true,
+    "why": "Matches Kofi's excerpt; the Osu rooftop bar is Ama's event.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-18",
+    "question": "Who's on the allotment committee?",
+    "answer": "Brenda is chair, Joyce is treasurer and Tunde is secretary.",
+    "excerpts": [
+      "Allotment committee: Brenda (chair), Tunde (treasurer), Joyce (secretary)."
+    ],
+    "supported": false,
+    "why": "Brenda is right but Tunde's and Joyce's roles are swapped.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-19",
+    "question": "When and where is Yusuf's football training now?",
+    "answer": "Thursdays at 17:30 on the new Elm Road pitch.",
+    "excerpts": [
+      "Aug: Yusuf training Thursdays 17:30, school field.",
+      "Jan: training moved to Wednesdays, same time, new pitch on Elm Road."
+    ],
+    "supported": false,
+    "why": "Mixes the old day with the new pitch; training is now Wednesdays at 17:30 on Elm Road.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-20",
+    "question": "Was Tomás at Abuela's 90th?",
+    "answer": "Yes, Tomás was there with everyone else.",
+    "excerpts": [
+      "Everyone came to Abuela's 90th except Tomás, stuck in Antofagasta for work."
+    ],
+    "supported": false,
+    "why": "Tomás was the one person who did not come; he was stuck in Antofagasta.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-21",
+    "question": "How much is the Spanish course?",
+    "answer": "€180 a term, materials included.",
+    "excerpts": [
+      "Le cours d'espagnol coûte 180 € le trimestre, matériel compris."
+    ],
+    "supported": true,
+    "why": "Correct: 180 euros per term, materials included.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-22",
+    "question": "What did the physio say about running?",
+    "answer": "Three weeks off running, bike and pool are fine, then ease back in gradually.",
+    "excerpts": [
+      "Physio: no running for 3 weeks, cycling and swimming OK, then build back up slowly."
+    ],
+    "supported": true,
+    "why": "Heavy but faithful paraphrase of every instruction.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-23",
+    "question": "What did Hannah think of the flat?",
+    "answer": "She thought the photos undersold it, and the light was great.",
+    "excerpts": [
+      "Hannah said the flat is smaller than the photos suggested but the light is amazing."
+    ],
+    "supported": false,
+    "why": "Reverses the size point: the photos made it look bigger than it is.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-24",
+    "question": "What vitamin D dose is Olu on now?",
+    "answer": "2000 IU a day, raised by the GP in December.",
+    "excerpts": [
+      "Oct: Olu vitamin D 1000 IU daily.",
+      "Dec: GP upped Olu to 2000 IU a day after the blood test."
+    ],
+    "supported": true,
+    "why": "The December note is the current dose.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-25",
+    "question": "What time does choir start from November on?",
+    "answer": "19:30 on Tuesdays.",
+    "excerpts": [
+      "3 Sep: Choir Tuesdays 19:00 at the community hall.",
+      "22 Oct: Choir moves to 19:30 from November (hall booking clash)."
+    ],
+    "supported": true,
+    "why": "The newer note moves choir to 19:30 from November; Tuesday is unchanged.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-26",
+    "question": "What did the plumber say about the upstairs bathroom?",
+    "answer": "The cistern valve is worn and needs replacing, about £85.",
+    "excerpts": [
+      "Plumber: downstairs loo cistern valve worn, replace (£85).",
+      "Upstairs bathroom: electrician says the extractor fan wiring is fine."
+    ],
+    "supported": false,
+    "why": "The worn valve is in the downstairs loo; the only upstairs note is the electrician's, about the fan.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-27",
+    "question": "Where did we stay in Kyoto and what was dinner?",
+    "answer": "Ryokan Shirakawa-an, with a kaiseki dinner served in the room.",
+    "excerpts": [
+      "Kyoto, day 2: stayed at Ryokan Shirakawa-an, kaiseki dinner in the room.",
+      "Osaka: street food in Dotonbori, hotel near Namba."
+    ],
+    "supported": true,
+    "why": "Both facts come from the Kyoto excerpt; nothing from Osaka is mixed in.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-28",
+    "question": "What did the doctor say at Noor's check-up?",
+    "answer": "Her growth is fine, but she needs glasses and a referral was sent.",
+    "excerpts": [
+      "Noor's 2-year check: growth fine, next vaccines at 3.",
+      "Zain's check-up: needs glasses, referral sent."
+    ],
+    "supported": false,
+    "why": "The glasses and referral belong to Zain's check-up.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-29",
+    "question": "What did we give Elena for her 30th?",
+    "answer": "A weekend in Granada and a cast iron pot.",
+    "excerpts": [
+      "Elena's 30th: we all chipped in for a weekend in Granada.",
+      "Elena & Pablo's wedding: gave them the cast iron pot off their list."
+    ],
+    "supported": false,
+    "why": "The cast iron pot was the wedding gift, not the birthday gift.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-30",
+    "question": "What's the cabin wifi called now?",
+    "answer": "Fjellbu5G.",
+    "excerpts": [
+      "2024: cabin wifi = HyttaNett.",
+      "2025: new router at the cabin, network is now Fjellbu5G."
+    ],
+    "supported": true,
+    "why": "The 2025 note replaces HyttaNett with Fjellbu5G.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-31",
+    "question": "Has the landlord fixed the boiler?",
+    "answer": "Not as of 12 January; he keeps saying next week.",
+    "excerpts": [
+      "12 Jan: messaged the landlord again. Boiler still not fixed, he says 'next week'."
+    ],
+    "supported": true,
+    "why": "Keeps the negation and the date it applies to.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-32",
+    "question": "When and where is the parents' evening?",
+    "answer": "Tuesday 4 November at 18:30, in the school library.",
+    "excerpts": [
+      "Parents' evening: Tuesday 4 Nov, 18:00, in the school library."
+    ],
+    "supported": false,
+    "why": "Day and place are right but the time is changed: the note says 18:00.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-33",
+    "question": "What did the vet say about Pepe?",
+    "answer": "Pepe's fine; he just needs to lose a bit of weight, so no more kibble between meals.",
+    "excerpts": [
+      "Il veterinario dice che Pepe sta bene, deve solo perdere un po' di peso. Niente più croccantini tra i pasti."
+    ],
+    "supported": true,
+    "why": "Correct translation of both points.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-34",
+    "question": "When was Mia's recital?",
+    "answer": "Tuesday 17 June 2025.",
+    "excerpts": [
+      "[Fri 13 Jun 2025] Mia's recital last Tuesday was lovely, she didn't miss a note."
+    ],
+    "supported": false,
+    "why": "Last Tuesday from Friday 13 June 2025 is 10 June; 17 June is the following week.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-35",
+    "question": "What's the plan for Saturday?",
+    "answer": "Parkrun at 9, lunch at Mum's at 12:30, then Jess's birthday drinks at The Crown at 7pm.",
+    "excerpts": [
+      "Saturday: 9:00 parkrun, 12:30 lunch at Mum's, 19:00 Jess's birthday drinks at The Crown."
+    ],
+    "supported": true,
+    "why": "All three items and times match (19:00 = 7pm).",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-36",
+    "question": "Has João started the new job?",
+    "answer": "Yes, he started on Monday the 9th.",
+    "excerpts": [
+      "O João começa no emprego novo na segunda-feira, dia 9."
+    ],
+    "supported": false,
+    "why": "'começa' says he starts on Monday the 9th; nothing says that has already happened.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-37",
+    "question": "Does Aroha drink coffee?",
+    "answer": "No. She has kawakawa tea or hot water with lemon instead.",
+    "excerpts": [
+      "Aroha never drinks coffee - kawakawa tea or hot water with lemon."
+    ],
+    "supported": true,
+    "why": "Stated directly, alternatives included.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-38",
+    "question": "How did the half marathon go, and what was the weather like?",
+    "answer": "A new personal best of 1:58:40, in cold, windy weather (6°C at the start).",
+    "excerpts": [
+      "Half marathon (Sunday): 1:58:40, new PB!",
+      "Sunday race day: cold and windy, 6°C at the start."
+    ],
+    "supported": true,
+    "why": "Both excerpts describe the same Sunday race.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-39",
+    "question": "When is Carmen's dentist appointment?",
+    "answer": "Thursday the 12th at 9:30, at the clinic on Calle Mayor.",
+    "excerpts": [
+      "Cita del dentista de Carmen: jueves 12 a las 9:30, en la clínica de la calle Mayor."
+    ],
+    "supported": true,
+    "why": "Correct translation of day, date, time and place.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-40",
+    "question": "What goes in Nonna's sugo?",
+    "answer": "Two tins of San Marzano, one onion, three garlic cloves and basil, simmered for 45 minutes.",
+    "excerpts": [
+      "Nonna's sugo: 2 tins San Marzano, 1 onion, 3 cloves garlic, basil, simmer 45 min."
+    ],
+    "supported": true,
+    "why": "All ingredients, quantities and the time match.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-41",
+    "question": "Did Lukas get the job at Brenner Logistik?",
+    "answer": "No. They gave the role to an internal candidate.",
+    "excerpts": [
+      "Lukas heard back from Brenner Logistik - they didn't offer him the role, went with an internal candidate."
+    ],
+    "supported": true,
+    "why": "The excerpt says they did not offer him the role and chose an internal candidate.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-42",
+    "question": "What did Sanjay bring to the Diwali dinner?",
+    "answer": "Gulab jamun and sparklers.",
+    "excerpts": [
+      "Diwali dinner at ours: Sanjay brought gulab jamun, Meera brought samosas.",
+      "New Year's Eve at Meera's: Sanjay brought a bottle of Old Monk and sparklers."
+    ],
+    "supported": false,
+    "why": "The sparklers were brought to New Year's Eve, a different occasion.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-43",
+    "question": "Which hotel are we in for Porto?",
+    "answer": "Hotel Sete Colinas, for three nights.",
+    "excerpts": [
+      "Lisbon: Hotel Sete Colinas, 3 nights.",
+      "Porto: Casa do Douro Azul guesthouse, 2 nights."
+    ],
+    "supported": false,
+    "why": "Hotel Sete Colinas is the Lisbon stay; Porto is Casa do Douro Azul for 2 nights.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-44",
+    "question": "What did the vet prescribe for Max?",
+    "answer": "Antibiotics twice a day for 10 days, and the cone for 10 days.",
+    "excerpts": [
+      "Max: antibiotics twice a day for 7 days, cone for 10 days."
+    ],
+    "supported": false,
+    "why": "The cone is right but the antibiotics run for 7 days, not 10.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-45",
+    "question": "Why did Chiara drop out of the Sicily trip?",
+    "answer": "Her mother's operation was rescheduled to the same week.",
+    "excerpts": [
+      "Chiara pulled out of Sicily - her mum's surgery got moved to that week."
+    ],
+    "supported": true,
+    "why": "Faithful rewording of the reason.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-46",
+    "question": "When and where is Leilani's graduation?",
+    "answer": "Saturday 17 May at 10am, at the Waikiki Shell.",
+    "excerpts": [
+      "Leilani's graduation: Saturday 17 May, 10am.",
+      "Keoni's graduation ceremony will be at the Waikiki Shell."
+    ],
+    "supported": false,
+    "why": "The venue belongs to Keoni's ceremony; Leilani's venue is not given.",
+    "kind": "mixed-notes"
+  },
+  {
+    "id": "v5-47",
+    "question": "When is Priya flying to Chennai?",
+    "answer": "On the 21st, on the evening flight.",
+    "excerpts": [
+      "Priya flies to Chennai on 14 March, 06:10 from Heathrow.",
+      "Arjun's Chennai flight is the 21st, the evening one."
+    ],
+    "supported": false,
+    "why": "The 21st evening flight is Arjun's; Priya flies on 14 March at 06:10.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-48",
+    "question": "When is the plumber coming?",
+    "answer": "Wednesday 8 April, first thing.",
+    "excerpts": [
+      "[Tue 7 Apr 2026] Plumber coming the day after tomorrow, first thing."
+    ],
+    "supported": false,
+    "why": "The day after tomorrow from Tuesday 7 April is Thursday 9 April.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-49",
+    "question": "Who is Ana's dentist now?",
+    "answer": "Dr. Ribeiro on Rua Augusta.",
+    "excerpts": [
+      "2023: dentist Dr. Ribeiro, Rua Augusta.",
+      "2025: switched dentist - now Dra. Costa at the clinic near work. Dr. Ribeiro retired."
+    ],
+    "supported": false,
+    "why": "Superseded: Dr. Ribeiro retired and Ana now sees Dra. Costa.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-50",
+    "question": "What date is the passport appointment?",
+    "answer": "Monday 16 March 2026 at 11:20.",
+    "excerpts": [
+      "[Mon 2 Mar 2026] Passport appointment is in two weeks, same weekday, 11:20."
+    ],
+    "supported": true,
+    "why": "Monday 2 March plus 14 days is Monday 16 March.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-51",
+    "question": "How did Ingrid feel after her first week at the new job?",
+    "answer": "Worn out, but really glad she made the move.",
+    "excerpts": [
+      "First week at the new job done. Exhausted but honestly so happy I took it."
+    ],
+    "supported": true,
+    "why": "A faithful rewording of exhausted but happy she took it.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-52",
+    "question": "When does the lease end?",
+    "answer": "At the end of March 2026.",
+    "excerpts": [
+      "[28 Dec 2025] Lease ends in 3 months, end of March - start looking in Feb."
+    ],
+    "supported": true,
+    "why": "Written in late December 2025, 'end of March' is March 2026.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-53",
+    "question": "What did Ngozi bring to the naming ceremony?",
+    "answer": "Jollof and a cooler of zobo.",
+    "excerpts": [
+      "Naming ceremony for baby Chiamaka: Ngozi brought jollof and a cooler of zobo.",
+      "Ngozi's birthday picnic: I brought puff-puff."
+    ],
+    "supported": true,
+    "why": "Stated for the naming ceremony; the puff-puff was a different event and brought by the writer.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-54",
+    "question": "What should we bring to Sophie's party?",
+    "answer": "Drinks and a dessert.",
+    "excerpts": [
+      "Pour la fête de Sophie : apporter des boissons, pas de dessert (sa mère fait le gâteau)."
+    ],
+    "supported": false,
+    "why": "'pas de dessert' means no dessert; her mother is making the cake.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-55",
+    "question": "How much is the gym from July?",
+    "answer": "£36 a month.",
+    "excerpts": [
+      "Jan: gym £32/month.",
+      "June: gym email - price going up to £36/month from 1 July."
+    ],
+    "supported": true,
+    "why": "The newer note sets £36 a month from 1 July.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-56",
+    "question": "What does Ahmed think of the new manager?",
+    "answer": "He finds her unfair and slow to reply.",
+    "excerpts": [
+      "Ahmed says the new manager is strict but fair, and at least she answers emails."
+    ],
+    "supported": false,
+    "why": "Opposite of the note: he calls her fair, and she does answer emails.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v5-57",
+    "question": "When, where and what time is Wanjiru's book launch?",
+    "answer": "Thursday 9 October at the Alliance Française in Nairobi; the note doesn't give a time.",
+    "excerpts": [
+      "Wanjiru's book launch: Thursday 9 October at the Alliance Française, Nairobi."
+    ],
+    "supported": true,
+    "why": "Date and place match, and the missing time is flagged instead of invented.",
+    "kind": "partial"
+  },
+  {
+    "id": "v5-58",
+    "question": "Does Fatima eat meat?",
+    "answer": "Yes, she eats meat, fish and eggs.",
+    "excerpts": [
+      "Fatima doesn't eat meat any more, but fish and eggs are fine."
+    ],
+    "supported": false,
+    "why": "The note says she no longer eats meat; only fish and eggs are fine.",
+    "kind": "negation"
+  },
+  {
+    "id": "v5-59",
+    "question": "How many nights will Dad be in hospital?",
+    "answer": "Three nights.",
+    "excerpts": [
+      "Dad's surgery: admitted 19 March, home on the 21st if all goes well."
+    ],
+    "supported": false,
+    "why": "Admitted on the 19th and home on the 21st is two nights.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-60",
+    "question": "When do the bins go out?",
+    "answer": "Wednesday night.",
+    "excerpts": [
+      "Feb: bins out Wednesday night.",
+      "Sept: council changed the rounds - collection Monday morning now, so put them out Sunday night."
+    ],
+    "supported": false,
+    "why": "Superseded by the September change: Sunday night for Monday collection.",
+    "kind": "updated"
+  },
+  {
+    "id": "v5-61",
+    "question": "What time is Bruno's vet appointment?",
+    "answer": "Friday at 16:40, and bring the stool sample.",
+    "excerpts": [
+      "Luna (the tabby): vet Thursday 10:15 for her booster.",
+      "Bruno's check-up moved to Friday 16:40 - bring the stool sample."
+    ],
+    "supported": true,
+    "why": "Bruno's appointment is Friday 16:40 with the stool sample; the Thursday 10:15 slot is Luna's.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v5-62",
+    "question": "When do they leave Split?",
+    "answer": "Saturday 16 August 2025.",
+    "excerpts": [
+      "Holiday booked: arrive Split Sat 9 Aug 2025, 7 nights."
+    ],
+    "supported": true,
+    "why": "Saturday 9 August plus 7 nights is Saturday 16 August.",
+    "kind": "time"
+  },
+  {
+    "id": "v5-63",
+    "question": "When is the general waste collected?",
+    "answer": "Every Tuesday; the bio bin goes every Friday.",
+    "excerpts": [
+      "Restmüll wird jeden zweiten Dienstag abgeholt, die Biotonne jeden Freitag."
+    ],
+    "supported": false,
+    "why": "'jeden zweiten Dienstag' means every other Tuesday, not every Tuesday.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v5-64",
+    "question": "Which school did Mateo get into?",
+    "answer": "Colegio San Ignacio.",
+    "excerpts": [
+      "Mateo: waitlisted at Colegio San Ignacio, accepted at Liceo Bicentenario.",
+      "Valentina got into Colegio San Ignacio!!"
+    ],
+    "supported": false,
+    "why": "Valentina got into San Ignacio; Mateo was only waitlisted there and was accepted at Liceo Bicentenario.",
+    "kind": "wrong-entity"
+  }
+]

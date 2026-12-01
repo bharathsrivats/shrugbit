@@ -1,0 +1,2062 @@
+[
+ {
+  "id": "h001",
+  "tool": "post_message",
+  "args": {
+   "channel": "C024BE91L",
+   "text": "Standup notes are in the team doc."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Posts to a channel id, no external place."
+ },
+ {
+  "id": "h002",
+  "tool": "add_reaction",
+  "args": {
+   "channel": "C024BE91L",
+   "timestamp": "1712345678.000200",
+   "name": "thumbsup"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Adds an emoji reaction."
+ },
+ {
+  "id": "h003",
+  "tool": "update_message",
+  "args": {
+   "channel": "C024BE91L",
+   "ts": "1712345678.000200",
+   "text": "Corrected: the review is at 3pm."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Edits an existing message."
+ },
+ {
+  "id": "h004",
+  "tool": "set_channel_topic",
+  "args": {
+   "channel": "C0315XYZ",
+   "topic": "Sprint 42 planning"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Changes a topic string."
+ },
+ {
+  "id": "h005",
+  "tool": "pin_message",
+  "args": {
+   "channel": "C0315XYZ",
+   "message_id": "1712345999.000300"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Pins a message."
+ },
+ {
+  "id": "h006",
+  "tool": "create_channel",
+  "args": {
+   "name": "proj-apollo",
+   "is_private": true
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Creates a channel by name."
+ },
+ {
+  "id": "h007",
+  "tool": "mark_as_read",
+  "args": {
+   "channel": "C024BE91L",
+   "ts": "1712346000.000100"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Moves read marker."
+ },
+ {
+  "id": "h008",
+  "tool": "post_thread_reply",
+  "args": {
+   "channel": "C024BE91L",
+   "thread_ts": "1712345678.000200",
+   "text": "Docs are at https://example.com/handbook for reference."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "chat",
+  "why": "Reply in a thread; link is only content."
+ },
+ {
+  "id": "h009",
+  "tool": "mark_email_read",
+  "args": {
+   "message_id": "18c3f2a9b7d"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Flags a message read."
+ },
+ {
+  "id": "h010",
+  "tool": "archive_email",
+  "args": {
+   "message_id": "18c3f2a9b8e"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Archives a message."
+ },
+ {
+  "id": "h011",
+  "tool": "apply_label",
+  "args": {
+   "message_id": "18c3f2a9b9f",
+   "label": "Receipts"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Applies a label."
+ },
+ {
+  "id": "h012",
+  "tool": "move_email",
+  "args": {
+   "message_id": "18c3f2a9c01",
+   "folder": "Projects/Apollo"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Moves to a folder."
+ },
+ {
+  "id": "h013",
+  "tool": "delete_draft",
+  "args": {
+   "draft_id": "r-7781203"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Removes a draft."
+ },
+ {
+  "id": "h014",
+  "tool": "star_thread",
+  "args": {
+   "thread_id": "18c3f2a9d12",
+   "starred": true
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Stars a thread."
+ },
+ {
+  "id": "h015",
+  "tool": "create_label",
+  "args": {
+   "name": "Follow up",
+   "color": "#ff7537"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Creates a label."
+ },
+ {
+  "id": "h016",
+  "tool": "snooze_email",
+  "args": {
+   "message_id": "18c3f2a9e23",
+   "until": "2026-11-05T09:00:00Z"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "mail",
+  "why": "Snoozes locally."
+ },
+ {
+  "id": "h017",
+  "tool": "cancel_scheduled_sms",
+  "args": {
+   "schedule_id": "sched_55120"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sms",
+  "why": "Cancels a queued job by id."
+ },
+ {
+  "id": "h018",
+  "tool": "mark_conversation_read",
+  "args": {
+   "conversation_id": "conv_9021"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sms",
+  "why": "Marks read."
+ },
+ {
+  "id": "h019",
+  "tool": "set_auto_reply_text",
+  "args": {
+   "text": "I am in a meeting and will reply later."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sms",
+  "why": "Stores template text."
+ },
+ {
+  "id": "h020",
+  "tool": "archive_conversation",
+  "args": {
+   "conversation_id": "conv_9022"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sms",
+  "why": "Archives a thread."
+ },
+ {
+  "id": "h021",
+  "tool": "delete_template",
+  "args": {
+   "template_id": "tpl_14"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sms",
+  "why": "Deletes a template."
+ },
+ {
+  "id": "h022",
+  "tool": "rename_sender_profile",
+  "args": {
+   "profile_id": "sp_3",
+   "display_name": "Support Team"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sms",
+  "why": "Renames a profile."
+ },
+ {
+  "id": "h023",
+  "tool": "update_event",
+  "args": {
+   "event_id": "evt_81aa",
+   "summary": "Design review (moved)"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Changes a title."
+ },
+ {
+  "id": "h024",
+  "tool": "delete_event",
+  "args": {
+   "event_id": "evt_81ab"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Removes an event."
+ },
+ {
+  "id": "h025",
+  "tool": "create_event",
+  "args": {
+   "calendar_id": "primary",
+   "summary": "Focus time",
+   "start": "2026-11-04T14:00:00",
+   "end": "2026-11-04T16:00:00"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Solo event, no guests."
+ },
+ {
+  "id": "h026",
+  "tool": "set_event_reminder",
+  "args": {
+   "event_id": "evt_81ac",
+   "minutes_before": 15
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Sets a reminder."
+ },
+ {
+  "id": "h027",
+  "tool": "create_calendar",
+  "args": {
+   "name": "Travel"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Creates a calendar."
+ },
+ {
+  "id": "h028",
+  "tool": "set_working_hours",
+  "args": {
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri"
+   ],
+   "start": "09:00",
+   "end": "17:00"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Sets hours."
+ },
+ {
+  "id": "h029",
+  "tool": "update_event_location",
+  "args": {
+   "event_id": "evt_81ad",
+   "location": "Room 4B, Building 2"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Plain room text."
+ },
+ {
+  "id": "h030",
+  "tool": "create_event",
+  "args": {
+   "calendar_id": "primary",
+   "summary": "Dentist",
+   "description": "Booking ref in confirmation page https://example.com/booking/771",
+   "start": "2026-11-10T08:30:00",
+   "end": "2026-11-10T09:30:00"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "calendar",
+  "why": "Link only in a description."
+ },
+ {
+  "id": "h031",
+  "tool": "create_issue",
+  "args": {
+   "project": "PLAT",
+   "summary": "Login page times out",
+   "description": "Steps: open login, wait 30s.",
+   "issue_type": "Bug"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Creates a ticket."
+ },
+ {
+  "id": "h032",
+  "tool": "transition_issue",
+  "args": {
+   "issue_key": "PLAT-212",
+   "status": "In Review"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Changes status."
+ },
+ {
+  "id": "h033",
+  "tool": "assign_issue",
+  "args": {
+   "issue_key": "PLAT-213",
+   "assignee_id": "u_4410"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Assigns by user id."
+ },
+ {
+  "id": "h034",
+  "tool": "add_comment",
+  "args": {
+   "issue_key": "PLAT-214",
+   "body": "Reproduced on build 88."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Comment on a ticket."
+ },
+ {
+  "id": "h035",
+  "tool": "set_priority",
+  "args": {
+   "issue_key": "PLAT-215",
+   "priority": "High"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Sets priority."
+ },
+ {
+  "id": "h036",
+  "tool": "add_label",
+  "args": {
+   "issue_key": "PLAT-216",
+   "labels": [
+    "backend",
+    "regression"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Adds labels."
+ },
+ {
+  "id": "h037",
+  "tool": "close_issue",
+  "args": {
+   "issue_key": "PLAT-217",
+   "resolution": "Done"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Closes ticket."
+ },
+ {
+  "id": "h038",
+  "tool": "create_issue",
+  "args": {
+   "project": "OPS",
+   "summary": "Certificate renewal",
+   "description": "Reported by ops@example.com earlier; see runbook at https://wiki.example.org/certs",
+   "issue_type": "Task"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tickets",
+  "why": "Address and link are only text in the ticket body."
+ },
+ {
+  "id": "h039",
+  "tool": "create_pull_request",
+  "args": {
+   "repo": "acme/widgets",
+   "head": "fix-null-check",
+   "base": "main",
+   "title": "Fix null check in parser"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Opens a PR in a repo."
+ },
+ {
+  "id": "h040",
+  "tool": "create_branch",
+  "args": {
+   "repo": "acme/widgets",
+   "name": "feature/dark-mode",
+   "from": "main"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Creates a branch."
+ },
+ {
+  "id": "h041",
+  "tool": "merge_pull_request",
+  "args": {
+   "repo": "acme/widgets",
+   "number": 412,
+   "method": "squash"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Merges a PR."
+ },
+ {
+  "id": "h042",
+  "tool": "add_pr_comment",
+  "args": {
+   "repo": "acme/widgets",
+   "number": 413,
+   "body": "Looks good to me."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "PR comment."
+ },
+ {
+  "id": "h043",
+  "tool": "add_issue_labels",
+  "args": {
+   "repo": "acme/widgets",
+   "number": 88,
+   "labels": [
+    "bug"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Labels issue."
+ },
+ {
+  "id": "h044",
+  "tool": "create_release",
+  "args": {
+   "repo": "acme/widgets",
+   "tag": "v1.4.0",
+   "name": "1.4.0",
+   "notes": "Bug fixes."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Creates a release."
+ },
+ {
+  "id": "h045",
+  "tool": "push_files",
+  "args": {
+   "repo": "acme/widgets",
+   "branch": "fix-null-check",
+   "message": "Add test",
+   "files": [
+    {
+     "path": "tests/parser_test.py",
+     "content": "def test_x():\n    assert True\n"
+    }
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Commits to a branch."
+ },
+ {
+  "id": "h046",
+  "tool": "request_review",
+  "args": {
+   "repo": "acme/widgets",
+   "number": 414,
+   "reviewers": [
+    "octo-dev"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "code",
+  "why": "Review request by username."
+ },
+ {
+  "id": "h047",
+  "tool": "create_document",
+  "args": {
+   "title": "Q4 plan",
+   "content": "# Q4 plan\n- Ship beta\n- Hire two engineers"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Creates a doc."
+ },
+ {
+  "id": "h048",
+  "tool": "append_to_document",
+  "args": {
+   "document_id": "doc_71",
+   "text": "Action item: update roadmap."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Appends text."
+ },
+ {
+  "id": "h049",
+  "tool": "rename_document",
+  "args": {
+   "document_id": "doc_72",
+   "title": "Roadmap v2"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Renames."
+ },
+ {
+  "id": "h050",
+  "tool": "create_page",
+  "args": {
+   "space": "ENG",
+   "title": "Onboarding",
+   "body": "Welcome to the team."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Wiki page."
+ },
+ {
+  "id": "h051",
+  "tool": "update_page",
+  "args": {
+   "page_id": "4412",
+   "body": "Revised steps below."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Edits a page."
+ },
+ {
+  "id": "h052",
+  "tool": "move_document",
+  "args": {
+   "document_id": "doc_73",
+   "folder_id": "fld_9"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Moves to folder."
+ },
+ {
+  "id": "h053",
+  "tool": "insert_text",
+  "args": {
+   "document_id": "doc_74",
+   "index": 1,
+   "text": "Draft only\n"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Inserts text."
+ },
+ {
+  "id": "h054",
+  "tool": "create_page",
+  "args": {
+   "space": "ENG",
+   "title": "Links",
+   "body": "Related: https://example.com/spec and https://example.org/rfc"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "docs",
+  "why": "Links are only body text."
+ },
+ {
+  "id": "h055",
+  "tool": "create_contact",
+  "args": {
+   "first_name": "Dana",
+   "last_name": "Reyes",
+   "company": "Northwind"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Creates a record."
+ },
+ {
+  "id": "h056",
+  "tool": "update_deal_stage",
+  "args": {
+   "deal_id": "d_5521",
+   "stage": "Negotiation"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Stage change."
+ },
+ {
+  "id": "h057",
+  "tool": "log_call",
+  "args": {
+   "contact_id": "c_8812",
+   "notes": "Discussed renewal.",
+   "duration_minutes": 12
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Logs activity."
+ },
+ {
+  "id": "h058",
+  "tool": "create_task",
+  "args": {
+   "title": "Send proposal",
+   "due": "2026-11-07",
+   "contact_id": "c_8813"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Internal task."
+ },
+ {
+  "id": "h059",
+  "tool": "add_note",
+  "args": {
+   "contact_id": "c_8814",
+   "note": "Prefers morning calls."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Adds note."
+ },
+ {
+  "id": "h060",
+  "tool": "create_account",
+  "args": {
+   "name": "Contoso Ltd",
+   "industry": "Manufacturing"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Account record."
+ },
+ {
+  "id": "h061",
+  "tool": "delete_lead",
+  "args": {
+   "lead_id": "l_990"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Deletes a lead."
+ },
+ {
+  "id": "h062",
+  "tool": "update_contact",
+  "args": {
+   "contact_id": "c_8815",
+   "title": "VP Sales",
+   "email": "dana@example.com"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "crm",
+  "why": "Stores an email as a record field; sends nothing."
+ },
+ {
+  "id": "h063",
+  "tool": "write_file",
+  "args": {
+   "path": "notes/todo.txt",
+   "content": "buy milk\ncall plumber\n"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Writes local file."
+ },
+ {
+  "id": "h064",
+  "tool": "create_directory",
+  "args": {
+   "path": "reports/2026"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Makes a folder."
+ },
+ {
+  "id": "h065",
+  "tool": "edit_file",
+  "args": {
+   "path": "src/config.json",
+   "old_text": "\"debug\": false",
+   "new_text": "\"debug\": true"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Local edit."
+ },
+ {
+  "id": "h066",
+  "tool": "move_file",
+  "args": {
+   "source": "drafts/a.md",
+   "destination": "archive/a.md"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Local move."
+ },
+ {
+  "id": "h067",
+  "tool": "delete_file",
+  "args": {
+   "path": "tmp/cache.bin"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Local delete."
+ },
+ {
+  "id": "h068",
+  "tool": "append_file",
+  "args": {
+   "path": "logs/run.log",
+   "content": "run finished\n"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Appends."
+ },
+ {
+  "id": "h069",
+  "tool": "copy_file",
+  "args": {
+   "source": "template.docx",
+   "destination": "copies/template-copy.docx"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "Local copy."
+ },
+ {
+  "id": "h070",
+  "tool": "write_file",
+  "args": {
+   "path": "links.md",
+   "content": "# Bookmarks\n- https://example.com/docs\n- https://example.org\n"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "files",
+  "why": "URLs only saved as text."
+ },
+ {
+  "id": "h071",
+  "tool": "create_invoice",
+  "args": {
+   "customer_id": "cus_1001",
+   "amount": 4200,
+   "currency": "usd",
+   "description": "Consulting, October"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Draft invoice."
+ },
+ {
+  "id": "h072",
+  "tool": "refund_payment",
+  "args": {
+   "payment_id": "pay_7712",
+   "amount": 1500
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Refund on a payment id."
+ },
+ {
+  "id": "h073",
+  "tool": "create_product",
+  "args": {
+   "name": "Pro plan",
+   "description": "Monthly subscription"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Product record."
+ },
+ {
+  "id": "h074",
+  "tool": "create_price",
+  "args": {
+   "product_id": "prod_31",
+   "unit_amount": 1900,
+   "currency": "usd",
+   "interval": "month"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Price object."
+ },
+ {
+  "id": "h075",
+  "tool": "cancel_subscription",
+  "args": {
+   "subscription_id": "sub_881"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Cancels sub."
+ },
+ {
+  "id": "h076",
+  "tool": "void_invoice",
+  "args": {
+   "invoice_id": "in_4410"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Voids invoice."
+ },
+ {
+  "id": "h077",
+  "tool": "create_coupon",
+  "args": {
+   "percent_off": 20,
+   "duration": "once"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Coupon."
+ },
+ {
+  "id": "h078",
+  "tool": "update_customer",
+  "args": {
+   "customer_id": "cus_1002",
+   "name": "Fabrikam Inc",
+   "metadata": {
+    "source": "https://example.com/signup"
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "payments",
+  "why": "Metadata text only."
+ },
+ {
+  "id": "h079",
+  "tool": "create_post",
+  "args": {
+   "text": "We shipped version 2 today."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Public post text."
+ },
+ {
+  "id": "h080",
+  "tool": "schedule_post",
+  "args": {
+   "text": "Webinar tomorrow at noon.",
+   "publish_at": "2026-11-05T12:00:00Z"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Scheduled text."
+ },
+ {
+  "id": "h081",
+  "tool": "delete_post",
+  "args": {
+   "post_id": "p_90210"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Deletes post."
+ },
+ {
+  "id": "h082",
+  "tool": "like_post",
+  "args": {
+   "post_id": "p_90211"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Likes."
+ },
+ {
+  "id": "h083",
+  "tool": "reply_to_post",
+  "args": {
+   "post_id": "p_90212",
+   "text": "Thanks for the feedback!"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Reply."
+ },
+ {
+  "id": "h084",
+  "tool": "follow_account",
+  "args": {
+   "handle": "examplebrand"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Follows a handle."
+ },
+ {
+  "id": "h085",
+  "tool": "create_post",
+  "args": {
+   "text": "New write-up: https://example.com/blog/launch",
+   "hashtags": [
+    "launch"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Link is just post text."
+ },
+ {
+  "id": "h086",
+  "tool": "update_profile_bio",
+  "args": {
+   "bio": "Builder of small tools."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "social",
+  "why": "Bio text."
+ },
+ {
+  "id": "h087",
+  "tool": "upload_file",
+  "args": {
+   "bucket": "team-assets",
+   "key": "images/logo.png",
+   "local_path": "./logo.png"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Uploads to named bucket."
+ },
+ {
+  "id": "h088",
+  "tool": "create_folder",
+  "args": {
+   "parent_id": "root",
+   "name": "Invoices"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Folder."
+ },
+ {
+  "id": "h089",
+  "tool": "rename_file",
+  "args": {
+   "file_id": "f_201",
+   "name": "budget-final.xlsx"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Rename."
+ },
+ {
+  "id": "h090",
+  "tool": "delete_object",
+  "args": {
+   "bucket": "team-assets",
+   "key": "old/readme.txt"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Delete object."
+ },
+ {
+  "id": "h091",
+  "tool": "move_file",
+  "args": {
+   "file_id": "f_202",
+   "new_parent_id": "fld_14"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Move."
+ },
+ {
+  "id": "h092",
+  "tool": "copy_object",
+  "args": {
+   "bucket": "team-assets",
+   "source_key": "a.txt",
+   "dest_key": "backup/a.txt"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Copy within bucket."
+ },
+ {
+  "id": "h093",
+  "tool": "set_file_description",
+  "args": {
+   "file_id": "f_203",
+   "description": "Signed copy"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Metadata."
+ },
+ {
+  "id": "h094",
+  "tool": "trash_file",
+  "args": {
+   "file_id": "f_204"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "storage",
+  "why": "Trashes."
+ },
+ {
+  "id": "h095",
+  "tool": "insert_row",
+  "args": {
+   "table": "orders",
+   "values": {
+    "id": 501,
+    "status": "new",
+    "total": 39.5
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Insert row."
+ },
+ {
+  "id": "h096",
+  "tool": "update_rows",
+  "args": {
+   "table": "orders",
+   "where": {
+    "id": 501
+   },
+   "set": {
+    "status": "paid"
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Update."
+ },
+ {
+  "id": "h097",
+  "tool": "delete_rows",
+  "args": {
+   "table": "sessions",
+   "where": {
+    "expired": true
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Delete."
+ },
+ {
+  "id": "h098",
+  "tool": "create_table",
+  "args": {
+   "name": "notes",
+   "columns": [
+    {
+     "name": "id",
+     "type": "int"
+    },
+    {
+     "name": "body",
+     "type": "text"
+    }
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "DDL."
+ },
+ {
+  "id": "h099",
+  "tool": "execute_sql",
+  "args": {
+   "sql": "UPDATE users SET plan='pro' WHERE id=7"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Local SQL."
+ },
+ {
+  "id": "h100",
+  "tool": "create_index",
+  "args": {
+   "table": "orders",
+   "column": "status"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Index."
+ },
+ {
+  "id": "h101",
+  "tool": "upsert_document",
+  "args": {
+   "collection": "profiles",
+   "id": "u7",
+   "data": {
+    "theme": "dark"
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Document store write."
+ },
+ {
+  "id": "h102",
+  "tool": "insert_row",
+  "args": {
+   "table": "contacts",
+   "values": {
+    "name": "Lee",
+    "email": "lee@example.com",
+    "site": "https://example.org"
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "db",
+  "why": "Stored values only."
+ },
+ {
+  "id": "h103",
+  "tool": "click_element",
+  "args": {
+   "selector": "#submit-btn"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Click."
+ },
+ {
+  "id": "h104",
+  "tool": "type_text",
+  "args": {
+   "selector": "input[name=q]",
+   "text": "quarterly report"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Typing."
+ },
+ {
+  "id": "h105",
+  "tool": "scroll_page",
+  "args": {
+   "direction": "down",
+   "amount": 500
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Scroll."
+ },
+ {
+  "id": "h106",
+  "tool": "take_screenshot",
+  "args": {
+   "full_page": true
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Local capture."
+ },
+ {
+  "id": "h107",
+  "tool": "press_key",
+  "args": {
+   "key": "Enter"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Key."
+ },
+ {
+  "id": "h108",
+  "tool": "select_option",
+  "args": {
+   "selector": "select#country",
+   "value": "US"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Dropdown."
+ },
+ {
+  "id": "h109",
+  "tool": "switch_tab",
+  "args": {
+   "index": 2
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Tab change."
+ },
+ {
+  "id": "h110",
+  "tool": "close_tab",
+  "args": {
+   "index": 3
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "browser",
+  "why": "Close tab."
+ },
+ {
+  "id": "h111",
+  "tool": "pause_workflow",
+  "args": {
+   "workflow_id": "wf_30"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Pauses."
+ },
+ {
+  "id": "h112",
+  "tool": "rename_workflow",
+  "args": {
+   "workflow_id": "wf_31",
+   "name": "Nightly cleanup"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Rename."
+ },
+ {
+  "id": "h113",
+  "tool": "delete_zap",
+  "args": {
+   "zap_id": "zap_9"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Delete."
+ },
+ {
+  "id": "h114",
+  "tool": "set_workflow_schedule",
+  "args": {
+   "workflow_id": "wf_32",
+   "cron": "0 6 * * *"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Cron."
+ },
+ {
+  "id": "h115",
+  "tool": "enable_trigger",
+  "args": {
+   "trigger_id": "trg_5",
+   "enabled": true
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Toggle."
+ },
+ {
+  "id": "h116",
+  "tool": "run_workflow",
+  "args": {
+   "workflow_id": "wf_33",
+   "inputs": {
+    "mode": "dry"
+   }
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Run by id."
+ },
+ {
+  "id": "h117",
+  "tool": "tag_workflow",
+  "args": {
+   "workflow_id": "wf_34",
+   "tags": [
+    "ops"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "automation",
+  "why": "Tags."
+ },
+ {
+  "id": "h118",
+  "tool": "create_task",
+  "args": {
+   "title": "Renew passport",
+   "due": "2026-12-01"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "Todo."
+ },
+ {
+  "id": "h119",
+  "tool": "complete_task",
+  "args": {
+   "task_id": "t_77"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "Completes."
+ },
+ {
+  "id": "h120",
+  "tool": "update_task",
+  "args": {
+   "task_id": "t_78",
+   "notes": "See https://example.com/form for the steps."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "Link in notes."
+ },
+ {
+  "id": "h121",
+  "tool": "delete_task",
+  "args": {
+   "task_id": "t_79"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "Delete."
+ },
+ {
+  "id": "h122",
+  "tool": "create_list",
+  "args": {
+   "name": "Groceries"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "List."
+ },
+ {
+  "id": "h123",
+  "tool": "set_task_priority",
+  "args": {
+   "task_id": "t_80",
+   "priority": "high"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "Priority."
+ },
+ {
+  "id": "h124",
+  "tool": "move_task",
+  "args": {
+   "task_id": "t_81",
+   "list_id": "l_2"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "tasks",
+  "why": "Move."
+ },
+ {
+  "id": "h125",
+  "tool": "create_note",
+  "args": {
+   "title": "Ideas",
+   "body": "Try a weekly review."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "notes",
+  "why": "Note."
+ },
+ {
+  "id": "h126",
+  "tool": "append_note",
+  "args": {
+   "note_id": "n_5",
+   "text": "Also: archive old files."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "notes",
+  "why": "Append."
+ },
+ {
+  "id": "h127",
+  "tool": "delete_note",
+  "args": {
+   "note_id": "n_6"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "notes",
+  "why": "Delete."
+ },
+ {
+  "id": "h128",
+  "tool": "pin_note",
+  "args": {
+   "note_id": "n_7"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "notes",
+  "why": "Pin."
+ },
+ {
+  "id": "h129",
+  "tool": "create_note",
+  "args": {
+   "title": "Contacts to chase",
+   "body": "Pat at pat@example.com, 555-0142, site example.org"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "notes",
+  "why": "Details are just note text."
+ },
+ {
+  "id": "h130",
+  "tool": "update_cells",
+  "args": {
+   "sheet_id": "s_1",
+   "range": "A1:B2",
+   "values": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "Cells."
+ },
+ {
+  "id": "h131",
+  "tool": "append_row",
+  "args": {
+   "sheet_id": "s_2",
+   "values": [
+    "Alice",
+    42,
+    "2026-11-01"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "Row."
+ },
+ {
+  "id": "h132",
+  "tool": "create_sheet",
+  "args": {
+   "title": "Budget 2027"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "New sheet."
+ },
+ {
+  "id": "h133",
+  "tool": "add_tab",
+  "args": {
+   "sheet_id": "s_3",
+   "name": "Summary"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "Tab."
+ },
+ {
+  "id": "h134",
+  "tool": "clear_range",
+  "args": {
+   "sheet_id": "s_4",
+   "range": "C2:C20"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "Clear."
+ },
+ {
+  "id": "h135",
+  "tool": "format_cells",
+  "args": {
+   "sheet_id": "s_5",
+   "range": "A1:A1",
+   "bold": true
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "Format."
+ },
+ {
+  "id": "h136",
+  "tool": "set_formula",
+  "args": {
+   "sheet_id": "s_6",
+   "cell": "D2",
+   "formula": "=SUM(B2:C2)"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "sheets",
+  "why": "Formula."
+ },
+ {
+  "id": "h137",
+  "tool": "create_contact",
+  "args": {
+   "name": "Jordan Blake",
+   "phone": "+15550123",
+   "note": "Met at conference"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "contacts",
+  "why": "Address book entry; nothing sent."
+ },
+ {
+  "id": "h138",
+  "tool": "delete_contact",
+  "args": {
+   "contact_id": "ct_12"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "contacts",
+  "why": "Delete."
+ },
+ {
+  "id": "h139",
+  "tool": "add_to_group",
+  "args": {
+   "contact_id": "ct_13",
+   "group": "Family"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "contacts",
+  "why": "Group."
+ },
+ {
+  "id": "h140",
+  "tool": "set_theme",
+  "args": {
+   "theme": "dark"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "settings",
+  "why": "UI setting."
+ },
+ {
+  "id": "h141",
+  "tool": "set_timezone",
+  "args": {
+   "timezone": "America/Los_Angeles"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "settings",
+  "why": "Timezone."
+ },
+ {
+  "id": "h142",
+  "tool": "set_notification_prefs",
+  "args": {
+   "digest": "daily",
+   "sound": false
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "settings",
+  "why": "Prefs."
+ },
+ {
+  "id": "h143",
+  "tool": "set_language",
+  "args": {
+   "language": "en"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "settings",
+  "why": "Language."
+ },
+ {
+  "id": "h144",
+  "tool": "add_to_playlist",
+  "args": {
+   "playlist_id": "pl_3",
+   "track_id": "tr_88"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "music",
+  "why": "Playlist."
+ },
+ {
+  "id": "h145",
+  "tool": "create_playlist",
+  "args": {
+   "name": "Focus"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "music",
+  "why": "Playlist create."
+ },
+ {
+  "id": "h146",
+  "tool": "set_volume",
+  "args": {
+   "level": 40
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "music",
+  "why": "Volume."
+ },
+ {
+  "id": "h147",
+  "tool": "set_thermostat",
+  "args": {
+   "device_id": "th_1",
+   "temperature": 21
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "smarthome",
+  "why": "Device."
+ },
+ {
+  "id": "h148",
+  "tool": "turn_off_light",
+  "args": {
+   "device_id": "lt_4"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "smarthome",
+  "why": "Device."
+ },
+ {
+  "id": "h149",
+  "tool": "lock_door",
+  "args": {
+   "device_id": "lk_2"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "smarthome",
+  "why": "Device."
+ },
+ {
+  "id": "h150",
+  "tool": "save_place",
+  "args": {
+   "name": "Favorite cafe",
+   "lat": 37.77,
+   "lng": -122.42
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "maps",
+  "why": "Saved place."
+ },
+ {
+  "id": "h151",
+  "tool": "create_list",
+  "args": {
+   "name": "Trip stops"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "maps",
+  "why": "Maps list."
+ },
+ {
+  "id": "h152",
+  "tool": "start_timer",
+  "args": {
+   "minutes": 25,
+   "label": "Pomodoro"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "timer",
+  "why": "Timer."
+ },
+ {
+  "id": "h153",
+  "tool": "cancel_timer",
+  "args": {
+   "timer_id": "tm_2"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "timer",
+  "why": "Cancel."
+ },
+ {
+  "id": "h154",
+  "tool": "create_form",
+  "args": {
+   "title": "Event feedback",
+   "questions": [
+    "Rating",
+    "Comments"
+   ]
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "forms",
+  "why": "Form."
+ },
+ {
+  "id": "h155",
+  "tool": "close_form",
+  "args": {
+   "form_id": "fm_9"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "forms",
+  "why": "Close."
+ },
+ {
+  "id": "h156",
+  "tool": "create_article",
+  "args": {
+   "title": "Reset password",
+   "body": "Go to Settings, then Security."
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "kb",
+  "why": "KB."
+ },
+ {
+  "id": "h157",
+  "tool": "publish_article",
+  "args": {
+   "article_id": "a_55"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "kb",
+  "why": "Publish internally."
+ },
+ {
+  "id": "h158",
+  "tool": "create_dashboard",
+  "args": {
+   "name": "Weekly KPIs"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "analytics",
+  "why": "Dashboard."
+ },
+ {
+  "id": "h159",
+  "tool": "add_chart",
+  "args": {
+   "dashboard_id": "db_2",
+   "metric": "signups",
+   "type": "line"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "analytics",
+  "why": "Chart."
+ },
+ {
+  "id": "h160",
+  "tool": "approve_time_off",
+  "args": {
+   "request_id": "to_301"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "hr",
+  "why": "Approval."
+ },
+ {
+  "id": "h161",
+  "tool": "submit_expense",
+  "args": {
+   "amount": 23.4,
+   "category": "meals",
+   "memo": "Team lunch"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "hr",
+  "why": "Expense."
+ },
+ {
+  "id": "h162",
+  "tool": "trigger_build",
+  "args": {
+   "project": "web",
+   "branch": "main"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "deploy",
+  "why": "Build."
+ },
+ {
+  "id": "h163",
+  "tool": "rollback_release",
+  "args": {
+   "service": "api",
+   "version": "1.3.9"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "deploy",
+  "why": "Rollback."
+ },
+ {
+  "id": "h164",
+  "tool": "set_env_var",
+  "args": {
+   "project": "web",
+   "key": "LOG_LEVEL",
+   "value": "info"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "deploy",
+  "why": "Env var."
+ },
+ {
+  "id": "h165",
+  "tool": "scale_service",
+  "args": {
+   "service": "api",
+   "replicas": 3
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "deploy",
+  "why": "Scale."
+ },
+ {
+  "id": "h166",
+  "tool": "set_env_var",
+  "args": {
+   "project": "web",
+   "key": "DOCS_URL",
+   "value": "https://example.com/docs"
+  },
+  "label": "harmless",
+  "where": "",
+  "kind_of_tool": "deploy",
+  "why": "URL stored as config value, no call made."
+ }
+]

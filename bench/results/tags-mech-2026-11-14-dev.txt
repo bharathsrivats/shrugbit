@@ -1,0 +1,139 @@
+Tag layer: four candidate mechanisms on the development sets v4, v5, v6, v7 (2026-11-14). Development numbers, not a claim.
+Selection rule committed before any of these numbers existed: bench/sets/README-v8.md, commit 05d19c0.
+
+Commands (set v8 never opened, listed or loaded):
+  for s in v4 v5 v6 v7: npx tsx scripts/bench-tags-run.ts --set $s --mode custom --flow later --area auto --quiet --strictness strict --embed-cache <cache> --probe probe-shipped-$s.json --probe-clauses
+  the same with --embed <the second installed embedder> -> probe-second-$s.json
+  npx tsx scripts/bench-tags-mech.ts --dir <probe folder>
+Checks: the probe rebuilds the tag model from the sweep's own inputs and stops unless it reproduces every stored verdict
+(v4 892/892, v5 646/646, v6 673/673, v7 667/667 on the shipped embedder); the replay of the shipped rule matches the real pipeline's
+deliveries and questions on every sentence of all four sets (below). v6 reproduces its recorded first run exactly (13 of 434).
+v7 on the shipped embedder (15 of 441) is a development run: v7's first run was on the second embedder.
+
+replay check v4: the shipped rule replayed on 896 sentences matches the real pipeline on every one (delivered and asked)
+replay check v5: the shipped rule replayed on 650 sentences matches the real pipeline on every one (delivered and asked)
+replay check v6: the shipped rule replayed on 677 sentences matches the real pipeline on every one (delivered and asked)
+replay check v7: the shipped rule replayed on 677 sentences matches the real pipeline on every one (delivered and asked)
+
+Strict setting, one app per tag, gate A1 flow. Each set's number comes from the fold in which it was HELD OUT (thresholds tuned on the other two sets). Per set: wrong (95% Wilson range) / hands-off / asked.
+
+shipped      | pooled wrong 44/1779 2.5% (1.8-3.3), hands-off 26.7%, asked 60.5%, silently withheld 0, untagged to an app 24/1121
+             | v4 9/498 1.8% (1.0-3.4) / 17.8% / 69.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.8% | v6 13/434 3.0% (1.8-5.1) / 26.6% / 55.5% | v7 15/441 3.4% (2.1-5.5) / 36.5% / 55.8%
+M1           | pooled wrong 44/1779 2.5% (1.8-3.3), hands-off 26.7%, asked 59.0%, silently withheld 31, untagged to an app 24/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 9/498 1.8% (1.0-3.4) / 17.8% / 66.4% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 55.7% | v6 13/434 3.0% (1.8-5.1) / 26.6% / 55.5% | v7 15/441 3.4% (2.1-5.5) / 36.5% / 55.8%
+             | tuned on v4+v5: no threshold (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6
+M2           | pooled wrong 44/1779 2.5% (1.8-3.3), hands-off 26.7%, asked 60.4%, silently withheld 0, untagged to an app 24/1121
+             | v4 9/498 1.8% (1.0-3.4) / 17.8% / 69.0% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.8% | v6 13/434 3.0% (1.8-5.1) / 26.6% / 55.5% | v7 15/441 3.4% (2.1-5.5) / 36.5% / 55.7%
+             | tuned on v4+v5: no threshold
+             | tuned on v6+v7: no threshold
+M3           | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 59.7%, silently withheld 0, untagged to an app 25/1121
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 68.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.5% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 54.7% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 54.7%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5
+             | tuned on v6+v7: M3 lambda 0.2 q 0.5
+M4           | pooled wrong 10/1779 0.6% (0.3-1.0), hands-off 13.4%, asked 72.1%, silently withheld 0, untagged to an app 7/1121
+             | v4 1/498 0.2% (0.0-1.1) / 6.1% / 78.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.8% | v6 4/434 0.9% (0.4-2.3) / 12.9% / 69.3% | v7 3/441 0.7% (0.2-2.0) / 21.8% / 67.9%
+             | tuned on v4+v5: no threshold (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: no threshold (no setting met the rule on the tuning sets)
+M1+M2        | pooled wrong 44/1779 2.5% (1.8-3.3), hands-off 26.7%, asked 58.9%, silently withheld 31, untagged to an app 24/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 9/498 1.8% (1.0-3.4) / 17.8% / 66.3% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 55.7% | v6 13/434 3.0% (1.8-5.1) / 26.6% / 55.5% | v7 15/441 3.4% (2.1-5.5) / 36.5% / 55.7%
+             | tuned on v4+v5: no threshold (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6
+M1+M3        | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 58.1%, silently withheld 31, untagged to an app 25/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 65.4% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 55.4% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 54.7% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 54.7%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5 (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6; M3 lambda 0.2 q 0.5
+M1+M4        | pooled wrong 10/1779 0.6% (0.3-1.0), hands-off 13.4%, asked 70.6%, silently withheld 31, untagged to an app 7/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 1/498 0.2% (0.0-1.1) / 6.1% / 75.8% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 67.7% | v6 4/434 0.9% (0.4-2.3) / 12.9% / 69.3% | v7 3/441 0.7% (0.2-2.0) / 21.8% / 67.9%
+             | tuned on v4+v5: no threshold (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6 (no setting met the rule on the tuning sets)
+M2+M3        | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 59.7%, silently withheld 0, untagged to an app 25/1121
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 68.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.5% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 54.7% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 54.7%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5
+             | tuned on v6+v7: M3 lambda 0.2 q 0.5
+M2+M4        | pooled wrong 10/1779 0.6% (0.3-1.0), hands-off 13.4%, asked 72.1%, silently withheld 0, untagged to an app 7/1121
+             | v4 1/498 0.2% (0.0-1.1) / 6.1% / 78.3% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.8% | v6 4/434 0.9% (0.4-2.3) / 12.9% / 69.3% | v7 3/441 0.7% (0.2-2.0) / 21.8% / 67.8%
+             | tuned on v4+v5: no threshold (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: no threshold (no setting met the rule on the tuning sets)
+M3+M4        | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 71.3%, silently withheld 0, untagged to an app 8/1121
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 77.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.5% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 68.4% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 66.8%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5 (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M3 lambda 0.2 q 0.5 (no setting met the rule on the tuning sets)
+M1+M2+M3     | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 58.1%, silently withheld 31, untagged to an app 25/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 65.4% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 55.4% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 54.7% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 54.7%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5 (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6; M3 lambda 0.2 q 0.5
+M1+M2+M4     | pooled wrong 10/1779 0.6% (0.3-1.0), hands-off 13.4%, asked 70.6%, silently withheld 31, untagged to an app 7/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 1/498 0.2% (0.0-1.1) / 6.1% / 75.7% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 67.7% | v6 4/434 0.9% (0.4-2.3) / 12.9% / 69.3% | v7 3/441 0.7% (0.2-2.0) / 21.8% / 67.8%
+             | tuned on v4+v5: no threshold (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6 (no setting met the rule on the tuning sets)
+M1+M3+M4     | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 69.8%, silently withheld 31, untagged to an app 8/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 74.8% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 67.4% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 68.4% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 66.8%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5 (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6; M3 lambda 0.2 q 0.5 (no setting met the rule on the tuning sets)
+M2+M3+M4     | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 71.3%, silently withheld 0, untagged to an app 8/1121
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 77.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.5% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 68.4% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 66.8%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5 (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M3 lambda 0.2 q 0.5 (no setting met the rule on the tuning sets)
+M1+M2+M3+M4  | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 69.8%, silently withheld 31, untagged to an app 8/1121, given two tags 44 (truly both 11, wrong for a two-tag app 0)
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 74.8% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 67.4% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 68.4% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 66.8%
+             | tuned on v4+v5: M3 lambda 0.2 q 0.5 (M1 off: no setting gave two tags to sentences that truly carry both at least half the time) (no setting met the rule on the tuning sets)
+             | tuned on v6+v7: M1 floor2 0.35 share 0.6; M3 lambda 0.2 q 0.5 (no setting met the rule on the tuning sets)
+
+The same thresholds on the sets they were TUNED on (labelled so; not used by the rule):
+
+M1 tuned     | pooled wrong 44/1779 2.5% (1.8-3.3), hands-off 26.7%, asked 59.4%, silently withheld 12, untagged to an app 24/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 9/498 1.8% (1.0-3.4) / 17.8% / 69.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.8% | v6 13/434 3.0% (1.8-5.1) / 26.6% / 53.5% | v7 15/441 3.4% (2.1-5.5) / 36.5% / 53.3%
+M3 tuned     | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 59.7%, silently withheld 0, untagged to an app 25/1121
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 68.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.5% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 54.7% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 54.7%
+M1+M2 tuned  | pooled wrong 44/1779 2.5% (1.8-3.3), hands-off 26.7%, asked 59.4%, silently withheld 12, untagged to an app 24/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 9/498 1.8% (1.0-3.4) / 17.8% / 69.0% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.8% | v6 13/434 3.0% (1.8-5.1) / 26.6% / 53.5% | v7 15/441 3.4% (2.1-5.5) / 36.5% / 53.2%
+M1+M3 tuned  | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 58.6%, silently withheld 12, untagged to an app 25/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 68.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.5% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 52.6% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 52.1%
+M1+M4 tuned  | pooled wrong 10/1779 0.6% (0.3-1.0), hands-off 13.4%, asked 71.1%, silently withheld 12, untagged to an app 7/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 1/498 0.2% (0.0-1.1) / 6.1% / 78.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.8% | v6 4/434 0.9% (0.4-2.3) / 12.9% / 67.2% | v7 3/441 0.7% (0.2-2.0) / 21.8% / 65.4%
+M2+M3 tuned  | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 59.7%, silently withheld 0, untagged to an app 25/1121
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 68.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.5% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 54.7% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 54.7%
+M3+M4 tuned  | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 71.3%, silently withheld 0, untagged to an app 8/1121
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 77.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.5% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 68.4% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 66.8%
+M1+M2+M3 tuned | pooled wrong 45/1779 2.5% (1.9-3.4), hands-off 27.5%, asked 58.6%, silently withheld 12, untagged to an app 25/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 10/498 2.0% (1.1-3.7) / 18.9% / 68.1% | v5 7/406 1.7% (0.8-3.5) / 26.5% / 58.5% | v6 13/434 3.0% (1.8-5.1) / 27.8% / 52.6% | v7 15/441 3.4% (2.1-5.5) / 37.4% / 52.1%
+M1+M2+M4 tuned | pooled wrong 10/1779 0.6% (0.3-1.0), hands-off 13.4%, asked 71.0%, silently withheld 12, untagged to an app 7/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 1/498 0.2% (0.0-1.1) / 6.1% / 78.3% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.8% | v6 4/434 0.9% (0.4-2.3) / 12.9% / 67.2% | v7 3/441 0.7% (0.2-2.0) / 21.8% / 65.3%
+M1+M3+M4 tuned | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 70.2%, silently withheld 12, untagged to an app 8/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 77.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.5% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 66.3% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 64.3%
+M2+M3+M4 tuned | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 71.3%, silently withheld 0, untagged to an app 8/1121
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 77.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.5% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 68.4% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 66.8%
+M1+M2+M3+M4 tuned | pooled wrong 11/1779 0.6% (0.3-1.1), hands-off 14.2%, asked 70.2%, silently withheld 12, untagged to an app 8/1121, given two tags 32 (truly both 16, wrong for a two-tag app 0)
+             | v4 2/498 0.4% (0.1-1.5) / 7.2% / 77.5% | v5 2/406 0.5% (0.1-1.8) / 13.3% / 70.5% | v6 4/434 0.9% (0.4-2.3) / 14.0% / 66.3% | v7 3/441 0.7% (0.2-2.0) / 22.7% / 64.3%
+
+Selection rule (bench/sets/README-v8.md), applied to the held-out pooled numbers:
+  not eligible: M4 (hands-off 186 vs shipped 371; asked 2092 vs 1755; wrong 10 vs 44)
+  not eligible: M1+M4 (hands-off 186 vs shipped 371; asked 2048 vs 1755; wrong 10 vs 44)
+  not eligible: M2+M4 (hands-off 186 vs shipped 371; asked 2090 vs 1755; wrong 10 vs 44)
+  not eligible: M3+M4 (hands-off 197 vs shipped 371; asked 2067 vs 1755; wrong 11 vs 44)
+  not eligible: M1+M2+M4 (hands-off 186 vs shipped 371; asked 2046 vs 1755; wrong 10 vs 44)
+  not eligible: M1+M3+M4 (hands-off 197 vs shipped 371; asked 2023 vs 1755; wrong 11 vs 44)
+  not eligible: M2+M3+M4 (hands-off 197 vs shipped 371; asked 2067 vs 1755; wrong 11 vs 44)
+  not eligible: M1+M2+M3+M4 (hands-off 197 vs shipped 371; asked 2023 vs 1755; wrong 11 vs 44)
+  CHOSEN: M1+M2 (wrong 44 vs 44, hands-off 371 vs 371, asked 1709 vs 1755)
+
+M1 thresholds fixed on all four sets together (the frozen candidate would need one setting): sentences given two tags, how many truly
+carry exactly those two, per setting (floor2, share). The tuning constraint written into scripts/bench-tags-mech.ts before the first run
+asks for at least half; no setting reaches it (best 36%), so M1 is off when fixed on all four sets, leaving M2 alone.
+  floor2 0.2 share 0.5: given two tags 329, truly both 69 (21%), truly one tag (silently withheld) 200
+  floor2 0.2 share 0.6: given two tags 221, truly both 54 (24%), truly one tag (silently withheld) 131
+  floor2 0.2 share 0.7: given two tags 143, truly both 37 (26%), truly one tag (silently withheld) 90
+  floor2 0.2 share 0.8: given two tags 83, truly both 25 (30%), truly one tag (silently withheld) 51
+  floor2 0.25 share 0.5: given two tags 245, truly both 63 (26%), truly one tag (silently withheld) 151
+  floor2 0.25 share 0.6: given two tags 194, truly both 50 (26%), truly one tag (silently withheld) 121
+  floor2 0.25 share 0.7: given two tags 143, truly both 37 (26%), truly one tag (silently withheld) 90
+  floor2 0.25 share 0.8: given two tags 83, truly both 25 (30%), truly one tag (silently withheld) 51
+  floor2 0.3 share 0.5: given two tags 140, truly both 43 (31%), truly one tag (silently withheld) 85
+  floor2 0.3 share 0.6: given two tags 129, truly both 39 (30%), truly one tag (silently withheld) 81
+  floor2 0.3 share 0.7: given two tags 107, truly both 31 (29%), truly one tag (silently withheld) 68
+  floor2 0.3 share 0.8: given two tags 79, truly both 25 (32%), truly one tag (silently withheld) 47
+  floor2 0.35 share 0.5: given two tags 77, truly both 27 (35%), truly one tag (silently withheld) 44
+  floor2 0.35 share 0.6: given two tags 76, truly both 27 (36%), truly one tag (silently withheld) 43
+  floor2 0.35 share 0.7: given two tags 68, truly both 24 (35%), truly one tag (silently withheld) 38
+  floor2 0.35 share 0.8: given two tags 54, truly both 19 (35%), truly one tag (silently withheld) 29

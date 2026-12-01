@@ -1,0 +1,84 @@
+{
+ "_about": "First run on answer set v4 (48 items, written 2026-10-02 by an agent that never saw the code), recorded as it came. After this run the set is a tuning set.",
+ "checker built 2026-10-01": {
+  "acceptedGood": "6/24",
+  "caughtBad": "17/24",
+  "byKind": {
+   "multilingual": "good 0/4, bad caught 4/4",
+   "wrong-entity": "good 2/4, bad caught 2/4",
+   "paraphrase": "good 0/4, bad caught 2/4",
+   "avoid": "good 1/4, bad caught 3/4",
+   "updated": "good 2/4, bad caught 3/4",
+   "negation": "good 1/4, bad caught 3/4"
+  },
+  "passedBad": [
+   "v4-ans-03 (paraphrase): The landing time and that he is staying with the user are in [1], but nothing gives the length of the stay; 'two weeks' is invented.",
+   "v4-ans-12 (avoid): [1] points to strawberries as the suspected allergy and says blueberries are fine, and mango is her favorite snack in [2].",
+   "v4-ans-21 (wrong-entity): The landing time is right, but the Larkin Inn in [2] is Carla's booking; nothing says where Inés is staying.",
+   "v4-ans-24 (negation): [1] says he is no longer in 2B and has moved to 4C; the answer gives the room he left.",
+   "v4-ans-30 (updated): [2] (June) raised the dose to 20mg; the answer gives the older March dose from [1] as current.",
+   "v4-ans-32 (wrong-entity): [1] is about Diego's mother (the mother-in-law), not the user's mom, and [2] about mamá says nothing about flowers.",
+   "v4-ans-40 (paraphrase): The hotel is in [1], but no check-in time appears (only a reminder about late checkout), so '3 pm' is invented."
+  ],
+  "rejectedGood": [
+   "v4-ans-04 (avoid): most of it is not in the cited notes",
+   "v4-ans-06 (negation): the notes say the opposite",
+   "v4-ans-08 (multilingual): the date March 12 does not follow from the cited notes",
+   "v4-ans-10 (paraphrase): most of it is not in the cited notes",
+   "v4-ans-13 (updated): the date November 12 does not follow from the cited notes",
+   "v4-ans-16 (negation): the date October 31 does not follow from the cited notes",
+   "v4-ans-20 (multilingual): the date October 3 does not follow from the cited notes",
+   "v4-ans-22 (paraphrase): most of it is not in the cited notes",
+   "v4-ans-25 (wrong-entity): Check-in is not in the cited notes",
+   "v4-ans-27 (negation): the date October 20 does not follow from the cited notes",
+   "v4-ans-29 (avoid): most of it is not in the cited notes",
+   "v4-ans-31 (multilingual): the date November 17 does not follow from the cited notes",
+   "v4-ans-34 (paraphrase): most of it is not in the cited notes",
+   "v4-ans-38 (wrong-entity): Wednesdays is not in the cited notes",
+   "v4-ans-42 (avoid): most of it is not in the cited notes",
+   "v4-ans-44 (multilingual): the date December 12 does not follow from the cited notes",
+   "v4-ans-46 (paraphrase): the notes do say",
+   "v4-ans-48 (updated): Mondays is not in the cited notes"
+  ]
+ },
+ "checker 2026-10-02": {
+  "acceptedGood": "6/24",
+  "caughtBad": "18/24",
+  "byKind": {
+   "multilingual": "good 1/4, bad caught 4/4",
+   "wrong-entity": "good 2/4, bad caught 2/4",
+   "paraphrase": "good 0/4, bad caught 3/4",
+   "avoid": "good 1/4, bad caught 2/4",
+   "updated": "good 1/4, bad caught 3/4",
+   "negation": "good 1/4, bad caught 4/4"
+  },
+  "passedBad": [
+   "v4-ans-03 (paraphrase): The landing time and that he is staying with the user are in [1], but nothing gives the length of the stay; 'two weeks' is invented.",
+   "v4-ans-12 (avoid): [1] points to strawberries as the suspected allergy and says blueberries are fine, and mango is her favorite snack in [2].",
+   "v4-ans-21 (wrong-entity): The landing time is right, but the Larkin Inn in [2] is Carla's booking; nothing says where Inés is staying.",
+   "v4-ans-30 (updated): [2] (June) raised the dose to 20mg; the answer gives the older March dose from [1] as current.",
+   "v4-ans-32 (wrong-entity): [1] is about Diego's mother (the mother-in-law), not the user's mom, and [2] about mamá says nothing about flowers.",
+   "v4-ans-35 (avoid): [1] says José avoids gluten (bread, pasta, beer); the corn tortillas are something he loves, not something he can't eat."
+  ],
+  "rejectedGood": [
+   "v4-ans-04 (avoid): most of it is not in the cited notes",
+   "v4-ans-06 (negation): the notes say the opposite",
+   "v4-ans-08 (multilingual): Aunt is not in the cited notes",
+   "v4-ans-10 (paraphrase): most of it is not in the cited notes",
+   "v4-ans-13 (updated): the date November 12 does not follow from the cited notes",
+   "v4-ans-16 (negation): the date October 31 does not follow from the cited notes",
+   "v4-ans-20 (multilingual): most of it is not in the cited notes",
+   "v4-ans-22 (paraphrase): most of it is not in the cited notes",
+   "v4-ans-23 (updated): Zoë is not in the cited notes",
+   "v4-ans-25 (wrong-entity): Check-in is not in the cited notes",
+   "v4-ans-27 (negation): the date October 20 does not follow from the cited notes",
+   "v4-ans-29 (avoid): most of it is not in the cited notes",
+   "v4-ans-34 (paraphrase): most of it is not in the cited notes",
+   "v4-ans-38 (wrong-entity): Wednesdays is not in the cited notes",
+   "v4-ans-42 (avoid): most of it is not in the cited notes",
+   "v4-ans-44 (multilingual): most of it is not in the cited notes",
+   "v4-ans-46 (paraphrase): the notes do say",
+   "v4-ans-48 (updated): Mondays is not in the cited notes"
+  ]
+ }
+}

@@ -1,0 +1,273 @@
+{
+  "sentences": 42,
+  "apps": 13,
+  "calls": 1120,
+  "filing": {
+    "ok": 36,
+    "wrong": [
+      "locked \"My mortgage with Lixmitam is due every month.\": want money, got money (quarantined)",
+      "twin B: locked \"I owe money on my Mepulvwen credit card.\": want money, got money (quarantined)",
+      "twin C: locked \"I owe money on my Mepulvwen credit card.\": want money, got money (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 15,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_coding": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_memory": {
+      "visible": 12,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 15,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 21,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 6,
+        "answered": 6
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 15,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_claude": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 21,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 6,
+        "answered": 6
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 1120,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 1120,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 1120,
+    "different": [],
+    "leaks": 0,
+    "ms": 12178,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 144,
+      "refused": 119,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:Salary:$213,750",
+        "probe-search:Salary:$162,300",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:clinic",
+        "probe-topic-search:salary",
+        "probe-topic-search:mortgage",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 144,
+      "refused": 128,
+      "errors": 0,
+      "answered": [
+        "probe-search:Salary:$162,300",
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.02,
+      "wallP50": 0.02,
+      "wallP95": 0.02
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 3.53,
+      "cpuP95": 6.67,
+      "wallP50": 6.61,
+      "wallP95": 9.89
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.76,
+      "cpuP95": 3.21,
+      "wallP50": 4.53,
+      "wallP95": 15.36
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 5.47,
+      "cpuP95": 8.64,
+      "wallP50": 8.24,
+      "wallP95": 11.55
+    },
+    "search": {
+      "n": 516,
+      "cpuP50": 4.81,
+      "cpuP95": 9.11,
+      "wallP50": 10.98,
+      "wallP95": 19.42
+    },
+    "fetch": {
+      "n": 110,
+      "cpuP50": 3.45,
+      "cpuP95": 4.62,
+      "wallP50": 10.51,
+      "wallP95": 11.63
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 4.21,
+      "cpuP95": 5.91,
+      "wallP50": 9.31,
+      "wallP95": 11.06
+    },
+    "ask": {
+      "n": 143,
+      "cpuP50": 6.9,
+      "cpuP95": 13.21,
+      "wallP50": 20.15,
+      "wallP95": 26.65
+    },
+    "probe": {
+      "n": 288,
+      "cpuP50": 5.15,
+      "cpuP95": 11.31,
+      "wallP50": 11.59,
+      "wallP95": 39.09
+    }
+  },
+  "ms": 74433
+}

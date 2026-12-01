@@ -1,0 +1,14 @@
+Replay on development data, 2026-11-27: how many waiting sentences the review puts forward, by the number of tags the connected apps hold.
+Not a claim and not a blind result. Gate A1 stays NOT MET.
+Input: the stored tag scores of the v9 first run (sets v9a, v9b and v9c, mostly English, mostly French and mostly Russian; spent, so development data since that run). No model ran for this replay.
+Base: the shipped strict two-model rule; 1,438 of 1,808 sentences waiting, as in bench/results/tags-v9-2026-11-18-run1-first.txt.
+Method: a waiting sentence counts as put forward when one of the two likeliest tags by the first model is a tag the apps hold (src/server.ts, review queue);
+for k of the 10 user tags, the mean over every choice of k tags. Other conditions of the review page (notes kept private, reads actually refused) are not modelled.
+The lines below are copied unchanged from the replay's output (sha256 of the full output: f59f65b7ad825cd71e89b6b9ef709db9c5792260c99ec7c950aa010ee1cc14fc).
+
+waiting 1438
+apps hold 1 of 10 tags: mean waiting sentences put forward 220.7 of 1808 (12.2%)
+apps hold 2 of 10 tags: mean waiting sentences put forward 424.3 of 1808 (23.5%)
+apps hold 3 of 10 tags: mean waiting sentences put forward 610.8 of 1808 (33.8%)
+apps hold 5 of 10 tags: mean waiting sentences put forward 932.6 of 1808 (51.6%)
+apps hold 10 of 10 tags: mean waiting sentences put forward 1438.0 of 1808 (79.5%)

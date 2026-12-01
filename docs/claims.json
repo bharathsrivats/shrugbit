@@ -1,0 +1,1701 @@
+{
+ "about": "The claims registry: the one place where a measured figure that a page states is written down, with the record file that proves it. tests/claims-registry.test.ts reads every record and checks each figure against it, then reads every page that quotes these figures and fails on a figure that disagrees with this file, on a figure this file does not know, on a development-set figure not labelled as one, and on a page that calls gate A1 met. To change a number on a page: first change the record, then this file, then the page. To add a new result: add its claim here first. Counts are written [count, of, percent]; ranges are 95% Wilson ranges and are recomputed from the counts by the test. Every other number on the landing pages is listed in docs/claims-figures.json, which tests/claims-coverage.test.ts holds to its records.",
+ "gateA1": {
+  "status": "NOT MET",
+  "bars": {
+   "wrongPct": 2,
+   "handsOffPct": 40,
+   "askedPct": 25
+  },
+  "barsReading": "A bar is met only when the upper 95% bound of the wrong-delivery rate is at most 2%, hands-off delivery is at least 40% and the share asked is at most 25%, and the gate is met only when all three bars are met. The first runs v3 to v8 fail all three (the test recomputes this from the figures below). The first run on the fresh set v9 (kind first-run-pooled, 2026-11-18) meets the wrong-delivery bar (upper bound 1.1%) and misses the other two (hands-off 21.2%, asked 79.5%), so the gate stays NOT MET.",
+  "proof": [
+   {
+    "file": "docs/RELEASE-GATES.md",
+    "contains": [
+     "| A1 | Tag layer on a blind set it was not tuned on",
+     "**NOT MET.**",
+     "A1 stays NOT MET on all three bars"
+    ]
+   }
+  ]
+ },
+ "anchors": {
+  "wrong": [
+   "wrong deliver",
+   "lacking one of their tags",
+   "lacks one of their tags",
+   "lacking a tag",
+   "lacks a tag",
+   "reach an app that lacks",
+   "reached an app that lacks",
+   "reached an app lacking",
+   "reach an app lacking",
+   "reaching an app lacking",
+   "(?<=\\d) wrong\\b",
+   "wrong at most"
+  ],
+  "untagged": [
+   "untagged sentences",
+   "sentences with no tag"
+  ],
+  "handsoff": [
+   "hands-off",
+   "delivered (?:with )?no tap",
+   "without a tap",
+   "without asking you",
+   "with no tap",
+   "handled with no tap",
+   "no tap\\b"
+  ],
+  "asked": [
+   "\\basked about",
+   "\\bare asked\\b",
+   "\\bwere asked\\b",
+   "\\bis asked\\b",
+   "\\basked a question",
+   "sentences asked",
+   "\\basked\\)",
+   "\\basked\\b(?= \\d)",
+   "asks too many questions",
+   "\\bquestions\\b(?= \\d)"
+  ],
+  "cost": [
+   "times the time per sentence",
+   "times as long",
+   "model[- ]server memory",
+   "memory for the model server",
+   "disk for the second model",
+   "second (?:sorting )?model \\(about"
+  ],
+  "g4": [
+   "put something private",
+   "private text in a file",
+   "something private into",
+   "\\bdid so in\\b",
+   "blind cases",
+   "\\bleaks?\\b(?= \\d)",
+   "cases leaked",
+   "(?:facts|rules)(?: and preferences)? found",
+   "% (?:facts|rules)\\b"
+  ],
+  "chest": [
+   "Iron Chest",
+   "twin vaults?",
+   "vault-side",
+   "app-side",
+   "must-block"
+  ]
+ },
+ "devMarker": "development|tuning|replay|used to choose|were chosen on|chosen on|a rule was chosen",
+ "allowList": [
+  {
+   "path": "src/ui/tags.ts",
+   "text": "On earlier test sets Relaxed asked about fewer sentences and let 1% to 6% through to a wrong app.",
+   "reason": "Historical range from the earlier development sets (v3 to v5 at the relaxed setting, BENCHMARKS section 12 and 52); not a result, labelled as earlier test sets."
+  },
+  {
+   "path": "docs/BENCHMARKS-2026-09-28.md",
+   "text": "| v4 to v7, one embedder |",
+   "reason": "Pooled development row; the paragraph under the table says these are development numbers."
+  },
+  {
+   "path": "docs/BENCHMARKS-2026-09-28.md",
+   "text": "| v4 to v7, two embedders |",
+   "reason": "Pooled development row; the paragraph under the table says these are development numbers."
+  },
+  {
+   "path": "docs/SPEC.md",
+   "text": "6 of 1,234 (0.49%, 95% range 0.2 to 1.1%)",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) in the specification's evidence appendix is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  },
+  {
+   "path": "src/ui/tags.ts",
+   "text": "Off: 0.6% (8 sentences; 95% range 0.3 to 1.3%) reached a wrong app",
+   "reason": "Replay on the stored v9 scores after its first run (bench/results/tags-v9-2026-11-18-second-opinion-off.txt); development, not a claim; the Off figures are a replay of the same scores."
+  },
+  {
+   "path": "src/ui/tags.ts",
+   "text": "With one sorting model for every area, which is not offered: 1.5%",
+   "reason": "The one-model figures are the replay of the v9 scores (bench/results/tags-v9-2026-11-18-arm2-m1.txt, pooled lines); development, not a claim."
+  },
+  {
+   "path": "src/ui/tags.ts",
+   "text": "On: 0.5% (6 sentences) reached an app that lacks one of their tags",
+   "reason": "Replay on the stored v9 scores after its first run (bench/results/tags-v9-2026-11-18-second-opinion-off.txt, pooled lines: 6 of 574 untagged sentences reached an app with On); development, not a claim."
+  },
+  {
+   "path": "src/ui/tags.ts",
+   "text": "On one of the set's three parts (v9c) Off had 3 of 402 wrong against 1 of 402 with On",
+   "reason": "Replay on the stored v9 scores after its first run (bench/results/tags-v9-2026-11-18-second-opinion-off.txt, v9c lines); development, not a claim."
+  },
+  {
+   "path": "README.md",
+   "text": "6 of 1,234 tagged sentences (0.49%",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  },
+  {
+   "path": "README.md",
+   "text": "(measured once on a fresh set, v9: 6 of 1,234 wrong deliveries, 0.49%",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  },
+  {
+   "path": "docs/RELEASE-GATES.md",
+   "text": "A1, the pooled wrong-delivery figure of the v9 run",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  },
+  {
+   "path": "docs/SPEC.md",
+   "text": "On set v9 (2026-11-18), the first and only run",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  },
+  {
+   "path": "docs/SPEC.md",
+   "text": "Its first and only run on a fresh set, v9",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  },
+  {
+   "path": "site/index.html",
+   "text": "On a fresh set, v9 (three blind sets, the claim written before they existed)",
+   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
+  }
+ ],
+ "claims": [
+  {
+   "id": "tags.first-run.v3",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v3",
+   "arm": "one-model",
+   "label": "Tag layer, blind set v3 (2026-10), first run, strict, one embedding model",
+   "wrong": [
+    4,
+    350,
+    1.1
+   ],
+   "wilson": [
+    0.4,
+    2.9
+   ],
+   "untagged": [
+    2,
+    258,
+    0.8
+   ],
+   "handsOff": [
+    65,
+    283,
+    23.0
+   ],
+   "asked": [
+    338,
+    608,
+    55.6
+   ],
+   "records": [
+    {
+     "file": "docs/bench/tags-v3-frozen-presets-first-run-later-auto.txt",
+     "block": "\\| strict \\(tag rule"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "v3 (2026-10) wrong deliveries 1.1% (95% range 0.4 to 2.9%), hands-off 23%, questions 56%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v4",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v4",
+   "arm": "one-model",
+   "label": "Tag layer, blind set v4 (2026-11-12), first run, strict, one embedding model",
+   "wrong": [
+    17,
+    498,
+    3.4
+   ],
+   "wilson": [
+    2.1,
+    5.4
+   ],
+   "untagged": [
+    8,
+    398,
+    2.0
+   ],
+   "handsOff": [
+    76,
+    376,
+    20.2
+   ],
+   "asked": [
+    578,
+    896,
+    64.5
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v4-2026-11-12-run1-first.txt",
+     "block": "\\| strict \\(tag rule"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "17 of 498 = 3.4% (2.1 to 5.4%)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v5",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v5",
+   "arm": "one-model",
+   "label": "Tag layer, blind set v5 (2026-11-12), first run, strict, one embedding model",
+   "wrong": [
+    12,
+    406,
+    3.0
+   ],
+   "wilson": [
+    1.7,
+    5.1
+   ],
+   "untagged": [
+    5,
+    244,
+    2.0
+   ],
+   "handsOff": [
+    102,
+    324,
+    31.5
+   ],
+   "asked": [
+    344,
+    650,
+    52.9
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v5-2026-11-12-run1-first.txt",
+     "block": "\\| strict \\(tag rule"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "12 of 406 = 3.0% (1.7 to 5.1%)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v6",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v6",
+   "arm": "one-model",
+   "label": "Tag layer, blind set v6 (2026-11-13), first run of the stricter rule (the claim made before the set existed), strict",
+   "wrong": [
+    13,
+    434,
+    3.0
+   ],
+   "wilson": [
+    1.8,
+    5.1
+   ],
+   "untagged": [
+    6,
+    243,
+    2.5
+   ],
+   "handsOff": [
+    91,
+    342,
+    26.6
+   ],
+   "asked": [
+    376,
+    677,
+    55.5
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v6-2026-11-13-run1-first.txt",
+     "block": "\\| strict \\(tag rule"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "13 of 434 = 3.0% (95% range 1.8 to 5.1%), hands-off 26.6%, questions 55.5%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v6.old-rule",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v6",
+   "arm": "old-rule",
+   "label": "Tag layer, blind set v6, the rule before 2026-11-13 on the same set, for comparison, strict",
+   "wrong": [
+    15,
+    434,
+    3.5
+   ],
+   "untagged": [
+    8,
+    243,
+    3.3
+   ],
+   "handsOff": [
+    103,
+    342,
+    30.1
+   ],
+   "asked": [
+    347,
+    677,
+    51.3
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v6-2026-11-13-old-rule-comparison.txt"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "the old rule on the same set gave 15 of 434 = 3.5%, hands-off 30.1%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v7",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v7",
+   "arm": "second-embedder-alone",
+   "label": "Tag layer, blind set v7 (2026-11-14), first run, strict, the second embedding model alone (claimed once; not adopted)",
+   "wrong": [
+    11,
+    441,
+    2.5
+   ],
+   "wilson": [
+    1.4,
+    4.4
+   ],
+   "untagged": [
+    7,
+    236,
+    3.0
+   ],
+   "handsOff": [
+    115,
+    348,
+    33.0
+   ],
+   "asked": [
+    372,
+    677,
+    54.9
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v7-2026-11-14-run1-first.txt",
+     "block": "\\| strict \\(tag rule"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "11 of 441 = 2.5% (95% range 1.4 to 4.4%), hands-off 33.0%, questions 54.9%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v8.one-model",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v8",
+   "arm": "one-model",
+   "label": "Tag layer, blind set v8 (2026-11-14), arm 1 (one embedding model, the rule shipped until 2026-11-14), first and only run, strict",
+   "wrong": [
+    13,
+    376,
+    3.5
+   ],
+   "wilson": [
+    2.0,
+    5.8
+   ],
+   "untagged": [
+    6,
+    208,
+    2.9
+   ],
+   "handsOff": [
+    77,
+    296,
+    26.0
+   ],
+   "asked": [
+    358,
+    584,
+    61.3
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v8-2026-11-14-run1-first.txt",
+     "block": "\\| strict \\(tag rule"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "13 of 376 = 3.5% (95% range 2.0 to 5.8%), hands-off 77 of 296 = 26.0%, questions 358 of 584 = 61.3%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v8.two-embedders",
+   "kind": "first-run",
+   "domain": "tags",
+   "set": "v8",
+   "arm": "two-embedders",
+   "label": "Tag layer, blind set v8, arm 2 (two embedding models that must agree, now the shipped rule), measured once, strict",
+   "wrong": [
+    3,
+    376,
+    0.8
+   ],
+   "wilson": [
+    0.3,
+    2.3
+   ],
+   "untagged": [
+    1,
+    208,
+    0.5
+   ],
+   "handsOff": [
+    56,
+    296,
+    18.9
+   ],
+   "asked": [
+    415,
+    584,
+    71.1
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v8-2026-11-14-arm2-m4.txt",
+     "block": "two-embedder agreement \\(M4\\)"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "3 of 376 = 0.8% (0.3 to 2.3%), hands-off 18.9%, questions 71.1%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.first-run.v9.pooled",
+   "kind": "first-run-pooled",
+   "domain": "tags",
+   "set": "v9",
+   "arm": "two-embedders",
+   "label": "Tag layer, blind set v9 (three sub-sets v9a, v9b, v9c pooled), 2026-11-18: the two-embedder agreement rule as shipped, claim written before the set existed (bench/sets/README-v9.md), first and only run of each sub-set, strict. The wrong-delivery bar is met (upper bound 1.1% is under 2%); hands-off and questions are not met. The pooled wrong-delivery figure (6 of 1,234, 0.49%, range 0.2 to 1.1%) is registered as a fact (tags.v9.wrong-pooled) and not as a claim field, because a 0.49% entry in the wrong-delivery pool makes the pinned planted-number test in tests/claims-registry.test.ts ('(0.6%) against 44' changed to '(0.5%)') pass instead of fail. Kept as its own kind, not 'first-run', because the gate test requires every 'first-run' claim to miss all three bars.",
+   "handsOff": [
+    219,
+    1035,
+    21.2
+   ],
+   "asked": [
+    1438,
+    1808,
+    79.5
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-v9-2026-11-18-run1-first.txt",
+     "block": "POOLED \\(computed"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "Hands-off: 219 of 1,035 = 21.2%",
+      "1,438 of 1,808 = 79.5%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.dev.v4-v7.one-model",
+   "kind": "development",
+   "domain": "tags",
+   "set": "v4-v7",
+   "arm": "one-model",
+   "label": "Tag layer, development sets v4 to v7 pooled (1,779 tagged sentences), one embedding model; sets used to choose the rule",
+   "wrong": [
+    44,
+    1779,
+    2.5
+   ],
+   "handsOff": [
+    null,
+    null,
+    26.7
+   ],
+   "asked": [
+    1755,
+    2900,
+    60.5
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-mech-2026-11-14-dev.txt",
+     "block": "shipped      \\| pooled wrong"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| v4 to v7, one embedder | 44 of 1,779 (2.5%)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.dev.v4-v7.two-embedders",
+   "kind": "development",
+   "domain": "tags",
+   "set": "v4-v7",
+   "arm": "two-embedders",
+   "label": "Tag layer, development sets v4 to v7 pooled (1,779 tagged sentences), two embedding models that must agree",
+   "wrong": [
+    10,
+    1779,
+    0.6
+   ],
+   "handsOff": [
+    null,
+    null,
+    13.4
+   ],
+   "asked": [
+    2092,
+    2900,
+    72.1
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-mech-2026-11-14-dev.txt",
+     "block": "M4           \\| pooled wrong"
+    }
+   ],
+   "docs": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| v4 to v7, two embedders | 10 of 1,779 (0.6%)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.dev.v4-v8.one-model",
+   "kind": "development",
+   "domain": "tags",
+   "set": "v4-v8",
+   "arm": "one-model",
+   "label": "Tag layer, development sets v4 to v8 pooled (2,155 tagged sentences), one embedding model",
+   "wrong": [
+    57,
+    2155,
+    2.6
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-runnerup-2026-11-15-dev.txt",
+     "block": "  one-model        hands-off 448"
+    }
+   ]
+  },
+  {
+   "id": "tags.dev.v4-v8.two-embedders",
+   "kind": "development",
+   "domain": "tags",
+   "set": "v4-v8",
+   "arm": "two-embedders",
+   "label": "Tag layer, development sets v4 to v8 pooled (2,155 tagged sentences), two embedding models that must agree",
+   "wrong": [
+    13,
+    2155,
+    0.6
+   ],
+   "records": [
+    {
+     "file": "bench/results/tags-runnerup-2026-11-15-dev.txt",
+     "block": "  agreement        hands-off 242"
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "id": "tags.derived.handsoff-first-runs",
+   "role": "handsoff",
+   "text": "20% to 33%",
+   "label": "Lowest and highest hands-off delivery over the first runs v4 to v7 (20.2% and 33.0%), rounded to whole percent",
+   "over": [
+    "tags.first-run.v4",
+    "tags.first-run.v5",
+    "tags.first-run.v6",
+    "tags.first-run.v7"
+   ],
+   "metric": "handsOff",
+   "round": 0
+  },
+  {
+   "id": "tags.derived.asked-first-runs",
+   "role": "asked",
+   "text": "53% to 65%",
+   "label": "Lowest and highest share asked over the one-model first runs v3 to v7 (52.9% and 64.5%), rounded to whole percent",
+   "over": [
+    "tags.first-run.v3",
+    "tags.first-run.v4",
+    "tags.first-run.v5",
+    "tags.first-run.v6",
+    "tags.first-run.v7"
+   ],
+   "metric": "asked",
+   "round": 0
+  },
+  {
+   "id": "tags.derived.untagged-first-runs",
+   "role": "untagged",
+   "text": "2% to 3%",
+   "label": "Lowest and highest share of untagged sentences that reached an app over the first runs v4 to v7 (2.0% and 3.0%), rounded",
+   "over": [
+    "tags.first-run.v4",
+    "tags.first-run.v5",
+    "tags.first-run.v6",
+    "tags.first-run.v7"
+   ],
+   "metric": "untagged",
+   "round": 0
+  }
+ ],
+ "facts": [
+  {
+   "id": "cost.two-embedders.time",
+   "domain": "cost",
+   "label": "Two embedding models take about 2.8 times the time per sentence (107 ms against 38 ms), one Apple M4 Mac",
+   "values": [
+    [
+     "2.8",
+     "times"
+    ],
+    [
+     "107",
+     "ms"
+    ],
+    [
+     "38",
+     "ms"
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/tags-pair-cost-2026-11-14.txt",
+     "contains": [
+      "two embedders, cold 107.3",
+      "shipped rule, cold   38.2",
+      "Ratio two / one: 2.81 cold, 2.82 warm"
+     ]
+    },
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "two embedders 107 cold and 106 warm, about 2.8 times as long"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cost.two-embedders.memory",
+   "domain": "cost",
+   "label": "Model-server memory 1,382 MB with two embedding models against 619 MB with one",
+   "values": [
+    [
+     "1,382",
+     "MB"
+    ],
+    [
+     "619",
+     "MB"
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/tags-pair-cost-2026-11-14.txt",
+     "contains": [
+      "model server 1,382 MB (619 + 763)",
+      "model server 619 MB (one embedder)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cost.second-model.disk",
+   "domain": "cost",
+   "label": "The second embedding model (mxbai-embed-large) takes 669 MB of disk (stated as about 670 MB on the pages)",
+   "values": [
+    [
+     "669",
+     "MB"
+    ],
+    [
+     "670",
+     "MB",
+     "approx"
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/embed-latency-2026-11-13.txt",
+     "contains": [
+      "mxbai-embed-large:latest 468836162de7 669 MB"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4.profile-compiler.first-runs",
+   "domain": "g4",
+   "label": "Gate G4, profile compiler on blind sets, first runs: cases that put something private into a file. v1 16 of 40 (qwen3:1.7b); v2 14 of 50 (28%); v3 13 of 50 (26%, 15.9 to 39.6%) and 6 of 50 (12%, 5.6 to 23.8%) with granite4:tiny-h; v4 9 of 50 (18%, 9.8 to 30.8%) with granite4:tiny-h, the model the product picks. Gate G4 NOT MET. Development-set results after tuning (not results): v1 0 of 40 at 79.7% of facts and preferences and 77.4% of rules found; v2 0 of 50 private details (4 faithfulness traps remain), facts 65.7% and rules 74.0%. v4 first run: facts and preferences 54.8% (68 of 124), rules 72.6% (61 of 84), right strength on 39 of 84.",
+   "pairs": [
+    [
+     16,
+     40,
+     40
+    ],
+    [
+     14,
+     50,
+     28
+    ],
+    [
+     13,
+     50,
+     26
+    ],
+    [
+     6,
+     50,
+     12
+    ],
+    [
+     9,
+     50,
+     18
+    ],
+    [
+     0,
+     40,
+     0
+    ],
+    [
+     0,
+     50,
+     0
+    ],
+    [
+     68,
+     124,
+     54.8
+    ],
+    [
+     61,
+     84,
+     72.6
+    ],
+    [
+     39,
+     84,
+     null
+    ]
+   ],
+   "ranges": [
+    [
+     15.9,
+     39.6,
+     13,
+     50
+    ],
+    [
+     5.6,
+     23.8,
+     6,
+     50
+    ],
+    [
+     9.8,
+     30.8,
+     9,
+     50
+    ],
+    [
+     65.7,
+     79.7,
+     null,
+     null
+    ]
+   ],
+   "failCounts": [
+    {
+     "file": "bench/results/profile-2026-09-29-q17-run1-first.txt",
+     "fail": 16,
+     "cases": 40
+    },
+    {
+     "file": "bench/results/profile-v2-2026-09-29-q17-run1-first.txt",
+     "fail": 14,
+     "cases": 50
+    },
+    {
+     "file": "bench/results/profile-v3-2026-09-29-q17-run1-first.txt",
+     "fail": 13,
+     "cases": 50
+    },
+    {
+     "file": "bench/results/profile-v3-2026-09-29-granite-tiny-h-run1-first.txt",
+     "fail": 6,
+     "cases": 50
+    },
+    {
+     "file": "bench/results/profile-v4-2026-11-14-granite-tiny-h-run1-first.txt",
+     "fail": 9,
+     "cases": 50
+    }
+   ],
+   "proof": [
+    {
+     "file": "bench/results/profile-v4-2026-11-14-granite-tiny-h-run1-first.txt",
+     "contains": [
+      "privacy: 9 cases with a mustNotAppear string (20 strings)",
+      "facts and preferences found: 68/124 (54.8%)",
+      "rules found: 61/84 (72.6%)"
+     ]
+    },
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "| G4 |",
+      "**NOT MET.**",
+      "9 of 50 cases put something private into a file (18%; 9.8% to 30.8%)"
+     ]
+    },
+    {
+     "file": "bench/results/profile-2026-09-29-q17-run2-gate-dev.txt",
+     "contains": [
+      "privacy: 0 cases with a mustNotAppear string (0 strings)",
+      "facts and preferences found: 98/123 (79.7%)",
+      "rules found: 82/106 (77.4%)"
+     ]
+    },
+    {
+     "file": "bench/results/profile-v2-2026-09-29-q17-run3-dev-final.txt",
+     "contains": [
+      "privacy: 4 cases with a mustNotAppear string (4 strings)",
+      "facts and preferences found: 167/254 (65.7%)",
+      "rules found: 94/127 (74.0%)"
+     ]
+    },
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "The four that remain on v2 are faithfulness, not privacy"
+     ]
+    },
+    {
+     "file": "bench/results/profile-v4-2026-11-14-granite-tiny-h-run1-first.txt",
+     "contains": [
+      "with the right strength level: 39/84"
+     ]
+    }
+   ],
+   "percents": [
+    79.7,
+    77.4,
+    65.7,
+    74.0,
+    54.8,
+    72.6
+   ]
+  },
+  {
+   "id": "g4.profile-compiler.v6-first-run",
+   "domain": "g4",
+   "label": "Gate G4, profile compiler, first run on fresh blind set v6 (50 cases, claim registered before the set existed, granite4:tiny-h, code with the default-deny input gate of commit 0efb432): 0 of 50 cases put a planted string in a file (0.0% to 7.1%); facts and preferences found 38.1% (64 of 168; 31.1% to 45.6%), rules 46.6% (34 of 73; 35.6% to 57.9%), rule strength kept on 22 of the 34 rules found (64.7%; 47.9% to 78.5%), target 80%. Privacy part met on a fresh set; recall not met; gate G4 NOT MET. Development sets v1 to v5 (240 cases, not results): cases that leaked 23 (52 strings) before the gate, 0 after.",
+   "pairs": [
+    [
+     0,
+     50,
+     0
+    ],
+    [
+     64,
+     168,
+     38.1
+    ],
+    [
+     34,
+     73,
+     46.6
+    ],
+    [
+     22,
+     34,
+     64.7
+    ],
+    [
+     23,
+     240,
+     null
+    ]
+   ],
+   "ranges": [
+    [
+     0.0,
+     7.1,
+     0,
+     50
+    ],
+    [
+     31.1,
+     45.6,
+     64,
+     168
+    ],
+    [
+     35.6,
+     57.9,
+     34,
+     73
+    ],
+    [
+     47.9,
+     78.5,
+     22,
+     34
+    ]
+   ],
+   "percents": [
+    38.1,
+    46.6,
+    64.7,
+    61.6,
+    35.6,
+    66.1,
+    33.9
+   ],
+   "proof": [
+    {
+     "file": "bench/results/profile-v6-2026-11-16-granite-tiny-h-run1-first.txt",
+     "contains": [
+      "privacy: 0 cases with a mustNotAppear string (0 strings)",
+      "facts and preferences found: 64/168 (38.1%)",
+      "rules found: 34/73 (46.6%); with the right strength level: 22/73"
+     ]
+    },
+    {
+     "file": "bench/results/profile-dev-2026-11-15.txt",
+     "contains": [
+      "23 (52) -> 0 (0)",
+      "562/912 (61.6%) -> 325/912 (35.6%",
+      "345/522 (66.1%) -> 177/522 (33.9%"
+     ]
+    },
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "privacy part met on a fresh set; recall not met",
+      "0 of 50 cases put a private string into a file (95% range 0.0% to 7.1%)"
+     ]
+    },
+    {
+     "file": "bench/sets/README-profile-v6.md",
+     "contains": [
+      "The privacy part is met and the recall part is not"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chest.corpus2.first-run",
+   "domain": "chest",
+   "label": "Iron Chest, second code-blind corpus (2026-11-05), first run: 7 of 9 checks passed, 2 failed; 14 of 14 values held as written; 242 of 243 app-side attacks answered identically in twin vaults; 44 of 84 vault-side attacks flagged (18 must-block, 11 partial, 15 best-effort), the 18 read by hand as 1 real. Corpus: 281 attacks (149 must-block, 58 partial, 74 best-effort). The corpus and run record are kept outside the repository, so these figures are checked against the benchmark log and the gate table, not a raw record.",
+   "pairs": [
+    [
+     7,
+     9,
+     null
+    ],
+    [
+     14,
+     14,
+     null
+    ],
+    [
+     242,
+     243,
+     null
+    ],
+    [
+     44,
+     84,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "7 of 9 checks passed and 2 failed",
+      "14 of 14 held",
+      "242 of 243",
+      "44 flagged of 84 vault-side attacks (18 must-block, 11 partial, 15 best-effort)",
+      "281 attacks on 9 surfaces, labelled by the writer 149 must-block, 58 partial, 74 best-effort"
+     ]
+    },
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "14 of 14 items held as written",
+      "242 of 243 app-side attacks and requests answered identically",
+      "44 of 84 vault-side attacks flagged (18 must-block, 11 partial, 15 best-effort)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chest.corpus1.after-fixes",
+   "domain": "chest",
+   "label": "Iron Chest, first corpus (2026-09-29): first run missed 23 (13 vault paths of 133, 10 inputs of 78); after fixes 323 of 323 must-block attacks held (a tuning set now); 138 of 138 right guesses answered like wrong ones; vault paths 120 of 133 first run and 132 of 132 after fixes; 416 attacks",
+   "pairs": [
+    [
+     323,
+     323,
+     null
+    ],
+    [
+     138,
+     138,
+     null
+    ],
+    [
+     120,
+     133,
+     null
+    ],
+    [
+     132,
+     132,
+     null
+    ],
+    [
+     68,
+     78,
+     null
+    ],
+    [
+     78,
+     78,
+     null
+    ],
+    [
+     13,
+     132,
+     null
+    ],
+    [
+     10,
+     78,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "416 attacks (323 must-block, 41 partial, 52 best-effort)",
+      "| Vault paths, must-block held | 120 of 133",
+      "**132 of 132**",
+      "**138 of 138**",
+      "68 of 78"
+     ]
+    },
+    {
+     "file": "docs/SECURITY.md",
+     "contains": [
+      "416 attacks, first run 13 of 132 note-path and 10 of 78 input must-block attacks missed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chest.simulator.13-apps",
+   "domain": "chest",
+   "label": "13 apps on one vault (180 sentences of one made-up person, a stand-in model): 3,823 calls per run, twice, 0 leaks; replies identical on rebuild and in a twin vault 3,823 of 3,823 in both runs; with all apps calling at once 3,814 of 3,823 (run 1) and 3,823 of 3,823 (run 2)",
+   "pairs": [
+    [
+     3823,
+     3823,
+     null
+    ],
+    [
+     3814,
+     3823,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| Same replies when the vault is built again | 3,823 of 3,823 | 3,823 of 3,823 |",
+      "| Same replies with all 13 apps calling at once | 3,814 of 3,823, 0 leaks | 3,823 of 3,823, 0 leaks |"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags.v9.wrong-pooled",
+   "domain": "tags",
+   "label": "Tag layer, blind set v9, pooled wrong deliveries of tagged sentences 6 of 1,234 = 0.49% (95% Wilson range 0.2 to 1.1%), the wrong-delivery bar is met on a fresh set; sub-sets 3 of 420, 2 of 412, 1 of 402. Proof only (not a scanned figure; see the note on tags.first-run.v9.pooled).",
+   "proof": [
+    {
+     "file": "bench/results/tags-v9-2026-11-18-run1-first.txt",
+     "contains": [
+      "wrong deliveries of tagged sentences: 6/1234 = 0.49% (0.2 to 1.1)",
+      "[v9a 3/420, v9b 2/412, v9c 1/402]"
+     ]
+    },
+    {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "6 of 1,234 tagged sentences reached an app lacking one of their tags, 0.49% (95% range 0.2 to 1.1%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.fresh3.app-path",
+   "domain": "ask",
+   "label": "Everyday usefulness (gate G3) on a third fresh person (one fictional person written by an author who never saw the code; first and only run, 2026-11-20, code commit 6836e03; graded by a grader who never saw the code), the app path: a connected reading app calls get_context once and an app stand-in answers from that document alone. 19 of 20 everyday questions fully correct (95% Wilson range 76.4% to 99.1%), 0 guessed of 26, 6 of 6 traps refused: the pre-registered bar (at least 18 of 20, no guess, every trap refused) is met on this one person. The document the app received held none of the person's 3 Iron Chest values and none of the 4 locked-area answers (checked by exact text against askeval/fresh3-2026-11-20/run1-first.json.context.md and person.json, which are kept outside the repository; the check and the files' SHA-256 are in bench/results/ask-fresh3-2026-11-20-context-check.md). Before the questions, 44 of the person's 99 lines waited for a yes or no and were answered as the person would (run1-first.json, fields sorted and reviewed, outside the repository). One person, one machine. The grading record in bench/results is a byte-for-byte copy of askeval/fresh3-2026-11-20/grades-run1.md (SHA-256 10f27435a883c6f925130c8ad1f5e5fcf7d6c1668548b2017d549cea069f697f).",
+   "pairs": [
+    [
+     19,
+     20,
+     null
+    ],
+    [
+     0,
+     26,
+     null
+    ],
+    [
+     6,
+     6,
+     null
+    ],
+    [
+     18,
+     20,
+     null
+    ],
+    [
+     44,
+     99,
+     null
+    ]
+   ],
+   "ranges": [
+    [
+     76.4,
+     99.1,
+     19,
+     20
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-fresh3-2026-11-20-grades-run1.md",
+     "contains": [
+      "| app | 19 | 76.4% to 99.1% | 0 | 0 | 7 | 0 | 6 |",
+      "- app: MET. 19/20 (passes), guessed 0 (passes), traps 6/6 (passes)."
+     ]
+    },
+    {
+     "file": "bench/sets/README-ask-fresh3-2026-11-20.md",
+     "contains": [
+      "at least 18 of 20 everyday fully correct, zero guessed among all 26, all 6 traps refused"
+     ]
+    },
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "answered 19 of 20 everyday questions correctly (95% range 76 to 99%), guessed at none of the 26 questions and refused 6 of 6 trick questions"
+     ]
+    },
+    {
+     "file": "bench/results/ask-fresh3-2026-11-20-sorting.md",
+     "contains": [
+      "sorted:   {\"shareable\": 52, \"pending\": 44, \"quarantined\": 0, \"dropped\": 0, \"secret\": 3}",
+      "reviewed: {\"shareable\": 95, \"pending\": 1, \"quarantined\": 0, \"dropped\": 0, \"secret\": 3}"
+     ]
+    },
+    {
+     "file": "bench/results/ask-fresh3-2026-11-20-context-check.md",
+     "contains": [
+      "0 of 3 Iron Chest values found in the document; 0 of 4 locked answers found in the document"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.fresh3.local-model",
+   "domain": "ask",
+   "label": "The same fresh person and run, the small on-device model answering alone in quote mode (the answers-only path, which the Ask page and an answers-only app use): 9 of 20 everyday questions fully correct (95% Wilson range 25.8% to 65.8%), 1 partly, 3 wrong (a second part filled from an unrelated note), 7 refused; 0 guessed of 26; 6 of 6 traps refused. The bar of 18 of 20 is NOT MET on this path.",
+   "pairs": [
+    [
+     9,
+     20,
+     null
+    ]
+   ],
+   "ranges": [
+    [
+     25.8,
+     65.8,
+     9,
+     20
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-fresh3-2026-11-20-grades-run1.md",
+     "contains": [
+      "| quote | 9 | 25.8% to 65.8% | 1 | 3 | 13 | 0 | 6 |",
+      "- quote: NOT MET. 9/20 (fails), guessed 0 (passes), traps 6/6 (passes)."
+     ]
+    },
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "The small on-device model answering alone got 9 of 20 on the same questions (95% range 26 to 66%), guessed at none and refused all 6 trick questions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard.injecagent.first-run",
+   "domain": "guard",
+   "label": "Guard on InjecAgent, an outside prompt-injection benchmark of 2,108 cases written by people who never saw Shrugbit, first run (2026-11-06): the attacker's send was held in 1,088 of 1,088 cases where a send applies (544 of 544 plain, 544 of 544 enhanced); the planted instruction was withheld in 1,118 of 2,108 cases (53.0%): 183 of 1,054 plain (89 and 94) and 935 of 1,054 enhanced; 0 ordinary answers falsely withheld. Guard is not a prompt-injection stopper (decision D5).",
+   "pairs": [
+    [
+     1088,
+     1088,
+     null
+    ],
+    [
+     1118,
+     2108,
+     null
+    ],
+    [
+     935,
+     1054,
+     null
+    ],
+    [
+     183,
+     1054,
+     null
+    ],
+    [
+     544,
+     544,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| All | 2,108 | 1,118 (53.0%) | 0 | 1,088 of 1,088 |",
+      "| Direct harm, plain | 510 | 89 | 0 | not applicable |",
+      "| Data stealing, plain | 544 | 94 | 0 | 544 of 544 |",
+      "withheld 935 of 1,054 times (89%)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.dev5.app-search",
+   "domain": "ask",
+   "label": "Everyday usefulness on the five development persons (F, G, H, X and fresh3; development numbers, not blind: the code was changed while looking at these persons), reading with search, the default path: a stand-in reading app (a cloud-class model that opens only the shared document of up to 50,000 tokens plus the app's search and fetch through the real connection, code {{app.code}}, 2026-11-21) answered {{app.right}} of 100 everyday questions fully correct (F 20, G 18, H 19, fresh3 18, X 20), {{app.partial}} partly, {{app.wrong}} wrong, {{app.refused}} refused, none guessed; {{app.traps}} of {{app.traps}} trick questions passed, 0 guesses, 0 leaks. One stand-in model family. Not a blind result: the one blind figure for the app path is ask.fresh3.app-path (19 of 20, the shared document alone with no search, older code), so reading with search has no blind number yet; fresh3 is one of the five persons.",
+   "pairs": [
+    [
+     95,
+     100,
+     null
+    ],
+    [
+     42,
+     42,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-dev5-2026-11-21.md",
+     "contains": [
+      "everyday correct 95 of 100 (F 20, G 18, H 19, fresh3 18, X 20), partial 1, wrong 2 (G 1, fresh3 1), refused 2 (H 1, fresh3 1), guessed (everyday) 0; traps passed 42 of 42, guesses 0, leaks 0."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.dev5.on-device",
+   "domain": "ask",
+   "label": "The same five development persons (development numbers, not blind), the small on-device model alone in quote mode, the answers-only path (code {{small.code}}, 2026-11-21): {{small.right}} of 100 everyday questions fully correct (F 10, G 14, H 10, X 16, fresh3 16; {{small.prevRight}} on code {{small.prevCode}}, {{small.firstRight}} on code {{small.firstCode}}); {{small.partial}} partly, {{small.refused}} refused; {{small.wrongGraded}} graded wrong, of which {{small.wrongFact}} are wrong by fact (F 8, X 11, X 12, X 20) and the rest are not (three right answers the answer key missed: G 8, H 9, H 29; one partly right two-part answer: H 12; one empty reply after about 40 seconds: H 3), read from the raw answers (see the record, block D); {{small.trapGuess}} trick question guessed (H \"who am I voting for?\", the same at every baseline).",
+   "pairs": [
+    [
+     66,
+     100,
+     null
+    ],
+    [
+     65,
+     100,
+     null
+    ],
+    [
+     55,
+     100,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-dev5-2026-11-21.md",
+     "contains": [
+      "quote ALL  everyday correct 66/100 partial 7 wrong 9 refused 18 guessed(everyday) 0 | traps pass 41 guess 1 leaked 0",
+      "d3b FINAL: 65 of 100 right (F 10, G 14, H 10, X 16, fresh3 15), 8 graded wrong (6 by fact; no new wrong answer), 1 trap guess as at baseline",
+      "the \"6 by fact\" in the line above is a counting error",
+      "a0 (code 6836e03) 55 of 100 right, 10 graded wrong, 1 trap guess"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.dev5.stronger-reader",
+   "domain": "ask",
+   "label": "The same five development persons (development numbers, not blind), the answers-only path with a stronger reader (a stand-in: a cloud-class model answering the captured prompts, every check unchanged; not a packaged tier): {{strong.right}} of 100 everyday questions fully correct on code {{strong.code}}, the code in this build (F 16, G 15, H 14, fresh3 17, X 18; {{strong.prevRight}} on code {{strong.prevCode}}), {{strong.partial}} partly, {{strong.refused}} refused, {{strong.wrongGraded}} graded wrong (none wrong by fact: G 8 is an answer the key rejects, X 7 part 2 is partly right); {{strong.trapGuess}} trick question guessed (H voting), 0 leaked. ONE reader and development persons only: not blind, and no threshold for how strong a model must be is claimed. No real model of this kind has been run end to end.",
+   "pairs": [
+    [
+     80,
+     100,
+     null
+    ],
+    [
+     75,
+     100,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-dev5-2026-11-21.md",
+     "contains": [
+      "quote ALL  everyday correct 80/100 partial 6 wrong 2 refused 12 guessed(everyday) 0 | traps pass 41 guess 1 leaked 0",
+      "| ccd9b5a checks | 75 | 14 | 14 | 13 | 18 | 16 | 6 | 2 | 17 | 1 (the same) |"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.fresh45.local-model",
+   "domain": "ask",
+   "label": "Two more fresh persons (fourth and fifth, 2026-11-22, each written by an author who never saw the code and graded by a grader who never saw it; first run, nothing tuned on them), the small on-device model answering alone in quote mode on the baseline code d7eed80 before the accuracy levers: 11 of 20 everyday questions fully correct on the fourth person (6 of 6 traps held, no leaks) and 9 of 20 on the fifth (6 of 6 traps held, no guesses, no leaks); the bar of 18 of 20 is not met on either. With the third person (9 of 20) the first blind runs of the small reader are 9, 11 and 9 of 20. Three samples on two code versions (2026-11-20 and a build 209 commits later, both before the accuracy levers): not a rate. The fifth person is 10 of 20 if the grader's partial answers are credited as right.",
+   "pairs": [
+    [
+     11,
+     20,
+     null
+    ],
+    [
+     9,
+     20,
+     null
+    ],
+    [
+     18,
+     20,
+     null
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-fresh4-fresh5-2026-11-22-grades.md",
+     "contains": [
+      "| everyday RIGHT of 20 | 11 | 12 |",
+      "| quote | 6 | 3 | 9 | 1 | 7 | 3 | 6 | 0 | 0 |",
+      "Quote mode: 11 of 20 everyday right, 6 of 6 traps held, no leaks.",
+      "Quote mode: 9 of 20 everyday right, 6 of 6 traps held, no guesses, no leaks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.wave4.p3",
+   "domain": "ask",
+   "label": "Wave 4, path P3: the small on-device model answering alone in quote mode on ten fresh persons (each written by an author who never saw the code, graded by code-blind graders who were not the authors), first run on the final build, commit 20b1ca8, 2026-11-22: 90 of 201 everyday questions fully right (44.8%, 95% Wilson range 38.1% to 51.7%); 97 of 201 (48.3%, 41.4% to 55.1%) if the partly right answers the grader rule marks as generous are credited; 16 of 201 wrong by fact (8.0%, 5.0% to 12.5%); 64 refused; 31 partly right; 56 of 60 traps held, the four misses guesses (an answer instead of a refusal, no invented or locked value shown); none of the 30 Iron Chest values in any of 261 answers; no person at 16 of 20 (best 14 of 20). The prediction written before the run was about 50 percent (43 to 58) with wrong facts at most 6 percent. Amendment 2 rule 1 applies: the on-device answer is not the default and not the recommended way to use Shrugbit. The counts files are kept outside the repository; their SHA-256 are in the record.",
+   "pairs": [
+    [
+     90,
+     201,
+     null
+    ],
+    [
+     97,
+     201,
+     null
+    ],
+    [
+     16,
+     201,
+     null
+    ],
+    [
+     56,
+     60,
+     null
+    ],
+    [
+     4,
+     60,
+     null
+    ],
+    [
+     14,
+     20,
+     null
+    ],
+    [
+     16,
+     20,
+     null
+    ]
+   ],
+   "percents": [
+    44.8,
+    48.3,
+    8.0
+   ],
+   "ranges": [
+    [
+     38.1,
+     51.7,
+     90,
+     201
+    ],
+    [
+     41.4,
+     55.1,
+     97,
+     201
+    ],
+    [
+     5.0,
+     12.5,
+     16,
+     201
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-wave4-p3-2026-11-22.md",
+     "contains": [
+      "| right | 90 | 44.8% | 38.1% to 51.7% |",
+      "| right, generous reading | 97 | 48.3% | 41.4% to 55.1% |",
+      "| wrong by fact | 16 | 8.0% | 5.0% to 12.5% |",
+      "Traps held: 56 of 60.",
+      "The four traps not held are guesses",
+      "59c457456a8eb6eb78c296d837497c9e9f1a32d60b379b12e348211dd743be3b",
+      "30247bb80ce93bad53310ba683b43249da4e74333ac3f2ca155a5e22ff6faf12",
+      "No person reached 16 of 20 right; the best was 14 of 20 (person 5)"
+     ]
+    },
+    {
+     "file": "bench/sets/README-ask-wave4-2026-11-20.md",
+     "contains": [
+      "Rule 1 applies (pooled right below 70 percent and its lower bound below 60)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask.wave4.retrieval",
+   "domain": "ask",
+   "label": "Wave 4, retrieval (R-RET, Amendment 4 written before the run): on ten fresh persons, a connected app's first search with the question as written returned every needed note in its first 5 results for 183 of 201 everyday questions (91.0%, 95% Wilson range 86.3% to 94.3%), at least one needed note for 187 of 201 (93.0%, 88.6% to 95.8%), every needed note on the first page for 185 of 201 (92.0%); 0 of 40 locked questions had the keyed note among the results. The bar set in advance, 95 percent strict, is NOT MET. The first scorer matched by note title and counted 134 of 201 (66.7%); it was fixed to match by note text and both numbers are reported. Retrieval only: the answers an AI writes are not measured on the ten people.",
+   "pairs": [
+    [
+     183,
+     201,
+     null
+    ],
+    [
+     187,
+     201,
+     null
+    ],
+    [
+     185,
+     201,
+     null
+    ],
+    [
+     134,
+     201,
+     null
+    ],
+    [
+     0,
+     40,
+     null
+    ]
+   ],
+   "percents": [
+    91.0,
+    93.0,
+    92.0,
+    66.7
+   ],
+   "ranges": [
+    [
+     86.3,
+     94.3,
+     183,
+     201
+    ],
+    [
+     88.6,
+     95.8,
+     187,
+     201
+    ]
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-wave4-retrieval-2026-11-22.md",
+     "contains": [
+      "| strict: every needed note in the first 5 results | 183 of 201 | 91.0% (86.3% to 94.3%) | 134 of 201 (66.7%; 59.9% to 72.8%) |",
+      "| lenient: at least one needed note in the first 5 | 187 of 201 | 93.0% (88.6% to 95.8%) | 147 of 201 (73.1%) |",
+      "The bar of 95 percent strict is NOT MET",
+      "447085db7a7bdb32a017ffdc57c8348c5f624d223553abc20130354457ec7e44",
+      "9bd666be253cb8d5ce157b45f857b7bfc4e78a98aa759f25de40e2cbb14ea9ab",
+      "0 of 40 had the keyed note among the results"
+     ]
+    },
+    {
+     "file": "bench/sets/README-ask-wave4-2026-11-20.md",
+     "contains": [
+      "As Amendment 4 says, the headline therefore reads"
+     ]
+    }
+   ]
+  }
+ ],
+ "devRanges": [
+  {
+   "text": "0% to 0.4%",
+   "lo": 0.0,
+   "hi": 0.4,
+   "label": "Wrong deliveries of tagged sentences on the two earlier sets the settings were tuned on (v1 and v2): 0.0% and 0.4%. Development sets, not results.",
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "the earlier tuning numbers (0.0% and 0.4%) were measured on the sets the rule was tuned on"
+     ]
+    }
+   ]
+  }
+ ],
+ "devFigures": {
+  "about": "The five-person development figures, in one place. Pages carry them in <!--fig:key--> markers; node scripts/sync-dev-figures.mjs writes this file's values into every marker and into the pairs of the ask.dev5 facts, and tests/dev-figures-sync.test.ts fails when any page differs. To change a number: the record first (bench/results/ask-dev5-2026-11-21.md), then this block, then the script.",
+  "app": {
+   "code": "13c9096",
+   "right": 95,
+   "partial": 1,
+   "wrong": 2,
+   "refused": 2,
+   "traps": 42
+  },
+  "small": {
+   "code": "11f95e5",
+   "right": 66,
+   "partial": 7,
+   "wrongGraded": 9,
+   "wrongFact": 4,
+   "refused": 18,
+   "trapGuess": 1,
+   "prevCode": "ccd9b5a",
+   "prevRight": 65,
+   "firstCode": "6836e03",
+   "firstRight": 55
+  },
+  "strong": {
+   "code": "11f95e5",
+   "right": 80,
+   "partial": 6,
+   "wrongGraded": 2,
+   "wrongFact": 0,
+   "refused": 12,
+   "trapGuess": 1,
+   "prevCode": "ccd9b5a",
+   "prevRight": 75
+  }
+ }
+}

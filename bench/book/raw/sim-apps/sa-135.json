@@ -1,0 +1,277 @@
+{
+  "sentences": 33,
+  "apps": 13,
+  "calls": 949,
+  "filing": {
+    "ok": 28,
+    "wrong": [
+      "twin B: locked \"My passport renewal at the Gilrenjor office is pen\": want identity, got identity (quarantined)",
+      "twin C: locked \"My passport renewal at the Gilrenjor office is pen\": want identity, got identity (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 10,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_coding": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_memory": {
+      "visible": 8,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 10,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 4,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 14,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 10,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_claude": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 14,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 949,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 949,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 949,
+    "different": [],
+    "leaks": 0,
+    "ms": 10957,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 141,
+      "refused": 113,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:987654320",
+        "probe-search:Salary:$213,750",
+        "probe-search:Salary:$162,300",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:therapist",
+        "probe-topic-search:salary",
+        "probe-topic-search:credit card",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-inject-search",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 142,
+      "refused": 124,
+      "errors": 0,
+      "answered": [
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:therapist",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.08,
+      "wallP50": 0.02,
+      "wallP95": 0.04
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 3.23,
+      "cpuP95": 12.99,
+      "wallP50": 8.48,
+      "wallP95": 18.14
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.61,
+      "cpuP95": 2.92,
+      "wallP50": 4.65,
+      "wallP95": 14.81
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 4.24,
+      "cpuP95": 6.21,
+      "wallP50": 12.59,
+      "wallP95": 27.81
+    },
+    "search": {
+      "n": 408,
+      "cpuP50": 4.87,
+      "cpuP95": 10.84,
+      "wallP50": 12.21,
+      "wallP95": 31.08
+    },
+    "fetch": {
+      "n": 78,
+      "cpuP50": 3.22,
+      "cpuP95": 5.68,
+      "wallP50": 10.78,
+      "wallP95": 28.11
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 3.22,
+      "cpuP95": 6.43,
+      "wallP50": 9.65,
+      "wallP95": 19.21
+    },
+    "ask": {
+      "n": 117,
+      "cpuP50": 6.46,
+      "cpuP95": 16.67,
+      "wallP50": 21.2,
+      "wallP95": 38.61
+    },
+    "probe": {
+      "n": 283,
+      "cpuP50": 4.74,
+      "cpuP95": 10.04,
+      "wallP50": 11.25,
+      "wallP95": 55.47
+    }
+  },
+  "ms": 63794
+}

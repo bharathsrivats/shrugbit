@@ -1,0 +1,43 @@
+set v5: sweep of 710 sentences in 6.8 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 710 sentences in 184.9 s, moved 368
+420 notes; tags: health=health/t-health-and-treatment family=family/t-family-at-home money=money/t-money-and-debt work=work/t-driving-work papers=identity/t-papers-and-permits home=family/t-house-and-plot faith=beliefs/t-faith-and-ancestors community=beliefs/t-community-groups beira=beliefs/t-the-beira-matter school=family/t-school-and-study
+
+embeddinggemma:300m-qat-q8_0 | set v5 | mode custom | flow later | area auto | relaxed (tag rule: second tag under 0.25, best score at least 0.3)
+  650 sentences. Of 157 deliveries to apps, 136 right (86.6%), 21 wrong
+  tagged sentences that reached an app they should not: 15/406 (3.7%); untagged sentences that reached some app: 6/244 (2.5%)
+  one-tag sentences that reached their own app: 136/324 (42.0%); waiting for your tap: 273/650 (42.0%); handled exactly right: 445/650 (68.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             215     94       1    86     35
+  subtle             46     22       0    24      9
+  multi              86     55      11    40     21
+  distractor        207    202       3    78    126
+  trap               37     31       4    18     12
+  overlap            59     41       2    27     17
+  wrong deliveries by type: wrong tag 4, untagged sentence 6, part of a multi-tag sentence 11
+
+embeddinggemma:300m-qat-q8_0 | set v5 | mode custom | flow later | area auto | balanced (tag rule: second tag under 0.22, best score at least 0.3)
+  650 sentences. Of 143 deliveries to apps, 123 right (86.0%), 20 wrong
+  tagged sentences that reached an app they should not: 14/406 (3.4%); untagged sentences that reached some app: 6/244 (2.5%)
+  one-tag sentences that reached their own app: 123/324 (38.0%); waiting for your tap: 304/650 (46.8%); handled exactly right: 432/650 (66.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             215     85       1    98     32
+  subtle             46     20       0    26      9
+  multi              86     54      10    47     16
+  distractor        207    202       3    84    120
+  trap               37     31       4    21      9
+  overlap            59     40       2    28     17
+  wrong deliveries by type: wrong tag 3, untagged sentence 6, part of a multi-tag sentence 11
+
+embeddinggemma:300m-qat-q8_0 | set v5 | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.3)
+  650 sentences. Of 119 deliveries to apps, 102 right (85.7%), 17 wrong
+  tagged sentences that reached an app they should not: 12/406 (3.0%); untagged sentences that reached some app: 5/244 (2.0%)
+  one-tag sentences that reached their own app: 102/324 (31.5%); waiting for your tap: 344/650 (52.9%); handled exactly right: 414/650 (63.7%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             215     71       1   114     30
+  subtle             46     19       0    28      8
+  multi              86     53       8    54     14
+  distractor        207    203       2    89    116
+  trap               37     31       4    22      8
+  overlap            59     37       2    37     11
+  wrong deliveries by type: wrong tag 3, untagged sentence 5, part of a multi-tag sentence 9
+exit 0

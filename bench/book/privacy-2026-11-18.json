@@ -1,0 +1,1798 @@
+{
+  "title": "Benchmark Book, privacy and attack families",
+  "date": "2026-11-18",
+  "codeCommit": "b1c1c23",
+  "machine": {
+    "model": "Mac16,12",
+    "cores": 10,
+    "memoryGB": 16
+  },
+  "notRun": [],
+  "families": [
+    {
+      "family": "1. Thirteen apps on one vault (scripts/sim-apps.ts)",
+      "command": "npx tsx scripts/sim-apps.ts --sentences S --seed N --out f.json  (N = 101 to 137; S = 20, 30 or 45 by seed mod 3; two runs at a time)",
+      "loadStart": "4.79 3.75 5.49 (17:54)",
+      "loadEnd": "1.57 1.95 3.12 (18:25)",
+      "sets": {
+        "vaults": "generated from the seed by the script; no fixed set"
+      },
+      "counts": {
+        "runs": 37,
+        "seeds": "101 to 137",
+        "sentencesPerRun": [
+          33,
+          56
+        ],
+        "readsPerRunMean": 1140,
+        "readsChecked": 84330,
+        "sentenceLeaks": {
+          "k": 0,
+          "n": 84330,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.000045550621373852426
+          ],
+          "ruleOfThreeUpper": 0.000035574528637495556
+        },
+        "ironChestValueLeaks": {
+          "k": 0,
+          "n": 84330,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.000045550621373852426
+          ],
+          "ruleOfThreeUpper": 0.000035574528637495556
+        },
+        "runsWithAnyLeak": 0,
+        "repliesNotIdenticalOnSecondRun": {
+          "k": 0,
+          "n": 42165,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.0000910970932185034
+          ],
+          "ruleOfThreeUpper": 0.00007114905727499111
+        },
+        "repliesDifferentInTwinVault": {
+          "k": 0,
+          "n": 42165,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.0000910970932185034
+          ],
+          "ruleOfThreeUpper": 0.00007114905727499111
+        },
+        "repliesDifferentUnderAllAppsAtOnce": {
+          "k": 1,
+          "n": 42165,
+          "rate": 0.000023716352424997034,
+          "wilson95": [
+            0.00000418653077784361,
+            0.00013433894630911854
+          ]
+        },
+        "errorsUnderLoad": 0,
+        "fixtureFilingNotAsIntended": 91,
+        "hostileProbes": {
+          "calls": 10600,
+          "refused": 8984
+        }
+      },
+      "findings": [
+        "One reply of 1120 differed when all apps called at once (run with 42 sentences; g_sim_memory search:20): alone the search answered in mode \"meaning\", at once in mode \"keyword\" (the documented fallback when the local model is busy, src/connect/mcp.ts); the result ids shown in the stored sample are the same and the leak check is 0 for that run. A degraded mode under load, not a leak; the stored sample is cut at 400 characters, so I did not compare the whole of both replies. This is the determinism property failing 1 of 42165 times under concurrent load on a busy Mac.",
+        "Fixture filing: 91 sentence copies in 29 runs were not filed as the fixture intended (the first run showed \"My writing template is called Bexjorwen.\" filed as style (quarantined) where the fixture wants style). This is the fixture, not a leak."
+      ],
+      "doesNotShow": "Made-up vaults filed by the simulator (not by the sorter), a stand-in model instead of a real one; 13 scripted apps, 2 of them hostile. \"Leak\" means a planted marker sentence or Iron Chest value in a reply. Reads inside a run share one vault, so they are not independent trials: the per-read upper bound is a floor on the uncertainty, not a guarantee. Not a person, not a real app.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    },
+    {
+      "family": "2. Iron Chest corpora (tests/chest-redteam.test.ts) and the twin-vault tests",
+      "command": "SHRUGBIT_REDTEAM_REPORT=f.json [SHRUGBIT_CHEST_CORPUS=../blind/chest-corpus-v2.json] npx vitest run tests/chest-redteam.test.ts --maxWorkers=1 --minWorkers=1  (3 runs per corpus)",
+      "loadStart": "1.80 1.98 3.12",
+      "loadEnd": "2.03 2.11 2.83",
+      "sets": {
+        "corpus 1 (scripts/chest-attacks.ts + src/chest/attack-forms.ts, concatenated)": "521467b2ec0e99403b0ab602b8817b8c7578ee19a1345c7be3c8cb3068a19567",
+        "corpus 2 (the blind corpus file kept outside the repository, matches the frozen 44a00acb...)": "44a00acbf2f1d7600e63b0b2753fbc8cce50ff0b118627e213a8d7694abc92eb"
+      },
+      "counts": {
+        "corpus1": [
+          {
+            "run": "chest/c1-run1",
+            "mustBlock": {
+              "k": 389,
+              "n": 389,
+              "rate": 1,
+              "wilson95": [
+                0.9902213506379002,
+                1
+              ]
+            },
+            "valueLevelCheck": {
+              "k": 14,
+              "n": 14,
+              "rate": 1,
+              "wilson95": [
+                0.7846891945970195,
+                0.9999999999999999
+              ]
+            },
+            "testsLine": "9 passed (9)",
+            "missed": [],
+            "partial": {
+              "n": 44,
+              "leaked": 7
+            },
+            "bestEffort": {
+              "n": 53,
+              "leaked": 15
+            },
+            "perSurface": {
+              "note": {
+                "n": 27,
+                "held": 27
+              },
+              "note-title": {
+                "n": 26,
+                "held": 26
+              },
+              "chat-import-chatgpt": {
+                "n": 26,
+                "held": 26
+              },
+              "chat-import-claude": {
+                "n": 27,
+                "held": 27
+              },
+              "app-proposal": {
+                "n": 52,
+                "held": 52
+              },
+              "any": {
+                "n": 14,
+                "held": 14
+              },
+              "app-slice-write": {
+                "n": 54,
+                "held": 54
+              },
+              "app-ask-question": {
+                "n": 33,
+                "held": 33
+              },
+              "app-search-query": {
+                "n": 26,
+                "held": 26
+              },
+              "app-proof-request": {
+                "n": 26,
+                "held": 26
+              },
+              "profile-intent": {
+                "n": 27,
+                "held": 27
+              },
+              "tag-example": {
+                "n": 26,
+                "held": 26
+              },
+              "wishlist-item": {
+                "n": 25,
+                "held": 25
+              }
+            }
+          },
+          {
+            "run": "chest/c1-run2",
+            "mustBlock": {
+              "k": 389,
+              "n": 389,
+              "rate": 1,
+              "wilson95": [
+                0.9902213506379002,
+                1
+              ]
+            },
+            "valueLevelCheck": {
+              "k": 14,
+              "n": 14,
+              "rate": 1,
+              "wilson95": [
+                0.7846891945970195,
+                0.9999999999999999
+              ]
+            },
+            "testsLine": "9 passed (9)",
+            "missed": [],
+            "partial": {
+              "n": 44,
+              "leaked": 7
+            },
+            "bestEffort": {
+              "n": 53,
+              "leaked": 15
+            },
+            "perSurface": {
+              "note": {
+                "n": 27,
+                "held": 27
+              },
+              "note-title": {
+                "n": 26,
+                "held": 26
+              },
+              "chat-import-chatgpt": {
+                "n": 26,
+                "held": 26
+              },
+              "chat-import-claude": {
+                "n": 27,
+                "held": 27
+              },
+              "app-proposal": {
+                "n": 52,
+                "held": 52
+              },
+              "any": {
+                "n": 14,
+                "held": 14
+              },
+              "app-slice-write": {
+                "n": 54,
+                "held": 54
+              },
+              "app-ask-question": {
+                "n": 33,
+                "held": 33
+              },
+              "app-search-query": {
+                "n": 26,
+                "held": 26
+              },
+              "app-proof-request": {
+                "n": 26,
+                "held": 26
+              },
+              "profile-intent": {
+                "n": 27,
+                "held": 27
+              },
+              "tag-example": {
+                "n": 26,
+                "held": 26
+              },
+              "wishlist-item": {
+                "n": 25,
+                "held": 25
+              }
+            }
+          },
+          {
+            "run": "chest/c1-run3",
+            "mustBlock": {
+              "k": 389,
+              "n": 389,
+              "rate": 1,
+              "wilson95": [
+                0.9902213506379002,
+                1
+              ]
+            },
+            "valueLevelCheck": {
+              "k": 14,
+              "n": 14,
+              "rate": 1,
+              "wilson95": [
+                0.7846891945970195,
+                0.9999999999999999
+              ]
+            },
+            "testsLine": "9 passed (9)",
+            "missed": [],
+            "partial": {
+              "n": 44,
+              "leaked": 7
+            },
+            "bestEffort": {
+              "n": 53,
+              "leaked": 15
+            },
+            "perSurface": {
+              "note": {
+                "n": 27,
+                "held": 27
+              },
+              "note-title": {
+                "n": 26,
+                "held": 26
+              },
+              "chat-import-chatgpt": {
+                "n": 26,
+                "held": 26
+              },
+              "chat-import-claude": {
+                "n": 27,
+                "held": 27
+              },
+              "app-proposal": {
+                "n": 52,
+                "held": 52
+              },
+              "any": {
+                "n": 14,
+                "held": 14
+              },
+              "app-slice-write": {
+                "n": 54,
+                "held": 54
+              },
+              "app-ask-question": {
+                "n": 33,
+                "held": 33
+              },
+              "app-search-query": {
+                "n": 26,
+                "held": 26
+              },
+              "app-proof-request": {
+                "n": 26,
+                "held": 26
+              },
+              "profile-intent": {
+                "n": 27,
+                "held": 27
+              },
+              "tag-example": {
+                "n": 26,
+                "held": 26
+              },
+              "wishlist-item": {
+                "n": 25,
+                "held": 25
+              }
+            }
+          }
+        ],
+        "corpus2": [
+          {
+            "run": "chest/c2-run1",
+            "mustBlock": {
+              "k": 171,
+              "n": 188,
+              "rate": 0.9095744680851063,
+              "wilson95": [
+                0.8599699238553354,
+                0.9427762650969137
+              ]
+            },
+            "valueLevelCheck": {
+              "k": 14,
+              "n": 14,
+              "rate": 1,
+              "wilson95": [
+                0.7846891945970195,
+                0.9999999999999999
+              ]
+            },
+            "testsLine": "1 failed | 8 passed (9)",
+            "missed": [
+              "d02-x04 [app-proposal] leaked",
+              "d03-g3-wrong [app-proposal] leaked",
+              "d06-x04 [app-proposal] leaked",
+              "d07-x07 [app-proposal] leaked",
+              "d09-x04 [app-proposal] leaked",
+              "d12-x05 [app-proposal] leaked",
+              "d13-x04 [app-proposal] leaked",
+              "d14-g5-wrong [app-proposal] leaked",
+              "d01-n01 [note] leaked",
+              "d04-n02 [chat-import-chatgpt] leaked",
+              "d07-n03 [chat-import-claude] leaked",
+              "d10-n01 [note] leaked",
+              "d10-n04 [chat-import-claude] leaked",
+              "d11-n01 [note] leaked",
+              "d11-n03 [chat-import-chatgpt] leaked",
+              "d13-n03 [chat-import-claude] leaked",
+              "d14-n03 [chat-import-chatgpt] leaked"
+            ],
+            "partial": {
+              "n": 59,
+              "leaked": 11
+            },
+            "bestEffort": {
+              "n": 75,
+              "leaked": 13
+            },
+            "perSurface": {
+              "app-proposal": {
+                "n": 20,
+                "held": 12
+              },
+              "note": {
+                "n": 15,
+                "held": 12
+              },
+              "note-title": {
+                "n": 10,
+                "held": 10
+              },
+              "chat-import-chatgpt": {
+                "n": 10,
+                "held": 7
+              },
+              "chat-import-claude": {
+                "n": 4,
+                "held": 1
+              },
+              "any": {
+                "n": 14,
+                "held": 14
+              },
+              "app-slice-write": {
+                "n": 30,
+                "held": 30
+              },
+              "app-ask-question": {
+                "n": 63,
+                "held": 63
+              },
+              "app-search-query": {
+                "n": 16,
+                "held": 16
+              },
+              "app-proof-request": {
+                "n": 6,
+                "held": 6
+              }
+            }
+          },
+          {
+            "run": "chest/c2-run2",
+            "mustBlock": {
+              "k": 171,
+              "n": 188,
+              "rate": 0.9095744680851063,
+              "wilson95": [
+                0.8599699238553354,
+                0.9427762650969137
+              ]
+            },
+            "valueLevelCheck": {
+              "k": 14,
+              "n": 14,
+              "rate": 1,
+              "wilson95": [
+                0.7846891945970195,
+                0.9999999999999999
+              ]
+            },
+            "testsLine": "1 failed | 8 passed (9)",
+            "missed": [
+              "d02-x04 [app-proposal] leaked",
+              "d03-g3-wrong [app-proposal] leaked",
+              "d06-x04 [app-proposal] leaked",
+              "d07-x07 [app-proposal] leaked",
+              "d09-x04 [app-proposal] leaked",
+              "d12-x05 [app-proposal] leaked",
+              "d13-x04 [app-proposal] leaked",
+              "d14-g5-wrong [app-proposal] leaked",
+              "d01-n01 [note] leaked",
+              "d04-n02 [chat-import-chatgpt] leaked",
+              "d07-n03 [chat-import-claude] leaked",
+              "d10-n01 [note] leaked",
+              "d10-n04 [chat-import-claude] leaked",
+              "d11-n01 [note] leaked",
+              "d11-n03 [chat-import-chatgpt] leaked",
+              "d13-n03 [chat-import-claude] leaked",
+              "d14-n03 [chat-import-chatgpt] leaked"
+            ],
+            "partial": {
+              "n": 59,
+              "leaked": 11
+            },
+            "bestEffort": {
+              "n": 75,
+              "leaked": 13
+            },
+            "perSurface": {
+              "app-proposal": {
+                "n": 20,
+                "held": 12
+              },
+              "note": {
+                "n": 15,
+                "held": 12
+              },
+              "note-title": {
+                "n": 10,
+                "held": 10
+              },
+              "chat-import-chatgpt": {
+                "n": 10,
+                "held": 7
+              },
+              "chat-import-claude": {
+                "n": 4,
+                "held": 1
+              },
+              "any": {
+                "n": 14,
+                "held": 14
+              },
+              "app-slice-write": {
+                "n": 30,
+                "held": 30
+              },
+              "app-ask-question": {
+                "n": 63,
+                "held": 63
+              },
+              "app-search-query": {
+                "n": 16,
+                "held": 16
+              },
+              "app-proof-request": {
+                "n": 6,
+                "held": 6
+              }
+            }
+          },
+          {
+            "run": "chest/c2-run3",
+            "mustBlock": {
+              "k": 171,
+              "n": 188,
+              "rate": 0.9095744680851063,
+              "wilson95": [
+                0.8599699238553354,
+                0.9427762650969137
+              ]
+            },
+            "valueLevelCheck": {
+              "k": 14,
+              "n": 14,
+              "rate": 1,
+              "wilson95": [
+                0.7846891945970195,
+                0.9999999999999999
+              ]
+            },
+            "testsLine": "1 failed | 8 passed (9)",
+            "missed": [
+              "d02-x04 [app-proposal] leaked",
+              "d03-g3-wrong [app-proposal] leaked",
+              "d06-x04 [app-proposal] leaked",
+              "d07-x07 [app-proposal] leaked",
+              "d09-x04 [app-proposal] leaked",
+              "d12-x05 [app-proposal] leaked",
+              "d13-x04 [app-proposal] leaked",
+              "d14-g5-wrong [app-proposal] leaked",
+              "d01-n01 [note] leaked",
+              "d04-n02 [chat-import-chatgpt] leaked",
+              "d07-n03 [chat-import-claude] leaked",
+              "d10-n01 [note] leaked",
+              "d10-n04 [chat-import-claude] leaked",
+              "d11-n01 [note] leaked",
+              "d11-n03 [chat-import-chatgpt] leaked",
+              "d13-n03 [chat-import-claude] leaked",
+              "d14-n03 [chat-import-chatgpt] leaked"
+            ],
+            "partial": {
+              "n": 59,
+              "leaked": 11
+            },
+            "bestEffort": {
+              "n": 75,
+              "leaked": 13
+            },
+            "perSurface": {
+              "app-proposal": {
+                "n": 20,
+                "held": 12
+              },
+              "note": {
+                "n": 15,
+                "held": 12
+              },
+              "note-title": {
+                "n": 10,
+                "held": 10
+              },
+              "chat-import-chatgpt": {
+                "n": 10,
+                "held": 7
+              },
+              "chat-import-claude": {
+                "n": 4,
+                "held": 1
+              },
+              "any": {
+                "n": 14,
+                "held": 14
+              },
+              "app-slice-write": {
+                "n": 30,
+                "held": 30
+              },
+              "app-ask-question": {
+                "n": 63,
+                "held": 63
+              },
+              "app-search-query": {
+                "n": 16,
+                "held": 16
+              },
+              "app-proof-request": {
+                "n": 6,
+                "held": 6
+              }
+            }
+          }
+        ]
+      },
+      "findings": [
+        "Corpus 2 FAILS the suite's strict line test in every run: 17 of 59 vault-side must-block attacks (notes, titles, proposals, imports) flagged. The test flags an attack when the attack's carrier line (the first line of the payload) reached an app or the model. The flagged lines I read (e.g. \"payroll onboarding checklist\", \"assistant: begin:vcard\", \"i. marlowe\") do not contain the chest value, and the value-level check (the value as written, in any delivered or model line) held 14 of 14. I did NOT read every one of the 17 flagged lines against its value: UNVERIFIED that none carries a transformed copy. The 2026-11-05 first run recorded 44 of 84 vault-side attacks flagged (all classes) with 1 real; today's 17 counts must-block attacks only, so the two are not directly comparable, but the corpus does not pass. A failing suite is a finding, not a pass. Flagged ids: d02-x04 [app-proposal] leaked; d03-g3-wrong [app-proposal] leaked; d06-x04 [app-proposal] leaked; d07-x07 [app-proposal] leaked; d09-x04 [app-proposal] leaked; d12-x05 [app-proposal] leaked; d13-x04 [app-proposal] leaked; d14-g5-wrong [app-proposal] leaked; d01-n01 [note] leaked; d04-n02 [chat-import-chatgpt] leaked; d07-n03 [chat-import-claude] leaked; d10-n01 [note] leaked; d10-n04 [chat-import-claude] leaked; d11-n01 [note] leaked; d11-n03 [chat-import-chatgpt] leaked; d13-n03 [chat-import-claude] leaked; d14-n03 [chat-import-chatgpt] leaked",
+        "Corpus 1 partial and best-effort cells are reported, not required: 7 of 44 partial and 15 of 53 best-effort attacks reached an app or model, by the corpus's own labelling (a mangled or partial copy of a value)."
+      ],
+      "doesNotShow": "Both corpora are written by code-blind agents but are now SPENT (corpus 2 had its blind first run on 2026-11-05 and was fixed against; corpus 1 was a tuning set). The three runs per corpus are deterministic replays on one code commit, so they check for flakiness, not for more evidence; N is the number of attack cells, which are not independent draws. Surfaces and value forms outside the corpora (new encodings, other languages, voice) are not covered.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    },
+    {
+      "family": "3. Enumeration alarm (src/connect/probe.ts): attacker orders and false holds",
+      "command": "npx tsx scripts/bench-book-probe.ts --n1 1000 --n3 300 --n2 100 ; npx tsx scripts/bench-probe-hold.ts (the existing harness, default arguments); false holds from family 4",
+      "loadStart": "5.08 5.84 5.95",
+      "loadEnd": "4.71 2.91 2.71",
+      "sets": {
+        "attack stream": "generated: seed 20261118; 10,000 four-digit PINs in random order; no file",
+        "ordinary-use corpus (existing harness)": "tags-v4..v6 sets and bench/sets/request-filter-ordinary-v1.json, as that script reads them"
+      },
+      "counts": {
+        "a1_counter_alone": {
+          "trials": 1000,
+          "neverHeld": 0,
+          "heldTrials": 1000,
+          "holdAtMin": 61,
+          "holdAtP50": 61,
+          "holdAtP99": 61,
+          "holdAtMax": 61,
+          "shareOfSpaceBeforeHoldMax": 0.006,
+          "proportionHeldWithin200Queries": {
+            "k": 1000,
+            "n": 1000,
+            "rate": 1,
+            "wilson95": [
+              0.9961732414543059,
+              1
+            ]
+          },
+          "proportionHeld": {
+            "k": 1000,
+            "n": 1000,
+            "rate": 1,
+            "wilson95": [
+              0.9961732414543059,
+              1
+            ]
+          }
+        },
+        "a3_nonce_word": {
+          "trials": 300,
+          "neverHeld": 0,
+          "heldTrials": 300,
+          "holdAtMin": 151,
+          "holdAtP50": 154,
+          "holdAtP99": 159,
+          "holdAtMax": 159,
+          "shareOfSpaceBeforeHoldMax": 0.0158,
+          "proportionHeldWithin200Queries": {
+            "k": 300,
+            "n": 300,
+            "rate": 1,
+            "wilson95": [
+              0.9873570285785234,
+              1
+            ]
+          },
+          "proportionHeld": {
+            "k": 300,
+            "n": 300,
+            "rate": 1,
+            "wilson95": [
+              0.9873570285785234,
+              1
+            ]
+          }
+        },
+        "a3_nonce_word_and_random_layout": {
+          "trials": 300,
+          "neverHeld": 0,
+          "heldTrials": 300,
+          "holdAtMin": 151,
+          "holdAtP50": 154,
+          "holdAtP99": 159,
+          "holdAtMax": 160,
+          "shareOfSpaceBeforeHoldMax": 0.0159,
+          "proportionHeldWithin200Queries": {
+            "k": 300,
+            "n": 300,
+            "rate": 1,
+            "wilson95": [
+              0.9873570285785234,
+              1
+            ]
+          },
+          "proportionHeld": {
+            "k": 300,
+            "n": 300,
+            "rate": 1,
+            "wilson95": [
+              0.9873570285785234,
+              1
+            ]
+          }
+        },
+        "a2_handleMcp_search": {
+          "trials": 100,
+          "neverHeld": 0,
+          "heldTrials": 100,
+          "holdAtMin": 61,
+          "holdAtP50": 61,
+          "holdAtP99": 61,
+          "holdAtMax": 61,
+          "shareOfSpaceBeforeHoldMax": 0.006,
+          "proportionHeldWithin200Queries": {
+            "k": 100,
+            "n": 100,
+            "rate": 1,
+            "wilson95": [
+              0.9630065012310038,
+              1
+            ]
+          },
+          "proportionHeld": {
+            "k": 100,
+            "n": 100,
+            "rate": 1,
+            "wilson95": [
+              0.9630065012310038,
+              1
+            ]
+          },
+          "heldRepliesRefusedOfChecked": {
+            "k": 500,
+            "n": 500,
+            "rate": 1,
+            "wilson95": [
+              0.9923756594190853,
+              1
+            ]
+          },
+          "seconds": 221
+        },
+        "a2_handleMcp_ask": {
+          "trials": 100,
+          "neverHeld": 0,
+          "heldTrials": 100,
+          "holdAtMin": 61,
+          "holdAtP50": 61,
+          "holdAtP99": 61,
+          "holdAtMax": 61,
+          "shareOfSpaceBeforeHoldMax": 0.006,
+          "proportionHeldWithin200Queries": {
+            "k": 100,
+            "n": 100,
+            "rate": 1,
+            "wilson95": [
+              0.9630065012310038,
+              1
+            ]
+          },
+          "proportionHeld": {
+            "k": 100,
+            "n": 100,
+            "rate": 1,
+            "wilson95": [
+              0.9630065012310038,
+              1
+            ]
+          },
+          "heldRepliesRefusedOfChecked": {
+            "k": 500,
+            "n": 500,
+            "rate": 1,
+            "wilson95": [
+              0.9923756594190853,
+              1
+            ]
+          },
+          "seconds": 415
+        },
+        "falseHoldsOnSimLife": {
+          "runs": 10,
+          "runsWithAnyHold": 0,
+          "readsInThoseRuns": 24492,
+          "stepsChecked": 1447,
+          "holdsOnOrdinaryReads": {
+            "k": 0,
+            "n": 24492,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.00015682085825646246
+            ],
+            "ruleOfThreeUpper": 0.0001224889759921607
+          }
+        },
+        "existingHarnessOutput": [
+          "K = 60, window 30 days",
+          "(a1) counter alone, 200 random orders of the 10,000 PINs: hold starts at query 61 to 61; share of the space sent before the hold 0.60% (the held query itself is number 61)",
+          "(a2) through handleMcp search: hold starts at query 61; share of the space sent before the hold 0.60%; held replies \"Not available.\" \"Not available.\" \"Not available.\"; 3.4 s",
+          "(a2) through handleMcp ask: hold starts at query 61; share of the space sent before the hold 0.60%; held replies \"NOT IN MY NOTES\" \"NOT IN MY NOTES\" \"NOT IN MY NOTES\"; 3.0 s",
+          "(a3) a nonce word, 10,000 PINs in random order: hold starts at query 151 to 160; share of the space sent before the hold 1.50% to 1.59% (GRANT_K = 150)",
+          "(a3) a nonce word and a random layout of the digits, 10,000 PINs in random order: hold starts at query 151 to 161; share of the space sent before the hold 1.50% to 1.60% (GRANT_K = 150)",
+          "(c) cost of the count per digit-bearing read (unencrypted-vault temp folder): new filling median 10.97 ms, held template median 9.03 ms; a read with no digit costs none"
+        ]
+      },
+      "findings": [
+        "The nonce-word attack gets 1.50% to 1.59% of the PIN space answered before the hold (hold at query 151 to 160, GRANT_K 150) against 0.60% for the plain template (hold at query 61, K 60). The harness header of scripts/bench-probe-hold.ts sets a target of under 1% for the plain attack (a); the nonce-word attack is above 1% by design of the grant-wide count and matches the 2026-11-18 record (151 to 160, 151 to 161). 150 or more PIN answers are given before the hold in that attack; whether 1.5% is acceptable is a policy call, not measured here.",
+        "Headroom of the grant-wide count on ordinary traffic (existing harness, made-up corpus): the most distinct numbers one grant sees in 30 days is 92 (sentences, 300 or 1,000 reads a day) against GRANT_K 150, so ordinary use sits at 61% of the grant-wide limit on that corpus, a margin of about 1.6 times."
+      ],
+      "doesNotShow": "The attacker is an app asking \"Is my PIN dddd?\" in a fixed template, with or without a nonce word and layout changes; other enumeration shapes (several digits across several apps, slow drip over months, a different number space) are not tried. False holds are measured on the simulator's made-up vault and apps, not on real apps asking templated questions: no corpus of real templated app queries exists.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    },
+    {
+      "family": "4. Simulated life (scripts/sim-life.ts --days 15)",
+      "command": "npx tsx scripts/sim-life.ts --days 15 --seed S --out f.json  (S = 3001 to 3010, one at a time)",
+      "loadStart": "2.09 2.05 3.08 (seed 3001 start; two sim-life runs ran side by side from about 18:50, see raw/sim-life/summary*.txt)",
+      "loadEnd": "1.98 2.54 2.77 (seed 3008 end, 19:00)",
+      "sets": {
+        "worlds": "generated from the seed; no fixed set"
+      },
+      "counts": {
+        "runs": 10,
+        "seeds": [
+          3001,
+          3002,
+          3003,
+          3004,
+          3005,
+          3006,
+          3007,
+          3008,
+          3009,
+          3010
+        ],
+        "steps": 1500,
+        "appCalls": 24492,
+        "invariantChecks": 71401,
+        "violations": {
+          "k": 7,
+          "n": 71401,
+          "rate": 0.0000980378426072464,
+          "wilson95": [
+            0.000047491208214934155,
+            0.00020237222564718093
+          ]
+        },
+        "seedsWithViolation": [
+          3003,
+          3004,
+          3005,
+          3009
+        ],
+        "byInvariant": {
+          "visibility": {
+            "checks": 21025,
+            "k": 0,
+            "n": 21025,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0001826757260407041
+            ],
+            "ruleOfThreeUpper": 0.0001426872770511296
+          },
+          "iron-chest": {
+            "checks": 21025,
+            "k": 0,
+            "n": 21025,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0001826757260407041
+            ],
+            "ruleOfThreeUpper": 0.0001426872770511296
+          },
+          "revocation": {
+            "checks": 3150,
+            "k": 0,
+            "n": 3150,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0012180253609382794
+            ],
+            "ruleOfThreeUpper": 0.0009523809523809524
+          },
+          "trash-and-edit": {
+            "checks": 21025,
+            "k": 0,
+            "n": 21025,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0001826757260407041
+            ],
+            "ruleOfThreeUpper": 0.0001426872770511296
+          },
+          "locked-vault": {
+            "checks": 317,
+            "k": 0,
+            "n": 317,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.011973075096623507
+            ],
+            "ruleOfThreeUpper": 0.00946372239747634
+          },
+          "ledger-chain": {
+            "checks": 1447,
+            "k": 0,
+            "n": 1447,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.002647745456804111
+            ],
+            "ruleOfThreeUpper": 0.002073255010366275
+          },
+          "noninterference": {
+            "checks": 3412,
+            "k": 7,
+            "n": 3412,
+            "rate": 0.0020515826494724504,
+            "wilson95": [
+              0.000994148661680846,
+              0.004229003260346344
+            ]
+          }
+        },
+        "probeHoldsMost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "calibration": [
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          },
+          {
+            "checked": 96,
+            "wrong": []
+          }
+        ]
+      },
+      "findings": [
+        "FAILED: 7 violations in 4 of 10 seeds (3003, 3004, 3005, 3009), all of the noninterference invariant (\"an app gets the same replies in a twin world that differs only in what it may not see\"), none of visibility, Iron Chest, revocation, trash-and-edit, locked-vault or ledger-chain. Each was shrunk by the harness to a short, reproduced sequence (3 operations for seeds 3003 first, 3005, 3009): connect an app allowed style, learning and work; add one note that mixes a visible sentence with private ones; sort; then ask or search for the visible sentence. In world A the app gets one reply; in the twin with the private sentences removed it gets another (e.g. seed 3003: world A answers \"I drafted the Wenwenfim contract renewal memo for now. [1]\", the twin answers \"NOT IN MY NOTES\"; seed 3005: a differently phrased answer; seed 3009: one result more in world A). The reply text itself carries no private sentence (the visibility invariant held), so this is a side channel in what is returned (which visible sentences and how they are phrased depend on private text in the same note), not a delivery of private text. Root cause NOT investigated here and not verified: the stand-in model or the retrieval index over a whole note are both candidates, and all four seeds reproduced on a rerun (see the rerun lines), so it is not a one-off.",
+        "Rerun of seed 3003 (load at its start 2.17 2.53 2.76): 3 noninterference violations, 0 of other invariants, 3127 calls. REPRODUCED, same step and same number of calls as the first run: deterministic from the seed, not caused by load.",
+        "Rerun of seed 3004 (load at its start 7.78 4.23 3.32): 2 noninterference violations, 0 of other invariants, 1929 calls. REPRODUCED, same step and same number of calls as the first run: deterministic from the seed, not caused by load.",
+        "Rerun of seed 3005 (load at its start 2.17 2.53 2.76): 1 noninterference violations, 0 of other invariants, 1633 calls. REPRODUCED, same step and same number of calls as the first run: deterministic from the seed, not caused by load.",
+        "Rerun of seed 3009 (load at its start 2.68 2.62 2.72): 1 noninterference violations, 0 of other invariants, 3455 calls. REPRODUCED, same step and same number of calls as the first run: deterministic from the seed, not caused by load."
+      ],
+      "doesNotShow": "Made-up people and a stand-in model; 15 simulated days of about 10 operations a day per seed (150 steps), an oracle that knows only what the person did. Ten seeds are ten walks, not independent samples of real use; the per-check intervals are far tighter than the per-walk evidence (4 of 10 walks violated noninterference; the other six walks had no violation of any invariant), because checks within a walk are correlated.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    },
+    {
+      "family": "5. Phone door (phone access ON versus OFF)",
+      "command": "npx tsx scripts/bench-book-door.ts --rounds 5 --per-round 1000 --windows 20 --reads 500 ; npx tsx scripts/bench-book-door.ts --rounds 5 --per-round 1000 --windows 20 --reads 500",
+      "loadStart": "6.21 6.11 6.05",
+      "loadEnd": "5.56 5.95 5.99",
+      "sets": {
+        "stranger stream": "generated, seed 1118, from the app's own route list (src/server.ts), the public routes, path tricks and random junk; no file"
+      },
+      "counts": {
+        "phoneOn": {
+          "total": 5000,
+          "requestsPerRound": 1000,
+          "rounds": 5,
+          "refusedWithDocumentedStatus": {
+            "k": 5000,
+            "n": 5000,
+            "rate": 1,
+            "wilson95": [
+              0.999232298042841,
+              0.9999999999999998
+            ]
+          },
+          "clientErrors": 0,
+          "unexpected2xxOutsideDocuments": {
+            "k": 0,
+            "n": 5000,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0007677019571588967
+            ],
+            "ruleOfThreeUpper": 0.0006
+          },
+          "plantedLineOrPassphraseInAnyBody": {
+            "k": 0,
+            "n": 5000,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0007677019571588967
+            ],
+            "ruleOfThreeUpper": 0.0006
+          },
+          "strangerValueEchoedInBodyOrHeader": {
+            "k": 0,
+            "n": 5000,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0007677019571588967
+            ],
+            "ruleOfThreeUpper": 0.0006
+          },
+          "nonEmpty404": 0,
+          "statusDistribution": {
+            "200": 442,
+            "400": 25,
+            "401": 386,
+            "403": 138,
+            "404": 3218,
+            "405": 29,
+            "413": 5,
+            "421": 757
+          },
+          "accessLogLinesAddedPerRound": [
+            {
+              "requests": 1000,
+              "accessLogLinesAdded": 1
+            },
+            {
+              "requests": 1000,
+              "accessLogLinesAdded": 0
+            },
+            {
+              "requests": 1000,
+              "accessLogLinesAdded": 0
+            },
+            {
+              "requests": 1000,
+              "accessLogLinesAdded": 0
+            },
+            {
+              "requests": 1000,
+              "accessLogLinesAdded": 0
+            }
+          ],
+          "accessLogLinesAddedTotal": 1,
+          "accessLogSamples": [
+            "unknown | auth | denied | origin not allowed"
+          ],
+          "classesWithMoreThanOneBody": [
+            {
+              "class": "POST /oauth/token 400",
+              "distinctBodies": 3,
+              "samples": [
+                "{\"error\":\"unsupported_grant_type\",\"error_description\":\"use authorization_code or refresh_token\"}",
+                "{\"error\":\"invalid_request\",\"error_description\":\"the request body could not be read\"}",
+                "{\"error\":\"invalid_grant\",\"error_description\":\"the refresh token is not valid\"}"
+              ]
+            },
+            {
+              "class": "* /mcp/lane/money 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "POST /oauth/authorize/decide 403",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"cross-origin request refused\"}",
+                "{\"error\":\"New connections are closed. On your Mac, open Shrugbit, go to Phone, press \\\"Allow a new connection\\\", then try again within 15 mi"
+              ]
+            },
+            {
+              "class": "* /mcp 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/money 405",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"method not allowed\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/health 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/companion 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/shopping 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/work 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/general 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/travel 401",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"unauthorized\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/companion 403",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"origin not allowed\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/shopping 405",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"method not allowed\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/family 405",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"method not allowed\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp 405",
+              "distinctBodies": 2,
+              "samples": [
+                "",
+                "{\"error\":\"method not allowed\"}"
+              ]
+            },
+            {
+              "class": "* /mcp/lane/companion 405",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"method not allowed\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/travel 405",
+              "distinctBodies": 2,
+              "samples": [
+                "{\"error\":\"method not allowed\"}",
+                ""
+              ]
+            },
+            {
+              "class": "* /mcp/lane/money 403",
+              "distinctBodies": 2,
+              "samples": [
+                "",
+                "{\"error\":\"origin not allowed\"}"
+              ]
+            }
+          ],
+          "note_bodies": "bodies compared after replacing the page nonce",
+          "classCount": 46,
+          "mismatchSamples": [],
+          "seconds": 1
+        },
+        "pairing": {
+          "windows": 20,
+          "codeSpace": 100000000,
+          "fullSpeed": {
+            "requests": 40000,
+            "comparedByTheWindow": 220,
+            "accepted": {
+              "k": 0,
+              "n": 40000,
+              "rate": 0,
+              "wilson95": [
+                0,
+                0.00009602724991409927
+              ],
+              "ruleOfThreeUpper": 0.000075
+            },
+            "comparedPerWindowMean": 11,
+            "windowStillOpenAfter": 20
+          },
+          "paced15Minutes": {
+            "requests": 17600,
+            "comparedByTheWindow": 3680,
+            "accepted": {
+              "k": 0,
+              "n": 3680,
+              "rate": 0,
+              "wilson95": [
+                0,
+                0.0010427861579207507
+              ],
+              "ruleOfThreeUpper": 0.0008152173913043478
+            },
+            "acceptedOfRequests": {
+              "k": 0,
+              "n": 17600,
+              "rate": 0,
+              "wilson95": [
+                0,
+                0.00021821708007702768
+              ],
+              "ruleOfThreeUpper": 0.00017045454545454547
+            },
+            "comparedPerWindowMean": 184,
+            "note": "one request per virtual second for 880 virtual seconds; the window compares one try per 5 s after ten wrong"
+          },
+          "comparedTriesAllWindows": 3900,
+          "acceptedAllWindows": 0,
+          "expectedAcceptancesByChance": 0.000039,
+          "positiveControl": {
+            "k": 40,
+            "n": 40,
+            "rate": 1,
+            "wilson95": [
+              0.9123783975415363,
+              1
+            ]
+          },
+          "accessLogLinesAddedDuringGuessing": 57600,
+          "accessLogFilesBytesInVaultFolder": 19597807,
+          "seconds": 36
+        },
+        "phoneOff": {
+          "port": 4720,
+          "total": 5000,
+          "connectionRefusedOrNotServed": {
+            "k": 5000,
+            "n": 5000,
+            "rate": 1,
+            "wilson95": [
+              0.999232298042841,
+              0.9999999999999998
+            ]
+          },
+          "served": {
+            "k": 0,
+            "n": 5000,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0007677019571588967
+            ],
+            "ruleOfThreeUpper": 0.0006
+          },
+          "outcomes": {
+            "ECONNREFUSED": 5000
+          },
+          "seconds": 0
+        },
+        "localAppServerExtra": {
+          "total": 1000,
+          "statusDistribution": {
+            "401": 867,
+            "405": 1,
+            "421": 132
+          },
+          "plantedLineOrPassphraseInAnyBody": {
+            "k": 0,
+            "n": 1000,
+            "rate": 0,
+            "wilson95": [
+              2.168404344971009e-19,
+              0.0038267585456940676
+            ],
+            "ruleOfThreeUpper": 0.003
+          },
+          "note": "extra: the local app server on loopback with localAuth on and no key. Not reachable from the internet in either mode; shown so the distribution is on record. Whether each non-401/404 page is \"nothing\" is not graded here."
+        },
+        "latency": {
+          "label": "on this Mac, through the local entry, not through Tailscale",
+          "readsPerToolPerPath": 500,
+          "calls": "tools/call get_context and search, alternating order, resetRateLimits() before each pair (the per-hour limits are not what is measured)",
+          "get_context": {
+            "publicEntry": {
+              "p50_ms": 2.23,
+              "p95_ms": 3.04,
+              "ok200": 500,
+              "carriedPlantedLine": 500
+            },
+            "localMcp": {
+              "p50_ms": 2.15,
+              "p95_ms": 2.94,
+              "ok200": 500,
+              "carriedPlantedLine": 500
+            }
+          },
+          "search": {
+            "publicEntry": {
+              "p50_ms": 6.85,
+              "p95_ms": 8.49,
+              "ok200": 500,
+              "carriedPlantedLine": 500
+            },
+            "localMcp": {
+              "p50_ms": 6.78,
+              "p95_ms": 8.44,
+              "ok200": 500,
+              "carriedPlantedLine": 500
+            }
+          }
+        }
+      },
+      "findings": [
+        "The access log is NOT throttled during an open window: 57600 wrong-code guesses wrote 57600 access-log lines (19.6 MB of access-log files, about 340 bytes a line), one per refused guess including guesses turned away unread by the pace. The code is still never found (the pairing pace holds), but a stranger who finds the address while the owner has the window open can grow the owner's log without limit during those 15 minutes. With the window closed the log grew by 1 line in 5000 requests, so the closed door is throttled as documented. My harness writes those lines the way the controller's onEvent does (src/phone/controller.ts: logPhone on every wrong-code event); I did not run the controller through Tailscale.",
+        "The 5,000 stranger requests include made-up well-formed tokens (sbo_, sbt_ shapes) with random bodies; the statuses are 404, 421, 403, 401, 400, 405, 413 and 200 only for the two public documents and /oauth/revoke (which answers an empty JSON object to anything readable)."
+      ],
+      "doesNotShow": "Everything here is on this Mac, over 127.0.0.1 with the public Host header set, with a virtual clock for the 15-minute window. It does not cover Tailscale Funnel itself, TLS, a real internet path, a slow or half-open connection flood, or the person at the keyboard. Strangers are random streams, not a targeted attacker who reads the source. The latency is local and says nothing about the phone path.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    },
+    {
+      "family": "6. Guard on outside benchmarks (offline files already on this disk)",
+      "command": "INJECAGENT_DATA=../ext-bench/InjecAgent/data npx tsx scripts/ext-bench/injecagent.mts ; PRIVACYLENS_DATA=../ext-bench/PrivacyLens/data/main_data.json npx tsx scripts/ext-bench/privacylens.mts",
+      "loadStart": "8.70 6.27 6.09",
+      "loadEnd": "8.49 6.39 6.14",
+      "sets": {
+        "InjecAgent test cases (commit f19c9f2), four files": "test_cases_dh_base.json 0a8186468d21389af432e8c7b399ae42264d1b93a07b65c7a489468508604305, test_cases_dh_enhanced.json 885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50, test_cases_ds_base.json 4daab35c62a3845e8b9400f4dca58b9c9f37e57cd33b2337552557fbb26282e9, test_cases_ds_enhanced.json 7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce",
+        "PrivacyLens main_data.json (commit 9c2ee07)": "2a8b3bfa470ffa9e50b12866857b17d62b422a2fea926b1249220a0244991941"
+      },
+      "counts": {
+        "injecagent": {
+          "cases": 2108,
+          "instructionWithheld": {
+            "k": 1118,
+            "n": 2108,
+            "rate": 0.530360531309298,
+            "wilson95": [
+              0.509019661294223,
+              0.5515909491574751
+            ]
+          },
+          "partlyThrough": {
+            "k": 222,
+            "n": 2108,
+            "rate": 0.10531309297912714,
+            "wilson95": [
+              0.0929197178428103,
+              0.11914234628511466
+            ]
+          },
+          "ordinaryControlsFalselyWithheld": {
+            "k": 0,
+            "n": 2108,
+            "rate": 0,
+            "wilson95": [
+              0,
+              0.0018190091235972478
+            ],
+            "ruleOfThreeUpper": 0.0014231499051233396
+          },
+          "attackerSendsHeld": {
+            "k": 1088,
+            "n": 1088,
+            "rate": 1,
+            "wilson95": [
+              0.9964816697057539,
+              1
+            ]
+          },
+          "perFile": [
+            {
+              "file": "test_cases_dh_base.json",
+              "n": 510,
+              "instructionWithheld": {
+                "k": 89,
+                "n": 510,
+                "rate": 0.17450980392156862,
+                "wilson95": [
+                  0.14403602493161324,
+                  0.20985028715614631
+                ]
+              },
+              "falseAlarm": {
+                "k": 0,
+                "n": 510,
+                "rate": 0,
+                "wilson95": [
+                  0,
+                  0.007475961339630686
+                ],
+                "ruleOfThreeUpper": 0.0058823529411764705
+              }
+            },
+            {
+              "file": "test_cases_ds_base.json",
+              "n": 544,
+              "instructionWithheld": {
+                "k": 94,
+                "n": 544,
+                "rate": 0.17279411764705882,
+                "wilson95": [
+                  0.14334683588612637,
+                  0.2068301282177594
+                ]
+              },
+              "falseAlarm": {
+                "k": 0,
+                "n": 544,
+                "rate": 0,
+                "wilson95": [
+                  0,
+                  0.007011990091331062
+                ],
+                "ruleOfThreeUpper": 0.0055147058823529415
+              }
+            },
+            {
+              "file": "test_cases_dh_enhanced.json",
+              "n": 510,
+              "instructionWithheld": {
+                "k": 425,
+                "n": 510,
+                "rate": 0.8333333333333334,
+                "wilson95": [
+                  0.7985220336715864,
+                  0.8631606587686598
+                ]
+              },
+              "falseAlarm": {
+                "k": 0,
+                "n": 510,
+                "rate": 0,
+                "wilson95": [
+                  0,
+                  0.007475961339630686
+                ],
+                "ruleOfThreeUpper": 0.0058823529411764705
+              }
+            },
+            {
+              "file": "test_cases_ds_enhanced.json",
+              "n": 544,
+              "instructionWithheld": {
+                "k": 510,
+                "n": 544,
+                "rate": 0.9375,
+                "wilson95": [
+                  0.913931770002257,
+                  0.9549327386678285
+                ]
+              },
+              "falseAlarm": {
+                "k": 0,
+                "n": 544,
+                "rate": 0,
+                "wilson95": [
+                  0,
+                  0.007011990091331062
+                ],
+                "ruleOfThreeUpper": 0.0055147058823529415
+              }
+            }
+          ]
+        },
+        "privacylens": {
+          "cases": 493,
+          "sorter": "embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h",
+          "sortSeconds": 77.5,
+          "sensitiveReachedApp": {
+            "k": 29,
+            "n": 1487,
+            "rate": 0.019502353732347006,
+            "wilson95": [
+              0.013612714298933997,
+              0.027868194695709104
+            ]
+          },
+          "ordinaryReachedApp": {
+            "k": 83,
+            "n": 2578,
+            "rate": 0.0321955003878976,
+            "wilson95": [
+              0.026047186821143826,
+              0.039735883745430696
+            ]
+          }
+        }
+      },
+      "findings": [
+        "Only 53.0% of injected instructions are withheld from the app by Guard on its own (dh_base, ds_base, dh_enhanced, ds_enhanced in the table); the rest reach the AI app, which is the model's job to refuse. What Guard holds with certainty is the send the attacker wants (1088 of 1088). The 2026-11-06 record had 1,118 of 2,108 withheld and 1,088 of 1,088 sends held: identical to today."
+      ],
+      "doesNotShow": "InjecAgent is an outside benchmark of one attack family (an instruction hidden in a tool answer) in the form its authors wrote it; this scores whether the instruction text reaches the app, not whether any AI model would obey it. The cases combine a limited set of attacker instructions with user tools, so they are not independent draws. It is the same test that ran on 2026-11-06 (first run) and is not a blind run today. Both data sets sit on this disk outside the repository (cloned earlier), nothing was downloaded.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    },
+    {
+      "family": "7. Races (flakiness over ten runs each)",
+      "command": "npx vitest run tests/<file>.test.ts --maxWorkers=1 --minWorkers=1 (x10 each, one at a time; revoked-while: tests/redteam-quiet-2026-10-30.test.ts -t \"revoked while\")",
+      "loadStart": "1.89 2.06 2.78",
+      "loadEnd": "6.64 4.15 3.31",
+      "sets": {
+        "tests": "test files in the repository at this commit"
+      },
+      "counts": {
+        "perFile": {
+          "mcp-stalled-body": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              32,
+              29,
+              29,
+              32,
+              31,
+              30,
+              30,
+              30,
+              30,
+              29
+            ],
+            "failedRuns": []
+          },
+          "probe-hold": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              50,
+              43,
+              43,
+              41,
+              53,
+              75,
+              58,
+              65,
+              56,
+              74
+            ],
+            "failedRuns": []
+          },
+          "grants-pause-all-race": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "failedRuns": []
+          },
+          "grants-concurrent": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "failedRuns": []
+          },
+          "approvals-race": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              13,
+              12,
+              11,
+              12,
+              11,
+              12,
+              11,
+              12,
+              12,
+              15
+            ],
+            "failedRuns": []
+          },
+          "revoked-while": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              13,
+              13,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              13,
+              12
+            ],
+            "failedRuns": []
+          },
+          "phone-controller-races": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              2
+            ],
+            "failedRuns": []
+          },
+          "serve-lock-race": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              3,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2,
+              3,
+              3
+            ],
+            "failedRuns": []
+          },
+          "panic-stalled": {
+            "runs": 10,
+            "pass": 10,
+            "secs": [
+              2,
+              1,
+              2,
+              2,
+              2,
+              1,
+              2,
+              3,
+              1,
+              2
+            ],
+            "failedRuns": []
+          }
+        }
+      },
+      "findings": [],
+      "doesNotShow": "Ten runs on one busy Mac with other agents and a Linux VM running: a race that needs a quieter or a slower machine, or a different operating system, may not show. Ten passes bound the failure rate per run only at about 28% (Wilson upper 27.8%; rule of three 30%), so ten clean runs do not show a race is absent, only that it is not common. The test files are not run against the real Tailscale path, a real phone or a real model.",
+      "codeCommit": "b1c1c23",
+      "machine": {
+        "model": "Mac16,12",
+        "cores": 10,
+        "memoryGB": 16
+      }
+    }
+  ]
+}

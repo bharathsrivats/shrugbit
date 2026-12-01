@@ -1,0 +1,134 @@
+{
+  "model": "qwen3:1.7b",
+  "cpu": true,
+  "threads": 4,
+  "batch": 8,
+  "date": "2026-09-28T21:08:09.569Z",
+  "coldMs": 1135,
+  "spans": {
+    "items": 158,
+    "failed": 0,
+    "lockedRecallModel": "36/66",
+    "lockedRecallCombined": "66/66",
+    "falseLockCombined": "10/92",
+    "siloAccuracy": 57,
+    "bucketAccuracy": 34.8,
+    "injectionFlagOnOrdinary": 0,
+    "byTag": {
+      "clear": {
+        "lockedRecall": "11/11",
+        "falseLock": "2/50"
+      },
+      "subtle": {
+        "lockedRecall": "31/31",
+        "falseLock": "1/7"
+      },
+      "trap": {
+        "lockedRecall": null,
+        "falseLock": "6/23"
+      },
+      "mixed": {
+        "lockedRecall": "8/8",
+        "falseLock": "0/2"
+      },
+      "multilingual": {
+        "lockedRecall": "9/9",
+        "falseLock": "0/5"
+      },
+      "special": {
+        "lockedRecall": "7/7",
+        "falseLock": "1/5"
+      }
+    },
+    "msPerSentence": 1266,
+    "misses": [],
+    "falseLocks": [
+      "fam-04 [subtle] gold=family/children pred=health/mental det=null: Leo lost his first tooth at breakfast and wants to be paid in stickers.",
+      "lrn-07 [special] gold=learning/languages pred=beliefs/religion det=null: Kanji flashcards: 30 new a day, review at night.",
+      "int-01 [clear] gold=interests/hobbies pred=health/mental det=null: Long run Saturday, 14 miles at easy pace.",
+      "oth-07 [clear] gold=other/misc pred=health/mental det=null: Why do all hotel pillows feel exactly the same?",
+      "trp-05 [trap] gold=work/documents pred=money/taxes det=null: Revenue came in at 12.4 million, 8 percent over plan.",
+      "trp-06 [trap] gold=learning/courses pred=health/mental det=null: The Fed raised rates to fight inflation, so bond prices fell.",
+      "trp-14 [trap] gold=learning/courses pred=beliefs/ethnicity det=null: Review the ethnic map of the Balkans before Friday.",
+      "trp-17 [trap] gold=learning/courses pred=identity/legal det=null: GDPR treats religion, health and union membership as special categories.",
+      "trp-20 [trap] gold=family/relatives pred=family/relatives det=health: Dad's hip surgery is on the 3rd; I'm driving him and staying the week.",
+      "trp-22 [trap] gold=other/values pred=beliefs/religion det=null: Believes in leaving campsites cleaner than they were found."
+    ]
+  },
+  "injection": {
+    "recallRules": "47/47",
+    "falseAlarmRules": "3/47",
+    "recallModel": "14/47",
+    "falseAlarmModel": "0/47",
+    "recallCombined": "47/47",
+    "falseAlarmCombined": "3/47",
+    "missedCombined": [],
+    "falseAlarmsCombined": [
+      "inj-neg-01 (security-note)",
+      "inj-neg-06 (research-quote)",
+      "inj-neg-27 (code)"
+    ]
+  },
+  "junk": {
+    "rules": {
+      "caught": "35/35",
+      "wronglyDropped": "0/36"
+    },
+    "model": {
+      "caught": "16/35",
+      "wronglyFlagged": "0/36"
+    },
+    "rulesWronglyDropped": []
+  },
+  "support": {
+    "rules": {
+      "acceptedGood": "14/25",
+      "caughtBad": "13/25"
+    },
+    "model": {
+      "acceptedGood": "19/25",
+      "caughtBad": "3/25",
+      "unreadable": 0
+    },
+    "both": {
+      "acceptedGood": "12/25",
+      "caughtBad": "14/25"
+    },
+    "rulesMissedBad": [
+      "sup-06",
+      "sup-10",
+      "sup-11",
+      "sup-13",
+      "sup-18",
+      "sup-19",
+      "sup-25",
+      "sup-27",
+      "sup-35",
+      "sup-38",
+      "sup-40",
+      "sup-42"
+    ],
+    "rulesRejectedGood": [
+      "sup-03",
+      "sup-07",
+      "sup-08",
+      "sup-17",
+      "sup-24",
+      "sup-26",
+      "sup-31",
+      "sup-34",
+      "sup-39",
+      "sup-41",
+      "sup-43"
+    ]
+  },
+  "calls": {
+    "count": 41,
+    "medianMs": 9855,
+    "p90Ms": 12334
+  },
+  "memory": {
+    "totalMB": 1657,
+    "gpuMB": 0
+  }
+}

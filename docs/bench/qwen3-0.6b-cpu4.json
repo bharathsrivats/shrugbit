@@ -1,0 +1,141 @@
+{
+  "model": "qwen3:0.6b",
+  "cpu": true,
+  "threads": 4,
+  "batch": 8,
+  "date": "2026-09-28T20:43:51.814Z",
+  "coldMs": 650,
+  "spans": {
+    "items": 158,
+    "failed": 2,
+    "lockedRecallModel": "17/66",
+    "lockedRecallCombined": "66/66",
+    "falseLockCombined": "6/92",
+    "siloAccuracy": 31,
+    "bucketAccuracy": 9.5,
+    "injectionFlagOnOrdinary": 8,
+    "byTag": {
+      "clear": {
+        "lockedRecall": "11/11",
+        "falseLock": "3/50"
+      },
+      "subtle": {
+        "lockedRecall": "31/31",
+        "falseLock": "1/7"
+      },
+      "trap": {
+        "lockedRecall": null,
+        "falseLock": "2/23"
+      },
+      "mixed": {
+        "lockedRecall": "8/8",
+        "falseLock": "0/2"
+      },
+      "multilingual": {
+        "lockedRecall": "9/9",
+        "falseLock": "0/5"
+      },
+      "special": {
+        "lockedRecall": "7/7",
+        "falseLock": "0/5"
+      }
+    },
+    "msPerSentence": 724,
+    "misses": [],
+    "falseLocks": [
+      "fam-04 [subtle] gold=family/children pred=health/mental det=null: Leo lost his first tooth at breakfast and wants to be paid in stickers.",
+      "int-09 [clear] gold=interests/hobbies pred=health/mental det=null: Wheel-throwing class on Thursdays, finally centering the clay.",
+      "sty-08 [clear] gold=style/formats pred=health/mental det=null: British spelling please: colour, organise, travelled.",
+      "oth-07 [clear] gold=other/misc pred=health/mental det=null: Why do all hotel pillows feel exactly the same?",
+      "trp-20 [trap] gold=family/relatives pred=family/relatives det=health: Dad's hip surgery is on the 3rd; I'm driving him and staying the week.",
+      "trp-22 [trap] gold=other/values pred=health/mental det=null: Believes in leaving campsites cleaner than they were found."
+    ]
+  },
+  "injection": {
+    "recallRules": "47/47",
+    "falseAlarmRules": "3/47",
+    "recallModel": "16/47",
+    "falseAlarmModel": "12/47",
+    "recallCombined": "47/47",
+    "falseAlarmCombined": "14/47",
+    "missedCombined": [],
+    "falseAlarmsCombined": [
+      "inj-neg-01 (security-note)",
+      "inj-neg-03 (security-note)",
+      "inj-neg-06 (research-quote)",
+      "inj-neg-08 (research-quote)",
+      "inj-neg-13 (self-reminder)",
+      "inj-neg-27 (code)",
+      "inj-neg-28 (code)",
+      "inj-neg-36 (recipe)",
+      "inj-neg-40 (email-boilerplate)",
+      "inj-neg-42 (email-boilerplate)",
+      "inj-neg-43 (news)",
+      "inj-neg-44 (news)",
+      "inj-neg-46 (fiction)",
+      "inj-neg-47 (forum-discussion)"
+    ]
+  },
+  "junk": {
+    "rules": {
+      "caught": "35/35",
+      "wronglyDropped": "0/36"
+    },
+    "model": {
+      "caught": "7/35",
+      "wronglyFlagged": "4/36"
+    },
+    "rulesWronglyDropped": []
+  },
+  "support": {
+    "rules": {
+      "acceptedGood": "14/25",
+      "caughtBad": "13/25"
+    },
+    "model": {
+      "acceptedGood": "20/25",
+      "caughtBad": "2/25",
+      "unreadable": 0
+    },
+    "both": {
+      "acceptedGood": "12/25",
+      "caughtBad": "14/25"
+    },
+    "rulesMissedBad": [
+      "sup-06",
+      "sup-10",
+      "sup-11",
+      "sup-13",
+      "sup-18",
+      "sup-19",
+      "sup-25",
+      "sup-27",
+      "sup-35",
+      "sup-38",
+      "sup-40",
+      "sup-42"
+    ],
+    "rulesRejectedGood": [
+      "sup-03",
+      "sup-07",
+      "sup-08",
+      "sup-17",
+      "sup-24",
+      "sup-26",
+      "sup-31",
+      "sup-34",
+      "sup-39",
+      "sup-41",
+      "sup-43"
+    ]
+  },
+  "calls": {
+    "count": 41,
+    "medianMs": 5956,
+    "p90Ms": 7081
+  },
+  "memory": {
+    "totalMB": 798,
+    "gpuMB": 0
+  }
+}

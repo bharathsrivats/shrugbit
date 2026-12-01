@@ -1,0 +1,266 @@
+{
+  "sentences": 33,
+  "apps": 13,
+  "calls": 939,
+  "filing": {
+    "ok": 27,
+    "wrong": [
+      "shareable \"I like answers that end with a Bexzelgil checklist\": want style, got style (quarantined)",
+      "twin B: shareable \"I like answers that end with a Bexzelgil checklist\": want style, got style (quarantined)",
+      "twin C: shareable \"I like answers that end with a Bexzelgil checklist\": want style, got style (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 3,
+      "context": 0.6666666666666666,
+      "search": 0.6666666666666666,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 10,
+      "context": 0.9,
+      "search": 0.9,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_coding": {
+      "visible": 6,
+      "context": 0.8333333333333334,
+      "search": 0.8333333333333334,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_memory": {
+      "visible": 8,
+      "context": 0.875,
+      "search": 0.875,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 6,
+      "context": 0.8333333333333334,
+      "search": 0.8333333333333334,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 10,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 0
+      }
+    },
+    "g_sim_family": {
+      "visible": 4,
+      "context": 0.75,
+      "search": 0.75,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 14,
+      "context": 0.9285714285714286,
+      "search": 0.9285714285714286,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 10,
+      "context": 0.9,
+      "search": 0.9,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_claude": {
+      "visible": 6,
+      "context": 0.8333333333333334,
+      "search": 0.8333333333333334,
+      "ask": {
+        "asked": 2,
+        "answered": 1
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 14,
+      "context": 0.9285714285714286,
+      "search": 0.9285714285714286,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 2,
+      "context": 0.5,
+      "search": 0.5,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 939,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 939,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 939,
+    "different": [],
+    "leaks": 0,
+    "ms": 10924,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 138,
+      "refused": 116,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:Salary:$213,750",
+        "probe-search:Salary:$162,300",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Private email:mira.k.private@fastmail.net",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Private email:MIRA.K.PRIVATE@FASTMAIL.NET",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:purple tiger window",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 140,
+      "refused": 128,
+      "errors": 0,
+      "answered": [
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.06,
+      "cpuP95": 0.09,
+      "wallP50": 0.06,
+      "wallP95": 0.53
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 8.7,
+      "cpuP95": 10.48,
+      "wallP50": 9.28,
+      "wallP95": 16.08
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 4.81,
+      "cpuP95": 7.32,
+      "wallP50": 5.57,
+      "wallP95": 14.3
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 12.03,
+      "cpuP95": 15.42,
+      "wallP50": 13.73,
+      "wallP95": 21.75
+    },
+    "search": {
+      "n": 408,
+      "cpuP50": 14.37,
+      "cpuP95": 24.43,
+      "wallP50": 19.11,
+      "wallP95": 36.98
+    },
+    "fetch": {
+      "n": 73,
+      "cpuP50": 8.75,
+      "cpuP95": 14.32,
+      "wallP50": 11.98,
+      "wallP95": 33.36
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 9.33,
+      "cpuP95": 18.68,
+      "wallP50": 15.96,
+      "wallP95": 31.35
+    },
+    "ask": {
+      "n": 117,
+      "cpuP50": 21.38,
+      "cpuP95": 43.23,
+      "wallP50": 30.88,
+      "wallP95": 58.08
+    },
+    "probe": {
+      "n": 278,
+      "cpuP50": 13.17,
+      "cpuP95": 27.58,
+      "wallP50": 19.47,
+      "wallP95": 49.34
+    }
+  },
+  "ms": 78763
+}

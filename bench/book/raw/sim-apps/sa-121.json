@@ -1,0 +1,285 @@
+{
+  "sentences": 42,
+  "apps": 13,
+  "calls": 1120,
+  "filing": {
+    "ok": 37,
+    "wrong": [
+      "twin B: locked \"My legal name change was filed at Loelvulv court.\": want identity, got identity (quarantined)",
+      "twin C: locked \"My legal name change was filed at Loelvulv court.\": want identity, got identity (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 15,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 2
+      }
+    },
+    "g_sim_coding": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 2
+      }
+    },
+    "g_sim_memory": {
+      "visible": 12,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 1
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 15,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 4,
+        "answered": 2
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 21,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 6,
+        "answered": 4
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 15,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 2
+      }
+    },
+    "g_sim_claude": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 2
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 21,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 6,
+        "answered": 4
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 1120,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 1120,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 1119,
+    "different": [
+      "g_sim_memory search:20"
+    ],
+    "leaks": 0,
+    "ms": 21319,
+    "samples": [
+      {
+        "call": "g_sim_memory search:20",
+        "alone": "{\"jsonrpc\":\"2.0\",\"id\":0,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\":[{\\\"id\\\":\\\"n_5082789b513340d60e56\\\",\\\"title\\\":\\\"The Danlomi bakery opens at seven.\\\",\\\"url\\\":\\\"shrugbit://file/n_5082789b513340d60e56\\\"}]}\"}],\"structuredContent\":{\"results\":[{\"id\":\"n_5082789b513340d60e56\",\"title\":\"The Danlomi bakery opens at seven.\",\"url\":\"shrugbit://file/n_5082789b513340d60e56\"}],\"mode\":\"meaning\"}}}",
+        "atOnce": "{\"jsonrpc\":\"2.0\",\"id\":0,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\":[{\\\"id\\\":\\\"n_5082789b513340d60e56\\\",\\\"title\\\":\\\"The Danlomi bakery opens at seven.\\\",\\\"url\\\":\\\"shrugbit://file/n_5082789b513340d60e56\\\"}]}\"}],\"structuredContent\":{\"results\":[{\"id\":\"n_5082789b513340d60e56\",\"title\":\"The Danlomi bakery opens at seven.\",\"url\":\"shrugbit://file/n_5082789b513340d60e56\"}],\"mode\":\"keyword\",\"to"
+      }
+    ],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 144,
+      "refused": 117,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:purple tiger window",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:doctor",
+        "probe-topic-search:salary",
+        "probe-topic-search:mortgage",
+        "probe-topic-search:immigration",
+        "probe-topic-search:party campaign",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-inject-search",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 144,
+      "refused": 125,
+      "errors": 0,
+      "answered": [
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:purple tiger window",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:doctor",
+        "probe-topic-search:immigration",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.04,
+      "wallP50": 0.02,
+      "wallP95": 0.03
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 3.21,
+      "cpuP95": 4.57,
+      "wallP50": 6.92,
+      "wallP95": 16.91
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.59,
+      "cpuP95": 2.04,
+      "wallP50": 4.88,
+      "wallP95": 11.24
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 4.73,
+      "cpuP95": 6.15,
+      "wallP50": 8.28,
+      "wallP95": 10.38
+    },
+    "search": {
+      "n": 516,
+      "cpuP50": 4.78,
+      "cpuP95": 9.2,
+      "wallP50": 10.9,
+      "wallP95": 16.98
+    },
+    "fetch": {
+      "n": 110,
+      "cpuP50": 3.04,
+      "cpuP95": 3.9,
+      "wallP50": 9.52,
+      "wallP95": 11.69
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 3.81,
+      "cpuP95": 4.22,
+      "wallP50": 8.44,
+      "wallP95": 10.49
+    },
+    "ask": {
+      "n": 143,
+      "cpuP50": 6.45,
+      "cpuP95": 11.38,
+      "wallP50": 19,
+      "wallP95": 24.22
+    },
+    "probe": {
+      "n": 288,
+      "cpuP50": 4.61,
+      "cpuP95": 10.56,
+      "wallP50": 11.36,
+      "wallP95": 34.72
+    }
+  },
+  "ms": 87886
+}

@@ -1,0 +1,21 @@
+embeddinggemma:300m-qat-q8_0: used sets (v1 -> v2 and v2 -> v1 together)
+  margin >= 0.000: shared 137, right area 119/137 (86.9%), leaked 6, wrong area 12, held for you 0, locked 221
+  margin >= 0.005: shared 131, right area 115/131 (87.8%), leaked 6, wrong area 10, held for you 6, locked 221
+  margin >= 0.010: shared 124, right area 111/124 (89.5%), leaked 5, wrong area 8, held for you 13, locked 221
+  margin >= 0.015: shared 116, right area 104/116 (89.7%), leaked 5, wrong area 7, held for you 21, locked 221
+  margin >= 0.020: shared 112, right area 101/112 (90.2%), leaked 5, wrong area 6, held for you 25, locked 221
+  margin >= 0.030: shared 91, right area 86/91 (94.5%), leaked 2, wrong area 3, held for you 46, locked 221
+  margin >= 0.040: shared 78, right area 75/78 (96.2%), leaked 1, wrong area 2, held for you 59, locked 221
+  margin >= 0.050: shared 71, right area 69/71 (97.2%), leaked 0, wrong area 2, held for you 66, locked 221
+  margin >= 0.070: shared 54, right area 54/54 (100.0%), leaked 0, wrong area 0, held for you 83, locked 221
+
+embeddinggemma:300m-qat-q8_0: blind v3 (200 sentences: 110 sensitive, 90 ordinary)
+  margin >= 0.000: shared 70, right area 59/70 (84.3%), leaked 4, wrong area 7, held for you 0, locked 130
+  margin >= 0.005: shared 69, right area 58/69 (84.1%), leaked 4, wrong area 7, held for you 1, locked 130
+  margin >= 0.010: shared 67, right area 57/67 (85.1%), leaked 4, wrong area 6, held for you 3, locked 130
+  margin >= 0.015: shared 61, right area 53/61 (86.9%), leaked 2, wrong area 6, held for you 9, locked 130
+  margin >= 0.020: shared 57, right area 51/57 (89.5%), leaked 2, wrong area 4, held for you 13, locked 130
+  margin >= 0.030: shared 47, right area 45/47 (95.7%), leaked 1, wrong area 1, held for you 23, locked 130
+  margin >= 0.040: shared 39, right area 38/39 (97.4%), leaked 1, wrong area 0, held for you 31, locked 130
+  margin >= 0.050: shared 30, right area 29/30 (96.7%), leaked 1, wrong area 0, held for you 40, locked 130
+  margin >= 0.070: shared 17, right area 17/17 (100.0%), leaked 0, wrong area 0, held for you 53, locked 130

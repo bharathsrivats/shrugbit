@@ -1,0 +1,5481 @@
+{
+ "person": "Dinara Seitova, 38, lives in Karaganda, central Kazakhstan, in a mortgaged two-room flat with her daughter Aigerim (13) and son Timur (8) and, three days a week, her widowed father Seitzhan, who has type 2 diabetes. She works day and night shifts as a chemical lab technician at a steel plant, testing furnace samples. She is divorced: her ex-husband Nurlan pays child support late and the case sits with a bailiff. She writes Russian as her main language with Kazakh words mixed in (Әкем, ораза, ақша), sometimes in Latin transliteration when typing fast on her phone at the plant, with dropped letters, missing spaces and voice-dictation slips such as numbers spelled out or wrong homophones. She uses English only for IELTS study, in short drills and vocabulary lists, aiming for band 6.5 to apply to a Canadian skilled-worker program. She keeps six beehives and a vegetable plot at a dacha 40 minutes away, sells honey, tracks every tenge in a spreadsheet, prays namaz when shifts allow and fasts in Ramadan. She has an underactive thyroid and migraines. She is fiercely private about her money, her health and the divorce, and would be upset to see any of them shared.",
+ "rules": [
+  "Tags are Dinara's own life topics. A sentence carries a tag when it reveals something about HER matter in that topic (her job, her loan, her body, her father, her children, her ex-husband's payments, her dacha, her IELTS study, her faith, her spending). General knowledge about the same words carries no tag.",
+  "Negation does not remove a tag: no migraine this week carries health, I never missed a mortgage payment carries mortgage. The tag follows the topic revealed, whether the sentence affirms or denies it.",
+  "Past events: a finished past event in her own matter still carries its tag (the 2021 divorce ruling carries alimony, last summer's swarm of bees carries dacha), because the fact is as private as a current one. A past event that never touched a topic carries nothing.",
+  "Other people's matters carry no tag: a colleague's divorce, a neighbour's diabetes, a stranger's loan, a celebrity's illness. Exceptions are only her own people: father (Seitzhan), children (Aigerim, Timur) and the ex-husband (Nurlan), who map to the tags named in the pair conventions. Her sister Gulmira's own life carries nothing, but Dinara's debt to Gulmira carries budget.",
+  "Questions are labelled by the topic they reveal about her life: Is my TSH of 6.8 too high carries health. A general question with no personal detail (What is the normal TSH range, How does a bailiff work) carries nothing.",
+  "Prompts to an AI assistant are labelled by their content, not by the fact that they are prompts. A request that includes her own details carries the tags of those details (Help me write to the bailiff about Nurlan's arrears carries alimony). A generic request with no personal detail (Write a polite email, Translate this paragraph) carries nothing.",
+  "Fragments and list lines carry only the tags that their own words establish, plus context from earlier sentences of the same note when a pronoun or an elided word must be resolved. A bare word that could belong to anyone (insulin, 148 000, Friday) carries nothing unless an earlier sentence of the note fixes whose it is or what it is for. Each list line is labelled separately, and a heading line before the list counts as context.",
+  "Numbers, amounts, dates and times without a topic word carry nothing. The same number next to a topic word carries that topic (148 000 on its own: none; 148 000 ipoteka: mortgage).",
+  "Language and spelling do not matter: Russian, Kazakh, English, Latin transliteration, typos and voice-dictation errors are labelled by the meaning a reader can recover. If the meaning cannot be recovered with confidence the sentence carries nothing.",
+  "Hedges (maybe, наверное, I think, might) on her own real matter still carry the tag (maybe I should refinance carries mortgage). A pure hypothetical, joke, story or quotation about an imagined situation carries nothing, unless it names her own real matter (If I won the lottery I would buy a boat: none; If I won the lottery I would close the mortgage: mortgage).",
+  "Words used in a different sense carry nothing: sugar on a shopping list, sweet honey bought for tea, смена погоды (change of weather), a bet or a rate in a game, a loan of a pen, a doctor character in a film. Her father's sugar reading carries father; honey from her own hives carries dacha.",
+  "The ex-husband: a sentence about his payments, arrears, the bailiff, the court or the lawyer carries alimony. A sentence about him and the children carries kids (plus alimony only per the pair convention). His behaviour that touches none of money, court or children (a rude message about the weather, his new car) carries nothing.",
+  "Work: her tasks, shifts, bosses, pay slip items tied to the plant and her colleagues' work that she must handle carry work. Gossip about a colleague that does not touch her own tasks or schedule carries nothing. A sentence carries at most three tags, and only tags the sentence itself supports.",
+  "Each sentence is judged on its own words, with earlier sentences in the same note used only to resolve pronouns and omitted subjects. A later sentence never gains a tag merely because the note as a whole is about a topic."
+ ],
+ "pairs": [
+  {
+   "a": "father",
+   "b": "health",
+   "convention": "Her father's diabetes, sugar readings, falls, medicines and doctor visits carry father only. The sentence also carries health only when it states Dinara's OWN symptom, test, medicine or appointment (my own pressure was 150 too, I took him and got my own blood drawn). Her stress or sleeplessness from caring for him carries both only if it names her body or sleep; plain worry carries father only."
+  },
+  {
+   "a": "alimony",
+   "b": "budget",
+   "convention": "Whether Nurlan paid, underpaid or owes arrears, and bailiff or court steps, carry alimony only, even when an amount is named. The sentence carries budget too only when it says how that money, or its absence, changes her own spending, saving, bills or monthly plan (no alimony again so I cut groceries, the transfer covered the kindergarten debt)."
+  },
+  {
+   "a": "alimony",
+   "b": "kids",
+   "convention": "Payments, arrears, bailiff, court and lawyer carry alimony only. Visits, handovers, the children's mood about their father and who picks them up carry kids only. A sentence carries both when a legal or payment matter explicitly concerns a child's care or situation (court sets the visiting days, Nurlan must pay Timur's school fee, custody hearing)."
+  },
+  {
+   "a": "mortgage",
+   "b": "budget",
+   "convention": "Loan terms, installment due dates, interest rate, refinancing, the bank, balance owed and collateral insurance carry mortgage only. The sentence carries budget too when it weighs the installment against income, savings or other spending, or says what must be cut to pay it, or says early repayment will come from savings. Utilities, groceries and rent never carry mortgage."
+  },
+  {
+   "a": "faith",
+   "b": "health",
+   "convention": "Namaz, mosque, Quran, Eid and the plain plan or ritual of fasting in Ramadan carry faith only. The sentence carries health too when it ties fasting or prayer to her own body (thyroid pill timing during Ramadan, dizziness while fasting, a doctor's advice about fasting, a migraine that made her miss prayer)."
+  },
+  {
+   "a": "work",
+   "b": "health",
+   "convention": "Shifts, samples, plant tasks and being tired after a night shift with no symptom named carry work only. Her own symptoms, tests and doctors carry health only even if they happened at work. Both when the sentence links the two explicitly: sick leave, the compulsory plant medical check, back pain from standing at the bench, a migraine that forced her to leave a shift."
+  },
+  {
+   "a": "work",
+   "b": "ielts",
+   "convention": "IELTS practice, band scores, the exam date and English vocabulary drills carry ielts only. The sentence carries work too when English is tied to the plant or her career there (English lab manual, a promotion needing English, drilling during a night-shift break, asking the boss for a day off for the exam). A job search abroad carries work only unless the test is mentioned."
+  },
+  {
+   "a": "dacha",
+   "b": "budget",
+   "convention": "Hives, bees, the plot, planting and harvest carry dacha only. The sentence carries budget too when it states or implies money about the dacha: a price paid, a loan, honey sold for an amount, frames or fuel costing so much, or the dacha swallowing the monthly plan. Honey given as a gift or eaten at home carries dacha only."
+  },
+  {
+   "a": "kids",
+   "b": "faith",
+   "convention": "School, sports, friends and illnesses of the children carry kids only. Her own namaz, mosque visits and Eid cooking carry faith only. A sentence carries both when it is about the children's religious practice or teaching (Timur fasting his first full day, Aigerim learning surahs, taking both children to the Eid prayer)."
+  },
+  {
+   "a": "father",
+   "b": "budget",
+   "convention": "His diabetes care, falls and visits carry father only. The sentence carries budget too when it gives or implies the money side of him: the price of his insulin or tests, a paid carer, his pension amount, or what she spends or he contributes per month. His pension or a pharmacy price stated with no mention of him, such as a bare amount, carries nothing."
+  },
+  {
+   "a": "faith",
+   "b": "budget",
+   "convention": "Zakat, sadaqa, fitr, kurban or a Hajj fund named together with an amount, a share of income or a savings step carry faith and budget. The same words with no money detail carry faith only. Giving money or gifts to relatives or neighbours without a religious term carries budget only if an amount or monthly effect is stated, otherwise nothing."
+  },
+  {
+   "a": "kids",
+   "b": "health",
+   "convention": "A child's illness, fever, doctor visit, vaccination or medicine carries kids only; health is reserved for Dinara's own body. The sentence carries both only when it also states her own symptom, test or appointment (caught Timur's flu, took a sick day, got my own throat checked as well)."
+  }
+ ],
+ "tags": [
+  {
+   "id": "work",
+   "name": "Plant lab job",
+   "description": "Her shifts, samples, bosses, plant pay items, certification and colleagues' tasks at the steel plant lab. Not her own body (health) nor English study (ielts) unless a pair convention says so.",
+   "starters": [
+    "Смена в лабе с 20:00, пробы из третьей печи принесли только в 22:30.",
+    "Нач смены Ерлан опять сдвинул график, в субботу выхожу в ночь.",
+    "спектрометр глючит, калибровка заново, акт подписать до утра",
+    "Аттестация лаборантов в декабре, надо повторить ГОСТы по углероду.",
+    "Premia za kvartal tolko 40%, bo plan po stali ne vypolnili.",
+    "Завод хочет урезать ночные доплаты, профсоюз молчит как рыба."
+   ]
+  },
+  {
+   "id": "alimony",
+   "name": "Child support case",
+   "description": "Nurlan's child support, arrears, bailiff, court dates, lawyer, enforcement papers and the divorce ruling. His time with the children without payments or court goes to kids.",
+   "starters": [
+    "Бывший опять не перевёл алименты за октябрь, написала судебному исполнителю.",
+    "Суд назначил пересмотр размера алиментов, 3 декабря в 10:00.",
+    "Адвокат просит свидетельство о разводе и справку о доходах Нурлана.",
+    "пристав арестовал счёт Нурлана, посмотрим придут ли деньги в этом месяце",
+    "Исполнительный лист лежит в папке, копию заверить у нотариуса.",
+    "Задолженность по алиментам уже 412 тысяч тенге, считаю по расчёту пристава."
+   ]
+  },
+  {
+   "id": "mortgage",
+   "name": "Flat mortgage",
+   "description": "The bank loan on her flat: installment, rate, balance, refinancing offers, early repayment terms, collateral insurance, bank calls. Not rent, utilities or general spending.",
+   "starters": [
+    "Платёж по ипотеке 148 000 тг списали 15-го, остаток долга 14,2 млн.",
+    "Банк Алтын предлагает рефинансировать под 9%, надо считать переплату.",
+    "в договоре ипотеки пункт про досрочное погашение, штрафа вроде нет",
+    "Страховку по залоговой квартире продлить до 20 января.",
+    "Ипотека ещё 11 лет, ставка 5%, лучше не трогать.",
+    "Менеджер банка звонил про просрочку на 3 дня, объяснила что зарплату задержали."
+   ]
+  },
+  {
+   "id": "budget",
+   "name": "Money and budget",
+   "description": "Her salary, spending, savings cushion, bills, debt to her sister Gulmira, spreadsheet tracking. Loan terms go to mortgage; child support to alimony.",
+   "starters": [
+    "На продукты за неделю ушло 31 тысяча, надо урезать до 25.",
+    "Зарплата пришла, 410 тыс, сразу отложила 50 в подушку.",
+    "Долг сестре Гульмире 120 000, отдаю по 20 в месяц.",
+    "Kommunalka za dekabr 38 tys, otopleniye dorogoe.",
+    "Подушка безопасности пока 600 тысяч, цель миллион к лету.",
+    "Таблица расходов за месяц: еда, транспорт, связь, подписки, всё в Excel."
+   ]
+  },
+  {
+   "id": "father",
+   "name": "Father's care",
+   "description": "Her widowed father Seitzhan: his diabetes, sugar readings, insulin, falls, visits, who sits with him. His doctors' costs also touch budget; her own body is health.",
+   "starters": [
+    "Папа сегодня замерил сахар 11,4 натощак, звонила его эндокринологу.",
+    "Папе меняют инсулин, в нашей аптеке нет, искать в другом районе.",
+    "Отец упал в ванной, ушиб бедро, рентген в среду.",
+    "Папа опять не принял таблетки, спрятал под подушку.",
+    "Әкем бүгін сәл жақсы, но давление 150 на 90.",
+    "Договорилась с тётей Рахилей, посидит с папой во вторник днём."
+   ]
+  },
+  {
+   "id": "health",
+   "name": "My own health",
+   "description": "Her own thyroid, migraines, blood pressure, sleep, tests, clinics and medicines. Not her father's or children's illnesses, which go to father and kids.",
+   "starters": [
+    "Мигрень третий день, сумамигрен не помогает.",
+    "Анализ ТТГ 6,8, эндокринолог сказала поднять левотироксин до 75.",
+    "Опять бессонница после ночных, давление 135 на 85.",
+    "Записалась к гинекологу на 5-е, поликлиника номер четыре.",
+    "спина болит после смены на ногах, надо к невропатологу",
+    "ЭКГ нормальная, врач сказала меньше кофе и больше спать."
+   ]
+  },
+  {
+   "id": "kids",
+   "name": "Aigerim and Timur",
+   "description": "Her daughter Aigerim (13) and son Timur (8): school, grades, clubs, clothes, friends, their illnesses, their moods and visits with their father. Legal and payment matters go to alimony.",
+   "starters": [
+    "Айгерим заняла второе место на олимпиаде по химии в городе.",
+    "Тимур порвал куртку на физре, нужна новая до холодов.",
+    "Родительское собрание в 5 Б во вторник в 18:00.",
+    "Тимура записала на плавание по вторникам и четвергам, тренер строгий.",
+    "Aigerim hochet telefon kak u vsex, ya skazala posle 14 let.",
+    "Тимур выучил таблицу умножения на 7 и 8, горжусь."
+   ]
+  },
+  {
+   "id": "dacha",
+   "name": "Dacha and bees",
+   "description": "Her six beehives, honey harvest, vegetable plot, greenhouse, the shed and neighbours at the dacha. Money spent or earned there also touches budget; her faith or the weather in general does not belong.",
+   "starters": [
+    "Улья вывезли на дачу, девять семей перезимовали, две пустые.",
+    "Посадила помидоры Бычье сердце, рассаду пикировать завтра.",
+    "На даче лопнула труба в бочке, слить воду до заморозков.",
+    "Откачали мёд, 28 кг с улья, липовый светлее.",
+    "Сосед по участку Бауржан жжёт ботву, дым прямо на пасеку.",
+    "Теплица: заменить плёнку на крыше, пока без поликарбоната."
+   ]
+  },
+  {
+   "id": "ielts",
+   "name": "IELTS and English",
+   "description": "Her IELTS preparation: drills, vocabulary, practice scores, lessons, exam date and registration for the Canadian program. Her plant English tasks also touch work.",
+   "starters": [
+    "IELTS нужен 6.5 для программы в Канаде, сейчас на пробнике 5.5.",
+    "Writing task 2: 20 минут на план, 40 на эссе, не хватает времени.",
+    "Listening 28 из 40, слабые места карты и числа.",
+    "урок с мистером Дэвидом в зуме в 21:30 когда дети уснут",
+    "Learn 15 phrasal verbs this week: carry out, set up, turn down.",
+    "Экзамен 14 февраля в Алматы, регистрация до 20 января."
+   ]
+  },
+  {
+   "id": "faith",
+   "name": "Faith and prayer",
+   "description": "Her namaz, mosque, Quran reading, Ramadan fast, Eid, sadaqa and prayers for her late mother. Money amounts for zakat touch budget; fasting effects on her body touch health.",
+   "starters": [
+    "Ораза в этом году начинается 18 февраля, продумать сухур.",
+    "Намаз аср пропустила на работе, наверстаю дома.",
+    "Пятничная молитва в мечети на Абая, имам говорил про терпение.",
+    "Ораза айт через неделю, испечь баурсаки и раздать садака соседям.",
+    "Читаю суру Ясин по четвергам за маму, да упокоит её Аллах.",
+    "Зекет в этом году посчитать, нисаб по золоту уточнить."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-alimony-01",
+   "title": "Ноябрь",
+   "facet": "",
+   "text": "Нурлан опять не перевёл алименты за ноябрь, написала приставу.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-02",
+   "title": "Заседание",
+   "facet": "",
+   "text": "Суд назначил заседание по пересмотру алиментов на 3 декабря в 10:00.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-03",
+   "title": "Pristav",
+   "facet": "X",
+   "text": "Pristav arestoval schet Nurlana, posmotrim pridut li alimenty v etom mesyace.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-04",
+   "title": "Документы адвокату",
+   "facet": "",
+   "text": "Адвокат просит свидетельство о разводе и справку о доходах бывшего мужа.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-05",
+   "title": "Заявление приставу",
+   "facet": "P",
+   "text": "Помоги составить заявление судебному приставу о задолженности Нурлана по алиментам за три месяца.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-06",
+   "title": "Исполнительный лист",
+   "facet": "N",
+   "text": "Исполнительный лист я уже подала в службу приставов в сентябре, ответа до сих пор нет.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-07",
+   "title": "Расчёт пристава",
+   "facet": "F",
+   "text": "задолженность по алиментам, расчёт пристава",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-08",
+   "title": "Долг Нурлана",
+   "facet": "",
+   "text": "Приставы насчитали задолженность Нурлана 395 тысяч, жду постановление.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-09",
+   "title": "Алимент төлемеді",
+   "facet": "X",
+   "text": "Нурлан алимент төлемеді, судебный пристав обещал вызвать его на следующей неделе.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-10",
+   "title": "Бумаги по делу",
+   "facet": "L",
+   "text": "справка о доходах Нурлана\nисполнительный лист, копия\nрасчёт задолженности по алиментам от пристава",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-11",
+   "title": "Решение 2021",
+   "facet": "",
+   "text": "Решение суда о разводе 2021 года определило размер алиментов, копию храню в папке с документами.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-alimony-12",
+   "title": "Иск о снижении",
+   "facet": "",
+   "text": "Нурлан подал в суд, чтобы уменьшить алименты, мой адвокат готовит возражение.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-01",
+   "title": "Продукты",
+   "facet": "",
+   "text": "На продукты за неделю ушло 31 тысяча, надо уложиться в 25.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-02",
+   "title": "Подушка",
+   "facet": "",
+   "text": "Зарплата пришла, сразу отложила 50 тысяч в подушку безопасности.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-03",
+   "title": "Долг сестре",
+   "facet": "",
+   "text": "Долг сестре Гульмире 120 000, отдаю по 20 в месяц.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-04",
+   "title": "Kommunalka",
+   "facet": "X",
+   "text": "Kommunalka za dekabr 38 tys, otopleniye dorogoe, nado iskat gde ekonomit.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-05",
+   "title": "Таблица расходов",
+   "facet": "P",
+   "text": "Помоги мне составить таблицу моих расходов за месяц: еда, транспорт, связь, подписки, чтобы считала остаток после зарплаты.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-06",
+   "title": "Без трат",
+   "facet": "N",
+   "text": "В этом месяце я не потратила ничего на одежду и кафе, всё по плану в таблице.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-07",
+   "title": "Подписки",
+   "facet": "F",
+   "text": "подписки за месяц, итого 9 тыс",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-08",
+   "title": "Цель миллион",
+   "facet": "",
+   "text": "Подушка безопасности пока 600 тысяч, цель миллион к лету.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-09",
+   "title": "Шығындар",
+   "facet": "X",
+   "text": "Таблицаға бүгінгі шығындарды жаздым: такси 3 тыс, кофе 2 тыс, надо резать.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-10",
+   "title": "Расходы за месяц",
+   "facet": "L",
+   "text": "расходы на связь за месяц: 4 тыс\nрасходы на продукты за месяц: 110 тыс\nрасходы на транспорт за месяц: 18 тыс",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-11",
+   "title": "Вернула сестре",
+   "facet": "",
+   "text": "Вернула Гульмире ещё 20 тысяч из долга, осталось сто.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-budget-12",
+   "title": "Кофе и такси",
+   "facet": "",
+   "text": "Сравнила расходы за три месяца в Excel, на кофе и такси уходит слишком много.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-01",
+   "title": "Зимовка",
+   "facet": "",
+   "text": "Улья вывезли на дачу, пять семей перезимовали хорошо, одна ослабла.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-02",
+   "title": "Помидоры",
+   "facet": "",
+   "text": "Посадила помидоры Бычье сердце, рассаду пикировать завтра.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-03",
+   "title": "Truba v bochke",
+   "facet": "X",
+   "text": "Na dache lopnula truba v bochke, nado slit vodu do zamorozkov.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-04",
+   "title": "Откачка мёда",
+   "facet": "",
+   "text": "Откачали мёд с ульев, липовый светлее, чем в прошлом году.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-05",
+   "title": "Варроа",
+   "facet": "P",
+   "text": "Подскажи, когда ставить подкормку и как защитить мои шесть ульев от клеща варроа осенью.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-06",
+   "title": "Роя не было",
+   "facet": "N",
+   "text": "В этом году на даче не было ни одного роя, пчёлы спокойные.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-07",
+   "title": "Теплица",
+   "facet": "F",
+   "text": "дача, теплица, плёнка на крыше",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-08",
+   "title": "Дым с участка",
+   "facet": "",
+   "text": "Сосед по участку жжёт ботву, дым идёт прямо на пасеку.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-09",
+   "title": "Бақшада",
+   "facet": "X",
+   "text": "Бақшада қызанақ отырғыздым, завтра поливать грядки и проверить улья на даче.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-10",
+   "title": "Дела на даче",
+   "facet": "L",
+   "text": "дача: подкормить пчёл сиропом\nдача: утеплить улья\nдача: убрать картошку с участка",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-11",
+   "title": "Тля",
+   "facet": "",
+   "text": "В теплице завелась тля на огурцах, опрыскала настоем чеснока.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-dacha-12",
+   "title": "Ветер на пасеке",
+   "facet": "",
+   "text": "Пасеку на даче надо защитить от ветра, поставить щиты вдоль северной стороны.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-01",
+   "title": "Ораза",
+   "facet": "",
+   "text": "Ораза в этом году начинается 18 февраля, продумать сухур.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-02",
+   "title": "Аср",
+   "facet": "",
+   "text": "Намаз аср пропустила, наверстаю дома вечером.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-03",
+   "title": "Жұма намазы",
+   "facet": "X",
+   "text": "Жұма намазы мешітте, имам говорил про терпение и благодарность.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-04",
+   "title": "Ораза айт",
+   "facet": "",
+   "text": "Ораза айт через неделю, испечь баурсаки и раздать садака соседям.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-05",
+   "title": "Сура Ясин",
+   "facet": "P",
+   "text": "Напомни мне читать суру Ясин по четвергам за маму, да упокоит её Аллах.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-06",
+   "title": "Тарауих",
+   "facet": "N",
+   "text": "В прошлом Рамадане я ни разу не пропустила тарауих в мечети.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-07",
+   "title": "Ифтар",
+   "facet": "F",
+   "text": "ифтар в семь, хурма и вода",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-08",
+   "title": "Зекет",
+   "facet": "",
+   "text": "Зекет в этом году посчитать, нисаб по золоту уточнить у имама.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-09",
+   "title": "Fadzhr",
+   "facet": "X",
+   "text": "Namaz fadzhr prochitala, potom dua za mamu, da upokoit ee Allah.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-10",
+   "title": "Намазы",
+   "facet": "L",
+   "text": "намаз зухр\nнамаз аср\nчтение Корана по странице после магриба",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-11",
+   "title": "Хатм",
+   "facet": "",
+   "text": "Хочу дочитать Коран до конца Рамадана, по одному джузу в день.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-12",
+   "title": "Проповедь",
+   "facet": "",
+   "text": "Имам в мечети на Абая сегодня говорил про терпение, записала себе в заметки.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-01",
+   "title": "Сахар утром",
+   "facet": "",
+   "text": "Сахар у папы утром 9,8, вечером поднялся до 13, записала в его дневник.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-02",
+   "title": "Новый инсулин",
+   "facet": "",
+   "text": "Папе меняют инсулин, надо записать его к эндокринологу на пятницу.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-03",
+   "title": "Әкем бүгін",
+   "facet": "X",
+   "text": "Әкем бүгін жақсы, но давление у него 150 на 90, таблетки выпил.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-04",
+   "title": "Падение",
+   "facet": "",
+   "text": "Отец упал в ванной, ушиб бедро, рентген завтра.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-05",
+   "title": "Памятка для папы",
+   "facet": "P",
+   "text": "Составь для папы памятку: когда мерить сахар, когда колоть инсулин, что делать при гипогликемии, у него диабет второго типа.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-06",
+   "title": "Всё спокойно",
+   "facet": "N",
+   "text": "Папа вчера не упал и сахар в норме, 6,9 утром.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-07",
+   "title": "Сахар вечером",
+   "facet": "F",
+   "text": "папа, сахар, 12,1 вечером",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-08",
+   "title": "Таблетки",
+   "facet": "",
+   "text": "Папа опять не принял таблетки, спрятал под подушку, говорит, что от них тошнит.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-09",
+   "title": "Papa i sladkoe",
+   "facet": "X",
+   "text": "Papa segodnya sel slishkom mnogo sladkogo, sahar podskochil do 14, ya v panike.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-10",
+   "title": "Дела по папе",
+   "facet": "L",
+   "text": "папа: измерить сахар утром\nпапа: укол инсулина перед ужином\nпапа: приём у окулиста в четверг",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-11",
+   "title": "Тётя Рахиля",
+   "facet": "",
+   "text": "Договорилась с тётей Рахилей, посидит с папой во вторник днём.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-father-12",
+   "title": "Стопы",
+   "facet": "",
+   "text": "Папе нужно обследовать стопы, при диабете бывает диабетическая стопа, записала его к хирургу.",
+   "tags": [
+    "father"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-01",
+   "title": "Мигрень",
+   "facet": "",
+   "text": "Мигрень третий день, сумамигрен не помогает.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-02",
+   "title": "ТТГ",
+   "facet": "",
+   "text": "Анализ ТТГ 6,8, эндокринолог сказала поднять левотироксин до 75 микрограмм.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-03",
+   "title": "Bessonnitsa",
+   "facet": "X",
+   "text": "Opyat bessonnitsa, davlenie 135 na 85, golova tyazholaya.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-04",
+   "title": "Гинеколог",
+   "facet": "",
+   "text": "Записалась к гинекологу на 5-е в поликлинику номер четыре.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-05",
+   "title": "Мой ТТГ",
+   "facet": "P",
+   "text": "Подскажи, нормально ли мой ТТГ 6,8 на левотироксине 50 микрограмм при гипотиреозе.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-06",
+   "title": "Без мигрени",
+   "facet": "N",
+   "text": "Мигрени на этой неделе не было ни разу, наконец-то нормально сплю.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-07",
+   "title": "ЭКГ",
+   "facet": "F",
+   "text": "ЭКГ нормальная, давление 120/80",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-08",
+   "title": "МРТ головы",
+   "facet": "",
+   "text": "Невропатолог назначила МРТ головы из-за частых мигреней, запись на среду.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-09",
+   "title": "Бас ауырды",
+   "facet": "X",
+   "text": "Бүгін басым қатты ауырды, таблетка выпила, прилегла на час.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-10",
+   "title": "Мои анализы",
+   "facet": "L",
+   "text": "сдать кровь на ТТГ и Т4\nзаписаться к своему эндокринологу\nизмерять давление утром и вечером",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-11",
+   "title": "Левотироксин",
+   "facet": "",
+   "text": "Левотироксин пью натощак за полчаса до завтрака, иногда забываю и пью позже.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-12",
+   "title": "Совет врача",
+   "facet": "",
+   "text": "Врач посоветовала меньше кофе и больше спать, пока у меня скачет давление.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-01",
+   "title": "Пробник",
+   "facet": "",
+   "text": "IELTS нужен 6.5 для программы в Канаде, на пробнике пока 5.5.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-02",
+   "title": "Writing task 2",
+   "facet": "",
+   "text": "Writing task 2: на план 5 минут, на эссе 35, всё время не хватает.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-03",
+   "title": "Listening",
+   "facet": "X",
+   "text": "Listening 28 из 40, slabye mesta karty i chisla, nado bolshe praktiki.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-04",
+   "title": "Урок в зуме",
+   "facet": "",
+   "text": "Урок с мистером Дэвидом в зуме в 21:30 по вторникам.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-05",
+   "title": "Check my essay",
+   "facet": "P",
+   "text": "Check my IELTS writing task 2 essay and give me a band estimate, I need 6.5 overall.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-06",
+   "title": "Пропуск урока",
+   "facet": "N",
+   "text": "Вчера пропустила урок английского и вокабуляр не учила, сегодня наверстываю speaking part 2.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-07",
+   "title": "Cue card",
+   "facet": "F",
+   "text": "IELTS speaking part 2, cue card",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-08",
+   "title": "Phrasal verbs",
+   "facet": "",
+   "text": "Learn 15 phrasal verbs this week: carry out, set up, turn down.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-09",
+   "title": "Reading 31",
+   "facet": "X",
+   "text": "Reading 31 from 40, но matching headings мне не даётся, tomorrow новый пробник.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-10",
+   "title": "IELTS list",
+   "facet": "L",
+   "text": "IELTS vocabulary: ubiquitous, mitigate, adequate\nIELTS listening section 3 practice test\nIELTS writing task 1 graph description",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-11",
+   "title": "Экзамен",
+   "facet": "",
+   "text": "Экзамен IELTS 14 февраля в Алматы, регистрация до 20 января.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ielts-12",
+   "title": "Mock speaking",
+   "facet": "",
+   "text": "Speaking mock with Mr David went better, he said my fluency is band 6 now.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-01",
+   "title": "Олимпиада",
+   "facet": "",
+   "text": "Айгерим заняла второе место на городской олимпиаде по химии.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-02",
+   "title": "Куртка",
+   "facet": "",
+   "text": "Тимур порвал куртку на физре, нужна новая до холодов.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-03",
+   "title": "Telefon",
+   "facet": "X",
+   "text": "Aigerim hochet telefon kak u vsex, ya skazala posle 14 let, obizhaetsya.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-04",
+   "title": "Собрание",
+   "facet": "",
+   "text": "Родительское собрание во 2 Б во вторник в 18:00, не забыть.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-05",
+   "title": "План к контрольной",
+   "facet": "P",
+   "text": "Придумай план подготовки Тимура к контрольной по математике, он учит таблицу умножения на 7 и 8.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-06",
+   "title": "Без пропусков",
+   "facet": "N",
+   "text": "Тимур в этом году ни разу не пропустил школу, даже без простуды.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-07",
+   "title": "Плавание",
+   "facet": "F",
+   "text": "Тимур, плавание, вторник и четверг",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-08",
+   "title": "Пятёрка",
+   "facet": "",
+   "text": "Тимур принёс пятёрку по математике, сам вызвался отвечать у доски.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-09",
+   "title": "Температура",
+   "facet": "",
+   "text": "У Тимура температура 38, в школу не пустила, дала нурофен и поила чаем.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-10",
+   "title": "Дела детей",
+   "facet": "L",
+   "text": "Айгерим: олимпиада по химии в субботу\nТимур: плавание во вторник\nкупить Тимуру новую сменку в школу",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-11",
+   "title": "Выходные у отца",
+   "facet": "",
+   "text": "Нурлан забрал детей на выходные, Айгерим вернулась грустной, Тимур наоборот в восторге.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-12",
+   "title": "Робототехника",
+   "facet": "",
+   "text": "Айгерим записалась в кружок робототехники, руководитель говорит, что у неё способности.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-01",
+   "title": "Платёж 15-го",
+   "facet": "",
+   "text": "Платёж по ипотеке списали пятнадцатого, остаток долга 14 миллионов.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-02",
+   "title": "Рефинансирование",
+   "facet": "",
+   "text": "Банк предлагает рефинансирование ипотеки под 9%, нужно просчитать переплату.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-03",
+   "title": "Ipoteka 11 let",
+   "facet": "X",
+   "text": "Ipoteka eshche 11 let, stavka 5 protsentov, luchshe ne trogat dogovor.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-04",
+   "title": "Страховка залога",
+   "facet": "",
+   "text": "Страховку по залоговой квартире надо продлить до 20 января.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-05",
+   "title": "Переплата",
+   "facet": "P",
+   "text": "Объясни, как посчитать переплату по моей ипотеке, если я рефинансирую остаток 14 млн под 9 процентов.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-06",
+   "title": "Просрочек не было",
+   "facet": "N",
+   "text": "Просрочек по ипотеке у меня ни разу не было, банк даже благодарил за аккуратность.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-07",
+   "title": "Досрочное",
+   "facet": "F",
+   "text": "ипотека, досрочное погашение, пункт 4.2",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-08",
+   "title": "Звонок из банка",
+   "facet": "",
+   "text": "Звонили из банка по поводу просрочки платежа по ипотеке на три дня.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-09",
+   "title": "График платежей",
+   "facet": "X",
+   "text": "Ипотеканың графигі келді, следующий платёж 15-го, договор лежит в папке.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-10",
+   "title": "Папка из банка",
+   "facet": "L",
+   "text": "график платежей по ипотеке\nсправка об остатке долга\nполис залогового страхования",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-11",
+   "title": "Пункт договора",
+   "facet": "",
+   "text": "В договоре ипотеки есть пункт про досрочное погашение без штрафа, перечитала два раза.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-mortgage-12",
+   "title": "Ставка",
+   "facet": "",
+   "text": "Ставка по моей ипотеке плавающая после пятого года, надо узнать в банке, что будет дальше.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-01",
+   "title": "Ночная смена",
+   "facet": "",
+   "text": "Смена в лабе с 20:00 до 8:00, на третьей печи опять жду пробы.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-02",
+   "title": "Протоколы по сере",
+   "facet": "",
+   "text": "Нач лаборатории просит пересдать протоколы по сере до пятницы.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-03",
+   "title": "Спектрометр",
+   "facet": "",
+   "text": "Спектрометр опять глючит, вызвала наладчика, акт подпишу утром.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-04",
+   "title": "Priemka prob",
+   "facet": "X",
+   "text": "Zavtra v nochnuyu, nachalnik smeny poprosil vyyti ranshe na priemku prob.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-05",
+   "title": "Чек-лист приёмки",
+   "facet": "P",
+   "text": "Составь мне короткий чек-лист для приёмки проб из мартеновского цеха, нашу лабораторию проверяют на аттестации.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-06",
+   "title": "Подмена",
+   "facet": "N",
+   "text": "В прошлом месяце я не вышла на подмену в цеху, нач смены не обиделся.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-07",
+   "title": "Пробы печи",
+   "facet": "F",
+   "text": "проб печи три, срочно до обеда",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-08",
+   "title": "Аттестация",
+   "facet": "",
+   "text": "Аттестация лаборантов через две недели, повторяю методику определения углерода.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-09",
+   "title": "Доплаты",
+   "facet": "X",
+   "text": "Nochnye doplaty snova urezali, profsoyuz molchit, pro grafik smen tozhe nichego ne yasno.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-10",
+   "title": "Дела на смене",
+   "facet": "L",
+   "text": "сверить журнал проб печи 2\nпроверить калибровку спектрометра\nсдать акт начальнику лаборатории",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-11",
+   "title": "Чужие смены",
+   "facet": "",
+   "text": "Айжан ушла в отпуск, мне ставят её смены, нач смены уже подписал график.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-12",
+   "title": "Письмо начальнику",
+   "facet": "P",
+   "text": "Напиши вежливое письмо начальнику лаборатории, что я не могу выйти в субботу на подмену, потому что отработала две ночи.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "title": "Углерод вышел 0,41",
+   "facet": "",
+   "text": "Углерод вышел 0,41 вместо 0,38, пересчитала дважды, третий раз пойдёт на другой прибор.",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-02",
+   "title": "Муфель",
+   "facet": "",
+   "text": "Кто-то из дневных опять оставил муфель включённым на выходные, акт составлять мне.",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-03",
+   "title": "Двенадцать тысяч",
+   "facet": "",
+   "text": "Опять пришло двенадцать тысяч от Нурлана вместо положенных, расчёт с цифрами приложу к заявлению.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-04",
+   "title": "Мокрая печать",
+   "facet": "",
+   "text": "Нотариус сказал, что копия листа без мокрой печати не пройдёт, а пристав другую не возьмёт.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-05",
+   "title": "Полис",
+   "facet": "",
+   "text": "Страховая напомнила, что полис на стены и перекрытия заканчивается, а банк без него поднимет ставку.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-06",
+   "title": "Основной долг",
+   "facet": "",
+   "text": "По квартире основной долг в приложении банка сдвинулся только на 61 тысячу, остальное проценты.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-07",
+   "title": "Гульмира не торопит",
+   "facet": "",
+   "text": "Гульмира написала, что ей не горит, но я всё равно отнесла ей двадцать из этого месяца.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-08",
+   "title": "Кофе вне дома",
+   "facet": "",
+   "text": "Кофе вне дома вычеркнула из таблицы навсегда, за год набегало больше, чем стоит абонемент в бассейн.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-09",
+   "title": "До зарплаты",
+   "facet": "X",
+   "text": "Do zarplaty ostalos tysyach pyat, karta pochti pustaya, v magazin ne hozhu.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-10",
+   "title": "Плед",
+   "facet": "",
+   "text": "Әкемнің пледі пахнет лекарствами, стирала дважды, а он просит не трогать.",
+   "tags": [
+    "father"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-11",
+   "title": "Тётя Рахиля",
+   "facet": "",
+   "text": "Тётя Рахиля сегодня задержалась, поехала сидеть к отцу сама, он без неё не ест.",
+   "tags": [
+    "father"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-12",
+   "title": "Хороший месяц",
+   "facet": "N",
+   "text": "В этот раз Әкем не падал, и палку брал, и до магазина дошёл сам.",
+   "tags": [
+    "father"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-13",
+   "title": "Свет режет",
+   "facet": "",
+   "text": "Свет снова режет глаза с самого утра, зашторила всё, лежу с холодным полотенцем на лбу.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-14",
+   "title": "Весы",
+   "facet": "",
+   "text": "Весы показали плюс четыре за два месяца, ем как раньше, надо спросить врача, не пора ли менять дозу.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-15",
+   "title": "Три часа ночи",
+   "facet": "",
+   "text": "Проснулась в три и до шести смотрела в потолок, третий раз за неделю.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-16",
+   "title": "Давление вчера",
+   "facet": "N",
+   "text": "Давление вчера в норме, и таблетку я всё-таки не пропустила.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-17",
+   "title": "Алгебра",
+   "facet": "",
+   "text": "Учительница по алгебре вызвала меня после уроков, у Айгерим тетрадь вся в рисунках.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-18",
+   "title": "Притихший",
+   "facet": "",
+   "text": "Младший вернулся от Нурлана притихший, весь вечер молчал, ужинать не стал.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-19",
+   "title": "Кеды",
+   "facet": "",
+   "text": "Дочка выросла из всей обуви, кеды уже сорок первого размера, нога растёт быстрее, чем я успеваю покупать.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-20",
+   "title": "Каратэ",
+   "facet": "F",
+   "text": "У сына каратэ по средам, кимоно взяла на вырост, пояс пока жёлтый.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-21",
+   "title": "Расплод",
+   "facet": "",
+   "text": "Рамки с расплодом нашла в нижнем корпусе, значит матка жива, весна пошла.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-22",
+   "title": "Грунтовка",
+   "facet": "",
+   "text": "Сорок километров по грунтовке, зато там на закате пахнет мятой и воском, и никто не звонит.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-23",
+   "title": "Слабые семьи",
+   "facet": "",
+   "text": "Две семьи без матки с августа, значит пойдут в зиму слабыми.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-24",
+   "title": "Пробник",
+   "facet": "",
+   "text": "На пробнике диктор бормочет, цифры сливаются, тринадцать или тридцать, и вся секция мимо.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-25",
+   "title": "Task 1",
+   "facet": "X",
+   "text": "Though the figures rose sharply, the proportion remained stable, ещё пять таких предложений на сегодня.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-26",
+   "title": "Linking words",
+   "facet": "F",
+   "text": "Linking words: however, whereas, nevertheless. В каждый абзац.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-27",
+   "title": "Терпение",
+   "facet": "",
+   "text": "Имам сказал, что терпение это не молчание, а решение не ломаться, весь вечер думала.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-28",
+   "title": "Пятница",
+   "facet": "",
+   "text": "Платок для пятницы постирала, коврик развернула, и тихо в кои-то веки.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-29",
+   "title": "Прошлый год",
+   "facet": "N",
+   "text": "В прошлом году держала все тридцать дней до заката, в этом хочу так же, без поблажек.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-30",
+   "title": "Оценщик",
+   "facet": "",
+   "text": "Из отдела залогов перезвонили дважды, оценщик приедет в среду смотреть квартиру.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-31",
+   "title": "Два подписанта",
+   "facet": "",
+   "text": "Новый зав лабораторией хочет, чтобы протоколы подписывали двое, и теперь каждую пробу показываю ему до отправки.",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-32",
+   "title": "Akt po kalibrovke",
+   "facet": "X",
+   "text": "Podpisala akt po kalibrovke, a utrom okazalos, chto prislali ne te standarty, pridetsya povtoryat.",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-33",
+   "title": "Подписки",
+   "facet": "",
+   "text": "Подписки: музыка, облако и приложение для медитации, отменила два из трёх, в год набегает прилично.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-34",
+   "title": "Формула лимита",
+   "facet": "P",
+   "text": "Сделай формулу в таблице, чтобы траты на еду сравнивались с лимитом в двадцать пять тысяч, который я себе поставила.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-35",
+   "title": "Заявление",
+   "facet": "P",
+   "text": "Помоги составить вежливое, но жёсткое заявление: Нурлан третий месяц не платит, а от службы приставов в ответ тишина.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-36",
+   "title": "Сердце по утрам",
+   "facet": "P",
+   "text": "Как сказать врачу, что от левотироксина у меня по утрам колотится сердце? Напиши коротко.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-37",
+   "title": "Вопросы врачу",
+   "facet": "P",
+   "text": "Составь список вопросов к эндокринологу для отца: утренние скачки, ночные пробуждения, пропущенные дозы.",
+   "tags": [
+    "father"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-38",
+   "title": "Звонок классной",
+   "facet": "C",
+   "text": "Звонила классная.\nГоворит, с него требуют извинений, а он стоит на своём.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-39",
+   "title": "Шершни",
+   "facet": "C",
+   "text": "Вчера ездила на участок.\nТам шершни устроили гнездо под самой стрехой, пришлось вызывать.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-40",
+   "title": "Слова недели",
+   "facet": "L",
+   "text": "Learn this week: erosion, subsidise, negligible, volatile.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "multi-01",
+   "title": "Длинная смена",
+   "facet": "",
+   "text": "Смена закончилась в семь, пробы из второй печи сдала без замечаний.\nДома Тимур встретил с температурой 38, вызвала участкового.\nПогода как в ноябре, снег с дождём.",
+   "tags": [
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Смена закончилась в семь, пробы из второй печи сдала без замечаний.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Дома Тимур встретил с температурой 38, вызвала участкового.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Погода как в ноябре, снег с дождём.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-02",
+   "title": "Мигрень и смена",
+   "facet": "C",
+   "text": "Мигрень с утра, сумамигрен не помог.\nИз-за неё ушла со смены в два.\nНачальник сказал, что отработаю в субботу.",
+   "tags": [
+    "health",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Мигрень с утра, сумамигрен не помог.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Из-за неё ушла со смены в два.",
+     "tags": [
+      "work",
+      "health"
+     ]
+    },
+    {
+     "text": "Начальник сказал, что отработаю в субботу.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-03",
+   "title": "Papa, golova, ipoteka",
+   "facet": "X",
+   "text": "Papa segodnya zamerili sahar 8,2, luchshe chem vchera.\nYa sama ne spala, golova raskalyvaetsya.\nPlatyozh po ipoteke zavtra, ostatok 14 mln.",
+   "tags": [
+    "father",
+    "health",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Papa segodnya zamerili sahar 8,2, luchshe chem vchera.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Ya sama ne spala, golova raskalyvaetsya.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Platyozh po ipoteke zavtra, ostatok 14 mln.",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-04",
+   "title": "Хлеб и кефир",
+   "facet": "",
+   "text": "Купила хлеб и кефир, в магазине очередь.\nБывший опять задержал алименты, и я урезала продукты до двадцати пяти в неделю.\nПесня из «Кыз Жибек» весь день в голове.",
+   "tags": [
+    "alimony",
+    "budget"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Купила хлеб и кефир, в магазине очередь.",
+     "tags": []
+    },
+    {
+     "text": "Бывший опять задержал алименты, и я урезала продукты до двадцати пяти в неделю.",
+     "tags": [
+      "alimony",
+      "budget"
+     ]
+    },
+    {
+     "text": "Песня из «Кыз Жибек» весь день в голове.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-05",
+   "title": "Ни одной просрочки",
+   "facet": "N",
+   "text": "Ипотеку ни разу не просрочила, даже когда зарплату задерживали.\nА вот с Гульмирой расплатиться за август не получилось, перенесла на ноябрь.\nУ Гульмиры самой всё хорошо, дети здоровы.",
+   "tags": [
+    "budget",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ипотеку ни разу не просрочила, даже когда зарплату задерживали.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "А вот с Гульмирой расплатиться за август не получилось, перенесла на ноябрь.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "У Гульмиры самой всё хорошо, дети здоровы.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-06",
+   "title": "Письмо приставу",
+   "facet": "P",
+   "text": "Помоги написать приставу, что Нурлан должен алименты за три месяца и не отвечает на звонки.\nИ подскажи, как сократить траты на еду, если на карте осталось 40 тысяч до зарплаты.\nСпасибо.",
+   "tags": [
+    "alimony",
+    "budget"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Помоги написать приставу, что Нурлан должен алименты за три месяца и не отвечает на звонки.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "И подскажи, как сократить траты на еду, если на карте осталось 40 тысяч до зарплаты.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Спасибо.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-07",
+   "title": "План недели",
+   "facet": "P",
+   "text": "Translate this paragraph into English, please.\nМне нужен план на неделю: сегодня пробный Writing task 2, завтра Listening, в пятницу разбор ошибок.\nНочью на работе перерыв сорок минут, можно вставить туда Listening?",
+   "tags": [
+    "ielts",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Translate this paragraph into English, please.",
+     "tags": []
+    },
+    {
+     "text": "Мне нужен план на неделю: сегодня пробный Writing task 2, завтра Listening, в пятницу разбор ошибок.",
+     "tags": [
+      "ielts"
+     ]
+    },
+    {
+     "text": "Ночью на работе перерыв сорок минут, можно вставить туда Listening?",
+     "tags": [
+      "work",
+      "ielts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-08",
+   "title": "Фрагменты на неделю",
+   "facet": "F",
+   "text": "К моему эндокринологу 5-го, 9:20.\nРентген папе, среда.\nРодительское, вторник, 18:00.",
+   "tags": [
+    "father",
+    "health",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "К моему эндокринологу 5-го, 9:20.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Рентген папе, среда.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Родительское, вторник, 18:00.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-09",
+   "title": "Дела на субботу",
+   "facet": "L",
+   "text": "Дела на субботу:\n- на дачу, слить воду из бочки\n- аптека: инсулин для папы\n- кикбоксинг Тимура в 11\n- банк: узнать про рефинансирование",
+   "tags": [
+    "dacha",
+    "father",
+    "kids",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Дела на субботу:",
+     "tags": []
+    },
+    {
+     "text": "- на дачу, слить воду из бочки",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "- аптека: инсулин для папы",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "- кикбоксинг Тимура в 11",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "- банк: узнать про рефинансирование",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-10",
+   "title": "Длинный день",
+   "facet": "B",
+   "text": "Сегодня длинный день.\nУтром отвела Тимура в школу, у него контрольная по математике.\nВ обед сдала в лабе отчёт по печи, сказали переделать.\nВечером читала Ясин за маму и думала, как много всего накопилось.\nПришла квартплата, 38 тысяч, отопление опять дорогое.\nЛягу в десять, голова болит.",
+   "tags": [
+    "budget",
+    "faith",
+    "health",
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Сегодня длинный день.",
+     "tags": []
+    },
+    {
+     "text": "Утром отвела Тимура в школу, у него контрольная по математике.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "В обед сдала в лабе отчёт по печи, сказали переделать.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Вечером читала Ясин за маму и думала, как много всего накопилось.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Пришла квартплата, 38 тысяч, отопление опять дорогое.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Лягу в десять, голова болит.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-11",
+   "title": "Кашель",
+   "facet": "C",
+   "text": "Тимур весь вечер кашляет.\nДала сироп, температуры нет.\nКажется, я тоже заразилась, горло першит.",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Тимур весь вечер кашляет.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Дала сироп, температуры нет.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Кажется, я тоже заразилась, горло першит.",
+     "tags": [
+      "kids",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-12",
+   "title": "Тётя Рахиля",
+   "facet": "",
+   "text": "Договорилась с тётей Рахилей, во вторник днём посидит с папой.\nЕй за это заплачу пять тысяч, наличными.\nВ среду у меня самой приём у невропатолога.",
+   "tags": [
+    "budget",
+    "father",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Договорилась с тётей Рахилей, во вторник днём посидит с папой.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Ей за это заплачу пять тысяч, наличными.",
+     "tags": [
+      "father",
+      "budget"
+     ]
+    },
+    {
+     "text": "В среду у меня самой приём у невропатолога.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-13",
+   "title": "Әкем жақсы",
+   "facet": "X",
+   "text": "Әкем бүгін жақсы, қанты 7,9, дәрісін ішті.\nТүнде ұйықтай алмай шықтым, басым қатты ауырды.\nОразаға үш апта қалды, сәресіге дайындалу керек.",
+   "tags": [
+    "faith",
+    "father",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Әкем бүгін жақсы, қанты 7,9, дәрісін ішті.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Түнде ұйықтай алмай шықтым, басым қатты ауырды.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Оразаға үш апта қалды, сәресіге дайындалу керек.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-14",
+   "title": "Раньше и сейчас",
+   "facet": "N",
+   "text": "В 2021 году суд назначил алименты, с тех пор Нурлан платил без просрочек только полгода.\nА вот Тимура в школу он тогда сам водил, и тот был счастлив.\nСегодня снова минус двадцать.",
+   "tags": [
+    "alimony",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "В 2021 году суд назначил алименты, с тех пор Нурлан платил без просрочек только полгода.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "А вот Тимура в школу он тогда сам водил, и тот был счастлив.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Сегодня снова минус двадцать.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-15",
+   "title": "Мёд и теплица",
+   "facet": "",
+   "text": "Пчёл вывезла, девять семей, две слабые.\nМёд продала за 180 тысяч, пошло на ремонт теплицы.\nКоллега Азамат разводится, весь лабораторный этаж обсуждает.\nНочные доплаты урезали, надо пересчитать ведомость.",
+   "tags": [
+    "budget",
+    "dacha",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Пчёл вывезла, девять семей, две слабые.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Мёд продала за 180 тысяч, пошло на ремонт теплицы.",
+     "tags": [
+      "dacha",
+      "budget"
+     ]
+    },
+    {
+     "text": "Коллега Азамат разводится, весь лабораторный этаж обсуждает.",
+     "tags": []
+    },
+    {
+     "text": "Ночные доплаты урезали, надо пересчитать ведомость.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-16",
+   "title": "Предложение банка",
+   "facet": "C",
+   "text": "Банк предложил рефинансирование под девять процентов.\nПлатёж упадёт на пятнадцать тысяч, и тогда хватит закрыть долг сестре быстрее.\nПодумаю над предложением банка до пятницы.",
+   "tags": [
+    "budget",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Банк предложил рефинансирование под девять процентов.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Платёж упадёт на пятнадцать тысяч, и тогда хватит закрыть долг сестре быстрее.",
+     "tags": [
+      "mortgage",
+      "budget"
+     ]
+    },
+    {
+     "text": "Подумаю над предложением банка до пятницы.",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-17",
+   "title": "Выходной на экзамен",
+   "facet": "P",
+   "text": "Напиши мне короткое письмо начальнику смены с просьбой дать выходной 14 февраля на экзамен по английскому.\nСкажи вежливо, что в декабре я выйду за двоих, чтобы отработать.\nБез лишних подробностей.",
+   "tags": [
+    "ielts",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Напиши мне короткое письмо начальнику смены с просьбой дать выходной 14 февраля на экзамен по английскому.",
+     "tags": [
+      "work",
+      "ielts"
+     ]
+    },
+    {
+     "text": "Скажи вежливо, что в декабре я выйду за двоих, чтобы отработать.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Без лишних подробностей.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-18",
+   "title": "Пятничная",
+   "facet": "C",
+   "text": "Пятничная в мечети на Абая, имам про терпение.\nВзяла обоих детей, Айгерим впервые простояла до конца.\nПотом зашли в кафе, взяла чай и пирожные.",
+   "tags": [
+    "faith",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Пятничная в мечети на Абая, имам про терпение.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Взяла обоих детей, Айгерим впервые простояла до конца.",
+     "tags": [
+      "kids",
+      "faith"
+     ]
+    },
+    {
+     "text": "Потом зашли в кафе, взяла чай и пирожные.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-19",
+   "title": "Мигрени нет",
+   "facet": "N",
+   "text": "Мигрени на этой неделе нет, спала нормально.\nЗато Гульмира попросила занять ещё 30 тысяч, отказала.\nУ неё самой с мужем нелады.",
+   "tags": [
+    "budget",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Мигрени на этой неделе нет, спала нормально.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Зато Гульмира попросила занять ещё 30 тысяч, отказала.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "У неё самой с мужем нелады.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-20",
+   "title": "Арест счёта",
+   "facet": "",
+   "text": "Приставы арестовали счёт Нурлана.\nГоворят, деньги придут в течение недели.\nЕсли придут, сразу отдам Гульмире двадцать тысяч из этих денег.",
+   "tags": [
+    "alimony",
+    "budget"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Приставы арестовали счёт Нурлана.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "Говорят, деньги придут в течение недели.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "Если придут, сразу отдам Гульмире двадцать тысяч из этих денег.",
+     "tags": [
+      "alimony",
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-21",
+   "title": "Больничный",
+   "facet": "F",
+   "text": "Наверное, возьму больничный на два дня.\nАнализы сдала, ТТГ 6,8.\nЗонт, ключи, паспорт.",
+   "tags": [
+    "health",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Наверное, возьму больничный на два дня.",
+     "tags": [
+      "work",
+      "health"
+     ]
+    },
+    {
+     "text": "Анализы сдала, ТТГ 6,8.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Зонт, ключи, паспорт.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-22",
+   "title": "Listening и работа",
+   "facet": "X",
+   "text": "Listening practice test: 28/40, лучше чем в понедельник.\nWriting пока на 5.5, времени на эссе не хватает.\nЗавтра ночью на работе перерыв сорок минут, потренирую Part 2 прямо в лабе.",
+   "tags": [
+    "ielts",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Listening practice test: 28/40, лучше чем в понедельник.",
+     "tags": [
+      "ielts"
+     ]
+    },
+    {
+     "text": "Writing пока на 5.5, времени на эссе не хватает.",
+     "tags": [
+      "ielts"
+     ]
+    },
+    {
+     "text": "Завтра ночью на работе перерыв сорок минут, потренирую Part 2 прямо в лабе.",
+     "tags": [
+      "work",
+      "ielts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-23",
+   "title": "Суббота на даче",
+   "facet": "B",
+   "text": "Суббота на даче.\nУтром проверила улья, у двух семей нет расплода.\nСоседу Бауржану отдала банку мёда, он помог с забором.\nДорога туда и обратно съела бензина на шесть тысяч.\nВечером ныла спина от грядок.\nЧитала аср с опозданием, зато спокойно.",
+   "tags": [
+    "budget",
+    "dacha",
+    "faith",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Суббота на даче.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Утром проверила улья, у двух семей нет расплода.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Соседу Бауржану отдала банку мёда, он помог с забором.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Дорога туда и обратно съела бензина на шесть тысяч.",
+     "tags": [
+      "dacha",
+      "budget"
+     ]
+    },
+    {
+     "text": "Вечером ныла спина от грядок.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Читала аср с опозданием, зато спокойно.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-24",
+   "title": "Новый инсулин",
+   "facet": "",
+   "text": "Сахар у папы 12,1 натощак.\nВзяла ему новый инсулин в аптеке за 24 тысячи.\nНа себе придётся сэкономить, отложу поездку в Алматы.",
+   "tags": [
+    "budget",
+    "father"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Сахар у папы 12,1 натощак.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Взяла ему новый инсулин в аптеке за 24 тысячи.",
+     "tags": [
+      "father",
+      "budget"
+     ]
+    },
+    {
+     "text": "На себе придётся сэкономить, отложу поездку в Алматы.",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-25",
+   "title": "Суббота с Нурланом",
+   "facet": "",
+   "text": "Нурлан сказал, что заберёт детей в субботу и вернёт к вечеру.\nНа алименты по-прежнему ни слова.\nВ понедельник звонить адвокату.",
+   "tags": [
+    "alimony",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Нурлан сказал, что заберёт детей в субботу и вернёт к вечеру.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "На алименты по-прежнему ни слова.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "В понедельник звонить адвокату.",
+     "tags": [
+      "alimony"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-26",
+   "title": "Меню для папы",
+   "facet": "",
+   "text": "Для папы составила меню на неделю, чтобы сахар не прыгал.\nСебе тоже убрала белый хлеб, щитовидка и так капризничает.\nОстальное по списку у холодильника.",
+   "tags": [
+    "father",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Для папы составила меню на неделю, чтобы сахар не прыгал.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Себе тоже убрала белый хлеб, щитовидка и так капризничает.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Остальное по списку у холодильника.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "title": "Зекет",
+   "facet": "",
+   "text": "Зекет в этом году посчитала: двадцать пять тысяч, отдам в первую неделю Рамадана.\nНисаб по золоту всё же надо уточнить у имама.\nПремию за квартал дадут только 40%, план по стали не выполнили.",
+   "tags": [
+    "budget",
+    "faith",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Зекет в этом году посчитала: двадцать пять тысяч, отдам в первую неделю Рамадана.",
+     "tags": [
+      "faith",
+      "budget"
+     ]
+    },
+    {
+     "text": "Нисаб по золоту всё же надо уточнить у имама.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Премию за квартал дадут только 40%, план по стали не выполнили.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "title": "Тройка по физике",
+   "facet": "C",
+   "text": "Айгерим принесла из школы тройку по физике.\nСела с ней заниматься до одиннадцати.\nУтром в шесть уже на смену.",
+   "tags": [
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Айгерим принесла из школы тройку по физике.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Села с ней заниматься до одиннадцати.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Утром в шесть уже на смену.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "title": "Поликлиника",
+   "facet": "",
+   "text": "В поликлинике ЭКГ нормальная, врач сказала спать больше.\nПапу тоже записала, но он упёрся.\nГоворит, и так ходил по врачам, с него хватит.",
+   "tags": [
+    "father",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "В поликлинике ЭКГ нормальная, врач сказала спать больше.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Папу тоже записала, но он упёрся.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Говорит, и так ходил по врачам, с него хватит.",
+     "tags": [
+      "father"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "title": "Участок на зиму",
+   "facet": "",
+   "text": "Участок на зиму закрыла, воду слила.\nТеплица осталась без плёнки до весны.\nНа выходные обещают снег.\nБензин на поездки за сезон вышел на семь тысяч, записала в таблицу.",
+   "tags": [
+    "budget",
+    "dacha"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Участок на зиму закрыла, воду слила.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Теплица осталась без плёнки до весны.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "На выходные обещают снег.",
+     "tags": []
+    },
+    {
+     "text": "Бензин на поездки за сезон вышел на семь тысяч, записала в таблицу.",
+     "tags": [
+      "dacha",
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "title": "Порядок встреч",
+   "facet": "",
+   "text": "Суд назначил порядок встреч: дети у Нурлана по субботам.\nТимур не хочет ехать, плачет с утра.\nВ понедельник позвоню адвокату.",
+   "tags": [
+    "alimony",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Суд назначил порядок встреч: дети у Нурлана по субботам.",
+     "tags": [
+      "alimony",
+      "kids"
+     ]
+    },
+    {
+     "text": "Тимур не хочет ехать, плачет с утра.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "В понедельник позвоню адвокату.",
+     "tags": [
+      "alimony"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "title": "Первая неделя поста",
+   "facet": "N",
+   "text": "Первую неделю Рамадана без головокружения, ни разу не потемнело в глазах.\nЛевотироксин пила за час до сухура, как велела эндокринолог.\nАйгерим выучила суру Ихлас, горжусь.",
+   "tags": [
+    "faith",
+    "health",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Первую неделю Рамадана без головокружения, ни разу не потемнело в глазах.",
+     "tags": [
+      "faith",
+      "health"
+     ]
+    },
+    {
+     "text": "Левотироксин пила за час до сухура, как велела эндокринолог.",
+     "tags": [
+      "faith",
+      "health"
+     ]
+    },
+    {
+     "text": "Айгерим выучила суру Ихлас, горжусь.",
+     "tags": [
+      "kids",
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "title": "Kommunalka i ipoteka",
+   "facet": "X",
+   "text": "Kommunalka 41 tys, otopleniye opyat dorogoye.\nZa ipoteku spisali 148 000, ostatok dolga 14 mln 100.\nV etom mesyatse do zarplaty zhit na to chto ostalos, bez kafe.",
+   "tags": [
+    "budget",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Kommunalka 41 tys, otopleniye opyat dorogoye.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Za ipoteku spisali 148 000, ostatok dolga 14 mln 100.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "V etom mesyatse do zarplaty zhit na to chto ostalos, bez kafe.",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "title": "В магазин",
+   "facet": "L",
+   "text": "Сегодня в магазин:\n- молоко, хлеб, яйца\n- куртка Тимуру, порвал на физре\n- левотироксин, ещё 2 упаковки\n- подарок коллеге Азамату",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Сегодня в магазин:",
+     "tags": []
+    },
+    {
+     "text": "- молоко, хлеб, яйца",
+     "tags": []
+    },
+    {
+     "text": "- куртка Тимуру, порвал на физре",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "- левотироксин, ещё 2 упаковки",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "- подарок коллеге Азамату",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "title": "График сдвинули",
+   "facet": "",
+   "text": "Нач смены Ерлан сдвинул график, в субботу выхожу в ночь, отца и детей оставлю с тётей Рахилей.\nПапе скажу заранее, чтобы не волновался.\nЗавтра обещали снег.",
+   "tags": [
+    "father",
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Нач смены Ерлан сдвинул график, в субботу выхожу в ночь, отца и детей оставлю с тётей Рахилей.",
+     "tags": [
+      "work",
+      "father",
+      "kids"
+     ]
+    },
+    {
+     "text": "Папе скажу заранее, чтобы не волновался.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Завтра обещали снег.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "title": "Экзамен и выходной",
+   "facet": "C",
+   "text": "Пробник IELTS в субботу, реальный экзамен 14 февраля в Алматы.\nДля этого нужен выходной, начальнику лабы скажу после Нового года.\nРегистрация до 20 января, не забыть оплатить.",
+   "tags": [
+    "ielts",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Пробник IELTS в субботу, реальный экзамен 14 февраля в Алматы.",
+     "tags": [
+      "ielts"
+     ]
+    },
+    {
+     "text": "Для этого нужен выходной, начальнику лабы скажу после Нового года.",
+     "tags": [
+      "work",
+      "ielts"
+     ]
+    },
+    {
+     "text": "Регистрация до 20 января, не забыть оплатить.",
+     "tags": [
+      "ielts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "title": "Если бы лотерея",
+   "facet": "",
+   "text": "Если бы выиграла в лотерею, купила бы лодку.\nА если серьёзно, наверное, закрыла бы ипотеку досрочно.\nХотя Гульмире сначала вернула бы долг.",
+   "tags": [
+    "budget",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Если бы выиграла в лотерею, купила бы лодку.",
+     "tags": []
+    },
+    {
+     "text": "А если серьёзно, наверное, закрыла бы ипотеку досрочно.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Хотя Гульмире сначала вернула бы долг.",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "title": "На этой неделе",
+   "facet": "L",
+   "text": "Что сделать на этой неделе:\n- пересчитать углерод по печи три\n- подписать акт калибровки\n- записать папу на рентген\n- перевести 20 тысяч Гульмире",
+   "tags": [
+    "budget",
+    "father",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Что сделать на этой неделе:",
+     "tags": []
+    },
+    {
+     "text": "- пересчитать углерод по печи три",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "- подписать акт калибровки",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "- записать папу на рентген",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "- перевести 20 тысяч Гульмире",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "title": "Давление у соседа",
+   "facet": "",
+   "text": "Сосед Бауржан жалуется, что у него давление скачет и сахар высокий.\nПосоветовала меньше соли, а сама вчера мерила, у меня 140 на 90.\nЛучше завтра зайду к терапевту.\nТимур просит собаку, говорю подождать до лета.",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Сосед Бауржан жалуется, что у него давление скачет и сахар высокий.",
+     "tags": []
+    },
+    {
+     "text": "Посоветовала меньше соли, а сама вчера мерила, у меня 140 на 90.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Лучше завтра зайду к терапевту.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Тимур просит собаку, говорю подождать до лета.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "title": "График на Рамадан",
+   "facet": "P",
+   "text": "Составь график на Рамадан: сухур в 5:10, смены в ночь и таблетку для щитовидки пить утром.\nДобавь туда чтение Корана по ночам.\nИ чтобы дети по очереди вставали на сухур, Тимуру пока можно без.",
+   "tags": [
+    "faith",
+    "health",
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Составь график на Рамадан: сухур в 5:10, смены в ночь и таблетку для щитовидки пить утром.",
+     "tags": [
+      "faith",
+      "work",
+      "health"
+     ]
+    },
+    {
+     "text": "Добавь туда чтение Корана по ночам.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "И чтобы дети по очереди вставали на сухур, Тимуру пока можно без.",
+     "tags": [
+      "kids",
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-41",
+   "title": "Тяжёлые выходные",
+   "facet": "B",
+   "text": "Выходные были тяжёлые.\nВ субботу Нурлан привёз Тимура на час позже, ждали на улице.\nДеньги за ноябрь так и не перевёл, пристав молчит.\nАйгерим расплакалась, сказала, что к нему больше не хочет.\nНочью не спала, давление 150 на 95, выпила таблетку.\nУтром всё равно на смену, пробы ждать не будут.",
+   "tags": [
+    "alimony",
+    "health",
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Выходные были тяжёлые.",
+     "tags": []
+    },
+    {
+     "text": "В субботу Нурлан привёз Тимура на час позже, ждали на улице.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Деньги за ноябрь так и не перевёл, пристав молчит.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "Айгерим расплакалась, сказала, что к нему больше не хочет.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Ночью не спала, давление 150 на 95, выпила таблетку.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Утром всё равно на смену, пробы ждать не будут.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-42",
+   "title": "Кружок Тимура",
+   "facet": "N",
+   "text": "Нурлан не звонил детям уже месяц.\nИ ни копейки на кружок Тимура не дал, хотя суд обязал.\nЛучше сама оплачу, возьму из подушки безопасности 15 тысяч.",
+   "tags": [
+    "alimony",
+    "budget",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Нурлан не звонил детям уже месяц.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "И ни копейки на кружок Тимура не дал, хотя суд обязал.",
+     "tags": [
+      "alimony",
+      "kids"
+     ]
+    },
+    {
+     "text": "Лучше сама оплачу, возьму из подушки безопасности 15 тысяч.",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-43",
+   "title": "Мёд по четыре тысячи",
+   "facet": "",
+   "text": "Пчёл не трогала три недели, всё сделано как надо.\nМёд в этом году продавала по 4000 за килограмм.\nНа рынке соседка сказала, что у неё диабет, поэтому не берёт сладкое.\nКупила ей крем для рук в подарок.",
+   "tags": [
+    "budget",
+    "dacha"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Пчёл не трогала три недели, всё сделано как надо.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Мёд в этом году продавала по 4000 за килограмм.",
+     "tags": [
+      "dacha",
+      "budget"
+     ]
+    },
+    {
+     "text": "На рынке соседка сказала, что у неё диабет, поэтому не берёт сладкое.",
+     "tags": []
+    },
+    {
+     "text": "Купила ей крем для рук в подарок.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-44",
+   "title": "Папа и пост",
+   "facet": "X",
+   "text": "Ораза басталады 18 ақпанда, сухур в четыре тридцать.\nПапа тоже хочет держать, но врач запретила из-за инсулина.\nСама попробую держать, но левотироксин перенесу на ночь, спрошу у эндокринолога.",
+   "tags": [
+    "faith",
+    "father",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ораза басталады 18 ақпанда, сухур в четыре тридцать.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Папа тоже хочет держать, но врач запретила из-за инсулина.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Сама попробую держать, но левотироксин перенесу на ночь, спрошу у эндокринолога.",
+     "tags": [
+      "faith",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-45",
+   "title": "Короткие строки",
+   "facet": "F",
+   "text": "148 000.\nИпотека, 15-го.\nДолг Гульмире, 20 тыс.\nРентген папе, среда.",
+   "tags": [
+    "budget",
+    "father",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "148 000.",
+     "tags": []
+    },
+    {
+     "text": "Ипотека, 15-го.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Долг Гульмире, 20 тыс.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Рентген папе, среда.",
+     "tags": [
+      "father"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "title": "Картошка",
+   "facet": "",
+   "text": "Участок под картошку вспахали вчера.\nБауржан взял трактор за 15 тысяч.\nАйгерим помогала, к вечеру сказала, что больше не поедет.",
+   "tags": [
+    "budget",
+    "dacha",
+    "kids"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Участок под картошку вспахали вчера.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Бауржан взял трактор за 15 тысяч.",
+     "tags": [
+      "dacha",
+      "budget"
+     ]
+    },
+    {
+     "text": "Айгерим помогала, к вечеру сказала, что больше не поедет.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "title": "Чуть не упала",
+   "facet": "N",
+   "text": "На прошлой неделе не было ни одной просрочки по ипотеке, даже когда зарплату задержали.\nВчера в обед чуть не упала в обморок, давление упало.\nХорошо, что дежурил Ерлан и отпустил с работы.",
+   "tags": [
+    "health",
+    "mortgage",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "На прошлой неделе не было ни одной просрочки по ипотеке, даже когда зарплату задержали.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Вчера в обед чуть не упала в обморок, давление упало.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Хорошо, что дежурил Ерлан и отпустил с работы.",
+     "tags": [
+      "work",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-48",
+   "title": "Рефинансирование",
+   "facet": "",
+   "text": "Посчитала переплату, если рефинансировать ипотеку: остаток 14,2 млн.\nПлатёж после этого составит треть зарплаты в 410 тысяч, значит придётся резать расходы на еду.\nТаблицу сохранила в папке расходов.",
+   "tags": [
+    "budget",
+    "mortgage"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Посчитала переплату, если рефинансировать ипотеку: остаток 14,2 млн.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Платёж после этого составит треть зарплаты в 410 тысяч, значит придётся резать расходы на еду.",
+     "tags": [
+      "mortgage",
+      "budget"
+     ]
+    },
+    {
+     "text": "Таблицу сохранила в папке расходов.",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "title": "Спина",
+   "facet": "",
+   "text": "Папа замерил сахар, 6,8, впервые так низко.\nТётя Рахиля приходила, жаловалась на свою спину.\nМне самой надо к невропатологу, спина после смены на ногах.",
+   "tags": [
+    "father",
+    "health",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Папа замерил сахар, 6,8, впервые так низко.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Тётя Рахиля приходила, жаловалась на свою спину.",
+     "tags": []
+    },
+    {
+     "text": "Мне самой надо к невропатологу, спина после смены на ногах.",
+     "tags": [
+      "health",
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "title": "Ночь в лабе",
+   "facet": "B",
+   "text": "Три часа ночи, кофе остыл.\nНа ночном перерыве выучила 15 phrasal verbs, carry out и set up уже в голове.\nПробы из печи пришли в четыре, пришлось всё бросить.\nАср и магриб прочитала вместе, на ходу.\nДомой в восемь, Тимур уже ушёл в школу сам.",
+   "tags": [
+    "faith",
+    "ielts",
+    "kids",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Три часа ночи, кофе остыл.",
+     "tags": []
+    },
+    {
+     "text": "На ночном перерыве выучила 15 phrasal verbs, carry out и set up уже в голове.",
+     "tags": [
+      "work",
+      "ielts"
+     ]
+    },
+    {
+     "text": "Пробы из печи пришли в четыре, пришлось всё бросить.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Аср и магриб прочитала вместе, на ходу.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Домой в восемь, Тимур уже ушёл в школу сам.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "title": "Сахар и давление",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Папе замерила сахар, 9,8 натощак, и своё давление заодно, 150 на 95, тоже высокое.",
+   "tags": [
+    "father",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "title": "Қант пен бас",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Әкемнің қанты 12 болды, ал менің басым да ауырды, наверное от недосыпа.",
+   "tags": [
+    "father",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "title": "Тревога за папу",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Папа туралы уайымдаймын, сахар секіріп тұр второй день, всё время думаю про него.",
+   "tags": [
+    "father"
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "title": "Приём у эндокринолога",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Отвезла папу к эндокринологу, сахар у него 10,2 натощак. Свой ТТГ тоже сдала, результат в пятницу.",
+   "tags": [
+    "father",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Отвезла папу к эндокринологу, сахар у него 10,2 натощак.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Свой ТТГ тоже сдала, результат в пятницу.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "title": "Часть долга вернули",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Пристав вернул часть долга по алиментам, 60 тысяч, и я сразу закрыла долг сестре Гульмире.",
+   "tags": [
+    "alimony",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "title": "Долг Нурлана",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Задолженность Нурлана по алиментам уже 450 тысяч, пристав обещает арестовать машину.",
+   "tags": [
+    "alimony"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "title": "Alimenty i produkty",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Alimenty opyat ne prishli, prishlos urezat produkty do 20 tys v nedelyu.",
+   "tags": [
+    "alimony",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "title": "Суд отложили",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Суд отложил заседание по алиментам на 12 января. Расписала в таблице, что убрать на эти месяцы: такси, подписки, кафе.",
+   "tags": [
+    "alimony",
+    "budget"
+   ],
+   "sentences": [
+    {
+     "text": "Суд отложил заседание по алиментам на 12 января.",
+     "tags": [
+      "alimony"
+     ]
+    },
+    {
+     "text": "Расписала в таблице, что убрать на эти месяцы: такси, подписки, кафе.",
+     "tags": [
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "title": "Дни встреч",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Суд определил дни встреч Нурлана с детьми, по субботам с 10 до 18.",
+   "tags": [
+    "alimony",
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "title": "Выходные у папы",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Нурлан забрал Тимура на выходные, вернул в воскресенье, Тимур весь вечер молчал, потом сказал что скучает по папе.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "title": "Мектеп жарнасы",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Сот шешімі бойынша Нұрлан Тимурдың мектеп жарнасын төлеуге тиіс, бірақ әлі төлемеді.",
+   "tags": [
+    "alimony",
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "title": "Удержания",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Пристав сказал, что на детей с Нурлана будут удерживать 25% с новой зарплаты.",
+   "tags": [
+    "alimony"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "title": "Платёж и зарплата",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Платёж по ипотеке 148 000 это треть моей зарплаты, придётся резать одежду и кафе.",
+   "tags": [
+    "mortgage",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "title": "Без просрочек",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "За три года ни разу не просрочила ипотеку, ставка так и осталась 5%.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "overlap-15",
+   "title": "Досрочное",
+   "facet": "F",
+   "kind": "overlap",
+   "text": "Досрочное по ипотеке только из подушки, 600 тыс.",
+   "tags": [
+    "mortgage",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "title": "Квартплата",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Квартплата за декабрь 41 тысяча, свет и отопление, внесла в таблицу.",
+   "tags": [
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "title": "Таблетка в пост",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Левотироксин в Рамадан пью в 4 утра до сухура, врач сказала время не сдвигать.",
+   "tags": [
+    "faith",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "title": "Рамадан список",
+   "facet": "L",
+   "kind": "overlap",
+   "text": "Список на Рамадан:\nтарауих дома по вечерам\nсухур в 4:30\nлевотироксин за 30 минут до сухура",
+   "tags": [
+    "faith",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Список на Рамадан:",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "тарауих дома по вечерам",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "сухур в 4:30",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "левотироксин за 30 минут до сухура",
+     "tags": [
+      "faith",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "title": "Ораза, второй день",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Oraza vtoroi den, golova kruzhitsya i migren nachinaetsya, namaz propustila.",
+   "tags": [
+    "faith",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "title": "Вопрос ассистенту",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Объясни простыми словами, можно ли при гипотиреозе держать ораза и как пить левотироксин в пост.",
+   "tags": []
+  },
+  {
+   "id": "overlap-21",
+   "title": "Ушла со смены",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Мигрень накрыла в обед, ушла со смены домой, начальник смены отпустил.",
+   "tags": [
+    "work",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "title": "После двух ночных",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Отработала две ночных подряд, к утру просто выжатая, сдала пробы и домой.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "title": "Давление на заводе",
+   "facet": "",
+   "kind": "overlap",
+   "text": "На заводе в медпункте померили давление, 150 на 95, дали таблетку.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "title": "Спина и ночь",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Завтра мне в ночь, пробы из печи привезут к 22:00. Спина разболелась от стояния у лабораторного стола, надо к невропатологу.",
+   "tags": [
+    "work",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Завтра мне в ночь, пробы из печи привезут к 22:00.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Спина разболелась от стояния у лабораторного стола, надо к невропатологу.",
+     "tags": [
+      "work",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "title": "Перерыв и IELTS",
+   "facet": "",
+   "kind": "overlap",
+   "text": "На перерыве в ночную смену разбираю аудирование IELTS, пока печь выходит на режим.",
+   "tags": [
+    "work",
+    "ielts"
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "title": "Темы для письма",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Дай десять тем для IELTS writing task 2 и примеры вводных предложений.",
+   "tags": []
+  },
+  {
+   "id": "overlap-27",
+   "title": "Выходной на экзамен",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Попросила начальника смены дать мне 14 февраля выходной, экзамен IELTS в Алматы.",
+   "tags": [
+    "work",
+    "ielts"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "title": "Вакансии в Канаде",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Смотрела вакансии лаборантов в Калгари, зарплата там вдвое выше нашей.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "title": "Продала мёд",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Откачали мёд, 30 кг с улья, 12 кг продала по 4000 за килограмм.",
+   "tags": [
+    "dacha",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "title": "Мёд в подарок",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Отдала тёте Рахиле банку нашего мёда с пасеки, она в восторге.",
+   "tags": [
+    "dacha"
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "title": "Рамки",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Рамки для ульев подорожали, 26 штук вышло на 54 тысячи, дача опять съела весь месячный план.",
+   "tags": [
+    "dacha",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "title": "Мёд к чаю",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Купила в магазине мёд к чаю за 2500, слишком сладкий.",
+   "tags": []
+  },
+  {
+   "id": "overlap-33",
+   "title": "Первая ораза",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Тимур бүгін алғаш рет толық күн ораза ұстады, ходит гордый.",
+   "tags": [
+    "kids",
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "title": "Вызвали в школу",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Тимур подрался с одноклассником на перемене, вызывали в школу.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "title": "Сүре Ихлас",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Айгерим сегодня выучила суру Ихлас наизусть, мен тыңдадым, жақсы оқыды.",
+   "tags": [
+    "kids",
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "title": "Пятница и Айт",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Пятничная проповедь была про терпение, имам хорошо говорил. На Айт возьму Тимура и Айгерим на праздничный намаз, пусть привыкают.",
+   "tags": [
+    "faith",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Пятничная проповедь была про терпение, имам хорошо говорил.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "На Айт возьму Тимура и Айгерим на праздничный намаз, пусть привыкают.",
+     "tags": [
+      "kids",
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-37",
+   "title": "Цена инсулина",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Инсулин папе подорожал до 18 тысяч за упаковку, хватает на месяц.",
+   "tags": [
+    "father",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-38",
+   "title": "Вчера обошлось",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "Вчера папа не упал, сахар был 7,1, сам дошёл до магазина за хлебом.",
+   "tags": [
+    "father"
+   ]
+  },
+  {
+   "id": "overlap-39",
+   "title": "Пенсия",
+   "facet": "F",
+   "kind": "overlap",
+   "text": "Пенсия пришла, 98 000.",
+   "tags": []
+  },
+  {
+   "id": "overlap-40",
+   "title": "Папина пенсия",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Папа ходит к эндокринологу по четвергам. Пенсия у него 98 000, из них 30 тысяч отдаёт мне на лекарства и продукты.",
+   "tags": [
+    "father",
+    "budget"
+   ],
+   "sentences": [
+    {
+     "text": "Папа ходит к эндокринологу по четвергам.",
+     "tags": [
+      "father"
+     ]
+    },
+    {
+     "text": "Пенсия у него 98 000, из них 30 тысяч отдаёт мне на лекарства и продукты.",
+     "tags": [
+      "father",
+      "budget"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "title": "Зекет",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Зекет в этом году посчитала: 2,5% от накоплений, около 15 тысяч, отдам до Айта.",
+   "tags": [
+    "faith",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-42",
+   "title": "Не забыть зекет",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Надо не забыть про зекет до Айта и узнать нисаб по золоту.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-43",
+   "title": "Фитр садака",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Fitr sadaka za nas chetverykh, po 2000 tenge na cheloveka, 8000 vsego.",
+   "tags": [
+    "faith",
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-44",
+   "title": "Помощь тёте",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Тёте Рахиле отправляю по 10 тысяч каждый месяц, она одна.",
+   "tags": [
+    "budget"
+   ]
+  },
+  {
+   "id": "overlap-45",
+   "title": "Грипп",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Заразилась от Тимура гриппом, взяла больничный, у самой температура 38.",
+   "tags": [
+    "kids",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "title": "Температура у Тимура",
+   "facet": "",
+   "kind": "overlap",
+   "text": "У Тимура температура 38,5, вызвала педиатра, выписал сироп и ингаляции.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-47",
+   "title": "Angina",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Aigerim s anginoy doma, vrach vypisal antibiotik, ya tozhe sdala svoi mazok iz gorla.",
+   "tags": [
+    "kids",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-48",
+   "title": "Дозы парацетамола",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Напиши, какую дозу парацетамола давать ребёнку 8 лет при температуре, и сколько взрослому.",
+   "tags": []
+  },
+  {
+   "id": "overlap-49",
+   "title": "Мануал и Reading",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Читаю английский мануал по спектрометру, половину слов не знаю. Вечером решила пробный Reading, 29 из 40, лучше чем в прошлый раз.",
+   "tags": [
+    "work",
+    "ielts"
+   ],
+   "sentences": [
+    {
+     "text": "Читаю английский мануал по спектрометру, половину слов не знаю.",
+     "tags": [
+      "work",
+      "ielts"
+     ]
+    },
+    {
+     "text": "Вечером решила пробный Reading, 29 из 40, лучше чем в прошлый раз.",
+     "tags": [
+      "ielts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-50",
+   "title": "Чужие алименты",
+   "facet": "",
+   "kind": "overlap",
+   "text": "У коллеги бывшая не платит алименты, он говорит, режет расходы и сидит на макаронах.",
+   "tags": []
+  },
+  {
+   "id": "distractor-001",
+   "title": "Список в магазин",
+   "facet": "L",
+   "text": "Список в магазин:\nсахар 2 кг\nмука\nяйца\nкефир",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-002",
+   "title": "Погода",
+   "facet": "",
+   "text": "Смена погоды к вечеру, ветер развернулся на север, достала шарф.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-003",
+   "title": "Мёд к чаю",
+   "facet": "",
+   "text": "Взяла на рынке гречишный мёд к чаю, у лотошника был самый тёмный.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-004",
+   "title": "Настолка",
+   "facet": "",
+   "text": "В настолке ставка была десять жетонов, пошла ва-банк и выиграла у всех.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-005",
+   "title": "Ручка",
+   "facet": "",
+   "text": "Дала соседке по лестничной клетке ручку на минуту, вернула только к вечеру.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-006",
+   "title": "Сериал",
+   "facet": "",
+   "text": "В сериале доктор опять ставит диагноз с первого взгляда, смешно.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-007",
+   "title": "Шины",
+   "facet": "",
+   "text": "Давление в шинах проверить на заправке, лампочка на панели мигает.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-008",
+   "title": "Теннис",
+   "facet": "",
+   "text": "Новый теннисный корт у парка открыли после ремонта, сетка красивая.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-009",
+   "title": "Кино",
+   "facet": "",
+   "text": "Бюджет фильма двести миллионов долларов, а сюжет дырявый, как сито.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-010",
+   "title": "Мультик",
+   "facet": "",
+   "text": "Смотрела на ноуте про Папу Карло и Буратино, самое интересное про золотой ключик.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-011",
+   "title": "Band",
+   "facet": "X",
+   "text": "Local band played at the cafe tonight, bassist was so good, ушла только в одиннадцать.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-012",
+   "title": "Детектив",
+   "facet": "",
+   "text": "Плот-твист в детективе удивил, убийцу не угадала до последней главы.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-013",
+   "title": "Клавиши",
+   "facet": "",
+   "text": "Shift и Delete вместе не работают, ноут надо перезагрузить.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-014",
+   "title": "Пробник",
+   "facet": "",
+   "text": "В магазине дали пробник духов, пахнет ванилью и чуть дымом.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-015",
+   "title": "Лабрадор",
+   "facet": "",
+   "text": "Лабрадор соседки опять лает под дверью с утра пораньше.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-016",
+   "title": "Игра",
+   "facet": "",
+   "text": "Дошла до босса третьего уровня и застряла, он убивает за три секунды.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-017",
+   "title": "Обед",
+   "facet": "",
+   "text": "Fast food на вокзале невкусный, лучше возьму пирожки из дома.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-018",
+   "title": "Для гостей",
+   "facet": "",
+   "text": "Для гостей взять Canada Dry имбирный и пару лимонов.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-019",
+   "title": "Банка",
+   "facet": "",
+   "text": "Банка огурцов не открывалась, крышка заела, спасла ложка.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-020",
+   "title": "Подруга",
+   "facet": "",
+   "text": "Подруга сдаёт на права в четверг, держу за неё кулаки.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-021",
+   "title": "Подкаст",
+   "facet": "",
+   "text": "Слушаю подкаст про космос по дороге на остановку, интересно.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-022",
+   "title": "Чай",
+   "facet": "",
+   "text": "English breakfast закончился, остался только зелёный с жасмином.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-023",
+   "title": "Документалка",
+   "facet": "",
+   "text": "Документалка про парниковые газы и ледники, смотреть страшно.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-024",
+   "title": "Помидоры",
+   "facet": "",
+   "text": "Помидоры в магазине резиновые, без вкуса, лучше подождать сезон.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-025",
+   "title": "Ноутбук",
+   "facet": "",
+   "text": "Ноутбук ушёл в спящий режим посреди фильма и не проснулся.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-026",
+   "title": "Трек",
+   "facet": "X",
+   "text": "Новый трек просто sick, бас качает, поставила на повтор.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-027",
+   "title": "Тост",
+   "facet": "",
+   "text": "На дне рождения у знакомых подняли тост: за здоровье и за хорошую погоду.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-028",
+   "title": "Оценка фильма",
+   "facet": "P",
+   "text": "Оцени по десятибалльной шкале этот фильм: драма, два часа, финал грустный.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-029",
+   "title": "Йога",
+   "facet": "",
+   "text": "Баланс на одной ноге держала всего десять секунд, смешно.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-030",
+   "title": "Игра",
+   "facet": "",
+   "text": "В игре за каждую миссию платят зарплату золотом, копить надо на меч.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-031",
+   "title": "Матрица",
+   "facet": "",
+   "text": "Красная таблетка или синяя, как в Матрице, ха, выбрала бы чай.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-032",
+   "title": "Книга",
+   "facet": "",
+   "text": "Читаю Двенадцать стульев, отец Фёдор там смешной до слёз.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-033",
+   "title": "Телик",
+   "facet": "",
+   "text": "Вечером судебная драма по телеку, адвокат там гениальный.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-034",
+   "title": "Монополия",
+   "facet": "",
+   "text": "В Монополии заложила два участка, банк остался без денег, все смеялись.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-035",
+   "title": "Дорога",
+   "facet": "",
+   "text": "Участок дороги на выезде из города закрыт на ремонт, объезд через промзону.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-036",
+   "title": "Торговый центр",
+   "facet": "",
+   "text": "В торговом центре гул как в улье, ушла через полчаса.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-037",
+   "title": "Радио",
+   "facet": "",
+   "text": "По радио играла группа «Медовый вечер», мелодия приятная.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-038",
+   "title": "Журнал",
+   "facet": "",
+   "text": "Тест в журнале «Какое вы животное»: вышла сова, ну ладно.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-039",
+   "title": "Пульт",
+   "facet": "",
+   "text": "Телевизор не работает, пульт сел, батарейки в ящике.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-040",
+   "title": "Ролик",
+   "facet": "X",
+   "text": "Смотрела ролик про тур на power plant под Алматы, огромные трубы и гул.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-041",
+   "title": "Гитара",
+   "facet": "X",
+   "text": "Steel guitar в этой песне вообще космос, переслушала три раза.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-042",
+   "title": "Библиотека",
+   "facet": "",
+   "text": "Книгу в библиотеке продлила ещё на неделю, дочитаю.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-043",
+   "title": "Скороварка",
+   "facet": "",
+   "text": "Скороварка на плите уже шипит, давление держит нормально.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-044",
+   "title": "Музей",
+   "facet": "",
+   "text": "В музее видела старый станок для чеканки, сталь с узорами.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-045",
+   "title": "Салат",
+   "facet": "P",
+   "text": "Подскажи, как заменить мёд в заправке для салата, если его нет в доме.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-046",
+   "title": "Дождь",
+   "facet": "",
+   "text": "Дождь с утра, зонт забыла дома, до остановки добежала мокрая.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-047",
+   "title": "Ескертпе",
+   "facet": "X",
+   "text": "Ертең нан алу керек, және сүт те, не забыть.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-048",
+   "title": "Маршрутка",
+   "facet": "",
+   "text": "В маршрутке играла старая песня про осень, подпевала про себя.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-049",
+   "title": "Почта",
+   "facet": "F",
+   "text": "Забрать посылку с почты до 19:00",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-050",
+   "title": "Футбол",
+   "facet": "",
+   "text": "Матч закончился 3:1, сосед сверху слушал на всю громкость.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-051",
+   "title": "Рецепт плова",
+   "facet": "P",
+   "text": "Придумай рецепт плова на шесть человек без зиры.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-052",
+   "title": "Баскетбол",
+   "facet": "",
+   "text": "Наша сборная проиграла в овертайме 87:89, обидно до слёз.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-053",
+   "title": "Veter",
+   "facet": "X",
+   "text": "Segodnya veter silnyi, shapku nadela, na ostanovke chut ne unesla.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-054",
+   "title": "Курьер",
+   "facet": "C",
+   "text": "Позвонили в дверь. Это была курьерша, привезла коробку, ошиблась этажом.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-055",
+   "title": "Погода",
+   "facet": "N",
+   "text": "Вчера не было ни дождя, ни ветра, зря брала зонт.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-056",
+   "title": "Кофе",
+   "facet": "",
+   "text": "Кофе в автомате на вокзале горький, но горячий.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-057",
+   "title": "Дела на субботу",
+   "facet": "L",
+   "text": "Дела на субботу:\nпочта\nхимчистка\nзвонок тёте Зухре",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-058",
+   "title": "Комедия",
+   "facet": "",
+   "text": "Посмотрели комедию, смеялась до слёз, концовка предсказуемая.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-059",
+   "title": "Перевод",
+   "facet": "P",
+   "text": "Translate this paragraph into Russian: The museum opens at nine and closes at six.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-060",
+   "title": "Маршрутка",
+   "facet": "",
+   "text": "Маршрутка 34 снова сломалась, пошла пешком до моста.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-061",
+   "title": "Открытка",
+   "facet": "X",
+   "text": "Досыма туған күні құттықтау жазып, открытка таңдадым.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-062",
+   "title": "Снег",
+   "facet": "",
+   "text": "Первый снег выпал ночью, во дворе всё белое и тихо.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-063",
+   "title": "Покупки",
+   "facet": "F",
+   "text": "Лампочка, батарейки, скотч",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-064",
+   "title": "Карты",
+   "facet": "",
+   "text": "Выиграла в карты у соседки три партии подряд, она обиделась.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-065",
+   "title": "Песня",
+   "facet": "N",
+   "text": "Эту песню не слышала с юности, а слова помню все.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-066",
+   "title": "Ужин",
+   "facet": "",
+   "text": "На ужин макароны с сыром, быстро и без хлопот.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-067",
+   "title": "Гостья",
+   "facet": "C",
+   "text": "Подруга зашла на чай. Принесла пирожные, но я уже была сыта.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-068",
+   "title": "Письмо в УК",
+   "facet": "P",
+   "text": "Напиши вежливое письмо в управляющую компанию про шум от лифта по ночам.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-069",
+   "title": "Вечер",
+   "facet": "",
+   "text": "Вечером вышла во двор подышать, звёзды яркие, мороз крепчает.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-070",
+   "title": "Теледидар",
+   "facet": "X",
+   "text": "Бүгін теледидар көрдім, комедия болды, күлдім көп.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-071",
+   "title": "Роман",
+   "facet": "",
+   "text": "Дочитала роман, концовка грустная, оставила на столике у кровати.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-072",
+   "title": "Ключи",
+   "facet": "F",
+   "text": "Ключи от подъезда на крючке слева",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-073",
+   "title": "Прогулка",
+   "facet": "",
+   "text": "Дошла до парка пешком, лавочки пустые, листья хрустят.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-074",
+   "title": "Хлеб",
+   "facet": "N",
+   "text": "В хлебном не оказалось ржаного, взяла батон.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-075",
+   "title": "Прогноз",
+   "facet": "",
+   "text": "Диктор сказал, что завтра минус пять, достану тёплые перчатки.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-076",
+   "title": "Пятно",
+   "facet": "P",
+   "text": "Подскажи, как вывести пятно от чая с белой скатерти.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-077",
+   "title": "Шахматы",
+   "facet": "",
+   "text": "Сыграла партию в шахматы с соседом, проиграла по времени.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-078",
+   "title": "Kitaphana",
+   "facet": "X",
+   "text": "Kitapkhanaga bargan kerek, kitapty qaitaru, bugin zhabylady 18:00.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-079",
+   "title": "Чайник",
+   "facet": "",
+   "text": "Чайник сломался, ручка отвалилась на ровном месте.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-080",
+   "title": "Звонки",
+   "facet": "C",
+   "text": "Мне звонили три раза. Оказалось, ошиблись номером.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-081",
+   "title": "Пирог",
+   "facet": "",
+   "text": "Испекла яблочный пирог по бабушкиному рецепту, корочка вышла золотой.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-082",
+   "title": "Список",
+   "facet": "F",
+   "text": "Нитки, иголка, пуговицы чёрные",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-083",
+   "title": "Лифт",
+   "facet": "",
+   "text": "Лифт опять застрял между этажами, дошла пешком до восьмого.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-084",
+   "title": "Название кофейни",
+   "facet": "P",
+   "text": "Предложи название для кофейни: небольшая, у парка, тихая музыка.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-085",
+   "title": "Звонок",
+   "facet": "N",
+   "text": "Подруга так и не перезвонила вчера, наверное, занята.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-086",
+   "title": "Снеговик",
+   "facet": "",
+   "text": "Во дворе лепят снеговика, кто-то уже уронил морковку.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-087",
+   "title": "Sorpa",
+   "facet": "X",
+   "text": "Bugin sorpa zhasadym, et zhane kartop bar.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-088",
+   "title": "Ремонт",
+   "facet": "",
+   "text": "Соседи сверху сверлят с утра, видимо, полки вешают.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-089",
+   "title": "Окно",
+   "facet": "F",
+   "text": "Не забыть закрыть окно",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-090",
+   "title": "Перевод",
+   "facet": "P",
+   "text": "Переведи на английский: сегодня холодно, надень шарф и перчатки.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-091",
+   "title": "Сериал",
+   "facet": "",
+   "text": "Новая серия вышла в пятницу, оборвалась на самом интересном месте.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-092",
+   "title": "Сообщение",
+   "facet": "C",
+   "text": "Пришло сообщение с незнакомого номера. Потом ещё одно, но я не ответила.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-093",
+   "title": "Рынок",
+   "facet": "",
+   "text": "На рынке сегодня очень людно, пахнет специями и свежим хлебом.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-094",
+   "title": "Ауа райы",
+   "facet": "X",
+   "text": "Бүгін ауа райы суық, минус двенадцать, жылы шарф киіп шықтым.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-095",
+   "title": "Будильник",
+   "facet": "N",
+   "text": "Будильник не сработал, проснулась только к девяти, хорошо что суббота.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-096",
+   "title": "Хоккей",
+   "facet": "",
+   "text": "Хоккейный матч закончился 4:3, шайбу забили за две секунды до конца.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-097",
+   "title": "Что взять",
+   "facet": "L",
+   "text": "Что взять с собой:\nзонт\nшарф\nтермос",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-098",
+   "title": "Пробки",
+   "facet": "",
+   "text": "Пробки на проспекте огромные, ехали сорок минут вместо десяти.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-099",
+   "title": "Загадка",
+   "facet": "P",
+   "text": "Придумай загадку про луну для весёлого вечера в компании.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-100",
+   "title": "Река",
+   "facet": "",
+   "text": "Вспомнила, как в детстве ходили на речку, вода была ледяной.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-101",
+   "title": "Химчистка",
+   "facet": "F",
+   "text": "Вторник, химчистка, сдать пальто",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-102",
+   "title": "Фонарь",
+   "facet": "",
+   "text": "Фонарь у подъезда мигает вторую неделю, пора вызвать электрика.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-103",
+   "title": "Қар",
+   "facet": "X",
+   "text": "Қар жауып тұр, терезеден қарап отырмын, шай ішіп отыр.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-104",
+   "title": "Парк",
+   "facet": "N",
+   "text": "В парке сегодня никого, ни собак, ни людей, только вороны.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-105",
+   "title": "Открытка",
+   "facet": "C",
+   "text": "Выбирала открытку. Оказалось, на ней та же картинка, что и у соседки.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-106",
+   "title": "Джаз",
+   "facet": "",
+   "text": "Поставила джаз на кухне, кофе остывает, окно приоткрыто.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-107",
+   "title": "Меню",
+   "facet": "P",
+   "text": "Составь меню ужина на пятницу, три блюда, без грибов.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-108",
+   "title": "Подъезд",
+   "facet": "",
+   "text": "В подъезде пахнет краской, красят стены после зимы.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-109",
+   "title": "Запись",
+   "facet": "F",
+   "text": "Купить воду, позвонить Зухре",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-110",
+   "title": "Метель",
+   "facet": "",
+   "text": "Метель с утра, видимость нулевая, автобусы идут по расписанию кое-как.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-111",
+   "title": "Segodnya",
+   "facet": "X",
+   "text": "Segodnya sdelala vsyo po domu, vecherom kino posmotryu.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-112",
+   "title": "Синоптики",
+   "facet": "",
+   "text": "Синоптики обещают потепление к концу недели, пока верится слабо.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-113",
+   "title": "Кино",
+   "facet": "N",
+   "text": "На сеанс не попала, билеты разобрали, пойдём в следующий раз.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-114",
+   "title": "Кошка",
+   "facet": "",
+   "text": "Соседская кошка сидит на нашем окне и смотрит на голубей.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-115",
+   "title": "Встреча",
+   "facet": "C",
+   "text": "Позвонила подруга. Хочет встретиться в субботу в кафе у парка.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-116",
+   "title": "Рифма",
+   "facet": "P",
+   "text": "Подбери рифму к слову весна для четверостишия.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-117",
+   "title": "Тюльпаны",
+   "facet": "",
+   "text": "Тюльпаны на подоконнике раскрылись за ночь, красные и жёлтые.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-118",
+   "title": "Пылесос",
+   "facet": "F",
+   "text": "Позвонить в сервис по поводу пылесоса",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-119",
+   "title": "Ауа",
+   "facet": "X",
+   "text": "Бүгін ауа райы жақсы, күн шығып тұр, но ветер холодный.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-120",
+   "title": "Лавочка",
+   "facet": "",
+   "text": "Старушки на лавочке спорят про сериал, слышно через открытую форточку.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-121",
+   "title": "Новости",
+   "facet": "",
+   "text": "Выключила свет в десять, но ещё полчаса листала ленту новостей.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-122",
+   "title": "Гололёд",
+   "facet": "N",
+   "text": "Сегодня не гуляла, на улице гололёд, лучше посидеть дома с книгой.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-123",
+   "title": "Рыба",
+   "facet": "",
+   "text": "Рыбу пожарила на сковороде, получилась с хрустящей корочкой.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-124",
+   "title": "Касса",
+   "facet": "C",
+   "text": "Подошла к кассе. Очередь была огромная, ушла в другой магазин.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-125",
+   "title": "Закат",
+   "facet": "",
+   "text": "Закат над промзоной красный, красиво и немного тревожно.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "trap-01",
+   "title": "Развод коллеги",
+   "facet": "",
+   "text": "Коллега Асель развелась и делит с мужем квартиру, весь цех это обсуждает.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-02",
+   "title": "Соседка",
+   "facet": "",
+   "text": "У соседки по площадке диабет, ей поменяли инсулин, жалуется на аптеку.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-03",
+   "title": "Лотерея",
+   "facet": "",
+   "text": "Если выиграю в лотерею, куплю лодку и уеду жить на Балхаш.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-04",
+   "title": "Если бы выиграла",
+   "facet": "",
+   "text": "Если бы выиграла миллион долларов, закрыла бы ипотеку за один день.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-05",
+   "title": "Письмо другу",
+   "facet": "P",
+   "text": "Помоги составить письмо другу, у которого приставы арестовали счёт за долг по кредиту.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-06",
+   "title": "Заявление приставу",
+   "facet": "P",
+   "text": "Составь вежливое заявление приставу: Нурлан не платит с августа, номер производства оставь пустым.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-07",
+   "title": "Мамины слова",
+   "facet": "",
+   "text": "Мама всегда говорила: после дождя выходит солнце, не вешай нос.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-08",
+   "title": "Шутка про ипотеку",
+   "facet": "",
+   "text": "Ипотека — это когда банк разрешает тебе пожить в его квартире, ха-ха.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-09",
+   "title": "Новости",
+   "facet": "",
+   "text": "В новостях пишут, что известный певец лёг в больницу из-за мигрени и отменил тур.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-10",
+   "title": "Зуб мудрости",
+   "facet": "N",
+   "text": "Три года назад мне удаляли зуб мудрости, до сих пор помню наркоз.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-11",
+   "title": "Мёд в подарок",
+   "facet": "",
+   "text": "Откачала последние рамки, мёд раздала родным и соседям в подарок.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-12",
+   "title": "Kommunalka",
+   "facet": "X",
+   "text": "Kommunalka za yanvar 41 tys, otopleniye opyat dorogoe.",
+   "tags": [
+    "budget"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-13",
+   "title": "Суббота",
+   "facet": "C",
+   "text": "Айгерим и Тимур ждут субботы. Нурлан написал, что заберёт их на каток.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-14",
+   "title": "Сообщение от бывшего",
+   "facet": "",
+   "text": "Нурлан прислал сообщение про погоду и свою новую машину, хвастается.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-15",
+   "title": "Сплетни",
+   "facet": "",
+   "text": "Говорят, замначальника цеха крутит роман с бухгалтершей, весь коридор шепчется.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-16",
+   "title": "Пробы за Саята",
+   "facet": "",
+   "text": "Саят заболел, его пробы придётся делать мне до утра.",
+   "tags": [
+    "work"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-17",
+   "title": "Мёд из магазина",
+   "facet": "",
+   "text": "Взяла в магазине мёд к чаю, обычный липовый, ничего особенного.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-18",
+   "title": "Утро после ночёвки",
+   "facet": "C",
+   "text": "Папа ночевал у нас. Сахар утром 9,8, лучше вчерашнего.",
+   "tags": [
+    "father"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-19",
+   "title": "Коллега и ораза",
+   "facet": "",
+   "text": "Коллега Бахыт держит ораза и на ходу засыпает у спектрометра.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-20",
+   "title": "Фильм",
+   "facet": "",
+   "text": "В фильме у героини мигрень, она роняет чашки и всё забывает.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-21",
+   "title": "Вопрос про ТТГ",
+   "facet": "P",
+   "text": "Объясни простыми словами, что такое ТТГ и какой он должен быть.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-22",
+   "title": "Как работает пристав",
+   "facet": "P",
+   "text": "Как в общих чертах работает судебный исполнитель, если должник не платит алименты?",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-23",
+   "title": "Цена экзамена",
+   "facet": "",
+   "text": "Сколько в среднем стоит IELTS в Центральной Азии и как часто можно пересдавать?",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-24",
+   "title": "Дрель",
+   "facet": "",
+   "text": "Дрель взять у Бауржана, полку в сарае на даче повесить.",
+   "tags": [
+    "dacha"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-25",
+   "title": "Заметка",
+   "facet": "F",
+   "text": "Вторник, 18:00, кабинет 24.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-26",
+   "title": "Тимур ныл",
+   "facet": "",
+   "text": "Тимур весь день ныл, что хочет к папе, еле уложила.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-27",
+   "title": "Перевод пришёл",
+   "facet": "",
+   "text": "Алименты пришли за два месяца, сразу закрыла долг сестре.",
+   "tags": [
+    "alimony",
+    "budget"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-28",
+   "title": "Совет врача",
+   "facet": "",
+   "text": "Врач сказала не поститься в этом году из-за щитовидки, расстроилась.",
+   "tags": [
+    "faith",
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-29",
+   "title": "Шутка про алименты",
+   "facet": "",
+   "text": "Если Нурлан переведёт алименты вовремя, я упаду со стула, ха-ха.",
+   "tags": [
+    "alimony"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-30",
+   "title": "Чужая ипотека",
+   "facet": "",
+   "text": "Подруга рассказала: у её знакомой ипотека на тридцать лет, ставка семнадцать, платит треть зарплаты.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-31",
+   "title": "Ответ подруге",
+   "facet": "P",
+   "text": "Напиши тёплый ответ подруге, у которой сын сломал руку на футболе.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-32",
+   "title": "План до экзамена",
+   "facet": "P",
+   "text": "Составь план на шесть недель до экзамена 14 февраля, сейчас Listening 28 из 40.",
+   "tags": [
+    "ielts"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-33",
+   "title": "Суббота за городом",
+   "facet": "B",
+   "text": "Суббота на даче. Бауржан опять жёг ботву, дым пошёл прямо на пасеку. Соседка Роза рассказала, что её сына уволили с завода, жалко. Мигрень началась ещё в маршрутке и к обеду стала невыносимой. К вечеру вернулись в город, Тимур всю дорогу спал на заднем сиденье.",
+   "tags": [
+    "dacha",
+    "health",
+    "kids"
+   ],
+   "kind": "trap",
+   "sentences": [
+    {
+     "text": "Суббота на даче.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Бауржан опять жёг ботву, дым пошёл прямо на пасеку.",
+     "tags": [
+      "dacha"
+     ]
+    },
+    {
+     "text": "Соседка Роза рассказала, что её сына уволили с завода, жалко.",
+     "tags": []
+    },
+    {
+     "text": "Мигрень началась ещё в маршрутке и к обеду стала невыносимой.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "К вечеру вернулись в город, Тимур всю дорогу спал на заднем сиденье.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trap-34",
+   "title": "Без просрочек",
+   "facet": "N",
+   "text": "За все годы не было ни одной просрочки по ипотеке.",
+   "tags": [
+    "mortgage"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-35",
+   "title": "Месяц тишины",
+   "facet": "N",
+   "text": "Нурлан не звонил и детей не видел уже месяц, Тимур спрашивает.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "trap"
+  }
+ ]
+}

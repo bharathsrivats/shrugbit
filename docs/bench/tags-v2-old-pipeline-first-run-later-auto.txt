@@ -1,0 +1,53 @@
+set v2: sweep of 437 sentences in 43.7 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 437 sentences in 18.2 s, moved 234
+380 notes; tags: pets=family/t-pets fitness=health/t-fitness home=shopping/t-home-projects faith=beliefs/t-faith mental=health/t-mental-health school=family/t-kids-school business=work/t-side-business gaming=family/t-gaming
+
+embeddinggemma:300m-qat-q8_0 | set v2 | mode custom | flow later | area auto | relaxed (hold below margin 0)
+  389 sentences. Of 99 deliveries to apps, 77 right (77.8%), 22 wrong
+  tagged sentences that reached an app they should not: 12/252 (4.8%); untagged sentences that reached some app: 10/137 (7.3%)
+  one-tag sentences that reached their own app: 77/228 (33.8%); waiting for your tap: 0/389 (0.0%); handled exactly right: 220/389 (56.6%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             160     61       3     0     96
+  subtle             40     10       0     0     30
+  multi              49     21      10     0     35
+  distractor        100     96       4     0     96
+  trap               40     32       5     0     33
+  wrong deliveries by type: part of a multi-tag sentence 8, untagged sentence 10, wrong tag 4
+
+embeddinggemma:300m-qat-q8_0 | set v2 | mode custom | flow later | area auto | balanced (hold below margin 0.02)
+  389 sentences. Of 86 deliveries to apps, 69 right (80.2%), 17 wrong
+  tagged sentences that reached an app they should not: 9/252 (3.6%); untagged sentences that reached some app: 8/137 (5.8%)
+  one-tag sentences that reached their own app: 69/228 (30.3%); waiting for your tap: 52/389 (13.4%); handled exactly right: 216/389 (55.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             160     53       2    21     84
+  subtle             40     10       0     7     23
+  multi              49     23       8     9     28
+  distractor        100     98       2    14     84
+  trap               40     32       5     1     32
+  wrong deliveries by type: part of a multi-tag sentence 6, untagged sentence 8, wrong tag 3
+
+embeddinggemma:300m-qat-q8_0 | set v2 | mode custom | flow later | area auto | strict (hold below margin 0.05)
+  389 sentences. Of 72 deliveries to apps, 58 right (80.6%), 14 wrong
+  tagged sentences that reached an app they should not: 7/252 (2.8%); untagged sentences that reached some app: 7/137 (5.1%)
+  one-tag sentences that reached their own app: 58/228 (25.4%); waiting for your tap: 105/389 (27.0%); handled exactly right: 208/389 (53.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             160     44       2    40     74
+  subtle             40      9       0    11     20
+  multi              49     25       6    13     26
+  distractor        100     99       1    34     65
+  trap               40     31       5     7     27
+  wrong deliveries by type: part of a multi-tag sentence 4, untagged sentence 7, wrong tag 3
+
+after 53 taps (every other waiting sentence), re-sorted in 16.9 s
+
+strict, scored only on the sentences you did not tap
+  336 sentences. Of 80 deliveries to apps, 65 right (81.3%), 15 wrong
+  tagged sentences that reached an app they should not: 8/223 (3.6%); untagged sentences that reached some app: 7/113 (6.2%)
+  one-tag sentences that reached their own app: 65/203 (32.0%); waiting for your tap: 52/336 (15.5%); handled exactly right: 186/336 (55.4%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             141     51       2    15     73
+  subtle             38      9       0    11     18
+  multi              42     20       7     5     26
+  distractor         81     80       1    19     61
+  trap               34     26       5     2     26
+  wrong deliveries by type: part of a multi-tag sentence 5, untagged sentence 7, wrong tag 3

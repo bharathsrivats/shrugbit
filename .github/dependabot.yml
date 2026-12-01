@@ -1,0 +1,25 @@
+# Weekly update proposals for the libraries and the CI actions. Each arrives as a pull request that CI tests in full
+# (the suite, the simulator, the crash test, the audit and the license check) before anyone merges it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      test-and-build-tools:
+        dependency-type: development
+      libraries:
+        dependency-type: production
+        update-types: [minor, patch]
+  # Every action in .github/workflows is pinned to a full commit with its version in a comment (a tag can be moved; a
+  # commit cannot); these proposals move the commit and the comment together (tests/distribution-files.test.ts checks the pins).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ['*']

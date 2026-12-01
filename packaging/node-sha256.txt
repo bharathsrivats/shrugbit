@@ -1,0 +1,10 @@
+# The Node.js programs that scripts/build-mac-app.sh may put into Shrugbit.app: version, processor, SHA-256 of the program file.
+# The app signs and ships this file, so a Node that is not listed stops the build.
+#
+# Provenance of the line below (2026-11-28): measured with `shasum -a 256` on the Mac the app was built on; `codesign --verify --strict` passed
+# and the signer was "Developer ID Application: Node.js Foundation (HX7739G8FX)". It was NOT compared with nodejs.org's published
+# checksums (no network). To add a Node: take it from nodejs.org, check the download against the release's SHASUMS256.txt, then run
+# `codesign -dvv <node>` and `shasum -a 256 <node>`.
+#
+# version arch sha256
+22.23.2 arm64 18e387c90ab8a8400183e8bdd396376e1e875b91b4c874b894dcade7b35bf572

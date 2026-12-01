@@ -1,0 +1,43 @@
+set v4: sweep of 956 sentences in 55.9 s (embed:mxbai-embed-large:latest + granite4:tiny-h), failed 0
+re-sort after making tags: 956 sentences in 4.9 s, moved 351
+420 notes; tags: sobriety=health/t-sobriety therapy=health/t-therapy residency=identity/t-residence-permit family=family/t-family dating=family/t-ines-and-dating money=money/t-my-money home=family/t-the-flat health=health/t-health running=interests/t-running cookbook=shopping/t-baba-olha-s-cookbook
+evidence of 896 sentences written to ../tmp/bench/evidence-mxbai-v4.json
+
+mxbai-embed-large:latest | set v4 | mode custom | flow later | area auto | relaxed (tag rule: second tag under 0.25, best score at least 0.35)
+  896 sentences. Of 75 deliveries to apps, 57 right (76.0%), 18 wrong
+  tagged sentences that reached an app they should not: 17/498 (3.4%); untagged sentences that reached some app: 1/398 (0.3%)
+  one-tag sentences that reached their own app: 57/376 (15.2%); waiting for your tap: 466/896 (52.0%); handled exactly right: 563/896 (62.8%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             226     60       1   137     48
+  subtle             71     13       0    44     25
+  multi             139     85      10    84     37
+  distractor        267    267       0    96    171
+  trap               86     74       1    39     46
+  overlap           107     64       6    66     28
+  wrong deliveries by type: wrong tag 5, part of a multi-tag sentence 12, untagged sentence 1
+
+mxbai-embed-large:latest | set v4 | mode custom | flow later | area auto | balanced (tag rule: second tag under 0.22, best score at least 0.35)
+  896 sentences. Of 69 deliveries to apps, 53 right (76.8%), 16 wrong
+  tagged sentences that reached an app they should not: 15/498 (3.0%); untagged sentences that reached some app: 1/398 (0.3%)
+  one-tag sentences that reached their own app: 53/376 (14.1%); waiting for your tap: 474/896 (52.9%); handled exactly right: 561/896 (62.6%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             226     57       1   141     47
+  subtle             71     13       0    44     25
+  multi             139     85       9    87     36
+  distractor        267    267       0    96    171
+  trap               86     74       1    39     46
+  overlap           107     65       5    67     28
+  wrong deliveries by type: wrong tag 5, part of a multi-tag sentence 10, untagged sentence 1
+
+mxbai-embed-large:latest | set v4 | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  896 sentences. Of 54 deliveries to apps, 43 right (79.6%), 11 wrong
+  tagged sentences that reached an app they should not: 10/498 (2.0%); untagged sentences that reached some app: 1/398 (0.3%)
+  one-tag sentences that reached their own app: 43/376 (11.4%); waiting for your tap: 491/896 (54.8%); handled exactly right: 555/896 (61.9%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             226     49       1   149     47
+  subtle             71     13       0    44     25
+  multi             139     86       6    93     35
+  distractor        267    267       0    97    170
+  trap               86     74       0    40     46
+  overlap           107     66       4    68     28
+  wrong deliveries by type: wrong tag 4, part of a multi-tag sentence 6, untagged sentence 1

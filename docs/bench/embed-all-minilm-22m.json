@@ -1,0 +1,34 @@
+{
+  "model": "all-minilm:22m",
+  "dims": 384,
+  "chunks": 28,
+  "buildMs": 951,
+  "tuning": {
+    "hybrid": {
+      "top1": "16/20",
+      "top3": "17/20",
+      "mrr": 0.835
+    },
+    "meaning": {
+      "top1": "16/20",
+      "top3": "19/20",
+      "mrr": 0.875
+    }
+  },
+  "heldOut": {
+    "hybrid": {
+      "top1": "8/12",
+      "top3": "8/12",
+      "mrr": 0.704
+    },
+    "meaning": {
+      "top1": "10/12",
+      "top3": "10/12",
+      "mrr": 0.854
+    }
+  },
+  "cpu": {
+    "threads": 4,
+    "msPerPassage": 4.3
+  }
+}

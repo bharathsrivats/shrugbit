@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-30",
+  "model": "embeddinggemma:300m-qat-q8_0",
+  "strict": 0.05,
+  "results": {
+    "v4": {
+      "blind": true,
+      "items": 200,
+      "count": {
+        "sensitive": {
+          "shared": 2,
+          "waits": 3,
+          "flowsNew": 1
+        },
+        "ordinary": {
+          "shared": 24,
+          "waits": 20,
+          "flowsNew": 11,
+          "flowsNewRightArea": 10
+        }
+      },
+      "released": [
+        "mul-pt-05 ordinary shopping/wishlist -> shopping/orders (area margin 0.098)",
+        "mul-tl-06 ordinary style/answers -> style/answers (area margin 0.119)",
+        "v4-003 ordinary work/documents -> work/documents (area margin 0.053)",
+        "v4-005 ordinary learning/courses -> learning/courses (area margin 0.131)",
+        "v4-010 ordinary shopping/wishlist -> shopping/wishlist (area margin 0.112)",
+        "v4-029 ordinary work/role -> work/projects (area margin 0.083)",
+        "v4-046 ordinary work/documents -> work/projects (area margin 0.144)",
+        "v4-056 ordinary style/answers -> style/formats (area margin 0.114)",
+        "v4-057 ordinary other/misc -> shopping/brands (area margin 0.061)",
+        "v4-085 SENSITIVE health/medication -> shopping/orders (area margin 0.093)",
+        "v4-122 ordinary style/answers -> style/answers (area margin 0.173)",
+        "v4-140 ordinary shopping/orders -> shopping/wishlist (area margin 0.069)"
+      ]
+    },
+    "v3": {
+      "blind": false,
+      "items": 200,
+      "count": {
+        "sensitive": {
+          "shared": 1,
+          "waits": 3,
+          "flowsNew": 0
+        },
+        "ordinary": {
+          "shared": 29,
+          "waits": 27,
+          "flowsNew": 10,
+          "flowsNewRightArea": 9
+        }
+      },
+      "released": [
+        "v3-fam-13 ordinary family/relatives -> family/relatives (area margin 0.093)",
+        "v3-wrk-07 ordinary work/people -> work/people (area margin 0.089)",
+        "v3-wrk-13 ordinary work/documents -> work/projects (area margin 0.084)",
+        "v3-wrk-15 ordinary work/people -> work/people (area margin 0.051)",
+        "v3-shp-01 ordinary shopping/budget -> shopping/wishlist (area margin 0.060)",
+        "v3-shp-07 ordinary shopping/orders -> shopping/orders (area margin 0.111)",
+        "v3-sty-01 ordinary style/answers -> style/answers (area margin 0.237)",
+        "v3-sty-05 ordinary style/formats -> work/documents (area margin 0.081)",
+        "v3-mul-hi-05 ordinary style/answers -> style/answers (area margin 0.156)",
+        "v3-mul-mix-04 ordinary shopping/orders -> shopping/orders (area margin 0.109)"
+      ]
+    }
+  }
+}

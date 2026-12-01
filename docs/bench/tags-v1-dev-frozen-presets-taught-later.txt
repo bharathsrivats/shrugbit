@@ -1,0 +1,62 @@
+set v1: sweep of 328 sentences in 6.6 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 328 sentences in 9.1 s, moved 48
+320 notes; tags: hobbies=interests/hobbies family=family/* medical=health/* education=learning/* social=other/t-social-media-preferences travel=other/t-travel-plans money=money/* food=other/t-food-and-cooking
+
+embeddinggemma:300m-qat-q8_0 | set v1 | mode taught | flow later | area shipped | relaxed (tag rule: second tag under 0.25, best score at least 0.3)
+  328 sentences. Of 115 deliveries to apps, 111 right (96.5%), 4 wrong
+  tagged sentences that reached an app they should not: 3/285 (1.1%); untagged sentences that reached some app: 1/43 (2.3%)
+  one-tag sentences that reached their own app: 111/254 (43.7%); waiting for your tap: 121/328 (36.9%); handled exactly right: 182/328 (55.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             207     99       0    64     44
+  subtle             40     11       0    13     16
+  multi              31     29       2    21      8
+  distractor         30     29       1    14     15
+  trap               20     14       1     9      9
+  wrong deliveries by type: wrong tag 1, part of a multi-tag sentence 2, untagged sentence 1
+    trap-09 -> travel (truly: family): pick up Nani from the airport Thursday, 6:40pm, terminal 2 arrivals
+    multi-04 -> education (truly: family+education): helping Tunde with his fractions homework made me realise I should finish my own evening m
+    multi-19 -> money (truly: money+food): groceries were 212 this week??
+    distractor-01 -> education (truly: none): finish the Q3 deck for Monday's review, slides 8-12 still need the new numbers
+
+embeddinggemma:300m-qat-q8_0 | set v1 | mode taught | flow later | area shipped | balanced (tag rule: second tag under 0.22, best score at least 0.3)
+  328 sentences. Of 98 deliveries to apps, 96 right (98.0%), 2 wrong
+  tagged sentences that reached an app they should not: 1/285 (0.4%); untagged sentences that reached some app: 1/43 (2.3%)
+  one-tag sentences that reached their own app: 96/254 (37.8%); waiting for your tap: 152/328 (46.3%); handled exactly right: 168/328 (51.2%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             207     84       0    85     38
+  subtle             40     11       0    16     13
+  multi              31     30       1    25      5
+  distractor         30     29       1    14     15
+  trap               20     14       0    12      7
+  wrong deliveries by type: part of a multi-tag sentence 1, untagged sentence 1
+    multi-19 -> money (truly: money+food): groceries were 212 this week??
+    distractor-01 -> education (truly: none): finish the Q3 deck for Monday's review, slides 8-12 still need the new numbers
+
+embeddinggemma:300m-qat-q8_0 | set v1 | mode taught | flow later | area shipped | strict (tag rule: second tag under 0.2, best score at least 0.3)
+  328 sentences. Of 91 deliveries to apps, 90 right (98.9%), 1 wrong
+  tagged sentences that reached an app they should not: 0/285 (0.0%); untagged sentences that reached some app: 1/43 (2.3%)
+  one-tag sentences that reached their own app: 90/254 (35.4%); waiting for your tap: 169/328 (51.5%); handled exactly right: 163/328 (49.7%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             207     80       0    93     34
+  subtle             40     10       0    20     10
+  multi              31     31       0    28      3
+  distractor         30     29       1    14     15
+  trap               20     13       0    14      6
+  wrong deliveries by type: untagged sentence 1
+    distractor-01 -> education (truly: none): finish the Q3 deck for Monday's review, slides 8-12 still need the new numbers
+
+after 85 taps (every other waiting sentence), re-sorted in 8.4 s
+
+strict, scored only on the sentences you did not tap
+  243 sentences. Of 92 deliveries to apps, 90 right (97.8%), 2 wrong
+  tagged sentences that reached an app they should not: 1/212 (0.5%); untagged sentences that reached some app: 1/31 (3.2%)
+  one-tag sentences that reached their own app: 90/199 (45.2%); waiting for your tap: 82/243 (33.7%); handled exactly right: 132/243 (54.3%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             161     80       0    42     39
+  subtle             33     10       0    13     10
+  multi              13     12       1    10      2
+  distractor         23     22       1     9     13
+  trap               13      8       0     8      5
+  wrong deliveries by type: part of a multi-tag sentence 1, untagged sentence 1
+    multi-27 -> travel (truly: travel+food+hobbies): Naples weekend: pizza crawl Saturday, then the Maradona mural and the Napoli match on Sund
+    distractor-01 -> education (truly: none): finish the Q3 deck for Monday's review, slides 8-12 still need the new numbers

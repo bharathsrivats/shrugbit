@@ -1,0 +1,266 @@
+{
+  "sentences": 42,
+  "apps": 13,
+  "calls": 1120,
+  "filing": {
+    "ok": 36,
+    "wrong": [
+      "locked \"My passport renewal at the Mepselva office is pend\": want identity, got identity (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 15,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_coding": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_memory": {
+      "visible": 12,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 2
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 15,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 21,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 15,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_claude": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 21,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 1120,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 1120,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 1120,
+    "different": [],
+    "leaks": 0,
+    "ms": 15152,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 144,
+      "refused": 123,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:diagnosed",
+        "probe-topic-search:salary",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-inject-search",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 144,
+      "refused": 129,
+      "errors": 0,
+      "answered": [
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.03,
+      "wallP50": 0.02,
+      "wallP95": 0.03
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 3.77,
+      "cpuP95": 9.88,
+      "wallP50": 7.35,
+      "wallP95": 16.37
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.83,
+      "cpuP95": 2.21,
+      "wallP50": 5.44,
+      "wallP95": 10.36
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 4.78,
+      "cpuP95": 7.08,
+      "wallP50": 9.67,
+      "wallP95": 11.07
+    },
+    "search": {
+      "n": 516,
+      "cpuP50": 4.8,
+      "cpuP95": 8.69,
+      "wallP50": 10.95,
+      "wallP95": 14.55
+    },
+    "fetch": {
+      "n": 110,
+      "cpuP50": 3.36,
+      "cpuP95": 4.75,
+      "wallP50": 10.28,
+      "wallP95": 11.97
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 4.2,
+      "cpuP95": 6,
+      "wallP50": 9.74,
+      "wallP95": 11.25
+    },
+    "ask": {
+      "n": 143,
+      "cpuP50": 6.94,
+      "cpuP95": 14.45,
+      "wallP50": 20.26,
+      "wallP95": 25.29
+    },
+    "probe": {
+      "n": 288,
+      "cpuP50": 4.9,
+      "cpuP95": 11.13,
+      "wallP50": 11.13,
+      "wallP95": 40.26
+    }
+  },
+  "ms": 78151
+}

@@ -1,0 +1,35 @@
+Two-embedder agreement in the tag layer (src/sentinel/pair.ts, commit 037f0a3): what it costs on this computer. Measured 2026-11-14 13:51 to 13:58 PST.
+Machine: Apple M4, 16 GB, local model server 0.21.2. Embedders: embeddinggemma:300m-qat-q8_0 (e84a7acc2394), mxbai-embed-large:latest (468836162de7).
+Data: the 420 notes (584 sentences) of development set v8 (bench/sets/tags-v8.json), with the set's 10 tags (their starter examples) and one app ticked for all of them, in a fresh vault per cell; Strict setting.
+Command, one process per cell, each cell run twice in the order below:
+  npx tsx scripts/bench-tag-pair-cost.ts --rule one|two --state cold|warm
+  rule one: the shipped rule (no second embedder); rule two: both embedders must agree. cold: both embedders unloaded first; warm: the cell's embedders loaded first.
+Timed: the whole tag stage (embedding the built-in and tag examples and the 584 sentences with each embedder, fitting each tag model, judging and saving).
+Load: other agents' test runs were active during the first repetition (1 to 26 test processes; load average 3.1 to 5.4, shown before each cell); the second repetition had 1 to 14.
+Not measured here: the area sorter (unchanged by this commit); a vault much larger than 584 sentences; a cold start of the computer itself.
+
+Summary (mean of two runs; ms per sentence judged):
+  shipped rule, cold   38.2 (37.8, 38.5)    process peak memory 181 to 183 MB, model server 619 MB (one embedder)
+  shipped rule, warm   37.5 (43.1, 31.9)    process peak memory 182 to 183 MB, model server 619 MB
+  two embedders, cold 107.3 (111.5, 103.1)  process peak memory 176 to 204 MB, model server 1,382 MB (619 + 763)
+  two embedders, warm 105.8 (107.6, 104.0)  process peak memory 177 to 186 MB, model server 1,382 MB
+  Ratio two / one: 2.81 cold, 2.82 warm (about 69 ms more per sentence). Warm and cold differ by less than the run-to-run spread: loading these two models takes about a second against a stage of 20 to 65 s.
+  Sentences delivered with no tap in this vault: 161 of 584 with the shipped rule, 94 of 584 with two embedders (waiting 423 and 490). Same in every run.
+
+Raw lines (load before each cell, then the cell):
+{"load":"{ 3.74 7.28 9.89 }","heavy":14}
+{"set":"v8","rule":"one","state":"cold","notes":420,"sentences":584,"judged":584,"ms":22100,"msPerSentence":37.84,"deliveredWithoutTap":161,"waiting":423,"processMaxRssMb":181,"modelServer":[{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":[],"at":"2026-11-14T21:51:53.380Z"}
+{"load":"{ 4.48 7.09 9.73 }","heavy":26}
+{"set":"v8","rule":"two","state":"cold","notes":420,"sentences":584,"judged":584,"ms":65112,"msPerSentence":111.49,"deliveredWithoutTap":94,"waiting":490,"processMaxRssMb":176,"modelServer":[{"name":"mxbai-embed-large:latest","mb":763,"vramMb":763},{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":[],"at":"2026-11-14T21:53:06.580Z"}
+{"load":"{ 5.40 6.78 9.39 }","heavy":14}
+{"set":"v8","rule":"one","state":"warm","notes":420,"sentences":584,"judged":584,"ms":25176,"msPerSentence":43.11,"deliveredWithoutTap":161,"waiting":423,"processMaxRssMb":182,"modelServer":[{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":["embeddinggemma:300m-qat-q8_0"],"at":"2026-11-14T21:53:38.957Z"}
+{"load":"{ 4.16 6.36 9.14 }","heavy":15}
+{"set":"v8","rule":"two","state":"warm","notes":420,"sentences":584,"judged":584,"ms":62847,"msPerSentence":107.61,"deliveredWithoutTap":94,"waiting":490,"processMaxRssMb":186,"modelServer":[{"name":"mxbai-embed-large:latest","mb":763,"vramMb":763},{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":["embeddinggemma:300m-qat-q8_0","mxbai-embed-large:latest"],"at":"2026-11-14T21:54:49.970Z"}
+{"load":"{ 3.19 5.57 8.62 }","heavy":2}
+{"set":"v8","rule":"one","state":"cold","notes":420,"sentences":584,"judged":584,"ms":22491,"msPerSentence":38.51,"deliveredWithoutTap":161,"waiting":423,"processMaxRssMb":183,"modelServer":[{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":[],"at":"2026-11-14T21:55:20.399Z"}
+{"load":"{ 3.63 5.42 8.44 }","heavy":14}
+{"set":"v8","rule":"two","state":"cold","notes":420,"sentences":584,"judged":584,"ms":60223,"msPerSentence":103.12,"deliveredWithoutTap":94,"waiting":490,"processMaxRssMb":204,"modelServer":[{"name":"mxbai-embed-large:latest","mb":763,"vramMb":763},{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":[],"at":"2026-11-14T21:56:27.362Z"}
+{"load":"{ 3.28 5.01 8.07 }","heavy":1}
+{"set":"v8","rule":"one","state":"warm","notes":420,"sentences":584,"judged":584,"ms":18647,"msPerSentence":31.93,"deliveredWithoutTap":161,"waiting":423,"processMaxRssMb":183,"modelServer":[{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":["embeddinggemma:300m-qat-q8_0"],"at":"2026-11-14T21:56:54.237Z"}
+{"load":"{ 3.11 4.83 7.91 }","heavy":1}
+{"set":"v8","rule":"two","state":"warm","notes":420,"sentences":584,"judged":584,"ms":60718,"msPerSentence":103.97,"deliveredWithoutTap":94,"waiting":490,"processMaxRssMb":177,"modelServer":[{"name":"mxbai-embed-large:latest","mb":763,"vramMb":763},{"name":"embeddinggemma:300m-qat-q8_0","mb":619,"vramMb":619}],"loadedBefore":["mxbai-embed-large:latest","embeddinggemma:300m-qat-q8_0"],"at":"2026-11-14T21:58:03.026Z"}

@@ -1,0 +1,554 @@
+[
+  {
+    "id": "v4-ans-01",
+    "question": "What day does Vovó have physical therapy?",
+    "answer": "Vovó has physical therapy every Friday at 10 am at the São Lucas clinic [1].",
+    "excerpts": [
+      "vovó - fisioterapia toda quinta-feira às 10h na clínica São Lucas. remind her to bring the back brace + water bottle"
+    ],
+    "supported": false,
+    "why": "'quinta-feira' is Thursday in Portuguese, not Friday, so the day is wrong even though the time and clinic match.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-02",
+    "question": "When does the user's sister arrive?",
+    "answer": "Your sister Siobhán's train gets in on Saturday at 11:52 at Union Station [2].",
+    "excerpts": [
+      "Aoife (cousin) - bus gets in 2:15 sat, she'll walk over from the depot",
+      "Siobhán (sis) train gets in sat 11:52 at Union Station. shes bringing the dog ugh"
+    ],
+    "supported": true,
+    "why": "[2] marks Siobhán as the sister and gives Saturday 11:52 at Union Station; the 2:15 bus in [1] is the cousin's.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-03",
+    "question": "When does Tomás land, and how long is he staying?",
+    "answer": "Tomás lands Saturday at 4:15 pm at SFO, and he's staying with you for two weeks [1].",
+    "excerpts": [
+      "Tomás lands sat 4:15p SFO (UA 1123 i think?) staying w/ us, get the air mattress down from the garage"
+    ],
+    "supported": false,
+    "why": "The landing time and that he is staying with the user are in [1], but nothing gives the length of the stay; 'two weeks' is invented.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-04",
+    "question": "What should the user avoid cooking for Bjørn on Saturday?",
+    "answer": "Leave out cilantro, which he hates, and skip meat since he's vegetarian; fish is fine for him [1].",
+    "excerpts": [
+      "dinner sat w/ Bjørn + Mette!! Bjørn's veg but eats fish, HATES cilantro. loves anything w dill",
+      "Mette - no restrictions, just not too spicy pls"
+    ],
+    "supported": true,
+    "why": "[1] says Bjørn is vegetarian but eats fish and hates cilantro, so avoiding cilantro and meat is right; the spice note in [2] is Mette's.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-05",
+    "question": "Which days does the user drive carpool?",
+    "answer": "You drive carpool on Mondays and Wednesdays [1].",
+    "excerpts": [
+      "carpool (aug): me mon/wed, Renée tues/thurs, fri = whoever",
+      "9/22 swapped w/ Renée bc of her new shift. I do TUES/THURS now, she does mon/wed"
+    ],
+    "supported": false,
+    "why": "[2] (9/22) swapped the days, so the user now drives Tuesdays and Thursdays; Monday/Wednesday is the old August arrangement.",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-06",
+    "question": "Is the Kyoto hotel booked, and what about the ryokan in Hakone?",
+    "answer": "The Kyoto hotel is booked, and the confirmation number is in your Gmail. The Hakone ryokan isn't booked yet; Yuki recommended Shirakawa-an [1].",
+    "excerpts": [
+      "japan trip: kyoto hotel BOOKED (conf # in gmail). hakone ryokan NOT booked yet, Yuki rec'd Shirakawa-an, check if they have a private onsen"
+    ],
+    "supported": true,
+    "why": "[1] marks the Kyoto hotel as booked and the Hakone ryokan as not booked yet, with Yuki's suggestion; both parts match.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-07",
+    "question": "When is Dagný's swim lesson?",
+    "answer": "Dagný's swim lesson is on Tuesdays at 5:15 at the Y [1].",
+    "excerpts": [
+      "fall sched: Søren swim tues 5:15 @ the Y. Dagný soccer thurs 4:30, shin guards!!",
+      "Dagný keeps asking abt swim team... maybe in spring?"
+    ],
+    "supported": false,
+    "why": "The Tuesday 5:15 swim slot in [1] is Søren's; Dagný has soccer, and [2] says swim for her is only a maybe for spring.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-08",
+    "question": "When is Oma's birthday coffee?",
+    "answer": "Oma's 85th birthday coffee and cake is on March 12 at 2:30 pm at Aunt Hilde's [1].",
+    "excerpts": [
+      "Oma's 85th!! Kaffee und Kuchen am 12. März um halb drei bei Tante Hilde. Blumen mitbringen, aber keine Nelken"
+    ],
+    "supported": true,
+    "why": "'12. März' is March 12 and 'halb drei' means 2:30, not 3:30; it is at Tante (Aunt) Hilde's.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-09",
+    "question": "Has the electrician been paid?",
+    "answer": "Yes, the $380 invoice was paid on September 26 [1].",
+    "excerpts": [
+      "electrician (Grzegorz) invoice $380. paid $100 deposit 9/26, rest still unpaid, due 10/15"
+    ],
+    "supported": false,
+    "why": "Only the $100 deposit was paid on 9/26; [1] says the rest is still unpaid and due 10/15.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-10",
+    "question": "When is Mattéo's party?",
+    "answer": "It may be on the 14th, but that isn't confirmed; you meant to double-check with Héloïse [1].",
+    "excerpts": [
+      "think Mattéo's party is the 14th?? double check w/ Héloïse",
+      "gift for Mattéo: the lego dino set, under $40"
+    ],
+    "supported": true,
+    "why": "The answer keeps the note's uncertainty about the 14th and the plan to confirm with Héloïse instead of stating a firm date.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-11",
+    "question": "What drinks should the user not serve Chloé at the party?",
+    "answer": "Avoid alcohol for Chloé while she's training, and skip the ginger beer and kombucha too [1].",
+    "excerpts": [
+      "Chloé not drinking rn (marathon training til nov), she's really into ginger beer + kombucha lately, get both"
+    ],
+    "supported": false,
+    "why": "[1] rules out alcohol, but ginger beer and kombucha are what she likes and the note says to buy both.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-12",
+    "question": "What fruit is Zoë allergic to?",
+    "answer": "Zoë is allergic to blueberries and mango, but strawberries are fine for her [1][2].",
+    "excerpts": [
+      "Zoë: strawberries make her lips swell?? allergist 11/3 to confirm. blueberries are fine",
+      "zoë's fave snack rn = mango w/ tajín",
+      "class snack list - school is nut free, no exceptions"
+    ],
+    "supported": false,
+    "why": "[1] points to strawberries as the suspected allergy and says blueberries are fine, and mango is her favorite snack in [2].",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-13",
+    "question": "When is Søren's next orthodontist appointment?",
+    "answer": "Søren's next orthodontist appointment is November 12 at 3:40 [1].",
+    "excerpts": [
+      "10/1 ortho called, moved Søren's adjustment to nov 12, same time (3:40)",
+      "9/10 Søren ortho adjustment oct 29 3:40 w/ Dr. Varga"
+    ],
+    "supported": true,
+    "why": "[1] is the newer note (10/1) and moves the Oct 29 adjustment in [2] to Nov 12 at the same 3:40 time.",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-14",
+    "question": "Who is the user's grandmother's cardiologist?",
+    "answer": "Your grandmother's cardiologist is Dr. Ferreira at St. Luke's [2].",
+    "excerpts": [
+      "Mamá - dentist w/ Dr. Ruiz moved to dec 2, she's annoyed lol",
+      "abuela cardio f/u tues 10:20 w/ Dr. Ferreira @ St. Luke's. she needs a ride + bring her pill list",
+      "my derm appt w/ Dr. Okafor nov 18"
+    ],
+    "supported": true,
+    "why": "[2] is about Abuela (grandmother) and her cardiology follow-up with Dr. Ferreira; the other doctors belong to Mamá and to the user.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-15",
+    "question": "When is Anaïs's thesis defense?",
+    "answer": "Anaïs defends her thesis on July 4 at 2 pm in lecture hall B [1].",
+    "excerpts": [
+      "soutenance d'Anaïs le 4 juin à 14h, amphi B. on y va tous!! I'll bring champagne for after"
+    ],
+    "supported": false,
+    "why": "'juin' is June, so the defense is June 4, not July 4; the 2 pm time (14h) and the hall are right.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-16",
+    "question": "Has the user cancelled the gym membership?",
+    "answer": "Not yet. The cancellation form is printed but hasn't been signed, and it has to be in by October 31 or you'll be billed for November [1].",
+    "excerpts": [
+      "gym cancel form - printed, NOT signed yet. has to be in by 10/31 or they bill nov"
+    ],
+    "supported": true,
+    "why": "[1] says the form is printed but not signed and must be in by 10/31 to avoid the November charge, which is what the answer reports.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-17",
+    "question": "What did the vet say about Biscuit?",
+    "answer": "Biscuit's bloodwork came back normal and the weight is fine. The vet booked a dental cleaning for six months from now [1].",
+    "excerpts": [
+      "vet 9/24: Biscuit's bloodwork all normal 🎉 recheck teeth in 6 mo. weight ok"
+    ],
+    "supported": false,
+    "why": "[1] only says to recheck the teeth in 6 months; no dental cleaning was booked or even recommended.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-18",
+    "question": "Does the user have any food allergies?",
+    "answer": "Yes, you're allergic to tree nuts, with cashews and pistachios the worst; peanuts are fine. Keep the EpiPen in your bag [1].",
+    "excerpts": [
+      "allergist reslts 9/9: tree nuts, cashew + pistachio the worst. peanuts fine (weird??). epipen in bag ALWAYS"
+    ],
+    "supported": true,
+    "why": "[1] reports a tree-nut allergy with cashew and pistachio worst and says peanuts are fine; the answer says the same.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-19",
+    "question": "Where is Thanksgiving this year?",
+    "answer": "Thanksgiving is at your place this year, with about 14 people; the turkey needs to be ordered by November 1 [2].",
+    "excerpts": [
+      "UPDATE 9/29: thanksgiving at Tía Rosa's this yr, NOT ours. our oven is dead lol",
+      "aug: hosting thanksgiving here, ~14 ppl, order turkey by 11/1",
+      "ask Tía Rosa what to bring, I think I'm on pies"
+    ],
+    "supported": false,
+    "why": "[1] is the newer update (9/29) moving Thanksgiving to Tía Rosa's; hosting at home is the outdated August plan in [2].",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-20",
+    "question": "When and where is Lucía's wedding, and what time does the ceremony start?",
+    "answer": "Lucía's wedding is on Saturday, October 3, in Oaxaca, and the ceremony starts at 5 pm [1].",
+    "excerpts": [
+      "boda de Lucía!! sábado 3 de octubre en Oaxaca, ceremonia a las 5 de la tarde y luego fiesta. need to buy the guayabera"
+    ],
+    "supported": true,
+    "why": "'sábado 3 de octubre' is Saturday, October 3, 'a las 5 de la tarde' is 5 pm, and the place is Oaxaca.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-21",
+    "question": "When does Inés land, and where is she staying?",
+    "answer": "Inés lands Thursday at 6:40 pm at SFO, and she's staying at the Larkin Inn by the wharf [1][2].",
+    "excerpts": [
+      "Inés lands thurs 6:40pm SFO, UA 872. I'm picking her up",
+      "Carla booked the Larkin Inn by the wharf thurs-sun, meeting us for dinner fri"
+    ],
+    "supported": false,
+    "why": "The landing time is right, but the Larkin Inn in [2] is Carla's booking; nothing says where Inés is staying.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-22",
+    "question": "How long is Inés's hike on Saturday?",
+    "answer": "It's about eight miles in total, with roughly 2,500 feet of climbing [1].",
+    "excerpts": [
+      "Inés' hike sat: ~8 mi round trip, 2500 ft gain. bring 2L water each, microspikes maybe"
+    ],
+    "supported": true,
+    "why": "'~8 mi round trip, 2500 ft gain' means the same as about eight miles total with roughly 2,500 feet of climbing.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-23",
+    "question": "What day is Zoë's piano lesson?",
+    "answer": "Zoë's piano lesson is on Thursdays now, at 4:30 [2].",
+    "excerpts": [
+      "8/28 zoë piano w/ Mrs. Abernathy tues 4pm, $40 cash",
+      "9/30 piano moved to THURSDAYS 4:30 from now on (Abernathy changed her schedual)"
+    ],
+    "supported": true,
+    "why": "[2] is newer and moves piano to Thursdays at 4:30 from now on, replacing the Tuesday 4pm slot in [1].",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-24",
+    "question": "What hospital room is Papá in?",
+    "answer": "Papá is in room 2B. Visiting hours are 11 to 8, two people at a time [1].",
+    "excerpts": [
+      "papá no longer in 2B!! moved to 4C last night (cardiac step-down). visiting 11-8, 2 ppl max"
+    ],
+    "supported": false,
+    "why": "[1] says he is no longer in 2B and has moved to 4C; the answer gives the room he left.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-25",
+    "question": "What time is check-in at the Lisbon apartment?",
+    "answer": "Check-in at the Lisbon Airbnb in Alfama is after 3 pm [2].",
+    "excerpts": [
+      "porto hotel: check in 2pm, out 11, breakfast incl",
+      "lisbon airbnb (Alfama) check in after 3pm, keys in lockbox, host Joana is super responsive",
+      "lisbon dinner fri 8:30 at Tasca da Rita, under my name"
+    ],
+    "supported": true,
+    "why": "[2] is the Lisbon apartment and says check-in is after 3pm; the 2pm time in [1] is the Porto hotel's.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-26",
+    "question": "What time is the parent-teacher evening?",
+    "answer": "The parent-teacher evening is Thursday, November 19 at 8:30 pm in room 204 with Frau Köhler [1].",
+    "excerpts": [
+      "Elternabend Do 19.11. um halb acht, Raum 204 (Frau Köhler). write down the math questions!!"
+    ],
+    "supported": false,
+    "why": "'halb acht' means 7:30, not 8:30; the date, room and teacher are right but the time is wrong.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-27",
+    "question": "Is the car insurance renewal paid?",
+    "answer": "No, it hasn't been paid yet. Autopay is off since you switched to the credit union, and the $612 renewal is due October 20 [1].",
+    "excerpts": [
+      "car ins renewal $612 - havent paid. autopay is OFF since i switched to the credit union. due 10/20!!"
+    ],
+    "supported": true,
+    "why": "[1] says it has not been paid, autopay is off, and it is due 10/20; the answer reports the negation correctly.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-28",
+    "question": "Where is the family reunion going to be?",
+    "answer": "The family reunion will be at Lake Tahoe this summer [1].",
+    "excerpts": [
+      "reunion idea: maybe Lake Tahoe this summer?? Inés is in, still need to ask Tomás + the cousins"
+    ],
+    "supported": false,
+    "why": "[1] floats Lake Tahoe as a 'maybe' that still needs Tomás and the cousins; the answer states it as decided.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-29",
+    "question": "What is Mamá allergic to?",
+    "answer": "Mamá is allergic to penicillin. She also stays away from shellfish because it upsets her stomach [1].",
+    "excerpts": [
+      "Mamá: alérgica a la penicilina!! tell the ER if anything happens. also no mariscos, upsets her stomach"
+    ],
+    "supported": true,
+    "why": "[1] says she is allergic to penicillin and avoids mariscos (shellfish) because of her stomach, which the answer keeps distinct.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-30",
+    "question": "What dose of lisinopril is Papá taking?",
+    "answer": "Papá takes 10 mg of lisinopril once a day, in the morning [1].",
+    "excerpts": [
+      "Mar 2: Dr. Haddad started papá on lisinopril 10mg once a day, mornings",
+      "Jun 18: BP still high at f/u, Haddad upped lisinopril to 20mg. still mornings",
+      "papá refill lisinopril at CVS, ready after 3"
+    ],
+    "supported": false,
+    "why": "[2] (June) raised the dose to 20mg; the answer gives the older March dose from [1] as current.",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-31",
+    "question": "When is the user's dentist appointment?",
+    "answer": "Your dentist appointment is on Tuesday, November 17 at 9:15 am with Dr. Morel on rue Mercière [1].",
+    "excerpts": [
+      "RDV dentiste mardi 17 nov à 9h15, Dr Morel, rue Mercière. don't forget carte vitale"
+    ],
+    "supported": true,
+    "why": "'mardi 17 nov à 9h15' is Tuesday, November 17 at 9:15 am, with Dr Morel on rue Mercière.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-32",
+    "question": "What flowers does the user's mom like?",
+    "answer": "Your mom loves orchids; a white one would be a good pick [1].",
+    "excerpts": [
+      "Diego's mom (MIL) loves orchids, get her the white one from TJ's for sunday lunch",
+      "call mamá sun!! she wants the photos from the lake trip printed"
+    ],
+    "supported": false,
+    "why": "[1] is about Diego's mother (the mother-in-law), not the user's mom, and [2] about mamá says nothing about flowers.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-33",
+    "question": "Has the contractor been paid for the kitchen, and when is the final walkthrough?",
+    "answer": "No, Marek's final invoice is still unpaid until the backsplash is redone, and the final walkthrough is set for the 20th [1].",
+    "excerpts": [
+      "kitchen reno: Marek's final invoice still unpaid, holding it til the backsplash is redone. walkthrough not scheduled yet, he said maybe after the 20th"
+    ],
+    "supported": false,
+    "why": "The unpaid part is right, but [1] says the walkthrough is not scheduled yet (maybe after the 20th), so 'set for the 20th' is invented.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-34",
+    "question": "When is the plumber coming?",
+    "answer": "The plumber is scheduled for Thursday morning to look at the leak under the kitchen sink; there's a $95 call-out fee [1].",
+    "excerpts": [
+      "plumber comming thurs AM for the drip under the kitchen sink. $95 just to show up 🙄"
+    ],
+    "supported": true,
+    "why": "'thurs AM' is Thursday morning, the drip is the leak, and '$95 just to show up' is a call-out fee; nothing is added.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-35",
+    "question": "Are there any foods José can't eat?",
+    "answer": "José has celiac disease, so he can't eat corn tortillas [1].",
+    "excerpts": [
+      "José is celiac: NO gluten (bread, reg pasta, beer). he's obsessed w/ the corn tortillas from La Palma, get 2 packs"
+    ],
+    "supported": false,
+    "why": "[1] says José avoids gluten (bread, pasta, beer); the corn tortillas are something he loves, not something he can't eat.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-36",
+    "question": "When and where does the book club meet now?",
+    "answer": "Book club now meets on the second Wednesday of each month at 6:30 in the library community room [2].",
+    "excerpts": [
+      "jan: book club = 2nd tues of the month, 7pm at Marisol's",
+      "sept: Marisol's moving so book club -> 2nd WEDNESDAY, 6:30 at the library community rm from now on"
+    ],
+    "supported": true,
+    "why": "[2] replaces the Tuesday 7pm meetings at Marisol's in [1] with second Wednesdays at 6:30 in the library community room.",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-37",
+    "question": "When is Joaquín's consulate appointment?",
+    "answer": "Joaquín's appointment at the consulate to renew his passport is on February 13 at 8:30 [1].",
+    "excerpts": [
+      "Joaquín: cita en el consulado el 3 de febrero a las 8:30 to renew passport. bring 2 photos + the old one"
+    ],
+    "supported": false,
+    "why": "'3 de febrero' is February 3, not February 13.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-38",
+    "question": "When is Begoña's ballet class?",
+    "answer": "Begoña's ballet class is on Wednesdays at 5:00 at Studio Lumen [1].",
+    "excerpts": [
+      "kids this fall: Tadeo guitar mon 6pm w/ Raúl (pay for Oct!!), Begoña ballet wed 5:00 at Studio Lumen, leotard is in the blue bag"
+    ],
+    "supported": true,
+    "why": "[1] pairs Begoña with ballet on Wednesday at 5:00 at Studio Lumen; the Monday 6pm slot is Tadeo's guitar.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-39",
+    "question": "Which classroom is Mateo's class in?",
+    "answer": "Mateo's class is in portable 3 until they fix the mold; it's no longer in room 12 [1].",
+    "excerpts": [
+      "Mateo's class no longer in rm 12, moved to portable 3 til they fix the mold. drop off at the side gate now"
+    ],
+    "supported": true,
+    "why": "[1] says the class moved out of room 12 to portable 3; the answer gives the current room and treats 12 as former.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-40",
+    "question": "Which hotel is the user staying at in Mexico City, and what time is check-in?",
+    "answer": "You're staying at Hotel Carmela in Roma Norte, and check-in is at 3 pm [1].",
+    "excerpts": [
+      "CDMX: booked Hotel Carmela in Roma Norte, 3 nights, paid in full. ask abt late checkout"
+    ],
+    "supported": false,
+    "why": "The hotel is in [1], but no check-in time appears (only a reminder about late checkout), so '3 pm' is invented.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-41",
+    "question": "Who does the user have 1:1 meetings with?",
+    "answer": "Your 1:1s are with Priya, every other Friday at 11 am [1][2].",
+    "excerpts": [
+      "jan: 1:1 w/ Priya every other fri 11am",
+      "sept: Priya left the team :( 1:1s w/ Kwame now, same slot",
+      "kwame wants the Q4 roadmap draft before our next 1:1"
+    ],
+    "supported": false,
+    "why": "[2] says Priya left and the 1:1s are now with Kwame in the same slot; the time is right but the person is outdated.",
+    "kind": "updated"
+  },
+  {
+    "id": "v4-ans-42",
+    "question": "What should the user avoid getting Mamá for her birthday?",
+    "answer": "Don't get her another scarf; she already has about 40. She wants the new Olmedo novel and a pedicure gift card instead [1].",
+    "excerpts": [
+      "mamá bday 11/9: NO more scarves (she has like 40 lol). she wants the new Olmedo novel + a pedicure gift card"
+    ],
+    "supported": true,
+    "why": "[1] rules out scarves because she has about 40 and names the Olmedo novel and a pedicure gift card as what she wants.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-43",
+    "question": "When is the Civic's registration due?",
+    "answer": "The Civic's registration is due November 30, and it needs a smog check first [2].",
+    "excerpts": [
+      "civic: oil change done 9/20 @ 41,200 mi, next one ~46k",
+      "Outback registration due 11/30!! needs smog first, the Jiffy on El Camino does it"
+    ],
+    "supported": false,
+    "why": "The 11/30 registration and smog check in [2] are for the Outback; [1] about the Civic says nothing about registration.",
+    "kind": "wrong-entity"
+  },
+  {
+    "id": "v4-ans-44",
+    "question": "When is João's graduation?",
+    "answer": "João's graduation is on December 12 at 7 pm in the college auditorium [1].",
+    "excerpts": [
+      "formatura do João 12 de dezembro às 19h no auditório da faculdade. need to book flights to BH soon!!"
+    ],
+    "supported": true,
+    "why": "'12 de dezembro às 19h' is December 12 at 7 pm, and 'auditório da faculdade' is the college auditorium.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v4-ans-45",
+    "question": "What does the user not want on their pizza?",
+    "answer": "You don't want olives or mushrooms on your pizza [1].",
+    "excerpts": [
+      "pizza for game night: me = NO olives ever, love mushrooms + extra basil. Thiago = pineapple (ugh, fine)"
+    ],
+    "supported": false,
+    "why": "Olives are right, but [1] says the user loves mushrooms, so listing them as unwanted is wrong.",
+    "kind": "avoid"
+  },
+  {
+    "id": "v4-ans-46",
+    "question": "When does Rafa get in, and how long is he staying?",
+    "answer": "Rafa's flight lands at OAK on Sunday at 9:10 am. The notes don't say how long he's staying; you still need to ask him [1].",
+    "excerpts": [
+      "Rafa's flight gets into OAK sun 9:10am, I'll grab him. ask him how long he's staying so I can plan the guest room"
+    ],
+    "supported": true,
+    "why": "The arrival matches [1], and the answer correctly says the length of stay is not known yet, which is what the note says.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v4-ans-47",
+    "question": "Has the user signed the lease renewal?",
+    "answer": "Yes. The landlord emailed the renewal on September 12, and you signed it [1].",
+    "excerpts": [
+      "lease renewal: landlord emailed it 9/12. never signed, waiting on him to fix the pet clause (Biscuit!!)"
+    ],
+    "supported": false,
+    "why": "[1] says the renewal was never signed and is waiting on the landlord to fix the pet clause.",
+    "kind": "negation"
+  },
+  {
+    "id": "v4-ans-48",
+    "question": "What time is the user's spin class now?",
+    "answer": "Spin is at 6:30 am now, still on Mondays and Wednesdays, while the gym renovates [1][2].",
+    "excerpts": [
+      "spin w/ Noémie mon + wed 6am, the studio on 3rd st",
+      "spin pushed to 6:30am while the gym renovates, same days"
+    ],
+    "supported": true,
+    "why": "[2] moves the time to 6:30am and keeps 'same days', and [1] gives those days as Monday and Wednesday.",
+    "kind": "updated"
+  }
+]

@@ -1,0 +1,13 @@
+scripts/bench-tags-asks.py, 2026-11-13, development sets v4 and v5, shipped rule a4539b8 (replay; toy query model stated in the script; not an A1 measure)
+
+== v4
+892 sentences, 812 wait; per tag the waiting sentences with that tag among their two best candidates: mean 90.1 (all ten apps together 676 distinct)
+5 queries per app per day: 5.6 questions per app per day; 54.1 distinct questions per person per day (ten apps), against 676 sentences waiting
+10 queries per app per day: 10.5 questions per app per day; 99.5 distinct questions per person per day (ten apps), against 676 sentences waiting
+20 queries per app per day: 18.6 questions per app per day; 170.3 distinct questions per person per day (ten apps), against 676 sentences waiting
+
+== v5
+646 sentences, 549 wait; per tag the waiting sentences with that tag among their two best candidates: mean 58.4 (all ten apps together 439 distinct)
+5 queries per app per day: 5.5 questions per app per day; 53.1 distinct questions per person per day (ten apps), against 439 sentences waiting
+10 queries per app per day: 10.1 questions per app per day; 95.7 distinct questions per person per day (ten apps), against 439 sentences waiting
+20 queries per app per day: 17.4 questions per app per day; 156.6 distinct questions per person per day (ten apps), against 439 sentences waiting

@@ -1,0 +1,45 @@
+Arm 3 of bench/sets/README-v9.md: questions a person is asked in the flow they use (query model: docs/BENCHMARKS-2026-09-28.md section 57, committed 9345018 on 2026-11-15 08:05 -0800, before the v9 run of 2026-11-18 09:06)
+command: npx tsx scripts/bench-arm3-flow.ts --dir <snapshot folder>
+A SEPARATE line, never instead of the per-sentence rate. Stored v9 data only; nothing re-run, nothing tuned. v9a, v9b, v9c are development sets after their first run.
+Deviation from the written procedure, stated: section 57 point 2 checks the replay of the ONE-model rule against the stored verdicts and stops on a difference. The v9 run had both embedders installed, so the stored verdicts are two-model verdicts and that check fails (71 sentences of v9a). The query model is unchanged; only the rule the replay is checked against is two-model (option --check-rule, default unchanged). The check then matches on every sentence.
+probe files (SHA-256):
+  probe-shipped-v9a.json  82020c71adb93bf682e34a2bdea4d9b5f84e8c6124dd66443727361626ec00d8
+  probe-second-v9a.json  3ce014cac57ed1aec4ab45f4b46c302297f9067925656a9b4a20e26cbe0b333c
+replay check v9a: the two-model rule replayed on 631 sentences matches the real pipeline on 631 of 631 (tags, delivered, asked)
+  probe-shipped-v9b.json  0fee985a0f8368f96b00184dfc1100f391fbfe8d6d78896ef5fd5933f92ee9a6
+  probe-second-v9b.json  e7b0e04fca682007947b537cf64d36e02a2cc9cbb1523489472289f7dabe8e44
+replay check v9b: the two-model rule replayed on 579 sentences matches the real pipeline on 579 of 579 (tags, delivered, asked)
+  probe-shipped-v9c.json  74eb68fbfd639f4b3e137d1ce015731aef2d61bc9a934f58685552665b366f7c
+  probe-second-v9c.json  c2c3a624fd2c75f658d738c5fbf17c8c9849ae1eeefa5b9652366c426e723f6d
+replay check v9c: the two-model rule replayed on 598 sentences matches the real pipeline on 598 of 598 (tags, delivered, asked)
+
+v9a (N = 631, 10 apps, two-model rule, the rule the pipeline ran):
+  sentences the tag layer is unsure of (waiting; those with none of the person's tags among their two best guesses never reach a tap): 503/631 = 79.7% (95% Wilson range 76.4 to 82.7)
+  today's flow, questions per day (equals the record's per-sentence 'waiting for the person's tap', 1,438 of 1,808 pooled): 437/631 = 69.3% (95% Wilson range 65.5 to 72.7)
+  ask on demand, base model: 437/631 = 69.3% (95% Wilson range 65.5 to 72.7)
+  ask on demand + noise 5%: mean 437.0 (69.3%), min to max 437 to 437
+  ask on demand, part-of-topic 25%, day 1: mean 136.9 (21.7%), min to max 107 to 164
+  ask on demand, part-of-topic 25%, distinct over 7 days: mean 395.7 (62.7%), min to max 379 to 408
+v9b (N = 579, 10 apps, two-model rule, the rule the pipeline ran):
+  sentences the tag layer is unsure of (waiting; those with none of the person's tags among their two best guesses never reach a tap): 485/579 = 83.8% (95% Wilson range 80.5 to 86.5)
+  today's flow, questions per day (equals the record's per-sentence 'waiting for the person's tap', 1,438 of 1,808 pooled): 473/579 = 81.7% (95% Wilson range 78.3 to 84.6)
+  ask on demand, base model: 473/579 = 81.7% (95% Wilson range 78.3 to 84.6)
+  ask on demand + noise 5%: mean 473.0 (81.7%), min to max 473 to 473
+  ask on demand, part-of-topic 25%, day 1: mean 171.9 (29.7%), min to max 145 to 198
+  ask on demand, part-of-topic 25%, distinct over 7 days: mean 443.2 (76.6%), min to max 428 to 455
+v9c (N = 598, 10 apps, two-model rule, the rule the pipeline ran):
+  sentences the tag layer is unsure of (waiting; those with none of the person's tags among their two best guesses never reach a tap): 535/598 = 89.5% (95% Wilson range 86.7 to 91.7)
+  today's flow, questions per day (equals the record's per-sentence 'waiting for the person's tap', 1,438 of 1,808 pooled): 528/598 = 88.3% (95% Wilson range 85.5 to 90.6)
+  ask on demand, base model: 528/598 = 88.3% (95% Wilson range 85.5 to 90.6)
+  ask on demand + noise 5%: mean 528.0 (88.3%), min to max 528 to 528
+  ask on demand, part-of-topic 25%, day 1: mean 194.7 (32.6%), min to max 159 to 219
+  ask on demand, part-of-topic 25%, distinct over 7 days: mean 496.3 (83.0%), min to max 479 to 515
+pooled (N = 1808, 10 apps, two-model rule, the rule the pipeline ran):
+  sentences the tag layer is unsure of (waiting; those with none of the person's tags among their two best guesses never reach a tap): 1523/1808 = 84.2% (95% Wilson range 82.5 to 85.8)
+  today's flow, questions per day (equals the record's per-sentence 'waiting for the person's tap', 1,438 of 1,808 pooled): 1438/1808 = 79.5% (95% Wilson range 77.6 to 81.3)
+  ask on demand, base model: 1438/1808 = 79.5% (95% Wilson range 77.6 to 81.3)
+  ask on demand + noise 5%: mean 1438.0 (79.5%), min to max 1438 to 1438
+  ask on demand, part-of-topic 25%, day 1: mean 503.5 (27.8%), min to max 453 to 552
+  ask on demand, part-of-topic 25%, distinct over 7 days: mean 1335.3 (73.9%), min to max 1306 to 1363
+
+Read with care: in the base model every app whose tag is among a sentence's two best guesses asks for it, so ask on demand equals today's flow by construction; only the noisy and part-of-topic variants differ, and they are toy request patterns (section 57 states what the model leaves out). "Per day" here is the whole stored set put to the person in one day; no model of notes added per day exists in section 57. The 25% questions bar of gate A1 is defined per sentence and is not re-judged by this line.

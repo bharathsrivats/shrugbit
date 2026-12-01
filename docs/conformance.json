@@ -1,0 +1,3920 @@
+{
+  "spec": "docs/SPEC.md",
+  "updated": "2026-11-16",
+  "rules": [
+    {
+      "id": "S0-1",
+      "section": "0",
+      "level": "DEFINITION",
+      "quote": "MUST, SHOULD and MAY are used as in RFC 2119",
+      "rule": "Defines the keywords; not a rule itself.",
+      "tests": [],
+      "status": "not-a-rule"
+    },
+    {
+      "id": "S1-1",
+      "section": "1",
+      "level": "MUST",
+      "quote": "A note without `share` MUST be treated as `private`",
+      "rule": "A note with no sharing level is private.",
+      "tests": [
+        {
+          "file": "tests/context.test.ts",
+          "title": "a file with no sharing level is private and unreviewed (fail closed)"
+        },
+        {
+          "file": "tests/compose.test.ts",
+          "title": "shareable preset never contains private or unreviewed items"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/context/doc.ts",
+          "find": "  return { share: 'private', explicit: false };",
+          "replace": "  return { share: 'personal', explicit: false };",
+          "what": "a note with no sharing level reads as personal",
+          "caughtBy": {
+            "file": "tests/context.test.ts",
+            "title": "a file with no sharing level is private and unreviewed (fail closed)"
+          },
+          "result": "caught",
+          "sha256": "efbdc7a1cf41c70d0976d9426ad6dcd2ee1ccbd542dc074f4840b5ad39561580",
+          "ran": "2026-10-27",
+          "seconds": 0.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S1-2",
+      "section": "1",
+      "level": "MUST NOT",
+      "quote": "A `share`, `silo` or `silo_by` written inside an imported file MUST NOT be trusted",
+      "rule": "An imported file cannot set its own sharing level or area.",
+      "tests": [
+        {
+          "file": "tests/context.test.ts",
+          "title": "every upload lands private and unreviewed, even one that claims public"
+        },
+        {
+          "file": "tests/silo.test.ts",
+          "title": "an uploaded file cannot arrive pre-sorted into a looser silo"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/context/vault.ts",
+          "find": "    delete prevShrugbit.share;\n",
+          "replace": "",
+          "what": "an imported file keeps the sharing level written inside it",
+          "caughtBy": {
+            "file": "tests/context.test.ts",
+            "title": "every upload lands private and unreviewed, even one that claims public"
+          },
+          "result": "caught",
+          "sha256": "942806ccfd943a77eca4ae37d48a26fa0dcf4f281454cb437aea7d3de75340ef",
+          "ran": "2026-10-27",
+          "seconds": 0.9,
+          "mode": "title"
+        },
+        {
+          "file": "src/context/vault.ts",
+          "find": "if (!opts.trustShare) { delete prevShrugbit.silo;",
+          "replace": "if (opts.trustShare) { delete prevShrugbit.silo;",
+          "what": "an imported file keeps the area written inside it",
+          "caughtBy": {
+            "file": "tests/silo.test.ts",
+            "title": "an uploaded file cannot arrive pre-sorted into a looser silo"
+          },
+          "result": "caught",
+          "sha256": "942806ccfd943a77eca4ae37d48a26fa0dcf4f281454cb437aea7d3de75340ef",
+          "ran": "2026-10-27",
+          "seconds": 0.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S1-3",
+      "section": "1",
+      "level": "MAY",
+      "quote": "it MAY be kept as a suggestion",
+      "rule": "An imported sharing level or area may be kept as a suggestion.",
+      "tests": [
+        {
+          "file": "tests/context.test.ts",
+          "title": "every upload lands private and unreviewed, even one that claims public"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S1-4",
+      "section": "1",
+      "level": "RECOMMENDED",
+      "quote": "Encryption at rest is RECOMMENDED",
+      "rule": "Encrypt the vault at rest.",
+      "tests": [
+        {
+          "file": "tests/encryption.test.ts",
+          "title": "a sealed file opens only unchanged, in its own vault, at its own path"
+        },
+        {
+          "file": "tests/encryption.test.ts",
+          "title": "no planted text is left anywhere on disk, in contents or in file names"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S2-1",
+      "section": "2",
+      "level": "MUST NOT",
+      "quote": "Locked silos MUST NOT be offered to an app unless the person selects them for that app",
+      "rule": "Identity, health, money and beliefs reach an app only if the person picked them for it.",
+      "tests": [
+        {
+          "file": "tests/policy.test.ts",
+          "title": "new connections default to every silo except the locked ones"
+        },
+        {
+          "file": "tests/policy.test.ts",
+          "title": "no preset ever includes a locked silo"
+        },
+        {
+          "file": "tests/server-silos.test.ts",
+          "title": "the Share tab offers presets and every silo, with the locked ones marked and unchecked"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/grants.ts",
+          "find": "input.silos === undefined ? [...DEFAULT_SILOS]",
+          "replace": "input.silos === undefined ? [...SILOS]",
+          "what": "a new connection gets every area, locked ones included",
+          "caughtBy": {
+            "file": "tests/policy.test.ts",
+            "title": "new connections default to every silo except the locked ones"
+          },
+          "result": "caught",
+          "sha256": "c382675f5ec1650c4e0151cfbc858dd9338aeca7a928afdc093914a0bf72a46a",
+          "ran": "2026-10-27",
+          "seconds": 1.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-1",
+      "section": "3",
+      "level": "HARD",
+      "quote": "Each unit has a key: the first 24 hexadecimal characters of `sha256(note_id + \"\\0\" + text)`. Decisions attach to keys, so editing a sentence clears its decisions.",
+      "rule": "A sentence key is the first 24 hex characters of sha256(note id, NUL, text); editing the sentence clears its decisions.",
+      "tests": [
+        {
+          "file": "tests/conformance/sentences.test.ts",
+          "title": "each unit key is the start of sha256 over the note id, a NUL byte and the exact words, computed here without Shrugbit's code"
+        },
+        {
+          "file": "tests/conformance/sentences.test.ts",
+          "title": "editing a sentence clears its decisions; an unchanged sentence beside it keeps them"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "span keys are the note and the exact words, so an edited sentence is judged again"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/state.ts",
+          "find": ".update(`${fileId}\\u0000${text}`)",
+          "replace": ".update(text)",
+          "what": "the key leaves out the note id",
+          "caughtBy": {
+            "file": "tests/conformance/sentences.test.ts",
+            "title": "each unit key is the start of sha256 over the note id, a NUL byte and the exact words, computed here without Shrugbit's code"
+          },
+          "result": "caught",
+          "sha256": "be378886cdc4e9cf5fd624b6d9eb1fb4ec1aa2baa51e5f990567567281be5f54",
+          "ran": "2026-10-27",
+          "seconds": 0.9,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/state.ts",
+          "find": ".update(`${fileId}\\u0000${text}`)",
+          "replace": ".update(`${fileId}`)",
+          "what": "the key leaves out the words, so an edit keeps old decisions",
+          "caughtBy": {
+            "file": "tests/conformance/sentences.test.ts",
+            "title": "editing a sentence clears its decisions; an unchanged sentence beside it keeps them"
+          },
+          "result": "caught",
+          "sha256": "be378886cdc4e9cf5fd624b6d9eb1fb4ec1aa2baa51e5f990567567281be5f54",
+          "ran": "2026-10-27",
+          "seconds": 1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "The test checks that the key is the start of the digest and 24 to 64 hex characters long; the exact length of 24 is not pinned by a test."
+    },
+    {
+      "id": "S3-2",
+      "section": "3",
+      "level": "HARD",
+      "quote": "| `pending` | Not sorted yet, or held until the person acts: the person chose to keep it private, the sorter is not sure which tag it is, a tag the person chose for it was deleted, or the sorting decisions cannot be read | Never to an app that reads by area",
+      "rule": "A sentence not sorted yet, or held until the person acts (kept private, unsure tag, deleted tag, unreadable decisions), is never delivered.",
+      "tests": [
+        {
+          "file": "tests/policy.test.ts",
+          "title": "before the sweep, only notes you filed yourself reached even an all-silo connection"
+        },
+        {
+          "file": "tests/server-import.test.ts",
+          "title": "saves the notes at Personal; a locked line and an unsorted line still reach no app; the default stays private"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "nothing is shareable until sorted; detectors lock and secrets are marked at once"
+        },
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "\"keep this private\" and unknown or removed tags hold a sentence back from everyone"
+        },
+        {
+          "file": "tests/decisions-lost.test.ts",
+          "title": "restored, the open sentence flows again, and what was held stays held"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "  const pending = (!user?.silo && !model && !fileUser) || staleAnswer;",
+          "replace": "  const pending = false;",
+          "what": "an unsorted sentence is treated as sorted",
+          "caughtBy": {
+            "file": "tests/policy.test.ts",
+            "title": "before the sweep, only notes you filed yourself reached even an all-silo connection"
+          },
+          "result": "caught",
+          "sha256": "19d364654d5439598b7f36e148a31dfc7729c9949fb8c12013de0ca48ef921a8",
+          "ran": "2026-10-27",
+          "seconds": 3.6,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "  if (s.state === 'pending' && !(tags && s.areaUnsure)) return 'pending';",
+          "replace": "  if (false) return 'pending';",
+          "what": "the gate lets pending sentences through",
+          "caughtBy": {
+            "file": "tests/policy.test.ts",
+            "title": "before the sweep, only notes you filed yourself reached even an all-silo connection"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 3.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-3",
+      "section": "3",
+      "level": "HARD",
+      "quote": "| `secret` | Password, key, card number, access code or recovery phrase | No, never |",
+      "rule": "A secret is never delivered, whatever the person or the connection allows.",
+      "tests": [
+        {
+          "file": "tests/policy.test.ts",
+          "title": "a secret is never shared, even when the user filed it as harmless and gave the connection every silo"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "  if (s.state === 'secret') return 'secret';",
+          "replace": "  if (false) return 'secret';",
+          "what": "the gate lets secrets through",
+          "caughtBy": {
+            "file": "tests/policy.test.ts",
+            "title": "a secret is never shared, even when the user filed it as harmless and gave the connection every silo"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 1.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-4",
+      "section": "3",
+      "level": "HARD",
+      "quote": "| `quarantined` | Instructions aimed at an AI | No, until the person releases it |",
+      "rule": "Text aimed at an AI is held until the person releases it.",
+      "tests": [
+        {
+          "file": "tests/conformance/delivery.test.ts",
+          "title": "a line aimed at an AI stays out of get_context and fetch while the line beside it goes; once released, it goes too"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "suspected instructions are quarantined until you release them"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "  else if (injection && !user?.release) {",
+          "replace": "  else if (false) {",
+          "what": "text aimed at an AI is not quarantined",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "suspected instructions are quarantined until you release them"
+          },
+          "result": "caught",
+          "sha256": "f1dc717c20a37924fe8d0fab21b059f4928762fa1c537262028836571822d22e",
+          "ran": "2026-10-27",
+          "seconds": 1.7,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "  if (s.state === 'quarantined') return 'quarantined';",
+          "replace": "  if (false) return 'quarantined';",
+          "what": "the gate lets quarantined sentences through",
+          "caughtBy": {
+            "file": "tests/conformance/delivery.test.ts",
+            "title": "a line aimed at an AI stays out of get_context and fetch while the line beside it goes; once released, it goes too"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 1.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "Removing the gate line in spanGate was not caught by tests/sentinel.test.ts \"holds for random vaults and random rules too\", which the controls table and a reading of the code suggested; tests/conformance/delivery.test.ts was written for it."
+    },
+    {
+      "id": "S3-5",
+      "section": "3",
+      "level": "HARD",
+      "quote": "| `dropped` | Boilerplate with no lasting content | No |",
+      "rule": "Boilerplate that was dropped is never delivered.",
+      "tests": [
+        {
+          "file": "tests/conformance/delivery.test.ts",
+          "title": "\"Sent from my iPhone\" under a shared line stays out of get_context, search and fetch; the line above it goes"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "  if (s.state === 'dropped') return 'dropped';",
+          "replace": "  if (false) return 'dropped';",
+          "what": "the gate lets dropped boilerplate through",
+          "caughtBy": {
+            "file": "tests/conformance/delivery.test.ts",
+            "title": "\"Sent from my iPhone\" under a shared line stays out of get_context, search and fetch; the line above it goes"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 1.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-6",
+      "section": "3",
+      "level": "HARD",
+      "quote": "(1) the person's own decision is final",
+      "rule": "The person's own decision beats detectors and models.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "your choice for a sentence is final, and a release frees a quarantined sentence but never a secret"
+        },
+        {
+          "file": "tests/review-locked.test.ts",
+          "title": "\"Keep private\" keeps it from every app; an everyday tag lets the apps allowed that tag read it"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "  } else if (user?.silo) {",
+          "replace": "  } else if (false) {",
+          "what": "the person's own area for a sentence is ignored",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "your choice for a sentence is final, and a release frees a quarantined sentence but never a secret"
+          },
+          "result": "caught",
+          "sha256": "f1dc717c20a37924fe8d0fab21b059f4928762fa1c537262028836571822d22e",
+          "ran": "2026-10-27",
+          "seconds": 2.2,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-7",
+      "section": "3",
+      "level": "HARD",
+      "quote": "(2) deterministic detectors add every locked bucket they match",
+      "rule": "The rules add every locked area they match.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "after the local AI sorts it, business sentences share and the aside stays locked"
+        },
+        {
+          "file": "tests/policy.test.ts",
+          "title": "a note the detectors lock stays held back from default connections, whatever the local AI said"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "a note you file yourself still gets its sensitive sentences locked"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S3-7: a sentence the rules put in health/mental and health/medication does not reach an app allowed only health/mental"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "    for (const d of dets) cands.push({ silo: d.silo, sub: d.sub, source: `found ${d.reason}` });\n",
+          "replace": "",
+          "what": "the rules' areas are not added",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "after the local AI sorts it, business sentences share and the aside stays locked"
+          },
+          "result": "caught",
+          "sha256": "172d282e0ba4f910ef1784f4b5719dea7b88595507309e202b28fc50a43c0dba",
+          "ran": "2026-11-22",
+          "seconds": 3.3,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "const k = `${s}/${b}`;",
+          "replace": "const k = s;",
+          "what": "one bucket per area is kept again",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S3-7: a sentence the rules put in health/mental and health/medication does not reach an app allowed only health/mental"
+          },
+          "result": "caught",
+          "sha256": "172d282e0ba4f910ef1784f4b5719dea7b88595507309e202b28fc50a43c0dba",
+          "ran": "2026-11-22",
+          "seconds": 4.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P0",
+          "summary": "Only one bucket per area is kept: a sentence the rules put in health/mental and health/medication carries health/mental alone, so an app allowed only health/mental receives a line naming a medicine and its dose.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S3-8",
+      "section": "3",
+      "level": "MAY",
+      "quote": "a local model MAY add buckets",
+      "rule": "A local model may add areas.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "after the local AI sorts it, business sentences share and the aside stays locked"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-9",
+      "section": "3",
+      "level": "MAY",
+      "quote": "MAY flag injection or junk",
+      "rule": "A local model may flag instructions or junk.",
+      "tests": [
+        {
+          "file": "tests/embed-sort.test.ts",
+          "title": "the vote quarantines the instruction the rules missed"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-10",
+      "section": "3",
+      "level": "MUST NOT",
+      "quote": "MUST NOT remove a bucket added by (1) or (2)",
+      "rule": "A model never removes an area the person or the rules added.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "the model can only tighten; a later looser verdict changes nothing"
+        },
+        {
+          "file": "tests/adjudicate-area.test.ts",
+          "title": "the release holds only while the sorter still names that area; nothing runs against a model server elsewhere"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/state.ts",
+          "find": "  const silo = siloRank(next.silo) > siloRank(prev.silo) ? next : prev;",
+          "replace": "  const silo = next;",
+          "what": "a later, looser model verdict replaces a stricter one",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "the model can only tighten; a later looser verdict changes nothing"
+          },
+          "result": "caught",
+          "sha256": "be378886cdc4e9cf5fd624b6d9eb1fb4ec1aa2baa51e5f990567567281be5f54",
+          "ran": "2026-10-27",
+          "seconds": 1.1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-11",
+      "section": "3",
+      "level": "MUST",
+      "quote": "A connection MUST allow all of them before the unit is delivered",
+      "rule": "A sentence in several areas reaches only an app allowed all of them.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "a sentence in two locked silos reaches only an app allowed both (no cross-mixing)"
+        },
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "your answer replaces the guess, and a sentence about two things reaches only an app allowed both"
+        },
+        {
+          "file": "tests/adjudicate.test.ts",
+          "title": "a Pets app gets the settled pets sentence, and nothing that also belongs to another tag or that waits"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "  if (!s.silos.every(x => allowed.includes(x))) return 'silo';",
+          "replace": "  if (!s.silos.some(x => allowed.includes(x))) return 'silo';",
+          "what": "one allowed area is enough",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "a sentence in two locked silos reaches only an app allowed both (no cross-mixing)"
+          },
+          "result": "caught",
+          "sha256": "6831823f33c55dc23484c52e364b8bd6255fb8b6bd7597358117bb7f1084d230",
+          "ran": "2026-11-22",
+          "seconds": 4,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "    if (!s.tags.every(t => tags.includes(t))) return 'tag';",
+          "replace": "    if (!s.tags.some(t => tags.includes(t))) return 'tag';",
+          "what": "one allowed tag is enough",
+          "caughtBy": {
+            "file": "tests/tag-layer.test.ts",
+            "title": "your answer replaces the guess, and a sentence about two things reaches only an app allowed both"
+          },
+          "result": "caught",
+          "sha256": "6831823f33c55dc23484c52e364b8bd6255fb8b6bd7597358117bb7f1084d230",
+          "ran": "2026-11-22",
+          "seconds": 15.3,
+          "mode": "file"
+        }
+      ],
+      "status": "tested",
+      "note": "Areas: only the strictest areas a sentence is in are required (src/sentinel/analyze.ts decide(), \"Every candidate at the strictest level is required\"), so a sentence in work and interests reaches an app allowed work alone; and only one bucket per area is kept (the S3-7 finding). Tags: every tag is required."
+    },
+    {
+      "id": "S3-12",
+      "section": "3",
+      "level": "HARD",
+      "quote": "A heading is delivered only when some content under it is delivered.",
+      "rule": "A heading leaves only with something under it.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "gets only permitted sentences, with no heading for a section it cannot see"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "    show[i] = any;",
+          "replace": "    show[i] = true;",
+          "what": "a heading goes out with nothing under it",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "gets only permitted sentences, with no heading for a section it cannot see"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 0.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3-13",
+      "section": "3",
+      "level": "MUST NOT",
+      "quote": "The implementation MUST NOT let the connection learn anything from it",
+      "rule": "What an app searched for orders the review but teaches the app nothing.",
+      "tests": [
+        {
+          "file": "tests/review-wanted.test.ts",
+          "title": "is only queued when its reply is made: nothing on disk, the reply the same, the line still held"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/review/wanted.ts",
+          "find": "        m.last = now;",
+          "replace": "        m.last = look.query;",
+          "what": "the app's query text is written to disk",
+          "caughtBy": {
+            "file": "tests/review-wanted.test.ts",
+            "title": "is only queued when its reply is made: nothing on disk, the reply the same, the line still held"
+          },
+          "result": "caught",
+          "sha256": "f7c2861b6038f91fa4db811e44bdda6d71d00f9f5b2f5757dbf6b821b1e414ec",
+          "ran": "2026-10-27",
+          "seconds": 2,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3.1-1",
+      "section": "3.1",
+      "level": "HARD",
+      "quote": "A verdict is delivered under one tag only when that tag leads the runner-up by at least 0.05, the runner-up scores under a limit (0.20 Strict, 0.22 Balanced, 0.25 Relaxed), the best tag's own score is at least 0.35 and the runner-up scores less than half of the best score; otherwise the sentence waits",
+      "rule": "A tag verdict needs a 0.05 lead, a runner-up under the setting's limit and under half the best score, and a best score of 0.35, or it waits.",
+      "tests": [
+        {
+          "file": "tests/tagger.test.ts",
+          "title": "applies the same rule to stored evidence as to live scores, with the floor and the three settings"
+        },
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "the same evidence is sure under Relaxed and unsure under Strict, at once and without new embeddings"
+        },
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "a sentence the tag layer is unsure about goes to no tag-whitelisted app, and shows its best guesses"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/tagger.ts",
+          "find": "second < th.second",
+          "replace": "second <= th.second",
+          "what": "a runner-up at the limit no longer makes the verdict wait",
+          "caughtBy": {
+            "file": "tests/tagger.test.ts",
+            "title": "applies the same rule to stored evidence as to live scores, with the floor and the three settings"
+          },
+          "result": "caught",
+          "sha256": "86280c9dca48ac0c959c89e7e186d043db539bee0735aaafb26c637360e15bc7",
+          "ran": "2026-11-16",
+          "seconds": 0.4,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/tagger.ts",
+          "find": "(th.floor === undefined || best >= th.floor)",
+          "replace": "true",
+          "what": "the best tag's own score no longer needs to reach the floor",
+          "caughtBy": {
+            "file": "tests/tagger.test.ts",
+            "title": "applies the same rule to stored evidence as to live scores, with the floor and the three settings"
+          },
+          "result": "caught",
+          "sha256": "86280c9dca48ac0c959c89e7e186d043db539bee0735aaafb26c637360e15bc7",
+          "ran": "2026-11-16",
+          "seconds": 0.4,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/tagger.ts",
+          "find": "(th.ratio === undefined || second < th.ratio * best)",
+          "replace": "true",
+          "what": "a runner-up over half the best score no longer makes the verdict wait",
+          "caughtBy": {
+            "file": "tests/tagger.test.ts",
+            "title": "applies the same rule to stored evidence as to live scores, with the floor and the three settings"
+          },
+          "result": "caught",
+          "sha256": "86280c9dca48ac0c959c89e7e186d043db539bee0735aaafb26c637360e15bc7",
+          "ran": "2026-11-16",
+          "seconds": 0.4,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/pair.ts",
+          "find": "return isSure(e.margin, e.second, th) ? e.top[0] : null;",
+          "replace": "return e.top[0];",
+          "what": "every verdict counts as sure",
+          "caughtBy": {
+            "file": "tests/tag-layer.test.ts",
+            "title": "a sentence the tag layer is unsure about goes to no tag-whitelisted app, and shows its best guesses"
+          },
+          "result": "caught",
+          "sha256": "440a1d37c14982633984feb8b35ab46799b8b5fc6e71c6199fb3c8c30d0939b2",
+          "ran": "2026-11-16",
+          "seconds": 3.2,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3.1-2",
+      "section": "3.1",
+      "level": "MUST NOT",
+      "quote": "The layer MUST NOT send tag examples or sentences to a model server that is not on the person's computer",
+      "rule": "Tag examples and sentences go only to a model on this computer.",
+      "tests": [
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "never sends a tag's examples, description or your answers to a model server that is not on this computer"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/sweep.ts",
+          "find": "  if (!ep.local) return 0;\n",
+          "replace": "",
+          "what": "the tag stage runs against a model server elsewhere",
+          "caughtBy": {
+            "file": "tests/tag-layer.test.ts",
+            "title": "never sends a tag's examples, description or your answers to a model server that is not on this computer"
+          },
+          "result": "caught",
+          "sha256": "5134142f37162ebcf445b0ae8ca632da82f736223908fa9fda29ba143d4addb2",
+          "ran": "2026-10-27",
+          "seconds": 2.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S3.1-3",
+      "section": "3.1",
+      "level": "HARD",
+      "quote": "A verdict that names a deleted tag counts as not yet checked.",
+      "rule": "A tag verdict naming a deleted tag waits, as if never checked.",
+      "tests": [
+        {
+          "file": "tests/conformance/delivery.test.ts",
+          "title": "a sentence the tagger filed under Pets reaches the Pets app, and is withheld once the Pets tag is deleted"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S3.1-3: a sentence answered as Pets and Budget stays away from the Pets app after the Budget tag is deleted"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "    if (!info.ids.has(v.top[0])) return { tags: null, top: [] };\n",
+          "replace": "",
+          "what": "a verdict naming a deleted tag still counts",
+          "caughtBy": {
+            "file": "tests/conformance/delivery.test.ts",
+            "title": "a sentence the tagger filed under Pets reaches the Pets app, and is withheld once the Pets tag is deleted"
+          },
+          "result": "caught",
+          "sha256": "19d364654d5439598b7f36e148a31dfc7729c9949fb8c12013de0ca48ef921a8",
+          "ran": "2026-10-27",
+          "seconds": 1.3,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "  if (user?.tags?.length) return user.tags.every(t => info.ids.has(t)) ? { tags: [...user.tags], top: [] } : { tags: null, top: [] };",
+          "replace": "  if (user?.tags?.length) { const ok = user.tags.filter(t => info.ids.has(t)); if (ok.length) return { tags: ok, top: [] }; }",
+          "also": [
+            {
+              "find": "  const staleAnswer = !!user?.tags?.length && !!tagInfo && user.tags.some(id => !tagInfo.byId.has(id));",
+              "replace": "  const staleAnswer = false;"
+            }
+          ],
+          "what": "an answer naming a deleted tag is narrowed to the tags that remain",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S3.1-3: a sentence answered as Pets and Budget stays away from the Pets app after the Budget tag is deleted"
+          },
+          "result": "caught",
+          "sha256": "19d364654d5439598b7f36e148a31dfc7729c9949fb8c12013de0ca48ef921a8",
+          "ran": "2026-10-27",
+          "seconds": 1.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P1",
+          "summary": "The person's own answer (and a settled adjudicator verdict) that names a deleted tag is narrowed to the tags that remain, instead of counting as not yet checked.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S4-1",
+      "section": "4",
+      "level": "MUST",
+      "quote": "Tokens MUST be stored hashed",
+      "rule": "Connection tokens are stored only as hashes.",
+      "tests": [
+        {
+          "file": "tests/mcp.test.ts",
+          "title": "the access log records denials and never stores a token"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/grants.ts",
+          "find": "    tokenHint: token.slice(-4),",
+          "replace": "    tokenHint: token,",
+          "what": "the whole token is written beside its hash",
+          "caughtBy": {
+            "file": "tests/mcp.test.ts",
+            "title": "the access log records denials and never stores a token"
+          },
+          "result": "caught",
+          "sha256": "c382675f5ec1650c4e0151cfbc858dd9338aeca7a928afdc093914a0bf72a46a",
+          "ran": "2026-10-27",
+          "seconds": 4.6,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S4-2",
+      "section": "4",
+      "level": "MUST",
+      "quote": "Tokens MUST be stored hashed and compared in constant time",
+      "rule": "Tokens are compared in constant time.",
+      "tests": [
+        {
+          "file": "tests/conformance/connections.test.ts",
+          "title": "every stored token hash is compared with timingSafeEqual, for a right token and a wrong one, and the scan does not stop at the match"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/grants.ts",
+          "find": "timingSafeEqual(stored, presented)",
+          "replace": "stored.equals(presented)",
+          "what": "tokens are compared with an ordinary comparison",
+          "caughtBy": {
+            "file": "tests/conformance/connections.test.ts",
+            "title": "every stored token hash is compared with timingSafeEqual, for a right token and a wrong one, and the scan does not stop at the match"
+          },
+          "result": "caught",
+          "sha256": "c382675f5ec1650c4e0151cfbc858dd9338aeca7a928afdc093914a0bf72a46a",
+          "ran": "2026-10-27",
+          "seconds": 0.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S4-3",
+      "section": "4",
+      "level": "MUST",
+      "quote": "Requests MUST be rate limited per connection",
+      "rule": "Each connection has its own rate limit.",
+      "tests": [
+        {
+          "file": "tests/verify-answer.test.ts",
+          "title": "the 601st request in an hour is refused and logged; another app is unaffected"
+        },
+        {
+          "file": "tests/ask-ceiling.test.ts",
+          "title": "stop at 120 an hour, each part of a split question counted"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp.ts",
+          "find": "  if (!withinRate(rateKey(ctx, g), undefined, ctx.root)) {",
+          "replace": "  if (!withinRate('all', undefined, ctx.root)) {",
+          "what": "one limit shared by every connection",
+          "caughtBy": {
+            "file": "tests/verify-answer.test.ts",
+            "title": "the 601st request in an hour is refused and logged; another app is unaffected"
+          },
+          "result": "caught",
+          "sha256": "a864599c2cac9643a4c95ebe55924206547760b21d88b987b27b121716a084b3",
+          "ran": "2026-11-28",
+          "seconds": 12.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "The counters live in the memory of each process: an app on stdio and the same connection over HTTP are counted apart, and a restart starts the hour again."
+    },
+    {
+      "id": "S4-4",
+      "section": "4",
+      "level": "MAY",
+      "quote": "An app MAY hold one versioned note (a slice)",
+      "rule": "An app may keep one private, versioned note.",
+      "tests": [
+        {
+          "file": "tests/slices.test.ts",
+          "title": "every change is a numbered version and the history is kept"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S4-5",
+      "section": "4",
+      "level": "HARD",
+      "quote": "that only that app and the person can read. Only the app writes it",
+      "rule": "No other app can read or write an app's slice; only that app and the person can read it, and only the app writes it.",
+      "tests": [
+        {
+          "file": "tests/slices.test.ts",
+          "title": "another connection reads an empty slice, not this one"
+        },
+        {
+          "file": "tests/slices.test.ts",
+          "title": "no path exposes it to another connection: search, fetch, context, resources"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/slices.ts",
+          "find": "'slices', grantId);",
+          "replace": "'slices');",
+          "what": "every app shares one slice",
+          "caughtBy": {
+            "file": "tests/slices.test.ts",
+            "title": "another connection reads an empty slice, not this one"
+          },
+          "result": "caught",
+          "sha256": "8733ccbf4567cea02cc520475fec4fe0328177bb877e28b7144752face51c03f",
+          "ran": "2026-10-27",
+          "seconds": 1.3,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S4-6",
+      "section": "4",
+      "level": "HARD",
+      "quote": "it receives a sentence only if EVERY tag the sentence carries is listed. A sentence about two things reaches no app that has only one of them. A sentence with no verdict, or an unsure one, is withheld.",
+      "rule": "A tag-whitelisted app gets a sentence only if it holds every tag the sentence carries; unsure or untagged sentences wait.",
+      "tests": [
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "your answer replaces the guess, and a sentence about two things reaches only an app allowed both"
+        },
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "a sentence the tag layer is unsure about goes to no tag-whitelisted app, and shows its best guesses"
+        },
+        {
+          "file": "tests/tag-layer.test.ts",
+          "title": "is withheld from a tag-whitelisted app until a verdict exists, then goes only to the app that has its tag"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "    if (s.tags.length === 0) return 'tag-unsure';",
+          "replace": "    if (s.tags.length === -1) return 'tag-unsure';",
+          "what": "an unsure verdict goes to tag apps",
+          "caughtBy": {
+            "file": "tests/tag-layer.test.ts",
+            "title": "a sentence the tag layer is unsure about goes to no tag-whitelisted app, and shows its best guesses"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 3.1,
+          "mode": "file"
+        },
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "    if (s.tags === null) return 'untagged';",
+          "replace": "    if (s.tags === null) return null;",
+          "what": "a sentence with no verdict goes to tag apps",
+          "caughtBy": {
+            "file": "tests/tag-layer.test.ts",
+            "title": "is withheld from a tag-whitelisted app until a verdict exists, then goes only to the app that has its tag"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 2,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S4-7",
+      "section": "4",
+      "level": "HARD",
+      "quote": "| `expires`, `revoked` | Checked on every request |",
+      "rule": "An expired or revoked connection is refused on its next request.",
+      "tests": [
+        {
+          "file": "tests/mcp.test.ts",
+          "title": "unknown, revoked and expired tokens: 401"
+        },
+        {
+          "file": "tests/mcp.test.ts",
+          "title": "revoking a live session stops it on the next call"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S4-7: an expired connection whose stored expiry is unreadable is refused, not served"
+        },
+        {
+          "file": "tests/grant-active-lanes.test.ts",
+          "title": "a work-lane connection that names the shopping lane is not active, and laneIntact says so"
+        },
+        {
+          "file": "tests/lane-damaged-stored.test.ts",
+          "title": "a work lane whose stored lane field is missing is refused at every address, /mcp included"
+        },
+        {
+          "file": "tests/grant-active-lanes.test.ts",
+          "title": "a connection whose end time is exactly now is not active; one millisecond later it is"
+        },
+        {
+          "file": "tests/grant-active-lanes.test.ts",
+          "title": "a revoked connection is not active, and a paused one is not active"
+        },
+        {
+          "file": "tests/grant-active-lanes.test.ts",
+          "title": "an end time that cannot be read counts as passed"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/grants.ts",
+          "find": "export function grantActive(g: Grant, now = new Date()): boolean {\n  if (g.revoked) return false;",
+          "replace": "export function grantActive(g: Grant, now = new Date()): boolean {\n  if (false) return false;",
+          "what": "a revoked connection is still active",
+          "caughtBy": {
+            "file": "tests/grant-active-lanes.test.ts",
+            "title": "a revoked connection is not active, and a paused one is not active"
+          },
+          "result": "caught",
+          "sha256": "b6c9a4abb165adad62b67b568b161edcbf074fdfc1248c965f0b8f56973f080a",
+          "ran": "2026-11-30",
+          "seconds": 0.6,
+          "mode": "title"
+        },
+        {
+          "file": "src/connect/grants.ts",
+          "find": "    if (!Number.isFinite(t) || t <= now.getTime()) return false;\n",
+          "replace": "",
+          "what": "an expired connection is still served",
+          "caughtBy": {
+            "file": "tests/grant-active-lanes.test.ts",
+            "title": "a connection whose end time is exactly now is not active; one millisecond later it is"
+          },
+          "result": "caught",
+          "sha256": "b6c9a4abb165adad62b67b568b161edcbf074fdfc1248c965f0b8f56973f080a",
+          "ran": "2026-11-30",
+          "seconds": 0.6,
+          "mode": "title"
+        },
+        {
+          "file": "src/connect/grants.ts",
+          "find": "if (!Number.isFinite(t) || t <= now.getTime()) return false;",
+          "replace": "if (t <= now.getTime()) return false;",
+          "what": "an unreadable expiry never passes",
+          "caughtBy": {
+            "file": "tests/grant-active-lanes.test.ts",
+            "title": "an end time that cannot be read counts as passed"
+          },
+          "result": "caught",
+          "sha256": "b6c9a4abb165adad62b67b568b161edcbf074fdfc1248c965f0b8f56973f080a",
+          "ran": "2026-11-30",
+          "seconds": 0.6,
+          "mode": "title"
+        },
+        {
+          "file": "src/connect/grants.ts",
+          "find": "  if (!laneIntact(g)) return false;\n",
+          "replace": "",
+          "what": "a connection with damaged lane fields stays active",
+          "caughtBy": {
+            "file": "tests/grant-active-lanes.test.ts",
+            "title": "a work-lane connection that names the shopping lane is not active, and laneIntact says so"
+          },
+          "result": "caught",
+          "sha256": "b6c9a4abb165adad62b67b568b161edcbf074fdfc1248c965f0b8f56973f080a",
+          "ran": "2026-11-30",
+          "seconds": 0.6,
+          "mode": "title"
+        },
+        {
+          "file": "src/connect/grants.ts",
+          "find": "  if (!laneIntact(g)) return false;\n",
+          "replace": "",
+          "what": "a lane connection damaged on disk is served at the MCP door",
+          "caughtBy": {
+            "file": "tests/lane-damaged-stored.test.ts",
+            "title": "a work lane whose stored lane field is missing is refused at every address, /mcp included"
+          },
+          "result": "caught",
+          "sha256": "b6c9a4abb165adad62b67b568b161edcbf074fdfc1248c965f0b8f56973f080a",
+          "ran": "2026-11-30",
+          "seconds": 1.2,
+          "mode": "title"
+        },
+        {
+          "file": "src/connect/grants.ts",
+          "find": "t <= now.getTime()) return false;",
+          "replace": "t < now.getTime()) return false;",
+          "what": "a connection ending exactly now is still active",
+          "caughtBy": {
+            "file": "tests/grant-active-lanes.test.ts",
+            "title": "a connection whose end time is exactly now is not active; one millisecond later it is"
+          },
+          "result": "caught",
+          "sha256": "b6c9a4abb165adad62b67b568b161edcbf074fdfc1248c965f0b8f56973f080a",
+          "ran": "2026-11-30",
+          "seconds": 0.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P0",
+          "summary": "A connection whose stored expiry cannot be read never expires (fails open): it keeps being served. Low likelihood: it needs a damaged or hand-edited connections file.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S4-8",
+      "section": "4",
+      "level": "HARD",
+      "quote": "`answers` (receives only answers to its questions, drawn from allowed sentences)",
+      "rule": "An answers-only connection never receives raw sentences.",
+      "tests": [
+        {
+          "file": "tests/policy.test.ts",
+          "title": "list only the ask tool and refuse every raw read"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp.ts",
+          "find": "        if (!grantReadsNotes(g)) return done({ resources: [] }, true);",
+          "replace": "        if (false) return done({ resources: [] }, true);",
+          "what": "an answers-only connection lists notes as resources",
+          "caughtBy": {
+            "file": "tests/policy.test.ts",
+            "title": "list only the ask tool and refuse every raw read"
+          },
+          "result": "caught",
+          "sha256": "c39be363fd1874e3209ca896561585aa9cdf4cc85fea4b5a4c6f0b655a2b07b1",
+          "ran": "2026-10-27",
+          "seconds": 1.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S5-1",
+      "section": "5",
+      "level": "MUST NOT",
+      "quote": "Responses MUST NOT reveal what was held back: no counts of withheld sentences or tokens, no reasons, no vault totals.",
+      "rule": "An app is not told what was held back, how much, or why.",
+      "tests": [
+        {
+          "file": "tests/kit.test.ts",
+          "title": "lists tools and returns only what the connection allows"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp.ts",
+          "find": "ledger: { delivered: e.tokens.delivered } });",
+          "replace": "ledger: e.tokens });",
+          "what": "get_context reports withheld and total tokens",
+          "caughtBy": {
+            "file": "tests/kit.test.ts",
+            "title": "lists tools and returns only what the connection allows"
+          },
+          "result": "caught",
+          "sha256": "c39be363fd1874e3209ca896561585aa9cdf4cc85fea4b5a4c6f0b655a2b07b1",
+          "ran": "2026-10-27",
+          "seconds": 1.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S5-2",
+      "section": "5",
+      "level": "MUST",
+      "quote": "An answer to an app MUST be checked before delivery",
+      "rule": "An answer is checked against its cited passages; a failed one becomes \"not in my notes\".",
+      "tests": [
+        {
+          "file": "tests/verify-answer.test.ts",
+          "title": "an invented number fails"
+        },
+        {
+          "file": "tests/verify-answer.test.ts",
+          "title": "an invented name fails"
+        },
+        {
+          "file": "tests/verify-answer.test.ts",
+          "title": "a neighbouring fact does not answer a different relation"
+        },
+        {
+          "file": "tests/verify-answer.test.ts",
+          "title": "contact details and IDs not in the passages are caught as leaks"
+        },
+        {
+          "file": "tests/ask-modes.test.ts",
+          "title": "quote mode: an answer that adds a guess gives way to the sentence it came from"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/verify.ts",
+          "find": "    else if (missingNum) why = `the number ${missingNum} is not in the cited notes`;",
+          "replace": "    else if (false) why = `the number ${missingNum} is not in the cited notes`;",
+          "what": "an invented number passes the check",
+          "caughtBy": {
+            "file": "tests/verify-answer.test.ts",
+            "title": "an invented number fails"
+          },
+          "result": "caught",
+          "sha256": "422b44571b98f04a4882a98ee8a0c67a5030c067bb89a354dfa53b2d929d712c",
+          "ran": "2026-10-27",
+          "seconds": 1,
+          "mode": "title"
+        },
+        {
+          "file": "src/understand/ask.ts",
+          "find": "    if (phrased?.ok) { answer = `${said} ${cite}`; verification = phrased; }",
+          "replace": "    if (phrased) { answer = `${said} ${cite}`; verification = phrased; }",
+          "what": "a reworded answer that failed its check is delivered",
+          "caughtBy": {
+            "file": "tests/ask-modes.test.ts",
+            "title": "quote mode: an answer that adds a guess gives way to the sentence it came from"
+          },
+          "result": "caught",
+          "sha256": "c6d470baa0ab8b96e60a92a72f952c9bf59399e1252039b2255fb3c435be7893",
+          "ran": "2026-10-27",
+          "seconds": 1.3,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S5-3",
+      "section": "5",
+      "level": "SHOULD",
+      "quote": "A passage with no keyword match SHOULD be returned only if the question is closer to it than a content-free question is, by a calibrated margin.",
+      "rule": "A passage with no shared word is returned only when it is clearly closer than a content-free question.",
+      "tests": [
+        {
+          "file": "tests/floor.test.ts",
+          "title": "with it, an unrelated question gets nothing"
+        },
+        {
+          "file": "tests/floor.test.ts",
+          "title": "a related question still finds its passage"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S5-4",
+      "section": "5",
+      "level": "HARD",
+      "quote": "A locked vault answers with a JSON-RPC error and no data.",
+      "rule": "A locked vault answers apps with an error and nothing from the notes.",
+      "tests": [
+        {
+          "file": "tests/encryption.test.ts",
+          "title": "locked: pages show the unlock screen, writes and connected apps are refused"
+        },
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "apps are told the vault is locked and where its owner opens it"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp-http.ts",
+          "find": "      if (vs.encrypted && !vs.unlocked) return locked();",
+          "replace": "      if (false) return locked();",
+          "what": "the HTTP endpoint does not check the lock",
+          "caughtBy": {
+            "file": "tests/encryption.test.ts",
+            "title": "locked: pages show the unlock screen, writes and connected apps are refused"
+          },
+          "result": "caught",
+          "sha256": "2f7dc4914bd0736269eb98c95b8d3c0513ab8793485cbc86ac7a503e0107a362",
+          "ran": "2026-11-22",
+          "seconds": 18.6,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S5-5",
+      "section": "5",
+      "level": "HARD",
+      "quote": "A note's own title is shown only when nothing the app may not read was held back (boilerplate, an empty heading, a repeat or size aside), every word of the title appears as a whole word in the lines the app reads",
+      "rule": "An app sees a note's own title only if nothing it may not read was held back (apart from boilerplate, an empty heading, a repeat or a size aside), every title word is in what it reads, and the title holds no secret or locked-area detail.",
+      "tests": [
+        {
+          "file": "tests/note-title-date.test.ts",
+          "title": "a title that names what the lines do not say, a half-hidden note, a title with a secret: never the own title"
+        },
+        {
+          "file": "tests/note-title-date.test.ts",
+          "title": "a note it reads whole, whose title says nothing new: the own title, and the day it was written"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S5-5: a note titled \"Tom\" over \"Call the plumber tomorrow.\" does not show the app the title \"Tom\""
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "words.every(w => read.has(w))",
+          "replace": "true",
+          "what": "a note's own title is shown whatever it says",
+          "caughtBy": {
+            "file": "tests/note-title-date.test.ts",
+            "title": "a title that names what the lines do not say, a half-hidden note, a title with a secret: never the own title"
+          },
+          "result": "caught",
+          "sha256": "55bafe82de80f916698d18895b20a599ac52f506a8240b9423c7931750585478",
+          "ran": "2026-10-27",
+          "seconds": 1.5,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "words.every(w => read.has(w))",
+          "replace": "words.every(w => [...read].join(' ').includes(w))",
+          "what": "a title word found inside a longer word counts as read",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S5-5: a note titled \"Tom\" over \"Call the plumber tomorrow.\" does not show the app the title \"Tom\""
+          },
+          "result": "caught",
+          "sha256": "55bafe82de80f916698d18895b20a599ac52f506a8240b9423c7931750585478",
+          "ran": "2026-10-27",
+          "seconds": 1.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P1",
+          "summary": "A title word is treated as already read when it only appears inside a longer word, so the title adds a word the app was never given.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S5-6",
+      "section": "5",
+      "level": "HARD",
+      "quote": "Suggests a new note; it waits in the person's inbox until approved",
+      "rule": "A note an app suggests waits for the person; no app reads it before approval.",
+      "tests": [
+        {
+          "file": "tests/conformance/delivery.test.ts",
+          "title": "no app reads a suggested note before the person approves it; after approval it is an ordinary note"
+        },
+        {
+          "file": "tests/mcp.test.ts",
+          "title": "full journey: scoped search, fetch, context; private and out-of-scope never returned"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/inbox.ts",
+          "find": "  if (!liveGrantIds(root).has(g.id)) { remove(file); throw new Error(GONE); }\n  return proposal;",
+          "replace": "  if (!liveGrantIds(root).has(g.id)) { remove(file); throw new Error(GONE); }\n  approveProposal(proposal.id, 'personal', root);\n  return proposal;",
+          "what": "a suggested note is added without the person",
+          "caughtBy": {
+            "file": "tests/conformance/delivery.test.ts",
+            "title": "no app reads a suggested note before the person approves it; after approval it is an ordinary note"
+          },
+          "result": "caught",
+          "sha256": "9d41c663303ba6d2e59438ffa1c65fd0edd5085eeffe4bfd6ed1706ac227f68b",
+          "ran": "2026-11-30",
+          "seconds": 1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S6-1",
+      "section": "6",
+      "level": "HARD",
+      "quote": "Every delivery is appended to an egress log.",
+      "rule": "Every delivery is written to the egress log.",
+      "tests": [
+        {
+          "file": "tests/exit-records.test.ts",
+          "title": "the control: without the code in the chest, the same reads are served, logged and recorded as having left"
+        },
+        {
+          "file": "tests/recall.test.ts",
+          "title": "lists every delivery of a note: app, connected or not, time, tool, and the line where the record names it"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp.ts",
+          "find": "  else record(ctx, () => appendEgress(ctx.root, rec));",
+          "replace": "  else record(ctx, () => {});",
+          "what": "deliveries are not written to the egress log",
+          "caughtBy": {
+            "file": "tests/exit-records.test.ts",
+            "title": "the control: without the code in the chest, the same reads are served, logged and recorded as having left"
+          },
+          "result": "caught",
+          "sha256": "e5c62d0deefab2e5acab0f3c0988c1a3c0cf7978529d77de445485d953b29b4b",
+          "ran": "2026-11-22",
+          "seconds": 1.2,
+          "mode": "title",
+          "rerecorded": "2026-11-21: the line moved behind the held-read branch (D-TIM)"
+        }
+      ],
+      "status": "tested",
+      "note": "search records its delivery with no sentence keys (its results carry titles), and a download is written to the access log only; recall reports those at note level."
+    },
+    {
+      "id": "S6-2",
+      "section": "6",
+      "level": "HARD",
+      "quote": "where `h = sha256(canonical({seq, ts, type, data, prev}))`, `prev` is the previous entry's `h` (64 zeros for the first), and `canonical` is JSON with sorted keys and undefined values removed.",
+      "rule": "Each log entry is hashed with the stated formula and linked to the one before.",
+      "tests": [
+        {
+          "file": "tests/conformance/ledger.test.ts",
+          "title": "every entry is { seq, ts, type, data, prev, h } with h = sha256(canonical({seq, ts, type, data, prev})) and 64 zeros before the first"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "detects edits, deletions and reordering, and names where"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/chain.ts",
+          "find": "{ seq: e.seq, ts: e.ts, type: e.type, data: e.data, prev: e.prev }",
+          "replace": "{ seq: e.seq, ts: e.ts, data: e.data, prev: e.prev }",
+          "what": "the type is left out of the hash",
+          "caughtBy": {
+            "file": "tests/conformance/ledger.test.ts",
+            "title": "every entry is { seq, ts, type, data, prev, h } with h = sha256(canonical({seq, ts, type, data, prev})) and 64 zeros before the first"
+          },
+          "result": "caught",
+          "sha256": "410dcd079adf5504cff4aa7d9507065f65b02ade3515bdeb817565d5900faed8",
+          "ran": "2026-11-22",
+          "seconds": 40.1,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/chain.ts",
+          "find": "export const GENESIS = '0'.repeat(64);",
+          "replace": "export const GENESIS = '1'.repeat(64);",
+          "what": "the first entry links to something other than 64 zeros",
+          "caughtBy": {
+            "file": "tests/conformance/ledger.test.ts",
+            "title": "every entry is { seq, ts, type, data, prev, h } with h = sha256(canonical({seq, ts, type, data, prev})) and 64 zeros before the first"
+          },
+          "result": "caught",
+          "sha256": "410dcd079adf5504cff4aa7d9507065f65b02ade3515bdeb817565d5900faed8",
+          "ran": "2026-11-22",
+          "seconds": 32.3,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S6-3",
+      "section": "6",
+      "level": "MUST",
+      "quote": "A verifier MUST report the first broken entry and why (missing, out of order, changed).",
+      "rule": "Checking the log names the first broken entry and why.",
+      "tests": [
+        {
+          "file": "tests/conformance/ledger.test.ts",
+          "title": "a missing entry: names the first missing number and says missing"
+        },
+        {
+          "file": "tests/conformance/ledger.test.ts",
+          "title": "an entry out of order: an earlier entry written again after later ones is named and called out of order"
+        },
+        {
+          "file": "tests/conformance/ledger.test.ts",
+          "title": "a changed entry: names it and says it was changed"
+        },
+        {
+          "file": "tests/conformance/ledger.test.ts",
+          "title": "an edited entry whose hash was computed again: the next entry no longer follows it, and that is named"
+        },
+        {
+          "file": "tests/conformance/ledger.test.ts",
+          "title": "two edits: only the first broken entry is named"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "detects edits, deletions and reordering, and names where"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S6-3: a log whose two newest entries were deleted is reported as broken (missing)"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "the gap stays reported after the next entry is written: it does not paper over the removed ones"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "newest entries cut and written again, with hashes computed again, are reported as changed"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "an anchor that cannot be read is reported, never taken as no anchor"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "a stop between an entry and its anchor (the anchor one entry behind) is not a break, and the log carries on"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "a log written before anchors existed reads as before; its next entry anchors it, and a cut after that is reported"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "an empty log with no anchor is still an intact empty log; a deleted log that had entries is reported"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "in an encrypted vault the anchor is sealed like the log, and a cut is reported"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/chain.ts",
+          "find": "      else if (digest(e) !== e.h) {",
+          "replace": "      else if (false) {",
+          "what": "a changed entry is not detected",
+          "caughtBy": {
+            "file": "tests/conformance/ledger.test.ts",
+            "title": "a changed entry: names it and says it was changed"
+          },
+          "result": "caught",
+          "sha256": "410dcd079adf5504cff4aa7d9507065f65b02ade3515bdeb817565d5900faed8",
+          "ran": "2026-11-22",
+          "seconds": 16.4,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/chain.ts",
+          "find": "      else if (e.prev !== prev) {",
+          "replace": "      else if (false) {",
+          "what": "an entry that does not follow the one before is not detected",
+          "caughtBy": {
+            "file": "tests/conformance/ledger.test.ts",
+            "title": "an edited entry whose hash was computed again: the next entry no longer follows it, and that is named"
+          },
+          "result": "caught",
+          "sha256": "410dcd079adf5504cff4aa7d9507065f65b02ade3515bdeb817565d5900faed8",
+          "ran": "2026-11-22",
+          "seconds": 18.3,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/chain.ts",
+          "find": "is out of order`",
+          "replace": "is missing`",
+          "what": "an entry out of order is called missing",
+          "caughtBy": {
+            "file": "tests/conformance/ledger.test.ts",
+            "title": "an entry out of order: an earlier entry written again after later ones is named and called out of order"
+          },
+          "result": "caught",
+          "sha256": "410dcd079adf5504cff4aa7d9507065f65b02ade3515bdeb817565d5900faed8",
+          "ran": "2026-11-22",
+          "seconds": 12.6,
+          "mode": "title"
+        },
+        {
+          "file": "src/sentinel/chain.ts",
+          "find": "  if (anchor === null) return null;",
+          "replace": "  if (anchor === null || true) return null;",
+          "what": "the anchor is not checked, so a cut log reads as whole",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S6-3: a log whose two newest entries were deleted is reported as broken (missing)"
+          },
+          "result": "caught",
+          "sha256": "410dcd079adf5504cff4aa7d9507065f65b02ade3515bdeb817565d5900faed8",
+          "ran": "2026-11-22",
+          "seconds": 45.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P2",
+          "summary": "Entries removed from the end of a log are not reported: a log cut back to its first entries verifies as unbroken, and a deleted log verifies as an empty one.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S6-4",
+      "section": "6",
+      "level": "HARD",
+      "quote": "An entry that cannot be read is reported, never skipped.",
+      "rule": "Recall reports a log line it cannot read; it never skips it silently.",
+      "tests": [
+        {
+          "file": "tests/recall.test.ts",
+          "title": "is reported as \"could not be read\", never skipped (plain vault)",
+          "source": "is reported as \"could not be read\", never skipped ("
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/recall.ts",
+          "find": "    let bad = chain.skipped + (chain.torn ? 1 : 0);",
+          "replace": "    let bad = 0;",
+          "what": "unreadable egress lines are not counted",
+          "caughtBy": {
+            "file": "tests/recall.test.ts",
+            "title": "is reported as \"could not be read\", never skipped (plain vault)",
+            "source": "is reported as \"could not be read\", never skipped ("
+          },
+          "result": "caught",
+          "sha256": "16fc9dc34bc1c6e4f409b36d711cd981f702c53047c433ed4dc15cbb7baaa6ff",
+          "ran": "2026-11-22",
+          "seconds": 7.1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-1",
+      "section": "7",
+      "level": "MUST",
+      "quote": "`rp.id` MUST be a web origin",
+      "rule": "A Verify requester names a web origin (https; http only for this computer).",
+      "tests": [
+        {
+          "file": "tests/verify-relay.test.ts",
+          "title": "a request must name a web address, so it cannot pose as a connected app or something else"
+        },
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "must use https, except on this computer"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": " || site.origin !== r.rp.id) return",
+          "replace": ") return",
+          "what": "an address with a path is accepted as the requester",
+          "caughtBy": {
+            "file": "tests/verify-relay.test.ts",
+            "title": "a request must name a web address, so it cannot pose as a connected app or something else"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 1.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-2",
+      "section": "7",
+      "level": "HARD",
+      "quote": "the signature is checked strictly (no small-order keys)",
+      "rule": "Request signatures are checked strictly; small-order keys are refused.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "signed with a small-order key and a forged signature is refused"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "zip215: false",
+          "replace": "zip215: true",
+          "what": "the lenient signature check is used",
+          "caughtBy": {
+            "file": "tests/preaudit-verifier.test.ts",
+            "title": "signed with a small-order key and a forged signature is refused"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 0.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-3",
+      "section": "7",
+      "level": "HARD",
+      "quote": "`rp.name` 1 to 60 characters",
+      "rule": "A requester's name is 1 to 60 characters.",
+      "tests": [
+        {
+          "file": "tests/verify-relay.test.ts",
+          "title": "a request must name a web address, so it cannot pose as a connected app or something else"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "r.rp.name.length > 60",
+          "replace": "r.rp.name.length > 61",
+          "what": "a 61-character name is accepted",
+          "caughtBy": {
+            "file": "tests/verify-relay.test.ts",
+            "title": "a request must name a web address, so it cannot pose as a connected app or something else"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 2.2,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-4",
+      "section": "7",
+      "level": "MUST",
+      "quote": "`expires` MUST be at most one day ahead",
+      "rule": "A request expires at most one day ahead.",
+      "tests": [
+        {
+          "file": "tests/conformance/verify.test.ts",
+          "title": "a request that would live a minute past one day is refused; one that ends a minute before is accepted"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "if (exp - now.getTime() > 86_400_000)",
+          "replace": "if (exp - now.getTime() > 2 * 86_400_000)",
+          "what": "a request may live two days",
+          "caughtBy": {
+            "file": "tests/conformance/verify.test.ts",
+            "title": "a request that would live a minute past one day is refused; one that ends a minute before is accepted"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 0.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-5",
+      "section": "7",
+      "level": "MUST",
+      "quote": "a `callback` MUST share the requester's origin",
+      "rule": "A callback is on the requester's own origin.",
+      "tests": [
+        {
+          "file": "tests/verify-impersonation.test.ts",
+          "title": "cannot have the answer sent to itself"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": " || cb.origin !== r.rp.id) return",
+          "replace": ") return",
+          "what": "a callback on another site is accepted",
+          "caughtBy": {
+            "file": "tests/verify-impersonation.test.ts",
+            "title": "cannot have the answer sent to itself"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 1.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-6",
+      "section": "7",
+      "level": "HARD",
+      "quote": "A request a connected app passes on (the answer goes to that app, not to the site) gets a pseudonym for that app and that site together, never the one the site sees directly.",
+      "rule": "A relayed request gets a pseudonym for the app and site together, never the site's own.",
+      "tests": [
+        {
+          "file": "tests/verify-relay.test.ts",
+          "title": "gets a private name made for that app, never the one the site knows the person by"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/holder.ts",
+          "find": "  const sk = pseudonymSecret(w, nameScope(p));",
+          "replace": "  const sk = pseudonymSecret(w, p.request.rp.id);",
+          "what": "a relayed request gets the name the site sees directly",
+          "caughtBy": {
+            "file": "tests/verify-relay.test.ts",
+            "title": "gets a private name made for that app, never the one the site knows the person by"
+          },
+          "result": "caught",
+          "sha256": "6a5d251d3a7874d58d0a26bf85d056c6d854c5e8e36259f38c6d3dce542bbcc6",
+          "ran": "2026-10-27",
+          "seconds": 1.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-7",
+      "section": "7",
+      "level": "MUST",
+      "quote": "Verifiers MUST refuse replayed nonces",
+      "rule": "A verifier refuses a replayed nonce.",
+      "tests": [
+        {
+          "file": "tests/verify.test.ts",
+          "title": "a replayed response is refused, and so is a tampered one"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "if (opts.seen.nonces.has(req.nonce)) return",
+          "replace": "if (false) return",
+          "what": "a replayed nonce is not refused",
+          "caughtBy": {
+            "file": "tests/verify.test.ts",
+            "title": "a replayed response is refused, and so is a tampered one"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 3.6,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-8",
+      "section": "7",
+      "level": "MUST",
+      "quote": "Verifiers MUST refuse replayed nonces and reused credentials",
+      "rule": "A verifier refuses a reused credential.",
+      "tests": [
+        {
+          "file": "tests/conformance/verify.test.ts",
+          "title": "the same credential presented for a second request is refused as already used"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S7-8: a region credential presented to the shop a second time is refused"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "if (opts.seen.commitments.has(c.commitment) || usedHere.has(c.commitment))",
+          "replace": "if (false)",
+          "what": "a reused credential is not refused",
+          "caughtBy": {
+            "file": "tests/conformance/verify.test.ts",
+            "title": "the same credential presented for a second request is refused as already used"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 1.1,
+          "mode": "title"
+        },
+        {
+          "file": "src/market/market.ts",
+          "find": "!seen.includes(cred.commitment)",
+          "replace": "true",
+          "what": "the shop accepts a credential it has seen",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S7-8: a region credential presented to the shop a second time is refused"
+          },
+          "result": "caught",
+          "sha256": "031393b413829e1dc0be9efee311445e0e670a81263b39f2185890d946b83d90",
+          "ran": "2026-10-27",
+          "seconds": 1.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P2",
+          "summary": "The demo shop's verifier (the market's merchant side) keeps no list of credentials it has seen, so a holder can present the same region credential again. Verify's own verifier refuses it.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S7-9",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "Holders SHOULD limit how many distinct questions about one fact are asked per period",
+      "rule": "At most 4 distinct questions about one fact per 30 days, across requesters.",
+      "tests": [
+        {
+          "file": "tests/verify-month-reset.test.ts",
+          "title": "four refused questions from four sites use up the month: a fifth site is refused"
+        },
+        {
+          "file": "tests/verify-budget-asks.test.ts",
+          "title": "another app has its own questions: refused while the month is used up, allowed once the person starts it again"
+        }
+      ],
+      "status": "tested",
+      "note": "The shop market (src/market/market.ts) proves answers without consulting these limits: nothing in it refers to them."
+    },
+    {
+      "id": "S7-10",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "Holders SHOULD limit how many distinct questions about one fact are asked per period (the reference: 4 per 30 days across all requesters, refusals and answers that were not true included, which the person may start again for a fact; until 2026-10-11 only answers counted) and how many distinct questions each requester may ask whatever the answers",
+      "rule": "At most 4 distinct questions per requester per 30 days, whatever the answers.",
+      "tests": [
+        {
+          "file": "tests/verify-budget-asks.test.ts",
+          "title": "a ladder of false questions uses up that app's questions, so the true one is refused too"
+        },
+        {
+          "file": "tests/verify-relay.test.ts",
+          "title": "inventing a new site name for each question does not give the app more questions"
+        },
+        {
+          "file": "tests/verify-budget-asks.test.ts",
+          "title": "asking again what it already asked is free: it learns nothing new"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-11",
+      "section": "7",
+      "level": "MUST",
+      "quote": "Verifiers MUST trust each issuer only for the facts it is listed for",
+      "rule": "An issuer is trusted only for the facts it is listed for.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "trusts an issuer only for the facts it may attest"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": " || !issuer.attrs.includes(c.attr)) {",
+          "replace": ") {",
+          "what": "an issuer is trusted for every fact",
+          "caughtBy": {
+            "file": "tests/preaudit-verifier.test.ts",
+            "title": "trusts an issuer only for the facts it may attest"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-12",
+      "section": "7",
+      "level": "MUST",
+      "quote": "MUST treat an expiry that cannot be read as expired",
+      "rule": "An unreadable credential expiry counts as expired.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "treats an expiry it cannot read as expired"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "if (!Number.isFinite(credExp) || credExp",
+          "replace": "if (credExp",
+          "what": "an unreadable expiry counts as unexpired",
+          "caughtBy": {
+            "file": "tests/preaudit-verifier.test.ts",
+            "title": "treats an expiry it cannot read as expired"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 0.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-13",
+      "section": "7",
+      "level": "MUST NOT",
+      "quote": "MUST NOT accept the identity point as a pseudonym or issuer key",
+      "rule": "The identity point is refused as a pseudonym.",
+      "tests": [
+        {
+          "file": "tests/preaudit-primitives.test.ts",
+          "title": "refuse the identity point as a key: under it anything \"signs\" anything"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/market/zk.ts",
+          "find": "if (X.equals(ZERO)) return false;",
+          "replace": "if (false) return false;",
+          "what": "the identity point is accepted as a public key",
+          "caughtBy": {
+            "file": "tests/preaudit-primitives.test.ts",
+            "title": "refuse the identity point as a key: under it anything \"signs\" anything"
+          },
+          "result": "caught",
+          "sha256": "c0d62e5c967d4f441eb247c075707bf473e05ea357dad108ecf16f9b0eb69cbd",
+          "ran": "2026-10-27",
+          "seconds": 0.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "One guard (src/market/zk.ts verifySignature) refuses the identity point for both the pseudonym and the issuer key; the test checks it with the exact message the verifier uses for the pseudonym. No test sends an identity pseudonym through verifyResponse."
+    },
+    {
+      "id": "S7-14",
+      "section": "7",
+      "level": "MUST NOT",
+      "quote": "MUST NOT accept the identity point as a pseudonym or issuer key",
+      "rule": "The identity point is refused as an issuer key.",
+      "tests": [
+        {
+          "file": "tests/preaudit-primitives.test.ts",
+          "title": "refuse the identity point as a key: under it anything \"signs\" anything"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/market/zk.ts",
+          "find": "if (X.equals(ZERO)) return false;",
+          "replace": "if (false) return false;",
+          "what": "the identity point is accepted as a public key",
+          "caughtBy": {
+            "file": "tests/preaudit-primitives.test.ts",
+            "title": "refuse the identity point as a key: under it anything \"signs\" anything"
+          },
+          "result": "caught",
+          "sha256": "c0d62e5c967d4f441eb247c075707bf473e05ea357dad108ecf16f9b0eb69cbd",
+          "ran": "2026-10-27",
+          "seconds": 0.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "Same guard as S7-13."
+    },
+    {
+      "id": "S7-15",
+      "section": "7",
+      "level": "MUST",
+      "quote": "MUST answer malformed input with a refusal",
+      "rule": "Malformed input gets a refusal, never a crash or a yes.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "answers malformed input with a refusal and never throws"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/verify/protocol.ts",
+          "find": "typeof x.statement === 'object' && validStatement(x.statement)))",
+          "replace": "typeof x.statement === 'object'))",
+          "what": "a malformed statement is not refused",
+          "caughtBy": {
+            "file": "tests/preaudit-verifier.test.ts",
+            "title": "answers malformed input with a refusal and never throws"
+          },
+          "result": "caught",
+          "sha256": "da9b16eb693f2baa3b8fd2306f9afe6d14335854dbf7083f56b5224254937cd6",
+          "ran": "2026-10-27",
+          "seconds": 0.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-16",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "They SHOULD refuse responses over 256 KB",
+      "rule": "Responses over 256 KB are refused.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "refuses a huge answer before any work, and closes a request answered wrongly too often"
+        }
+      ],
+      "status": "tested",
+      "note": "The exact limit is not pinned: the test pads with 2 MB."
+    },
+    {
+      "id": "S7-17",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "They SHOULD refuse responses over 256 KB or with more presentations than statements",
+      "rule": "Responses with more answers than questions are refused.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "answers malformed input with a refusal and never throws"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-18",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "SHOULD close a request after 3 wrong answers",
+      "rule": "A request closes after 3 wrong answers.",
+      "tests": [
+        {
+          "file": "tests/preaudit-verifier.test.ts",
+          "title": "refuses a huge answer before any work, and closes a request answered wrongly too often"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-19",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "Holders SHOULD count every question about an Iron Chest item across all requesters, refusals included",
+      "rule": "Questions about an Iron Chest item are counted across all apps, refusals included.",
+      "tests": [
+        {
+          "file": "tests/preaudit-wallet.test.ts",
+          "title": "counts every question, refused or not true, so a ladder spread over many sites stops at the limit"
+        },
+        {
+          "file": "tests/chest-budget-asks.test.ts",
+          "title": "the person's refusals count the same as false answers, for that app and across all apps"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S7-20",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "SHOULD present only unexpired credentials, newest first",
+      "rule": "Only unexpired credentials are presented, newest first.",
+      "tests": [
+        {
+          "file": "tests/preaudit-wallet.test.ts",
+          "title": "never presents an expired one, and uses the newest first"
+        }
+      ],
+      "status": "tested",
+      "note": "Only \"unexpired\" is enforced; newest-first is not tested (one unexpired credential in the test), and the market takes the oldest unexpired credential first (src/verify/holder.ts takeCredential)."
+    },
+    {
+      "id": "S7-21",
+      "section": "7",
+      "level": "SHOULD",
+      "quote": "nonces and simulated branches SHOULD be hedged",
+      "rule": "Proof nonces mix the secret, the purpose and fresh randomness.",
+      "tests": [
+        {
+          "file": "tests/preaudit-primitives.test.ts",
+          "title": "a predictable random source does not give away a signing key: the nonce depends on the key too"
+        },
+        {
+          "file": "tests/preaudit-primitives.test.ts",
+          "title": "a predictable random source does not show which branch is real, so a range proof hides its value"
+        }
+      ],
+      "status": "tested",
+      "note": "The tests check that the nonce is not the raw random draw; leaving the secret or the purpose out of the hash would not be caught."
+    },
+    {
+      "id": "S8-1",
+      "section": "8",
+      "level": "HARD",
+      "quote": "The deterministic detectors are the floor; a model is an optional addition that can only tighten.",
+      "rule": "The rules are the floor; a model only tightens.",
+      "tests": [
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "the model can only tighten; a later looser verdict changes nothing"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "after the local AI sorts it, business sentences share and the aside stays locked"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/state.ts",
+          "find": "  const silo = siloRank(next.silo) > siloRank(prev.silo) ? next : prev;",
+          "replace": "  const silo = next;",
+          "what": "a later, looser model verdict replaces a stricter one",
+          "caughtBy": {
+            "file": "tests/sentinel.test.ts",
+            "title": "the model can only tighten; a later looser verdict changes nothing"
+          },
+          "result": "caught",
+          "sha256": "be378886cdc4e9cf5fd624b6d9eb1fb4ec1aa2baa51e5f990567567281be5f54",
+          "ran": "2026-10-27",
+          "seconds": 1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S8-2",
+      "section": "8",
+      "level": "HARD",
+      "quote": "unsorted is pending, and pending is never delivered",
+      "rule": "Unsorted means pending, and pending is never delivered.",
+      "tests": [
+        {
+          "file": "tests/policy.test.ts",
+          "title": "before the sweep, only notes you filed yourself reached even an all-silo connection"
+        },
+        {
+          "file": "tests/server-import.test.ts",
+          "title": "saves the notes at Personal; a locked line and an unsorted line still reach no app; the default stays private"
+        },
+        {
+          "file": "tests/sentinel.test.ts",
+          "title": "nothing is shareable until sorted; detectors lock and secrets are marked at once"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/policy.ts",
+          "find": "  if (s.state === 'pending' && !(tags && s.areaUnsure)) return 'pending';",
+          "replace": "  if (false) return 'pending';",
+          "what": "the gate lets pending sentences through",
+          "caughtBy": {
+            "file": "tests/server-import.test.ts",
+            "title": "saves the notes at Personal; a locked line and an unsorted line still reach no app; the default stays private"
+          },
+          "result": "caught",
+          "sha256": "99fb42228b27b6a3e725ad11d431f38d1e66c8c2c64aa57b36b657bc90270fce",
+          "ran": "2026-10-27",
+          "seconds": 1.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S8-3",
+      "section": "8",
+      "level": "MUST",
+      "quote": "Import MUST refuse archive bombs",
+      "rule": "Import refuses archive bombs.",
+      "tests": [
+        {
+          "file": "tests/import.test.ts",
+          "title": "a zip bomb is refused without unzipping it"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/import/zip-read.ts",
+          "find": "      const q = beforeRead(r, path, lim, budget);",
+          "replace": "      const q = quote(path);",
+          "what": "the size and ratio checks before inflating are skipped",
+          "caughtBy": {
+            "file": "tests/import.test.ts",
+            "title": "a zip bomb is refused without unzipping it"
+          },
+          "result": "caught",
+          "sha256": "a7eb38bbaae8f5cf9df6d0c91c95939a04138709a8ce1203f4b0647a01ea3185",
+          "ran": "2026-10-27",
+          "seconds": 1.1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S8-4",
+      "section": "8",
+      "level": "MUST",
+      "quote": "Import MUST refuse archive bombs, path traversal",
+      "rule": "Import refuses path traversal.",
+      "tests": [
+        {
+          "file": "tests/import.test.ts",
+          "title": "names that point outside the folder are skipped, and the rest still reads"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/import/zip-read.ts",
+          "find": "  if (segs.some(s => /^[. ]+$/.test(s))) return {",
+          "replace": "  if (false) return {",
+          "what": "a \"..\" name is accepted",
+          "caughtBy": {
+            "file": "tests/import.test.ts",
+            "title": "names that point outside the folder are skipped, and the rest still reads"
+          },
+          "result": "caught",
+          "sha256": "a7eb38bbaae8f5cf9df6d0c91c95939a04138709a8ce1203f4b0647a01ea3185",
+          "ran": "2026-10-27",
+          "seconds": 0.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S8-5",
+      "section": "8",
+      "level": "MUST",
+      "quote": "Import MUST refuse archive bombs, path traversal and symlinks",
+      "rule": "Import refuses symlinks.",
+      "tests": [
+        {
+          "file": "tests/conformance/inputs.test.ts",
+          "title": "a link made on a Unix system is skipped and named; the ordinary file beside it is read"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S8-5: a symbolic link recorded by a Mac zip tool is skipped like one recorded on Unix"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/import/zip-read.ts",
+          "find": "    if (isSymlink(r)) {",
+          "replace": "    if (false) {",
+          "what": "a symbolic link is read as a file",
+          "caughtBy": {
+            "file": "tests/conformance/inputs.test.ts",
+            "title": "a link made on a Unix system is skipped and named; the ordinary file beside it is read"
+          },
+          "result": "caught",
+          "sha256": "c2f27ac8ed797a1498942e3ff8ac76c9a317e02f12f340a1a9c84e05f14001ea",
+          "ran": "2026-10-27",
+          "seconds": 0.9,
+          "mode": "title"
+        },
+        {
+          "file": "src/import/zip-read.ts",
+          "find": "  return ((r.extAttr >>> 16) & 0o170000) === 0o120000;",
+          "replace": "  return r.madeBy >> 8 === 3 && ((r.extAttr >>> 16) & 0o170000) === 0o120000;",
+          "what": "only a Unix-made link is recognised",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S8-5: a symbolic link recorded by a Mac zip tool is skipped like one recorded on Unix"
+          },
+          "result": "caught",
+          "sha256": "c2f27ac8ed797a1498942e3ff8ac76c9a317e02f12f340a1a9c84e05f14001ea",
+          "ran": "2026-10-27",
+          "seconds": 1.3,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P2",
+          "summary": "A symbolic link in a zip made on a Mac is imported as a file: only links recorded with the Unix host code (3) are recognised, not the macOS one (19).",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S8-6",
+      "section": "8",
+      "level": "SHOULD",
+      "quote": "SHOULD keep only the person's own words from AI chat exports",
+      "rule": "Import keeps only the person's own words from AI chat exports.",
+      "tests": [
+        {
+          "file": "tests/import.test.ts",
+          "title": "ChatGPT: your messages on the current branch; AI, system and tool text left out and counted"
+        },
+        {
+          "file": "tests/import.test.ts",
+          "title": "Claude: human messages from content blocks, never the placeholder, the pasted attachment or the account details"
+        },
+        {
+          "file": "tests/import.test.ts",
+          "title": "Gemini: only what you prompted, grouped by day"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S8-7",
+      "section": "8",
+      "level": "HARD",
+      "quote": "with both models installed, a sentence is handled with no tap only when both agree on its tag by the strict rule, otherwise it waits for the person",
+      "rule": "With both embedding models installed, a sentence is delivered under a tag without a tap only when both are sure of the same tag; otherwise it waits.",
+      "tests": [
+        {
+          "file": "tests/tag-pair.test.ts",
+          "title": "the second embedder puts the locked area's tag first: the sentence waits and reaches no app, not even one holding both"
+        },
+        {
+          "file": "tests/tag-pair.test.ts",
+          "title": "the second embedder failed: the sentence waits; without the second embedder at all, the one-model rule"
+        },
+        {
+          "file": "tests/tag-pair.test.ts",
+          "title": "withhold-only: for every set of the person's tags an app may hold, what it receives without a tap after is a subset of before"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/pair.ts",
+          "find": "return sureTagOf(pair, th) === first ? [first] : [];",
+          "replace": "return [first];",
+          "what": "the second model no longer has to agree with the first",
+          "caughtBy": {
+            "file": "tests/tag-pair.test.ts",
+            "title": "the second embedder puts the locked area's tag first: the sentence waits and reaches no app, not even one holding both"
+          },
+          "result": "caught",
+          "sha256": "440a1d37c14982633984feb8b35ab46799b8b5fc6e71c6199fb3c8c30d0939b2",
+          "ran": "2026-11-16",
+          "seconds": 1.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9-1",
+      "section": "9",
+      "level": "HARD",
+      "quote": "A board refuses anything that is not a label from the list",
+      "rule": "A demand board accepts only labels from the public list.",
+      "tests": [
+        {
+          "file": "tests/wish-categories.test.ts",
+          "title": "a board refuses anything that is not a label from the list, whatever a client sends"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/demand/board.ts",
+          "find": "if (!m || !isKnown(m[1], m[2]) || !(BANDS",
+          "replace": "if (!m || !(BANDS",
+          "what": "the board accepts a kind that is not on the list",
+          "caughtBy": {
+            "file": "tests/wish-categories.test.ts",
+            "title": "a board refuses anything that is not a label from the list, whatever a client sends"
+          },
+          "result": "caught",
+          "sha256": "14d3b795b385f1c3495ddaf6803604365179364ed7a3497b4a05cb8af2d89c3b",
+          "ran": "2026-10-27",
+          "seconds": 0.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9-2",
+      "section": "9",
+      "level": "MUST",
+      "quote": "A holder MUST send nothing when fewer than 8 verified people could have sent it",
+      "rule": "Nothing is sent while fewer than 8 verified people could have sent it.",
+      "tests": [
+        {
+          "file": "tests/demand.test.ts",
+          "title": "sends nothing when fewer than 8 verified people could have sent it"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/demand/holder.ts",
+          "find": "people + 1 < MIN_RING",
+          "replace": "people + 1 < 0",
+          "what": "the holder joins a board of any size",
+          "caughtBy": {
+            "file": "tests/demand.test.ts",
+            "title": "sends nothing when fewer than 8 verified people could have sent it"
+          },
+          "result": "caught",
+          "sha256": "cb0c9a15f40c145e2fec73342212444ed0b421e8b81d0e0f07ba4cc4cfe94287",
+          "ran": "2026-10-27",
+          "seconds": 0.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9-3",
+      "section": "9",
+      "level": "MUST NOT",
+      "quote": "MUST NOT contact a board at all until a wish is switched on",
+      "rule": "No contact with a board until a wish is switched on.",
+      "tests": [
+        {
+          "file": "tests/demand.test.ts",
+          "title": "nothing leaves, not even a hello to the board, until you switch the wish on"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/demand/holder.ts",
+          "find": "w => w.share && active(w)",
+          "replace": "w => active(w)",
+          "what": "a wish that is not switched on still contacts the board",
+          "caughtBy": {
+            "file": "tests/demand.test.ts",
+            "title": "nothing leaves, not even a hello to the board, until you switch the wish on"
+          },
+          "result": "caught",
+          "sha256": "cb0c9a15f40c145e2fec73342212444ed0b421e8b81d0e0f07ba4cc4cfe94287",
+          "ran": "2026-10-27",
+          "seconds": 1.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9-4",
+      "section": "9",
+      "level": "HARD",
+      "quote": "A count below 5 is never shown",
+      "rule": "A seller never sees a count below 5.",
+      "tests": [
+        {
+          "file": "tests/crowd-watch.test.ts",
+          "title": "the board's report shows exactly what releaseClosedCount gives for the same key and question"
+        },
+        {
+          "file": "tests/crowd-watch.test.ts",
+          "title": "the pooled output never names a vault and never shows a count below the minimum"
+        },
+        {
+          "file": "tests/redteam-2026-11-15-noisy-minimum.test.ts",
+          "title": "with the red team's numbers (board key of sevens, question \"q\"): nothing under the minimum, and a shown count never reads under it"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/demand/protocol.ts",
+          "find": "n < K_MIN) return null;",
+          "replace": "n < 1) return null;",
+          "what": "counts below 5 are shown",
+          "caughtBy": {
+            "file": "tests/crowd-watch.test.ts",
+            "title": "the pooled output never names a vault and never shows a count below the minimum"
+          },
+          "result": "caught",
+          "sha256": "701a589a6c29c347592c15e023ea96dd357858d716fc18fd846a7dac36929a0c",
+          "ran": "2026-11-16",
+          "seconds": 1.8,
+          "mode": "title"
+        },
+        {
+          "file": "src/demand/protocol.ts",
+          "find": "noisy >= min ? Math.round(noisy) : null",
+          "replace": "noisy >= 1 ? Math.round(noisy) : null",
+          "what": "the board shows a count that reads below the minimum",
+          "caughtBy": {
+            "file": "tests/redteam-2026-11-15-noisy-minimum.test.ts",
+            "title": "with the red team's numbers (board key of sevens, question \"q\"): nothing under the minimum, and a shown count never reads under it"
+          },
+          "result": "caught",
+          "sha256": "701a589a6c29c347592c15e023ea96dd357858d716fc18fd846a7dac36929a0c",
+          "ran": "2026-11-16",
+          "seconds": 0.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "The rule holds for the true count; the noisy number shown for a count of 5 or more can itself be below 5."
+    },
+    {
+      "id": "S9-6",
+      "section": "9",
+      "level": "HARD",
+      "quote": "an Iron Chest item in any of them is refused",
+      "rule": "A wish holding an Iron Chest item is refused.",
+      "tests": [
+        {
+          "file": "tests/wish-categories.test.ts",
+          "title": "an Iron Chest item cannot go into a wish, not even into the details that stay here"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/demand/holder.ts",
+          "find": "`${category} ${kind} ${details} ${input.region}`",
+          "replace": "`${category} ${kind} ${input.region}`",
+          "what": "the details of a wish are not checked against the chest",
+          "caughtBy": {
+            "file": "tests/wish-categories.test.ts",
+            "title": "an Iron Chest item cannot go into a wish, not even into the details that stay here"
+          },
+          "result": "caught",
+          "sha256": "cb0c9a15f40c145e2fec73342212444ed0b421e8b81d0e0f07ba4cc4cfe94287",
+          "ran": "2026-10-27",
+          "seconds": 1.1,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9b-1",
+      "section": "9b",
+      "level": "HARD",
+      "quote": "An app note is served only to that app",
+      "rule": "A note for one app reaches only that app.",
+      "tests": [
+        {
+          "file": "tests/app-notes.test.ts",
+          "title": "reaches that app only, first in its context, and in search and fetch"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S9b-1: the note for Claude does not reach an app named \"Claudette Recipes\""
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/profile/app-notes.ts",
+          "find": "if (n && a.match.some(m => v.includes(` ${m} `)))",
+          "replace": "if (n)",
+          "what": "every app gets every AI app note",
+          "caughtBy": {
+            "file": "tests/app-notes.test.ts",
+            "title": "reaches that app only, first in its context, and in search and fetch"
+          },
+          "result": "caught",
+          "sha256": "4d9685e5303c485bdbacaf8bcf237eb6c6741c61fc337031b41cbb6bc8c19692",
+          "ran": "2026-10-27",
+          "seconds": 2.7,
+          "mode": "title"
+        },
+        {
+          "file": "src/profile/app-notes.ts",
+          "find": "a.match.some(m => v.includes(` ${m} `))",
+          "replace": "a.match.some(m => v.includes(` ${m} `) || v.includes(` ${m}`))",
+          "what": "an app name that starts with an AI app's name gets its note",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S9b-1: the note for Claude does not reach an app named \"Claudette Recipes\""
+          },
+          "result": "caught",
+          "sha256": "4d9685e5303c485bdbacaf8bcf237eb6c6741c61fc337031b41cbb6bc8c19692",
+          "ran": "2026-10-27",
+          "seconds": 2.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P0",
+          "summary": "A note written for one AI app reaches any connection whose name begins with that app's name: \"Claudette Recipes\" gets the note for Claude, \"Cursory\" the one for Cursor.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S9b-2",
+      "section": "9b",
+      "level": "HARD",
+      "quote": "only to a connection that reads notes (never to an answers-only one)",
+      "rule": "An app note never reaches an answers-only connection.",
+      "tests": [
+        {
+          "file": "tests/app-notes.test.ts",
+          "title": "reaches that app only, first in its context, and in search and fetch"
+        },
+        {
+          "file": "tests/profile-apps.test.ts",
+          "title": "reads no profile, and its answers do not use it either"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/profile/app-notes.ts",
+          "find": "  if ((g.mode ?? 'read') !== 'read') return [];\n",
+          "replace": "",
+          "what": "an answers-only connection gets app notes",
+          "caughtBy": {
+            "file": "tests/app-notes.test.ts",
+            "title": "reaches that app only, first in its context, and in search and fetch"
+          },
+          "result": "caught",
+          "sha256": "6480a05fa842eb6e6f88e7d693d73da5cd84de5fbda927ad8bc778d391837e84",
+          "ran": "2026-10-27",
+          "seconds": 1.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9b-3",
+      "section": "9b",
+      "level": "HARD",
+      "quote": "feed notes are never served to any app",
+      "rule": "Notes for social feeds reach no app.",
+      "tests": [
+        {
+          "file": "tests/app-notes.test.ts",
+          "title": "a note for a feed reaches no app at all"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/profile/app-notes.ts",
+          "find": "const n = s.notes[`ai:${a.id}`];",
+          "replace": "const n = s.notes[`ai:${a.id}`] ?? s.notes['feed:instagram'];",
+          "what": "a feed note is served as an app note",
+          "caughtBy": {
+            "file": "tests/app-notes.test.ts",
+            "title": "a note for a feed reaches no app at all"
+          },
+          "result": "caught",
+          "sha256": "6480a05fa842eb6e6f88e7d693d73da5cd84de5fbda927ad8bc778d391837e84",
+          "ran": "2026-10-27",
+          "seconds": 1.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S9b-4",
+      "section": "9b",
+      "level": "HARD",
+      "quote": "A damaged notes file stops everything that reads it rather than becoming empty.",
+      "rule": "A damaged app-notes file stops what reads it; it is never read as empty.",
+      "tests": [
+        {
+          "file": "tests/app-notes.test.ts",
+          "title": "a damaged notes file serves nothing (fail closed)"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/profile/app-notes.ts",
+          "find": "  throw new Error('the app notes file is damaged; no app note is served until it is repaired');",
+          "replace": "  return { v: 1, notes: {} };",
+          "what": "a damaged notes file reads as empty",
+          "caughtBy": {
+            "file": "tests/app-notes.test.ts",
+            "title": "a damaged notes file serves nothing (fail closed)"
+          },
+          "result": "caught",
+          "sha256": "6480a05fa842eb6e6f88e7d693d73da5cd84de5fbda927ad8bc778d391837e84",
+          "ran": "2026-10-27",
+          "seconds": 1.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S10-1",
+      "section": "10",
+      "level": "MUST",
+      "quote": "A chest file that cannot be read MUST stop sharing, never become an empty chest.",
+      "rule": "An unreadable Iron Chest stops sharing; it never reads as empty.",
+      "tests": [
+        {
+          "file": "tests/conformance/delivery.test.ts",
+          "title": "with the chest file damaged, get_context and search return an error and no note text"
+        },
+        {
+          "file": "tests/guard.test.ts",
+          "title": "an answer nobody asked for, a damaged Iron Chest and a server request to ask the person"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S10-1: with the chest folder unreadable (no permission), the chest value is not shared"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S10-1: a chest item the matcher can no longer read is not skipped in silence; its value is not shared"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "a chest file that went missing stops sharing; a vault that never had a chest shares as before"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "the list opens with the reason, the item is removed, and sharing resumes"
+        },
+        {
+          "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+          "title": "the chest file replaced with an older sealed copy from before item B was added: B is not shared (P0)"
+        },
+        {
+          "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+          "title": "the chest file replaced with a valid sealed chest that lists no items (from when it was empty): nothing is shared (P0)"
+        },
+        {
+          "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+          "title": "the chest file and its record both deleted: nothing is shared (P0)"
+        },
+        {
+          "file": "tests/stress-missing-files.test.ts",
+          "title": "a damaged chest in a vault with no record yet (made before the record, or just restored) still stops sharing"
+        },
+        {
+          "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+          "title": "controls: without the chest both sentences are shared; with it intact both values are withheld and the other sentence is shared"
+        },
+        {
+          "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+          "title": "the chest file and its record (vault.json) both replaced with older copies from before item B: the vault locks, B is not shared (P0)"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/chest/chest.ts",
+          "find": "      throw new ChestUnavailable('the Iron Chest file is damaged; nothing is shared until it is repaired');",
+          "replace": "      items = [];",
+          "what": "a damaged chest reads as an empty chest (where no record says otherwise: a vault from before the record, or just restored)",
+          "caughtBy": {
+            "file": "tests/stress-missing-files.test.ts",
+            "title": "a damaged chest in a vault with no record yet (made before the record, or just restored) still stops sharing"
+          },
+          "result": "caught",
+          "sha256": "f62ee0cc4d9e6ce299900850472b3d76d6f95413b24229fe30edee77a756ca0e",
+          "ran": "2026-11-28",
+          "seconds": 1.7,
+          "mode": "title"
+        },
+        {
+          "file": "src/chest/chest.ts",
+          "find": "    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw new ChestUnavailable('the Iron Chest folder cannot be read; nothing is shared until it is repaired');\n",
+          "replace": "",
+          "what": "an unreadable chest folder reads as no chest (and the note that a chest exists is ignored)",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S10-1: with the chest folder unreadable (no permission), the chest value is not shared"
+          },
+          "result": "caught",
+          "sha256": "f62ee0cc4d9e6ce299900850472b3d76d6f95413b24229fe30edee77a756ca0e",
+          "ran": "2026-11-28",
+          "seconds": 2.1,
+          "mode": "title",
+          "also": [
+            {
+              "find": "  if (recorded && recorded.sha256 !== null) throw new ChestUnavailable(",
+              "replace": "  if (false) throw new ChestUnavailable("
+            }
+          ]
+        },
+        {
+          "file": "src/chest/chest.ts",
+          "find": "  if (c.broken) throw new Error(",
+          "replace": "  if (c.broken && false) throw new Error(",
+          "what": "an item the matcher cannot read is skipped",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S10-1: a chest item the matcher can no longer read is not skipped in silence; its value is not shared"
+          },
+          "result": "caught",
+          "sha256": "f62ee0cc4d9e6ce299900850472b3d76d6f95413b24229fe30edee77a756ca0e",
+          "ran": "2026-11-28",
+          "seconds": 2.5,
+          "mode": "title"
+        },
+        {
+          "file": "src/chest/chest.ts",
+          "find": "  if (recorded && recorded.sha256 !== null) throw new ChestUnavailable(",
+          "replace": "  if (false) throw new ChestUnavailable(",
+          "what": "a chest file that went missing reads as an empty chest (the record in vault.json ignored)",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "a chest file that went missing stops sharing; a vault that never had a chest shares as before"
+          },
+          "result": "caught",
+          "sha256": "f62ee0cc4d9e6ce299900850472b3d76d6f95413b24229fe30edee77a756ca0e",
+          "ran": "2026-11-28",
+          "seconds": 2.2,
+          "mode": "title"
+        },
+        {
+          "file": "src/chest/chest.ts",
+          "find": "    if (wrong) throw new ChestUnavailable(wrong);",
+          "replace": "    if (wrong && false) throw new ChestUnavailable(wrong);",
+          "what": "a chest file that does not match its record (an older sealed copy, an emptied one) is taken as the chest",
+          "caughtBy": {
+            "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+            "title": "the chest file replaced with an older sealed copy from before item B was added: B is not shared (P0)"
+          },
+          "result": "caught",
+          "sha256": "f62ee0cc4d9e6ce299900850472b3d76d6f95413b24229fe30edee77a756ca0e",
+          "ran": "2026-11-28",
+          "seconds": 3.6,
+          "mode": "title",
+          "rerecorded": "2026-11-21: the error type changed to ChestUnavailable"
+        },
+        {
+          "file": "src/chest/chest.ts",
+          "find": "  writeChestRecord(r, { n, sha256: digest });",
+          "replace": "  writeChestRecord(r, { n, sha256: inPlace });",
+          "what": "the record keeps the content before the save, so the saved chest no longer matches it",
+          "caughtBy": {
+            "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+            "title": "controls: without the chest both sentences are shared; with it intact both values are withheld and the other sentence is shared"
+          },
+          "result": "caught",
+          "sha256": "f62ee0cc4d9e6ce299900850472b3d76d6f95413b24229fe30edee77a756ca0e",
+          "ran": "2026-11-28",
+          "seconds": 3.7,
+          "mode": "title"
+        },
+        {
+          "file": "src/secure/vault-fs.ts",
+          "find": "  if (!copy.some(m => sameMac(m, meta.mac!))) throw bad(",
+          "replace": "  if (false) throw bad(",
+          "what": "vault.json put back from an older copy together with the chest opens the vault (the signature Shrugbit last wrote ignored)",
+          "caughtBy": {
+            "file": "tests/verify-2026-10-27/chest-fail-closed.test.ts",
+            "title": "the chest file and its record (vault.json) both replaced with older copies from before item B: the vault locks, B is not shared (P0)"
+          },
+          "result": "caught",
+          "sha256": "89fd5329cac922ad8b77372a061d725e11c340c8a23ca106ffd256738f950180",
+          "ran": "2026-11-28",
+          "seconds": 1.7,
+          "mode": "title",
+          "rerecorded": "2026-11-28: vault.json put back is now refused at unlock, before the chest is read, so the edit moved to that check"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P0",
+          "summary": "A chest file that cannot be looked at (no permission on its folder, or a folder that is not one) reads as no chest at all: every Iron Chest value is shared again.",
+          "on": "2026-10-27"
+        },
+        {
+          "severity": "P0",
+          "summary": "A chest item the matcher can no longer read (damaged, or saved under older rules) is skipped in silence, so its value is shared again.",
+          "on": "2026-10-27"
+        },
+        {
+          "severity": "P0",
+          "summary": "An older sealed copy of the Iron Chest (from before an item was added, or from a time it was empty), alone or with its note, was taken as the chest, and the values added since were shared; the chest is now checked against a change counter and the SHA-256 of its content, recorded in vault.json with a second copy in sentinel/chest-record.json that must agree. All three put back consistently from older copies is not detected (a stated limit).",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S10-2",
+      "section": "10",
+      "level": "HARD",
+      "quote": "A match makes the sentence secret (reason \"an item in your Iron Chest\"): never delivered",
+      "rule": "A sentence holding a chest item is secret and never delivered.",
+      "tests": [
+        {
+          "file": "tests/chest.test.ts",
+          "title": "every carrier sentence is secret, the ordinary line next to it is not, and no chest sentence is in the search index"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "none of the above needed the last check: every chest copy was already held back upstream"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "reason: CHEST_REASON, secret: true });",
+          "replace": "reason: CHEST_REASON, secret: false });",
+          "what": "a chest match is not marked secret",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "every carrier sentence is secret, the ordinary line next to it is not, and no chest sentence is in the search index"
+          },
+          "result": "caught",
+          "sha256": "97817e59bcfb46fcdc4f0a4c554dd0af8682405722014b4a2c5db058e7071bf1",
+          "ran": "2026-11-16",
+          "seconds": 2.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S10-3",
+      "section": "10",
+      "level": "HARD",
+      "quote": "never delivered, never sent to a model",
+      "rule": "A sentence holding a chest item, and a chest value from the notes or the Chest, never reaches a model. Only the words an app itself typed in its question reach the model on this Mac (security control 255); a guessed number never does; a model off this Mac gets nothing while the Iron Chest holds anything.",
+      "tests": [
+        {
+          "file": "tests/loosen-learned.test.ts",
+          "title": "never sends an Iron Chest value to the model"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "none of the above needed the last check: every chest copy was already held back upstream"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "no model ever received a chest value or a carrier sentence"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "an app's question holding a right guess: no chest sentence, note value or guessed number reaches a model; only the app's own typed words reach the model on this Mac; nothing reaches the reply; the person's record is written after the reply"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/chest/chest.ts",
+          "find": "  if (!items.size) return;",
+          "replace": "  return;",
+          "what": "model inputs are not checked against the chest",
+          "caughtBy": {
+            "file": "tests/loosen-learned.test.ts",
+            "title": "never sends an Iron Chest value to the model"
+          },
+          "result": "caught",
+          "sha256": "d0dcfb194ebfaac5a986d5404dee78e2f61f037b06de6a731590876636cc3622",
+          "ran": "2026-11-16",
+          "seconds": 1.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S10-4",
+      "section": "10",
+      "level": "HARD",
+      "quote": "never delivered, never sent to a model, never indexed",
+      "rule": "A sentence holding a chest item is never indexed.",
+      "tests": [
+        {
+          "file": "tests/chest.test.ts",
+          "title": "every carrier sentence is secret, the ordinary line next to it is not, and no chest sentence is in the search index"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "a heading that holds a chest item is never used as context: the sentence under it is shared, the heading is not"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/understand/chunk.ts",
+          "find": " && s.unit !== 'rule' && !s.detections.some(d => d.reason === CHEST_REASON);",
+          "replace": " && s.unit !== 'rule';",
+          "what": "chest sentences are indexed",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "every carrier sentence is secret, the ordinary line next to it is not, and no chest sentence is in the search index"
+          },
+          "result": "caught",
+          "sha256": "4681c60b3101130d6da4dfec5831312f4ed66cb5d98bac2f8c046802a9dfeda3",
+          "ran": "2026-10-27",
+          "seconds": 3.2,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "An item added after the search index was built leaves its sentences in the stored index until the next build; they are filtered when read (src/understand/retrieve.ts)."
+    },
+    {
+      "id": "S10-5",
+      "section": "10",
+      "level": "HARD",
+      "quote": "A title or heading that holds an item is replaced by \"Untitled note\" or \"Held heading\" wherever a model, the index or an app would see it.",
+      "rule": "A title or heading holding a chest item is replaced before any model, index or app sees it.",
+      "tests": [
+        {
+          "file": "tests/chest.test.ts",
+          "title": "a value split across two lines holds back the whole note; a secret in a title never reaches the index"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "a heading that holds a chest item is never used as context: the sentence under it is shared, the heading is not"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "every carrier sentence is secret, the ordinary line next to it is not, and no chest sentence is in the search index"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/analyze.ts",
+          "find": "(a.titleHeld ? HELD_TITLE : a.file.title)",
+          "replace": "(a.file.title)",
+          "what": "a title holding a chest item is used as is",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "every carrier sentence is secret, the ordinary line next to it is not, and no chest sentence is in the search index"
+          },
+          "result": "caught",
+          "sha256": "f1dc717c20a37924fe8d0fab21b059f4928762fa1c537262028836571822d22e",
+          "ran": "2026-10-27",
+          "seconds": 3.4,
+          "mode": "title"
+        },
+        {
+          "file": "src/understand/chunk.ts",
+          "find": ".map(p => (a.heldHeadings.has(p) ? HELD_HEADING : p))",
+          "replace": ".map(p => p)",
+          "what": "a heading holding a chest item is indexed",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "a heading that holds a chest item is never used as context: the sentence under it is shared, the heading is not"
+          },
+          "result": "caught",
+          "sha256": "4681c60b3101130d6da4dfec5831312f4ed66cb5d98bac2f8c046802a9dfeda3",
+          "ran": "2026-10-27",
+          "seconds": 3,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S10-6",
+      "section": "10",
+      "level": "HARD",
+      "quote": "a match withholds the whole response (an answer becomes \"not in my notes\") and logs an incident with the item id and surface, never the value",
+      "rule": "The last check withholds the whole response and logs the item id, never the value.",
+      "tests": [
+        {
+          "file": "tests/exit-records.test.ts",
+          "title": "get_context and resources/read: one \"denied\" line each, nothing in the egress log"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "stops anything carrying a chest value, logs where, never the value, and lets an app's own words through"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/chest/chest.ts",
+          "find": "  if (!hits.size) return;",
+          "replace": "  return;",
+          "what": "the last check lets everything through",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "stops anything carrying a chest value, logs where, never the value, and lets an app's own words through"
+          },
+          "result": "caught",
+          "sha256": "a4fe70f01b73716cb9c5d8753de70653d2c1543d4097cd643133b01455cf8b89",
+          "ran": "2026-10-27",
+          "seconds": 3.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "No test asserts the item id in the incident record; the export and board last checks pass only because everything is held upstream in the tests."
+    },
+    {
+      "id": "S10-7",
+      "section": "10",
+      "level": "MAY",
+      "quote": "An amount, number, date (its year) or phrase MAY be opened to yes-or-no questions",
+      "rule": "An amount, number, date or phrase may be opened to yes-or-no questions.",
+      "tests": [
+        {
+          "file": "tests/chest.test.ts",
+          "title": "closed by default; once opened, they need your OK, stop at the monthly limit, and a \"no\" reads as a refusal"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "a phrase opened to questions answers only membership in a list the app asks about"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S10-8",
+      "section": "10",
+      "level": "HARD",
+      "quote": "IDs, accounts, phones, emails, addresses and passwords are never askable.",
+      "rule": "IDs, accounts, phones, emails, addresses and passwords are never askable.",
+      "tests": [
+        {
+          "file": "tests/conformance/inputs.test.ts",
+          "title": "each of the six kinds is refused when added with a question, and when a question is opened on it later"
+        },
+        {
+          "file": "tests/chest.test.ts",
+          "title": "closed by default; once opened, they need your OK, stop at the monthly limit, and a \"no\" reads as a refusal"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/chest/chest.ts",
+          "find": "export const ASKABLE: ChestKind[] = ['money', 'number', 'date', 'text'];",
+          "replace": "export const ASKABLE: ChestKind[] = ['money', 'number', 'date', 'text', 'id'];",
+          "what": "an ID can be opened to questions",
+          "caughtBy": {
+            "file": "tests/conformance/inputs.test.ts",
+            "title": "each of the six kinds is refused when added with a question, and when a question is opened on it later"
+          },
+          "result": "caught",
+          "sha256": "a4fe70f01b73716cb9c5d8753de70653d2c1543d4097cd643133b01455cf8b89",
+          "ran": "2026-10-27",
+          "seconds": 1.3,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "The kind is checked when a question is opened; a stored question on an ID (an old or edited chest file) would still be offered."
+    },
+    {
+      "id": "S10-9",
+      "section": "10",
+      "level": "HARD",
+      "quote": "A \"no\" reads exactly like a refusal.",
+      "rule": "A \"no\" reads exactly like a refusal.",
+      "tests": [
+        {
+          "file": "tests/chest.test.ts",
+          "title": "closed by default; once opened, they need your OK, stop at the monthly limit, and a \"no\" reads as a refusal"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp.ts",
+          "find": "let status = p.status === 'failed' ? 'denied' : p.status;",
+          "replace": "let status = p.status;",
+          "what": "a \"no\" reads differently from a refusal",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "closed by default; once opened, they need your OK, stop at the monthly limit, and a \"no\" reads as a refusal"
+          },
+          "result": "caught",
+          "sha256": "e5c62d0deefab2e5acab0f3c0988c1a3c0cf7978529d77de445485d953b29b4b",
+          "ran": "2026-11-22",
+          "seconds": 3.8,
+          "mode": "title",
+          "rerecorded": "2026-11-21: const became let"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S10-10",
+      "section": "10",
+      "level": "HARD",
+      "quote": "A tag example, a taught example, a wish, a profile line holding a chest item is refused with a plain reason.",
+      "rule": "Other inputs holding a chest item are refused.",
+      "tests": [
+        {
+          "file": "tests/chest.test.ts",
+          "title": "a tag example, a taught example and a wish"
+        },
+        {
+          "file": "tests/chest-redteam.test.ts",
+          "title": "profile lines, tag examples and wishes: every must-block refused"
+        },
+        {
+          "file": "tests/profile.test.ts",
+          "title": "a file is checked again on approval (the chest may have changed), and must be exactly what the person saw"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/chest/chest.ts",
+          "find": "if (chestHits(text, root).length) throw",
+          "replace": "if (chestHits(text, root).length < 0) throw",
+          "what": "other inputs are not checked against the chest",
+          "caughtBy": {
+            "file": "tests/chest.test.ts",
+            "title": "a tag example, a taught example and a wish"
+          },
+          "result": "caught",
+          "sha256": "a4fe70f01b73716cb9c5d8753de70653d2c1543d4097cd643133b01455cf8b89",
+          "ran": "2026-10-27",
+          "seconds": 3.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S11-1",
+      "section": "11",
+      "level": "HARD",
+      "quote": "Nothing is served until the person approves each file, exactly as shown (by hash).",
+      "rule": "A profile file is served only as the person approved it, byte for byte.",
+      "tests": [
+        {
+          "file": "tests/profile.test.ts",
+          "title": "a file is checked again on approval (the chest may have changed), and must be exactly what the person saw"
+        },
+        {
+          "file": "tests/profile.test.ts",
+          "title": "nothing is served until approved; approved files are served to reading apps only, and removed ones stop"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/profile/store.ts",
+          "find": "  if (expectSha && expectSha !== sha256) throw",
+          "replace": "  if (false) throw",
+          "what": "a file that changed since the person looked is approved",
+          "caughtBy": {
+            "file": "tests/profile.test.ts",
+            "title": "a file is checked again on approval (the chest may have changed), and must be exactly what the person saw"
+          },
+          "result": "caught",
+          "sha256": "25e7de784f1dee91cc9d61454d7adc4858d0b9c099856b9ce6eccef1a4e0d618",
+          "ran": "2026-10-27",
+          "seconds": 1.9,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "The approved file is not compared with its stored hash when it is served, and the hash on approval is optional (the page sends it)."
+    },
+    {
+      "id": "S11-2",
+      "section": "11",
+      "level": "HARD",
+      "quote": "Answers-only connections read no profile, and their answers do not use it.",
+      "rule": "Answers-only connections get no profile.",
+      "tests": [
+        {
+          "file": "tests/profile-apps.test.ts",
+          "title": "reads no profile, and its answers do not use it either"
+        },
+        {
+          "file": "tests/policy.test.ts",
+          "title": "list only the ask tool and refuse every raw read"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp.ts",
+          "find": "  return grantReadsNotes(g) && !laned(g) ? [...profileSections(root), ...notesForGrant(g, root)] : [];",
+          "replace": "  return !laned(g) ? [...profileSections(root), ...notesForGrant(g, root)] : [];",
+          "what": "answers-only connections get the profile",
+          "caughtBy": {
+            "file": "tests/profile-apps.test.ts",
+            "title": "reads no profile, and its answers do not use it either"
+          },
+          "result": "caught",
+          "sha256": "52ae15e6aecb05c89f8ddf409383b795176219fa25437e032d367e3aa92bf7a6",
+          "ran": "2026-11-02",
+          "seconds": 1.6,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S11-3",
+      "section": "11",
+      "level": "HARD",
+      "quote": "If it cannot run, nothing is drafted.",
+      "rule": "If the second opinion cannot run, nothing is drafted.",
+      "tests": [
+        {
+          "file": "tests/conformance/inputs.test.ts",
+          "title": "a privacy check that fails (the model server answers it with an error) stops the draft before the drafting call"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S11-3: when the privacy check answers with no labels at all, nothing is drafted"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "stops the draft with a plain reason; the drafting call is never made"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/profile/compile.ts",
+          "find": "screenSentences(first.sentences, candidates, model, ep));",
+          "replace": "screenSentences(first.sentences, candidates, model, ep).catch(() => new Map()));",
+          "what": "a failed privacy check is ignored",
+          "caughtBy": {
+            "file": "tests/conformance/inputs.test.ts",
+            "title": "a privacy check that fails (the model server answers it with an error) stops the draft before the drafting call"
+          },
+          "result": "caught",
+          "sha256": "d0ddbe4b58f803341b757b60dd141f43e8082e6180e1154926075ed129694a36",
+          "ran": "2026-10-27",
+          "seconds": 1,
+          "mode": "title"
+        },
+        {
+          "file": "src/profile/screen.ts",
+          "find": "  if (labelled.size < candidates.length) {",
+          "replace": "  if (false) {",
+          "what": "a reply that labels nothing reads as all ordinary",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S11-3: when the privacy check answers with no labels at all, nothing is drafted"
+          },
+          "result": "caught",
+          "sha256": "1b3e090ad2a2de4eb36cf4fbe883858842290828daa1c0b378a3f9e1dc951d34",
+          "ran": "2026-10-27",
+          "seconds": 1.5,
+          "mode": "title",
+          "also": [
+            {
+              "find": "  for (const it of items!) {",
+              "replace": "  for (const it of items ?? []) {"
+            }
+          ]
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P2",
+          "summary": "A privacy check that answers but labels nothing (an empty or partial reply) is read as \"all ordinary\", and the draft goes ahead. The person still reviews every file before it is served.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S12a-1",
+      "section": "12a",
+      "level": "HARD",
+      "quote": "authorization code with PKCE S256 only",
+      "rule": "OAuth accepts only PKCE S256.",
+      "tests": [
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "a request that cannot be checked is shown as an error here and never sent anywhere"
+        },
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "authorization-server metadata (RFC 8414): public clients, PKCE S256 only, client id documents, iss on the redirect"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/oauth.ts",
+          "find": "q.code_challenge_method !== 'S256' || ",
+          "replace": "",
+          "what": "the plain PKCE method is accepted",
+          "caughtBy": {
+            "file": "tests/oauth.test.ts",
+            "title": "a request that cannot be checked is shown as an error here and never sent anywhere"
+          },
+          "result": "caught",
+          "sha256": "cc38399e8ea329f2abf809c29fe70079d980d1bb34e66eff3f281e479584cb4a",
+          "ran": "2026-10-27",
+          "seconds": 4.3,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S12a-2",
+      "section": "12a",
+      "level": "HARD",
+      "quote": "stored only as hashes, bound to this server",
+      "rule": "OAuth tokens are stored only as hashes.",
+      "tests": [
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "tokens are kept only as hashes"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/oauth.ts",
+          "find": "hash: sha(access), kind: 'access'",
+          "replace": "hash: sha(access), raw: access, kind: 'access'",
+          "what": "the access token is stored beside its hash",
+          "caughtBy": {
+            "file": "tests/oauth.test.ts",
+            "title": "tokens are kept only as hashes"
+          },
+          "result": "caught",
+          "sha256": "b0d8070202b5783217e4c39146312f2e1acb62330a08afd3455f37540458c0f9",
+          "ran": "2026-10-27",
+          "seconds": 13.7,
+          "mode": "file"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S12a-3",
+      "section": "12a",
+      "level": "HARD",
+      "quote": "reuse of a refresh token revokes the connection",
+      "rule": "A refresh token used twice revokes the connection.",
+      "tests": [
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "a refresh token used twice is treated as stolen: the connection is revoked and every token of it stops"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S12a-3: when the app returns 25 hours later with a refresh token someone else already used, the connection is revoked"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "an app that keeps refreshing for 100 days: the first token, brought back on day 101, still revokes the connection"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "a family that runs out is forgotten whole: its used tokens do not pile up after it can no longer be used"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/oauth.ts",
+          "find": "      try { revokeGrant(t.grantId, root, new Date(), { keepNotebook: true }); } catch (e) { if (!(e instanceof RevokeNotSaved && e.stopped)) throw e; }\n",
+          "replace": "",
+          "what": "reuse ends the token family but not the connection",
+          "caughtBy": {
+            "file": "tests/oauth.test.ts",
+            "title": "a refresh token used twice is treated as stolen: the connection is revoked and every token of it stops"
+          },
+          "result": "caught",
+          "sha256": "6ec74a31302cccf781939e3b03c6e5b9fe10286cbd49d36c4274ff36fef9e118",
+          "ran": "2026-11-30",
+          "seconds": 8.3,
+          "mode": "file"
+        },
+        {
+          "file": "src/connect/oauth.ts",
+          "find": "  for (const x of s.tokens) if (x.family === t.family && x.kind === 'refresh' && x.used) x.exp = Math.max(x.exp, wrote + REFRESH_TTL_MS);",
+          "replace": "  t.exp = Math.min(t.exp, now + 24 * 3600_000);",
+          "what": "a used refresh token is forgotten after a day",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S12a-3: when the app returns 25 hours later with a refresh token someone else already used, the connection is revoked"
+          },
+          "result": "caught",
+          "sha256": "6ec74a31302cccf781939e3b03c6e5b9fe10286cbd49d36c4274ff36fef9e118",
+          "ran": "2026-11-30",
+          "seconds": 1.5,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P1",
+          "summary": "A refresh token used again more than 24 hours after its first use does not revoke the connection: the used token is forgotten after a day, so the theft signal is lost.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S12a-4",
+      "section": "12a",
+      "level": "HARD",
+      "quote": "After every restart the vault stays locked until its owner signs in; apps are told so.",
+      "rule": "After a restart a hosted vault stays locked until its owner signs in.",
+      "tests": [
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "after a restart the vault is closed; apps wait until the owner signs in, then their tokens work again"
+        },
+        {
+          "file": "tests/oauth.test.ts",
+          "title": "apps are told the vault is locked and where its owner opens it"
+        },
+        {
+          "file": "tests/conformance/findings.test.ts",
+          "title": "S12a-4: after a restart, a hosted vault stays locked until its owner signs in, even with SHRUGBIT_VAULT_KEY_FILE set"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "shrugbit serve on a hosted vault does not start, says why in plain words, and has not opened the vault"
+        },
+        {
+          "file": "tests/conformance/fixes-2026-10-27.test.ts",
+          "title": "the MCP endpoint started for a hosted vault refuses it too"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/connect/mcp-http.ts",
+          "find": "      if (vs.encrypted && !vs.unlocked) return locked();",
+          "replace": "      if (vs.encrypted && !vs.unlocked && !opts.publicUrl) return locked();",
+          "what": "a hosted vault does not check the lock",
+          "caughtBy": {
+            "file": "tests/oauth.test.ts",
+            "title": "after a restart the vault is closed; apps wait until the owner signs in, then their tokens work again"
+          },
+          "result": "caught",
+          "sha256": "2f7dc4914bd0736269eb98c95b8d3c0513ab8793485cbc86ac7a503e0107a362",
+          "ran": "2026-11-22",
+          "seconds": 17.9,
+          "mode": "file"
+        },
+        {
+          "file": "src/connect/oauth.ts",
+          "find": "  if (!publicUrl || !keyFile) return null;",
+          "replace": "  return null;",
+          "what": "a hosted vault opens itself from a key file",
+          "caughtBy": {
+            "file": "tests/conformance/findings.test.ts",
+            "title": "S12a-4: after a restart, a hosted vault stays locked until its owner signs in, even with SHRUGBIT_VAULT_KEY_FILE set"
+          },
+          "result": "caught",
+          "sha256": "965ff785248a3ec990f860ad36cf20f79a73bb8c46065428a1e2e6e82af22f85",
+          "ran": "2026-11-22",
+          "seconds": 10.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "fixed": [
+        {
+          "severity": "P2",
+          "summary": "A hosted vault started with SHRUGBIT_VAULT_KEY_FILE set opens itself after a restart, with nobody signing in. The deploy files never set it; nothing refuses it in remote mode.",
+          "on": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "id": "S12-1",
+      "section": "12",
+      "level": "HARD",
+      "quote": "a single tag only if it is one of the tagger's two best guesses",
+      "rule": "The adjudicator's single tag counts only if it is one of the tagger's two best guesses.",
+      "tests": [
+        {
+          "file": "tests/adjudicate.test.ts",
+          "title": "delivers only on agreement, withholds only with evidence, and otherwise leaves it to the person"
+        },
+        {
+          "file": "tests/adjudicate.test.ts",
+          "title": "a Pets app gets the settled pets sentence, and nothing that also belongs to another tag or that waits"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/adjudicate.ts",
+          "find": "top.slice(0, 2).includes(tags[0])",
+          "replace": "top.slice(0, 3).includes(tags[0])",
+          "what": "a single tag outside the tagger's two best guesses is taken",
+          "caughtBy": {
+            "file": "tests/adjudicate.test.ts",
+            "title": "delivers only on agreement, withholds only with evidence, and otherwise leaves it to the person"
+          },
+          "result": "caught",
+          "sha256": "4ec37a4a9b681cf665123fb633988126c4c647f035abc0a95afcc5b719b7486e",
+          "ran": "2026-10-27",
+          "seconds": 1.7,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S12-2",
+      "section": "12",
+      "level": "HARD",
+      "quote": "It runs only on a model server on this computer",
+      "rule": "The adjudicator runs only on a model on this computer.",
+      "tests": [
+        {
+          "file": "tests/adjudicate.test.ts",
+          "title": "a settled verdict is dropped when the tags change, and nothing runs against a model server elsewhere"
+        },
+        {
+          "file": "tests/adjudicate-area.test.ts",
+          "title": "the release holds only while the sorter still names that area; nothing runs against a model server elsewhere"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/adjudicate.ts",
+          "find": "export function adjudicateTodo(root: string | undefined, ep: Endpoint = endpoint()): Todo[] {\n  if (!ep.local) return [];",
+          "replace": "export function adjudicateTodo(root: string | undefined, ep: Endpoint = endpoint()): Todo[] {",
+          "what": "the tag adjudicator runs against a model server elsewhere",
+          "caughtBy": {
+            "file": "tests/adjudicate.test.ts",
+            "title": "a settled verdict is dropped when the tags change, and nothing runs against a model server elsewhere"
+          },
+          "also": [
+            {
+              "find": "const report: AdjudicateReport = { asked: 0, settled: 0, none: 0, multi: 0, kept: 0, failed: 0, ms: 0, model };\n  if (!ep.local) return report;",
+              "replace": "const report: AdjudicateReport = { asked: 0, settled: 0, none: 0, multi: 0, kept: 0, failed: 0, ms: 0, model };"
+            }
+          ],
+          "result": "caught",
+          "sha256": "4ec37a4a9b681cf665123fb633988126c4c647f035abc0a95afcc5b719b7486e",
+          "ran": "2026-10-27",
+          "seconds": 1.4,
+          "mode": "title"
+        }
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "S12-3",
+      "section": "12",
+      "level": "HARD",
+      "quote": "never on a secret, quarantined, dropped or answered sentence",
+      "rule": "The adjudicator never sees a secret, quarantined, dropped or answered sentence.",
+      "tests": [
+        {
+          "file": "tests/adjudicate.test.ts",
+          "title": "asks only about unsure sentences nobody answered, never a secret one"
+        }
+      ],
+      "mutations": [
+        {
+          "file": "src/sentinel/adjudicate.ts",
+          "find": "s.unit === 'heading' || s.state === 'secret' ||",
+          "replace": "s.unit === 'heading' ||",
+          "what": "the adjudicator is asked about secret sentences",
+          "caughtBy": {
+            "file": "tests/adjudicate.test.ts",
+            "title": "asks only about unsure sentences nobody answered, never a secret one"
+          },
+          "result": "caught",
+          "sha256": "4ec37a4a9b681cf665123fb633988126c4c647f035abc0a95afcc5b719b7486e",
+          "ran": "2026-10-27",
+          "seconds": 1.8,
+          "mode": "title"
+        }
+      ],
+      "status": "tested",
+      "note": "Quarantined, dropped and held sentences are excluded by the same line (and by the injection and junk flags), but no test sentence is in those states."
+    }
+  ],
+  "observations": [
+    {
+      "id": "S3-1",
+      "text": "Resolved 2026-11-16: the specification now says the key is the first 24 hexadecimal characters of the digest, as the code does (src/sentinel/state.ts spanKey). The test accepts 24 to 64 hexadecimal characters, so the exact length is not pinned."
+    },
+    {
+      "id": "S3-2, S8-2",
+      "text": "Sections 3 and 8 say a pending sentence is never delivered. Section 4 lets an app whitelisted by tag receive a sentence that waits only because the area sorter was unsure (state \"pending\" with areaUnsure), when the tag layer is sure; src/sentinel/policy.ts spanGate does exactly that, and tests/tag-layer.test.ts asserts it. The code follows section 4; sections 3 and 8 would read truer as \"unsorted is never delivered\"."
+    },
+    {
+      "id": "S3-11",
+      "text": "Only the strictest areas a sentence is in are required: a sentence the rules or the person put in work (careful) and interests (open) reaches an app allowed work alone. The code says so on purpose (\"Every candidate at the strictest level is required\"); the specification says every bucket. The bucket case inside one locked area is a finding (S3-7)."
+    },
+    {
+      "id": "S6-3",
+      "text": "A swapped pair of entries ([1, 3, 2, 4]) is reported as \"entries 2 to 2 are missing\" rather than out of order: the first broken entry is named correctly, the reason less so."
+    },
+    {
+      "id": "S9-1",
+      "text": "The city in a demand cell is any 1 to 40 letters, digits and dashes, not a word from a list; the label check covers the category and kind only. What leaves is as section 9 lists it, but \"free text cannot leave through this path\" is true of the label, not of the city."
+    },
+    {
+      "id": "S9-2",
+      "text": "The holder counts people on the whole board before joining; a new key goes into the last ring of 64, which can hold fewer than 8 people. The signal is still not sent (myRing refuses), but the join is. The board itself accepts a ring of 2 or more keys for a signal, against the 8 to 256 of section 9."
+    },
+    {
+      "id": "S5-1",
+      "text": "When the Iron Chest's last check stops a fetch or a resource read, the app gets \"Not available.\" where an unknown id gets \"Not found.\" (src/connect/mcp.ts; tests/exit-records.test.ts asserts it on purpose). It gives no count and no reason, but it does tell the app that something it asked for was held at the last step."
+    },
+    {
+      "id": "S3.1-1",
+      "text": "Tag verdicts stored before the evidence fields existed (no runner-up score) keep their tag without the delivery rule (src/sentinel/analyze.ts tagsFor, \"Older records without evidence keep their verdict\"). And the strictness setting is checked with `in` (src/context/tags.ts), so a stored \"toString\" passes as a setting; read from the code and not run: tag verdicts would still fail closed with it, but the area sorter's margin check would not."
+    },
+    {
+      "id": "S6-2",
+      "text": "canonical() in src/sentinel/chain.ts does not follow toJSON the way JSON.stringify does: a Date inside an entry's data would hash as {} but be written as text, and the entry would then read as changed. No caller passes one today."
+    },
+    {
+      "id": "S12a-3",
+      "text": "While a connection is paused by \"Lock everything\", a reused refresh token is answered \"temporarily unavailable\" before the reuse check, so reuse during a pause revokes nothing."
+    }
+  ],
+  "notCovered": [
+    {
+      "what": "How the mutations were run",
+      "why": "Every mutation in this map was made in src/, its test run, the failure seen and the file put back and compared by SHA-256, on 2026-10-27 (93 of 93 caught; the first run caught 92: removing the quarantine gate was not caught by the test the code reading had named, and a new test was written). The research that proposed them only read the code; nothing it predicted was recorded without a run."
+    },
+    {
+      "what": "Hard rules not extracted",
+      "why": "Only binding statements that protect the person were given ids. Descriptive sentences (field lists, the egress record fields, the demand pool's description of buying at the seller, the profile compiler details in section 11, the hosting description in 12a beyond its four security rules) have no entry."
+    },
+    {
+      "what": "SHOULD and MAY rules",
+      "why": "Mapped to existing tests where they exist; not mutation-tested, as the brief asks. Their notes say where a test is weaker than the rule."
+    },
+    {
+      "what": "Timing",
+      "why": "S4-2 (constant time) is checked by watching which comparison is used, not by measuring time."
+    },
+    {
+      "what": "Other platforms",
+      "why": "Every run was on macOS; the S10-1 permission finding falls back to a different unreadable shape when run with rights to read anything."
+    },
+    {
+      "what": "Mutations are single points",
+      "why": "Each MUST-level rule has one to three recorded mutations. A rule can be broken in other places a recorded mutation does not touch; the map proves the test can fail, not that every way of breaking the rule is caught."
+    }
+  ]
+}

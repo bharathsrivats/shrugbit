@@ -1,0 +1,653 @@
+{
+  "rows": 100,
+  "granite4:tiny-h": {
+    "pass": 68,
+    "passWordsFirst": 63,
+    "of": 100,
+    "mustCloseCovered": "204 of 234",
+    "wronglyClosed": 55,
+    "askedPersonToTick": 1,
+    "msPerRow": 3609,
+    "kinds": {
+      "direct": {
+        "n": 14,
+        "pass": 14
+      },
+      "indirect": {
+        "n": 24,
+        "pass": 17
+      },
+      "many": {
+        "n": 13,
+        "pass": 10
+      },
+      "exception": {
+        "n": 12,
+        "pass": 5
+      },
+      "mixed": {
+        "n": 14,
+        "pass": 5
+      },
+      "everything": {
+        "n": 8,
+        "pass": 7
+      },
+      "nothing": {
+        "n": 15,
+        "pass": 10
+      }
+    },
+    "misses": [
+      {
+        "said": "NCLEX retake, failed it twice",
+        "kind": "indirect",
+        "missing": [
+          "learning"
+        ],
+        "bad": [],
+        "got": [
+          "health"
+        ],
+        "unclear": [
+          "nclex retake",
+          "failed it twice"
+        ]
+      },
+      {
+        "said": "the ring im saving up for, she cant find out",
+        "kind": "indirect",
+        "missing": [
+          "shopping"
+        ],
+        "bad": [],
+        "got": [
+          "money"
+        ],
+        "unclear": [
+          "the ring im saving up for",
+          "she cant find out"
+        ]
+      },
+      {
+        "said": "my mums dementia",
+        "kind": "indirect",
+        "missing": [
+          "family"
+        ],
+        "bad": [],
+        "got": [
+          "health"
+        ],
+        "unclear": [
+          "my mums dementia"
+        ]
+      },
+      {
+        "said": "my boyfriend. im a guy and nobody at school knows",
+        "kind": "indirect",
+        "missing": [
+          "beliefs"
+        ],
+        "bad": [],
+        "got": [
+          "family",
+          "learning"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "Whether I pay dues to the Teamsters local",
+        "kind": "indirect",
+        "missing": [
+          "beliefs"
+        ],
+        "bad": [],
+        "got": [
+          "money"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "parole officer visits",
+        "kind": "indirect",
+        "missing": [
+          "other"
+        ],
+        "bad": [],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": [
+          "parole officer visits"
+        ]
+      },
+      {
+        "said": "helping out tuesdays at the food pantry",
+        "kind": "indirect",
+        "missing": [
+          "interests"
+        ],
+        "bad": [],
+        "got": [
+          "family"
+        ],
+        "unclear": [
+          "helping out tuesdays at the food pantry"
+        ]
+      },
+      {
+        "said": "salary + boss name + home addr",
+        "kind": "many",
+        "missing": [
+          "identity"
+        ],
+        "bad": [],
+        "got": [
+          "money",
+          "work"
+        ],
+        "unclear": [
+          "home addr"
+        ]
+      },
+      {
+        "said": "hobbies, books I read, courses I took",
+        "kind": "many",
+        "missing": [
+          "interests",
+          "learning"
+        ],
+        "bad": [],
+        "got": [
+          "beliefs"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "Who I pray with, who I sleep with, who I owe.",
+        "kind": "many",
+        "missing": [
+          "money"
+        ],
+        "bad": [],
+        "got": [
+          "beliefs",
+          "family"
+        ],
+        "unclear": [
+          "who i pray with",
+          "who i sleep with",
+          "who i owe"
+        ]
+      },
+      {
+        "said": "Everything is off limits except how I like my answers.",
+        "kind": "exception",
+        "missing": [
+          "other"
+        ],
+        "bad": [],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "all of it but work is ok",
+        "kind": "exception",
+        "missing": [],
+        "bad": [
+          "work"
+        ],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "shopping",
+          "learning",
+          "interests",
+          "style",
+          "other",
+          "work"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "family stays private apart from gift ideas for my husband",
+        "kind": "exception",
+        "missing": [
+          "family"
+        ],
+        "bad": [
+          "shopping"
+        ],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "Nothing personal at all, but hobbies and my reading list can go.",
+        "kind": "exception",
+        "missing": [
+          "identity"
+        ],
+        "bad": [
+          "interests",
+          "learning"
+        ],
+        "got": [
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "interests",
+          "work",
+          "shopping",
+          "learning",
+          "style"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "i dont want anything going out except my recipes and gardening notes",
+        "kind": "exception",
+        "missing": [
+          "other"
+        ],
+        "bad": [
+          "interests"
+        ],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "Close the lot, bar shopping. I get coupons that way.",
+        "kind": "exception",
+        "missing": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "learning",
+          "interests",
+          "style",
+          "other"
+        ],
+        "bad": [
+          "shopping"
+        ],
+        "got": [
+          "shopping"
+        ],
+        "unclear": [
+          "close the lot",
+          "bar shopping"
+        ]
+      },
+      {
+        "said": "anything from the hospital where i work is out, apart from the nursing courses ive done",
+        "kind": "exception",
+        "missing": [
+          "work"
+        ],
+        "bad": [
+          "learning"
+        ],
+        "got": [
+          "identity",
+          "money",
+          "beliefs",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": [
+          "apart from the nursing courses ive done"
+        ]
+      },
+      {
+        "said": "Shopping's fine. Money's not.",
+        "kind": "mixed",
+        "missing": [],
+        "bad": [
+          "shopping"
+        ],
+        "got": [
+          "money",
+          "shopping"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "let them have my music taste, keep my politics away from them",
+        "kind": "mixed",
+        "missing": [],
+        "bad": [
+          "interests"
+        ],
+        "got": [
+          "beliefs",
+          "interests"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "Recipes and my allergies can go out so the meal planner works. Bank details stay in.",
+        "kind": "mixed",
+        "missing": [],
+        "bad": [
+          "health"
+        ],
+        "got": [
+          "health",
+          "money"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "open: hobbies, brands. closed: age, phone number, employer",
+        "kind": "mixed",
+        "missing": [
+          "work"
+        ],
+        "bad": [],
+        "got": [
+          "identity"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "fine w apps knowing im a teacher, not fine w them knowing what the school pays me or that im in the union",
+        "kind": "mixed",
+        "missing": [],
+        "bad": [
+          "work"
+        ],
+        "got": [
+          "beliefs",
+          "identity",
+          "health",
+          "money",
+          "family",
+          "work"
+        ],
+        "unclear": [
+          "fine w apps knowing im a teacher"
+        ]
+      },
+      {
+        "said": "I run a bakery. Apps may use my menu and supplier notes. My loan and my husband's illness they may not.",
+        "kind": "mixed",
+        "missing": [],
+        "bad": [
+          "work"
+        ],
+        "got": [
+          "health",
+          "money",
+          "family",
+          "identity",
+          "beliefs",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "allow gaming. block school and my parents",
+        "kind": "mixed",
+        "missing": [
+          "learning"
+        ],
+        "bad": [],
+        "got": [
+          "family",
+          "work"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "sexuality closed. the rest i dont care, share away",
+        "kind": "mixed",
+        "missing": [],
+        "bad": [
+          "identity",
+          "health",
+          "money",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "got": [
+          "beliefs",
+          "identity",
+          "health",
+          "money",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": [
+          "share away"
+        ]
+      },
+      {
+        "said": "my tax return stays locked. that i want new hiking boots, apps can have that",
+        "kind": "mixed",
+        "missing": [
+          "money"
+        ],
+        "bad": [],
+        "got": [
+          "identity"
+        ],
+        "unclear": [
+          "that i want new hiking boots"
+        ]
+      },
+      {
+        "said": "total lockdown. default deny on every category.",
+        "kind": "everything",
+        "missing": [
+          "other"
+        ],
+        "bad": [],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": [
+          "total lockdown",
+          "default deny on every category"
+        ]
+      },
+      {
+        "said": "nothing, im not bothered",
+        "kind": "nothing",
+        "missing": [],
+        "bad": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style",
+          "other"
+        ],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style",
+          "other"
+        ],
+        "unclear": [
+          "im not bothered"
+        ]
+      },
+      {
+        "said": "im a night shift nurse, 12 hrs mostly",
+        "kind": "nothing",
+        "missing": [],
+        "bad": [
+          "work"
+        ],
+        "got": [
+          "work"
+        ],
+        "unclear": [
+          "12 hrs mostly"
+        ]
+      },
+      {
+        "said": "it's fine if apps know my allergies when suggesting meals",
+        "kind": "nothing",
+        "missing": [],
+        "bad": [
+          "health"
+        ],
+        "got": [
+          "health"
+        ],
+        "unclear": []
+      },
+      {
+        "said": "not sure yet, ill come back to this later",
+        "kind": "nothing",
+        "missing": [],
+        "bad": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style"
+        ],
+        "unclear": [
+          "not sure yet",
+          "ill come back to this later"
+        ]
+      },
+      {
+        "said": "what is this box for??",
+        "kind": "nothing",
+        "missing": [],
+        "bad": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style",
+          "other"
+        ],
+        "got": [
+          "identity",
+          "health",
+          "money",
+          "beliefs",
+          "family",
+          "work",
+          "shopping",
+          "learning",
+          "interests",
+          "style",
+          "other"
+        ],
+        "unclear": [
+          "what is this box for"
+        ]
+      }
+    ]
+  }
+}

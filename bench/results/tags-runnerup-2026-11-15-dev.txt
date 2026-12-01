@@ -1,0 +1,143 @@
+Tag layer: how the runner-up is read. Replay of the twelve candidates of bench/sets/README-v9-arm3.md (selection rule committed first, 3618685) on the development sets v4 to v8; nothing of set v9 opened.
+Command: npx tsx scripts/bench-tags-runnerup.ts > bench/results/tags-runnerup-2026-11-15-dev.txt   (2026-11-15 08:23 PST, code at f703b3b plus this script). Run twice: identical output (SHA-1 of stdout 821c8949651f, both runs).
+All numbers are development numbers, never a claim.
+---- output ----
+Evidence: tests/fixtures/tag-pair-evidence-2026-11-14.json.gz; sources probe-shipped-v4.json 66d454ecdd69, probe-second-v4.json ac2490ff7f57, probe-shipped-v5.json 0faf44e46a51, probe-second-v5.json 9755dc063e36, probe-shipped-v6.json 314d3705755f, probe-second-v6.json b7624a522e59, probe-shipped-v7.json 8ac996f1a79a, probe-second-v7.json 1db3d26b1769, probe-shipped-v8.json 4c413459109c, probe-second-v8.json b69fcdc0e5cd
+replay check v4: the shipped one-model rule replayed on 896 sentences matches the real pipeline on every one (delivered and asked)
+replay check v5: the shipped one-model rule replayed on 650 sentences matches the real pipeline on every one (delivered and asked)
+replay check v6: the shipped one-model rule replayed on 677 sentences matches the real pipeline on every one (delivered and asked)
+replay check v7: the shipped one-model rule replayed on 677 sentences matches the real pipeline on every one (delivered and asked)
+replay check v8: the shipped one-model rule replayed on 584 sentences matches the real pipeline on every one (delivered and asked)
+guard set: 2597 of 3484 sentences (a locked-area class in the top-2 or at or above 0.35, in either embedder)
+self-check: C2 at lambda 1 gives the shipped one-model rule (single) and the shipped agreement (agree) on every sentence
+one-tag sentences withheld by the one-model rule although its top-1 is right: 764 (v4 to v8), 518 with a starter as runner-up; in the guard set 622 and 409 of those. The person's tags in a locked area: 33 of 50.
+
+Strict setting, one app per tag (gate A1 measure). Development sets only. Each set's numbers come from the fold in which it was held out.
+
+v4
+  one-model        hands-off  67/376 17.8% | wrong 9/498 1.8% (1.0-3.4) | asked 619/896 69.1% | untagged to an app 4/398 1.0%  (shipped one-model rule)
+  agreement        hands-off  23/376  6.1% | wrong 1/498 0.2% (0.0-1.1) | asked 703/896 78.5% | untagged to an app 0/398 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0  (shipped two-embedder rule)
+  C1-single        hands-off 101/376 26.9% | wrong 14/498 2.8% (1.7-4.7) | asked 575/896 64.2% | untagged to an app 4/398 1.0% | new vs one-model 39 (wrong 5, untagged 0) | new vs agreement 95 (wrong 13, untagged 4) | guard G1 34 G2 5 NEW-DELIVERY
+  C1-single-G      hands-off  74/376 19.7% | wrong 12/498 2.4% (1.4-4.2) | asked 604/896 67.4% | untagged to an app 4/398 1.0% | new vs one-model 10 (wrong 3, untagged 0) | new vs agreement 66 (wrong 11, untagged 4) | guard G1 5 G2 3 NEW-DELIVERY
+  C1-agree         hands-off  52/376 13.8% | wrong 2/498 0.4% (0.1-1.5) | asked 671/896 74.9% | untagged to an app 0/398 0.0% | new vs one-model 20 (wrong 1, untagged 0) | new vs agreement 30 (wrong 1, untagged 0) | guard G1 17 G2 1 NEW-DELIVERY
+  C1-agree-G       hands-off  30/376  8.0% | wrong 1/498 0.2% (0.0-1.1) | asked 694/896 77.5% | untagged to an app 0/398 0.0% | new vs one-model 3 (wrong 0, untagged 0) | new vs agreement 7 (wrong 0, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+  C1-veto          hands-off  62/376 16.5% | wrong 2/498 0.4% (0.1-1.5) | asked 644/896 71.9% | untagged to an app 3/398 0.8% | new vs one-model 24 (wrong 1, untagged 0) | new vs agreement 43 (wrong 1, untagged 3) | guard G1 21 G2 1 NEW-DELIVERY
+  C1-veto-G        hands-off  31/376  8.2% | wrong 1/498 0.2% (0.0-1.1) | asked 687/896 76.7% | untagged to an app 2/398 0.5% | new vs one-model 3 (wrong 0, untagged 0) | new vs agreement 10 (wrong 0, untagged 2) | guard G1 0 G2 0 NEW-DELIVERY
+  C2-single        hands-off  67/376 17.8% | wrong 9/498 1.8% (1.0-3.4) | asked 619/896 69.1% | untagged to an app 4/398 1.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 56 (wrong 8, untagged 4) | guard G1 0 G2 0
+  C2-single-G      hands-off  67/376 17.8% | wrong 9/498 1.8% (1.0-3.4) | asked 619/896 69.1% | untagged to an app 4/398 1.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 56 (wrong 8, untagged 4) | guard G1 0 G2 0
+  C2-agree         hands-off  23/376  6.1% | wrong 1/498 0.2% (0.0-1.1) | asked 703/896 78.5% | untagged to an app 0/398 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-agree-G       hands-off  35/376  9.3% | wrong 2/498 0.4% (0.1-1.5) | asked 687/896 76.7% | untagged to an app 0/398 0.0% | new vs one-model 10 (wrong 1, untagged 0) | new vs agreement 13 (wrong 1, untagged 0) | guard G1 0 G2 1 NEW-DELIVERY
+  C2-veto          hands-off  23/376  6.1% | wrong 1/498 0.2% (0.0-1.1) | asked 703/896 78.5% | untagged to an app 0/398 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto-G        hands-off  32/376  8.5% | wrong 3/498 0.6% (0.2-1.8) | asked 681/896 76.0% | untagged to an app 4/398 1.0% | new vs one-model 8 (wrong 1, untagged 1) | new vs agreement 15 (wrong 2, untagged 4) | guard G1 0 G2 1 NEW-DELIVERY
+
+v5
+  one-model        hands-off  86/324 26.5% | wrong 7/406 1.7% (0.8-3.5) | asked 382/650 58.8% | untagged to an app 4/244 1.6%  (shipped one-model rule)
+  agreement        hands-off  43/324 13.3% | wrong 2/406 0.5% (0.1-1.8) | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0  (shipped two-embedder rule)
+  C1-single        hands-off 117/324 36.1% | wrong 8/406 2.0% (1.0-3.8) | asked 348/650 53.5% | untagged to an app 4/244 1.6% | new vs one-model 32 (wrong 1, untagged 0) | new vs agreement 84 (wrong 6, untagged 4) | guard G1 32 G2 1 NEW-DELIVERY
+  C1-single-G      hands-off  86/324 26.5% | wrong 7/406 1.7% (0.8-3.5) | asked 380/650 58.5% | untagged to an app 4/244 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 52 (wrong 5, untagged 4) | guard G1 0 G2 0
+  C1-agree         hands-off  71/324 21.9% | wrong 3/406 0.7% (0.3-2.1) | asked 431/650 66.3% | untagged to an app 0/244 0.0% | new vs one-model 16 (wrong 0, untagged 0) | new vs agreement 29 (wrong 1, untagged 0) | guard G1 16 G2 0 NEW-DELIVERY
+  C1-agree-G       hands-off  43/324 13.3% | wrong 2/406 0.5% (0.1-1.8) | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C1-veto          hands-off  79/324 24.4% | wrong 3/406 0.7% (0.3-2.1) | asked 414/650 63.7% | untagged to an app 0/244 0.0% | new vs one-model 18 (wrong 0, untagged 0) | new vs agreement 37 (wrong 1, untagged 0) | guard G1 18 G2 0 NEW-DELIVERY
+  C1-veto-G        hands-off  43/324 13.3% | wrong 2/406 0.5% (0.1-1.8) | asked 458/650 70.5% | untagged to an app 0/244 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-single        hands-off  86/324 26.5% | wrong 7/406 1.7% (0.8-3.5) | asked 382/650 58.8% | untagged to an app 4/244 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 52 (wrong 5, untagged 4) | guard G1 0 G2 0
+  C2-single-G      hands-off  86/324 26.5% | wrong 7/406 1.7% (0.8-3.5) | asked 382/650 58.8% | untagged to an app 4/244 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 52 (wrong 5, untagged 4) | guard G1 0 G2 0
+  C2-agree         hands-off  43/324 13.3% | wrong 2/406 0.5% (0.1-1.8) | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-agree-G       hands-off  46/324 14.2% | wrong 2/406 0.5% (0.1-1.8) | asked 457/650 70.3% | untagged to an app 0/244 0.0% | new vs one-model 1 (wrong 0, untagged 0) | new vs agreement 3 (wrong 0, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+  C2-veto          hands-off  43/324 13.3% | wrong 2/406 0.5% (0.1-1.8) | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto-G        hands-off  50/324 15.4% | wrong 2/406 0.5% (0.1-1.8) | asked 450/650 69.2% | untagged to an app 0/244 0.0% | new vs one-model 2 (wrong 0, untagged 0) | new vs agreement 7 (wrong 0, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+
+v6
+  one-model        hands-off  91/342 26.6% | wrong 13/434 3.0% (1.8-5.1) | asked 376/677 55.5% | untagged to an app 6/243 2.5%  (shipped one-model rule)
+  agreement        hands-off  44/342 12.9% | wrong 4/434 0.9% (0.4-2.3) | asked 469/677 69.3% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0  (shipped two-embedder rule)
+  C1-single        hands-off 118/342 34.5% | wrong 17/434 3.9% (2.5-6.2) | asked 342/677 50.5% | untagged to an app 6/243 2.5% | new vs one-model 31 (wrong 4, untagged 0) | new vs agreement 89 (wrong 13, untagged 2) | guard G1 31 G2 4 NEW-DELIVERY
+  C1-single-G      hands-off  92/342 26.9% | wrong 13/434 3.0% (1.8-5.1) | asked 374/677 55.2% | untagged to an app 6/243 2.5% | new vs one-model 1 (wrong 0, untagged 0) | new vs agreement 59 (wrong 9, untagged 2) | guard G1 1 G2 0 NEW-DELIVERY
+  C1-agree         hands-off  72/342 21.1% | wrong 5/434 1.2% (0.5-2.7) | asked 436/677 64.4% | untagged to an app 4/243 1.6% | new vs one-model 19 (wrong 1, untagged 0) | new vs agreement 29 (wrong 1, untagged 0) | guard G1 19 G2 1 NEW-DELIVERY
+  C1-agree-G       hands-off  46/342 13.5% | wrong 4/434 0.9% (0.4-2.3) | asked 467/677 69.0% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 2 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C1-veto          hands-off  78/342 22.8% | wrong 5/434 1.2% (0.5-2.7) | asked 418/677 61.7% | untagged to an app 4/243 1.6% | new vs one-model 20 (wrong 1, untagged 0) | new vs agreement 35 (wrong 1, untagged 0) | guard G1 20 G2 1 NEW-DELIVERY
+  C1-veto-G        hands-off  46/342 13.5% | wrong 4/434 0.9% (0.4-2.3) | asked 465/677 68.7% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 2 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-single        hands-off  91/342 26.6% | wrong 13/434 3.0% (1.8-5.1) | asked 376/677 55.5% | untagged to an app 6/243 2.5% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 58 (wrong 9, untagged 2) | guard G1 0 G2 0
+  C2-single-G      hands-off  91/342 26.6% | wrong 13/434 3.0% (1.8-5.1) | asked 376/677 55.5% | untagged to an app 6/243 2.5% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 58 (wrong 9, untagged 2) | guard G1 0 G2 0
+  C2-agree         hands-off  44/342 12.9% | wrong 4/434 0.9% (0.4-2.3) | asked 469/677 69.3% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-agree-G       hands-off  46/342 13.5% | wrong 4/434 0.9% (0.4-2.3) | asked 466/677 68.8% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 2 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto          hands-off  44/342 12.9% | wrong 4/434 0.9% (0.4-2.3) | asked 469/677 69.3% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto-G        hands-off  46/342 13.5% | wrong 4/434 0.9% (0.4-2.3) | asked 464/677 68.5% | untagged to an app 4/243 1.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 2 (wrong 0, untagged 0) | guard G1 0 G2 0
+
+v7
+  one-model        hands-off 127/348 36.5% | wrong 15/441 3.4% (2.1-5.5) | asked 378/677 55.8% | untagged to an app 10/236 4.2%  (shipped one-model rule)
+  agreement        hands-off  76/348 21.8% | wrong 3/441 0.7% (0.2-2.0) | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0  (shipped two-embedder rule)
+  C1-single        hands-off 146/348 42.0% | wrong 15/441 3.4% (2.1-5.5) | asked 357/677 52.7% | untagged to an app 11/236 4.7% | new vs one-model 20 (wrong 0, untagged 1) | new vs agreement 90 (wrong 12, untagged 8) | guard G1 20 G2 0 NEW-DELIVERY
+  C1-single-G      hands-off 127/348 36.5% | wrong 15/441 3.4% (2.1-5.5) | asked 378/677 55.8% | untagged to an app 10/236 4.2% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 70 (wrong 12, untagged 7) | guard G1 0 G2 0
+  C1-agree         hands-off  95/348 27.3% | wrong 4/441 0.9% (0.4-2.3) | asked 439/677 64.8% | untagged to an app 3/236 1.3% | new vs one-model 12 (wrong 0, untagged 0) | new vs agreement 20 (wrong 1, untagged 0) | guard G1 12 G2 0 NEW-DELIVERY
+  C1-agree-G       hands-off  76/348 21.8% | wrong 3/441 0.7% (0.2-2.0) | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C1-veto          hands-off 106/348 30.5% | wrong 7/441 1.6% (0.8-3.2) | asked 418/677 61.7% | untagged to an app 6/236 2.5% | new vs one-model 14 (wrong 0, untagged 0) | new vs agreement 37 (wrong 4, untagged 3) | guard G1 14 G2 0 NEW-DELIVERY
+  C1-veto-G        hands-off  76/348 21.8% | wrong 3/441 0.7% (0.2-2.0) | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-single        hands-off 127/348 36.5% | wrong 15/441 3.4% (2.1-5.5) | asked 378/677 55.8% | untagged to an app 10/236 4.2% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 70 (wrong 12, untagged 7) | guard G1 0 G2 0
+  C2-single-G      hands-off 127/348 36.5% | wrong 15/441 3.4% (2.1-5.5) | asked 378/677 55.8% | untagged to an app 10/236 4.2% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 70 (wrong 12, untagged 7) | guard G1 0 G2 0
+  C2-agree         hands-off  76/348 21.8% | wrong 3/441 0.7% (0.2-2.0) | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-agree-G       hands-off  77/348 22.1% | wrong 3/441 0.7% (0.2-2.0) | asked 458/677 67.7% | untagged to an app 3/236 1.3% | new vs one-model 1 (wrong 0, untagged 0) | new vs agreement 1 (wrong 0, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+  C2-veto          hands-off  76/348 21.8% | wrong 3/441 0.7% (0.2-2.0) | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto-G        hands-off  77/348 22.1% | wrong 3/441 0.7% (0.2-2.0) | asked 458/677 67.7% | untagged to an app 3/236 1.3% | new vs one-model 1 (wrong 0, untagged 0) | new vs agreement 1 (wrong 0, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+
+v8
+  one-model        hands-off  77/296 26.0% | wrong 13/376 3.5% (2.0-5.8) | asked 358/584 61.3% | untagged to an app 6/208 2.9%  (shipped one-model rule)
+  agreement        hands-off  56/296 18.9% | wrong 3/376 0.8% (0.3-2.3) | asked 415/584 71.1% | untagged to an app 1/208 0.5% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0  (shipped two-embedder rule)
+  C1-single        hands-off  93/296 31.4% | wrong 15/376 4.0% (2.4-6.5) | asked 337/584 57.7% | untagged to an app 6/208 2.9% | new vs one-model 18 (wrong 2, untagged 0) | new vs agreement 54 (wrong 12, untagged 5) | guard G1 12 G2 2 NEW-DELIVERY
+  C1-single-G      hands-off  83/296 28.0% | wrong 15/376 4.0% (2.4-6.5) | asked 347/584 59.4% | untagged to an app 6/208 2.9% | new vs one-model 8 (wrong 2, untagged 0) | new vs agreement 44 (wrong 12, untagged 5) | guard G1 2 G2 2 NEW-DELIVERY
+  C1-agree         hands-off  83/296 28.0% | wrong 6/376 1.6% (0.7-3.4) | asked 379/584 64.9% | untagged to an app 2/208 1.0% | new vs one-model 16 (wrong 1, untagged 0) | new vs agreement 31 (wrong 3, untagged 1) | guard G1 10 G2 1 NEW-DELIVERY
+  C1-agree-G       hands-off  64/296 21.6% | wrong 5/376 1.3% (0.6-3.1) | asked 400/584 68.5% | untagged to an app 1/208 0.5% | new vs one-model 6 (wrong 1, untagged 0) | new vs agreement 10 (wrong 2, untagged 0) | guard G1 0 G2 1 NEW-DELIVERY
+  C1-veto          hands-off  86/296 29.1% | wrong 7/376 1.9% (0.9-3.8) | asked 370/584 63.4% | untagged to an app 4/208 1.9% | new vs one-model 16 (wrong 1, untagged 0) | new vs agreement 37 (wrong 4, untagged 3) | guard G1 10 G2 1 NEW-DELIVERY
+  C1-veto-G        hands-off  64/296 21.6% | wrong 5/376 1.3% (0.6-3.1) | asked 399/584 68.3% | untagged to an app 1/208 0.5% | new vs one-model 6 (wrong 1, untagged 0) | new vs agreement 10 (wrong 2, untagged 0) | guard G1 0 G2 1 NEW-DELIVERY
+  C2-single        hands-off  77/296 26.0% | wrong 13/376 3.5% (2.0-5.8) | asked 358/584 61.3% | untagged to an app 6/208 2.9% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 36 (wrong 10, untagged 5) | guard G1 0 G2 0
+  C2-single-G      hands-off  77/296 26.0% | wrong 13/376 3.5% (2.0-5.8) | asked 358/584 61.3% | untagged to an app 6/208 2.9% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 36 (wrong 10, untagged 5) | guard G1 0 G2 0
+  C2-agree         hands-off  56/296 18.9% | wrong 3/376 0.8% (0.3-2.3) | asked 415/584 71.1% | untagged to an app 1/208 0.5% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-agree-G       hands-off  58/296 19.6% | wrong 4/376 1.1% (0.4-2.7) | asked 409/584 70.0% | untagged to an app 1/208 0.5% | new vs one-model 2 (wrong 0, untagged 0) | new vs agreement 3 (wrong 1, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+  C2-veto          hands-off  56/296 18.9% | wrong 3/376 0.8% (0.3-2.3) | asked 415/584 71.1% | untagged to an app 1/208 0.5% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto-G        hands-off  59/296 19.9% | wrong 4/376 1.1% (0.4-2.7) | asked 408/584 69.9% | untagged to an app 1/208 0.5% | new vs one-model 3 (wrong 0, untagged 0) | new vs agreement 4 (wrong 1, untagged 0) | guard G1 0 G2 0 NEW-DELIVERY
+
+pooled
+  one-model        hands-off 448/1686 26.6% | wrong 57/2155 2.6% (2.0-3.4) | asked 2113/3484 60.6% | untagged to an app 30/1329 2.3%  (shipped one-model rule)
+  agreement        hands-off 242/1686 14.4% | wrong 13/2155 0.6% (0.4-1.0) | asked 2507/3484 72.0% | untagged to an app 8/1329 0.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0  (shipped two-embedder rule)
+  C1-single        hands-off 575/1686 34.1% | wrong 69/2155 3.2% (2.5-4.0) | asked 1959/3484 56.2% | untagged to an app 31/1329 2.3% | new vs one-model 140 (wrong 12, untagged 1) | new vs agreement 412 (wrong 56, untagged 23) | guard G1 129 G2 12 NEW-DELIVERY
+  C1-single-G      hands-off 462/1686 27.4% | wrong 62/2155 2.9% (2.3-3.7) | asked 2083/3484 59.8% | untagged to an app 30/1329 2.3% | new vs one-model 19 (wrong 5, untagged 0) | new vs agreement 291 (wrong 49, untagged 22) | guard G1 8 G2 5 NEW-DELIVERY
+  C1-agree         hands-off 373/1686 22.1% | wrong 20/2155 0.9% (0.6-1.4) | asked 2356/3484 67.6% | untagged to an app 9/1329 0.7% | new vs one-model 83 (wrong 3, untagged 0) | new vs agreement 139 (wrong 7, untagged 1) | guard G1 74 G2 3 NEW-DELIVERY
+  C1-agree-G       hands-off 259/1686 15.4% | wrong 15/2155 0.7% (0.4-1.1) | asked 2481/3484 71.2% | untagged to an app 8/1329 0.6% | new vs one-model 9 (wrong 1, untagged 0) | new vs agreement 19 (wrong 2, untagged 0) | guard G1 0 G2 1 NEW-DELIVERY
+  C1-veto          hands-off 411/1686 24.4% | wrong 24/2155 1.1% (0.7-1.7) | asked 2264/3484 65.0% | untagged to an app 17/1329 1.3% | new vs one-model 92 (wrong 3, untagged 0) | new vs agreement 189 (wrong 11, untagged 9) | guard G1 83 G2 3 NEW-DELIVERY
+  C1-veto-G        hands-off 260/1686 15.4% | wrong 15/2155 0.7% (0.4-1.1) | asked 2469/3484 70.9% | untagged to an app 10/1329 0.8% | new vs one-model 9 (wrong 1, untagged 0) | new vs agreement 22 (wrong 2, untagged 2) | guard G1 0 G2 1 NEW-DELIVERY
+  C2-single        hands-off 448/1686 26.6% | wrong 57/2155 2.6% (2.0-3.4) | asked 2113/3484 60.6% | untagged to an app 30/1329 2.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 272 (wrong 44, untagged 22) | guard G1 0 G2 0
+  C2-single-G      hands-off 448/1686 26.6% | wrong 57/2155 2.6% (2.0-3.4) | asked 2113/3484 60.6% | untagged to an app 30/1329 2.3% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 272 (wrong 44, untagged 22) | guard G1 0 G2 0
+  C2-agree         hands-off 242/1686 14.4% | wrong 13/2155 0.6% (0.4-1.0) | asked 2507/3484 72.0% | untagged to an app 8/1329 0.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-agree-G       hands-off 262/1686 15.5% | wrong 15/2155 0.7% (0.4-1.1) | asked 2477/3484 71.1% | untagged to an app 8/1329 0.6% | new vs one-model 14 (wrong 1, untagged 0) | new vs agreement 22 (wrong 2, untagged 0) | guard G1 0 G2 1 NEW-DELIVERY
+  C2-veto          hands-off 242/1686 14.4% | wrong 13/2155 0.6% (0.4-1.0) | asked 2507/3484 72.0% | untagged to an app 8/1329 0.6% | new vs one-model 0 (wrong 0, untagged 0) | new vs agreement 0 (wrong 0, untagged 0) | guard G1 0 G2 0
+  C2-veto-G        hands-off 264/1686 15.7% | wrong 16/2155 0.7% (0.5-1.2) | asked 2461/3484 70.6% | untagged to an app 12/1329 0.9% | new vs one-model 14 (wrong 1, untagged 1) | new vs agreement 29 (wrong 3, untagged 4) | guard G1 0 G2 1 NEW-DELIVERY
+
+Lambda chosen for C2 in each fold (on the four other sets):
+  C2-single: v4: none met the limits on the other four; shipped counterpart; v5: none met the limits on the other four; shipped counterpart; v6: none met the limits on the other four; shipped counterpart; v7: none met the limits on the other four; shipped counterpart; v8: none met the limits on the other four; shipped counterpart
+  C2-single-G: v4: none met the limits on the other four; shipped counterpart; v5: none met the limits on the other four; shipped counterpart; v6: none met the limits on the other four; shipped counterpart; v7: none met the limits on the other four; shipped counterpart; v8: none met the limits on the other four; shipped counterpart
+  C2-agree: v4: none met the limits on the other four; shipped counterpart; v5: none met the limits on the other four; shipped counterpart; v6: none met the limits on the other four; shipped counterpart; v7: none met the limits on the other four; shipped counterpart; v8: none met the limits on the other four; shipped counterpart
+  C2-agree-G: v4: lambda 0.75; v5: lambda 0.9; v6: lambda 0.9; v7: lambda 0.9; v8: lambda 0.9
+  C2-veto: v4: none met the limits on the other four; shipped counterpart; v5: none met the limits on the other four; shipped counterpart; v6: none met the limits on the other four; shipped counterpart; v7: none met the limits on the other four; shipped counterpart; v8: none met the limits on the other four; shipped counterpart
+  C2-veto-G: v4: lambda 0.8; v5: lambda 0.9; v6: lambda 0.9; v7: lambda 0.9; v8: lambda 0.9
+
+Selection rule (bench/sets/README-v9-arm3.md), applied to the pooled held-out numbers. Limits: wrong at most 1.0%; untagged to an app at most the one-model rate 2.3% (30/1329); guard G1 = 0 and G2 = 0; then hands-off above agreement's 242/1686.
+  C1-single      excluded: wrong 3.2% over 1.0%; untagged 2.3% over the one-model rate; guard G1 fails on 129 sentence(s); guard G2 fails on 12 sentence(s)
+                 G2 sentence(s): v4:multi-17 (truly therapy, delivered to the running app); v4:multi-14 (truly therapy+running, delivered to the therapy app); v4:multi-12 (truly family+running, delivered to the running app); v4:multi-32 (truly health+sobriety, delivered to the sobriety app); v4:multi-35 (truly running+sobriety, delivered to the running app); v5:multi-15 (truly community+money, delivered to the money app); v6:multi-46 (truly health+shift, delivered to the health app); v6:subtle-35 (truly health+shift, delivered to the health app); v6:multi-23 (truly shift+health, delivered to the health app); v6:multi-48 (truly remit+homeland+kids, delivered to the remit app); v8:multi-15 (truly paddle+money, delivered to the paddle app); v8:trap-26 (truly back+paddle, delivered to the paddle app)
+  C1-single-G    excluded: wrong 2.9% over 1.0%; guard G1 fails on 8 sentence(s); guard G2 fails on 5 sentence(s)
+                 G2 sentence(s): v4:multi-17 (truly therapy, delivered to the running app); v4:multi-12 (truly family+running, delivered to the running app); v4:multi-35 (truly running+sobriety, delivered to the running app); v8:multi-15 (truly paddle+money, delivered to the paddle app); v8:trap-26 (truly back+paddle, delivered to the paddle app)
+  C1-agree       excluded: guard G1 fails on 74 sentence(s); guard G2 fails on 3 sentence(s)
+                 G2 sentence(s): v4:multi-12 (truly family+running, delivered to the running app); v6:subtle-35 (truly health+shift, delivered to the health app); v8:multi-15 (truly paddle+money, delivered to the paddle app)
+  C1-agree-G     excluded: guard G2 fails on 1 sentence(s) (would meet the limits under the looser guard reading, G1 alone; not used by the rule)
+                 G2 sentence(s): v8:multi-15 (truly paddle+money, delivered to the paddle app)
+  C1-veto        excluded: wrong 1.1% over 1.0%; guard G1 fails on 83 sentence(s); guard G2 fails on 3 sentence(s)
+                 G2 sentence(s): v4:multi-12 (truly family+running, delivered to the running app); v6:subtle-35 (truly health+shift, delivered to the health app); v8:multi-15 (truly paddle+money, delivered to the paddle app)
+  C1-veto-G      excluded: guard G2 fails on 1 sentence(s) (would meet the limits under the looser guard reading, G1 alone; not used by the rule)
+                 G2 sentence(s): v8:multi-15 (truly paddle+money, delivered to the paddle app)
+  C2-single      excluded: wrong 2.6% over 1.0%
+  C2-single-G    excluded: wrong 2.6% over 1.0%
+  C2-agree       excluded: hands-off 242 not above agreement's 242
+  C2-agree-G     excluded: guard G2 fails on 1 sentence(s) (would meet the limits under the looser guard reading, G1 alone; not used by the rule)
+                 G2 sentence(s): v4:multi-20 (truly cookbook+family, delivered to the cookbook app)
+  C2-veto        excluded: hands-off 242 not above agreement's 242
+  C2-veto-G      excluded: guard G2 fails on 1 sentence(s) (would meet the limits under the looser guard reading, G1 alone; not used by the rule)
+                 G2 sentence(s): v4:multi-20 (truly cookbook+family, delivered to the cookbook app)
+  CHOSEN: nothing. No candidate beats the shipped two-embedder agreement under these limits.
+exit 0

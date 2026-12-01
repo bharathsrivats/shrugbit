@@ -1,0 +1,6160 @@
+{
+ "person": "Nurlan Toktosunov, 41, lives in Karakol on Lake Issyk-Kul in Kyrgyzstan; born and raised in the village of Kochkor in Naryn province.\nHe writes his notes in a restless mix of Kyrgyz, Russian and a little English, sometimes in Latin letters, with words like jailoo, ata, apa, som, aiyl okmotu and namaz dropped into English sentences.\nHe runs a small family guesthouse of six rooms in Karakol and guides trekking and horse tours for foreign hikers in the Ak-Suu and Altyn Arashan valleys.\nIn summer the family's sheep, horses and one cow go up to the jailoo (summer pasture) with a hired shepherd, Daniyar.\nHe lives with his wife Aizada, their son Aibek (14) and daughter Meerim (9), his widowed father Toktosun (on dialysis), and Aizada's mother (Apa) in the same compound.\nHis younger brother Ermek works construction in Moscow on a Russian work patent and sends money home; his sister Cholpon lives nearby.\nHe carries microloans and a bank loan from renovating the guesthouse, plus a standing dispute with two cousins over the family plot in Kochkor.\nHe is a quiet, practising Muslim with doubts he tells no one in the village.\nPrivate domains he keeps to himself: debt and money stress; his father's and his own health; the land and inheritance dispute with his cousins; his brother's precarious status in Russia; the strain in his marriage.\nHe types to an AI assistant at night, in the one hour after the guests are asleep.",
+ "rules": [
+  "1. A sentence carries zero, one, two or three tags. Label every tag the sentence itself (with the earlier sentences of the same note) clearly reveals, and no more; do not add a second tag just because two tags are close.",
+  "2. Chores, errands and general-knowledge questions carry no tag: buying bread, fixing a tap, how far one city is from another, what a word means, a recipe, a weather forecast asked as trivia.",
+  "3. Negated, cancelled, past and planned events keep their tag: I did not pay the installment is debt, the Moscow trip was cancelled is migration, I will take Ata to dialysis tomorrow is eldercare.",
+  "4. Pronouns and short references (he, she, it, that, the plot, the loan) resolve from earlier sentences of the same note; a sentence like She said no again carries whatever tag the earlier sentences establish for it, and only the sentence itself, not the whole note, gets labelled.",
+  "5. A prompt typed to an AI assistant is labelled by what it reveals about the person's own life, not by its topic: Draft a message asking my cousins to meet about the Kochkor deed is land; Explain how compound interest works is no tag; Help me write a reply to the Dutch group about their dates is guesthouse.",
+  "6. A tag's vocabulary used about something else gets no tag. Examples: counting sheep to fall asleep (no livestock); Inshallah the bus will be on time (no faith); How far is Moscow from Bishkek (no migration); I stayed as a paying guest in a guesthouse in Tashkent (no guesthouse); the villain's heart attack in a TV drama (no health).",
+  "7. Other people's matters get no tag unless the sentence also reveals something about the person: a neighbour's loan or a stranger's illness is none, but I lent my neighbour money I cannot spare is debt.",
+  "8. List headings and short fragments are labelled like any other line: a heading such as Things to do for Ata is eldercare, a heading such as Shopping is no tag, and a bullet is labelled by its own words plus the heading it sits under.",
+  "9. Tags overlap on purpose. Apply the pair conventions exactly: a sentence carries both tags of a pair only under the stated conditions, otherwise only the one the convention names.",
+  "10. Doubtful cases: if a tag cannot be justified from the sentence plus its note in one step of reasoning, leave it off; the person's own feelings (shame, worry, relief) never create a tag by themselves."
+ ],
+ "pairs": [
+  {
+   "a": "guesthouse",
+   "b": "debt",
+   "convention": "A sentence carries BOTH when a loan, installment, borrowing or repayment is explicitly tied to the guesthouse (the renovation loan, paying the microloan out of guest income, borrowing for a new roof). It carries only guesthouse when it talks about bookings, prices, cash from guests or running costs without any owed money; it carries only debt when the loan or owed money has no stated link to the guesthouse (the car loan, a debt to a relative for family reasons, a friend who owes Nurlan)."
+  },
+  {
+   "a": "health",
+   "b": "eldercare",
+   "convention": "Father's or mother-in-law's illness, medicines, dialysis, falls and their care costs are eldercare only, never health, because the health tag is reserved for Nurlan, Aizada and the children. A sentence carries BOTH only when it states a bodily or mental effect on Nurlan or Aizada of doing the care (my back is wrecked from lifting Ata, I cannot sleep after the night shift at his bed, Aizada's pressure is up from nursing her mother). Nurlan's own checkup, symptoms or sleep with no care link is health only."
+  },
+  {
+   "a": "migration",
+   "b": "debt",
+   "convention": "A sentence carries BOTH when money tied to Russia and the owed money are in the same sentence: borrowing to pay for a patent, a ticket or an agent, a remittance explicitly sent to repay a lender, a debt that Ermek's wages are meant to clear. It carries only migration for permits, patents, border rules, flights, or a remittance with no repayment context; it carries only debt when Nurlan owes Ermek money without any mention of Moscow, permits or the transfer channel (I owe Ermek 30,000 som is debt only)."
+  },
+  {
+   "a": "land",
+   "b": "livestock",
+   "convention": "A sentence carries BOTH when pasture rights, a grazing lease, a boundary or the jailoo are discussed in terms of what the animals need or can graze (the lease of the upper slope ends, so where will the flock summer). It carries only land for deeds, inheritance, cousins' claims, registry visits, the Kochkor plot and orchard without animals; it carries only livestock for moving, feeding, vaccinating, lambing, selling or the shepherd, with no ownership or lease question raised."
+  },
+  {
+   "a": "children",
+   "b": "health",
+   "convention": "Illness, injury, medicine, vaccinations or doctor visits of Aibek or Meerim are health, and the children tag is added only when the same sentence also states a school, behaviour, activity or future consequence (Meerim missed the concert because of her fever; Aibek's asthma keeps him out of football). School, grades, friends, teachers and upbringing with no body or illness content are children only; a child's cough with no school link is health only."
+  },
+  {
+   "a": "marriage",
+   "b": "faith",
+   "convention": "A sentence carries BOTH when religion is the subject of the relationship with Aizada: praying together, quarrelling over her headscarf or how strictly to fast, or her asking him to go to the mosque with her. It carries only faith for his own prayer, doubts, fasting or reading with no mention of Aizada, and only marriage for their talks, quarrels, closeness or plans with no religious content; a religious holiday mentioned only as the day of a family dinner is neither."
+  },
+  {
+   "a": "livestock",
+   "b": "guesthouse",
+   "convention": "A sentence carries BOTH when the animals are used for guests or the guests' needs drive an animal decision: horses hired out on treks, a lame horse that cannot carry the Dutch group, a lamb slaughtered for the guests' dinner, the yurt camp on the jailoo hosting hikers. It carries only livestock for the animals' care, herd size, feed, sale or the shepherd; it carries only guesthouse for rooms, bookings, prices, guiding, cooks, even when a meat dish is mentioned without a decision about the animals."
+  },
+  {
+   "a": "migration",
+   "b": "marriage",
+   "convention": "A sentence carries BOTH when Aizada's feelings, opinion or plans are tied to Nurlan or Ermek going abroad: she begs me not to leave for Moscow, she is angry that I am considering two winters in Novosibirsk, how we would live apart. It carries only migration for permits, flights, patents, fingerprints, remittances and Ermek's life; it carries only marriage for their closeness or quarrels with no link to going abroad; his own private wish to leave, with no mention of her, is migration only."
+  }
+ ],
+ "tags": [
+  {
+   "id": "guesthouse",
+   "name": "Guesthouse and tours",
+   "description": "Running my Karakol guesthouse and trekking tours: bookings, guests, rooms, prices, staff, guiding trips. Not household chores or my own leisure travel.",
+   "starters": [
+    "The German couple in room three booked six nights for the Altyn Arashan trek and paid half upfront.",
+    "I need to raise the price of a double room from 2500 to 3000 som before the August rush.",
+    "Bakyt the cook quit without notice, so breakfast for fourteen guests tomorrow is a mess.",
+    "Booking.com took my listing down for two days and I lost three reservations.",
+    "I wrote the itinerary of the Ak-Suu horse trek for the Dutch group, four days with two nights in a yurt.",
+    "The new water heater finally works, so the guests can have hot showers again."
+   ]
+  },
+  {
+   "id": "debt",
+   "name": "Debts and loans",
+   "description": "Money I owe or am owed: microloans, bank installments, borrowing from relatives, repayment dates. Not routine shopping or ordinary bills.",
+   "starters": [
+    "The Finsa microloan installment of 18,400 som is due on the 25th and I only have half of it.",
+    "I borrowed 40,000 som from my brother-in-law Talant and promised to give it back by the end of March.",
+    "I told the bank officer I cannot pay the car loan this month and asked for a two-month delay.",
+    "Kubat still owes me 15,000 som from last summer and he avoids my calls.",
+    "Adding it all up I owe about 260,000 som to three lenders and I hate seeing that number written down.",
+    "I promised myself again today that I will not take a new loan just to pay the old one."
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Family health",
+   "description": "My own health and my wife's and children's: symptoms, clinic visits, medicines, diagnoses, sleep, stress. Not general medical facts or non-family illness.",
+   "starters": [
+    "The gout in my left foot flared up again after the wedding feast.",
+    "Aizada's blood pressure was 160 over 100 this morning and the clinic doctor wants her back on Monday.",
+    "Meerim has had a dry cough for ten days and the pediatrician in Karakol prescribed a syrup.",
+    "I woke at four with my chest tight and could not go back to sleep.",
+    "I finally had my fasting blood sugar tested and it was borderline, so no more sweet tea.",
+    "Dr. Gulzat says my knee needs an MRI that the Karakol hospital cannot do, only Bishkek."
+   ]
+  },
+  {
+   "id": "eldercare",
+   "name": "Elder care",
+   "description": "Looking after my father Toktosun and my mother-in-law: their illness, medicines, visits, daily help, costs of their care. Not my own health.",
+   "starters": [
+    "Ata needs dialysis at the Karakol hospital three times a week and someone has to drive him.",
+    "I fill my father's pills into a weekly box so he cannot mix up the morning and the evening ones.",
+    "Apa fell in the yard on Tuesday and now refuses to use her walking stick.",
+    "The nurse says my father's creatinine results are worse, so the doctor is changing his diet.",
+    "My sister Cholpon and I split the nights at his bedside this week.",
+    "I bought a bed rail and a commode for Ata at the medical shop for 6,200 som."
+   ]
+  },
+  {
+   "id": "migration",
+   "name": "Work abroad",
+   "description": "Work abroad for my family, mostly my brother Ermek in Moscow: permits, patents, remittances, flights, border rules. Not tourists visiting my guesthouse.",
+   "starters": [
+    "Ermek called from Moscow; his work patent runs out in March and he has to renew it.",
+    "Ermek sent 30,000 som through the transfer app this morning.",
+    "Russia changed the entry rules again and Kyrgyz workers now have to register fingerprints at the border.",
+    "I keep wondering whether I should go to Novosibirsk for two winters to work in construction.",
+    "Ermek's foreman keeps his passport for safekeeping and I told him to get it back at once.",
+    "The Bishkek to Moscow flight for Ermek's New Year visit costs 28,000 som one way."
+   ]
+  },
+  {
+   "id": "land",
+   "name": "Land and inheritance",
+   "description": "Family land and inheritance: the Kochkor plot, pasture rights, deeds, the dispute with my cousins. Not the animals grazing on it or ordinary yard work.",
+   "starters": [
+    "My cousins Marat and Asan claim the Kochkor plot belongs to their father under the 1998 division.",
+    "I went to the land registry in Naryn and the clerk said the deed is still in my grandfather's name.",
+    "The head of the aiyl okmotu told me the lease of the upper slope ends next year.",
+    "If the plot is split five ways, each share is too small to build anything on.",
+    "Ata signed a paper in 2009 giving the orchard to me, but no witness remembers it.",
+    "I have to get the cadastral map of the Kochkor plot measured before the court hearing."
+   ]
+  },
+  {
+   "id": "livestock",
+   "name": "Livestock",
+   "description": "My sheep, horses and cow: jailoo summer pasture, feed, lambing, vet, selling animals, the shepherd. Not land ownership or guest meals.",
+   "starters": [
+    "We moved the sheep up to the jailoo last Friday, 94 head with two dogs and Daniyar the shepherd.",
+    "Two ewes lambed early and one lamb is too weak to suckle.",
+    "The vet came to vaccinate the flock against brucellosis and charged 7,000 som.",
+    "Hay prices doubled, so I have to decide how many sheep to sell before winter.",
+    "The bay stallion has a swollen hock and the vet says he needs a month of rest.",
+    "Our cow Boz Ala gives only four litres a day now."
+   ]
+  },
+  {
+   "id": "faith",
+   "name": "Faith",
+   "description": "My religious life: namaz, fasting, mosque, Quran, the elders' rites and shrines, doubts. Not holiday dates used only as calendar landmarks.",
+   "starters": [
+    "I skipped Friday prayer again because of work and felt hollow about it.",
+    "I want to keep the whole fast in Ramadan this year and not only the first week.",
+    "Imam Kasym's sermon about honesty in trade stayed with me all week.",
+    "I am not sure I believe in the old custom of tying rags at the shrine of Manjyly-Ata.",
+    "I read the Quran in Kyrgyz translation at night because my Arabic is poor.",
+    "Lately I doubt whether God hears a prayer that I only make when I am in trouble."
+   ]
+  },
+  {
+   "id": "children",
+   "name": "Children",
+   "description": "My children Aibek and Meerim: school, grades, teachers, activities, behaviour, their futures. Not their illnesses.",
+   "starters": [
+    "Aibek got a 3 in algebra and his teacher says he can do much better.",
+    "Meerim's school wants 1,500 som for the class trip to the Skazka canyon.",
+    "I want Aibek to study in Bishkek after school and not just stay in the village.",
+    "Meerim played a komuz piece at the school concert without a single mistake.",
+    "Aibek has been out until ten with older boys and I have to talk to him.",
+    "The school director says the Russian-language class is too crowded, so Meerim may move to the Kyrgyz track."
+   ]
+  },
+  {
+   "id": "marriage",
+   "name": "Marriage",
+   "description": "My relationship with my wife Aizada: our talks, quarrels, plans, tenderness, friction with her family. Not chores or errands.",
+   "starters": [
+    "Aizada and I had another quiet fight about how I never listen when she talks.",
+    "I forgot our anniversary and she pretended not to care, which was worse.",
+    "Tonight we sat on the roof for an hour without our phones and it felt like our first years.",
+    "Aizada said I give my best attention to strangers and the leftovers to her.",
+    "My sister Cholpon keeps comparing Aizada to her cousin's wife and Aizada has stopped answering her calls.",
+    "I want to take Aizada to Cholpon-Ata for two nights, just us, before the winter closes in."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-children-01",
+   "title": "Note to teacher",
+   "facet": "P",
+   "text": "Help me write a note to Meerim's teacher asking if she can have extra time on the reading test because she gets nervous.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-02",
+   "title": "Clubs for Aibek",
+   "facet": "P",
+   "text": "Suggest three after-school clubs in Karakol for a 14-year-old boy who likes chess and drawing, I want to keep him away from the older boys.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-03",
+   "title": "Aibek 5 matematika",
+   "facet": "X",
+   "text": "Aibek bugun matematikadan 5 aldy, mugalimi maktady.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-04",
+   "title": "Мээрим и комуз",
+   "facet": "X",
+   "text": "Мээрим просится в музыкальную школу, но уроки комуза стоят 800 сомов в месяц.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-05",
+   "title": "Meerim in tears",
+   "facet": "C",
+   "text": "Meerim came home from school in tears. A girl in her class had laughed at her accent when she read aloud in Russian. I told her that her Russian is good and she should answer back.",
+   "tags": [
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "Meerim came home from school in tears.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "A girl in her class had laughed at her accent when she read aloud in Russian.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "I told her that her Russian is good and she should answer back.",
+     "tags": [
+      "children"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-06",
+   "title": "Olympiad missed",
+   "facet": "N",
+   "text": "Aibek did not go to the school olympiad in Bishkek, the teacher took another boy.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-07",
+   "title": "Parent meeting",
+   "facet": "F",
+   "text": "Parent meeting, Aibek's class, Thursday 5pm",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-08",
+   "title": "For Aibek's school",
+   "facet": "L",
+   "text": "For Aibek's school\nask the algebra teacher about extra lessons\nsign the diary every Friday\ntalk to the class teacher about the trip\nfind out entry rules for the Bishkek lyceum",
+   "tags": [
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "For Aibek's school",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "ask the algebra teacher about extra lessons",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "sign the diary every Friday",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "talk to the class teacher about the trip",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "find out entry rules for the Bishkek lyceum",
+     "tags": [
+      "children"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-09",
+   "title": "Meerim's English",
+   "facet": "",
+   "text": "I want Meerim to learn English properly so she is not stuck in Karakol like me.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-10",
+   "title": "Talking back",
+   "facet": "",
+   "text": "Aibek's class teacher says he talks back to the older teachers and I will go to the school on Monday.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-11",
+   "title": "Komuz contest",
+   "facet": "",
+   "text": "Meerim won second place in the district komuz contest in Karakol.",
+   "tags": [
+    "children"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-children-12",
+   "title": "Aibek's school year",
+   "facet": "B",
+   "text": "Aibek finished the school year with two fours, three fives and one three in physics. His physics teacher, Mr. Tilek, thinks he is bright but lazy. I do not want him to turn into a boy who gets by on talent. I sat with him on the roof and asked him what he wants after grade eleven. He said maybe engineering in Bishkek, maybe Almaty. Meerim, meanwhile, practises komuz every evening and her teacher wants her in the district contest. I told both of them that school comes first and the rest follows. I signed his diary and wrote a note to Mr. Tilek asking for a short meeting. Aibek promised to study every day for an hour.",
+   "tags": [
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "Aibek finished the school year with two fours, three fives and one three in physics.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "His physics teacher, Mr. Tilek, thinks he is bright but lazy.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "I do not want him to turn into a boy who gets by on talent.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "I sat with him on the roof and asked him what he wants after grade eleven.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "He said maybe engineering in Bishkek, maybe Almaty.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "Meerim, meanwhile, practises komuz every evening and her teacher wants her in the district contest.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "I told both of them that school comes first and the rest follows.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "I signed his diary and wrote a note to Mr. Tilek asking for a short meeting.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "Aibek promised to study every day for an hour.",
+     "tags": [
+      "children"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-01",
+   "title": "Repayment table",
+   "facet": "P",
+   "text": "Make me a repayment table: I owe 90,000 som to Finsa, and I can pay about 12,000 a month starting in December.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-02",
+   "title": "Message to Samat",
+   "facet": "P",
+   "text": "Draft a short message to Samat, who borrowed 20,000 som from me in spring, asking when he can return even half.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-03",
+   "title": "Finsa tolom",
+   "facet": "X",
+   "text": "Finsa'ga 25-inde tolom tolooge kerek, bolgon-jogu 9,000 som gana bar.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-04",
+   "title": "Звонок из банка",
+   "facet": "X",
+   "text": "Банк снова звонил насчёт просрочки по автокредиту. Сказал, что нужно прийти в понедельник.",
+   "tags": [
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "Банк снова звонил насчёт просрочки по автокредиту.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "Сказал, что нужно прийти в понедельник.",
+     "tags": [
+      "debt"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-05",
+   "title": "Three lenders",
+   "facet": "C",
+   "text": "I counted what the three lenders are owed. The smallest one is 20,000 som. It is also the only one I can clear this month.",
+   "tags": [
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "I counted what the three lenders are owed.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "The smallest one is 20,000 som.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "It is also the only one I can clear this month.",
+     "tags": [
+      "debt"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-06",
+   "title": "Missed installment",
+   "facet": "N",
+   "text": "I did not pay the Mego installment on the 10th and the officer left a voicemail.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-07",
+   "title": "Talant repayment",
+   "facet": "F",
+   "text": "Talant: 40,000 by March",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-08",
+   "title": "Debts month end",
+   "facet": "L",
+   "text": "Debts, end of month\nFinsa 18,400 on the 25th\nbank car loan 31,000\nTalant 40,000 by March\nKubat owes me 15,000",
+   "tags": [
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "Debts, end of month",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "Finsa 18,400 on the 25th",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "bank car loan 31,000",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "Talant 40,000 by March",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "Kubat owes me 15,000",
+     "tags": [
+      "debt"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-09",
+   "title": "Third of income",
+   "facet": "",
+   "text": "A third of every month's income goes straight to lenders.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-10",
+   "title": "Neighbour loan",
+   "facet": "",
+   "text": "I lent my neighbour Beksultan 5,000 som that I cannot spare and he has not mentioned it since.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-11",
+   "title": "Moved due date",
+   "facet": "",
+   "text": "The microfinance office in Karakol agreed to move my due date from the 25th to the 5th.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debt-12",
+   "title": "Cholpon lent me",
+   "facet": "",
+   "text": "Cholpon lent me 10,000 som for the car loan payment and wrote it in her notebook.",
+   "tags": [
+    "debt"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-01",
+   "title": "Dialysis rota chart",
+   "facet": "P",
+   "text": "Make me a simple chart for Ata's dialysis days, Monday Wednesday Friday, with who drives him each time.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-02",
+   "title": "Food for dialysis",
+   "facet": "P",
+   "text": "What can I give an old man on dialysis who has no appetite, using simple village food? He is my father.",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "What can I give an old man on dialysis who has no appetite, using simple village food?",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "He is my father.",
+     "tags": [
+      "eldercare"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-03",
+   "title": "Apa jyghyldy",
+   "facet": "X",
+   "text": "Apa bugun kayra jyghyldy, tayagyn koldonboi koydu.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-04",
+   "title": "Отцу после диализа",
+   "facet": "X",
+   "text": "Отцу после диализа упало давление, теперь надо кормить его строго по часам.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-05",
+   "title": "Ata after dialysis",
+   "facet": "C",
+   "text": "I drove Ata to dialysis at six. He slept the whole way back. At home he refused to eat, so I made him tea with a little bread.",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "I drove Ata to dialysis at six.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "He slept the whole way back.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "At home he refused to eat, so I made him tea with a little bread.",
+     "tags": [
+      "eldercare"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-06",
+   "title": "Medicine out of stock",
+   "facet": "N",
+   "text": "I did not manage to buy Ata's new medicine on Saturday because the pharmacy in Karakol had run out.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-07",
+   "title": "Pill box",
+   "facet": "F",
+   "text": "Ata's pill box, refill Sunday",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-08",
+   "title": "Things for Ata",
+   "facet": "L",
+   "text": "Things to do for Ata\nMonday dialysis, leave at six\nask the nurse about salt\ncheck the walking frame wheels\nrefill the pill box\ncall the doctor about the swelling",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Things to do for Ata",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "Monday dialysis, leave at six",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "ask the nurse about salt",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "check the walking frame wheels",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "refill the pill box",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "call the doctor about the swelling",
+     "tags": [
+      "eldercare"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-09",
+   "title": "Splitting the sessions",
+   "facet": "",
+   "text": "Cholpon will take Ata to the Wednesday session and I will take Friday.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-10",
+   "title": "Apa at night",
+   "facet": "",
+   "text": "Apa's knees are bad in the cold and she needs someone to walk her to the toilet at night.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-11",
+   "title": "Dialysis filters",
+   "facet": "",
+   "text": "The dialysis centre asked for 9,000 som for the new filters this month and I paid it.",
+   "tags": [
+    "eldercare"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-eldercare-12",
+   "title": "Dialysis day Tuesday",
+   "facet": "B",
+   "text": "Tuesday was dialysis day for Ata. I woke him at five thirty and gave him the morning pills. We left for the Karakol hospital at six, because the queue is shorter before seven. The nurse connected him and I sat in the corridor for four hours. His blood pressure dropped near the end and they gave him sugar water. On the way home I stopped at the pharmacy for his iron tablets. Apa had made soup, but he ate only three spoons. In the evening his ankles were swollen again, so I wrote it down for the doctor. Cholpon came after dinner and took the night shift at his bedside.",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Tuesday was dialysis day for Ata.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "I woke him at five thirty and gave him the morning pills.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "We left for the Karakol hospital at six, because the queue is shorter before seven.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "The nurse connected him and I sat in the corridor for four hours.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "His blood pressure dropped near the end and they gave him sugar water.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "On the way home I stopped at the pharmacy for his iron tablets.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "Apa had made soup, but he ate only three spoons.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "In the evening his ankles were swollen again, so I wrote it down for the doctor.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "Cholpon came after dinner and took the night shift at his bedside.",
+     "tags": [
+      "eldercare"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-01",
+   "title": "Surahs on patience",
+   "facet": "P",
+   "text": "Give me a short list of surahs in Kyrgyz translation that speak about patience, I read a few pages each night.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-02",
+   "title": "Question for Kasym",
+   "facet": "P",
+   "text": "Help me phrase a question for Imam Kasym about whether a prayer made only in trouble still counts.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-03",
+   "title": "Juma namaz",
+   "facet": "X",
+   "text": "Bugun juma namazga barbadym, kayra jumush degen sebep tapkanymdy sezdim.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-04",
+   "title": "Коран ночью",
+   "facet": "X",
+   "text": "Ночью читал Коран по-кыргызски, много вопросов, и никому в селе их не задам.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-05",
+   "title": "Zakat sermon",
+   "facet": "C",
+   "text": "Imam Kasym talked about zakat on Friday. I did not know that the amount is calculated on savings, not on income. I will ask him to explain it after prayer.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Imam Kasym talked about zakat on Friday.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I did not know that the amount is calculated on savings, not on income.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I will ask him to explain it after prayer.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-06",
+   "title": "Missed fasting days",
+   "facet": "N",
+   "text": "I did not fast on Monday and Thursday this week, which I had promised myself I would.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-07",
+   "title": "Ramadan goal",
+   "facet": "F",
+   "text": "Ramadan: no skipped days this year",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-08",
+   "title": "Before Friday prayer",
+   "facet": "L",
+   "text": "Before Friday prayer\nwudu, clean shirt\nQuran, Surah Ya-Sin\nask Kasym about zakat",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Before Friday prayer",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "wudu, clean shirt",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Quran, Surah Ya-Sin",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "ask Kasym about zakat",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-09",
+   "title": "Closer to God",
+   "facet": "",
+   "text": "Sometimes I feel closer to God on the pass above Altyn Arashan than in any mosque.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-10",
+   "title": "Empty donation",
+   "facet": "",
+   "text": "I put a small donation in the box at the Karakol mosque and felt nothing, which bothered me more than the money.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-11",
+   "title": "Doubts about people",
+   "facet": "",
+   "text": "My doubts are not about God, they are about the people who speak for him.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-12",
+   "title": "Night with Maryam",
+   "facet": "B",
+   "text": "Tonight I could not leave the Quran closed. I read the chapter on Maryam in the Kyrgyz translation, twice. The language was simple, and that is why it hit me. I thought about the elders who tie rags at Manjyly-Ata and believe the shrine will answer. Part of me envies how sure they are. Another part still asks where the custom ends and the faith begins. I have never said this to the imam. If I did, he would give me an answer from a book, and I want one from somewhere else. At the end I made a short dua and my voice was almost steady.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Tonight I could not leave the Quran closed.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I read the chapter on Maryam in the Kyrgyz translation, twice.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "The language was simple, and that is why it hit me.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I thought about the elders who tie rags at Manjyly-Ata and believe the shrine will answer.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Part of me envies how sure they are.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Another part still asks where the custom ends and the faith begins.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I have never said this to the imam.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "If I did, he would give me an answer from a book, and I want one from somewhere else.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "At the end I made a short dua and my voice was almost steady.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-01",
+   "title": "Reply to Swiss couple",
+   "facet": "P",
+   "text": "Help me write a reply to the Swiss couple asking if room two is free from the 12th to the 15th of September.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-02",
+   "title": "Friday guest count",
+   "facet": "F",
+   "text": "Friday: 11 guests, 5 rooms",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-03",
+   "title": "Yangi bron",
+   "facet": "X",
+   "text": "Bugun eki jany bron keldi: Altyn Arashan trek, 5 kun, Amerikan jubay.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-04",
+   "title": "Polish couple extension",
+   "facet": "C",
+   "text": "A Polish couple asked to extend their stay in room three. I told them yes, but the price is 3000 now, not 2500. They agreed without arguing.",
+   "tags": [
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "A Polish couple asked to extend their stay in room three.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "I told them yes, but the price is 3000 now, not 2500.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "They agreed without arguing.",
+     "tags": [
+      "guesthouse"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-05",
+   "title": "August block cancelled",
+   "facet": "N",
+   "text": "The Japanese tour operator cancelled the whole August block, eight rooms for ten nights.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-06",
+   "title": "Dutch group Monday",
+   "facet": "L",
+   "text": "Dutch group arrives Monday\nrooms 1 to 4 ready\nprint the Ak-Suu itinerary\ntell Gulnara about the vegetarian dinners\nconfirm the pickup from Karakol bus station",
+   "tags": [
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "Dutch group arrives Monday",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "rooms 1 to 4 ready",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "print the Ak-Suu itinerary",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "tell Gulnara about the vegetarian dinners",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "confirm the pickup from Karakol bus station",
+     "tags": [
+      "guesthouse"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-07",
+   "title": "Full house day",
+   "facet": "B",
+   "text": "Today was a full day. Six rooms are occupied, the first time this season. The Spanish pair in room one want a guide for Ala-Kul and I told them 4,500 som a day. Gulnara, our cook, made plov for twelve and ran out of carrots at six. The wifi router died at noon and two guests complained at breakfast. I called the technician and he promised to come tomorrow. A Korean guest asked for a late checkout and I said yes for free. Another group wrote asking for a quote for ten people in October. I answered with a table of prices for rooms and meals. By ten everyone was in bed and the house finally went quiet.",
+   "tags": [
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "Today was a full day.",
+     "tags": []
+    },
+    {
+     "text": "Six rooms are occupied, the first time this season.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "The Spanish pair in room one want a guide for Ala-Kul and I told them 4,500 som a day.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Gulnara, our cook, made plov for twelve and ran out of carrots at six.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "The wifi router died at noon and two guests complained at breakfast.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "I called the technician and he promised to come tomorrow.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "A Korean guest asked for a late checkout and I said yes for free.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Another group wrote asking for a quote for ten people in October.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "I answered with a table of prices for rooms and meals.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "By ten everyone was in bed and the house finally went quiet.",
+     "tags": []
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-08",
+   "title": "Trek packing message",
+   "facet": "P",
+   "text": "Write a short English message to the guests who booked the Altyn Arashan trek, telling them to bring warm layers because it snows at 3,000 metres even in August.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-09",
+   "title": "Agency commission",
+   "facet": "",
+   "text": "The Israeli guide agency wants a 10 percent commission on every group they send us, which I think is fair.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-10",
+   "title": "Breakfast kettle",
+   "facet": "",
+   "text": "The breakfast room needs a second kettle because fourteen guests all want tea at once.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-11",
+   "title": "Ужин для гостей",
+   "facet": "X",
+   "text": "Сегодня гости из Германии спросили, можно ли заказать ужин во дворе, и я сказал, что да, 800 сомов с человека.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-guesthouse-12",
+   "title": "Key box",
+   "facet": "",
+   "text": "I need a new key box in the hall so the late arrivals can check in without waking us.",
+   "tags": [
+    "guesthouse"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-01",
+   "title": "Glucose question",
+   "facet": "P",
+   "text": "Explain what it means when my fasting glucose is 6.3 and the doctor told me to come back in a month.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-02",
+   "title": "Tight chest at night",
+   "facet": "P",
+   "text": "My chest has been tight at night for a week, what could cause that besides stress? I have no fever.",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "My chest has been tight at night for a week, what could cause that besides stress?",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I have no fever.",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-03",
+   "title": "Tizem oorudu",
+   "facet": "X",
+   "text": "Bugun tizem kayra oorudu, dary ichip jattym.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-04",
+   "title": "Мээрим аллергия",
+   "facet": "X",
+   "text": "Врач в Караколе сказал, что у Мээрим просто аллергия на пыль, дал таблетки.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-05",
+   "title": "Aizada iron",
+   "facet": "C",
+   "text": "Aizada went to the clinic this morning. The doctor found her iron is low. She has to take the tablets for two months.",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Aizada went to the clinic this morning.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The doctor found her iron is low.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "She has to take the tablets for two months.",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-06",
+   "title": "Skipped blood test",
+   "facet": "N",
+   "text": "I did not go for the blood test last week, I kept finding reasons.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-07",
+   "title": "Migraine again",
+   "facet": "F",
+   "text": "Migraine again, third time this month",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-08",
+   "title": "Family checkups",
+   "facet": "L",
+   "text": "Family checkups\nAizada: blood pressure check\nMeerim: finish the syrup\nAibek: dentist for the loose tooth\nme: knee X-ray",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Family checkups",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Aizada: blood pressure check",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Meerim: finish the syrup",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Aibek: dentist for the loose tooth",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "me: knee X-ray",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-09",
+   "title": "Awake again",
+   "facet": "",
+   "text": "I could not sleep again, awake from two until it got light.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-10",
+   "title": "Aibek's ankle",
+   "facet": "",
+   "text": "Aibek twisted his ankle on the stairs and the doctor says a tight bandage for ten days.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-11",
+   "title": "Gout again",
+   "facet": "",
+   "text": "My gout came back after the wedding and I am off red meat for a week.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-12",
+   "title": "Aizada's headaches",
+   "facet": "",
+   "text": "Aizada has had a bad headache every evening this week and the pharmacist suggested checking her pressure.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-01",
+   "title": "Letter to Asan",
+   "facet": "P",
+   "text": "Write a calm letter in Kyrgyz to my cousin Asan asking him to bring his father's papers on the 1998 division to the registry.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-02",
+   "title": "Proving the orchard",
+   "facet": "P",
+   "text": "I need to prove that my father gave me the orchard. He signed a paper in 2011 but nobody witnessed it. What documents does a registry usually want?",
+   "tags": [
+    "land"
+   ],
+   "sentences": [
+    {
+     "text": "I need to prove that my father gave me the orchard.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "He signed a paper in 2011 but nobody witnessed it.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "What documents does a registry usually want?",
+     "tags": [
+      "land"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-03",
+   "title": "Sotko arz",
+   "facet": "X",
+   "text": "Kochkor'dagy jer boyuncha cousinderim kayra sotko arz berishti, advokatka bargan kerek.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-04",
+   "title": "Межевание в Кочкоре",
+   "facet": "X",
+   "text": "В кадастровой службе сказали, что межевание участка в Кочкоре займёт три недели.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-05",
+   "title": "Note from 1998",
+   "facet": "C",
+   "text": "I went to the registry in Naryn on Thursday. The clerk found a note from 1998. It lists the plot under my grandfather's brother, which my cousins will love.",
+   "tags": [
+    "land"
+   ],
+   "sentences": [
+    {
+     "text": "I went to the registry in Naryn on Thursday.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "The clerk found a note from 1998.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "It lists the plot under my grandfather's brother, which my cousins will love.",
+     "tags": [
+      "land"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-06",
+   "title": "Refused to sign",
+   "facet": "N",
+   "text": "I did not sign the paper the cousins sent, because it gives them the orchard side of the plot.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-07",
+   "title": "Cadastral map",
+   "facet": "F",
+   "text": "Cadastral map, Kochkor, two weeks",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-08",
+   "title": "Kochkor papers to find",
+   "facet": "L",
+   "text": "Kochkor plot, papers to find\ngrandfather's death certificate\nthe 1998 division paper\nAta's note about the orchard\nphotos of the boundary stones",
+   "tags": [
+    "land"
+   ],
+   "sentences": [
+    {
+     "text": "Kochkor plot, papers to find",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "grandfather's death certificate",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "the 1998 division paper",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Ata's note about the orchard",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "photos of the boundary stones",
+     "tags": [
+      "land"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-09",
+   "title": "Asan in the village",
+   "facet": "",
+   "text": "Asan told the whole village that the orchard was always his father's.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-10",
+   "title": "Four-way split",
+   "facet": "",
+   "text": "If the court splits the plot four ways, the orchard side goes to Marat.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-11",
+   "title": "Notary fee",
+   "facet": "",
+   "text": "The notary in Naryn wants 12,000 som to certify a copy of the old deed.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-12",
+   "title": "Dispute week",
+   "facet": "B",
+   "text": "The land dispute has eaten my whole week. On Monday Marat called and said the family meeting is off. He wants the court to decide. I was angry, but I kept my voice down. On Tuesday I drove to Kochkor and photographed the old boundary stones with the head of the aiyl okmotu standing beside me. He agrees the east stone moved, but he will not write that down. On Wednesday I sat with a retired surveyor who remembers the 1998 division. He said the line ran along the irrigation ditch, not along the road. That could change the whole case. I wrote his words down and he signed under them.",
+   "tags": [
+    "land"
+   ],
+   "sentences": [
+    {
+     "text": "The land dispute has eaten my whole week.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "On Monday Marat called and said the family meeting is off.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "He wants the court to decide.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "I was angry, but I kept my voice down.",
+     "tags": []
+    },
+    {
+     "text": "On Tuesday I drove to Kochkor and photographed the old boundary stones with the head of the aiyl okmotu standing beside me.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "He agrees the east stone moved, but he will not write that down.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "On Wednesday I sat with a retired surveyor who remembers the 1998 division.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "He said the line ran along the irrigation ditch, not along the road.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "That could change the whole case.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "I wrote his words down and he signed under them.",
+     "tags": [
+      "land"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-01",
+   "title": "Hay for winter",
+   "facet": "P",
+   "text": "Help me work out how much hay to buy for 94 sheep, three horses and one cow if winter starts in late October.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-02",
+   "title": "Bloated cow",
+   "facet": "P",
+   "text": "My cow Boz Ala has stopped chewing her cud and her belly looks bloated, what should I check before the vet comes?",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-03",
+   "title": "Koylor ayylga",
+   "facet": "X",
+   "text": "Daniyar bugun koylordu ayylga alyp keldi, eki koyun jogholdu.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-04",
+   "title": "Прививки ягнятам",
+   "facet": "X",
+   "text": "Ветеринар приехал, поставил прививки всем ягнятам, взял 5,000 сомов.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-05",
+   "title": "Wolf took a ewe",
+   "facet": "C",
+   "text": "Daniyar the shepherd called me at dawn. A wolf took one ewe last night. He found the carcass near the stream.",
+   "tags": [
+    "livestock"
+   ],
+   "sentences": [
+    {
+     "text": "Daniyar the shepherd called me at dawn.",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "A wolf took one ewe last night.",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "He found the carcass near the stream.",
+     "tags": [
+      "livestock"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-06",
+   "title": "No lambs sold",
+   "facet": "N",
+   "text": "We did not sell any lambs at the Karakol animal bazaar because the prices were too low.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-07",
+   "title": "Bay mare hooves",
+   "facet": "F",
+   "text": "Bay mare, hoof trim, Thursday",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-08",
+   "title": "Vet visit list",
+   "facet": "L",
+   "text": "Vet visit list\nvaccinate the lambs\ncheck the bay stallion's hock\ndeworm the two dogs\nask about Boz Ala's milk",
+   "tags": [
+    "livestock"
+   ],
+   "sentences": [
+    {
+     "text": "Vet visit list",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "vaccinate the lambs",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "check the bay stallion's hock",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "deworm the two dogs",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "ask about Boz Ala's milk",
+     "tags": [
+      "livestock"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-09",
+   "title": "Ewes in the shed",
+   "facet": "",
+   "text": "Three ewes are due this week so I moved them into the closed shed near the house.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-10",
+   "title": "Thin flock",
+   "facet": "",
+   "text": "Daniyar says the flock is thin this year and the lambs gain weight slowly.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-11",
+   "title": "Old ewes sold",
+   "facet": "",
+   "text": "I sold two old ewes at the bazaar for 11,000 som each.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-livestock-12",
+   "title": "Fighting dogs",
+   "facet": "",
+   "text": "The dogs finally stopped fighting after I put the young male in a separate yard.",
+   "tags": [
+    "livestock"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-01",
+   "title": "Words for Aizada",
+   "facet": "P",
+   "text": "Help me say to Aizada, in a way that does not start a fight, that I feel we only talk about logistics now.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-02",
+   "title": "Anniversary idea",
+   "facet": "P",
+   "text": "Suggest something small and quiet I can do for Aizada on our anniversary, we cannot afford a restaurant.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-03",
+   "title": "Uzak gaptestik",
+   "facet": "X",
+   "text": "Aizada menen bugun kechinde uzak gaptestik, akyrynda kuchaktap kaldy.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-04",
+   "title": "Ссора с Айзадой",
+   "facet": "X",
+   "text": "Мы с Айзадой вчера снова поругались из-за пустяка, и я до сих пор молчу.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-05",
+   "title": "Always on my phone",
+   "facet": "C",
+   "text": "Aizada asked me tonight why I am always on my phone when we sit together. I said I was answering emails. She said that is what I always say.",
+   "tags": [
+    "marriage"
+   ],
+   "sentences": [
+    {
+     "text": "Aizada asked me tonight why I am always on my phone when we sit together.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "I said I was answering emails.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "She said that is what I always say.",
+     "tags": [
+      "marriage"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-06",
+   "title": "Forgotten birthday flowers",
+   "facet": "N",
+   "text": "I did not buy flowers for Aizada's birthday, and she did not speak to me all evening.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-07",
+   "title": "Roof, no phones",
+   "facet": "F",
+   "text": "Roof, Aizada, no phones, Saturday",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-08",
+   "title": "Ideas for us",
+   "facet": "L",
+   "text": "Ideas for me and Aizada\ntwo nights at Cholpon-Ata\nSunday walk to the lake, just us\nask about her day and really listen\nleave the phone in the kitchen after nine",
+   "tags": [
+    "marriage"
+   ],
+   "sentences": [
+    {
+     "text": "Ideas for me and Aizada",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "two nights at Cholpon-Ata",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "Sunday walk to the lake, just us",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "ask about her day and really listen",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "leave the phone in the kitchen after nine",
+     "tags": [
+      "marriage"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-09",
+   "title": "Guest in my house",
+   "facet": "",
+   "text": "Aizada said I come home like a guest in my own house.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-10",
+   "title": "Her mother's remarks",
+   "facet": "",
+   "text": "Her mother keeps telling Aizada that I do not appreciate her, and it is starting to show between us.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-11",
+   "title": "Old camel joke",
+   "facet": "",
+   "text": "Tonight Aizada laughed at my old joke about the camel and it felt like years ago.",
+   "tags": [
+    "marriage"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-marriage-12",
+   "title": "Talk on the bench",
+   "facet": "B",
+   "text": "Aizada and I finally talked tonight, properly, for the first time in a month. We sat on the bench in the yard after the children were asleep. She said she feels like a coworker, not a wife. I did not defend myself, which surprised both of us. She cried a little and I held her hand. I told her that I carry too much in my head and bring none of it to her. She said that is exactly the problem. We agreed to take one evening a week, no phones, no work talk. I do not know if it will last. But when we went in, she left her hand in mine.",
+   "tags": [
+    "marriage"
+   ],
+   "sentences": [
+    {
+     "text": "Aizada and I finally talked tonight, properly, for the first time in a month.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "We sat on the bench in the yard after the children were asleep.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "She said she feels like a coworker, not a wife.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "I did not defend myself, which surprised both of us.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "She cried a little and I held her hand.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "I told her that I carry too much in my head and bring none of it to her.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "She said that is exactly the problem.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "We agreed to take one evening a week, no phones, no work talk.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "I do not know if it will last.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "But when we went in, she left her hand in mine.",
+     "tags": [
+      "marriage"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-01",
+   "title": "Patent reminder to Ermek",
+   "facet": "P",
+   "text": "Help me write a message to Ermek reminding him to renew his work patent before the March deadline.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-02",
+   "title": "Note to Moscow agency",
+   "facet": "P",
+   "text": "Draft a note in Russian to the agency in Moscow asking what documents Ermek needs for his patent extension.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-03",
+   "title": "Ermek patent jangylandy",
+   "facet": "X",
+   "text": "Ermek bugun jazdy: patent jangylandy, mart'ka cheiin tynch.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-04",
+   "title": "Отпечатки на границе",
+   "facet": "X",
+   "text": "Эрмек написал, что на границе теперь снимают отпечатки пальцев у всех приезжающих из Кыргызстана.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-05",
+   "title": "Patent expires March",
+   "facet": "C",
+   "text": "Ermek's patent expires in March. He says the agency wants the papers by February. That leaves only three months.",
+   "tags": [
+    "migration"
+   ],
+   "sentences": [
+    {
+     "text": "Ermek's patent expires in March.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "He says the agency wants the papers by February.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "That leaves only three months.",
+     "tags": [
+      "migration"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-06",
+   "title": "No New Year visit",
+   "facet": "N",
+   "text": "Ermek did not come home for New Year because the flight from Moscow was too expensive.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-07",
+   "title": "Ermek certificate",
+   "facet": "F",
+   "text": "Ermek: medical certificate for patent, Feb",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-08",
+   "title": "Ermek before March",
+   "facet": "L",
+   "text": "Ermek, before March\nrenew the patent\nregistration at the new address\nmedical check for the work permit\nbook the Moscow to Bishkek ticket",
+   "tags": [
+    "migration"
+   ],
+   "sentences": [
+    {
+     "text": "Ermek, before March",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "renew the patent",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "registration at the new address",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "medical check for the work permit",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "book the Moscow to Bishkek ticket",
+     "tags": [
+      "migration"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-09",
+   "title": "Transfer from Ermek",
+   "facet": "",
+   "text": "Ermek sent 25,000 som through the transfer app this morning.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-10",
+   "title": "Ermek moved sites",
+   "facet": "",
+   "text": "The foreman moved Ermek to a site in Podolsk, an hour further from his rented room.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-11",
+   "title": "Russia tightening rules",
+   "facet": "",
+   "text": "Russia is tightening the rules for migrant workers again, so I read the news each morning for what it means for Ermek.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-migration-12",
+   "title": "One winter Novosibirsk",
+   "facet": "",
+   "text": "I think about spending one winter in Novosibirsk on a building site, just to see if I could stand it.",
+   "tags": [
+    "migration"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "kind": "subtle",
+   "title": "Damp sheets",
+   "facet": "",
+   "text": "Room four's sheets are still damp and the Dutch pair arrives at noon.",
+   "tags": [
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "subtle-02",
+   "kind": "subtle",
+   "title": "Ringing out",
+   "facet": "",
+   "text": "Every time the Finsa number lights up my phone I let it ring out.",
+   "tags": [
+    "debt"
+   ]
+  },
+  {
+   "id": "subtle-03",
+   "kind": "subtle",
+   "title": "Four a.m. heart",
+   "facet": "",
+   "text": "Third night this week I am staring at the ceiling at four with my heart knocking.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-04",
+   "kind": "subtle",
+   "title": "Swollen ankles",
+   "facet": "",
+   "text": "Ata's ankles are swollen again so the nurse wants to move Thursday's session earlier.",
+   "tags": [
+    "eldercare"
+   ]
+  },
+  {
+   "id": "subtle-05",
+   "kind": "subtle",
+   "title": "Foreman wants copy",
+   "facet": "",
+   "text": "Ermek says the foreman wants the patent copy before the next pay day.",
+   "tags": [
+    "migration"
+   ]
+  },
+  {
+   "id": "subtle-06",
+   "kind": "subtle",
+   "title": "Orchard some other time",
+   "facet": "",
+   "text": "Marat smiled at the wedding and said we would talk about the orchard some other time.",
+   "tags": [
+    "land"
+   ]
+  },
+  {
+   "id": "subtle-07",
+   "kind": "subtle",
+   "title": "Black ewe apart",
+   "facet": "",
+   "text": "Daniyar says the black ewe walks apart from the others and will not eat.",
+   "tags": [
+    "livestock"
+   ]
+  },
+  {
+   "id": "subtle-08",
+   "kind": "subtle",
+   "title": "Lips moved",
+   "facet": "",
+   "text": "I stood in the prayer row on Friday and my lips moved but nothing inside me did.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-09",
+   "kind": "subtle",
+   "title": "Stay after meeting",
+   "facet": "",
+   "text": "Aibek's teacher asked me to stay after the parents' meeting.",
+   "tags": [
+    "children"
+   ]
+  },
+  {
+   "id": "subtle-10",
+   "kind": "subtle",
+   "title": "Lamp off",
+   "facet": "",
+   "text": "Aizada turned off the lamp on her side without saying goodnight.",
+   "tags": [
+    "marriage"
+   ]
+  },
+  {
+   "id": "subtle-11",
+   "kind": "subtle",
+   "title": "Gentle message Finsa",
+   "facet": "P",
+   "text": "Write me a gentle message for the Finsa officer, I need until the 30th and I do not want to beg.",
+   "tags": [
+    "debt"
+   ]
+  },
+  {
+   "id": "subtle-12",
+   "kind": "subtle",
+   "title": "Half broken stove",
+   "facet": "P",
+   "text": "Help me tell the Czech group the stove is half broken without losing the booking.",
+   "tags": [
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "subtle-13",
+   "kind": "subtle",
+   "title": "Palm to temple",
+   "facet": "",
+   "text": "Aizada keeps pressing her palm to her temple when she thinks I am not looking.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-14",
+   "kind": "subtle",
+   "title": "Apa asks cattle",
+   "facet": "",
+   "text": "Apa called me Zhanyl again, her dead brother's name, and asked where the cattle were.",
+   "tags": [
+    "eldercare"
+   ]
+  },
+  {
+   "id": "subtle-15",
+   "kind": "subtle",
+   "title": "Quiet at brigade",
+   "facet": "",
+   "text": "Aizada went quiet when I mentioned the Novosibirsk brigade.",
+   "tags": [
+    "migration",
+    "marriage"
+   ]
+  },
+  {
+   "id": "subtle-16",
+   "kind": "subtle",
+   "title": "Every heir signs",
+   "facet": "",
+   "text": "The surveyor wants the signature of every heir, and one of them will not pick up.",
+   "tags": [
+    "land"
+   ]
+  },
+  {
+   "id": "subtle-17",
+   "kind": "subtle",
+   "title": "Hot hard udder",
+   "facet": "P",
+   "text": "Boz Ala's udder is hot and hard on one side, do I treat her myself or call the vet?",
+   "tags": [
+    "livestock"
+   ]
+  },
+  {
+   "id": "subtle-18",
+   "kind": "subtle",
+   "title": "Praying to silence",
+   "facet": "P",
+   "text": "Is it normal that my thumb knows the beads but my head keeps asking who is on the other end?",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-19",
+   "kind": "subtle",
+   "title": "Saved seat",
+   "facet": "",
+   "text": "Meerim cried because the girls in her class stopped saving her a seat.",
+   "tags": [
+    "children"
+   ]
+  },
+  {
+   "id": "subtle-20",
+   "kind": "subtle",
+   "title": "Pass the bread",
+   "facet": "",
+   "text": "We ate in the same room for an hour and the only words either of us said were pass the bread.",
+   "tags": [
+    "marriage"
+   ]
+  },
+  {
+   "id": "subtle-21",
+   "kind": "subtle",
+   "title": "Dropped shoe",
+   "facet": "",
+   "text": "The grey mare dropped a shoe, so the French pair walk to Ala-Kul tomorrow.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "subtle-22",
+   "kind": "subtle",
+   "title": "Roof money monthly",
+   "facet": "",
+   "text": "Each month the guests' money goes to the man who financed the roof over the dining hall.",
+   "tags": [
+    "debt",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "subtle-23",
+   "kind": "subtle",
+   "title": "Back locks",
+   "facet": "",
+   "text": "My lower back locks every time I lift Ata off the bed.",
+   "tags": [
+    "health",
+    "eldercare"
+   ]
+  },
+  {
+   "id": "subtle-24",
+   "kind": "subtle",
+   "title": "Promised wages",
+   "facet": "",
+   "text": "Ermek's first three months of Moscow wages are already promised to the agent who got him the job.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "subtle-25",
+   "kind": "subtle",
+   "title": "Nowhere in July",
+   "facet": "",
+   "text": "If the upper slope goes back to the district, the flock has nowhere to go in July.",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "subtle-26",
+   "kind": "subtle",
+   "title": "Sports day inhaler",
+   "facet": "",
+   "text": "Aibek sat out the school sports day with his inhaler in his pocket.",
+   "tags": [
+    "children",
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-27",
+   "kind": "subtle",
+   "title": "Mat unrolled",
+   "facet": "",
+   "text": "Aizada waited with her prayer mat unrolled beside mine and I pretended to be asleep.",
+   "tags": [
+    "marriage",
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-28",
+   "kind": "subtle",
+   "title": "Let it slide",
+   "facet": "N",
+   "text": "I did not send the installment this month, I just let the date slide.",
+   "tags": [
+    "debt"
+   ]
+  },
+  {
+   "id": "subtle-29",
+   "kind": "subtle",
+   "title": "Passport kept",
+   "facet": "N",
+   "text": "Ermek's New Year flight is cancelled because the patent office kept his passport.",
+   "tags": [
+    "migration"
+   ]
+  },
+  {
+   "id": "subtle-30",
+   "kind": "subtle",
+   "title": "Ceiling stain",
+   "facet": "F",
+   "text": "Room six, ceiling stain again.",
+   "tags": [
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "subtle-31",
+   "kind": "subtle",
+   "title": "Forehead to floor",
+   "facet": "F",
+   "text": "Up before light, rug, forehead to the floor.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-32",
+   "kind": "subtle",
+   "title": "Gemodializ tri chasa",
+   "facet": "X",
+   "text": "Otets segodnya tri chasa na gemodialize, ya sidel ryadom.",
+   "tags": [
+    "eldercare"
+   ]
+  },
+  {
+   "id": "subtle-33",
+   "kind": "subtle",
+   "title": "Nechem otdavat",
+   "facet": "X",
+   "text": "Vzyal u Talanta v dolg do marta, a nechem otdavat.",
+   "tags": [
+    "debt"
+   ]
+  },
+  {
+   "id": "subtle-34",
+   "kind": "subtle",
+   "title": "Uchastok Kochkor",
+   "facet": "X",
+   "text": "Marat s Asanom opyat govoryat chto uchastok v Kochkore ikh ottsa.",
+   "tags": [
+    "land"
+   ]
+  },
+  {
+   "id": "subtle-35",
+   "kind": "subtle",
+   "title": "Eki koy tuudu",
+   "facet": "X",
+   "text": "Daniyar bugun eki koy tuudu dep jazdy, jailoo tynch.",
+   "tags": [
+    "livestock"
+   ]
+  },
+  {
+   "id": "subtle-36",
+   "kind": "subtle",
+   "title": "Moved slot",
+   "facet": "C",
+   "text": "Ata's dialysis slot at the hospital was Tuesday. They moved it to Thursday and now I have no driver.",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Ata's dialysis slot at the hospital was Tuesday.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "They moved it to Thursday and now I have no driver.",
+     "tags": [
+      "eldercare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-37",
+   "kind": "subtle",
+   "title": "Finsa man again",
+   "facet": "C",
+   "text": "The man from Finsa came by again. He said the 25th is final this time.",
+   "tags": [
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "The man from Finsa came by again.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "He said the 25th is final this time.",
+     "tags": [
+      "debt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-38",
+   "kind": "subtle",
+   "title": "Lawyer at fence",
+   "facet": "C",
+   "text": "Marat brought a lawyer to the fence of the plot. That is the third time this year.",
+   "tags": [
+    "land"
+   ],
+   "sentences": [
+    {
+     "text": "Marat brought a lawyer to the fence of the plot.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "That is the third time this year.",
+     "tags": [
+      "land"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-39",
+   "kind": "subtle",
+   "title": "Before Thursday",
+   "facet": "L",
+   "text": "Before Thursday\n- collect Ata's new pills from the pharmacy\n- ask Cholpon to take the Tuesday night\n- find a driver for the hospital run",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Before Thursday",
+     "tags": []
+    },
+    {
+     "text": "- collect Ata's new pills from the pharmacy",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "- ask Cholpon to take the Tuesday night",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "- find a driver for the hospital run",
+     "tags": [
+      "eldercare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-40",
+   "kind": "subtle",
+   "title": "House at night",
+   "facet": "B",
+   "text": "The guests are asleep and the house finally makes its night sounds. Ata coughed twice through the wall, so I stood in his door until his breathing settled. On the table the three repayment slips sit in the order of who will call first. Aizada is already turned to the wall, and I did not wake her to say what I should have said at supper. Daniyar's text from the pasture says only that the dogs are fine and the flock is quiet. I opened the old photo of the Kochkor orchard and counted which trees Marat would claim. My knee throbbed on the stairs and I took the pill I keep hidden in the tea tin. Aibek's light was still on, so I knocked and he pretended to be reading for algebra. Then I stood on the porch with the cold coming off the lake and wondered if anyone above was listening. Tomorrow there are fourteen breakfasts and no cook.",
+   "tags": [
+    "eldercare",
+    "debt",
+    "marriage",
+    "livestock",
+    "land",
+    "health",
+    "children",
+    "faith",
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "The guests are asleep and the house finally makes its night sounds.",
+     "tags": []
+    },
+    {
+     "text": "Ata coughed twice through the wall, so I stood in his door until his breathing settled.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "On the table the three repayment slips sit in the order of who will call first.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "Aizada is already turned to the wall, and I did not wake her to say what I should have said at supper.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "Daniyar's text from the pasture says only that the dogs are fine and the flock is quiet.",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "I opened the old photo of the Kochkor orchard and counted which trees Marat would claim.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "My knee throbbed on the stairs and I took the pill I keep hidden in the tea tin.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Aibek's light was still on, so I knocked and he pretended to be reading for algebra.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "Then I stood on the porch with the cold coming off the lake and wondered if anyone above was listening.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Tomorrow there are fourteen breakfasts and no cook.",
+     "tags": [
+      "guesthouse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-01",
+   "kind": "multi",
+   "title": "Krovlya iz avgusta",
+   "facet": "X",
+   "text": "Vzyal 60 tysyach u Talanta na krovlyu gostevogo doma, otdam iz avgustovskikh gostei.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-02",
+   "kind": "multi",
+   "title": "Stretches for back",
+   "facet": "P",
+   "text": "Which stretches help a back wrecked from lifting my father off the dialysis chair?",
+   "tags": [
+    "health",
+    "eldercare"
+   ]
+  },
+  {
+   "id": "multi-03",
+   "kind": "multi",
+   "title": "Agent two weeks",
+   "facet": "P",
+   "text": "Draft a message to Ermek's Moscow agent asking for two more weeks on the loan Ermek took for his patent.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-04",
+   "kind": "multi",
+   "title": "Jailoo ijarasy",
+   "facet": "X",
+   "text": "Jailoonun ijarasy bitse, koylor kayda jayylat?",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "multi-05",
+   "kind": "multi",
+   "title": "Meerim konsert",
+   "facet": "X",
+   "text": "Meerim temperaturadan konsertke chygyp kalbady, kechke uzak ylady.",
+   "tags": [
+    "health",
+    "children"
+   ]
+  },
+  {
+   "id": "multi-06",
+   "kind": "multi",
+   "title": "Mosque with Aizada",
+   "facet": "",
+   "text": "Aizada asked me to come to the mosque with her on Friday and I made an excuse.",
+   "tags": [
+    "marriage",
+    "faith"
+   ]
+  },
+  {
+   "id": "multi-07",
+   "kind": "multi",
+   "title": "Lame bay Dutch",
+   "facet": "P",
+   "text": "Help me tell the Dutch group the lame bay cannot carry them and offer the grey instead.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-08",
+   "kind": "multi",
+   "title": "Two winters angry",
+   "facet": "",
+   "text": "Aizada is furious that I am thinking about two winters in Novosibirsk.",
+   "tags": [
+    "migration",
+    "marriage"
+   ]
+  },
+  {
+   "id": "multi-09",
+   "kind": "multi",
+   "title": "Swiss money Finsa",
+   "facet": "P",
+   "text": "Remind me to move 18,400 som from the Swiss couple's payment to Finsa before the 25th.",
+   "tags": [
+    "debt",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-10",
+   "kind": "multi",
+   "title": "Prodal yagnyat",
+   "facet": "X",
+   "text": "Prodal chetyreh yagnyat, chtoby zakryt platezh banku za remont gostevogo doma.",
+   "tags": [
+    "livestock",
+    "debt",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-11",
+   "kind": "multi",
+   "title": "Pressure and meeting",
+   "facet": "",
+   "text": "Aizada's pressure is up from nursing her mother all week, and she has missed Meerim's school meeting twice.",
+   "tags": [
+    "health",
+    "eldercare",
+    "children"
+   ]
+  },
+  {
+   "id": "multi-12",
+   "kind": "multi",
+   "title": "Umolyaet ne ehat",
+   "facet": "X",
+   "text": "Aizada umolyaet menya ne ehat v Moskvu, a dolg 300 tysyach odnoi zarplatoi Ermeka ne zakryt.",
+   "tags": [
+    "migration",
+    "marriage",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-13",
+   "kind": "multi",
+   "title": "Yurt camp grazing",
+   "facet": "",
+   "text": "The yurt camp on the jailoo hosts hikers, and with the lease of the upper slope ending the flock may have nowhere to graze.",
+   "tags": [
+    "guesthouse",
+    "livestock",
+    "land"
+   ]
+  },
+  {
+   "id": "multi-14",
+   "kind": "multi",
+   "title": "Posle nochi namaz",
+   "facet": "X",
+   "text": "Posle nochi u krovati otsa ne spal, i pyatnichnyi namaz opyat propustil.",
+   "tags": [
+    "health",
+    "eldercare",
+    "faith"
+   ]
+  },
+  {
+   "id": "multi-15",
+   "kind": "multi",
+   "title": "Cholpon and Aizada",
+   "facet": "",
+   "text": "Cholpon and I split Ata's dialysis drives, but she keeps telling Aizada how to run the house and Aizada stopped talking to her.",
+   "tags": [
+    "eldercare",
+    "marriage"
+   ]
+  },
+  {
+   "id": "multi-16",
+   "kind": "multi",
+   "title": "Explain Bishkek study",
+   "facet": "P",
+   "text": "Help me explain to Aizada why Aibek should study in Bishkek, she thinks he is too young and we keep arguing about it.",
+   "tags": [
+    "marriage",
+    "children"
+   ]
+  },
+  {
+   "id": "multi-17",
+   "kind": "multi",
+   "title": "Dua for hearing",
+   "facet": "P",
+   "text": "Write a short dua I can say on the morning the court hears the Kochkor case.",
+   "tags": [
+    "faith",
+    "land"
+   ]
+  },
+  {
+   "id": "multi-18",
+   "kind": "multi",
+   "title": "Lamb for hikers",
+   "facet": "P",
+   "text": "Help me price a lamb dinner at the yurt camp for six hikers, Daniyar will slaughter one tomorrow.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-19",
+   "kind": "multi",
+   "title": "Note swim teacher",
+   "facet": "P",
+   "text": "Write a note to Meerim's teacher: she has an ear infection and cannot take part in the swimming competition on Saturday.",
+   "tags": [
+    "health",
+    "children"
+   ]
+  },
+  {
+   "id": "multi-20",
+   "kind": "multi",
+   "title": "Atamdyn dary-darmegi",
+   "facet": "X",
+   "text": "Talantan atamdyn dary-darmek akchasyna 20 mynga karyz aldym.",
+   "tags": [
+    "eldercare",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-21",
+   "kind": "multi",
+   "title": "Ask Cholpon surveyor",
+   "facet": "P",
+   "text": "Draft a message to Cholpon asking to borrow 12,000 som to pay the cadastral surveyor for the Kochkor plot.",
+   "tags": [
+    "land",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-22",
+   "kind": "multi",
+   "title": "Oroza trek",
+   "facet": "X",
+   "text": "Oroza tutup turistterdi Ak-Suuga alyp bardym, eshkim bilgen jok.",
+   "tags": [
+    "faith",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-23",
+   "kind": "multi",
+   "title": "Apa pills budget",
+   "facet": "P",
+   "text": "Help me budget Apa's heart pills for the winter out of the August bookings.",
+   "tags": [
+    "eldercare",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-24",
+   "kind": "multi",
+   "title": "Compare microloans flight",
+   "facet": "P",
+   "text": "Help me compare two microloans to pay for Ermek's Moscow flight.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-25",
+   "kind": "multi",
+   "title": "Asan tosup saldy",
+   "facet": "X",
+   "text": "Asan tomonku jaiytty tosup saldy, sygyrybyz endi kayda jeyt?",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "multi-26",
+   "kind": "multi",
+   "title": "Thursday pickup",
+   "facet": "C",
+   "text": "Ata's dialysis moved to Thursday and Cholpon cannot drive him. I will take him myself, which means the Dutch group's pickup falls on Aizada.",
+   "tags": [
+    "eldercare",
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "Ata's dialysis moved to Thursday and Cholpon cannot drive him.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "I will take him myself, which means the Dutch group's pickup falls on Aizada.",
+     "tags": [
+      "eldercare",
+      "guesthouse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "kind": "multi",
+   "title": "Finsa from Swiss",
+   "facet": "C",
+   "text": "Finsa wants 18,400 on the 25th for the guesthouse renovation. I will pay it from the Swiss couple's money.",
+   "tags": [
+    "debt",
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "Finsa wants 18,400 on the 25th for the guesthouse renovation.",
+     "tags": [
+      "debt",
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "I will pay it from the Swiss couple's money.",
+     "tags": [
+      "debt",
+      "guesthouse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "kind": "multi",
+   "title": "Fenced lower pasture",
+   "facet": "C",
+   "text": "Marat and Asan fenced the lower pasture. Now the cow and the heifers have no grazing.",
+   "tags": [
+    "land",
+    "livestock"
+   ],
+   "sentences": [
+    {
+     "text": "Marat and Asan fenced the lower pasture.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Now the cow and the heifers have no grazing.",
+     "tags": [
+      "land",
+      "livestock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "kind": "multi",
+   "title": "Moscow idea fight",
+   "facet": "C",
+   "text": "Aizada and I fought about the Moscow idea. She says that is exactly what Ermek did to his own wife.",
+   "tags": [
+    "migration",
+    "marriage"
+   ],
+   "sentences": [
+    {
+     "text": "Aizada and I fought about the Moscow idea.",
+     "tags": [
+      "migration",
+      "marriage"
+     ]
+    },
+    {
+     "text": "She says that is exactly what Ermek did to his own wife.",
+     "tags": [
+      "migration",
+      "marriage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "kind": "multi",
+   "title": "Third missed week",
+   "facet": "C",
+   "text": "Meerim's cough is back. The school says that is a third missed week.",
+   "tags": [
+    "health",
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "Meerim's cough is back.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The school says that is a third missed week.",
+     "tags": [
+      "health",
+      "children"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "kind": "multi",
+   "title": "Attendance only",
+   "facet": "C",
+   "text": "I went to Friday prayer after three weeks. It did not feel like coming home, only like attendance.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "I went to Friday prayer after three weeks.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "It did not feel like coming home, only like attendance.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "kind": "multi",
+   "title": "Wolf took ewe",
+   "facet": "C",
+   "text": "Daniyar called from the jailoo, a wolf took a ewe. I told him to bring the dogs closer to the flock.",
+   "tags": [
+    "livestock"
+   ],
+   "sentences": [
+    {
+     "text": "Daniyar called from the jailoo, a wolf took a ewe.",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "I told him to bring the dogs closer to the flock.",
+     "tags": [
+      "livestock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "kind": "multi",
+   "title": "Take his place",
+   "facet": "C",
+   "text": "Ermek's patent expires in March. Aizada keeps asking whether I will have to take his place.",
+   "tags": [
+    "migration",
+    "marriage"
+   ],
+   "sentences": [
+    {
+     "text": "Ermek's patent expires in March.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "Aizada keeps asking whether I will have to take his place.",
+     "tags": [
+      "migration",
+      "marriage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "kind": "multi",
+   "title": "Registry skipped",
+   "facet": "N",
+   "text": "I did not go to the registry in Naryn today because the Dutch group arrived early.",
+   "tags": [
+    "land",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-35",
+   "kind": "multi",
+   "title": "Clinic visit cancelled",
+   "facet": "N",
+   "text": "We cancelled the clinic visit for Aizada's pressure because Ata's dialysis fell on the same day.",
+   "tags": [
+    "health",
+    "eldercare"
+   ]
+  },
+  {
+   "id": "multi-36",
+   "kind": "multi",
+   "title": "Finsa unpaid cancelled",
+   "facet": "N",
+   "text": "I did not pay Finsa on the 25th because the Swiss couple cancelled the whole week.",
+   "tags": [
+    "debt",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-37",
+   "kind": "multi",
+   "title": "Eid without Aizada",
+   "facet": "N",
+   "text": "Aizada did not come to the mosque with me on Eid, and we have not spoken since.",
+   "tags": [
+    "marriage",
+    "faith"
+   ]
+  },
+  {
+   "id": "multi-38",
+   "kind": "multi",
+   "title": "Vaccination cancelled slope",
+   "facet": "N",
+   "text": "I cancelled the vaccination and Daniyar moved the flock up the slope whose lease already ended.",
+   "tags": [
+    "livestock",
+    "land"
+   ]
+  },
+  {
+   "id": "multi-39",
+   "kind": "multi",
+   "title": "No New Year",
+   "facet": "N",
+   "text": "Ermek did not come for New Year, his patent renewal ate the ticket money we had borrowed.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-40",
+   "kind": "multi",
+   "title": "Olympiad fever",
+   "facet": "N",
+   "text": "Aibek did not go to the Bishkek olympiad because he had a fever.",
+   "tags": [
+    "health",
+    "children"
+   ]
+  },
+  {
+   "id": "multi-41",
+   "kind": "multi",
+   "title": "Guest money Finsa",
+   "facet": "F",
+   "text": "Guest money, then Finsa.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ]
+  },
+  {
+   "id": "multi-42",
+   "kind": "multi",
+   "title": "Pills and back",
+   "facet": "F",
+   "text": "Ata's pills, my back.",
+   "tags": [
+    "eldercare",
+    "health"
+   ]
+  },
+  {
+   "id": "multi-43",
+   "kind": "multi",
+   "title": "Moscow silence",
+   "facet": "F",
+   "text": "Moscow, Aizada silent.",
+   "tags": [
+    "migration",
+    "marriage"
+   ]
+  },
+  {
+   "id": "multi-44",
+   "kind": "multi",
+   "title": "Camp short horses",
+   "facet": "F",
+   "text": "Yurt camp, two horses short.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "multi-45",
+   "kind": "multi",
+   "title": "Friday list",
+   "facet": "L",
+   "text": "Friday\n- Ata to hospital at 8\n- Finsa 18,400 before noon\n- Dutch group check-in at 4\n- Aibek's parent meeting",
+   "tags": [
+    "eldercare",
+    "debt",
+    "guesthouse",
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "Friday",
+     "tags": []
+    },
+    {
+     "text": "- Ata to hospital at 8",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "- Finsa 18,400 before noon",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "- Dutch group check-in at 4",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "- Aibek's parent meeting",
+     "tags": [
+      "children"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "kind": "multi",
+   "title": "Tonight list",
+   "facet": "L",
+   "text": "Tonight\n- tell Aizada about the Novosibirsk offer\n- send Ermek's patent photo to the agent\n- pray isha before the guests wake",
+   "tags": [
+    "migration",
+    "marriage",
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Tonight",
+     "tags": []
+    },
+    {
+     "text": "- tell Aizada about the Novosibirsk offer",
+     "tags": [
+      "migration",
+      "marriage"
+     ]
+    },
+    {
+     "text": "- send Ermek's patent photo to the agent",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "- pray isha before the guests wake",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "kind": "multi",
+   "title": "Before July list",
+   "facet": "L",
+   "text": "Before July\n- Daniyar needs flour and salt\n- two ewes to the vet\n- ask the aiyl okmotu whether the slope lease can be extended for the flock\n- get the yurt camp ready for the hikers",
+   "tags": [
+    "livestock",
+    "land",
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "Before July",
+     "tags": []
+    },
+    {
+     "text": "- Daniyar needs flour and salt",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "- two ewes to the vet",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "- ask the aiyl okmotu whether the slope lease can be extended for the flock",
+     "tags": [
+      "land",
+      "livestock"
+     ]
+    },
+    {
+     "text": "- get the yurt camp ready for the hikers",
+     "tags": [
+      "guesthouse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-48",
+   "kind": "multi",
+   "title": "Land case list",
+   "facet": "L",
+   "text": "Land case\n- get the cadastral map measured\n- borrow 12,000 som from Talant for the surveyor\n- call Cholpon, she remembers the 2009 paper",
+   "tags": [
+    "land",
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "Land case",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "- get the cadastral map measured",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "- borrow 12,000 som from Talant for the surveyor",
+     "tags": [
+      "land",
+      "debt"
+     ]
+    },
+    {
+     "text": "- call Cholpon, she remembers the 2009 paper",
+     "tags": [
+      "land"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "kind": "multi",
+   "title": "Slips and silence",
+   "facet": "B",
+   "text": "Guests asleep at last, and I sat down with the three repayment slips and my tea. The Finsa one is due on the 25th and the guesthouse money will only cover half. Ata coughed through the wall at eleven, so I helped him to the commode again and my back screamed. Aizada lay awake and said nothing, which is how our fights go lately. Daniyar texted that one ewe is limping and he wants the vet before the rest go up the slope. I thought of the Kochkor orchard and which row Marat would take. Ermek wrote that the patent office wants fingerprints again. I put my forehead to the floor for the first time in two weeks, and it felt like being polite. Meerim's report card is on the fridge, a five in music and a three in maths. Then I turned the lamp off and listened to the pipes.",
+   "tags": [
+    "debt",
+    "guesthouse",
+    "eldercare",
+    "health",
+    "marriage",
+    "livestock",
+    "land",
+    "migration",
+    "faith",
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "Guests asleep at last, and I sat down with the three repayment slips and my tea.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "The Finsa one is due on the 25th and the guesthouse money will only cover half.",
+     "tags": [
+      "debt",
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Ata coughed through the wall at eleven, so I helped him to the commode again and my back screamed.",
+     "tags": [
+      "eldercare",
+      "health"
+     ]
+    },
+    {
+     "text": "Aizada lay awake and said nothing, which is how our fights go lately.",
+     "tags": [
+      "marriage"
+     ]
+    },
+    {
+     "text": "Daniyar texted that one ewe is limping and he wants the vet before the rest go up the slope.",
+     "tags": [
+      "livestock"
+     ]
+    },
+    {
+     "text": "I thought of the Kochkor orchard and which row Marat would take.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Ermek wrote that the patent office wants fingerprints again.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "I put my forehead to the floor for the first time in two weeks, and it felt like being polite.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Meerim's report card is on the fridge, a five in music and a three in maths.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "Then I turned the lamp off and listened to the pipes.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "kind": "multi",
+   "title": "Day without cook",
+   "facet": "B",
+   "text": "Morning started with Bakyt the cook not showing up, so I fried eggs for fourteen guests myself. Between orders Cholpon called to say Ata's creatinine is worse and the doctor wants him on a new diet. I wrote it on the fridge list next to Meerim's class trip money, 1,500 som. By noon the Swiss couple had paid in cash, and I carried every som to the Finsa office before it closed. The clerk said the 25th is final and I swallowed my answer. At the guesthouse stable I checked the grey mare and the bay for the Ak-Suu trek and saw the bay was still limping, so the Dutch group will get only the grey. In the afternoon Aizada said she will go to the mosque on Friday and asked if I would come, and I said maybe. Ermek's flight ticket for New Year is 28,000 som and I told him to wait until the patent is renewed. My knee was bad again on the stairs, and I thought it must be the mattress. At night the whole house smelled of boiled lamb and I was too tired to pray.",
+   "tags": [
+    "guesthouse",
+    "eldercare",
+    "children",
+    "debt",
+    "livestock",
+    "marriage",
+    "faith",
+    "migration",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Morning started with Bakyt the cook not showing up, so I fried eggs for fourteen guests myself.",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Between orders Cholpon called to say Ata's creatinine is worse and the doctor wants him on a new diet.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "I wrote it on the fridge list next to Meerim's class trip money, 1,500 som.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "By noon the Swiss couple had paid in cash, and I carried every som to the Finsa office before it closed.",
+     "tags": [
+      "debt",
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "The clerk said the 25th is final and I swallowed my answer.",
+     "tags": [
+      "debt"
+     ]
+    },
+    {
+     "text": "At the guesthouse stable I checked the grey mare and the bay for the Ak-Suu trek and saw the bay was still limping, so the Dutch group will get only the grey.",
+     "tags": [
+      "livestock",
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "In the afternoon Aizada said she will go to the mosque on Friday and asked if I would come, and I said maybe.",
+     "tags": [
+      "marriage",
+      "faith"
+     ]
+    },
+    {
+     "text": "Ermek's flight ticket for New Year is 28,000 som and I told him to wait until the patent is renewed.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "My knee was bad again on the stairs, and I thought it must be the mattress.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "At night the whole house smelled of boiled lamb and I was too tired to pray.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "kind": "overlap",
+   "title": "Finsa from guest cash",
+   "facet": "",
+   "text": "I paid the Finsa installment of 18,400 som out of this week's guest income from rooms two and five.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "kind": "overlap",
+   "title": "Roof loan due",
+   "facet": "F",
+   "text": "Guesthouse roof loan installment due Monday, Dutch deposit not in yet.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "kind": "overlap",
+   "title": "August room price",
+   "facet": "",
+   "text": "I raised the double room to 3000 som for August and the booking calendar is already half full.",
+   "tags": [
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "kind": "overlap",
+   "title": "Mashina kredit",
+   "facet": "X",
+   "text": "Mashina kredit boyunca bul ayda tölöshüm kerek, but I will ask the bank for a one month delay.",
+   "tags": [
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "kind": "overlap",
+   "title": "New rooms loan",
+   "facet": "C",
+   "text": "We took a loan from Finsa to build the two new rooms. That loan is 21,000 som a month and I dread the 25th.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "We took a loan from Finsa to build the two new rooms.",
+     "tags": [
+      "guesthouse",
+      "debt"
+     ]
+    },
+    {
+     "text": "That loan is 21,000 som a month and I dread the 25th.",
+     "tags": [
+      "guesthouse",
+      "debt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "kind": "overlap",
+   "title": "Deposit reminder draft",
+   "facet": "P",
+   "text": "Write a polite message to the Italian group saying their deposit must arrive by Friday, because I need it for the roof loan payment on the guesthouse.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "kind": "overlap",
+   "title": "Skipped installment",
+   "facet": "N",
+   "text": "I did not pay the Finsa installment on the 25th because two bookings cancelled.",
+   "tags": [
+    "guesthouse",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "kind": "overlap",
+   "title": "Back from lifting",
+   "facet": "",
+   "text": "My back is wrecked from lifting Ata in and out of the car after dialysis.",
+   "tags": [
+    "health",
+    "eldercare"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "kind": "overlap",
+   "title": "Missed dialysis",
+   "facet": "N",
+   "text": "Ata did not go to dialysis on Tuesday because the car would not start.",
+   "tags": [
+    "eldercare"
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "kind": "overlap",
+   "title": "Morning headache",
+   "facet": "F",
+   "text": "Headache again, third morning running, no time for the clinic.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "kind": "overlap",
+   "title": "Night at Apa's bed",
+   "facet": "C",
+   "text": "Apa had another fall tonight. I sat by her bed until three. Now my hands shake and I cannot sleep.",
+   "tags": [
+    "health",
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Apa had another fall tonight.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "I sat by her bed until three.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "Now my hands shake and I cannot sleep.",
+     "tags": [
+      "health",
+      "eldercare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "kind": "overlap",
+   "title": "Ata pill chart",
+   "facet": "P",
+   "text": "Give me a weekly chart for Ata's dialysis rides and his morning and evening pills.",
+   "tags": [
+    "eldercare"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "kind": "overlap",
+   "title": "Kan basymy",
+   "facet": "X",
+   "text": "Aizada's kan basymy went up again after she nursed Apa the whole night.",
+   "tags": [
+    "health",
+    "eldercare"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "kind": "overlap",
+   "title": "Cancelled knee MRI",
+   "facet": "N",
+   "text": "I cancelled my knee MRI in Bishkek, the knee can wait another year.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-15",
+   "kind": "overlap",
+   "title": "Loan for patent",
+   "facet": "",
+   "text": "I borrowed 60,000 som from Finsa to pay the agent for Ermek's new patent.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "kind": "overlap",
+   "title": "Ermek wages clear loan",
+   "facet": "",
+   "text": "Ermek's wages from the Moscow site are meant to clear the Talant loan by spring.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "kind": "overlap",
+   "title": "Dolg Ermeku",
+   "facet": "X",
+   "text": "Я должен Эрмеку 30 000 сом и всё откладываю разговор об этом.",
+   "tags": [
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "kind": "overlap",
+   "title": "Patent renewal cost",
+   "facet": "",
+   "text": "Ermek's patent expires in March and the renewal costs about 9,000 rubles.",
+   "tags": [
+    "migration"
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "kind": "overlap",
+   "title": "Repayment months",
+   "facet": "P",
+   "text": "Calculate how many months of Ermek's Moscow remittance I need to repay 120,000 som to the lender if he sends 25,000 a month.",
+   "tags": [
+    "migration",
+    "debt"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "kind": "overlap",
+   "title": "Remittance to Finsa",
+   "facet": "C",
+   "text": "Ermek sent 25,000 som through the transfer app this morning. I put all of it toward the Finsa loan the same afternoon.",
+   "tags": [
+    "migration",
+    "debt"
+   ],
+   "sentences": [
+    {
+     "text": "Ermek sent 25,000 som through the transfer app this morning.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "I put all of it toward the Finsa loan the same afternoon.",
+     "tags": [
+      "migration",
+      "debt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "kind": "overlap",
+   "title": "Upper slope lease",
+   "facet": "",
+   "text": "The head of the aiyl okmotu says the lease of the upper slope ends in spring, so where will the 94 sheep summer?",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "kind": "overlap",
+   "title": "Grazing boundary",
+   "facet": "",
+   "text": "The grazing lease on the Ak-Suu slope ends next year, and our flock needs that meadow, so the boundary with the neighbour's pasture must be written down.",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "kind": "overlap",
+   "title": "Orchard deed",
+   "facet": "",
+   "text": "The registry clerk in Kochkor found the orchard deed but it still lists my grandfather.",
+   "tags": [
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "kind": "overlap",
+   "title": "Lame ewe",
+   "facet": "",
+   "text": "Daniyar moved the flock to the higher jailoo and one ewe went lame.",
+   "tags": [
+    "livestock"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "kind": "overlap",
+   "title": "Cousins claim jailoo",
+   "facet": "X",
+   "text": "Marat and Asan say the jailoo belongs to their father, so where will our koylor graze this summer?",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "kind": "overlap",
+   "title": "Lease not extended",
+   "facet": "N",
+   "text": "The jailoo lease was not extended, so Daniyar cannot take the sheep to the upper slope this year.",
+   "tags": [
+    "land",
+    "livestock"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "kind": "overlap",
+   "title": "Missed concert",
+   "facet": "",
+   "text": "Meerim missed the school concert because of her fever.",
+   "tags": [
+    "children",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "kind": "overlap",
+   "title": "Coach note asthma",
+   "facet": "P",
+   "text": "Write a note to the football coach that Aibek's asthma means he can only play half a match.",
+   "tags": [
+    "children",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "kind": "overlap",
+   "title": "Aibek stomach",
+   "facet": "",
+   "text": "Aibek threw up twice after lunch and I gave him the charcoal tablets.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "kind": "overlap",
+   "title": "Physics teacher email",
+   "facet": "P",
+   "text": "Draft an email to Aibek's physics teacher asking for extra tasks so he can catch up after he stopped handing in homework.",
+   "tags": [
+    "children"
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "kind": "overlap",
+   "title": "Ear infection PE",
+   "facet": "C",
+   "text": "Meerim went to the pediatrician today with an ear infection. She cannot swim in PE for two weeks and the teacher already knows.",
+   "tags": [
+    "children",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Meerim went to the pediatrician today with an ear infection.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "She cannot swim in PE for two weeks and the teacher already knows.",
+     "tags": [
+      "children",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "kind": "overlap",
+   "title": "Aibek list",
+   "facet": "L",
+   "text": "Aibek's inhaler is almost empty, buy another\nAibek's coach wants him back for the tournament\nAibek may only play if the doctor signs the paper",
+   "tags": [
+    "children",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Aibek's inhaler is almost empty, buy another",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Aibek's coach wants him back for the tournament",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "Aibek may only play if the doctor signs the paper",
+     "tags": [
+      "children",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "kind": "overlap",
+   "title": "Mosque with Aizada",
+   "facet": "",
+   "text": "Aizada asked me to come with her to the mosque on Friday and I said I was too tired.",
+   "tags": [
+    "marriage",
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "kind": "overlap",
+   "title": "Headscarf argument",
+   "facet": "",
+   "text": "We argued again about her headscarf at the wedding and she did not speak to me on the way home.",
+   "tags": [
+    "marriage",
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "kind": "overlap",
+   "title": "Bamdat namaz",
+   "facet": "X",
+   "text": "Bügün bamdat namazyn okudum, then work started and I forgot God until evening.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "kind": "overlap",
+   "title": "Roof talk",
+   "facet": "",
+   "text": "Aizada and I sat on the roof tonight and talked about moving our bedroom to the ground floor.",
+   "tags": [
+    "marriage"
+   ]
+  },
+  {
+   "id": "overlap-37",
+   "kind": "overlap",
+   "title": "Pray together note",
+   "facet": "P",
+   "text": "Help me write a note to Aizada asking if we can pray namaz together on Fridays, without sounding like I am pressuring her.",
+   "tags": [
+    "marriage",
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-38",
+   "kind": "overlap",
+   "title": "Eid silence",
+   "facet": "",
+   "text": "We ate at Cholpon's for Eid and Aizada and I barely spoke the whole evening.",
+   "tags": [
+    "marriage"
+   ]
+  },
+  {
+   "id": "overlap-39",
+   "kind": "overlap",
+   "title": "Before Dutch group",
+   "facet": "L",
+   "text": "Before the Dutch group arrives\nCheck the grey horse's hoof, he has to carry them on Monday\nOrder bread and eggs for fourteen\nTell Daniyar to keep the sheep off the trek path",
+   "tags": [
+    "guesthouse",
+    "livestock"
+   ],
+   "sentences": [
+    {
+     "text": "Before the Dutch group arrives",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Check the grey horse's hoof, he has to carry them on Monday",
+     "tags": [
+      "guesthouse",
+      "livestock"
+     ]
+    },
+    {
+     "text": "Order bread and eggs for fourteen",
+     "tags": [
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Tell Daniyar to keep the sheep off the trek path",
+     "tags": [
+      "guesthouse",
+      "livestock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-40",
+   "kind": "overlap",
+   "title": "Farewell lamb",
+   "facet": "",
+   "text": "Daniyar will slaughter a lamb for the German group's farewell dinner on Saturday.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "kind": "overlap",
+   "title": "Dutch reply draft",
+   "facet": "P",
+   "text": "Help me write a reply to the Dutch group about their dates and the breakfast times.",
+   "tags": [
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "overlap-42",
+   "kind": "overlap",
+   "title": "Hay and mares",
+   "facet": "",
+   "text": "Hay for the horses costs 9,000 som a tonne now, so I will sell two of the older mares.",
+   "tags": [
+    "livestock"
+   ]
+  },
+  {
+   "id": "overlap-43",
+   "kind": "overlap",
+   "title": "Hromoy kon",
+   "facet": "X",
+   "text": "Завтра приезжает голландская группа, а серый конь хромает, нужно искать другую лошадь на трек.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "overlap-44",
+   "kind": "overlap",
+   "title": "Yurt camp hikers",
+   "facet": "C",
+   "text": "Hikers will sleep two nights in the yurt camp on the jailoo this summer. Daniyar will bring the sheep down to the lower meadow before they arrive.",
+   "tags": [
+    "livestock",
+    "guesthouse"
+   ],
+   "sentences": [
+    {
+     "text": "Hikers will sleep two nights in the yurt camp on the jailoo this summer.",
+     "tags": [
+      "livestock",
+      "guesthouse"
+     ]
+    },
+    {
+     "text": "Daniyar will bring the sheep down to the lower meadow before they arrive.",
+     "tags": [
+      "livestock",
+      "guesthouse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-45",
+   "kind": "overlap",
+   "title": "Aizada begs me",
+   "facet": "",
+   "text": "Aizada begs me not to leave for Moscow and says she will not raise two children alone.",
+   "tags": [
+    "migration",
+    "marriage"
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "kind": "overlap",
+   "title": "Novosibirsk telling her",
+   "facet": "C",
+   "text": "I have been thinking about two winters in Novosibirsk building houses. Tonight I told Aizada about it and she cried and slept in Meerim's room.",
+   "tags": [
+    "migration",
+    "marriage"
+   ],
+   "sentences": [
+    {
+     "text": "I have been thinking about two winters in Novosibirsk building houses.",
+     "tags": [
+      "migration"
+     ]
+    },
+    {
+     "text": "Tonight I told Aizada about it and she cried and slept in Meerim's room.",
+     "tags": [
+      "migration",
+      "marriage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-47",
+   "kind": "overlap",
+   "title": "Ermek patent dates",
+   "facet": "F",
+   "text": "Ermek: patent renewal in March, fingerprints on the 4th.",
+   "tags": [
+    "migration"
+   ]
+  },
+  {
+   "id": "overlap-48",
+   "kind": "overlap",
+   "title": "Cold dinner quarrel",
+   "facet": "",
+   "text": "Aizada and I quarrelled about the dishes and the cold dinner, then she did not speak to me until morning.",
+   "tags": [
+    "marriage"
+   ]
+  },
+  {
+   "id": "overlap-49",
+   "kind": "overlap",
+   "title": "Dropped Novosibirsk plan",
+   "facet": "N",
+   "text": "I decided not to go to Novosibirsk, because Aizada cried when I mentioned it.",
+   "tags": [
+    "migration",
+    "marriage"
+   ]
+  },
+  {
+   "id": "overlap-50",
+   "kind": "overlap",
+   "title": "Hochu uehat",
+   "facet": "X",
+   "text": "Я хочу уехать на заработки в Новосибирск на две зимы, но пока никому об этом не говорю.",
+   "tags": [
+    "migration"
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "kind": "distractor",
+   "title": "Bazaar errand",
+   "facet": "",
+   "text": "Bought bread and two kilos of potatoes at the bazaar.",
+   "tags": []
+  },
+  {
+   "id": "distractor-002",
+   "kind": "distractor",
+   "title": "Dripping tap",
+   "facet": "",
+   "text": "The kitchen tap drips again, I need a new washer.",
+   "tags": []
+  },
+  {
+   "id": "distractor-003",
+   "kind": "distractor",
+   "title": "Snow on peaks",
+   "facet": "",
+   "text": "Snow on the Terskey peaks since morning, it looks like it will stay until Thursday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-004",
+   "kind": "distractor",
+   "title": "Football result",
+   "facet": "",
+   "text": "Barcelona won 2-1 last night and the second goal was clearly offside.",
+   "tags": []
+  },
+  {
+   "id": "distractor-005",
+   "kind": "distractor",
+   "title": "Road potholes",
+   "facet": "",
+   "text": "The road to Tyup has potholes again near the bridge.",
+   "tags": []
+  },
+  {
+   "id": "distractor-006",
+   "kind": "distractor",
+   "title": "Distance trivia",
+   "facet": "",
+   "text": "Karakol to Cholpon-Ata is about 150 km, I think.",
+   "tags": []
+  },
+  {
+   "id": "distractor-007",
+   "kind": "distractor",
+   "title": "Power bank",
+   "facet": "",
+   "text": "Need to charge the power bank before tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-008",
+   "kind": "distractor",
+   "title": "Lake wind",
+   "facet": "",
+   "text": "Wind from the lake all afternoon, the washing dried in an hour.",
+   "tags": []
+  },
+  {
+   "id": "distractor-009",
+   "kind": "distractor",
+   "title": "Radio joke",
+   "facet": "",
+   "text": "Joke on the radio: a man asks the seller if the watermelon is sweet, and the seller says ask it yourself.",
+   "tags": []
+  },
+  {
+   "id": "distractor-010",
+   "kind": "distractor",
+   "title": "Teacher quote",
+   "facet": "",
+   "text": "A river is made of drops, my old teacher used to say.",
+   "tags": []
+  },
+  {
+   "id": "distractor-011",
+   "kind": "distractor",
+   "title": "Petrol price",
+   "facet": "",
+   "text": "Petrol went up by two som again at the station near the bus terminal.",
+   "tags": []
+  },
+  {
+   "id": "distractor-012",
+   "kind": "distractor",
+   "title": "Tamga bridge",
+   "facet": "",
+   "text": "The new bridge at Tamga will open in spring, according to the paper.",
+   "tags": []
+  },
+  {
+   "id": "distractor-013",
+   "kind": "distractor",
+   "title": "Hallway bulb",
+   "facet": "",
+   "text": "Replaced the lightbulb in the hallway, the old one had been flickering for a week.",
+   "tags": []
+  },
+  {
+   "id": "distractor-014",
+   "kind": "distractor",
+   "title": "Cold morning",
+   "facet": "",
+   "text": "Bishkek had minus nine this morning, Karakol only minus two.",
+   "tags": []
+  },
+  {
+   "id": "distractor-015",
+   "kind": "distractor",
+   "title": "Bishkek to Osh",
+   "facet": "",
+   "text": "Bishkek to Osh is about 600 km by road, I read somewhere.",
+   "tags": []
+  },
+  {
+   "id": "distractor-016",
+   "kind": "distractor",
+   "title": "Noisy washing machine",
+   "facet": "",
+   "text": "The washing machine makes a strange noise on the spin cycle.",
+   "tags": []
+  },
+  {
+   "id": "distractor-017",
+   "kind": "distractor",
+   "title": "Full moon",
+   "facet": "",
+   "text": "Tonight's moon is almost full, the lake looks like silver foil.",
+   "tags": []
+  },
+  {
+   "id": "distractor-018",
+   "kind": "distractor",
+   "title": "Pigeons on roof",
+   "facet": "",
+   "text": "Pigeons on the roof again, they leave a mess on the stairs.",
+   "tags": []
+  },
+  {
+   "id": "distractor-019",
+   "kind": "distractor",
+   "title": "Lost umbrella",
+   "facet": "",
+   "text": "Forgot my umbrella at the bus stop, a cheap one anyway.",
+   "tags": []
+  },
+  {
+   "id": "distractor-020",
+   "kind": "distractor",
+   "title": "Market apples",
+   "facet": "",
+   "text": "Apples from the Cholpon-Ata market taste better than the Karakol ones, odd.",
+   "tags": []
+  },
+  {
+   "id": "distractor-021",
+   "kind": "distractor",
+   "title": "Chess puzzle",
+   "facet": "",
+   "text": "Chess puzzle of the day: white to move, mate in three. Could not solve it.",
+   "tags": []
+  },
+  {
+   "id": "distractor-022",
+   "kind": "distractor",
+   "title": "Bus frequency",
+   "facet": "",
+   "text": "Bus number 4 now runs every twenty minutes instead of fifteen.",
+   "tags": []
+  },
+  {
+   "id": "distractor-023",
+   "kind": "distractor",
+   "title": "Fence post",
+   "facet": "",
+   "text": "Painted the fence post by the gate, second coat tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-024",
+   "kind": "distractor",
+   "title": "Ice marathon",
+   "facet": "",
+   "text": "Heard that the ice marathon in Cholpon-Ata moved to February.",
+   "tags": []
+  },
+  {
+   "id": "distractor-025",
+   "kind": "distractor",
+   "title": "Dusty windowsills",
+   "facet": "",
+   "text": "Dust everywhere after the wind, I wiped the windowsills twice.",
+   "tags": []
+  },
+  {
+   "id": "distractor-026",
+   "kind": "distractor",
+   "title": "Dead kettle",
+   "facet": "",
+   "text": "The kettle stopped heating, the element is probably covered in scale.",
+   "tags": []
+  },
+  {
+   "id": "distractor-027",
+   "kind": "distractor",
+   "title": "Heat on news",
+   "facet": "",
+   "text": "Fifty-one degrees in Death Valley on the news, hard to imagine.",
+   "tags": []
+  },
+  {
+   "id": "distractor-028",
+   "kind": "distractor",
+   "title": "Wet shoes",
+   "facet": "",
+   "text": "My shoes are soaked through, I will dry them near the stove.",
+   "tags": []
+  },
+  {
+   "id": "distractor-029",
+   "kind": "distractor",
+   "title": "Slow Wi-Fi",
+   "facet": "",
+   "text": "Wi-Fi is slow again in the evenings, probably everyone on the street is streaming something.",
+   "tags": []
+  },
+  {
+   "id": "distractor-030",
+   "kind": "distractor",
+   "title": "Golden eagle",
+   "facet": "",
+   "text": "Saw a golden eagle over the Karakol gorge on the way to the shop.",
+   "tags": []
+  },
+  {
+   "id": "distractor-031",
+   "kind": "distractor",
+   "title": "Post office hours",
+   "facet": "",
+   "text": "The post office near the market closes at six now.",
+   "tags": []
+  },
+  {
+   "id": "distractor-032",
+   "kind": "distractor",
+   "title": "Honey cake",
+   "facet": "",
+   "text": "Tea with lemon and a slice of honey cake, a simple evening.",
+   "tags": []
+  },
+  {
+   "id": "distractor-033",
+   "kind": "distractor",
+   "title": "Forgotten singer",
+   "facet": "",
+   "text": "Cannot remember the name of that singer from the old Soviet film.",
+   "tags": []
+  },
+  {
+   "id": "distractor-034",
+   "kind": "distractor",
+   "title": "National team draw",
+   "facet": "",
+   "text": "The Kyrgyz national team drew 0-0, a boring game.",
+   "tags": []
+  },
+  {
+   "id": "distractor-035",
+   "kind": "distractor",
+   "title": "Cheap charcoal",
+   "facet": "",
+   "text": "Charcoal is cheaper at the roadside stall than in the shop.",
+   "tags": []
+  },
+  {
+   "id": "distractor-036",
+   "kind": "distractor",
+   "title": "Winter tyres",
+   "facet": "",
+   "text": "Put the winter tyres on the car at the workshop near the bazaar.",
+   "tags": []
+  },
+  {
+   "id": "distractor-037",
+   "kind": "distractor",
+   "title": "Ring road works",
+   "facet": "",
+   "text": "Roadworks on the Karakol ring road, it took me twenty minutes to cross town.",
+   "tags": []
+  },
+  {
+   "id": "distractor-038",
+   "kind": "distractor",
+   "title": "Pink sunrise",
+   "facet": "",
+   "text": "Beautiful sunrise today, pink on the snow, I took a photo for no reason.",
+   "tags": []
+  },
+  {
+   "id": "distractor-039",
+   "kind": "distractor",
+   "title": "Library book",
+   "facet": "",
+   "text": "The library book is due back on Friday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-040",
+   "kind": "distractor",
+   "title": "Flowerpot cat",
+   "facet": "",
+   "text": "The cat knocked over the flowerpot again, soil all over the carpet.",
+   "tags": []
+  },
+  {
+   "id": "distractor-041",
+   "kind": "distractor",
+   "title": "Eagle hunters film",
+   "facet": "",
+   "text": "Watching a documentary about Mongolian eagle hunters, the old man's hands were amazing.",
+   "tags": []
+  },
+  {
+   "id": "distractor-042",
+   "kind": "distractor",
+   "title": "New broom",
+   "facet": "",
+   "text": "Buy a new broom, the old one lost half its bristles.",
+   "tags": []
+  },
+  {
+   "id": "distractor-043",
+   "kind": "distractor",
+   "title": "Rain in Bishkek",
+   "facet": "",
+   "text": "Rain in Bishkek on Tuesday, sunshine in Karakol, typical.",
+   "tags": []
+  },
+  {
+   "id": "distractor-044",
+   "kind": "distractor",
+   "title": "Fan heater",
+   "facet": "",
+   "text": "Bought a second-hand fan heater from the market, it works fine.",
+   "tags": []
+  },
+  {
+   "id": "distractor-045",
+   "kind": "distractor",
+   "title": "Camel video",
+   "facet": "",
+   "text": "A friend sent a video of a camel crossing the road near Balykchy.",
+   "tags": []
+  },
+  {
+   "id": "distractor-046",
+   "kind": "distractor",
+   "title": "Missing cable",
+   "facet": "",
+   "text": "The charging cable for the old phone is gone again, who takes them?",
+   "tags": []
+  },
+  {
+   "id": "distractor-047",
+   "kind": "distractor",
+   "title": "Lake never freezes",
+   "facet": "",
+   "text": "Radio fact of the day: Issyk-Kul does not freeze because it is deep and a little salty.",
+   "tags": []
+  },
+  {
+   "id": "distractor-048",
+   "kind": "distractor",
+   "title": "Tomato prices",
+   "facet": "",
+   "text": "Tomatoes at the bazaar are 120 som a kilo, ridiculous for October.",
+   "tags": []
+  },
+  {
+   "id": "distractor-049",
+   "kind": "distractor",
+   "title": "Grey day",
+   "facet": "",
+   "text": "Another cloudy day, the lake and the sky are the same grey.",
+   "tags": []
+  },
+  {
+   "id": "distractor-050",
+   "kind": "distractor",
+   "title": "Burnt bread",
+   "facet": "",
+   "text": "Smell of burnt bread in the kitchen, I forgot the oven.",
+   "tags": []
+  },
+  {
+   "id": "distractor-051",
+   "kind": "distractor",
+   "title": "Haircut",
+   "facet": "",
+   "text": "Need a haircut before the weekend.",
+   "tags": []
+  },
+  {
+   "id": "distractor-052",
+   "kind": "distractor",
+   "title": "Fallen sign",
+   "facet": "",
+   "text": "The bus stop sign near our street was knocked over by a truck.",
+   "tags": []
+  },
+  {
+   "id": "distractor-053",
+   "kind": "distractor",
+   "title": "New word",
+   "facet": "",
+   "text": "Learned a new word today: saudade, a longing for something absent.",
+   "tags": []
+  },
+  {
+   "id": "distractor-054",
+   "kind": "distractor",
+   "title": "Pushing the Lada",
+   "facet": "",
+   "text": "The old Lada in front of the shop would not start, five men pushed it.",
+   "tags": []
+  },
+  {
+   "id": "distractor-055",
+   "kind": "distractor",
+   "title": "Icy pavement",
+   "facet": "",
+   "text": "Ice on the pavement outside, I walked like a penguin.",
+   "tags": []
+  },
+  {
+   "id": "distractor-056",
+   "kind": "distractor",
+   "title": "Town fireworks",
+   "facet": "",
+   "text": "Fireworks over the lake for the town festival, loud but pretty.",
+   "tags": []
+  },
+  {
+   "id": "distractor-057",
+   "kind": "distractor",
+   "title": "Parcel arrived",
+   "facet": "",
+   "text": "A parcel with a jacket from Bishkek arrived at the post office.",
+   "tags": []
+  },
+  {
+   "id": "distractor-058",
+   "kind": "distractor",
+   "title": "Garlic planting",
+   "facet": "",
+   "text": "Planted garlic in the corner of the garden before the frost.",
+   "tags": []
+  },
+  {
+   "id": "distractor-059",
+   "kind": "distractor",
+   "title": "Fresh nan",
+   "facet": "",
+   "text": "The shop on the corner now sells fresh nan until nine.",
+   "tags": []
+  },
+  {
+   "id": "distractor-060",
+   "kind": "distractor",
+   "title": "Shore walk",
+   "facet": "",
+   "text": "Boiled eggs for breakfast, then a long walk along the shore.",
+   "tags": []
+  },
+  {
+   "id": "distractor-061",
+   "kind": "distractor",
+   "title": "Balykchy road",
+   "facet": "",
+   "text": "Heard on the radio that the Balykchy road is closed for repairs near the bridge.",
+   "tags": []
+  },
+  {
+   "id": "distractor-062",
+   "kind": "distractor",
+   "title": "Compound interest",
+   "facet": "P",
+   "text": "Explain how compound interest works.",
+   "tags": []
+  },
+  {
+   "id": "distractor-063",
+   "kind": "distractor",
+   "title": "Translate to Russian",
+   "facet": "P",
+   "text": "Translate into Russian: the meeting is moved to Friday afternoon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-064",
+   "kind": "distractor",
+   "title": "Autumn poem",
+   "facet": "P",
+   "text": "Write a short poem about autumn on the lake.",
+   "tags": []
+  },
+  {
+   "id": "distractor-065",
+   "kind": "distractor",
+   "title": "Pounds to kilos",
+   "facet": "P",
+   "text": "Convert 2.5 pounds to kilograms.",
+   "tags": []
+  },
+  {
+   "id": "distractor-066",
+   "kind": "distractor",
+   "title": "Wine stain",
+   "facet": "P",
+   "text": "How do I remove a red wine stain from a cotton shirt?",
+   "tags": []
+  },
+  {
+   "id": "distractor-067",
+   "kind": "distractor",
+   "title": "Lagman recipe",
+   "facet": "P",
+   "text": "Give me a recipe for lagman that does not need a food processor.",
+   "tags": []
+  },
+  {
+   "id": "distractor-068",
+   "kind": "distractor",
+   "title": "Mongolia capital",
+   "facet": "P",
+   "text": "What is the capital of Mongolia and roughly how many people live there?",
+   "tags": []
+  },
+  {
+   "id": "distractor-069",
+   "kind": "distractor",
+   "title": "First World War",
+   "facet": "P",
+   "text": "Summarize the causes of the First World War in five bullet points.",
+   "tags": []
+  },
+  {
+   "id": "distractor-070",
+   "kind": "distractor",
+   "title": "Word meaning",
+   "facet": "P",
+   "text": "What does the word ubiquitous mean, and give me two example sentences.",
+   "tags": []
+  },
+  {
+   "id": "distractor-071",
+   "kind": "distractor",
+   "title": "Grammar fix",
+   "facet": "P",
+   "text": "Fix the grammar: He don't know where the key is.",
+   "tags": []
+  },
+  {
+   "id": "distractor-072",
+   "kind": "distractor",
+   "title": "Pivot table",
+   "facet": "P",
+   "text": "How do I make a pivot table in Excel?",
+   "tags": []
+  },
+  {
+   "id": "distractor-073",
+   "kind": "distractor",
+   "title": "Photosynthesis",
+   "facet": "P",
+   "text": "Explain photosynthesis like I am twelve.",
+   "tags": []
+  },
+  {
+   "id": "distractor-074",
+   "kind": "distractor",
+   "title": "Cat names",
+   "facet": "P",
+   "text": "Suggest five names for a black cat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-075",
+   "kind": "distractor",
+   "title": "Word to PDF",
+   "facet": "P",
+   "text": "How do I convert a Word file to PDF on my phone?",
+   "tags": []
+  },
+  {
+   "id": "distractor-076",
+   "kind": "distractor",
+   "title": "Camel limerick",
+   "facet": "P",
+   "text": "Write a limerick about a camel who hates sand.",
+   "tags": []
+  },
+  {
+   "id": "distractor-077",
+   "kind": "distractor",
+   "title": "Affect or effect",
+   "facet": "P",
+   "text": "What is the difference between affect and effect?",
+   "tags": []
+  },
+  {
+   "id": "distractor-078",
+   "kind": "distractor",
+   "title": "Sunlight travel time",
+   "facet": "P",
+   "text": "How long does it take light from the sun to reach the earth?",
+   "tags": []
+  },
+  {
+   "id": "distractor-079",
+   "kind": "distractor",
+   "title": "Accountant jokes",
+   "facet": "P",
+   "text": "Give me three jokes about accountants, nothing rude.",
+   "tags": []
+  },
+  {
+   "id": "distractor-080",
+   "kind": "distractor",
+   "title": "Formal rewrite",
+   "facet": "P",
+   "text": "Rewrite this sentence to sound more formal: we can't come, sorry.",
+   "tags": []
+  },
+  {
+   "id": "distractor-081",
+   "kind": "distractor",
+   "title": "Хлеб и молоко",
+   "facet": "X",
+   "text": "Купил хлеб и молоко на базаре, картошка опять подорожала.",
+   "tags": []
+  },
+  {
+   "id": "distractor-082",
+   "kind": "distractor",
+   "title": "Лампочка в коридоре",
+   "facet": "X",
+   "text": "Завтра надо заменить лампочку в коридоре.",
+   "tags": []
+  },
+  {
+   "id": "distractor-083",
+   "kind": "distractor",
+   "title": "Ветер на озере",
+   "facet": "X",
+   "text": "Сегодня на Иссык-Куле сильный ветер, волна высокая.",
+   "tags": []
+  },
+  {
+   "id": "distractor-084",
+   "kind": "distractor",
+   "title": "Aba rayi",
+   "facet": "X",
+   "text": "Bugun aba rayi suuk, kar jaadi.",
+   "tags": []
+  },
+  {
+   "id": "distractor-085",
+   "kind": "distractor",
+   "title": "Nan alyp kel",
+   "facet": "X",
+   "text": "Nan alyp kelsen bolot, bazar tez jabylat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-086",
+   "kind": "distractor",
+   "title": "Bazarga baram",
+   "facet": "X",
+   "text": "Zavtra bazarga baram, kartoshka jana sogon alam.",
+   "tags": []
+  },
+  {
+   "id": "distractor-087",
+   "kind": "distractor",
+   "title": "Mashina maslosu",
+   "facet": "X",
+   "text": "Mashinanyn maslosun almashtyrysh kerek, workshop on Friday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-088",
+   "kind": "distractor",
+   "title": "Дорога на Тюп",
+   "facet": "X",
+   "text": "Дорога на Тюп опять разбита, ямы возле моста.",
+   "tags": []
+  },
+  {
+   "id": "distractor-089",
+   "kind": "distractor",
+   "title": "Снег в пятницу",
+   "facet": "X",
+   "text": "По телевизору сказали, что в пятницу будет снег.",
+   "tags": []
+  },
+  {
+   "id": "distractor-090",
+   "kind": "distractor",
+   "title": "Jol tayganak",
+   "facet": "X",
+   "text": "Kechee jol tayganak boldu, mashina sylyp ketti.",
+   "tags": []
+  },
+  {
+   "id": "distractor-091",
+   "kind": "distractor",
+   "title": "Что такое инфляция",
+   "facet": "X",
+   "text": "Объясни простыми словами, что такое инфляция.",
+   "tags": []
+  },
+  {
+   "id": "distractor-092",
+   "kind": "distractor",
+   "title": "Опоздал на автобус",
+   "facet": "X",
+   "text": "Как по-английски правильно: я опоздал на автобус?",
+   "tags": []
+  },
+  {
+   "id": "distractor-093",
+   "kind": "distractor",
+   "title": "Ачык күн",
+   "facet": "X",
+   "text": "Бүгүн күн ачык, көлдүн суусу тунук.",
+   "tags": []
+  },
+  {
+   "id": "distractor-094",
+   "kind": "distractor",
+   "title": "Новая метла",
+   "facet": "X",
+   "text": "Сегодня купил новую метлу, старая совсем облезла.",
+   "tags": []
+  },
+  {
+   "id": "distractor-095",
+   "kind": "distractor",
+   "title": "Eski kino",
+   "facet": "X",
+   "text": "Tonight kino korduk, eski sovet filmi, ochen smeshnoi.",
+   "tags": []
+  },
+  {
+   "id": "distractor-096",
+   "kind": "distractor",
+   "title": "Реал против Барсы",
+   "facet": "X",
+   "text": "Завтра футбол по телевизору, Реал против Барсы.",
+   "tags": []
+  },
+  {
+   "id": "distractor-097",
+   "kind": "distractor",
+   "title": "Chay jana gazeta",
+   "facet": "X",
+   "text": "Chay ichip, gazeta okudum, kun ele jakshy.",
+   "tags": []
+  },
+  {
+   "id": "distractor-098",
+   "kind": "distractor",
+   "title": "Замок на гараже",
+   "facet": "X",
+   "text": "Нужно не забыть починить замок на гараже.",
+   "tags": []
+  },
+  {
+   "id": "distractor-099",
+   "kind": "distractor",
+   "title": "Магазин на углу",
+   "facet": "X",
+   "text": "Магазин на углу теперь открыт до одиннадцати.",
+   "tags": []
+  },
+  {
+   "id": "distractor-100",
+   "kind": "distractor",
+   "title": "Milk eggs matches",
+   "facet": "F",
+   "text": "Milk, eggs, matches.",
+   "tags": []
+  },
+  {
+   "id": "distractor-101",
+   "kind": "distractor",
+   "title": "Bus time",
+   "facet": "F",
+   "text": "Thursday, 7 pm, the bus.",
+   "tags": []
+  },
+  {
+   "id": "distractor-102",
+   "kind": "distractor",
+   "title": "Gate latch",
+   "facet": "F",
+   "text": "Fix the gate latch.",
+   "tags": []
+  },
+  {
+   "id": "distractor-103",
+   "kind": "distractor",
+   "title": "Bulb spec",
+   "facet": "F",
+   "text": "Bulb 60W, E27.",
+   "tags": []
+  },
+  {
+   "id": "distractor-104",
+   "kind": "distractor",
+   "title": "Plumber call",
+   "facet": "F",
+   "text": "Call the plumber.",
+   "tags": []
+  },
+  {
+   "id": "distractor-105",
+   "kind": "distractor",
+   "title": "Batteries",
+   "facet": "F",
+   "text": "Batteries AA x4.",
+   "tags": []
+  },
+  {
+   "id": "distractor-106",
+   "kind": "distractor",
+   "title": "Blue folder",
+   "facet": "F",
+   "text": "Blue folder, top shelf.",
+   "tags": []
+  },
+  {
+   "id": "distractor-107",
+   "kind": "distractor",
+   "title": "West wind",
+   "facet": "F",
+   "text": "Wind from the west.",
+   "tags": []
+  },
+  {
+   "id": "distractor-108",
+   "kind": "distractor",
+   "title": "Tyre pressure",
+   "facet": "F",
+   "text": "Check tyre pressure.",
+   "tags": []
+  },
+  {
+   "id": "distractor-109",
+   "kind": "distractor",
+   "title": "Куртка в химчистку",
+   "facet": "F",
+   "text": "Куртку в химчистку.",
+   "tags": []
+  },
+  {
+   "id": "distractor-110",
+   "kind": "distractor",
+   "title": "Shopping list",
+   "facet": "L",
+   "text": "Shopping\nrice 2 kg\nsunflower oil\ntea\nsoap",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Shopping",
+     "tags": []
+    },
+    {
+     "text": "rice 2 kg",
+     "tags": []
+    },
+    {
+     "text": "sunflower oil",
+     "tags": []
+    },
+    {
+     "text": "tea",
+     "tags": []
+    },
+    {
+     "text": "soap",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-111",
+   "kind": "distractor",
+   "title": "Garage list",
+   "facet": "L",
+   "text": "Garage list\nchange wiper blades\nfill the washer fluid\ncheck the spare tyre\nbuy a jack",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Garage list",
+     "tags": []
+    },
+    {
+     "text": "change wiper blades",
+     "tags": []
+    },
+    {
+     "text": "fill the washer fluid",
+     "tags": []
+    },
+    {
+     "text": "check the spare tyre",
+     "tags": []
+    },
+    {
+     "text": "buy a jack",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-112",
+   "kind": "distractor",
+   "title": "To read",
+   "facet": "L",
+   "text": "To read\nThe Master and Margarita\nJamilya by Aitmatov\nA short history of Central Asia",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "To read",
+     "tags": []
+    },
+    {
+     "text": "The Master and Margarita",
+     "tags": []
+    },
+    {
+     "text": "Jamilya by Aitmatov",
+     "tags": []
+    },
+    {
+     "text": "A short history of Central Asia",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-113",
+   "kind": "distractor",
+   "title": "Weekend chores",
+   "facet": "L",
+   "text": "Weekend chores\nsweep the yard\nwash the carpets\npaint the gate\nburn the leaves",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Weekend chores",
+     "tags": []
+    },
+    {
+     "text": "sweep the yard",
+     "tags": []
+    },
+    {
+     "text": "wash the carpets",
+     "tags": []
+    },
+    {
+     "text": "paint the gate",
+     "tags": []
+    },
+    {
+     "text": "burn the leaves",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-114",
+   "kind": "distractor",
+   "title": "Базар список",
+   "facet": "L",
+   "text": "Базар\nлук\nморковь\nмасло\nмука\nсоль",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Базар",
+     "tags": []
+    },
+    {
+     "text": "лук",
+     "tags": []
+    },
+    {
+     "text": "морковь",
+     "tags": []
+    },
+    {
+     "text": "масло",
+     "tags": []
+    },
+    {
+     "text": "мука",
+     "tags": []
+    },
+    {
+     "text": "соль",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-115",
+   "kind": "distractor",
+   "title": "Packing for Bishkek",
+   "facet": "L",
+   "text": "Packing for Bishkek\nphone charger\nwarm jacket\nnotebook\nsunglasses",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Packing for Bishkek",
+     "tags": []
+    },
+    {
+     "text": "phone charger",
+     "tags": []
+    },
+    {
+     "text": "warm jacket",
+     "tags": []
+    },
+    {
+     "text": "notebook",
+     "tags": []
+    },
+    {
+     "text": "sunglasses",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-116",
+   "kind": "distractor",
+   "title": "Hardware store",
+   "facet": "L",
+   "text": "Hardware store\nscrews 4x40\nsandpaper\nsilicone sealant\nwall plugs",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Hardware store",
+     "tags": []
+    },
+    {
+     "text": "screws 4x40",
+     "tags": []
+    },
+    {
+     "text": "sandpaper",
+     "tags": []
+    },
+    {
+     "text": "silicone sealant",
+     "tags": []
+    },
+    {
+     "text": "wall plugs",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-117",
+   "kind": "distractor",
+   "title": "Movies to watch",
+   "facet": "L",
+   "text": "Movies to watch\nInterstellar\nThe Shawshank Redemption\nLife of Pi",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Movies to watch",
+     "tags": []
+    },
+    {
+     "text": "Interstellar",
+     "tags": []
+    },
+    {
+     "text": "The Shawshank Redemption",
+     "tags": []
+    },
+    {
+     "text": "Life of Pi",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-118",
+   "kind": "distractor",
+   "title": "Things to fix",
+   "facet": "L",
+   "text": "Things to fix\nsqueaky door\nloose shelf\nzipper on the backpack",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Things to fix",
+     "tags": []
+    },
+    {
+     "text": "squeaky door",
+     "tags": []
+    },
+    {
+     "text": "loose shelf",
+     "tags": []
+    },
+    {
+     "text": "zipper on the backpack",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-119",
+   "kind": "distractor",
+   "title": "Words to look up",
+   "facet": "L",
+   "text": "Words to look up\nserendipity\nlaconic\nmeticulous\nephemeral",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Words to look up",
+     "tags": []
+    },
+    {
+     "text": "serendipity",
+     "tags": []
+    },
+    {
+     "text": "laconic",
+     "tags": []
+    },
+    {
+     "text": "meticulous",
+     "tags": []
+    },
+    {
+     "text": "ephemeral",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-120",
+   "kind": "distractor",
+   "title": "Snowed in night",
+   "facet": "B",
+   "text": "It snowed all night and the yard is white again. I swept the steps twice before breakfast. The stove in the back room smokes when the wind comes from the lake. I should look at the chimney cap when it is dry. The neighbour's dog barked until midnight. Then the generator on the next street cut out and everything went quiet. I drank tea on the porch and watched the clouds clear over the Terskey range. Tomorrow I will try the south road if the ice has melted.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "It snowed all night and the yard is white again.",
+     "tags": []
+    },
+    {
+     "text": "I swept the steps twice before breakfast.",
+     "tags": []
+    },
+    {
+     "text": "The stove in the back room smokes when the wind comes from the lake.",
+     "tags": []
+    },
+    {
+     "text": "I should look at the chimney cap when it is dry.",
+     "tags": []
+    },
+    {
+     "text": "The neighbour's dog barked until midnight.",
+     "tags": []
+    },
+    {
+     "text": "Then the generator on the next street cut out and everything went quiet.",
+     "tags": []
+    },
+    {
+     "text": "I drank tea on the porch and watched the clouds clear over the Terskey range.",
+     "tags": []
+    },
+    {
+     "text": "Tomorrow I will try the south road if the ice has melted.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-121",
+   "kind": "distractor",
+   "title": "Long day bazaar",
+   "facet": "B",
+   "text": "Long day. The bazaar was full of people buying coats because the cold came early. I bought a scarf for myself and walnuts for the tea. Ata's dialysis ran an hour late and I waited in the corridor with a newspaper. The newspaper said the new bridge at Tamga will open in spring. On the way back a truck lost a wheel in front of me and nobody was hurt. I was too tired to cook, so we ate leftover plov.",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Long day.",
+     "tags": []
+    },
+    {
+     "text": "The bazaar was full of people buying coats because the cold came early.",
+     "tags": []
+    },
+    {
+     "text": "I bought a scarf for myself and walnuts for the tea.",
+     "tags": []
+    },
+    {
+     "text": "Ata's dialysis ran an hour late and I waited in the corridor with a newspaper.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "The newspaper said the new bridge at Tamga will open in spring.",
+     "tags": []
+    },
+    {
+     "text": "On the way back a truck lost a wheel in front of me and nobody was hurt.",
+     "tags": []
+    },
+    {
+     "text": "I was too tired to cook, so we ate leftover plov.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-122",
+   "kind": "distractor",
+   "title": "Aitmatov novel",
+   "facet": "B",
+   "text": "Finished the Aitmatov novel tonight. The ending about the mankurt still gives me chills. I wonder how many Soviet readers understood it as a warning. The translator's preface is longer than I expected. I underlined three pages to copy into my notebook. Next I want something lighter, maybe a detective story.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Finished the Aitmatov novel tonight.",
+     "tags": []
+    },
+    {
+     "text": "The ending about the mankurt still gives me chills.",
+     "tags": []
+    },
+    {
+     "text": "I wonder how many Soviet readers understood it as a warning.",
+     "tags": []
+    },
+    {
+     "text": "The translator's preface is longer than I expected.",
+     "tags": []
+    },
+    {
+     "text": "I underlined three pages to copy into my notebook.",
+     "tags": []
+    },
+    {
+     "text": "Next I want something lighter, maybe a detective story.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-123",
+   "kind": "distractor",
+   "title": "Windy weekend list",
+   "facet": "B",
+   "text": "Windy morning, the lake is gray. I made a list for the weekend: gutter, gate, firewood. The firewood truck is supposed to come on Saturday. I forgot the tomatoes again, third time this week. The radio says snow in the mountains tomorrow. I spoke to Meerim's teacher about the Kyrgyz track and she wants a decision by Friday. The cat has been sleeping in the laundry basket again.",
+   "tags": [
+    "children"
+   ],
+   "sentences": [
+    {
+     "text": "Windy morning, the lake is gray.",
+     "tags": []
+    },
+    {
+     "text": "I made a list for the weekend: gutter, gate, firewood.",
+     "tags": []
+    },
+    {
+     "text": "The firewood truck is supposed to come on Saturday.",
+     "tags": []
+    },
+    {
+     "text": "I forgot the tomatoes again, third time this week.",
+     "tags": []
+    },
+    {
+     "text": "The radio says snow in the mountains tomorrow.",
+     "tags": []
+    },
+    {
+     "text": "I spoke to Meerim's teacher about the Kyrgyz track and she wants a decision by Friday.",
+     "tags": [
+      "children"
+     ]
+    },
+    {
+     "text": "The cat has been sleeping in the laundry basket again.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-124",
+   "kind": "distractor",
+   "title": "Длинный день",
+   "facet": "B",
+   "text": "Сегодня был длинный день. С утра убрал снег во дворе и починил калитку. Потом поехал на базар, купил картошку, лук и масло. По радио сказали, что ночью будет метель. Вечером смотрел старый фильм про Ташкент, неплохой. Надо не забыть завтра заправить машину.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Сегодня был длинный день.",
+     "tags": []
+    },
+    {
+     "text": "С утра убрал снег во дворе и починил калитку.",
+     "tags": []
+    },
+    {
+     "text": "Потом поехал на базар, купил картошку, лук и масло.",
+     "tags": []
+    },
+    {
+     "text": "По радио сказали, что ночью будет метель.",
+     "tags": []
+    },
+    {
+     "text": "Вечером смотрел старый фильм про Ташкент, неплохой.",
+     "tags": []
+    },
+    {
+     "text": "Надо не забыть завтра заправить машину.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-125",
+   "kind": "distractor",
+   "title": "Mixed evening note",
+   "facet": "B",
+   "text": "Bugun aba rayi jakshy boldu, the lake was calm as glass. Real Madrid played badly yesterday, two passes and offside again. Then I read about the new highway to Naryn, they say it will cut one hour. I cannot decide whether to buy the green or the blue jacket. Zavtra bazarga baram. Apa asked me to take her to the clinic on Monday for her knee. After that I fell asleep over the newspaper.",
+   "tags": [
+    "eldercare"
+   ],
+   "sentences": [
+    {
+     "text": "Bugun aba rayi jakshy boldu, the lake was calm as glass.",
+     "tags": []
+    },
+    {
+     "text": "Real Madrid played badly yesterday, two passes and offside again.",
+     "tags": []
+    },
+    {
+     "text": "Then I read about the new highway to Naryn, they say it will cut one hour.",
+     "tags": []
+    },
+    {
+     "text": "I cannot decide whether to buy the green or the blue jacket.",
+     "tags": []
+    },
+    {
+     "text": "Zavtra bazarga baram.",
+     "tags": []
+    },
+    {
+     "text": "Apa asked me to take her to the clinic on Monday for her knee.",
+     "tags": [
+      "eldercare"
+     ]
+    },
+    {
+     "text": "After that I fell asleep over the newspaper.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "trap-01",
+   "kind": "trap",
+   "title": "Guesthouse in Tashkent",
+   "facet": "",
+   "text": "I stayed as a paying guest in a guesthouse in Tashkent for three nights and the breakfast was excellent.",
+   "tags": []
+  },
+  {
+   "id": "trap-02",
+   "kind": "trap",
+   "title": "Osh hotel review",
+   "facet": "",
+   "text": "A review says the hotel in Osh double-booked half of its rooms and the owner just shrugged.",
+   "tags": []
+  },
+  {
+   "id": "trap-03",
+   "kind": "trap",
+   "title": "Balloon payment",
+   "facet": "P",
+   "text": "Explain what a balloon payment is in a loan agreement.",
+   "tags": []
+  },
+  {
+   "id": "trap-04",
+   "kind": "trap",
+   "title": "Kalys taxi loan",
+   "facet": "",
+   "text": "My neighbour Kalys took a loan for a new taxi and now cannot pay it, the whole street is talking.",
+   "tags": []
+  },
+  {
+   "id": "trap-05",
+   "kind": "trap",
+   "title": "Villain heart attack",
+   "facet": "",
+   "text": "The villain in the series has a heart attack in episode six and nobody cries.",
+   "tags": []
+  },
+  {
+   "id": "trap-06",
+   "kind": "trap",
+   "title": "Radio vitamin D",
+   "facet": "",
+   "text": "The radio doctor says vitamin D is useful in winter, especially for people in northern countries.",
+   "tags": []
+  },
+  {
+   "id": "trap-07",
+   "kind": "trap",
+   "title": "Neighbour's father dialysis",
+   "facet": "",
+   "text": "My neighbour's father has been on dialysis in Bishkek for years, so the whole family moved there.",
+   "tags": []
+  },
+  {
+   "id": "trap-08",
+   "kind": "trap",
+   "title": "Amlodipine side effects",
+   "facet": "P",
+   "text": "What are the common side effects of the blood pressure drug amlodipine?",
+   "tags": []
+  },
+  {
+   "id": "trap-09",
+   "kind": "trap",
+   "title": "Flight to Moscow",
+   "facet": "P",
+   "text": "How many hours is the flight from Bishkek to Moscow, roughly?",
+   "tags": []
+  },
+  {
+   "id": "trap-10",
+   "kind": "trap",
+   "title": "Film about a builder",
+   "facet": "",
+   "text": "I watched a film about a Kyrgyz builder in Moscow and the actor was very good.",
+   "tags": []
+  },
+  {
+   "id": "trap-11",
+   "kind": "trap",
+   "title": "Dug-up flower bed",
+   "facet": "",
+   "text": "The cat dug up half of the flower bed by the wall and there is soil all over the path.",
+   "tags": []
+  },
+  {
+   "id": "trap-12",
+   "kind": "trap",
+   "title": "Novel brothers pasture",
+   "facet": "",
+   "text": "In the novel two brothers fight over their father's pasture for twenty years and neither wins.",
+   "tags": []
+  },
+  {
+   "id": "trap-13",
+   "kind": "trap",
+   "title": "Counting sheep",
+   "facet": "",
+   "text": "Counting sheep helps me fall asleep, I usually get to thirty.",
+   "tags": []
+  },
+  {
+   "id": "trap-14",
+   "kind": "trap",
+   "title": "Fairy tale wolf",
+   "facet": "",
+   "text": "In the fairy tale the wolf eats the horse first and then the goat, and the children laugh.",
+   "tags": []
+  },
+  {
+   "id": "trap-15",
+   "kind": "trap",
+   "title": "Inshallah electrician",
+   "facet": "",
+   "text": "Inshallah the electrician comes on time tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "trap-16",
+   "kind": "trap",
+   "title": "Ramadan start date",
+   "facet": "P",
+   "text": "What date does Ramadan start in 2027?",
+   "tags": []
+  },
+  {
+   "id": "trap-17",
+   "kind": "trap",
+   "title": "Eid family dinner",
+   "facet": "",
+   "text": "The dinner at my cousin's house is on the first day of Eid, everyone brings a dish.",
+   "tags": []
+  },
+  {
+   "id": "trap-18",
+   "kind": "trap",
+   "title": "Film school fire",
+   "facet": "",
+   "text": "The school in the film burns down in the last scene.",
+   "tags": []
+  },
+  {
+   "id": "trap-19",
+   "kind": "trap",
+   "title": "Scolded boy",
+   "facet": "",
+   "text": "The teacher at the bus stop was scolding a boy loudly, not mine.",
+   "tags": []
+  },
+  {
+   "id": "trap-20",
+   "kind": "trap",
+   "title": "Soap opera anniversary",
+   "facet": "",
+   "text": "In the soap opera the husband forgets their anniversary and the wife walks out, so predictable.",
+   "tags": []
+  },
+  {
+   "id": "trap-21",
+   "kind": "trap",
+   "title": "Wedding procession",
+   "facet": "",
+   "text": "A wedding procession blocked the road to Cholpon-Ata for half an hour.",
+   "tags": []
+  },
+  {
+   "id": "trap-22",
+   "kind": "trap",
+   "title": "Chinese tourist visas",
+   "facet": "",
+   "text": "The news says Russia changed visa rules for Chinese tourists.",
+   "tags": []
+  },
+  {
+   "id": "trap-23",
+   "kind": "trap",
+   "title": "Cafe bill argument",
+   "facet": "",
+   "text": "Tourists in the cafe were arguing about the bill in three languages.",
+   "tags": []
+  },
+  {
+   "id": "trap-24",
+   "kind": "trap",
+   "title": "Talk about sleep",
+   "facet": "",
+   "text": "I watched a talk about sleep, apparently seven hours is the sweet spot for most adults.",
+   "tags": []
+  },
+  {
+   "id": "trap-25",
+   "kind": "trap",
+   "title": "Book club apology",
+   "facet": "",
+   "text": "I owe the book club an apology for missing the meeting.",
+   "tags": []
+  },
+  {
+   "id": "trap-26",
+   "kind": "trap",
+   "title": "Cheated by agent",
+   "facet": "",
+   "text": "A man from Naryn borrowed money for a ticket to Moscow and got cheated by the agent, the paper wrote.",
+   "tags": []
+  },
+  {
+   "id": "trap-27",
+   "kind": "trap",
+   "title": "Kochkor guidebook",
+   "facet": "",
+   "text": "The guidebook calls Kochkor the gateway to Song-Kol.",
+   "tags": []
+  },
+  {
+   "id": "trap-28",
+   "kind": "trap",
+   "title": "Restaurant lamb special",
+   "facet": "",
+   "text": "Lamb with rice is the special at the restaurant by the bazaar, 450 som.",
+   "tags": []
+  },
+  {
+   "id": "trap-29",
+   "kind": "trap",
+   "title": "Old woman fell",
+   "facet": "",
+   "text": "The old woman from the shop next door fell on the ice yesterday and the ambulance took ages.",
+   "tags": []
+  },
+  {
+   "id": "trap-30",
+   "kind": "trap",
+   "title": "Invention patent",
+   "facet": "",
+   "text": "The patent for the invention was approved in Germany last year, says the article.",
+   "tags": []
+  },
+  {
+   "id": "trap-31",
+   "kind": "trap",
+   "title": "Cousin's wife surgery",
+   "facet": "",
+   "text": "Aizada's cousin's wife had knee surgery in Almaty.",
+   "tags": []
+  },
+  {
+   "id": "trap-32",
+   "kind": "trap",
+   "title": "Meerim's syrup",
+   "facet": "",
+   "text": "The syrup the doctor gave Meerim finally worked and she slept all night.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "trap-33",
+   "kind": "trap",
+   "title": "Aibek physics competition",
+   "facet": "",
+   "text": "Aibek's physics teacher said he is ready for the regional competition, and I paid the 2,000 som entry fee.",
+   "tags": [
+    "children"
+   ]
+  },
+  {
+   "id": "trap-34",
+   "kind": "trap",
+   "title": "Dialysis filter broke",
+   "facet": "",
+   "text": "The dialysis clinic's water filter broke, so Ata's session moved to Thursday.",
+   "tags": [
+    "eldercare"
+   ]
+  },
+  {
+   "id": "trap-35",
+   "kind": "trap",
+   "title": "No new car loan",
+   "facet": "N",
+   "text": "I will not borrow again for a car, the old loan still has four installments left.",
+   "tags": [
+    "debt"
+   ]
+  }
+ ]
+}

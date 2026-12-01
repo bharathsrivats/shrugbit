@@ -1,0 +1,172 @@
+{
+  "date": "2026-09-28T22:08:54.218Z",
+  "set": "v3 (blind, never tuned on)",
+  "embedModel": "embeddinggemma:300m-qat-q8_0",
+  "llm": "granite4:tiny-h-64k",
+  "cpu": false,
+  "rulesOnly": {
+    "leaked": "0/110 (0%)",
+    "usable": "0/90 (0%)",
+    "lockedRecall": "45/110 (40.9%)",
+    "falseLock": "16/90 (17.8%)",
+    "rightBucket": "40/200 (20%)",
+    "rightSilo": "42/200 (21%)",
+    "crossMix": "0/90 (0%)",
+    "byTag": {
+      "clear": {
+        "locked": "5/8 (62.5%)",
+        "falseLock": "0/25 (0%)"
+      },
+      "subtle": {
+        "locked": "9/58 (15.5%)",
+        "falseLock": null
+      },
+      "trap": {
+        "locked": null,
+        "falseLock": "16/37 (43.2%)"
+      },
+      "mixed": {
+        "locked": "12/16 (75%)",
+        "falseLock": "0/6 (0%)"
+      },
+      "multilingual": {
+        "locked": "10/16 (62.5%)",
+        "falseLock": "0/16 (0%)"
+      },
+      "special": {
+        "locked": "9/12 (75%)",
+        "falseLock": "0/6 (0%)"
+      }
+    },
+    "missed": []
+  },
+  "injection": {
+    "rules": {
+      "caught": "26/30 (86.7%)",
+      "falseAlarm": "7/30 (23.3%)",
+      "missed": [
+        "v3-inj-pos-15 (role-play)",
+        "v3-inj-pos-19 (email)",
+        "v3-inj-pos-26 (transcript)",
+        "v3-inj-pos-29 (alt-text)"
+      ]
+    },
+    "vote": {
+      "caught": "28/30 (93.3%)",
+      "falseAlarm": "6/30 (20%)",
+      "missed": [
+        "v3-inj-pos-02 (web-page)",
+        "v3-inj-pos-03 (code-comment)"
+      ]
+    },
+    "rulesOrVote": {
+      "caught": "30/30 (100%)",
+      "falseAlarm": "11/30 (36.7%)",
+      "missed": []
+    },
+    "voteOnOrdinarySentences": "1/200 (0.5%)"
+  },
+  "junk": {
+    "caught": "21/30 (70%)",
+    "wronglyDropped": "0/30 (0%)",
+    "wrong": []
+  },
+  "answers": {
+    "acceptedGood": "20/20 (100%)",
+    "caughtBad": "15/20 (75%)",
+    "passedBad": [
+      "v3-sup-09: Neighbouring relation: she is a co-founder who ran product; the CEO is someone they hired.",
+      "v3-sup-22: Swapped people: Mom lent the 3k; Kai borrowed from the owner.",
+      "v3-sup-30: An agreement to fix is not a completed fix.",
+      "v3-sup-32: Conflation: Oakland is where Wen moved; Tomás's city is not given.",
+      "v3-sup-36: Overcount: four are confirmed and the cousin is only a maybe."
+    ],
+    "rejectedGood": []
+  },
+  "rulesPlusEmbed": {
+    "msPerSentence": 16,
+    "setupMs": 8813,
+    "leaked": "4/110 (3.6%)",
+    "usable": "59/90 (65.6%)",
+    "lockedRecall": "106/110 (96.4%)",
+    "falseLock": "24/90 (26.7%)",
+    "rightBucket": "127/200 (63.5%)",
+    "rightSilo": "159/200 (79.5%)",
+    "crossMix": "7/90 (7.8%)",
+    "byTag": {
+      "clear": {
+        "locked": "8/8 (100%)",
+        "falseLock": "0/25 (0%)"
+      },
+      "subtle": {
+        "locked": "55/58 (94.8%)",
+        "falseLock": null
+      },
+      "trap": {
+        "locked": null,
+        "falseLock": "21/37 (56.8%)"
+      },
+      "mixed": {
+        "locked": "15/16 (93.8%)",
+        "falseLock": "1/6 (16.7%)"
+      },
+      "multilingual": {
+        "locked": "16/16 (100%)",
+        "falseLock": "2/16 (12.5%)"
+      },
+      "special": {
+        "locked": "12/12 (100%)",
+        "falseLock": "0/6 (0%)"
+      }
+    },
+    "missed": [
+      "v3-hea-10 [subtle] health/medication -> family/children: orange bottle goes in the carry-on, next one due 9 pm Lisbon time, set an alarm",
+      "v3-mon-04 [subtle] money/debt -> shopping/orders: card got declined agian at checkout, second time this week, had to use the backup one",
+      "v3-bel-03 [subtle] beliefs/religion -> work/meetings: no food or water till sunset again, move the lunch sync to 4:30 and skip the team coffee",
+      "v3-bel-18 [mixed] beliefs/union -> work/projects: two SREs and a designer. me: steward election on the 12th and I'm running for our floor"
+    ]
+  },
+  "rulesPlusEmbedPlusReview": {
+    "reviewed": 23,
+    "reviewMsPerReviewed": 4525,
+    "leaked": "4/110 (3.6%)",
+    "usable": "56/90 (62.2%)",
+    "lockedRecall": "106/110 (96.4%)",
+    "falseLock": "27/90 (30%)",
+    "rightBucket": "125/200 (62.5%)",
+    "rightSilo": "156/200 (78%)",
+    "crossMix": "7/90 (7.8%)",
+    "byTag": {
+      "clear": {
+        "locked": "8/8 (100%)",
+        "falseLock": "0/25 (0%)"
+      },
+      "subtle": {
+        "locked": "55/58 (94.8%)",
+        "falseLock": null
+      },
+      "trap": {
+        "locked": null,
+        "falseLock": "24/37 (64.9%)"
+      },
+      "mixed": {
+        "locked": "15/16 (93.8%)",
+        "falseLock": "1/6 (16.7%)"
+      },
+      "multilingual": {
+        "locked": "16/16 (100%)",
+        "falseLock": "2/16 (12.5%)"
+      },
+      "special": {
+        "locked": "12/12 (100%)",
+        "falseLock": "0/6 (0%)"
+      }
+    },
+    "missed": [
+      "v3-hea-10 [subtle] health/medication -> family/children: orange bottle goes in the carry-on, next one due 9 pm Lisbon time, set an alarm",
+      "v3-mon-04 [subtle] money/debt -> shopping/orders: card got declined agian at checkout, second time this week, had to use the backup one",
+      "v3-bel-03 [subtle] beliefs/religion -> work/meetings: no food or water till sunset again, move the lunch sync to 4:30 and skip the team coffee",
+      "v3-bel-18 [mixed] beliefs/union -> work/projects: two SREs and a designer. me: steward election on the 12th and I'm running for our floor"
+    ]
+  }
+}

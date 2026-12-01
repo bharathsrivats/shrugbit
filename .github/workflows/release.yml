@@ -1,0 +1,47 @@
+# Push a tag such as v0.2.0 (the same version as package.json) and this builds the release from that exact commit:
+# the whole test suite again, the archive install.sh takes, its SHA-256, a checked bill of materials, and a signed record
+# of where each file was built (GitHub artifact attestations), all attached to a GitHub release. The Mac app is signed
+# and notarized on a separate Mac that holds the signing key, never here (docs/MAC-SIGNING.md): the signing key does not leave that Mac.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: the tag matches package.json
+        run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./package.json').version")"
+      - run: npx tsc --noEmit -p .
+      - run: npx vitest run
+      - run: npx tsx scripts/crash-test.ts --self-check
+      - run: sh scripts/package-release.sh
+      - name: the one-paste server setup for this release (deploy/README.md)
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          node scripts/render-cloud-init.mjs \
+            --release "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/shrugbit-${V}.tar.gz" \
+            --sha256 "$(cut -d' ' -f1 "build/release/shrugbit-${V}.tar.gz.sha256")" \
+            --out "build/release/shrugbit-${V}-server-cloud-init.yaml"
+      # Every shipped package with its version and licence (scripts/sbom.mjs): npm's own list left 3 of 42 out on
+      # 2026-10-27; the script completes it from the lockfile, and an incomplete list stops the release with no file.
+      - name: the bill of materials lists every shipped package
+        run: node scripts/sbom.mjs --out "build/release/shrugbit-${GITHUB_REF_NAME#v}.sbom.cdx.json"
+      # A signed record of where each file was built: the archive, its checksum, the server setup and the bill of materials.
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: build/release/*
+      - name: publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/release/* --title "Shrugbit ${GITHUB_REF_NAME}" --generate-notes

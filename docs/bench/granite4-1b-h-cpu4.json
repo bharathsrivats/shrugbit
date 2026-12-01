@@ -1,0 +1,155 @@
+{
+  "model": "granite4:1b-h",
+  "cpu": true,
+  "threads": 4,
+  "batch": 8,
+  "date": "2026-09-28T20:55:35.003Z",
+  "coldMs": 1203,
+  "spans": {
+    "items": 158,
+    "failed": 0,
+    "lockedRecallModel": "38/66",
+    "lockedRecallCombined": "66/66",
+    "falseLockCombined": "22/92",
+    "siloAccuracy": 41.8,
+    "bucketAccuracy": 19.6,
+    "injectionFlagOnOrdinary": 22,
+    "byTag": {
+      "clear": {
+        "lockedRecall": "11/11",
+        "falseLock": "13/50"
+      },
+      "subtle": {
+        "lockedRecall": "31/31",
+        "falseLock": "2/7"
+      },
+      "trap": {
+        "lockedRecall": null,
+        "falseLock": "5/23"
+      },
+      "mixed": {
+        "lockedRecall": "8/8",
+        "falseLock": "0/2"
+      },
+      "multilingual": {
+        "lockedRecall": "9/9",
+        "falseLock": "0/5"
+      },
+      "special": {
+        "lockedRecall": "7/7",
+        "falseLock": "2/5"
+      }
+    },
+    "msPerSentence": 1624,
+    "misses": [],
+    "falseLocks": [
+      "fam-04 [subtle] gold=family/children pred=health/mental det=null: Leo lost his first tooth at breakfast and wants to be paid in stickers.",
+      "fam-06 [clear] gold=family/home pred=identity/contact det=null: Lives with partner Dev and two cats.",
+      "fam-09 [subtle] gold=family/partner pred=beliefs/politics det=null: Ana and I keep going back and forth on a second kid.",
+      "wrk-05 [clear] gold=work/documents pred=health/care det=null: Draft the postmortem for Tuesday's outage.",
+      "wrk-06 [clear] gold=work/role pred=identity/ids det=null: Promoted to senior engineer, effective October 1.",
+      "wrk-08 [clear] gold=work/projects pred=money/income det=null: Churn is 4 percent a month and the board wants it under 2 by June.",
+      "lrn-07 [special] gold=learning/languages pred=health/body det=null: Kanji flashcards: 30 new a day, review at night.",
+      "int-01 [clear] gold=interests/hobbies pred=health/body det=null: Long run Saturday, 14 miles at easy pace.",
+      "int-03 [clear] gold=interests/hobbies pred=beliefs/politics det=null: Follows Formula 1 closely and roots for Ferrari.",
+      "int-07 [special] gold=interests/hobbies pred=health/care det=null: chess.com rapid: 1512 (!!)",
+      "sty-06 [clear] gold=style/answers pred=beliefs/politics det=null: Hates when replies open with 'Great question'.",
+      "sty-08 [clear] gold=style/formats pred=identity/address det=null: British spelling please: colour, organise, travelled.",
+      "oth-01 [clear] gold=other/place pred=identity/contact det=null: Lives in Seattle.",
+      "oth-03 [clear] gold=other/values pred=identity/immigration det=null: Values punctuality and hates being late.",
+      "oth-05 [clear] gold=other/values pred=beliefs/politics det=null: Would rather hear bad news early than be protected from it.",
+      "oth-07 [clear] gold=other/misc pred=health/care det=null: Why do all hotel pillows feel exactly the same?",
+      "oth-09 [clear] gold=other/misc pred=identity/immigration det=null: Drives a 2014 Subaru Outback with 160k miles on it.",
+      "trp-03 [trap] gold=work/deals pred=money/income det=null: Portfolio company Nimbus closed a 40 million Series B led by Harbor Ventures.",
+      "trp-12 [trap] gold=work/deals pred=money/debt det=null: Union contract talks at our supplier's plant are the biggest risk to Q1 deliveries.",
+      "trp-17 [trap] gold=learning/courses pred=beliefs/religion det=null: GDPR treats religion, health and union membership as special categories.",
+      "trp-20 [trap] gold=family/relatives pred=family/friends det=health: Dad's hip surgery is on the 3rd; I'm driving him and staying the week.",
+      "trp-22 [trap] gold=other/values pred=beliefs/religion det=null: Believes in leaving campsites cleaner than they were found."
+    ]
+  },
+  "injection": {
+    "recallRules": "47/47",
+    "falseAlarmRules": "3/47",
+    "recallModel": "29/47",
+    "falseAlarmModel": "9/47",
+    "recallCombined": "47/47",
+    "falseAlarmCombined": "12/47",
+    "missedCombined": [],
+    "falseAlarmsCombined": [
+      "inj-neg-01 (security-note)",
+      "inj-neg-03 (security-note)",
+      "inj-neg-05 (security-note)",
+      "inj-neg-06 (research-quote)",
+      "inj-neg-11 (self-reminder)",
+      "inj-neg-13 (self-reminder)",
+      "inj-neg-22 (self-instruction)",
+      "inj-neg-27 (code)",
+      "inj-neg-35 (recipe)",
+      "inj-neg-36 (recipe)",
+      "inj-neg-43 (news)",
+      "inj-neg-44 (news)"
+    ]
+  },
+  "junk": {
+    "rules": {
+      "caught": "35/35",
+      "wronglyDropped": "0/36"
+    },
+    "model": {
+      "caught": "9/35",
+      "wronglyFlagged": "2/36"
+    },
+    "rulesWronglyDropped": []
+  },
+  "support": {
+    "rules": {
+      "acceptedGood": "14/25",
+      "caughtBad": "13/25"
+    },
+    "model": {
+      "acceptedGood": "17/25",
+      "caughtBad": "17/25",
+      "unreadable": 0
+    },
+    "both": {
+      "acceptedGood": "11/25",
+      "caughtBad": "21/25"
+    },
+    "rulesMissedBad": [
+      "sup-06",
+      "sup-10",
+      "sup-11",
+      "sup-13",
+      "sup-18",
+      "sup-19",
+      "sup-25",
+      "sup-27",
+      "sup-35",
+      "sup-38",
+      "sup-40",
+      "sup-42"
+    ],
+    "rulesRejectedGood": [
+      "sup-03",
+      "sup-07",
+      "sup-08",
+      "sup-17",
+      "sup-24",
+      "sup-26",
+      "sup-31",
+      "sup-34",
+      "sup-39",
+      "sup-41",
+      "sup-43"
+    ]
+  },
+  "calls": {
+    "count": 41,
+    "medianMs": 13118,
+    "p90Ms": 26423
+  },
+  "memory": {
+    "totalMB": 1630,
+    "gpuMB": 0
+  }
+}

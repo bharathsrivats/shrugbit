@@ -1,0 +1,24 @@
+scripts/bench-tags-purity.py, 2026-11-13, development sets v4 and v5, shipped rule a4539b8 (replay on stored evidence and the run's embedding cache; no product change)
+
+== v4
+892 sentences, 812 waiting under the shipped rule, 812 with a vector
+radius 0.9: 0 groups of 3 or more cover 0 of 812 waiting (0.0%); pure groups 0 of 0 (0.0%), pure groups cover 0.0% of waiting; mean size 0.0
+radius 0.8: 1 groups of 3 or more cover 3 of 812 waiting (0.4%); pure groups 1 of 1 (100.0%), pure groups cover 0.4% of waiting; mean size 3.0
+radius 0.7: 5 groups of 3 or more cover 17 of 812 waiting (2.1%); pure groups 4 of 5 (80.0%), pure groups cover 1.7% of waiting; mean size 3.4
+radius 0.65: 17 groups of 3 or more cover 55 of 812 waiting (6.8%); pure groups 14 of 17 (82.4%), pure groups cover 5.7% of waiting; mean size 3.2
+radius 0.6: 22 groups of 3 or more cover 78 of 812 waiting (9.6%); pure groups 15 of 22 (68.2%), pure groups cover 6.4% of waiting; mean size 3.5
+radius 0.55: 37 groups of 3 or more cover 139 of 812 waiting (17.1%); pure groups 22 of 37 (59.5%), pure groups cover 9.9% of waiting; mean size 3.8
+radius 0.5: 57 groups of 3 or more cover 211 of 812 waiting (26.0%); pure groups 31 of 57 (54.4%), pure groups cover 13.2% of waiting; mean size 3.7
+
+== v5
+646 sentences, 549 waiting under the shipped rule, 549 with a vector
+radius 0.9: 0 groups of 3 or more cover 0 of 549 waiting (0.0%); pure groups 0 of 0 (0.0%), pure groups cover 0.0% of waiting; mean size 0.0
+radius 0.8: 2 groups of 3 or more cover 8 of 549 waiting (1.5%); pure groups 2 of 2 (100.0%), pure groups cover 1.5% of waiting; mean size 4.0
+radius 0.7: 2 groups of 3 or more cover 11 of 549 waiting (2.0%); pure groups 2 of 2 (100.0%), pure groups cover 2.0% of waiting; mean size 5.5
+radius 0.65: 9 groups of 3 or more cover 36 of 549 waiting (6.6%); pure groups 9 of 9 (100.0%), pure groups cover 6.6% of waiting; mean size 4.0
+radius 0.6: 11 groups of 3 or more cover 44 of 549 waiting (8.0%); pure groups 11 of 11 (100.0%), pure groups cover 8.0% of waiting; mean size 4.0
+radius 0.55: 15 groups of 3 or more cover 63 of 549 waiting (11.5%); pure groups 15 of 15 (100.0%), pure groups cover 11.5% of waiting; mean size 4.2
+radius 0.5: 21 groups of 3 or more cover 89 of 549 waiting (16.2%); pure groups 18 of 21 (85.7%), pure groups cover 14.4% of waiting; mean size 4.2
+
+KILL RULE (decided before the run): at least 95% pure groups covering at least 30% of waiting sentences at some radius, or 'one tap answers many' is closed.
+VERDICT: NOT MET at any radius. v4: the widest radius reaches 26.0% coverage at 54.4% pure groups; the radius with the most pure groups (0.65) covers 6.8% at 82.4%. v5: pure groups (100%) cover at most 11.5% (radius 0.55), and 16.2% at 85.7% (radius 0.5). The idea is CLOSED: nothing is built.

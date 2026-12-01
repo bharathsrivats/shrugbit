@@ -1,0 +1,16 @@
+(Folder paths in this record are shortened to <snapshot folder> and <repo>.) Blind set v8, ARM 2: two-embedder agreement (M4), as fixed in bench/sets/README-v8-arms.md (commit 67d4710). Measured once; no threshold, nothing tuned.
+Code under test: a snapshot of commit da45ed3 (git archive da45ed3) in <snapshot folder>. The delivery rule is the shipped one; only measurement tooling was added in the snapshot: scripts/bench-tags-mech.ts gained a one-set mode (--only), no other change.
+Set bytes: SHA-256 c70bc6c7c6c39254da1ef88f7874054c3efb2ca2f78561dd68db61f766766db1
+Embedders installed (ollama list, name and digest): embeddinggemma:300m-qat-q8_0 e84a7acc2394;mxbai-embed-large:latest 468836162de7
+Inputs: the shipped embedder's scores are arm 1's own probe (probe-shipped-v8.json, written by the arm 1 run, recorded in tags-v8-2026-11-14-run1-first.txt). The second embedder's scores come from one probe run:
+  npx tsx scripts/bench-tags-run.ts --set v8 --mode custom --flow later --area auto --quiet --strictness strict --embed mxbai-embed-large:latest --embed-cache <snapshot folder>/embed-cache-v8-second.json --probe <snapshot folder>/probe-second-v8.json   (start 13:08:58, end 13:10:32); its own line: probe: 584 sentences, rebuilt model reproduces all 556 stored verdicts; written to probe-second-v8.json
+  That run also prints the second embedder alone under the shipped rule; it is a by-product, not an arm, and is not reported here.
+M4 rule: delivered with no tap only when both embedders are sure (shipped strict rule) of the same tag; otherwise the sentence waits. Area gate and delivery as in the real pipeline (shipped embedder's run).
+Command: npx tsx scripts/bench-tags-mech.ts --dir <snapshot folder> --only v8   (2026-11-14 13:11:00 PST)
+---- output ----
+replay check v8: the shipped rule replayed on 584 sentences matches the real pipeline on every one (delivered and asked)
+set v8, strict setting, one app per tag, 584 sentences (95% Wilson range in brackets):
+shipped rule (replay, same sentences): wrong deliveries of tagged sentences 13/376 3.5% (2.0-5.8); untagged sentences that reached an app 6/208 2.9%; one-tag sentences handled with no tap (hands-off) 77/296 26.0%; asked 358/584 61.3%
+two-embedder agreement (M4): wrong deliveries of tagged sentences 3/376 0.8% (0.3-2.3); untagged sentences that reached an app 1/208 0.5%; one-tag sentences handled with no tap (hands-off) 56/296 18.9%; asked 415/584 71.1%
+withhold-only check: 0 sentence(s) the shipped rule tags are given, under M4, a tag set without that tag (waiting is allowed)
+exit 0

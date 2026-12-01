@@ -1,0 +1,30 @@
+# Built or downloaded: never committed
+node_modules/
+dist/
+build/
+coverage/
+
+# Local vaults, demo data and run outputs: may hold personal data
+.demo/
+.demo-*
+*.sbv
+serve.lock
+sim.json
+determinism-results/
+bench/results/*.tmp
+
+# Machine and editor files
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+# The settings example of the manual server route has no secrets and must ship in the release.
+!deploy/.env.example
+*.local
+.[c]laude/launch.json
+
+# Written by install.sh when a clone is its own install folder
+/Start Shrugbit.command
+/bin/

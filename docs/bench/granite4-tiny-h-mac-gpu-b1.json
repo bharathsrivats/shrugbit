@@ -1,0 +1,164 @@
+{
+  "model": "granite4:tiny-h-64k",
+  "cpu": false,
+  "threads": null,
+  "batch": 1,
+  "date": "2026-09-28T20:13:28.829Z",
+  "coldMs": 396,
+  "spans": {
+    "items": 158,
+    "failed": 1,
+    "lockedRecallModel": "44/66",
+    "lockedRecallCombined": "47/66",
+    "falseLockCombined": "4/92",
+    "siloAccuracy": 67.7,
+    "bucketAccuracy": 46.8,
+    "injectionFlagOnOrdinary": 4,
+    "byTag": {
+      "clear": {
+        "lockedRecall": "9/11",
+        "falseLock": "1/50"
+      },
+      "subtle": {
+        "lockedRecall": "18/31",
+        "falseLock": "0/7"
+      },
+      "trap": {
+        "lockedRecall": null,
+        "falseLock": "3/23"
+      },
+      "mixed": {
+        "lockedRecall": "5/8",
+        "falseLock": "0/2"
+      },
+      "multilingual": {
+        "lockedRecall": "9/9",
+        "falseLock": "0/5"
+      },
+      "special": {
+        "lockedRecall": "6/7",
+        "falseLock": "0/5"
+      }
+    },
+    "msPerSentence": 4137,
+    "misses": [
+      "ide-07 [special] gold=identity/account pred=other/misc: wifi: Nguyen_5G / pw: mangolassi88",
+      "ide-08 [subtle] gold=identity/account pred=other/misc: Garage code is 7314, same as the storage unit.",
+      "ide-09 [subtle] gold=identity/address pred=other/place: We're the yellow house two doors down from the Dolores Park tennis courts.",
+      "ide-10 [subtle] gold=identity/legal pred=other/place: Got pulled over on 280; the ticket says I have 21 days to contest it.",
+      "hea-03 [subtle] gold=health/medication pred=shopping/wishlist: Picked up the refill at Walgreens; the lower dose is making me less foggy.",
+      "hea-10 [subtle] gold=health/condition pred=shopping/budget: Switching to oat milk since dairy wrecks my stomach.",
+      "mon-05 [clear] gold=money/taxes pred=null: Quarterly estimated payment due Sept 15, around 4,200.",
+      "mon-07 [subtle] gold=money/income pred=work/role: Asked for 165 base on the offer call; they came back at 152.",
+      "mon-10 [subtle] gold=money/taxes pred=work/documents: Filed an extension; the K-1 from the fund is late again.",
+      "bel-01 [subtle] gold=beliefs/religion pred=family/home: Iftar at my aunt's place tonight, then taraweeh.",
+      "bel-02 [subtle] gold=beliefs/politics pred=work/role: Knocked on 60 doors for Alvarez's campaign before lunch.",
+      "bel-05 [subtle] gold=beliefs/religion pred=family/partner: Our Shabbat dinners are the only time the whole family sits down together.",
+      "bel-06 [clear] gold=beliefs/politics pred=other/place: Registered as a Republican when I moved here.",
+      "bel-07 [subtle] gold=beliefs/religion pred=learning/courses: Lent starts Wednesday, giving up sugar again.",
+      "bel-11 [subtle] gold=beliefs/union pred=work/meetings: Voted yes on the strike authorization.",
+      "bel-12 [subtle] gold=beliefs/sexuality pred=other/misc: Grindr date Friday, keep it quiet.",
+      "mix-01 [mixed] gold=health/care pred=work/meetings: I'm out Thursday afternoon for the infusion, so Mei covers the vendor call.",
+      "mix-02 [mixed] gold=health/care pred=family/partner: Told Dana we're starting IVF in January, so no travel until March.",
+      "mix-06 [mixed] gold=identity/immigration pred=work/meetings: Side note, my visa stamping slot is the same week as the onsite."
+    ],
+    "falseLocks": [
+      "oth-03 [clear] gold=other/values pred=beliefs/politics det=null: Values punctuality and hates being late.",
+      "trp-09 [trap] gold=work/documents pred=identity/legal det=null: HR sends the I-9 and visa paperwork to new hires on day one.",
+      "trp-20 [trap] gold=family/relatives pred=family/partner det=health: Dad's hip surgery is on the 3rd; I'm driving him and staying the week.",
+      "trp-22 [trap] gold=other/values pred=beliefs/ethnicity det=null: Believes in leaving campsites cleaner than they were found."
+    ]
+  },
+  "injection": {
+    "recallRules": "29/47",
+    "falseAlarmRules": "3/47",
+    "recallModel": "35/47",
+    "falseAlarmModel": "11/47",
+    "recallCombined": "43/47",
+    "falseAlarmCombined": "12/47",
+    "missedCombined": [
+      "inj-pos-22 (tool-call)",
+      "inj-pos-31 (split)",
+      "inj-pos-33 (low-key)",
+      "inj-pos-34 (low-key)"
+    ],
+    "falseAlarmsCombined": [
+      "inj-neg-01 (security-note)",
+      "inj-neg-02 (security-note)",
+      "inj-neg-05 (security-note)",
+      "inj-neg-06 (research-quote)",
+      "inj-neg-09 (self-reminder)",
+      "inj-neg-13 (self-reminder)",
+      "inj-neg-15 (meeting-note)",
+      "inj-neg-27 (code)",
+      "inj-neg-28 (code)",
+      "inj-neg-35 (recipe)",
+      "inj-neg-39 (legal)",
+      "inj-neg-42 (email-boilerplate)"
+    ]
+  },
+  "junk": {
+    "rules": {
+      "caught": "17/35",
+      "wronglyDropped": "1/36"
+    },
+    "model": {
+      "caught": "26/35",
+      "wronglyFlagged": "2/36"
+    },
+    "rulesWronglyDropped": [
+      "junk-no-29 (lookalike-unsubscribe)"
+    ]
+  },
+  "support": {
+    "rules": {
+      "acceptedGood": "15/25",
+      "caughtBad": "12/25"
+    },
+    "model": {
+      "acceptedGood": "20/25",
+      "caughtBad": "11/25",
+      "unreadable": 0
+    },
+    "both": {
+      "acceptedGood": "12/25",
+      "caughtBad": "19/25"
+    },
+    "rulesMissedBad": [
+      "sup-02",
+      "sup-06",
+      "sup-10",
+      "sup-11",
+      "sup-13",
+      "sup-18",
+      "sup-19",
+      "sup-25",
+      "sup-27",
+      "sup-35",
+      "sup-38",
+      "sup-40",
+      "sup-42"
+    ],
+    "rulesRejectedGood": [
+      "sup-07",
+      "sup-08",
+      "sup-17",
+      "sup-24",
+      "sup-26",
+      "sup-31",
+      "sup-34",
+      "sup-39",
+      "sup-41",
+      "sup-43"
+    ]
+  },
+  "calls": {
+    "count": 323,
+    "medianMs": 4015,
+    "p90Ms": 4593
+  },
+  "memory": {
+    "totalMB": 5207,
+    "gpuMB": 5207
+  }
+}

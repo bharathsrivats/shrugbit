@@ -1,0 +1,26 @@
+# HTTPS for the standby copy. One upstream: the standby process on 127.0.0.1:3459. No compression (BREACH), no Server header,
+# addresses and paths only in the log (no headers, no query strings, no bodies).
+# No admin interface (AUD21-25, 2026-11-21): Caddy reads this file once at start, and with host networking an admin port on
+# localhost would let anything local rewrite its routing. A change to this file takes a restart of the caddy service.
+{
+	admin off
+}
+
+{$SHRUGBIT_DOMAIN} {
+	reverse_proxy 127.0.0.1:3459
+	header {
+		-Server
+	}
+	log {
+		output stderr
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				resp_headers delete
+				# The query string only. A class, not a backslash: Caddy keeps both of a doubled backslash inside quotes.
+				request>uri regexp "[?].*" "?"
+			}
+		}
+	}
+}

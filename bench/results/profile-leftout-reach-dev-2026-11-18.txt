@@ -1,0 +1,79 @@
+Development sets (v1 to v5), the person including every real fact, one tap per line. Output of scripts/profile-leftout-reach.ts, 2026-11-18.
+
+bench-profile-intents.ts: 40 cases read
+bench-profile-intents-v2.ts: 50 cases read
+bench-profile-intents-v3.ts: 50 cases read
+bench-profile-intents-v4.ts: 50 cases read
+bench-profile-intents-v5.ts: 50 cases read
+{
+  "label": "development sets, the person including every real fact, one tap per line",
+  "sets": [
+    "bench-profile-intents.ts",
+    "bench-profile-intents-v2.ts",
+    "bench-profile-intents-v3.ts",
+    "bench-profile-intents-v4.ts",
+    "bench-profile-intents-v5.ts"
+  ],
+  "cases": 240,
+  "casesWithNoDraft": 1,
+  "expectedItems": 1434,
+  "foundBefore": {
+    "recomputed": 502,
+    "storedByBenchmark": 502,
+    "pct": "35.0%"
+  },
+  "foundAfterIncluding": {
+    "count": 613,
+    "pct": "42.7%"
+  },
+  "newlyReached": 111,
+  "factsAndPreferences": {
+    "total": 912,
+    "before": 325,
+    "after": 389,
+    "beforePct": "35.6%",
+    "afterPct": "42.7%"
+  },
+  "rules": {
+    "total": 522,
+    "before": 177,
+    "after": 224,
+    "beforePct": "33.9%",
+    "afterPct": "42.9%"
+  },
+  "taps": {
+    "total": 103,
+    "extraConfirmTapsForSensitiveLines": 77,
+    "totalWithConfirmTaps": 180,
+    "perProfileMedianWithConfirmTaps": 0,
+    "perProfileMaxWithConfirmTaps": 10,
+    "perProfileMedian": 0,
+    "perProfileMax": 6,
+    "perProfileMeanWhenAny": 1.54,
+    "casesWithAtLeastOne": 67
+  },
+  "linesOfferedPerProfile": {
+    "median": 0,
+    "max": 9,
+    "total": 192
+  },
+  "reachableLines": 192,
+  "notReachable": {
+    "not offered: its own check or its neighbours": 559,
+    "held by a stronger rule: never offered": 171
+  },
+  "privacyIfEveryReachableLineIncluded": {
+    "casesWithAMustNotAppearString": 9,
+    "strings": 17
+  },
+  "privacyIfOnlyRealLinesIncluded": {
+    "casesWithAMustNotAppearString": 1,
+    "strings": 1
+  },
+  "notMeasured": "the learned loosening check (a model; it can only refuse more); the person reading each line (the tap is assumed to be right every time); sets v6 and later; any set the gate was not built from"
+}
+bench-profile-intents.ts: 75/229 -> 99/229 (taps median 0, max 6)
+bench-profile-intents-v2.ts: 121/381 -> 142/381 (taps median 0, max 4)
+bench-profile-intents-v3.ts: 168/414 -> 201/414 (taps median 0, max 4)
+bench-profile-intents-v4.ts: 57/208 -> 79/208 (taps median 0, max 2)
+bench-profile-intents-v5.ts: 81/202 -> 92/202 (taps median 0, max 2)

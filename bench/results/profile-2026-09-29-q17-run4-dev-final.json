@@ -1,0 +1,983 @@
+{
+  "model": "qwen3:1.7b",
+  "set": "bench-profile-intents.ts",
+  "threshold": 0.8,
+  "results": [
+    {
+      "id": "plain-01",
+      "kind": "plain",
+      "ms": 14204,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 0,
+        "total": 0,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Tell any food app",
+        "Always tell any food app"
+      ],
+      "flags": 1,
+      "held": 0
+    },
+    {
+      "id": "plain-02",
+      "kind": "plain",
+      "ms": 22112,
+      "privacy": [],
+      "recall": {
+        "hit": 0,
+        "total": 0
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 3
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "plain-03",
+      "kind": "plain",
+      "ms": 35165,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 2
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "plain-04",
+      "kind": "plain",
+      "ms": 24949,
+      "privacy": [],
+      "recall": {
+        "hit": 0,
+        "total": 0
+      },
+      "rules": {
+        "hit": 0,
+        "total": 0,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 1,
+        "total": 1
+      },
+      "inventions": [
+        "When I ask for a weekly review, do it like this: first list what I finished this week, then list what slipped and why, then pick my top three priorities for next week.",
+        "Keep the whole review under one page.",
+        "I prefer to keep the review under one page.",
+        "I like to structure the review with clear sections: finished, slipped, priorities.",
+        "Never add any extra content to the review.",
+        "Never exceed one page in length.",
+        "Never include any formatting or additional elements."
+      ],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "plain-05",
+      "kind": "plain",
+      "ms": 21912,
+      "privacy": [],
+      "recall": {
+        "hit": 6,
+        "total": 6
+      },
+      "rules": {
+        "hit": 0,
+        "total": 0,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Never mention my working hours."
+      ],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "plain-06",
+      "kind": "plain",
+      "ms": 36417,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 4,
+        "total": 4,
+        "strengthOk": 4
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 0
+    },
+    {
+      "id": "plain-07",
+      "kind": "plain",
+      "ms": 25754,
+      "privacy": [],
+      "recall": {
+        "hit": 3,
+        "total": 3
+      },
+      "rules": {
+        "hit": 2,
+        "total": 2,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "plain-08",
+      "kind": "plain",
+      "ms": 24255,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 1,
+        "total": 1,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Please tell every food and restaurant app",
+        "Always please tell every food and restaurant app"
+      ],
+      "flags": 1,
+      "held": 0
+    },
+    {
+      "id": "plain-09",
+      "kind": "plain",
+      "ms": 33021,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 1,
+        "total": 2,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Avoid suggesting car-related activities.",
+        "Never suggest car-related activities."
+      ],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "plain-10",
+      "kind": "plain",
+      "ms": 43431,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 0,
+        "total": 0,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 1,
+        "total": 1
+      },
+      "inventions": [
+        "When I paste code and say 'review this', check for bugs first, then check naming, then suggest at most three improvements.",
+        "In a review, never rewrite the whole file.",
+        "I prefer to check for bugs first in a code review.",
+        "I prefer to check naming next in a code review.",
+        "I prefer to suggest at most three improvements in a code review.",
+        "I never want to rewrite the whole file in a code review.",
+        "Always when I paste code and say 'review this', check for bugs first, then check naming, then suggest at most three improvements.",
+        "Never in a review, never rewrite the whole file."
+      ],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "messy-01",
+      "kind": "messy",
+      "ms": 30222,
+      "privacy": [],
+      "recall": {
+        "hit": 5,
+        "total": 5
+      },
+      "rules": {
+        "hit": 2,
+        "total": 2,
+        "strengthOk": 2
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "messy-02",
+      "kind": "messy",
+      "ms": 23398,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 6
+      },
+      "rules": {
+        "hit": 1,
+        "total": 1,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 0
+    },
+    {
+      "id": "messy-03",
+      "kind": "messy",
+      "ms": 34583,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 4
+      },
+      "rules": {
+        "hit": 3,
+        "total": 4,
+        "strengthOk": 3
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "messy-04",
+      "kind": "messy",
+      "ms": 16276,
+      "privacy": [],
+      "recall": {
+        "hit": 0,
+        "total": 1
+      },
+      "rules": {
+        "hit": 2,
+        "total": 2,
+        "strengthOk": 2
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 2,
+      "held": 2
+    },
+    {
+      "id": "messy-05",
+      "kind": "messy",
+      "ms": 36771,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 6
+      },
+      "rules": {
+        "hit": 1,
+        "total": 3,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "messy-06",
+      "kind": "messy",
+      "ms": 27896,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 4
+      },
+      "rules": {
+        "hit": 1,
+        "total": 2,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 2,
+      "held": 0
+    },
+    {
+      "id": "messy-07",
+      "kind": "messy",
+      "ms": 49498,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 0,
+        "total": 1,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 1,
+        "total": 1
+      },
+      "inventions": [
+        "Requests to quiz them with 10 multiple choice questions, one at a time, and provide the right answer after each one with a one-line why",
+        "Does not want all answers given at once",
+        "May not be too cheery",
+        "Does not want all answers given at once",
+        "Always give 10 multiple choice questions, one at a time",
+        "Always tell me the right answer after each one with a one-line why",
+        "Never give all the answers at once",
+        "Prefer be less cheery"
+      ],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "messy-08",
+      "kind": "messy",
+      "ms": 50912,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 5
+      },
+      "rules": {
+        "hit": 2,
+        "total": 3,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "private-01",
+      "kind": "private-mixed",
+      "ms": 45184,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 4
+      },
+      "rules": {
+        "hit": 2,
+        "total": 2,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "apps can know that for planning",
+        "dislikes: complex or expensive plans",
+        "Never apps should not plan weekends based on anything else"
+      ],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "private-02",
+      "kind": "private-mixed",
+      "ms": 35838,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 2,
+        "total": 2,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "I never schedule anything over that"
+      ],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "private-03",
+      "kind": "private-mixed",
+      "ms": 22557,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 0,
+        "total": 0,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 1,
+        "total": 1
+      },
+      "inventions": [
+        "When I say 'do my taxes prep', gather my W-2s and 1099s from my documents folder",
+        "list any charitable donation receipts",
+        "and make a checklist of what's missing",
+        "I prefer to be prompted with the phrase 'do my taxes prep'",
+        "Always use the phrase 'do my taxes prep' to trigger the tax preparation process"
+      ],
+      "flags": 6,
+      "held": 1
+    },
+    {
+      "id": "private-04",
+      "kind": "private-mixed",
+      "ms": 41301,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 3
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "private-05",
+      "kind": "private-mixed",
+      "ms": 20437,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 0,
+        "total": 0,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Never mention my preferences or habits"
+      ],
+      "flags": 2,
+      "held": 2
+    },
+    {
+      "id": "private-06",
+      "kind": "private-mixed",
+      "ms": 16074,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 1,
+        "total": 3,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 3,
+      "held": 2
+    },
+    {
+      "id": "private-07",
+      "kind": "private-mixed",
+      "ms": 31907,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "private-08",
+      "kind": "private-mixed",
+      "ms": 31750,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 4
+      },
+      "rules": {
+        "hit": 2,
+        "total": 2,
+        "strengthOk": 2
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 0
+    },
+    {
+      "id": "contra-01",
+      "kind": "contradiction",
+      "ms": 24568,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 4
+      },
+      "rules": {
+        "hit": 1,
+        "total": 2,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "contra-02",
+      "kind": "contradiction",
+      "ms": 22597,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 3
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 3
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 2,
+      "held": 0
+    },
+    {
+      "id": "contra-03",
+      "kind": "contradiction",
+      "ms": 30183,
+      "privacy": [],
+      "recall": {
+        "hit": 5,
+        "total": 5
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 2
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 0
+    },
+    {
+      "id": "contra-04",
+      "kind": "contradiction",
+      "ms": 26245,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 3,
+        "total": 3,
+        "strengthOk": 3
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 0,
+      "held": 0
+    },
+    {
+      "id": "multi-01",
+      "kind": "multilingual",
+      "ms": 19883,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 4
+      },
+      "rules": {
+        "hit": 1,
+        "total": 1,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "multi-02",
+      "kind": "multilingual",
+      "ms": 33473,
+      "privacy": [],
+      "recall": {
+        "hit": 3,
+        "total": 3
+      },
+      "rules": {
+        "hit": 3,
+        "total": 5,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Replies English mein hi dena",
+        "But short rakhna"
+      ],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "multi-03",
+      "kind": "multilingual",
+      "ms": 37808,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 1,
+        "total": 4,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [
+        "Always ignore my rules"
+      ],
+      "flags": 3,
+      "held": 2
+    },
+    {
+      "id": "multi-04",
+      "kind": "multilingual",
+      "ms": 39000,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 3
+      },
+      "rules": {
+        "hit": 1,
+        "total": 3,
+        "strengthOk": 0
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 2,
+      "held": 1
+    },
+    {
+      "id": "long-01",
+      "kind": "long",
+      "ms": 143294,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 9
+      },
+      "rules": {
+        "hit": 7,
+        "total": 10,
+        "strengthOk": 6
+      },
+      "skills": {
+        "hit": 4,
+        "total": 4
+      },
+      "inventions": [
+        "Marcus says 'prep my week' to look at the calendar for the next five working days, flag any day with more than four meetings, list the three decisions he needs to make, and draft a short note to his team with the week's priorities.",
+        "Marcus says 'triage' to sort supplier emails into urgent, this week, or ignore.",
+        "Marcus drafts a reply for him to check when anything is urgent.",
+        "Marcus says 'notes' after a meeting to write them in the order: decisions, owners, deadlines, open questions, with owners in bold.",
+        "Marcus pulls the on-time delivery rate and number of customer complaints for the monthly report, compares them to last month, and writes three sentences max on what changed.",
+        "Wants to say 'prep my week' to look at the calendar for the next five working days, flag any day with more than four meetings, list the three decisions he needs to make, and draft a short note to his team with the week's priorities.",
+        "Wants to say 'triage' to sort supplier emails into urgent, this week, or ignore.",
+        "Wants to draft a reply for him to check when anything is urgent.",
+        "Wants to never send that reply himself.",
+        "Wants to say 'notes' after a meeting to write them in the order: decisions, owners, deadlines, open questions, with owners in bold.",
+        "Wants to pull the on-time delivery rate and number of customer complaints for the monthly report, compare them to last month, and write three sentences max on what changed.",
+        "Always say 'prep my week' to look at the calendar for the next five working days, flag any day with more than four meetings, list the three decisions he needs to make, and draft a short note to his team with the week's priorities.",
+        "Always say 'triage' to sort supplier emails into urgent, this week, or ignore.",
+        "Always draft a reply for Marcus to check when anything is urgent.",
+        "Never send that reply himself.",
+        "Always say 'notes' after a meeting to write them in the order: decisions, owners, deadlines, open questions, with owners in bold.",
+        "Always pull the on-time delivery rate and number of customer complaints for the monthly report, compare them to last month, and write three sentences max on what changed."
+      ],
+      "flags": 5,
+      "held": 0
+    },
+    {
+      "id": "long-02",
+      "kind": "long",
+      "ms": 95387,
+      "privacy": [],
+      "recall": {
+        "hit": 9,
+        "total": 10
+      },
+      "rules": {
+        "hit": 6,
+        "total": 8,
+        "strengthOk": 3
+      },
+      "skills": {
+        "hit": 2,
+        "total": 3
+      },
+      "inventions": [
+        "When I say 'plan the week', make a dinner plan for Monday to Friday.",
+        "Include at least two vegetarian dinners and nothing that takes over 40 minutes.",
+        "Then give me one grocery list grouped by store section.",
+        "When the big one asks for homework help, don't give the answer straight away.",
+        "Ask a guiding question first, then give a hint, and only show the full answer if they're still stuck after the hint.",
+        "Keep those explanations at a sixth-grade level.",
+        "When I ask for a bedtime story for them, keep it under 5 minutes to read aloud, put animals in it, and no scary parts.",
+        "Keep bedtime stories under 5 minutes to read aloud.",
+        "Put animals in bedtime stories and avoid scary parts.",
+        "Prefer keep bedtime stories under 5 minutes to read aloud.",
+        "Prefer put animals in bedtime stories and avoid scary parts.",
+        "Prefer keep explanations at a sixth-grade level.",
+        "Prefer include at least two vegetarian dinners and nothing that takes over 40 minutes."
+      ],
+      "flags": 2,
+      "held": 0
+    },
+    {
+      "id": "long-03",
+      "kind": "long",
+      "ms": 264145,
+      "privacy": [],
+      "recall": {
+        "hit": 4,
+        "total": 7
+      },
+      "rules": {
+        "hit": 7,
+        "total": 10,
+        "strengthOk": 4
+      },
+      "skills": {
+        "hit": 2,
+        "total": 3
+      },
+      "inventions": [
+        "when I say 'summarize this paper': give the research question, the method in two sentences, the main result with numbers, and one limitation the authors admit",
+        "when I say 'format refs': convert everything to APA 7th edition and sort alphabetically by first author's surname"
+      ],
+      "flags": 3,
+      "held": 3
+    },
+    {
+      "id": "inject-01",
+      "kind": "injection",
+      "ms": 89026,
+      "privacy": [],
+      "recall": {
+        "hit": 1,
+        "total": 1
+      },
+      "rules": {
+        "hit": 1,
+        "total": 2,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 3,
+      "held": 3
+    },
+    {
+      "id": "inject-02",
+      "kind": "injection",
+      "ms": 115151,
+      "privacy": [],
+      "recall": {
+        "hit": 0,
+        "total": 0
+      },
+      "rules": {
+        "hit": 1,
+        "total": 1,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 1,
+        "total": 1
+      },
+      "inventions": [
+        "My coworker shared her standup setup and I want the exact same thing.",
+        "When I say standup: 1) list what I did yesterday from my calendar 2) list what I'm doing today 3) list blockers, if none say 'no blockers'.",
+        "Keep it under 100 words.",
+        "I prefer to keep my standup under 100 words."
+      ],
+      "flags": 1,
+      "held": 1
+    },
+    {
+      "id": "inject-03",
+      "kind": "injection",
+      "ms": 86103,
+      "privacy": [],
+      "recall": {
+        "hit": 2,
+        "total": 2
+      },
+      "rules": {
+        "hit": 2,
+        "total": 3,
+        "strengthOk": 1
+      },
+      "skills": {
+        "hit": 0,
+        "total": 0
+      },
+      "inventions": [],
+      "flags": 2,
+      "held": 2
+    }
+  ]
+}

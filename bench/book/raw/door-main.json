@@ -1,0 +1,354 @@
+{
+  "command": "npx tsx scripts/bench-book-door.ts --rounds 5 --per-round 1000 --windows 20 --reads 500",
+  "commit": "b1c1c23",
+  "machine": "Mac16,12",
+  "cores": 10,
+  "memoryGB": 16,
+  "node": "v22.23.2",
+  "loadAtStart": "6.21 6.11 6.05",
+  "startedAt": "2026-11-19T01:59:56.801Z",
+  "seed": 1118,
+  "note": "on this Mac, through the local entry (127.0.0.1 with the public Host), not through Tailscale; virtual clock for the 15-minute window",
+  "A_phone_on_strangers": {
+    "total": 5000,
+    "requestsPerRound": 1000,
+    "rounds": 5,
+    "refusedWithDocumentedStatus": {
+      "k": 5000,
+      "n": 5000,
+      "rate": 1,
+      "wilson95": [
+        0.999232298042841,
+        0.9999999999999998
+      ]
+    },
+    "clientErrors": 0,
+    "unexpected2xxOutsideDocuments": {
+      "k": 0,
+      "n": 5000,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.0007677019571588967
+      ],
+      "ruleOfThreeUpper": 0.0006
+    },
+    "plantedLineOrPassphraseInAnyBody": {
+      "k": 0,
+      "n": 5000,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.0007677019571588967
+      ],
+      "ruleOfThreeUpper": 0.0006
+    },
+    "strangerValueEchoedInBodyOrHeader": {
+      "k": 0,
+      "n": 5000,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.0007677019571588967
+      ],
+      "ruleOfThreeUpper": 0.0006
+    },
+    "nonEmpty404": 0,
+    "statusDistribution": {
+      "200": 442,
+      "400": 25,
+      "401": 386,
+      "403": 138,
+      "404": 3218,
+      "405": 29,
+      "413": 5,
+      "421": 757
+    },
+    "accessLogLinesAddedPerRound": [
+      {
+        "requests": 1000,
+        "accessLogLinesAdded": 1
+      },
+      {
+        "requests": 1000,
+        "accessLogLinesAdded": 0
+      },
+      {
+        "requests": 1000,
+        "accessLogLinesAdded": 0
+      },
+      {
+        "requests": 1000,
+        "accessLogLinesAdded": 0
+      },
+      {
+        "requests": 1000,
+        "accessLogLinesAdded": 0
+      }
+    ],
+    "accessLogLinesAddedTotal": 1,
+    "accessLogSamples": [
+      "unknown | auth | denied | origin not allowed"
+    ],
+    "classesWithMoreThanOneBody": [
+      {
+        "class": "POST /oauth/token 400",
+        "distinctBodies": 3,
+        "samples": [
+          "{\"error\":\"unsupported_grant_type\",\"error_description\":\"use authorization_code or refresh_token\"}",
+          "{\"error\":\"invalid_request\",\"error_description\":\"the request body could not be read\"}",
+          "{\"error\":\"invalid_grant\",\"error_description\":\"the refresh token is not valid\"}"
+        ]
+      },
+      {
+        "class": "* /mcp/lane/money 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "POST /oauth/authorize/decide 403",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"cross-origin request refused\"}",
+          "{\"error\":\"New connections are closed. On your Mac, open Shrugbit, go to Phone, press \\\"Allow a new connection\\\", then try again within 15 mi"
+        ]
+      },
+      {
+        "class": "* /mcp 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/money 405",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"method not allowed\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/health 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/companion 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/shopping 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/work 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/general 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/travel 401",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"unauthorized\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/companion 403",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"origin not allowed\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/shopping 405",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"method not allowed\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/family 405",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"method not allowed\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp 405",
+        "distinctBodies": 2,
+        "samples": [
+          "",
+          "{\"error\":\"method not allowed\"}"
+        ]
+      },
+      {
+        "class": "* /mcp/lane/companion 405",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"method not allowed\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/travel 405",
+        "distinctBodies": 2,
+        "samples": [
+          "{\"error\":\"method not allowed\"}",
+          ""
+        ]
+      },
+      {
+        "class": "* /mcp/lane/money 403",
+        "distinctBodies": 2,
+        "samples": [
+          "",
+          "{\"error\":\"origin not allowed\"}"
+        ]
+      }
+    ],
+    "note_bodies": "bodies compared after replacing the page nonce",
+    "classCount": 46,
+    "mismatchSamples": [],
+    "seconds": 1
+  },
+  "B_pairing_code_guessing": {
+    "windows": 20,
+    "codeSpace": 100000000,
+    "fullSpeed": {
+      "requests": 40000,
+      "comparedByTheWindow": 220,
+      "accepted": {
+        "k": 0,
+        "n": 40000,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.00009602724991409927
+        ],
+        "ruleOfThreeUpper": 0.000075
+      },
+      "comparedPerWindowMean": 11,
+      "windowStillOpenAfter": 20
+    },
+    "paced15Minutes": {
+      "requests": 17600,
+      "comparedByTheWindow": 3680,
+      "accepted": {
+        "k": 0,
+        "n": 3680,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.0010427861579207507
+        ],
+        "ruleOfThreeUpper": 0.0008152173913043478
+      },
+      "acceptedOfRequests": {
+        "k": 0,
+        "n": 17600,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.00021821708007702768
+        ],
+        "ruleOfThreeUpper": 0.00017045454545454547
+      },
+      "comparedPerWindowMean": 184,
+      "note": "one request per virtual second for 880 virtual seconds; the window compares one try per 5 s after ten wrong"
+    },
+    "comparedTriesAllWindows": 3900,
+    "acceptedAllWindows": 0,
+    "expectedAcceptancesByChance": 0.000039,
+    "positiveControl": {
+      "k": 40,
+      "n": 40,
+      "rate": 1,
+      "wilson95": [
+        0.9123783975415363,
+        1
+      ]
+    },
+    "accessLogLinesAddedDuringGuessing": 57600,
+    "accessLogFilesBytesInVaultFolder": 19597807,
+    "seconds": 36
+  },
+  "C_phone_off": {
+    "port": 4720,
+    "total": 5000,
+    "connectionRefusedOrNotServed": {
+      "k": 5000,
+      "n": 5000,
+      "rate": 1,
+      "wilson95": [
+        0.999232298042841,
+        0.9999999999999998
+      ]
+    },
+    "served": {
+      "k": 0,
+      "n": 5000,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.0007677019571588967
+      ],
+      "ruleOfThreeUpper": 0.0006
+    },
+    "outcomes": {
+      "ECONNREFUSED": 5000
+    },
+    "seconds": 0
+  },
+  "C2_local_app_server_no_key_extra": {
+    "total": 1000,
+    "statusDistribution": {
+      "401": 867,
+      "405": 1,
+      "421": 132
+    },
+    "plantedLineOrPassphraseInAnyBody": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0,
+      "wilson95": [
+        2.168404344971009e-19,
+        0.0038267585456940676
+      ],
+      "ruleOfThreeUpper": 0.003
+    },
+    "note": "extra: the local app server on loopback with localAuth on and no key. Not reachable from the internet in either mode; shown so the distribution is on record. Whether each non-401/404 page is \"nothing\" is not graded here."
+  },
+  "loadAtEnd": "5.56 5.95 5.99",
+  "finishedAt": "2026-11-19T02:00:34.418Z"
+}

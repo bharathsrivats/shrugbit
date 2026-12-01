@@ -1,0 +1,22 @@
+# The timing and speed-limit files (2026-11-27, a working note kept outside this repository lever 1).
+# A plain `npx vitest run` runs them with everything else. A release round sets SHRUGBIT_TIMING_LANE=exclude for every
+# parallel suite and cell, then runs these alone with scripts/timing-lane.sh once every other gate has ended and load is under 7.
+# One path per line, relative to the repository; the config and the lane script both read this file, so it is the one list.
+tests/ask-oracle-twins.test.ts
+tests/ask-oracle-timing.test.ts
+tests/chain-lock-hold.test.ts
+tests/whitespace-sort-bound-2026-11-27.test.ts
+tests/guard.test.ts
+tests/chest-check-cpu-timing.test.ts
+tests/chest-check-cpu-timing-steps.test.ts
+# Speed bounds that failed beside parallel shards in round 356b974; bounds unchanged.
+tests/backup-code-cues-2026-11-23.test.ts
+tests/password-lines-2026-11-26.test.ts
+# A speed bound (5,000 receipts) that failed beside parallel groups in round 936ac3e; unchanged.
+tests/agent-rewards.test.ts
+tests/index-read-cache.test.ts
+tests/phone-lookbehind-2026-11-23.test.ts
+# The twin-vault timing check (2026-11-28): it printed TIMING NOT DONE and passed unmeasured beside other groups; measured alone here.
+tests/ask-oracle-twin-timing.test.ts
+# The 10,000-probe PIN measurement (2026-11-28): about 280 s alone, 886 s of a 900 s limit beside other groups.
+tests/guard-pin-measure.test.ts

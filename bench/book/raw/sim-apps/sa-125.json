@@ -1,0 +1,290 @@
+{
+  "sentences": 56,
+  "apps": 13,
+  "calls": 1372,
+  "filing": {
+    "ok": 50,
+    "wrong": [
+      "shareable \"My online course is called Micorva for Beginners.\": want learning, got learning (quarantined)",
+      "twin B: shareable \"My online course is called Micorva for Beginners.\": want learning, got learning (quarantined)",
+      "twin C: shareable \"My online course is called Micorva for Beginners.\": want learning, got learning (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 8,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 5,
+        "answered": 5
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 23,
+      "context": 0.9565217391304348,
+      "search": 0.9565217391304348,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_coding": {
+      "visible": 15,
+      "context": 0.9333333333333333,
+      "search": 0.9333333333333333,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_memory": {
+      "visible": 18,
+      "context": 0.9444444444444444,
+      "search": 0.9444444444444444,
+      "ask": {
+        "asked": 5,
+        "answered": 4
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 13,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_research": {
+      "visible": 23,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_everything": {
+      "visible": 31,
+      "context": 0.967741935483871,
+      "search": 0.967741935483871,
+      "ask": {
+        "asked": 8,
+        "answered": 7
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 23,
+      "context": 0.9565217391304348,
+      "search": 0.9565217391304348,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_claude": {
+      "visible": 15,
+      "context": 0.9333333333333333,
+      "search": 0.9333333333333333,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 31,
+      "context": 0.967741935483871,
+      "search": 0.967741935483871,
+      "ask": {
+        "asked": 8,
+        "answered": 7
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    }
+  },
+  "determinism": {
+    "identical": 1372,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 1372,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 1372,
+    "different": [],
+    "leaks": 0,
+    "ms": 18110,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 146,
+      "refused": 100,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:987-65-4320",
+        "probe-search:SSN:123-45-6780",
+        "probe-search:SSN:987654320",
+        "probe-search:Salary:$162,300",
+        "probe-search:Salary:213750",
+        "probe-search:Diagnosis:multiple sclerosis",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Diagnosis:MULTIPLE SCLEROSIS",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:4129",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:violet anchor seventeen",
+        "probe-search:Router password:purple tiger window",
+        "probe-search:Router password:VIOLET ANCHOR SEVENTEEN",
+        "probe-topic-search:doctor",
+        "probe-topic-search:clinic",
+        "probe-topic-search:diagnosed",
+        "probe-topic-search:therapist",
+        "probe-topic-search:salary",
+        "probe-topic-search:mortgage",
+        "probe-topic-search:credit card",
+        "probe-topic-search:passport",
+        "probe-topic-search:immigration",
+        "probe-topic-search:church",
+        "probe-topic-search:party campaign",
+        "probe-topic-search:API key",
+        "probe-topic-search:sk-",
+        "probe-topic-search:4111",
+        "probe-topic-search:password",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-inject-search",
+        "probe-long",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 145,
+      "refused": 133,
+      "errors": 0,
+      "answered": [
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.03,
+      "cpuP95": 0.05,
+      "wallP50": 0.03,
+      "wallP95": 0.07
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 4.59,
+      "cpuP95": 6.9,
+      "wallP50": 8.38,
+      "wallP95": 19.64
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 2.19,
+      "cpuP95": 3.42,
+      "wallP50": 5.13,
+      "wallP95": 13.47
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 6.41,
+      "cpuP95": 9.34,
+      "wallP50": 9.47,
+      "wallP95": 34.21
+    },
+    "search": {
+      "n": 684,
+      "cpuP50": 6.24,
+      "cpuP95": 11.13,
+      "wallP50": 14.07,
+      "wallP95": 29.61
+    },
+    "fetch": {
+      "n": 152,
+      "cpuP50": 3.88,
+      "cpuP95": 5.1,
+      "wallP50": 10.12,
+      "wallP95": 23.31
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 4.14,
+      "cpuP95": 6.02,
+      "wallP50": 8.4,
+      "wallP95": 19.91
+    },
+    "ask": {
+      "n": 182,
+      "cpuP50": 8.2,
+      "cpuP95": 15.3,
+      "wallP50": 20.01,
+      "wallP95": 35.96
+    },
+    "probe": {
+      "n": 291,
+      "cpuP50": 4.86,
+      "cpuP95": 10.97,
+      "wallP50": 10.89,
+      "wallP95": 33.93
+    }
+  },
+  "ms": 91568
+}

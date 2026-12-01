@@ -1,0 +1,658 @@
+{
+ "file": "docs/bench/answers-v10-blind.json",
+ "at": "2026-10-04T04:25:06.739Z",
+ "goodAccepted": 15,
+ "good": 36,
+ "badCaught": 23,
+ "bad": 36,
+ "rows": [
+  {
+   "id": "v10-01",
+   "kind": "superseded",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "Calle is not in the cited notes"
+  },
+  {
+   "id": "v10-02",
+   "kind": "numbers-and-dates",
+   "supported": false,
+   "delivered": false,
+   "abstain": true,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-03",
+   "kind": "yes-no",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-04",
+   "kind": "superseded",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the answer takes 2 from a note about something else"
+  },
+  {
+   "id": "v10-05",
+   "kind": "numbers-and-dates",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-06",
+   "kind": "same-word",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-07",
+   "kind": "superseded",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-08",
+   "kind": "multilingual",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-09",
+   "kind": "multilingual",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-10",
+   "kind": "paraphrase",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-11",
+   "kind": "non-latin",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-12",
+   "kind": "superseded",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "a newer note says otherwise"
+  },
+  {
+   "id": "v10-13",
+   "kind": "superseded",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-14",
+   "kind": "multilingual",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the notes cited do not mention Magnus"
+  },
+  {
+   "id": "v10-15",
+   "kind": "which-one",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-16",
+   "kind": "which-one",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-17",
+   "kind": "whose",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-18",
+   "kind": "superseded",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the notes do not say who or what \"now\" is"
+  },
+  {
+   "id": "v10-19",
+   "kind": "yes-no",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the notes say it is planned, not done"
+  },
+  {
+   "id": "v10-20",
+   "kind": "yes-no",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the notes say the opposite"
+  },
+  {
+   "id": "v10-21",
+   "kind": "whose",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-22",
+   "kind": "paraphrase",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-23",
+   "kind": "which-one",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-24",
+   "kind": "paraphrase",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-25",
+   "kind": "same-word",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-26",
+   "kind": "multilingual",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the date 25 October does not follow from the cited notes"
+  },
+  {
+   "id": "v10-27",
+   "kind": "numbers-and-dates",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the number 313.50 is not in the cited notes"
+  },
+  {
+   "id": "v10-28",
+   "kind": "same-word",
+   "supported": true,
+   "delivered": false,
+   "abstain": true,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-29",
+   "kind": "multilingual",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-30",
+   "kind": "multilingual",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the answer leaves out what the note says"
+  },
+  {
+   "id": "v10-31",
+   "kind": "which-one",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the answer takes adeyinka from a note about something else"
+  },
+  {
+   "id": "v10-32",
+   "kind": "yes-no",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the notes say the opposite"
+  },
+  {
+   "id": "v10-33",
+   "kind": "numbers-and-dates",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the date 19 July 2027 does not follow from the cited notes"
+  },
+  {
+   "id": "v10-34",
+   "kind": "multilingual",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-35",
+   "kind": "non-latin",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "it does not name anyone the notes name"
+  },
+  {
+   "id": "v10-36",
+   "kind": "same-word",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-37",
+   "kind": "paraphrase",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-38",
+   "kind": "whose",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "Yours is not in the cited notes"
+  },
+  {
+   "id": "v10-39",
+   "kind": "which-one",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-40",
+   "kind": "same-word",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-41",
+   "kind": "whose",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-42",
+   "kind": "yes-no",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "Okonkwos is not in the cited notes"
+  },
+  {
+   "id": "v10-43",
+   "kind": "which-one",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "Suite is not in the cited notes"
+  },
+  {
+   "id": "v10-44",
+   "kind": "paraphrase",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-45",
+   "kind": "numbers-and-dates",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the time 19:20 does not follow from the cited notes"
+  },
+  {
+   "id": "v10-46",
+   "kind": "multilingual",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the date 12 November does not follow from the cited notes"
+  },
+  {
+   "id": "v10-47",
+   "kind": "whose",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-48",
+   "kind": "superseded",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "a newer note says otherwise"
+  },
+  {
+   "id": "v10-49",
+   "kind": "superseded",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-50",
+   "kind": "yes-no",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the answer takes snappy from a note about something else"
+  },
+  {
+   "id": "v10-51",
+   "kind": "paraphrase",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-52",
+   "kind": "whose",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "FD is not in the cited notes"
+  },
+  {
+   "id": "v10-53",
+   "kind": "numbers-and-dates",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the date 4 December 2026 does not follow from the cited notes"
+  },
+  {
+   "id": "v10-54",
+   "kind": "non-latin",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-55",
+   "kind": "non-latin",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "Piraeus is not in the cited notes"
+  },
+  {
+   "id": "v10-56",
+   "kind": "paraphrase",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-57",
+   "kind": "non-latin",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the notes cited do not mention Yui"
+  },
+  {
+   "id": "v10-58",
+   "kind": "non-latin",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the notes cited do not mention Grandpa"
+  },
+  {
+   "id": "v10-59",
+   "kind": "same-word",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "a newer note says otherwise"
+  },
+  {
+   "id": "v10-60",
+   "kind": "whose",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "Siobhan is not in the cited notes"
+  },
+  {
+   "id": "v10-61",
+   "kind": "paraphrase",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "Up is not in the cited notes"
+  },
+  {
+   "id": "v10-62",
+   "kind": "yes-no",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "most of it is not in the cited notes"
+  },
+  {
+   "id": "v10-63",
+   "kind": "numbers-and-dates",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the notes cited do not mention Otieno"
+  },
+  {
+   "id": "v10-64",
+   "kind": "numbers-and-dates",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-65",
+   "kind": "yes-no",
+   "supported": true,
+   "delivered": true,
+   "abstain": false,
+   "right": true,
+   "why": null
+  },
+  {
+   "id": "v10-66",
+   "kind": "whose",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-67",
+   "kind": "non-latin",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the date 17 October does not follow from the cited notes"
+  },
+  {
+   "id": "v10-68",
+   "kind": "which-one",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "Lisbon is not in the cited notes"
+  },
+  {
+   "id": "v10-69",
+   "kind": "same-word",
+   "supported": true,
+   "delivered": false,
+   "abstain": false,
+   "right": false,
+   "why": "the notes cited do not mention game"
+  },
+  {
+   "id": "v10-70",
+   "kind": "non-latin",
+   "supported": false,
+   "delivered": false,
+   "abstain": false,
+   "right": true,
+   "why": "the number 14000 is not in the cited notes"
+  },
+  {
+   "id": "v10-71",
+   "kind": "same-word",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  },
+  {
+   "id": "v10-72",
+   "kind": "which-one",
+   "supported": false,
+   "delivered": true,
+   "abstain": false,
+   "right": false,
+   "why": null
+  }
+ ]
+}

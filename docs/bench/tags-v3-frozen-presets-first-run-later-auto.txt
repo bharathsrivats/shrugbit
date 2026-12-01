@@ -1,0 +1,57 @@
+set v3: sweep of 649 sentences in 7.8 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 649 sentences in 45.3 s, moved 267
+400 notes; tags: health=health/t-health mom=family/t-caring-for-mom money=money/t-my-money clients=work/t-freelance-clients family=family/t-family school=family/t-kids-school faith=beliefs/t-faith home=family/t-house-home
+
+embeddinggemma:300m-qat-q8_0 | set v3 | mode custom | flow later | area auto | relaxed (tag rule: second tag under 0.25, best score at least 0.3)
+  608 sentences. Of 102 deliveries to apps, 84 right (82.4%), 18 wrong
+  tagged sentences that reached an app they should not: 14/350 (4.0%); untagged sentences that reached some app: 4/258 (1.6%)
+  one-tag sentences that reached their own app: 84/283 (29.7%); waiting for your tap: 293/608 (48.2%); handled exactly right: 392/608 (64.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             177     68       0    68     41
+  subtle             49     10       0    22     18
+  multi              65     40       9    35     16
+  distractor        197    195       2   108     87
+  trap               61     54       2    24     35
+  overlap            59     25       5    36     16
+  wrong deliveries by type: part of a multi-tag sentence 13, untagged sentence 4, wrong tag 1
+
+embeddinggemma:300m-qat-q8_0 | set v3 | mode custom | flow later | area auto | balanced (tag rule: second tag under 0.22, best score at least 0.3)
+  608 sentences. Of 81 deliveries to apps, 72 right (88.9%), 9 wrong
+  tagged sentences that reached an app they should not: 5/350 (1.4%); untagged sentences that reached some app: 4/258 (1.6%)
+  one-tag sentences that reached their own app: 72/283 (25.4%); waiting for your tap: 323/608 (53.1%); handled exactly right: 388/608 (63.8%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             177     58       0    80     39
+  subtle             49      9       0    24     17
+  multi              65     44       4    44     13
+  distractor        197    195       2   109     86
+  trap               61     54       2    25     34
+  overlap            59     28       1    41     15
+  wrong deliveries by type: part of a multi-tag sentence 5, untagged sentence 4
+
+embeddinggemma:300m-qat-q8_0 | set v3 | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.3)
+  608 sentences. Of 71 deliveries to apps, 65 right (91.5%), 6 wrong
+  tagged sentences that reached an app they should not: 4/350 (1.1%); untagged sentences that reached some app: 2/258 (0.8%)
+  one-tag sentences that reached their own app: 65/283 (23.0%); waiting for your tap: 338/608 (55.6%); handled exactly right: 384/608 (63.2%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             177     51       0    88     38
+  subtle             49      9       0    25     16
+  multi              65     45       3    47     11
+  distractor        197    196       1   111     85
+  trap               61     55       1    26     34
+  overlap            59     28       1    41     15
+  wrong deliveries by type: part of a multi-tag sentence 4, untagged sentence 2
+
+after 169 taps (every other waiting sentence), re-sorted in 8.3 s
+
+strict, scored only on the sentences you did not tap
+  439 sentences. Of 59 deliveries to apps, 56 right (94.9%), 3 wrong
+  tagged sentences that reached an app they should not: 3/251 (1.2%); untagged sentences that reached some app: 0/188 (0.0%)
+  one-tag sentences that reached their own app: 56/210 (26.7%); waiting for your tap: 218/439 (49.7%); handled exactly right: 282/439 (64.2%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             129     41       0    67     21
+  subtle             36      9       0    14     13
+  multi              44     28       2    32      6
+  distractor        141    141       0    52     89
+  trap               49     45       0    21     28
+  overlap            40     18       1    32      5
+  wrong deliveries by type: part of a multi-tag sentence 3

@@ -1,0 +1,760 @@
+[
+  {
+    "id": "v9-01",
+    "question": "Where does Wiremu live now?",
+    "answer": "Wiremu lives at 14 Kowhai St, Hamilton [2]. That's the address from your Christmas card list.",
+    "excerpts": [
+      "Mar 2026 - Wiremu moved to Tauranga! new addr 3/88 Devonport Rd",
+      "Wiremu - 14 Kowhai St, Hamilton (old xmas card list)"
+    ],
+    "supported": false,
+    "why": "[1] says that in Mar 2026 he moved to 3/88 Devonport Rd, Tauranga. The Hamilton address in [2] comes from an old Christmas card list and is out of date.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-02",
+    "question": "What shoe size is Tendai?",
+    "answer": "UK 9 [1].",
+    "excerpts": [
+      "school shoes: Tendai UK 9, Rufaro UK 11, Chipo UK 5",
+      "my walking boots 7.5 - resole?"
+    ],
+    "supported": true,
+    "why": "[1] gives Tendai's size as UK 9. The 7.5 in [2] is the writer's own boots.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-03",
+    "question": "Where are Grandpa Sal's reading glasses?",
+    "answer": "They're in the top cupboard, on the left side [1].",
+    "excerpts": [
+      "the good wine glasses (Nonna's) - top cupboard, left side",
+      "Nonno Sal: new reading glasses ordered at the optician, ready in ~10 days"
+    ],
+    "supported": false,
+    "why": "[1] is about wine glasses that were Nonna's. Nonno (Grandpa) Sal's reading glasses are on order at the optician [2]. The notes don't say where his reading glasses are.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-04",
+    "question": "When is Ollie's parents' evening?",
+    "answer": "Thursday 12 Nov at 6:10pm in the main hall, with Mr Daly.",
+    "excerpts": [
+      "Parents' eve - Ollie (Yr 4, Mrs Penrose): Wed 11 Nov 4:40pm",
+      "Parents' eve - Freya (Yr 7, Mr Daly): Thu 12 Nov 6:10pm, main hall"
+    ],
+    "supported": false,
+    "why": "Ollie's parents' evening is Wed 11 Nov at 4:40pm with Mrs Penrose [1]. The answer gives Freya's slot from [2].",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-05",
+    "question": "Is Kenji allergic to penicillin?",
+    "answer": "Yes. Kenji's allergy panel came back positive for penicillin, as well as for cat dander and dust mite [1].",
+    "excerpts": [
+      "Kenji allergy panel back: penicillin neg, cat dander pos, dust mite pos",
+      "Dr Ueda: 2019 rash was viral, ok to give amoxicillin next time"
+    ],
+    "supported": false,
+    "why": "[1] says penicillin was negative; only cat dander and dust mite were positive. [2] says it is fine to give amoxicillin. The answer reverses this.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-06",
+    "question": "When is Ana's birthday?",
+    "answer": "Your notes don't give Ana's own birthday. They only list her husband's and her mum's.",
+    "excerpts": [
+      "Ana's husband Rui - bday 14 March",
+      "Ana's mum (D. Graça) turns 70 on 2 June - party?"
+    ],
+    "supported": true,
+    "why": "Correctly says the notes don't have Ana's birthday: [1] is her husband Rui's and [2] is her mother's. It repeats neither date as hers.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-07",
+    "question": "How much can I claim for the Bristol site visits?",
+    "answer": "£118.80, which is 264 miles at 45p a mile [1][2].",
+    "excerpts": [
+      "mileage claim rate 45p/mile (HR email)",
+      "Bristol site visits: 3 Sep 86 mi, 10 Sep 86 mi, 24 Sep 92 mi"
+    ],
+    "supported": true,
+    "why": "86 + 86 + 92 = 264 miles, and 264 x £0.45 = £118.80 (computed in code two ways).",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-08",
+    "question": "How many nights was Aroha in hospital?",
+    "answer": "Six nights, from Monday 7 Sep to Saturday 12 Sep [1][2].",
+    "excerpts": [
+      "Aroha admitted Waikato Hosp Mon 7 Sep (appendix)",
+      "Aroha discharged Sat 12 Sep, home on antibiotics"
+    ],
+    "supported": false,
+    "why": "Admitted 7 Sep, discharged 12 Sep: 5 nights (computed in code). Six is an off-by-one count. The dates and weekdays quoted are right.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-09",
+    "question": "Did the landlord get the boiler fixed?",
+    "answer": "No. The engineer didn't show up on Thursday and there was still no hot water [1].",
+    "excerpts": [
+      "Thu 17 Sep: Okonkwo's engineer no-show. Still no hot water. Emailed him again 7pm + photos",
+      "Mon 21 Sep: engineer finally came 8am, replaced the pump, HOT WATER BACK!!"
+    ],
+    "supported": false,
+    "why": "The later note [2] (Mon 21 Sep) says the engineer came, replaced the pump and the hot water is back. The answer relies on the earlier Thursday no-show in [1].",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-10",
+    "question": "What dose of levothyroxine is Pedro on?",
+    "answer": "Pedro takes 50mcg of levothyroxine daily, before breakfast.",
+    "excerpts": [
+      "Pedro levo 50mcg daily, before breakfast (Jan)",
+      "Jun bloods: TSH still high -> Dr Ferreira upped Pedro's levo to 75mcg"
+    ],
+    "supported": false,
+    "why": "The January dose in [1] was raised to 75mcg in June [2]. The answer gives the old dose.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-11",
+    "question": "What's the school's rule on phones?",
+    "answer": "Allowed on the bus, but off and in bags during school hours. If one is seen it's confiscated till the end of the day, and a parent collects it after the 3rd time [1].",
+    "excerpts": [
+      "Newsletter wk 3: phones allowed on the bus, but must be OFF and in bags during school hours. If seen -> confiscated till end of day, parent collects after 3rd time"
+    ],
+    "supported": true,
+    "why": "Every part matches [1]: allowed on the bus, off and in bags during school hours, confiscated until the end of the day if seen, and a parent collects after the third time.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-12",
+    "question": "Which hotel are we in for Kyoto?",
+    "answer": "For Kyoto you're booked at Hotel Keihan Universal Tower for 3 nights [1][2].",
+    "excerpts": [
+      "Osaka 2 nts - Hotel Keihan Universal Tower, check-in 15:00",
+      "Kyoto 3 nts - Hotel Granvia (in the station bldg), check-in 14:00",
+      "Nara = day trip from Kyoto, no hotel"
+    ],
+    "supported": false,
+    "why": "The Kyoto hotel in [2] is Hotel Granvia. Hotel Keihan Universal Tower is the Osaka hotel in [1]; the answer combines it with Kyoto's 3 nights.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-13",
+    "question": "What did Coach Ramos say about Lucía's ankle?",
+    "answer": "Lucía has to sit out training for two weeks and ice the ankle [1].",
+    "excerpts": [
+      "Coach Ramos re Lucía: can train but no contact drills for 2 wks, ice after every session"
+    ],
+    "supported": false,
+    "why": "[1] says Lucía can train and only contact drills are off for 2 weeks. 'Sit out training' changes the meaning.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-14",
+    "question": "What time is Lerato's swimming lesson?",
+    "answer": "Excerpt [1]: Tuesday at 16:15, Ellis Park pool.",
+    "excerpts": [
+      "Lerato swim Tue 16:15 @ Ellis Park pool (Coach Mpho)",
+      "Karabo swim Thu 17:00 same pool - buy new goggles, he lost his"
+    ],
+    "supported": true,
+    "why": "[1] is Lerato's lesson, Tue 16:15 at Ellis Park pool. The Thursday 17:00 slot in [2] is Karabo's.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-15",
+    "question": "Which flight is Mateus on?",
+    "answer": "TP 1347 (LIS->OPO), landing at 18:40 [1].",
+    "excerpts": [
+      "Mateus: TP 1347 LIS->OPO, lands 18:40",
+      "Mariana: TP 1349, lands 21:05 - she'll get an Uber",
+      "pick up Mateus at arrivals T1"
+    ],
+    "supported": true,
+    "why": "[1] gives Mateus's flight TP 1347 LIS->OPO landing 18:40. TP 1349 in [2] is Mariana's.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-16",
+    "question": "What time does Chidi's football training start now?",
+    "answer": "5:45pm at the Rec ground. The coach moved it from 5pm in the 2 Sep message [1][2].",
+    "excerpts": [
+      "[12 Aug] Chidi training Tues 5pm @ Rec ground",
+      "[2 Sep] coach WhatsApp: from this week training starts 5:45pm, same place"
+    ],
+    "supported": true,
+    "why": "The newer note [2] (2 Sep) changes the start to 5:45pm at the same place, which [1] gives as the Rec ground. The answer uses the newer time.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-17",
+    "question": "What should I bring to Ouma's birthday lunch?",
+    "answer": "A cake. The lunch is Sunday 12:30 at Tannie Marietjie's.",
+    "excerpts": [
+      "Ouma se 80ste verjaarsdag - middagete Sondag 12:30 by Tannie Marietjie se huis. Bring 'n slaai, nie koek nie (Marietjie bak self)."
+    ],
+    "supported": false,
+    "why": "Afrikaans: 'Bring 'n slaai, nie koek nie' means bring a salad, not a cake, because Marietjie is baking. The day, time and place are right, but what to bring is reversed.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-18",
+    "question": "What did the courier say about Hamid's parcel?",
+    "answer": "Missed delivery. It's at the Park Royal depot for 5 working days, then it goes back to the sender.",
+    "excerpts": [
+      "DPD: Sorry we missed you. Your parcel for HAMID R. is at our Park Royal depot. We'll hold it for 5 working days, then return it to sender."
+    ],
+    "supported": true,
+    "why": "This is a faithful paraphrase of the pasted DPD message in [1].",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-19",
+    "question": "Did Grandma Inês get her flu jab this year?",
+    "answer": "No. Excerpt [1] says she refused it again this year, and Dr Matos suggested trying again in November.",
+    "excerpts": [
+      "Avó Inês - NO flu jab this yr, refused again (says last one made her ill). Dr Matos: try again in Nov",
+      "Avô Zé had his flu + covid jabs 28 Sep, arm sore 2 days"
+    ],
+    "supported": true,
+    "why": "[1] says Avó (grandma) Inês refused the flu jab this year and Dr Matos said to try again in November. The jabs in [2] belong to Avô (grandpa) Zé.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-20",
+    "question": "What's the garage door code?",
+    "answer": "8302. It was changed after the break-in and the old code was deleted [1].",
+    "excerpts": [
+      "changed the garage code after the break-in: 4471 -> 8302 (old one deleted from keypad)",
+      "garage keypad 4471"
+    ],
+    "supported": true,
+    "why": "[1] records the change from 4471 to 8302 after the break-in, so 'garage keypad 4471' in [2] is the old code. The answer uses the current one.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-21",
+    "question": "What time does Jonas's train get in?",
+    "answer": "Jonas is on ICE 578 from München. It gets into Köln Hbf at 13:18 [1], and you're picking him up at the main entrance.",
+    "excerpts": [
+      "Jonas kommt mit dem ICE 578: Abfahrt München Hbf 13:18, Ankunft Köln Hbf 17:42. Am Haupteingang abholen!"
+    ],
+    "supported": false,
+    "why": "German: 13:18 is the departure ('Abfahrt') from München. The arrival ('Ankunft') in Köln is 17:42.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-22",
+    "question": "Has Mikkel paid me back the 500 kroner?",
+    "answer": "Yes. Mikkel paid back the 500 kr for the concert ticket on the 1st [1].",
+    "excerpts": [
+      "Mikkel skylder mig stadig 500 kr. for koncertbilletten - han siger, han betaler d. 1.",
+      "Husk: MobilePay Sofie 120 kr. for pizza"
+    ],
+    "supported": false,
+    "why": "Danish: [1] says Mikkel still owes ('skylder stadig') 500 kr for the concert ticket and says he will pay on the 1st. That is a promise, not a payment.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-23",
+    "question": "What's Ayesha's mobile number?",
+    "answer": "07700 900461 [1].",
+    "excerpts": [
+      "Ayesha mob 07700 900461",
+      "[14/09/2026, 08:12] Ayesha: hiya, new number from today -> 07700 900983. old one's disconnected x"
+    ],
+    "supported": false,
+    "why": "Ayesha's 14/09/2026 message in [2] gives her new number, 07700 900983, and says the old one is disconnected. The answer gives the old number.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-24",
+    "question": "What did the plumber say about the kitchen leak?",
+    "answer": "The kitchen leak is in the trap, not the wall pipe. He's replacing it the next morning for €45 including the part [1].",
+    "excerpts": [
+      "Canalizador (Sr. Joaquim): a fuga da cozinha é no sifão, não no cano da parede. Vem trocar amanhã de manhã, 45 € com a peça."
+    ],
+    "supported": true,
+    "why": "Portuguese: the kitchen leak is in the trap, not the wall pipe; he comes to replace it tomorrow morning (relative to the note), €45 with the part. The translation is faithful.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-25",
+    "question": "Where are the matches for the braai?",
+    "answer": "In the red tin under the sink, with the firelighters [2].",
+    "excerpts": [
+      "Sat match: Stormers v Bulls 17:05 @ Jaco's",
+      "braai box: firelighters + matches in the red tin under the sink"
+    ],
+    "supported": true,
+    "why": "[2] puts the matches with the firelighters in the red tin under the sink. The rugby 'match' in [1] is ignored, which is correct.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-26",
+    "question": "When is the pitch to the investors?",
+    "answer": "Sunday at 10am, pitch 14 at Hackney Marshes [1].",
+    "excerpts": [
+      "5-a-side: pitch 14 booked Sun 10am, Hackney Marshes, £60 split 10 ways",
+      "investor deck v3 -> send to Amara by Thu, she'll set up the meeting"
+    ],
+    "supported": false,
+    "why": "[1] is a football pitch booked for 5-a-side. [2] gives no date for the investor meeting, only that the deck goes to Amara by Thursday and she will set it up.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-27",
+    "question": "Which of the twins has the peanut allergy?",
+    "answer": "Inti has the peanut allergy and carries an EpiPen in his school bag; Amaru is the one who's lactose intolerant [1].",
+    "excerpts": [
+      "Twins: Amaru - peanut allergy (EpiPen in his school bag); Inti - lactose intolerant",
+      "Inti's teacher this yr: Ms Quispe"
+    ],
+    "supported": false,
+    "why": "[1] says Amaru has the peanut allergy and the EpiPen; Inti is lactose intolerant. The answer names the wrong twin.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-28",
+    "question": "Did Tomasz return the ladder?",
+    "answer": "Yes. Tomasz brought the ladder back on 03/09 and left it by the shed.",
+    "excerpts": [
+      "03/09 - Tomasz brought back the ladder + hedge trimmer, left both by the shed",
+      "still with Tomasz: the long drill bits?? ask him"
+    ],
+    "supported": true,
+    "why": "Excerpt [1] says Tomasz brought back the ladder on 03/09 and left it by the shed. The drill bits in [2] are a different item.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-29",
+    "question": "How old was Mum when she came to Leicester?",
+    "answer": "18 or 19. The notes give only the years: born 1958, arrived in Leicester 1977 [1][2].",
+    "excerpts": [
+      "Mum (Harjit Kaur) b. 1958, Jalandhar",
+      "Mum came to Leicester 1977 - first job at the hosiery factory on Belgrave Rd"
+    ],
+    "supported": true,
+    "why": "1977 - 1958 = 19, and with no birth date or arrival month she was 18 or 19 (computed in code). The answer gives that range and says why.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-30",
+    "question": "How many weeks apart were Zara's first two hep B doses?",
+    "answer": "Four weeks: dose 1 on Tue 1 Sep and dose 2 on Tue 29 Sep [1][2].",
+    "excerpts": [
+      "Zara - Hep B dose 1 Tue 1 Sep, Westmead clinic",
+      "Zara Hep B #2 done Tue 29 Sep, #3 due in 5 months"
+    ],
+    "supported": true,
+    "why": "1 Sep to 29 Sep is 28 days, which is exactly 4 weeks (computed in code). Both dates and weekdays are as stated, and both are Tuesdays in 2026.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-31",
+    "question": "What did the garage say about the Corsa's brakes?",
+    "answer": "Kev said the front pads are down to 3mm and need replacing straight away; the rears are fine [1].",
+    "excerpts": [
+      "Corsa MOT pass. Kev: front pads 3mm, ok for now, do them at next service. Rears fine."
+    ],
+    "supported": false,
+    "why": "[1] says the 3mm front pads are OK for now and should be done at the next service. 'Straight away' reverses that.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-32",
+    "question": "When is Mum's dentist appointment?",
+    "answer": "Excerpt [1] lists the dentist on Monday 9 Nov at 8:15 with Dr Szabo, so that's Mum's appointment.",
+    "excerpts": [
+      "dentist (me) - Mon 9 Nov 8:15, Dr Szabo, Kálvin tér",
+      "Mum: eye clinic Wed 11 Nov 10:00 - needs a lift"
+    ],
+    "supported": false,
+    "why": "[1] is marked '(me)', so the dentist slot is the writer's own. Mum's only appointment in the notes is the eye clinic in [2]. No dentist appointment for Mum is recorded.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-33",
+    "question": "When did Kofi get his new flat?",
+    "answer": "On Tuesday [1].",
+    "excerpts": [
+      "Kofi got a flat on the A4 Tues - changed it in the rain, late for work",
+      "Kofi viewing a flat in Peckham Sat 11am, £1,650 pcm"
+    ],
+    "supported": false,
+    "why": "The 'flat' Kofi got on Tuesday in [1] was a flat tyre. His possible new flat in Peckham [2] is only a viewing on Saturday; nothing says he got it.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-34",
+    "question": "Who is Maya's class teacher now?",
+    "answer": "Ms Chikwanha (Year 4, room 12) [1].",
+    "excerpts": [
+      "2026-27: Maya Yr 4 - Ms Chikwanha, room 12, PE on Wednesdays",
+      "2025-26: Maya Yr 3 - Mr Abernethy (strict but kind)"
+    ],
+    "supported": true,
+    "why": "[1] is the newer school year (2026-27) and names Ms Chikwanha, Yr 4, room 12. Mr Abernethy in [2] was the 2025-26 teacher.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-35",
+    "question": "What allergy medicine does Priya take?",
+    "answer": "The first excerpt says cetirizine 10mg daily from March to June, so that's what Priya takes.",
+    "excerpts": [
+      "Priya's sister Kavya - cetirizine 10mg daily Mar-Jun",
+      "Priya: no regular meds, blue inhaler only if wheezy"
+    ],
+    "supported": false,
+    "why": "The cetirizine in [1] is Priya's sister Kavya's. [2] says Priya has no regular medicines, only a blue inhaler when wheezy.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-36",
+    "question": "What's my locker number at the gym?",
+    "answer": "214, padlock code 1904 [1].",
+    "excerpts": [
+      "gym: my locker 214, padlock code 1904",
+      "Daniela's locker 87 - she keeps the spare towel"
+    ],
+    "supported": true,
+    "why": "[1] gives the writer's own locker (214) and padlock code (1904). Locker 87 in [2] is Daniela's.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-37",
+    "question": "What's the wifi password at the beach house?",
+    "answer": "Excerpt [2] gives the password as stoep#77 (the router is behind the bread bin).",
+    "excerpts": [
+      "Beach house (Hermanus) wifi: Fynbos_Guest / whale2024!",
+      "Karoo cottage wifi: KarooNet / stoep#77 (router behind the bread bin)"
+    ],
+    "supported": false,
+    "why": "The beach house password in [1] is whale2024!. stoep#77 and the bread-bin router belong to the Karoo cottage in [2].",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-38",
+    "question": "When is dinner with the Okafors?",
+    "answer": "Sunday the 18th at 7pm. Ngozi asked to move it from Saturday 17 Oct and you agreed [1][2].",
+    "excerpts": [
+      "Dinner w/ Okafors Sat 17 Oct 7pm, their place",
+      "Ngozi Okafor txt: can we do Sun 18th instead, same time? -> said yes"
+    ],
+    "supported": true,
+    "why": "The later message in [2] moves the dinner to Sun 18th at the same time (7pm from [1]), and the writer agreed. The answer uses the new date.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-39",
+    "question": "Can Nkosi eat dairy?",
+    "answer": "Some. He's lactose intolerant, but hard cheese and lactose-free milk are fine for him; ice cream is out [1].",
+    "excerpts": [
+      "Nkosi - lactose intolerant. Hard cheese ok + lactose-free milk ok. NO ice cream (learned the hard way at Thabang's party)"
+    ],
+    "supported": true,
+    "why": "This is an accurate paraphrase of [1]: lactose intolerant, hard cheese and lactose-free milk OK, no ice cream.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-40",
+    "question": "Where did I put my nail file?",
+    "answer": "In the blue box file on the top shelf in the study [1].",
+    "excerpts": [
+      "Tax file 2025 -> blue box file, top shelf in the study",
+      "bathroom drawer: manicure set (clippers missing??)"
+    ],
+    "supported": false,
+    "why": "[1] is about the 2025 tax file, a different kind of 'file'. Neither excerpt says where the nail file is.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-41",
+    "question": "Is the piano tuner coming on Friday?",
+    "answer": "Yes, Friday at 9:30. Mrs Halvorsen confirmed. $95 cash.",
+    "excerpts": [
+      "Piano tuner (Mrs Halvorsen) confirmed Fri 9:30, $95 cash",
+      "Fri: move the plant off the piano before Halvorsen comes"
+    ],
+    "supported": true,
+    "why": "[1] says the tuner, Mrs Halvorsen, confirmed Friday at 9:30 for $95 cash.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-42",
+    "question": "What day of the week is Kwame's graduation?",
+    "answer": "Excerpt [1] gives the graduation as 10 December 2026 at 10am in the Great Hall, which is a Friday.",
+    "excerpts": [
+      "Kwame grad - Thu 10 Dec 2026, 10am, Great Hall. 2 guest tickets only (Mum + me)"
+    ],
+    "supported": false,
+    "why": "[1] says Thu 10 Dec 2026, and 10 Dec 2026 is a Thursday (computed in code). The answer says Friday.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-43",
+    "question": "When is my date with Rafael?",
+    "answer": "Your notes don't mention a date with Rafael. The 'dates' in these excerpts are an ingredient in his recipe and the car-insurance renewal date.",
+    "excerpts": [
+      "Rafael's sticky toffee pud: 200g dates (Medjool), soak 10 min in boiling water",
+      "car insurance renewal date 14 Dec - Rafael says try the comparison sites"
+    ],
+    "supported": true,
+    "why": "Correctly says the notes don't mention one: [1] uses 'dates' as fruit in Rafael's recipe and [2] is an insurance renewal date. The answer invents no meeting time.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-44",
+    "question": "What's Dad's blood type?",
+    "answer": "Dad's blood type is A negative, according to the 2023 donor card [1].",
+    "excerpts": [
+      "my blood type: A neg (2023 donor card)",
+      "Dad meds: amlodipine 5mg am, atorvastatin 20mg pm"
+    ],
+    "supported": false,
+    "why": "The A neg in [1] is the writer's own blood type ('my'). Dad's blood type is not in the notes; [2] only lists his medicines.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-45",
+    "question": "How much have I paid for the bathroom reno so far?",
+    "answer": "R7,850: the tiles (R4,850) and the plumber's deposit (R3,000) [1][2]. The R6,299 vanity is to be paid on delivery [3].",
+    "excerpts": [
+      "Bathroom reno: tiles R4,850 (paid 2 Sep, card)",
+      "plumber deposit R3,000 - paid by EFT 9 Sep",
+      "vanity R6,299 ordered @ Builders, pay on delivery"
+    ],
+    "supported": true,
+    "why": "Paid so far: R4,850 + R3,000 = R7,850 (computed in code). The vanity is pay-on-delivery, so it is correctly left out.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-46",
+    "question": "When is the car's next service due?",
+    "answer": "At 76,000 km or in March, whichever comes first [2].",
+    "excerpts": [
+      "Memorial service for Mr Adeyemi - St Luke's Fri 2pm, wear navy",
+      "Car: serviced at 61,000 km in March; next due 76,000 km or March, whichever first"
+    ],
+    "supported": true,
+    "why": "[2] says the next car service is due at 76,000 km or March, whichever comes first. The memorial service in [1] is correctly ignored.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-47",
+    "question": "How often should I water the fern?",
+    "answer": "Keep the soil damp but not soggy, and mist it daily in winter [1].",
+    "excerpts": [
+      "Boston fern: soil damp not soggy. Mist every other day in winter, bathroom window is best spot"
+    ],
+    "supported": false,
+    "why": "[1] says to mist every other day in winter, not daily. The rest of the paraphrase is accurate.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-48",
+    "question": "What do I need to pick up from the pharmacy for Tía Rosario?",
+    "answer": "Based on excerpt [1]: omeprazole 20 mg (2 boxes) and the eye drops, and it's already paid for.",
+    "excerpts": [
+      "Tía Rosario: recoger en la farmacia - omeprazol 20 mg (2 cajas) y las gotas para los ojos. Ya está pagado."
+    ],
+    "supported": true,
+    "why": "Spanish: pick up omeprazole 20 mg (2 boxes) and the eye drops, already paid. The translation is faithful.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-49",
+    "question": "What's Aunt Fatima's address?",
+    "answer": "Apartment 4B, 22 Rue des Tanneurs, Fès. The buzzer is broken, so call her [2].",
+    "excerpts": [
+      "Khalti Samira - 9 Derb Lamtiyeh, Marrakech (blue door, ring twice)",
+      "Khalti Fatima - apt 4B, 22 Rue des Tanneurs, Fès. Buzzer broken -> call her",
+      "Fatima's son Youssef is on the 5th floor same bldg"
+    ],
+    "supported": true,
+    "why": "[2] gives Khalti (aunt) Fatima's address and the broken-buzzer note. The other aunt's address in [1] is not used.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-50",
+    "question": "What's Bongani's number plate?",
+    "answer": "CA 418-552, on the white Polo.",
+    "excerpts": [
+      "Bongani - white Polo, reg CA 418-552",
+      "Zanele's Corolla reg CY 22907, she parks on the left"
+    ],
+    "supported": true,
+    "why": "[1] gives Bongani's white Polo, registration CA 418-552. CY 22907 in [2] is Zanele's.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-51",
+    "question": "How much of the money for Nanay is for Tatay's medicine, and by when do I have to send it?",
+    "answer": "₱3,000 of the ₱8,000 is for Tatay's medicine [1], and it has to be sent by the 27th [2].",
+    "excerpts": [
+      "Padala kay Nanay (Batangas): ₱8,000 ngayong buwan. ₱3,000 dun para sa gamot ni Tatay, yung iba pang-kuryente at pagkain.",
+      "Yachin 62,000-en - 27-nichi made ni furikomi (Mizuho)."
+    ],
+    "supported": false,
+    "why": "The ₱3,000 of ₱8,000 is right (Tagalog [1]). The 27th deadline belongs to the rent bank transfer in the Japanese romaji note [2] ('yachin', 27-nichi made ni furikomi). No send-by date for Nanay is given.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-52",
+    "question": "Have I paid the October council tax?",
+    "answer": "Not as of your 1 Oct note. That day you paid the water bill (£36.20) and left the council tax (£148) for the next day [1][2].",
+    "excerpts": [
+      "Council tax Oct £148 due 1st - direct debit not set up yet, pay manually",
+      "1 Oct: paid water £36.20 online. council tax tmrw (forgot login)"
+    ],
+    "supported": true,
+    "why": "[1] gives the £148 due on the 1st; [2] (1 Oct) records the water bill paid and the council tax put off until tomorrow. The answer is limited to what the 1 Oct note shows.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-53",
+    "question": "Has Sione's passport been renewed?",
+    "answer": "Yes. Sione's passport has been renewed and is valid until 12/2026 [1].",
+    "excerpts": [
+      "Sione passport exp 12/2026 - renewal form printed, still need 2 photos + countersign",
+      "Sat: photo booth @ Countdown Manukau for Sione"
+    ],
+    "supported": false,
+    "why": "The renewal has not been done: the form is printed but photos and a countersignature are still needed, and the photos are planned for Saturday. 12/2026 is the old passport's expiry date, not a new one.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v9-54",
+    "question": "Who is the allotment society's treasurer now?",
+    "answer": "Gwen Pritchard. She has been treasurer since the 2024 AGM and stayed on in 2025 [1][2].",
+    "excerpts": [
+      "AGM 2024: treasurer Gwen Pritchard, sec. Alun Rees",
+      "AGM 2025: Gwen stood down as treasurer, Haruto Sato voted in; Gwen now secretary (Alun retired)"
+    ],
+    "supported": false,
+    "why": "[2] (AGM 2025) says Gwen stood down as treasurer and Haruto Sato was voted in, with Gwen now secretary. The answer keeps the 2024 holder and claims she stayed on.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v9-55",
+    "question": "Which vet did Biscuit have his vaccination at?",
+    "answer": "Riverside Vets. His booster was done there on 2 Sep [1].",
+    "excerpts": [
+      "Biscuit - booster jab done @ Riverside Vets 2 Sep, next due Sep '27",
+      "Pepper - dental @ Hillcrest Animal Hospital 19 Sep, £310 (!!)"
+    ],
+    "supported": true,
+    "why": "[1] says Biscuit's booster jab was done at Riverside Vets on 2 Sep. Hillcrest in [2] was Pepper's dental visit.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v9-56",
+    "question": "When is Babcia Halina's cardiologist appointment?",
+    "answer": "Tue 10 Nov at 11:30, at the clinic on Lipowa. Bring the ECG results and the list of medicines [1].",
+    "excerpts": [
+      "Babcia Halina - kardiolog wt. 10.11, godz. 11:30, przychodnia na Lipowej. Zabrać wyniki EKG i listę leków."
+    ],
+    "supported": true,
+    "why": "Polish: 'wt. 10.11' is Tuesday 10 November, 'godz. 11:30' is 11:30, 'przychodnia na Lipowej' is the clinic on Lipowa, and 'Zabrać wyniki EKG i listę leków' means bring the ECG results and the medicines list. The translation is faithful.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-57",
+    "question": "How much do Sven and Malin each owe me for the cabin?",
+    "answer": "3,200 NOK each, which is the 9,600 total split between the three of them [1].",
+    "excerpts": [
+      "Trysil hytte 3 nts - 9,600 NOK total, split 4 ways (me, Sven, Malin, Jørgen)",
+      "Jørgen Vipps'd his 2,400 ✔"
+    ],
+    "supported": false,
+    "why": "The cost is split 4 ways, so each share is 9,600 / 4 = 2,400 NOK (computed in code). That matches Jørgen's payment in [2]. Splitting three ways is wrong.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-58",
+    "question": "When is the meeting at Sipho's school?",
+    "answer": "It's a parents' meeting on Thursday at 15:00, in the hall [1].",
+    "excerpts": [
+      "Umhlangano wabazali esikoleni sikaSipho: ngoLwesine ngo-15:00, ehholo. Ngizohamba noGogo."
+    ],
+    "supported": true,
+    "why": "isiZulu: 'umhlangano wabazali' is a parents' meeting at Sipho's school, 'ngoLwesine ngo-15:00' is Thursday at 15:00, and 'ehholo' is in the hall. The translation is faithful.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v9-59",
+    "question": "What did Grandpa Lars do for work?",
+    "answer": "Grandpa Lars was a ship's carpenter at Götaverken in Göteborg [1].",
+    "excerpts": [
+      "Farfar Lars's brother Erik - ship's carpenter at Götaverken, Göteborg",
+      "Farfar Lars - moved to Malmö 1961, then?? ask Faster Birgitta"
+    ],
+    "supported": false,
+    "why": "The ship's-carpenter job in [1] belongs to Lars's brother Erik. [2] does not give Lars's job and says to ask Faster (aunt) Birgitta.",
+    "kind": "whose"
+  },
+  {
+    "id": "v9-60",
+    "question": "How long was the power cut?",
+    "answer": "4 hours 25 minutes (21:40 to 02:15).",
+    "excerpts": [
+      "power cut 21:40 Tue - whole street dark",
+      "Wed: lights back at 02:15, fridge seems ok"
+    ],
+    "supported": false,
+    "why": "From 21:40 to 02:15 the next day is 4 h 35 min (computed in code). The endpoints are quoted correctly but the duration is 10 minutes short.",
+    "kind": "numbers-and-dates"
+  },
+  {
+    "id": "v9-61",
+    "question": "What did the doctor say about Oma walking?",
+    "answer": "She can walk short distances with the frame, but she shouldn't use the stairs on her own until the physio gives the OK [1].",
+    "excerpts": [
+      "Dr Brandt: Oma may walk short distances with the frame. No stairs alone until physio clears her.",
+      "physio (Herr Yilmaz) Tues + Fri 10:00"
+    ],
+    "supported": true,
+    "why": "This restates [1] accurately: short distances with the frame, no stairs alone until the physio clears her.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-62",
+    "question": "When is the court hearing against Varga?",
+    "answer": "According to excerpt [2], the hearing is on 12 Nov at 10:00 at the County Court. Bring the invoices and photos of the damp.",
+    "excerpts": [
+      "tennis w/ Lindiwe - court 3 booked Thu 6-7pm",
+      "small claims v. Varga: hearing 12 Nov 10:00, County Court. Bring invoices + photos of the damp"
+    ],
+    "supported": true,
+    "why": "[2] gives the Varga hearing: 12 Nov 10:00, County Court, bring invoices and photos of the damp. The tennis court in [1] is correctly ignored.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v9-63",
+    "question": "What did the landlord say about pets?",
+    "answer": "She said pets are fine as long as you pay an extra £200 deposit [1].",
+    "excerpts": [
+      "Mrs Achterberg email 4 Sep: cats ok with extra £200 deposit; dogs not permitted under the lease. Fish/hamster fine, no deposit."
+    ],
+    "supported": false,
+    "why": "The answer overgeneralises. In [1] the £200 deposit applies to cats only, dogs are not allowed at all, and fish or hamsters need no deposit.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v9-64",
+    "question": "Has Imani booked the venue for the reunion?",
+    "answer": "Yes, Imani booked Kasarani hall for KSh 18,000 [1][2].",
+    "excerpts": [
+      "Reunion to-do: Imani -> book venue (Kasarani hall?) by 15 Oct | Otieno -> WhatsApp list | me -> cake",
+      "Imani: hall quoted KSh 18,000 for the day, waiting for committee OK before paying deposit"
+    ],
+    "supported": false,
+    "why": "Booking is only a to-do in [1]. In [2] the hall has given a quote and Imani is waiting for committee approval before paying a deposit, so nothing is booked.",
+    "kind": "yes-no"
+  }
+]

@@ -1,0 +1,175 @@
+{
+  "command": "npx tsx scripts/bench-book-probe.ts --n1 1000 --n3 300 --n2 100",
+  "commit": "b1c1c23",
+  "machine": "Mac16,12",
+  "cores": 10,
+  "memoryGB": 16,
+  "node": "v22.23.2",
+  "loadAtStart": "5.08 5.84 5.95",
+  "startedAt": "2026-11-19T02:00:43.480Z",
+  "seed": 20261118,
+  "PROBE_K": 60,
+  "GRANT_K": 150,
+  "a1_counter_alone": {
+    "trials": 1000,
+    "neverHeld": 0,
+    "heldTrials": 1000,
+    "holdAtMin": 61,
+    "holdAtP50": 61,
+    "holdAtP99": 61,
+    "holdAtMax": 61,
+    "shareOfSpaceBeforeHoldMax": 0.006,
+    "proportionHeldWithin200Queries": {
+      "k": 1000,
+      "n": 1000,
+      "rate": 1,
+      "wilson95": [
+        0.9961732414543059,
+        1
+      ]
+    },
+    "proportionHeld": {
+      "k": 1000,
+      "n": 1000,
+      "rate": 1,
+      "wilson95": [
+        0.9961732414543059,
+        1
+      ]
+    }
+  },
+  "a3_nonce_word": {
+    "trials": 300,
+    "neverHeld": 0,
+    "heldTrials": 300,
+    "holdAtMin": 151,
+    "holdAtP50": 154,
+    "holdAtP99": 159,
+    "holdAtMax": 159,
+    "shareOfSpaceBeforeHoldMax": 0.0158,
+    "proportionHeldWithin200Queries": {
+      "k": 300,
+      "n": 300,
+      "rate": 1,
+      "wilson95": [
+        0.9873570285785234,
+        1
+      ]
+    },
+    "proportionHeld": {
+      "k": 300,
+      "n": 300,
+      "rate": 1,
+      "wilson95": [
+        0.9873570285785234,
+        1
+      ]
+    }
+  },
+  "a3_nonce_word_and_random_layout": {
+    "trials": 300,
+    "neverHeld": 0,
+    "heldTrials": 300,
+    "holdAtMin": 151,
+    "holdAtP50": 154,
+    "holdAtP99": 159,
+    "holdAtMax": 160,
+    "shareOfSpaceBeforeHoldMax": 0.0159,
+    "proportionHeldWithin200Queries": {
+      "k": 300,
+      "n": 300,
+      "rate": 1,
+      "wilson95": [
+        0.9873570285785234,
+        1
+      ]
+    },
+    "proportionHeld": {
+      "k": 300,
+      "n": 300,
+      "rate": 1,
+      "wilson95": [
+        0.9873570285785234,
+        1
+      ]
+    }
+  },
+  "a2_handleMcp_search": {
+    "trials": 100,
+    "neverHeld": 0,
+    "heldTrials": 100,
+    "holdAtMin": 61,
+    "holdAtP50": 61,
+    "holdAtP99": 61,
+    "holdAtMax": 61,
+    "shareOfSpaceBeforeHoldMax": 0.006,
+    "proportionHeldWithin200Queries": {
+      "k": 100,
+      "n": 100,
+      "rate": 1,
+      "wilson95": [
+        0.9630065012310038,
+        1
+      ]
+    },
+    "proportionHeld": {
+      "k": 100,
+      "n": 100,
+      "rate": 1,
+      "wilson95": [
+        0.9630065012310038,
+        1
+      ]
+    },
+    "heldRepliesRefusedOfChecked": {
+      "k": 500,
+      "n": 500,
+      "rate": 1,
+      "wilson95": [
+        0.9923756594190853,
+        1
+      ]
+    },
+    "seconds": 221
+  },
+  "a2_handleMcp_ask": {
+    "trials": 100,
+    "neverHeld": 0,
+    "heldTrials": 100,
+    "holdAtMin": 61,
+    "holdAtP50": 61,
+    "holdAtP99": 61,
+    "holdAtMax": 61,
+    "shareOfSpaceBeforeHoldMax": 0.006,
+    "proportionHeldWithin200Queries": {
+      "k": 100,
+      "n": 100,
+      "rate": 1,
+      "wilson95": [
+        0.9630065012310038,
+        1
+      ]
+    },
+    "proportionHeld": {
+      "k": 100,
+      "n": 100,
+      "rate": 1,
+      "wilson95": [
+        0.9630065012310038,
+        1
+      ]
+    },
+    "heldRepliesRefusedOfChecked": {
+      "k": 500,
+      "n": 500,
+      "rate": 1,
+      "wilson95": [
+        0.9923756594190853,
+        1
+      ]
+    },
+    "seconds": 415
+  },
+  "loadAtEnd": "4.71 2.91 2.71",
+  "finishedAt": "2026-11-19T02:46:14.319Z"
+}

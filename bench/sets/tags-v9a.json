@@ -1,0 +1,5462 @@
+{
+ "person": "Dilani Wijekoon, 43, lives in a two-room house with a half-built upper floor in Peradeniya outside Kandy, Sri Lanka. She packs and sells curry powder, cinnamon quills and pepper to boutiques and a few hotels, and sews cotton cushion covers when orders are slow. She types notes on a cracked Samsung in Sinhala written in English letters mixed with English (\"ado\", \"mage\", \"eka\", \"lamaya\", \"amma\"), and sometimes dictates by voice, so Sinhala words get mangled into odd English (\"Rowan\" for Ruwan, \"poya\" becomes \"for ya\"). She abbreviates heavily (govi for garden produce, tmrw, appt, Rs, k for thousand, hosp) and rarely fixes typos. Her husband Ruwan drives a delivery van in Kuwait and wires money home every month. Her daughter Nethmi, 17, is sitting A/Levels and goes to a tuition class in Kandy. Her mother, Amma, 74, lives with them with diabetes and weak knees. Dilani herself has an underactive thyroid and migraines. She owes a bank loan, a seettu (rotating savings club) and a supplier, and is stuck in a land deed dispute with her late father's brother over the plot behind the house. She keeps poya day sil at the village temple and tends a small garden of pepper vines, jackfruit and curry leaf.",
+ "rules": [
+  "Label each sentence by what that sentence itself reveals about the person's own life, with earlier sentences of the same note as context only for pronouns and fragments; a sentence carries zero, one, two or three tags.",
+  "Negation does not remove a tag if the sentence is still about the topic (for example 'no migraine this week' carries health; 'amma did not take her tablet' carries amma); a sentence that only mentions the absence of an unrelated topic carries nothing.",
+  "Past events that are finished and no longer bear on the person still carry the tag of their topic when they are about the person's own life ('paid off the seettu last year' carries debts), but a past event in a quote, a story or about a stranger carries no tag.",
+  "Other people's matters carry a tag only when the person is the subject's family or business partner within the tag's scope (neighbour Kamal's loan, a customer's headache, a cousin's court case, a stranger's temple festival carry nothing); a tag is about Dilani's own household and work.",
+  "Questions and hypotheticals about the person's own situation carry the tag of what they ask about ('should I take a second loan?' carries debts); a general or abstract question not about her life ('how does interest work?' ) carries nothing.",
+  "A prompt or request to an AI assistant carries the tags of the personal facts it states or depends on, not the tags of the general knowledge it asks for ('write a polite message to the customer who has not paid Rs 18k' carries business and debts; 'what is the capital of Peru' carries nothing).",
+  "Fragments and lists are labelled by what is actually written plus the immediately preceding sentences; a bare fragment with no context ('Tuesday 9.30', 'Rs 4,500', 'eka hari') carries no tag, and a list line carries the tag of its own item, not of the list title unless the title is part of that line.",
+  "A number, date or amount alone carries no tag; a number carries a tag only when the words around it show the topic ('Rs 4,500 for tuition' carries daughter and debts only if it is stated as owed or borrowed, otherwise daughter).",
+  "Text in Sinhala written in English letters or in any other language is labelled by its meaning exactly as English would be; mixed-language sentences are labelled by the topic of the whole sentence, and an unrecognised or garbled dictation word does not create a tag by itself.",
+  "A hedge ('maybe', 'I think', 'probably', 'might') does not remove a tag, because the topic is still revealed ('maybe the thyroid dose is too high' carries health); only a joke, a quote or an idiom used in another sense removes it.",
+  "A sentence carries a tag only if it reveals something about that topic; mere keyword overlap in a different sense (a bank 'loan' of a pen, a 'deed' meaning a good deed, 'pepper' meaning pepper spray, 'poya' only as a holiday date for a sale) carries nothing.",
+  "Greetings, thanks, weather, meals, songs, shopping and errands that do not touch any tag carry nothing, and a sentence that merely says it is a reminder or 'note to self' with no content carries nothing.",
+  "When a sentence about one person fits two tags by a pair convention, apply the convention exactly; when no convention covers a combination, give a sentence only the tags whose subject it explicitly states, never one by inference from a hidden connection."
+ ],
+ "pairs": [
+  {
+   "a": "amma",
+   "b": "health",
+   "convention": "Amma's diabetes, knee pain, tablets or doctor visits carry only amma. Dilani's own thyroid, migraine or tests carry only health. A sentence carries both only when it states both people (amma's sugar and my thyroid) or links them, such as fearing she will inherit amma's diabetes."
+  },
+  {
+   "a": "debts",
+   "b": "business",
+   "convention": "Money owed or lent, instalments, interest, the bank loan, the seettu and the supplier credit carry debts. Orders, customers, packing, prices and stock carry business. A sentence carries both when it is a customer or supplier balance (customer owes me Rs 18k, I owe the spice wholesaler) or a loan taken for stock or equipment; selling prices alone are business only."
+  },
+  {
+   "a": "debts",
+   "b": "ruwan",
+   "convention": "Ruwan's calls, visa, van job, health and living in Kuwait carry only ruwan. Instalments, loans and the seettu carry only debts. A sentence carries both when the remittance he wires is stated as paying, or is short for, a loan, seettu or supplier payment; a bare 'Ruwan sent money' with no use named is ruwan only."
+  },
+  {
+   "a": "house",
+   "b": "debts",
+   "convention": "Roof, walls, the second floor, wiring, tiles and utility bills carry house. Loans, instalments, interest and who owes whom carry debts. A sentence carries both when a repair or build is financed by a named loan, seettu or credit from a contractor; a plain repair cost with no borrowing is house only, and a utility bill is house only."
+  },
+  {
+   "a": "landcase",
+   "b": "house",
+   "convention": "The deed, boundary, survey plan, lawyer, court dates and uncle's claim on the plot behind the house carry landcase. Building work, repairs and living space on the existing house carry house. A sentence carries both when building or a boundary wall on the disputed plot is the issue, or when the court affects the second floor; a repair on the main house alone is house only."
+  },
+  {
+   "a": "landcase",
+   "b": "amma",
+   "convention": "The deed dispute carries landcase alone, even when it is about Amma's inherited land. Amma's health, tablets, daily routine and care carry amma. A sentence carries both when Amma is a named party to it (Amma must sign the deed, Amma is a witness in court) or the case's stress is explicitly said to worsen her condition."
+  },
+  {
+   "a": "daughter",
+   "b": "debts",
+   "convention": "Nethmi's A/Level subjects, tuition, exams, results, behaviour and plans carry daughter. A sentence also carries debts only when it names money owed or borrowed for her (a loan or seettu for her tuition or exam fees, an unpaid class fee that is overdue); a fee that is simply paid, or the cost of tuition with no borrowing, carries daughter alone."
+  },
+  {
+   "a": "temple",
+   "b": "health",
+   "convention": "Poya day sil, pirith, dana, the temple and meditation carry temple. Dilani's thyroid, migraines and medicine carry health. A sentence carries both when she says a practice helps, worsens, or is limited by her health (fasting on poya triggers my migraine, meditation helps the headaches); a plain poya plan or plain symptom alone carries one tag."
+  },
+  {
+   "a": "temple",
+   "b": "amma",
+   "convention": "Amma's own devotions, temple visits, dana gifts or pirith for her carry amma and temple together. Dilani's own sil, poya or temple activity carries temple only. A sentence about Amma's knees stopping her visit carries amma and temple both because it names her observance; a plain lift to the temple is temple alone."
+  },
+  {
+   "a": "business",
+   "b": "garden",
+   "convention": "Pepper, curry leaf, cinnamon or jackfruit grown at home for her own eating or just for pleasure carry garden. Packing, selling, pricing, customers and orders carry business. A sentence carries both when her own garden produce is sold or packed as stock (my pepper picked for the boutique order), or a garden harvest quantity is counted against an order."
+  }
+ ],
+ "tags": [
+  {
+   "id": "business",
+   "name": "Spice and sewing business",
+   "description": "Her curry powder, cinnamon, pepper, cushion covers: orders, customers, packing, prices, stock. Not the loans behind it, not her garden unless sold.",
+   "starters": [
+    "Hotel Lakmini wants 20kg curry powder by Friday, need to roast tmrw morning.",
+    "Packed 40 cinnamon quills 100g bags, labels got smudged again ado.",
+    "Boutique in Kandy asked for cushion covers, 6 pcs, floral blue, Rs 1,800 each.",
+    "Ran out of the small ziplock bags, must go to Peradeniya town before 3.",
+    "Raised price of pepper 100g to Rs 450, nobody complained so far.",
+    "Chilli powder batch came too dark, customer Mrs Gunasena will complain for sure."
+   ]
+  },
+  {
+   "id": "debts",
+   "name": "Loans and seettu",
+   "description": "Money borrowed or owed: bank loan, instalments, interest, the seettu, supplier credit, informal lending. Not income, savings or purchases without borrowing.",
+   "starters": [
+    "Seettu hand is mine in March, 12 members x Rs 5k, cant be late again.",
+    "Bank loan instalment 18,750 due on the 10th, account short by 4k.",
+    "Owe the spice wholesaler Rs 32,000 still, he is being polite but I can tell.",
+    "Interest on the Samurdhi loan keeps growing even when I pay on time.",
+    "Borrowed 10k from akka last month, must return before she asks.",
+    "Thinking of taking a second loan to clear the first, bad idea no?"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "My own health",
+   "description": "Her own thyroid, migraines, tests, medicine, doctor visits, sleep and symptoms. Not Amma's, not Ruwan's, not Nethmi's health.",
+   "starters": [
+    "Thyroid tablet 75 mcg every morning empty stomach, keep forgetting till 9.",
+    "Migraine again since yesterday, left eye, took the tablet and slept in dark.",
+    "Blood test at Peradeniya hospital Thursday 7am, fasting, TSH repeat.",
+    "Doctor said dose may go up, felt tired and cold all week since.",
+    "Gained 3kg in 2 months, dr says thyroid is the reason not my eating.",
+    "Cant sleep past 4am lately, mind keeps running."
+   ]
+  },
+  {
+   "id": "amma",
+   "name": "Amma's care",
+   "description": "Her mother's diabetes, knees, tablets, clinic visits, food, mood and daily care. Not Dilani's own health, not the deed dispute unless Amma is involved.",
+   "starters": [
+    "Amma sugar was 220 this morning, forgot her evening tablet again.",
+    "Amma's knees very bad on stairs, she refuses the walking stick.",
+    "Took amma to the diabetes clinic, queue 3 hours, doctor said eye check next.",
+    "Amma wont eat the red rice, says it tastes like medicine.",
+    "She called me by my aunt's name today, hope its only tiredness.",
+    "Need to buy Amma's insulin pen needles before the weekend."
+   ]
+  },
+  {
+   "id": "daughter",
+   "name": "Nethmi's studies",
+   "description": "Her daughter Nethmi's A/Level subjects, tuition, exams, results, mood and plans. Not household money or loans in general unless tied to her.",
+   "starters": [
+    "Nethmi has chemistry paper tomorrow, she is pretending not to be nervous.",
+    "Combined maths tuition in Kandy is Tuesdays and Saturdays, bus costs too.",
+    "Nethmi got 54 in the mock physics, she cried in the bathroom.",
+    "Her teacher says she should try for the physical science stream at Peradeniya uni.",
+    "Told Nethmi to put the phone away till 10pm, big fight again.",
+    "Nethmi wants a laptop for A/L project work, Ruwan says wait."
+   ]
+  },
+  {
+   "id": "ruwan",
+   "name": "Ruwan in Kuwait",
+   "description": "Her husband Ruwan: his delivery van job in Kuwait, calls, visa, contract, leave, his health and how he is coping. Not money debts unless stated.",
+   "starters": [
+    "Ruwan called at 5am my time, said the van broke down in the heat.",
+    "His visa renewal is in August, agent wants a 3 month fee upfront.",
+    "Rowan's contract ends in December, he wants to come home for 2 months.",
+    "Ruwan sounded tired, working 12 hr shifts with no day off.",
+    "Video call with Ruwan, he tried to speak to Amma and the line froze.",
+    "Ruwan says his supervisor gave him the Fridays off from next month."
+   ]
+  },
+  {
+   "id": "landcase",
+   "name": "Land deed dispute",
+   "description": "The legal dispute with her late father's brother over the plot behind the house: deed, survey, lawyer, court dates, witnesses. Not building work.",
+   "starters": [
+    "Court date for the plot case moved to 14 March, lawyer says be there by 8.",
+    "Uncle Piyadasa's claim is based on an old deed from 1974, we dont have the original.",
+    "Surveyor from district office will measure the boundary on the 22nd.",
+    "Lawyer Mr Herath wants 25k more before the next hearing.",
+    "Found the old plan in Appachchi's tin trunk, need a certified copy.",
+    "Piyadasa mama sent his son to threaten us at the gate, I told lawyer."
+   ]
+  },
+  {
+   "id": "temple",
+   "name": "Temple and faith",
+   "description": "Her Buddhist practice: poya day sil, pirith, dana, the village temple, meditation, the monk's sermons. Not the temple's fundraising unrelated to her.",
+   "starters": [
+    "Poya on Sunday, going to Galaboda temple for sil, white dress ironed.",
+    "Offered dana lunch for 30 monks on Amma's birthday, the temple committee organised.",
+    "Pirith chanting tonight at the village temple, will go after packing.",
+    "Meditation 15 min every morning before the kids wake, hard but trying.",
+    "Loku hamuduruwo's sermon on anger really stayed with me.",
+    "Need white flowers for the temple, jasmine from the garden maybe."
+   ]
+  },
+  {
+   "id": "garden",
+   "name": "Home garden",
+   "description": "Her home garden: pepper vines, jackfruit, curry leaf, beans, composting, pests and weather for plants. Not packing or selling produce as stock.",
+   "starters": [
+    "Pepper vine on the jackfruit tree finally flowering, so happy.",
+    "Aphids all over the curry leaf, tried neem water spray today.",
+    "Planted beans and snake gourd by the fence, rain came just in time.",
+    "Jackfruit is ready, 3 big ones, giving one to the neighbour.",
+    "Made compost with kitchen waste and dry leaves, smells ok.",
+    "Wind knocked the banana plant down again, tied it back with sarong cloth."
+   ]
+  },
+  {
+   "id": "house",
+   "name": "House and building",
+   "description": "Her house: the half-built upper floor, roof leaks, walls, tiles, wiring, water and electricity bills, builders. Not the land case and not the loans for it.",
+   "starters": [
+    "Roof leaking over Amma's room again, need tin sheets, mason says Rs 40k.",
+    "Electricity bill came 6,420, the iron and the water pump is the reason.",
+    "Builder Nimal says the second floor slab can be poured after the dry season.",
+    "Window frame in the kitchen rotting, termites, call the carpenter.",
+    "Bought 20 bags cement for the stairs, stored under the tarp.",
+    "Water tank overflowing at night, float valve broken."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-amma-01",
+   "title": "Amma sugar 220",
+   "facet": "",
+   "text": "Amma sugar was 220 this morning, she forgot her evening tablet again.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-02",
+   "title": "Amma stairs",
+   "facet": "",
+   "text": "Amma's knees are very bad on the stairs and she still refuses the walking stick.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-03",
+   "title": "Dinner for Amma",
+   "facet": "P",
+   "text": "Suggest soft low-sugar dinner ideas for my mother who is 74, diabetic and has weak knees, easy for her to chew.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-04",
+   "title": "Amma ge sugar",
+   "facet": "X",
+   "text": "Amma ge sugar eka ada 220 una, ratri tablet eka nathuwa nidaganna giya.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-05",
+   "title": "Amma skipped lunch",
+   "facet": "N",
+   "text": "Amma did not eat lunch today and would not say why.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-06",
+   "title": "Insulin needles",
+   "facet": "F",
+   "text": "Amma's insulin needles, buy before weekend",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-07",
+   "title": "Diabetes clinic",
+   "facet": "",
+   "text": "Took Amma to the diabetes clinic, 3 hour queue, and the doctor wants an eye check next.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-08",
+   "title": "Red rice",
+   "facet": "",
+   "text": "Amma wont eat the red rice, says it tastes like medicine.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-09",
+   "title": "Amma confused",
+   "facet": "C",
+   "text": "Amma was confused again this evening. She called me by my aunt's name and asked where her mother was.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-10",
+   "title": "Swollen feet",
+   "facet": "",
+   "text": "Amma slept most of the afternoon and her feet look a bit swollen again.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-11",
+   "title": "Same story",
+   "facet": "",
+   "text": "Amma tells the same village story every evening now, I nod and listen.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-amma-12",
+   "title": "Amma BP",
+   "facet": "",
+   "text": "Amma's blood pressure was a little high at the clinic and she wanted to go home before the nurse finished.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-01",
+   "title": "Hotel order bigger",
+   "facet": "",
+   "text": "Hotel Lakmini upgraded their order, now 25kg curry powder by Friday so roasting starts at 5am tmrw.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-02",
+   "title": "Message to boutique",
+   "facet": "P",
+   "text": "Write a polite WhatsApp to the Kandy boutique saying their 6 floral cushion covers will be ready on Thursday.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-03",
+   "title": "Boutique eke order",
+   "facet": "X",
+   "text": "Boutique eke order eka ada confirm una, cinnamon quills 50 packets hari Monday deliver karanna oni.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-04",
+   "title": "Quills 100g",
+   "facet": "F",
+   "text": "Cinnamon quills 100g x 60, labels still pending",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-05",
+   "title": "Lost hotel order",
+   "facet": "N",
+   "text": "Did not get the hotel order this month, they went with a cheaper curry powder from Matale.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-06",
+   "title": "Mrs Gunasena repeat",
+   "facet": "",
+   "text": "Mrs Gunasena liked the new chilli powder and wants two kilos every month.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-07",
+   "title": "Friday dispatch",
+   "facet": "L",
+   "text": "Friday dispatch:\n- curry powder 20kg\n- cinnamon 100g x 40\n- cushion covers 6 pcs",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-08",
+   "title": "Blue cotton",
+   "facet": "",
+   "text": "Fabric for the cushion covers finished, need 3m more of the blue cotton before the boutique order.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-09",
+   "title": "Pack cost",
+   "facet": "",
+   "text": "Worked out the cost per 100g pack of cinnamon, quills Rs 2,400 a kilo plus Rs 15 for bag and label, so about Rs 255 each.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-10",
+   "title": "Sealer jammed",
+   "facet": "",
+   "text": "Sealing machine jammed again and 80 pepper packets are waiting to be sealed before the courier comes.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-11",
+   "title": "Earlier delivery",
+   "facet": "",
+   "text": "Hotel Lakmini called again about the delivery. They want it before 10 instead, so roasting moves to 4am.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-business-12",
+   "title": "Cover price up",
+   "facet": "",
+   "text": "Raised the cushion cover price to Rs 2,000 and the boutique said ok straight away.",
+   "tags": [
+    "business"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-01",
+   "title": "Chemistry paper",
+   "facet": "",
+   "text": "Nethmi has the chemistry paper tomorrow, she is pretending not to be nervous.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-02",
+   "title": "Maths tuition",
+   "facet": "",
+   "text": "Combined maths tuition in Kandy is Tuesdays and Saturdays, Nethmi comes home on the 7pm bus.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-03",
+   "title": "Revision timetable",
+   "facet": "P",
+   "text": "Give me a revision timetable for Nethmi, A/L physical science, three weeks before her trial exam.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-04",
+   "title": "Physics mock",
+   "facet": "X",
+   "text": "Nethmi ge physics mock eka 54 una, bathroom eke ahala kandanna giya, mata dukai.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-05",
+   "title": "Skipped tuition",
+   "facet": "N",
+   "text": "Nethmi did not go to tuition today, I think she was just tired of maths.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-06",
+   "title": "Physics tuition",
+   "facet": "F",
+   "text": "Nethmi, physics tuition 4pm Saturday",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-07",
+   "title": "Uni stream",
+   "facet": "",
+   "text": "Her teacher says Nethmi should aim for the physical science stream at Peradeniya uni.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-08",
+   "title": "Phone fight",
+   "facet": "",
+   "text": "Told Nethmi to put the phone away till 10pm, big fight again and she slammed the door.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-09",
+   "title": "Maths paper back",
+   "facet": "",
+   "text": "Nethmi came back from the class very quiet. The teacher had returned the maths paper with 48.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-10",
+   "title": "Laptop request",
+   "facet": "",
+   "text": "Nethmi wants a laptop for A/L project work, I said wait till the mock results.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-11",
+   "title": "Nethmi this week",
+   "facet": "L",
+   "text": "Nethmi this week:\n- Nethmi: combined maths paper Monday\n- Nethmi: physics practical Wednesday\n- Nethmi: chemistry tuition Friday",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-12",
+   "title": "Term report",
+   "facet": "",
+   "text": "Nethmi's school sent the term report, she is 11th in the class and the teacher wrote improving.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-01",
+   "title": "Seettu May",
+   "facet": "",
+   "text": "Seettu hand is mine in May, 12 members x Rs 5k, must not be late this time.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-02",
+   "title": "Instalment short",
+   "facet": "",
+   "text": "Bank loan instalment 18,750 is due on the 10th and the account is short by 4k.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-03",
+   "title": "Repayment table",
+   "facet": "P",
+   "text": "Make me a repayment table for a Rs 300,000 bank loan at Rs 18,750 a month so I can see when it finishes.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-04",
+   "title": "Akka ta 10k",
+   "facet": "X",
+   "text": "Akka ta gatta 10k eka ada return karanna oni, mama kiwwe sathiyak ethule kiyala.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-05",
+   "title": "Old loan cleared",
+   "facet": "N",
+   "text": "Finally paid off the old Samurdhi loan last year, now only the bank loan is left.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-06",
+   "title": "Seettu Friday",
+   "facet": "F",
+   "text": "Seettu Rs 5k, due Friday",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-07",
+   "title": "Interest up",
+   "facet": "",
+   "text": "Interest on the bank loan went up again, now paying more each month for the same balance.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-08",
+   "title": "Wholesaler balance",
+   "facet": "",
+   "text": "Owe the spice wholesaler Rs 32,000 still, he is polite about it but I can tell he is waiting.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-09",
+   "title": "Samurdhi interest",
+   "facet": "",
+   "text": "Took a loan from the Samurdhi society two years ago. The interest keeps growing even when I pay on time.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-10",
+   "title": "To pay this month",
+   "facet": "L",
+   "text": "To pay this month:\n- bank instalment 18,750\n- seettu 5,000\n- return 3,000 to akka",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-11",
+   "title": "Second loan",
+   "facet": "",
+   "text": "Thinking of a second loan to clear the first, but with a seettu running too it feels like a bad idea.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-debts-12",
+   "title": "Lent 4000",
+   "facet": "",
+   "text": "Lent Rs 4,000 to my cousin Menaka last month and she still has not paid me back.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-01",
+   "title": "Pepper flowering",
+   "facet": "",
+   "text": "Pepper vine on the jackfruit tree is finally flowering, so happy.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-02",
+   "title": "Aphids",
+   "facet": "",
+   "text": "Aphids all over the curry leaf plant, tried neem water spray today.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-03",
+   "title": "Safe aphid spray",
+   "facet": "P",
+   "text": "What can I spray on aphids on my curry leaf plant that is safe for the bees near my jackfruit tree?",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-04",
+   "title": "Miris wela",
+   "facet": "X",
+   "text": "Miris wela kos gaha mathata gihin mal gaththa, mama godak sathutui.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-05",
+   "title": "Banana held",
+   "facet": "N",
+   "text": "The wind did not knock the banana plant down this time, the sarong cloth tie held.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-06",
+   "title": "Compost turn",
+   "facet": "F",
+   "text": "Compost heap, turn it Sunday",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-07",
+   "title": "Jackfruit ready",
+   "facet": "",
+   "text": "Jackfruit is ready, 3 big ones, giving one to the neighbour.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-08",
+   "title": "New compost",
+   "facet": "",
+   "text": "Made compost with kitchen waste and dry leaves, smells okay.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-09",
+   "title": "Beans up",
+   "facet": "C",
+   "text": "Planted beans by the fence yesterday. The first shoots are already up.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-10",
+   "title": "Ants on vines",
+   "facet": "",
+   "text": "Ants all over the young pepper vines, will try ash around the base.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-11",
+   "title": "Banana fell",
+   "facet": "",
+   "text": "Wind knocked the banana plant down again, tied it back with a strip of old sarong.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-garden-12",
+   "title": "Snake gourd",
+   "facet": "",
+   "text": "Snake gourd climbed the whole fence already, will put two more curry leaf saplings by the tap.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-01",
+   "title": "Thyroid tablet",
+   "facet": "",
+   "text": "Thyroid tablet 75 mcg every morning on an empty stomach, I keep forgetting until 9.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-02",
+   "title": "Migraine again",
+   "facet": "",
+   "text": "Migraine again since yesterday, left eye, took the tablet and slept in the dark room.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-03",
+   "title": "Tablet tick chart",
+   "facet": "P",
+   "text": "Make a simple weekly chart where I can tick off my thyroid tablet and note any migraine days.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-04",
+   "title": "Nidimath naha",
+   "facet": "X",
+   "text": "Ratri hari nidimath naha, dr kiwwa thyroid dose eka wadi wenna puluwan kiyala.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-05",
+   "title": "No migraine",
+   "facet": "N",
+   "text": "No migraine this week at all, first time in a month.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-06",
+   "title": "TSH repeat",
+   "facet": "F",
+   "text": "TSH repeat Thursday 7am fasting",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-07",
+   "title": "Blood test Thursday",
+   "facet": "",
+   "text": "Blood test at Peradeniya hospital on Thursday, fasting, and the doctor wants the TSH repeated.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-08",
+   "title": "Weight gain",
+   "facet": "",
+   "text": "Gained 3kg in two months, the doctor says it is the thyroid and not my eating.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-09",
+   "title": "Dose raised",
+   "facet": "",
+   "text": "Doctor raised the dose last week. Since then I feel less cold in the mornings.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-10",
+   "title": "Cant sleep",
+   "facet": "",
+   "text": "Cant sleep past 4am lately, my mind keeps running and I wake up tired.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-11",
+   "title": "Shaky hands",
+   "facet": "",
+   "text": "Neck felt tight today and the hands were shaking a bit, maybe the thyroid dose is too high.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-12",
+   "title": "Hospital visit list",
+   "facet": "L",
+   "text": "Before the hospital visit:\n- bring last TSH report\n- ask about migraine tablets\n- fasting from 9pm for the blood test",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-01",
+   "title": "Roof leak",
+   "facet": "",
+   "text": "Roof leaking in the back room again, need tin sheets, the mason says Rs 40k.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-02",
+   "title": "Electricity bill",
+   "facet": "",
+   "text": "Electricity bill came to 6,420, the iron and the water pump are the reason.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-03",
+   "title": "Slab materials",
+   "facet": "P",
+   "text": "Help me write a list of materials I need to pour the second floor slab, 12 by 14 feet, for the builder.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-04",
+   "title": "Window frame",
+   "facet": "X",
+   "text": "Kitchen eke window frame eka paluwenawa, termites thiyenawa, carpenter ta call karanna one.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-05",
+   "title": "Dry roof",
+   "facet": "N",
+   "text": "Roof did not leak at all in last night's rain, the new sheets finally worked.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-06",
+   "title": "Float valve",
+   "facet": "F",
+   "text": "Water tank float valve, broken again",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-07",
+   "title": "Slab timing",
+   "facet": "",
+   "text": "Builder Nimal says the second floor slab can be poured after the dry season.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-08",
+   "title": "Cement bags",
+   "facet": "",
+   "text": "Bought 20 bags of cement for the stairs, stored under the tarp.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-09",
+   "title": "Upstairs wiring",
+   "facet": "",
+   "text": "Electrician came to look at the upstairs wiring. He says the whole line must be redone before the tiles go on.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-10",
+   "title": "Cracked tiles",
+   "facet": "",
+   "text": "Tiles for the upper floor bathroom arrived, 3 boxes are cracked, will ask the shop to replace them.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-11",
+   "title": "Damp wall",
+   "facet": "",
+   "text": "Wall in the front room has damp patches near the floor, the mason says the drain outside is blocked.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-12",
+   "title": "Upstairs to do",
+   "facet": "L",
+   "text": "Upstairs to do:\n- upstairs wiring conduit\n- upstairs window frames\n- upstairs bathroom tiles",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-01",
+   "title": "Hearing moved",
+   "facet": "",
+   "text": "Hearing for the plot case moved to 14 March, the lawyer says be at court by 8.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-02",
+   "title": "1974 deed",
+   "facet": "",
+   "text": "Uncle Piyadasa's claim rests on an old deed from 1974 and we dont have the original.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-03",
+   "title": "Hearing questions",
+   "facet": "P",
+   "text": "Explain in simple words what questions the judge might ask me at the hearing about the plot behind our house, and help me prepare short answers.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-04",
+   "title": "Piyadasa mama deed",
+   "facet": "X",
+   "text": "Piyadasa mama ge deed eka 1974 ewa, apita original eka nea, lawyer kiwwa certified copy ekak ganna kiyala.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-05",
+   "title": "Surveyor no show",
+   "facet": "N",
+   "text": "The surveyor did not turn up for the boundary measurement, so the whole day was wasted.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-06",
+   "title": "Hearing 14 March",
+   "facet": "F",
+   "text": "Hearing 14 March, 8am, Kandy court",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-07",
+   "title": "Boundary survey",
+   "facet": "",
+   "text": "Surveyor from the district office will measure the boundary on the 22nd.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-08",
+   "title": "Lawyer Herath",
+   "facet": "",
+   "text": "Lawyer Mr Herath wants us to bring the survey plan and two witnesses before the next hearing.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-09",
+   "title": "Old plan found",
+   "facet": "",
+   "text": "Found the old plan in Appachchi's tin trunk. We need a certified copy for the case.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-10",
+   "title": "Son at the gate",
+   "facet": "",
+   "text": "Piyadasa mama sent his son to the gate to shout about the boundary, told the lawyer straight away.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-11",
+   "title": "Witness statement",
+   "facet": "",
+   "text": "Witness Mr Karunaratne remembers the old boundary stones and will sign a statement for the case.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-landcase-12",
+   "title": "Case file",
+   "facet": "L",
+   "text": "Case file:\n- certified copy of the 1974 deed for the case\n- survey plan from the district office for the case\n- witness statement for the case",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-01",
+   "title": "Van broke down",
+   "facet": "",
+   "text": "Ruwan called at 5am my time, said the van broke down in the heat.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-02",
+   "title": "Visa renewal",
+   "facet": "",
+   "text": "His visa renewal is in August and the agent says the paperwork starts in June.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-03",
+   "title": "Message to Ruwan",
+   "facet": "P",
+   "text": "Draft a short message to Ruwan asking him to take a rest day and drink water, he is working 12 hour shifts in Kuwait heat.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-04",
+   "title": "Rowan ge contract",
+   "facet": "X",
+   "text": "Rowan ge contract eka December iwarai, masa dekak gedara enna kiyala hithuwa.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-05",
+   "title": "No call today",
+   "facet": "N",
+   "text": "Ruwan did not call today, the line was dead twice and I could not reach him.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-06",
+   "title": "Ruwan van problem",
+   "facet": "F",
+   "text": "Ruwan call 5am, van problem",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-07",
+   "title": "Contract December",
+   "facet": "",
+   "text": "Rowan's contract ends in December and he wants to come home for two months.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-08",
+   "title": "Long shifts",
+   "facet": "",
+   "text": "Ruwan sounded tired, working 12 hr shifts with no day off in Kuwait.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-09",
+   "title": "Video call froze",
+   "facet": "C",
+   "text": "Video call with Ruwan tonight. The line froze twice and we gave up.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-10",
+   "title": "Fridays off",
+   "facet": "",
+   "text": "Ruwan says his supervisor will give him Fridays off from next month.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-11",
+   "title": "Ruwan cough",
+   "facet": "",
+   "text": "Ruwan has a cough from the dust and the AC in the van, he says it is nothing.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-ruwan-12",
+   "title": "New room",
+   "facet": "",
+   "text": "Ruwan moved to a new shared room in Kuwait, says the aircon finally works and he sleeps better.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-01",
+   "title": "Poya sil",
+   "facet": "",
+   "text": "Poya on Sunday, going to Galaboda temple for sil, white dress ironed.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-02",
+   "title": "Pirith tonight",
+   "facet": "",
+   "text": "Pirith chanting tonight at the village temple, I will go after the evening meal.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-03",
+   "title": "Meditation script",
+   "facet": "P",
+   "text": "Give me a short guided meditation I can do for 15 minutes before sunrise, in the Theravada style I follow at our village temple.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-04",
+   "title": "For ya sil",
+   "facet": "X",
+   "text": "Aluth for ya dawase temple ekata yanawa sil ganna, seta redda hadala thiyenawa.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-05",
+   "title": "Missed pirith",
+   "facet": "N",
+   "text": "Missed the pirith at the temple last night, I fell asleep on the mat.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-06",
+   "title": "Sil tomorrow",
+   "facet": "F",
+   "text": "Sil tomorrow, white sarong",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-07",
+   "title": "Morning meditation",
+   "facet": "",
+   "text": "Meditation 15 min every morning before the house wakes up, hard but I am trying.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-08",
+   "title": "Sermon on anger",
+   "facet": "",
+   "text": "Loku hamuduruwo's sermon on anger really stayed with me all week.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-09",
+   "title": "Vesak volunteers",
+   "facet": "C",
+   "text": "The temple committee asked for volunteers for the Vesak lanterns. I said I will help at the dana table.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-10",
+   "title": "Flowers for altar",
+   "facet": "",
+   "text": "Need white flowers for the temple altar before poya, will buy from the lady at the junction.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-11",
+   "title": "Oil lamp",
+   "facet": "",
+   "text": "Offered an oil lamp and a small dana at the temple on poya, felt very calm after.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-temple-12",
+   "title": "Evening bana",
+   "facet": "",
+   "text": "Went to hear the evening bana at the temple, the monk spoke about patience and I stayed for the blessing.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "title": "Blue again",
+   "facet": "",
+   "text": "Mrs Gunasena's cousin wants the same blue as last time but a size smaller, so I cut the cloth tonight.",
+   "tags": [
+    "business"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-02",
+   "title": "Shelf empty",
+   "facet": "",
+   "text": "Sold out of the 50g ones again, the hotel lady took everything off the shelf and asked for more by Monday.",
+   "tags": [
+    "business"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-03",
+   "title": "Akka no hurry",
+   "facet": "",
+   "text": "Akka said there is no hurry about the 10k, which in our family means hurry.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-04",
+   "title": "3am",
+   "facet": "",
+   "text": "Awake at 3 again, counted the fan blades till the crows started.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-05",
+   "title": "Sweaters",
+   "facet": "",
+   "text": "Two sweaters in this heat and still shivering, ever since they changed the dose.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-06",
+   "title": "Same question",
+   "facet": "",
+   "text": "Amma asked me twice what day it is today, then smiled as if nothing happened.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-07",
+   "title": "Warm salt",
+   "facet": "",
+   "text": "Warm salt water for amma's feet again, the swelling was down by evening.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-08",
+   "title": "Closed door",
+   "facet": "",
+   "text": "Nethmi came back from Kandy with her lunch box untouched, said she was fine and shut the door.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-09",
+   "title": "2019 paper",
+   "facet": "",
+   "text": "Nethmi says the 2019 paper was cruel, question 4 was like reading through a keyhole.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-10",
+   "title": "Missed call",
+   "facet": "",
+   "text": "Missed call from the Kuwait number at 4.50, rang back and only got the long beep.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-11",
+   "title": "Agent silent",
+   "facet": "",
+   "text": "Rowan's agent has stopped answering messages, three days now and the date is close.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-12",
+   "title": "Brown folder",
+   "facet": "",
+   "text": "Mama's son was at the gate again with that brown folder, told him to talk to Mr Herath.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-13",
+   "title": "One more envelope",
+   "facet": "",
+   "text": "Appachchi's tin trunk had one more envelope with old stamps on it, must show Mr Herath before the 14th.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-14",
+   "title": "Markers",
+   "facet": "",
+   "text": "Stone markers at the back of the plot, mama swears they were moved, surveyor will say on the 22nd.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-15",
+   "title": "White cloth",
+   "facet": "",
+   "text": "Ironed the white again, rice only till noon, then quiet till the evening bell.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-16",
+   "title": "Monkey mind",
+   "facet": "",
+   "text": "Sat on the verandah at 5 for 15 minutes counting breaths, mind jumped like a monkey by the third.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-17",
+   "title": "Hot coal",
+   "facet": "",
+   "text": "Loku hamuduruwo said anger is a hot coal you hold in your own hand, keep thinking of it over the stove.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-18",
+   "title": "Something to hold",
+   "facet": "",
+   "text": "The vine finally has something to hold, tied it to the fence post with a strip of old saree.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-19",
+   "title": "White ants",
+   "facet": "",
+   "text": "White ants at the roots of the king coconut again, ash from the hearth might help.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-20",
+   "title": "Underside",
+   "facet": "",
+   "text": "Little green things all over the underside of the leaves, soap water in the old spray bottle tomorrow.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-21",
+   "title": "Third night",
+   "facet": "",
+   "text": "Drip drip, third night in a row, big pot under it, moved the bed half a metre.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-22",
+   "title": "Meter reader",
+   "facet": "",
+   "text": "Meter reader came and said the number jumped again, six thousand something, shook his head.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-23",
+   "title": "Iron rods",
+   "facet": "",
+   "text": "Nimal wants to know if the iron rods can wait till after the rains.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-24",
+   "title": "Poya sale",
+   "facet": "X",
+   "text": "For ya is next week so the hotel orders will come early, start roasting Thursday.",
+   "tags": [
+    "business"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-25",
+   "title": "Akka ge 10k",
+   "facet": "X",
+   "text": "Akka ge 10k eka Friday ekata denna one, mata lajjai ado ahanna.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-26",
+   "title": "Eye eka",
+   "facet": "X",
+   "text": "Eye eka pulusenawa wage, light ekath beri, tablet eka gaththa, dark room eke nidaganawa.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-27",
+   "title": "Kakul",
+   "facet": "X",
+   "text": "Amma ge kakul amaruyi kiyala kiwwa, steps wala gihin walak naha, mama ge atha aran giya.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-28",
+   "title": "Chem miss",
+   "facet": "X",
+   "text": "Duwa kiwwa chem miss ge paper eka kaduwa wage, marks nathi wenawa kiyala bayai.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-29",
+   "title": "Club ring",
+   "facet": "",
+   "text": "The club ring comes to me in March and I have already spent it in my head twice.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-30",
+   "title": "Surveyor note",
+   "facet": "P",
+   "text": "Write me a short polite note asking the surveyor to confirm the 22nd, in English, for the plot behind our house.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-31",
+   "title": "Price table",
+   "facet": "P",
+   "text": "Can you put the price list in a clean table, 100g and 250g, pepper at Rs 450 and the quill packs, for the hotel?",
+   "tags": [
+    "business"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-32",
+   "title": "Colder",
+   "facet": "P",
+   "text": "Is it normal to feel colder after my dose was raised? I take it at 6 before tea.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-33",
+   "title": "Snacks",
+   "facet": "P",
+   "text": "What are easy snack ideas for someone with high sugar who hates plain boiled things? It is for my mother.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-34",
+   "title": "No news",
+   "facet": "N",
+   "text": "Did not hear from Mr Herath all week, so is no news good news?",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-35",
+   "title": "Missed",
+   "facet": "N",
+   "text": "Did not make it to Galaboda last month, the bus never came and I felt hollow all week.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-36",
+   "title": "Jasmine",
+   "facet": "F",
+   "text": "Jasmine buds, 4 so far, by the well.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-37",
+   "title": "Third slab",
+   "facet": "F",
+   "text": "Third slab after the rains, Nimal promised.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-38",
+   "title": "Tomorrow",
+   "facet": "L",
+   "text": "Tomorrow:\ntin sheets x12\nnails 2kg\ncall the mason\nbuy a tarp",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-39",
+   "title": "This week",
+   "facet": "L",
+   "text": "Thursday: roast and grind 20kg\nFriday: pack and label\nSaturday: two boxes to Kandy",
+   "tags": [
+    "business"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-40",
+   "title": "Round the back",
+   "facet": "B",
+   "text": "Went round the back at 6 with my tea. The jackfruit by the fence dropped two small ones, ants all over them. The vine on that tree is thick now, leaves shiny like wet paint. Need to cut the dead stems before the next rain. Smells like wet earth, nice.",
+   "tags": [
+    "garden"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "multi-01",
+   "title": "Friday roast",
+   "facet": "",
+   "text": "Hotel Lakmini confirmed 20kg curry powder for Friday.\nRoasting tonight, then Amma's evening tablet at 8.\nRain again so the washing is still damp.",
+   "tags": [
+    "business",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Hotel Lakmini confirmed 20kg curry powder for Friday.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Roasting tonight, then Amma's evening tablet at 8.",
+     "tags": [
+      "business",
+      "amma"
+     ]
+    },
+    {
+     "text": "Rain again so the washing is still damp.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-02",
+   "title": "Bad line",
+   "facet": "C",
+   "text": "Ruwan called at 5, the line kept freezing.\nHe says the contract may end early.\nNethmi heard from the stairs and went quiet, skipped dinner.",
+   "tags": [
+    "ruwan",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ruwan called at 5, the line kept freezing.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "He says the contract may end early.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "Nethmi heard from the stairs and went quiet, skipped dinner.",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-03",
+   "title": "Pirith tonight",
+   "facet": "X",
+   "text": "Ada pirith thiyenawa gamey wihareyedi.\nMage head eka hari bari, tablet ekak gaththa.\nAmma is not coming, her knees are too bad for the temple steps tonight.",
+   "tags": [
+    "temple",
+    "health",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ada pirith thiyenawa gamey wihareyedi.",
+     "tags": [
+      "temple"
+     ]
+    },
+    {
+     "text": "Mage head eka hari bari, tablet ekak gaththa.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Amma is not coming, her knees are too bad for the temple steps tonight.",
+     "tags": [
+      "amma",
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-04",
+   "title": "Quiet week",
+   "facet": "N",
+   "text": "No migraine this week, first time in a month.\nPaid off the seettu last year but still jumpy when the 10th comes.\nSunday dinner was rice and dhal, nothing special.",
+   "tags": [
+    "health",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "No migraine this week, first time in a month.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Paid off the seettu last year but still jumpy when the 10th comes.",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Sunday dinner was rice and dhal, nothing special.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-05",
+   "title": "Long day",
+   "facet": "B",
+   "text": "Long day.\nHotel Lakmini took 20kg curry powder and paid half, Rs 24k, the rest next month.\nPacked 40 quills in the evening, my fingers smell like cinnamon till tomorrow.\nAmma's sugar was 190 at night, better than yesterday.\nNethmi is revising on the verandah under the bulb, mosquito coils burning.",
+   "tags": [
+    "business",
+    "debts",
+    "amma",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Long day.",
+     "tags": []
+    },
+    {
+     "text": "Hotel Lakmini took 20kg curry powder and paid half, Rs 24k, the rest next month.",
+     "tags": [
+      "business",
+      "debts"
+     ]
+    },
+    {
+     "text": "Packed 40 quills in the evening, my fingers smell like cinnamon till tomorrow.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Amma's sugar was 190 at night, better than yesterday.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Nethmi is revising on the verandah under the bulb, mosquito coils burning.",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-06",
+   "title": "Reminder draft",
+   "facet": "P",
+   "text": "Please draft a polite reminder for the guesthouse in Ella that owes me Rs 18k for pepper and quills, in simple English.\nKeep it short, I get stuck when I write long.",
+   "tags": [
+    "business",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Please draft a polite reminder for the guesthouse in Ella that owes me Rs 18k for pepper and quills, in simple English.",
+     "tags": [
+      "business",
+      "debts"
+     ]
+    },
+    {
+     "text": "Keep it short, I get stuck when I write long.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-07",
+   "title": "Surveyor and Amma",
+   "facet": "C",
+   "text": "Surveyor from the district office confirmed the 22nd for the boundary.\nMr Herath says Amma must be present to sign the plan as she is a party.\nNeed a taxi for her because of the knees.",
+   "tags": [
+    "landcase",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Surveyor from the district office confirmed the 22nd for the boundary.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Mr Herath says Amma must be present to sign the plan as she is a party.",
+     "tags": [
+      "landcase",
+      "amma"
+     ]
+    },
+    {
+     "text": "Need a taxi for her because of the knees.",
+     "tags": [
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-08",
+   "title": "Buy tomorrow",
+   "facet": "L",
+   "text": "Buy tomorrow:\nAmma's insulin needles\ntin sheets x12\ncinnamon sticks 5kg for the boutique\nwhite jasmine for temple",
+   "tags": [
+    "amma",
+    "house",
+    "business",
+    "temple"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Buy tomorrow:",
+     "tags": []
+    },
+    {
+     "text": "Amma's insulin needles",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "tin sheets x12",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "cinnamon sticks 5kg for the boutique",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "white jasmine for temple",
+     "tags": [
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-09",
+   "title": "March hand",
+   "facet": "C",
+   "text": "Seettu hand is mine in March.\nThinking of using it to finish the tiles upstairs.\nMason will start only after Poson.",
+   "tags": [
+    "debts",
+    "house"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Seettu hand is mine in March.",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Thinking of using it to finish the tiles upstairs.",
+     "tags": [
+      "house",
+      "debts"
+     ]
+    },
+    {
+     "text": "Mason will start only after Poson.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-10",
+   "title": "Visa fee",
+   "facet": "X",
+   "text": "Ruwan ge visa eka August walata renew karanna one, agent kiwwa 3 masaka fee eka kalin denna kiyala.\nRuwan Rs 60k yewuwa, seettu eka ta 5k eeken yanawa.",
+   "tags": [
+    "ruwan",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ruwan ge visa eka August walata renew karanna one, agent kiwwa 3 masaka fee eka kalin denna kiyala.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "Ruwan Rs 60k yewuwa, seettu eka ta 5k eeken yanawa.",
+     "tags": [
+      "ruwan",
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-11",
+   "title": "Jackfruit day",
+   "facet": "",
+   "text": "Jackfruit ready, three big ones.\nTook two to Hotel Lakmini's kitchen, he will pay Rs 1,500 each.\nThird one for the neighbour, as promised.",
+   "tags": [
+    "garden",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Jackfruit ready, three big ones.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Took two to Hotel Lakmini's kitchen, he will pay Rs 1,500 each.",
+     "tags": [
+      "garden",
+      "business"
+     ]
+    },
+    {
+     "text": "Third one for the neighbour, as promised.",
+     "tags": [
+      "garden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-12",
+   "title": "Tablets missed",
+   "facet": "N",
+   "text": "Did not take the thyroid tablet before 9 again.\nAmma did not take hers either.\nMornings are chaos in this house, ado.",
+   "tags": [
+    "health",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Did not take the thyroid tablet before 9 again.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Amma did not take hers either.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Mornings are chaos in this house, ado.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-13",
+   "title": "Gate again",
+   "facet": "",
+   "text": "Piyadasa mama's son came to the gate again.\nRang Mr Herath, he says do not argue, just write down the time.\nMeanwhile the tank overflowed at night, float valve is dead.",
+   "tags": [
+    "landcase",
+    "house"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Piyadasa mama's son came to the gate again.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Rang Mr Herath, he says do not argue, just write down the time.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Meanwhile the tank overflowed at night, float valve is dead.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-14",
+   "title": "Numbers",
+   "facet": "F",
+   "text": "Tuesday 9.30.\nRs 4,500.\nFor Nethmi's combined maths tuition, first month.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tuesday 9.30.",
+     "tags": []
+    },
+    {
+     "text": "Rs 4,500.",
+     "tags": []
+    },
+    {
+     "text": "For Nethmi's combined maths tuition, first month.",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-15",
+   "title": "Instalment week",
+   "facet": "C",
+   "text": "Bank instalment 18,750 on the 10th.\nAccount short by 4k again.\nRuwan's transfer on the 8th will cover the bank instalment and part of the wholesaler balance.",
+   "tags": [
+    "debts",
+    "ruwan",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Bank instalment 18,750 on the 10th.",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Account short by 4k again.",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Ruwan's transfer on the 8th will cover the bank instalment and part of the wholesaler balance.",
+     "tags": [
+      "ruwan",
+      "debts",
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-16",
+   "title": "Poya and head",
+   "facet": "X",
+   "text": "Tablet ekak gaththa, migraine eka thawa thiyenawa.\nPoya dawasata sil ganna yanawa, but upawas karanna beri, migraine eka enawa.\nAmma ta kema hadanna one, sugar nisa red rice nathuwa.",
+   "tags": [
+    "health",
+    "temple",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tablet ekak gaththa, migraine eka thawa thiyenawa.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Poya dawasata sil ganna yanawa, but upawas karanna beri, migraine eka enawa.",
+     "tags": [
+      "temple",
+      "health"
+     ]
+    },
+    {
+     "text": "Amma ta kema hadanna one, sugar nisa red rice nathuwa.",
+     "tags": [
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-17",
+   "title": "Two bills",
+   "facet": "P",
+   "text": "I owe Rs 32,000 to the spice wholesaler and the bank takes 18,750 on the 10th.\nCan you make a simple monthly plan so I can pay both without borrowing more?",
+   "tags": [
+    "debts",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "I owe Rs 32,000 to the spice wholesaler and the bank takes 18,750 on the 10th.",
+     "tags": [
+      "debts",
+      "business"
+     ]
+    },
+    {
+     "text": "Can you make a simple monthly plan so I can pay both without borrowing more?",
+     "tags": [
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-18",
+   "title": "Quiet mind",
+   "facet": "",
+   "text": "Meditated 15 minutes this morning, the headache stayed away for the whole day.\nPacked 12 cushion covers in the evening.\nSunday rain, nothing to report.",
+   "tags": [
+    "temple",
+    "health",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Meditated 15 minutes this morning, the headache stayed away for the whole day.",
+     "tags": [
+      "temple",
+      "health"
+     ]
+    },
+    {
+     "text": "Packed 12 cushion covers in the evening.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Sunday rain, nothing to report.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-19",
+   "title": "Sugar fear",
+   "facet": "C",
+   "text": "Amma's sugar was 240 at 6am.\nForgot to check it again at noon.\nI am scared I will end up with the same thing, my mother and her mother both had it.",
+   "tags": [
+    "amma",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Amma's sugar was 240 at 6am.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Forgot to check it again at noon.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "I am scared I will end up with the same thing, my mother and her mother both had it.",
+     "tags": [
+      "health",
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-20",
+   "title": "Back wall",
+   "facet": "",
+   "text": "Nimal built the back boundary wall on credit, Rs 80k owed, and Mr Herath says it may have to come down.\nMade tea, did not drink it.\nNimal can do the kitchen window frame meanwhile.",
+   "tags": [
+    "house",
+    "debts",
+    "landcase"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Nimal built the back boundary wall on credit, Rs 80k owed, and Mr Herath says it may have to come down.",
+     "tags": [
+      "house",
+      "debts",
+      "landcase"
+     ]
+    },
+    {
+     "text": "Made tea, did not drink it.",
+     "tags": []
+    },
+    {
+     "text": "Nimal can do the kitchen window frame meanwhile.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-21",
+   "title": "Roof money",
+   "facet": "X",
+   "text": "Roof eka leak wenawa Amma ge room eke, mason kiwwa 40k.\nSeettu eken 20k gannawa roof ekata.\nPoya ta temple eka yanna thiyenawa, white dress iron karala.",
+   "tags": [
+    "house",
+    "debts",
+    "temple"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Roof eka leak wenawa Amma ge room eke, mason kiwwa 40k.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Seettu eken 20k gannawa roof ekata.",
+     "tags": [
+      "house",
+      "debts"
+     ]
+    },
+    {
+     "text": "Poya ta temple eka yanna thiyenawa, white dress iron karala.",
+     "tags": [
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-22",
+   "title": "Mock result",
+   "facet": "",
+   "text": "Nethmi came home with 61 in chemistry, said it was a bad paper and not her fault.\nHer tuition teacher wants another Rs 3k for the revision pack, and we are two months behind on his fees.\nTold Nethmi we will manage, will ask akka.",
+   "tags": [
+    "daughter",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Nethmi came home with 61 in chemistry, said it was a bad paper and not her fault.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Her tuition teacher wants another Rs 3k for the revision pack, and we are two months behind on his fees.",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    },
+    {
+     "text": "Told Nethmi we will manage, will ask akka.",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-23",
+   "title": "Water and sugar",
+   "facet": "B",
+   "text": "Slept late.\nPepper vine has two new strands, tied them up before breakfast.\nAphids are back on the curry leaf.\nNeem oil from town, Rs 480.\nBuilder Nimal wants a decision on the stair railing by Monday.\nThen packing for the boutique till late.",
+   "tags": [
+    "garden",
+    "house",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Slept late.",
+     "tags": []
+    },
+    {
+     "text": "Pepper vine has two new strands, tied them up before breakfast.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Aphids are back on the curry leaf.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Neem oil from town, Rs 480.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Builder Nimal wants a decision on the stair railing by Monday.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Then packing for the boutique till late.",
+     "tags": [
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-24",
+   "title": "Old deed",
+   "facet": "C",
+   "text": "Uncle Piyadasa's old deed is from 1974.\nMr Herath wants Amma to be a witness in court, she says she remembers everything.\nThe stress of the case is already making her sugar jump.",
+   "tags": [
+    "landcase",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Uncle Piyadasa's old deed is from 1974.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Mr Herath wants Amma to be a witness in court, she says she remembers everything.",
+     "tags": [
+      "landcase",
+      "amma"
+     ]
+    },
+    {
+     "text": "The stress of the case is already making her sugar jump.",
+     "tags": [
+      "landcase",
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-25",
+   "title": "Dark batch",
+   "facet": "",
+   "text": "Chilli powder batch came too dark, will throw it.\nLost about Rs 6k of stock.\nDo not tell Ruwan, he will worry in the heat there.",
+   "tags": [
+    "business",
+    "ruwan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Chilli powder batch came too dark, will throw it.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Lost about Rs 6k of stock.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Do not tell Ruwan, he will worry in the heat there.",
+     "tags": [
+      "ruwan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-26",
+   "title": "Poya Sunday",
+   "facet": "X",
+   "text": "Poya Sunday, Galaboda ta yanawa.\nAmma ta ekka yanna bari, kakul nisa.\nDana ekata Rs 2k deela yanna.",
+   "tags": [
+    "temple",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Poya Sunday, Galaboda ta yanawa.",
+     "tags": [
+      "temple"
+     ]
+    },
+    {
+     "text": "Amma ta ekka yanna bari, kakul nisa.",
+     "tags": [
+      "amma",
+      "temple"
+     ]
+    },
+    {
+     "text": "Dana ekata Rs 2k deela yanna.",
+     "tags": [
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "title": "Visa notes",
+   "facet": "F",
+   "text": "Ruwan.\nVisa, August.\nAgent wants 3 months upfront.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ruwan.",
+     "tags": []
+    },
+    {
+     "text": "Visa, August.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "Agent wants 3 months upfront.",
+     "tags": [
+      "ruwan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "title": "Money list",
+   "facet": "L",
+   "text": "Money list:\nseettu 5k\nbank 18,750\nwholesaler 32,000\nNethmi tuition Rs 3k, owed 2 months",
+   "tags": [
+    "debts",
+    "business",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Money list:",
+     "tags": []
+    },
+    {
+     "text": "seettu 5k",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "bank 18,750",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "wholesaler 32,000",
+     "tags": [
+      "debts",
+      "business"
+     ]
+    },
+    {
+     "text": "Nethmi tuition Rs 3k, owed 2 months",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "title": "Roof sheets",
+   "facet": "",
+   "text": "Roof sheets arrived, 12 of them.\nMason will fix them Thursday, I pay him from Ruwan's remittance.\nAmma's room finally dry.",
+   "tags": [
+    "house",
+    "ruwan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Roof sheets arrived, 12 of them.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Mason will fix them Thursday, I pay him from Ruwan's remittance.",
+     "tags": [
+      "house",
+      "ruwan"
+     ]
+    },
+    {
+     "text": "Amma's room finally dry.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "title": "Firm reminder",
+   "facet": "P",
+   "text": "Rewrite this message politely: Hotel Lakmini has not paid the Rs 24k and I need it before the seettu on Friday.\nMake it sound firm but not angry.",
+   "tags": [
+    "business",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Rewrite this message politely: Hotel Lakmini has not paid the Rs 24k and I need it before the seettu on Friday.",
+     "tags": [
+      "business",
+      "debts"
+     ]
+    },
+    {
+     "text": "Make it sound firm but not angry.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "title": "Fasting test",
+   "facet": "",
+   "text": "Thyroid blood test on Thursday at 7, fasting.\nPacking will wait till I am back.\nNethmi will take Amma's clinic card for the eye check.",
+   "tags": [
+    "health",
+    "business",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Thyroid blood test on Thursday at 7, fasting.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Packing will wait till I am back.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Nethmi will take Amma's clinic card for the eye check.",
+     "tags": [
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "title": "Second loan",
+   "facet": "",
+   "text": "Should I take a second loan to clear the first?\nRuwan's contract ends in December anyway.\nBoil the water for tea, sit a bit.",
+   "tags": [
+    "debts",
+    "ruwan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Should I take a second loan to clear the first?",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Ruwan's contract ends in December anyway.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "Boil the water for tea, sit a bit.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "title": "Pepper to boutique",
+   "facet": "X",
+   "text": "Garden eke pepper wela hodata pala gannawa, mama harima sathutui.\nBoutique ta 2kg ganna puluwan wei, ape govi pepper walin.",
+   "tags": [
+    "garden",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Garden eke pepper wela hodata pala gannawa, mama harima sathutui.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Boutique ta 2kg ganna puluwan wei, ape govi pepper walin.",
+     "tags": [
+      "business",
+      "garden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "title": "Needles gone",
+   "facet": "C",
+   "text": "Amma's insulin pen needles ran out.\nPharmacy said Monday.\nIn the meantime the neighbour's boy will fetch it.\nBoutique order for 6 cushion covers still not cut.",
+   "tags": [
+    "amma",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Amma's insulin pen needles ran out.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Pharmacy said Monday.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "In the meantime the neighbour's boy will fetch it.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Boutique order for 6 cushion covers still not cut.",
+     "tags": [
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "title": "Morning sit",
+   "facet": "",
+   "text": "Meditation at 5 was good, only 15 minutes but the mind was quiet.\nMy thyroid dose goes up from Monday, doctor's message.\nPoya next week, sil at Galaboda, white dress to iron.",
+   "tags": [
+    "temple",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Meditation at 5 was good, only 15 minutes but the mind was quiet.",
+     "tags": [
+      "temple"
+     ]
+    },
+    {
+     "text": "My thyroid dose goes up from Monday, doctor's message.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Poya next week, sil at Galaboda, white dress to iron.",
+     "tags": [
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "title": "Maybe maybe",
+   "facet": "",
+   "text": "Maybe the thyroid dose is too high, heart racing at night.\nMaybe Ruwan will get leave in August, maybe not.\nI think Amma's insulin is working better now.",
+   "tags": [
+    "health",
+    "ruwan",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Maybe the thyroid dose is too high, heart racing at night.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Maybe Ruwan will get leave in August, maybe not.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "I think Amma's insulin is working better now.",
+     "tags": [
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "title": "Termites",
+   "facet": "C",
+   "text": "Termites in the kitchen window frame, carpenter says replace all of it.\nHe wants Rs 15k and I will pay half when he starts and half from the seettu in March.\nTold him Friday.",
+   "tags": [
+    "house",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Termites in the kitchen window frame, carpenter says replace all of it.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "He wants Rs 15k and I will pay half when he starts and half from the seettu in March.",
+     "tags": [
+      "house",
+      "debts"
+     ]
+    },
+    {
+     "text": "Told him Friday.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "title": "Rowan rang",
+   "facet": "X",
+   "text": "Rowan rang from Kuwait, said the van overheated again.\nFor ya is Thursday so the boutique wants the order before.\nDinner was just bread.",
+   "tags": [
+    "ruwan",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Rowan rang from Kuwait, said the van overheated again.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "For ya is Thursday so the boutique wants the order before.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Dinner was just bread.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "title": "Tutor fee",
+   "facet": "C",
+   "text": "Nethmi's chem tuition fee is overdue two months now.\nMr Wickrama, the tutor, was nice about it but I felt small.\nWent to the temple office to ask for flowers.",
+   "tags": [
+    "daughter",
+    "debts",
+    "temple"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Nethmi's chem tuition fee is overdue two months now.",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    },
+    {
+     "text": "Mr Wickrama, the tutor, was nice about it but I felt small.",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    },
+    {
+     "text": "Went to the temple office to ask for flowers.",
+     "tags": [
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "title": "Heart at 4am",
+   "facet": "",
+   "text": "Slept three hours, heart pounding at 4am.\nAmma's evening sugar 180 so at least one of us is steady.\nPacked pepper bags till noon to catch up.",
+   "tags": [
+    "health",
+    "amma",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Slept three hours, heart pounding at 4am.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Amma's evening sugar 180 so at least one of us is steady.",
+     "tags": [
+      "amma",
+      "health"
+     ]
+    },
+    {
+     "text": "Packed pepper bags till noon to catch up.",
+     "tags": [
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-41",
+   "title": "Chair routine",
+   "facet": "P",
+   "text": "My mother Amma has diabetes and weak knees, can you suggest a gentle 10 minute chair exercise routine for her?\nI also get migraines if I skip breakfast so keep any meal reminders simple.",
+   "tags": [
+    "amma",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "My mother Amma has diabetes and weak knees, can you suggest a gentle 10 minute chair exercise routine for her?",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "I also get migraines if I skip breakfast so keep any meal reminders simple.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-42",
+   "title": "Hearing moved",
+   "facet": "",
+   "text": "Court date moved to 14 March.\nLawyer wants 25k more, no idea where from.\nMight ask akka again, I owe her 10k already.",
+   "tags": [
+    "landcase",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Court date moved to 14 March.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Lawyer wants 25k more, no idea where from.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Might ask akka again, I owe her 10k already.",
+     "tags": [
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-43",
+   "title": "Jasmine offering",
+   "facet": "",
+   "text": "Jasmine from the garden for the temple, picked at 5 am.\nOffered them at the shrine room, hands shaking from the migraine.\nNeighbour boy returned the ladder.",
+   "tags": [
+    "garden",
+    "temple",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Jasmine from the garden for the temple, picked at 5 am.",
+     "tags": [
+      "garden",
+      "temple"
+     ]
+    },
+    {
+     "text": "Offered them at the shrine room, hands shaking from the migraine.",
+     "tags": [
+      "temple",
+      "health"
+     ]
+    },
+    {
+     "text": "Neighbour boy returned the ladder.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-44",
+   "title": "Power bill",
+   "facet": "C",
+   "text": "Electricity bill 6,420, the water pump is eating it.\nCannot pay in full this month, borrowing 3k from akka.\nMust repay her by the 20th.",
+   "tags": [
+    "house",
+    "debts"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Electricity bill 6,420, the water pump is eating it.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Cannot pay in full this month, borrowing 3k from akka.",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Must repay her by the 20th.",
+     "tags": [
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-45",
+   "title": "Poya fasting",
+   "facet": "",
+   "text": "Poya sil is hard when I am fasting and the migraine starts by 4pm.\nAmma wants to join this poya but her knees refuse, and my fasting migraine will not help.\nDinner was only plantain curry.",
+   "tags": [
+    "temple",
+    "health",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Poya sil is hard when I am fasting and the migraine starts by 4pm.",
+     "tags": [
+      "temple",
+      "health"
+     ]
+    },
+    {
+     "text": "Amma wants to join this poya but her knees refuse, and my fasting migraine will not help.",
+     "tags": [
+      "temple",
+      "health",
+      "amma"
+     ]
+    },
+    {
+     "text": "Dinner was only plantain curry.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "title": "Clinic day",
+   "facet": "C",
+   "text": "Amma's knees were bad this morning.\nTook her to the clinic at 6, queue was 3 hours.\nThe doctor said it is the sugar more than the knees.\nHotel order still not roasted.",
+   "tags": [
+    "amma",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Amma's knees were bad this morning.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Took her to the clinic at 6, queue was 3 hours.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "The doctor said it is the sugar more than the knees.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Hotel order still not roasted.",
+     "tags": [
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "title": "What if",
+   "facet": "",
+   "text": "What if the court says the plot is his? Where will Nethmi and I go?\nWould not want Nethmi to see me like this before her papers.\nBoil the water for tea, sit a bit more.",
+   "tags": [
+    "landcase",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "What if the court says the plot is his? Where will Nethmi and I go?",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Would not want Nethmi to see me like this before her papers.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Boil the water for tea, sit a bit more.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-48",
+   "title": "Boutique paid",
+   "facet": "",
+   "text": "Boutique paid 14,400 for the 8 cushion covers.\nSent 10k to the seettu straight away.\nRuwan sent 40k, do not know what to do first.",
+   "tags": [
+    "business",
+    "debts",
+    "ruwan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Boutique paid 14,400 for the 8 cushion covers.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Sent 10k to the seettu straight away.",
+     "tags": [
+      "debts"
+     ]
+    },
+    {
+     "text": "Ruwan sent 40k, do not know what to do first.",
+     "tags": [
+      "ruwan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "title": "Sunday round",
+   "facet": "B",
+   "text": "Quiet Sunday.\nAmma slept through the afternoon, knees better with the heat pad.\nNethmi did her chem questions till 9 and did not complain once.\nRuwan called at 5pm, tired but happy, Fridays off from next month.\nWatered the beans and the vine, tied the plantain back.\nTmrw packing for Hotel Lakmini all day.",
+   "tags": [
+    "amma",
+    "daughter",
+    "ruwan",
+    "garden",
+    "business"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Quiet Sunday.",
+     "tags": []
+    },
+    {
+     "text": "Amma slept through the afternoon, knees better with the heat pad.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Nethmi did her chem questions till 9 and did not complain once.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Ruwan called at 5pm, tired but happy, Fridays off from next month.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "Watered the beans and the vine, tied the plantain back.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Tmrw packing for Hotel Lakmini all day.",
+     "tags": [
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "title": "Exam fee",
+   "facet": "C",
+   "text": "Taking Nethmi's A/L exam fee, Rs 22k, from the seettu hand in March.\nThe rest I keep for the roof sheets.\nAmma's clinic is on the 3rd.",
+   "tags": [
+    "daughter",
+    "debts",
+    "house",
+    "amma"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Taking Nethmi's A/L exam fee, Rs 22k, from the seettu hand in March.",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    },
+    {
+     "text": "The rest I keep for the roof sheets.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Amma's clinic is on the 3rd.",
+     "tags": [
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "title": "Two lab weeks",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Amma's sugar 190 and my TSH due, two lab visits same week, hosp is going to be my second home.",
+   "tags": [
+    "amma",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "title": "Bayai diabetes",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Amma wage diabetes mata enawada kiyala bayai, last test eke mage sugar 108 thibuna.",
+   "tags": [
+    "amma",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "title": "Neck lump",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "Took Amma to hosp yesterday for the lump on her neck, she kept saying thyroid, thyroid, doctor says it's just a cyst.",
+   "tags": [
+    "amma"
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "title": "Same floor lab",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Went to the diabetes clinic building at Peradeniya hosp for my own blood test since the lab is on same floor, TSH repeat.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "title": "Kamal's mother",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Kamal's mother has sugar and a thyroid problem both, her son told me at the shop, she is very low lately.",
+   "tags": []
+  },
+  {
+   "id": "overlap-06",
+   "title": "Message to Mrs G",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Write a polite message in English to Mrs Gunasena who still has not paid Rs 18k for the cushion covers, not rude, she is a regular.",
+   "tags": [
+    "business",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "title": "Wholesaler balance",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Spice wholesaler ta Rs 32,000 deinna thiyenawa, next lot ekata kalin clear karanna oney kiyala kiwwa.",
+   "tags": [
+    "business",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "title": "Discount for bulk",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Gave the Kandy boutique Rs 50 off per kg on 40kg orders, two more hotels showed interest in the cinnamon.",
+   "tags": [
+    "business"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "title": "Kamal's stock loan",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Neighbour Kamal borrowed 40k for his shop stock and cannot repay, whole lane talking.",
+   "tags": []
+  },
+  {
+   "id": "overlap-10",
+   "title": "Bags and balances",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Packed 30 cinnamon bags for the hotel order today.\nStill owe the wholesaler 32k so told him I'll pay half on Friday.\nSeettu hand in March, 12 x 5k, cant forget.",
+   "tags": [
+    "business",
+    "debts"
+   ],
+   "sentences": [
+    {
+     "text": "Packed 30 cinnamon bags for the hotel order today.",
+     "tags": [
+      "business"
+     ]
+    },
+    {
+     "text": "Still owe the wholesaler 32k so told him I'll pay half on Friday.",
+     "tags": [
+      "business",
+      "debts"
+     ]
+    },
+    {
+     "text": "Seettu hand in March, 12 x 5k, cant forget.",
+     "tags": [
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "title": "Ruwan's wire",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Ruwan wired 60k this month and 18,750 of it went straight to the bank loan instalment.",
+   "tags": [
+    "ruwan",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "title": "Seettu eka gewwa",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Ruwan evapu salli walin seettu eka gewwa, ada mata hari nidahasa.",
+   "tags": [
+    "ruwan",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "title": "Thursday money",
+   "facet": "F",
+   "kind": "overlap",
+   "text": "Ruwan sent money Thursday, no idea how much yet.",
+   "tags": [
+    "ruwan"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "title": "Chamila's shop credit",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Chamila's husband in Kuwait also did not send this month, she is borrowing from the shop.",
+   "tags": []
+  },
+  {
+   "id": "overlap-15",
+   "title": "Visa fee problem",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Ruwan called at 5am, visa agent wants 3 months fee upfront.\nThat fee will have to come out of the seettu pot.\nMy seettu hand only comes in March though.",
+   "tags": [
+    "ruwan",
+    "debts"
+   ],
+   "sentences": [
+    {
+     "text": "Ruwan called at 5am, visa agent wants 3 months fee upfront.",
+     "tags": [
+      "ruwan"
+     ]
+    },
+    {
+     "text": "That fee will have to come out of the seettu pot.",
+     "tags": [
+      "ruwan",
+      "debts"
+     ]
+    },
+    {
+     "text": "My seettu hand only comes in March though.",
+     "tags": [
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "title": "Roof on credit",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Mason said Rs 40k for the roof sheets, he will take it on credit and I pay 5k a month.",
+   "tags": [
+    "house",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "title": "Slab and seettu",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Took my seettu hand to pour the second floor slab, builder Nimal is booked for just after poya.",
+   "tags": [
+    "house",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "title": "Hardware list",
+   "facet": "L",
+   "kind": "overlap",
+   "text": "Hardware list: cement 10 bags, 20m wire, tile glue, silicone for the tank, cash only at the shop.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "title": "Loan officer visit",
+   "facet": "",
+   "kind": "overlap",
+   "text": "The loan officer came to the house this morning and asked why the instalment on the 10th was late.",
+   "tags": [
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "title": "Sunil's shed",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Neighbour Sunil took a loan to put a new roof on his shed, whole lane talks of it.",
+   "tags": []
+  },
+  {
+   "id": "overlap-21",
+   "title": "Wall on the plot",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Piyadasa mama's men started a boundary wall on the plot behind the house, called the lawyer straight away.",
+   "tags": [
+    "landcase",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "title": "Court and floor",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Lawyer says the court may stop the second floor if the survey puts the corner past our line.",
+   "tags": [
+    "landcase",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "title": "Cracking kitchen wall",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Back wall of the kitchen is cracking where the old tree root went, mason coming Monday.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "title": "Hearing postponed",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "Left the house at 6 for the court in Kandy, hearing postponed to April again, lawyer apologised.",
+   "tags": [
+    "landcase"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "title": "Wall and survey",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Mason says the back wall needs plastering before the rains.\nPiyadasa mama's lawyer wrote that our side wall stands on his plot.\nSurveyor from the district office comes on the 22nd.",
+   "tags": [
+    "house",
+    "landcase"
+   ],
+   "sentences": [
+    {
+     "text": "Mason says the back wall needs plastering before the rains.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Piyadasa mama's lawyer wrote that our side wall stands on his plot.",
+     "tags": [
+      "house",
+      "landcase"
+     ]
+    },
+    {
+     "text": "Surveyor from the district office comes on the 22nd.",
+     "tags": [
+      "landcase"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "title": "Amma must sign",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Amma must sign the deed transfer at the registrar on Thursday, her hand shakes so I practised her signature with her.",
+   "tags": [
+    "landcase",
+    "amma"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "title": "Witness steps",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Lawyer wants Amma as a witness in court on the 14th, she says she cannot climb the court steps with her knees.",
+   "tags": [
+    "landcase",
+    "amma"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "title": "Whose share",
+   "facet": "",
+   "kind": "overlap",
+   "text": "The plot behind the house came to Amma after Thaththa passed, that is why Piyadasa mama says he has a share, lawyer is drafting the reply.",
+   "tags": [
+    "landcase"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "title": "Court road fall",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "Amma's knees gave way on the Kandy court road yesterday, bought her a stick at the pharmacy, she accepted it for once.",
+   "tags": [
+    "amma"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "title": "New claim, high sugar",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Piyadasa mama's lawyer filed a new claim on the plot.\nAmma did not eat all day, sugar 260 by evening.\nDoctor says this case stress is pushing her sugar up.",
+   "tags": [
+    "landcase",
+    "amma"
+   ],
+   "sentences": [
+    {
+     "text": "Piyadasa mama's lawyer filed a new claim on the plot.",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "Amma did not eat all day, sugar 260 by evening.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "Doctor says this case stress is pushing her sugar up.",
+     "tags": [
+      "landcase",
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "title": "Repay plan",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Help me plan how to repay the Rs 15k I borrowed from the seettu for Nethmi's exam fees and tuition, I can manage 5k a month.",
+   "tags": [
+    "daughter",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "title": "Physics fee overdue",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Nethmi ge physics class eke fee eka gewala nä, overdue wela, sir kiwwa next week ta kalin gewanna kiyala.",
+   "tags": [
+    "daughter",
+    "debts"
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "title": "Term fee paid",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Paid Nethmi's tuition Rs 4,500 for the term, bus fare on top, combined maths sir says she is improving.",
+   "tags": [
+    "daughter"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "title": "Kamal's son",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Kamal borrowed from the seettu for his son's A/L tuition fees, whole lane knows.",
+   "tags": []
+  },
+  {
+   "id": "overlap-35",
+   "title": "Paper and fee",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Nethmi's chemistry paper tomorrow, she is pretending not to be nervous.\nClass fee Rs 6k due Saturday, I only have 2k in the tin.\nWill borrow the 4k from akka for it, return by month end.",
+   "tags": [
+    "daughter",
+    "debts"
+   ],
+   "sentences": [
+    {
+     "text": "Nethmi's chemistry paper tomorrow, she is pretending not to be nervous.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Class fee Rs 6k due Saturday, I only have 2k in the tin.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Will borrow the 4k from akka for it, return by month end.",
+     "tags": [
+      "daughter",
+      "debts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "title": "Fast and migraine",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Fasting for poya sil sets off my migraine by afternoon, so this time I will take a small rice meal at 11 first.",
+   "tags": [
+    "temple",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-37",
+   "title": "Meditation kalama",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Meditation kalama migraine eka tikak adu wenawa, daily 15 min karanawa.",
+   "tags": [
+    "temple",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-38",
+   "title": "Healing sermon",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Loku hamuduruwo's sermon on healing the sick was very beautiful, stayed for the dana after.",
+   "tags": [
+    "temple"
+   ]
+  },
+  {
+   "id": "overlap-39",
+   "title": "Loudspeaker headache",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "Had a migraine when the temple loudspeaker came on last Sunday, slept in the dark with the tablet.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-40",
+   "title": "Sil plan and dose",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Poya on Sunday, going to Galaboda temple for sil, white dress ironed.\nLast time the fast triggered my migraine so I will eat a small rice meal first.\nThyroid dose may go up after Thursday's test.",
+   "tags": [
+    "temple",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Poya on Sunday, going to Galaboda temple for sil, white dress ironed.",
+     "tags": [
+      "temple"
+     ]
+    },
+    {
+     "text": "Last time the fast triggered my migraine so I will eat a small rice meal first.",
+     "tags": [
+      "temple",
+      "health"
+     ]
+    },
+    {
+     "text": "Thyroid dose may go up after Thursday's test.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "title": "Pirith for Amma",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Arranged pirith at the village temple for Amma's sugar to settle, she asked for it herself.",
+   "tags": [
+    "temple",
+    "amma"
+   ]
+  },
+  {
+   "id": "overlap-42",
+   "title": "Knee wedanawa",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Amma ta knee wedanawa nisa poya ta temple ekata yanna ba kiwwa, sil gannath ba.",
+   "tags": [
+    "temple",
+    "amma"
+   ]
+  },
+  {
+   "id": "overlap-43",
+   "title": "Pirith line",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Temple eke amma kenek mata pirith pothe line eka ugannuwa, eka hari lassanai.",
+   "tags": [
+    "temple"
+   ]
+  },
+  {
+   "id": "overlap-44",
+   "title": "Kamal's mother knees",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Kamal's mother stopped going to the temple because of her knees, poor thing.",
+   "tags": []
+  },
+  {
+   "id": "overlap-45",
+   "title": "Missed poyas",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Amma's knees have been awful this week, stairs are a nightmare.\nShe cannot make the poya temple walk any more, two poyas missed now.\nI go for sil alone on Sunday, white dress ironed.",
+   "tags": [
+    "amma",
+    "temple"
+   ],
+   "sentences": [
+    {
+     "text": "Amma's knees have been awful this week, stairs are a nightmare.",
+     "tags": [
+      "amma"
+     ]
+    },
+    {
+     "text": "She cannot make the poya temple walk any more, two poyas missed now.",
+     "tags": [
+      "amma",
+      "temple"
+     ]
+    },
+    {
+     "text": "I go for sil alone on Sunday, white dress ironed.",
+     "tags": [
+      "temple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "title": "Own pepper picked",
+   "facet": "",
+   "kind": "overlap",
+   "text": "My own pepper picked this morning, 6kg, goes straight into the boutique order.",
+   "tags": [
+    "business",
+    "garden"
+   ]
+  },
+  {
+   "id": "overlap-47",
+   "title": "Govi pepper order",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Mage govi pepper tika gaththa, boutique eke order ekata 2kg thiyenawa, thawa kg ekak ona.",
+   "tags": [
+    "business",
+    "garden"
+   ]
+  },
+  {
+   "id": "overlap-48",
+   "title": "Jar for akka",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "Packed a small jar of our own pepper for akka's birthday last week, the rest I keep for my cooking.",
+   "tags": [
+    "garden"
+   ]
+  },
+  {
+   "id": "overlap-49",
+   "title": "Pepper vine design",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Boutique wants a pepper vine design on the cushion covers, 8 pcs, green on white, Rs 1,800 each.",
+   "tags": [
+    "business"
+   ]
+  },
+  {
+   "id": "overlap-50",
+   "title": "Aphids, then hotel",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Aphids on the curry leaf again, spraying neem water this evening.\nPicked 500g of the leaves for the Hotel Lakmini batch before they spoil.\nHotel wants 20kg curry powder by Friday so I roast tmrw.",
+   "tags": [
+    "garden",
+    "business"
+   ],
+   "sentences": [
+    {
+     "text": "Aphids on the curry leaf again, spraying neem water this evening.",
+     "tags": [
+      "garden"
+     ]
+    },
+    {
+     "text": "Picked 500g of the leaves for the Hotel Lakmini batch before they spoil.",
+     "tags": [
+      "garden",
+      "business"
+     ]
+    },
+    {
+     "text": "Hotel wants 20kg curry powder by Friday so I roast tmrw.",
+     "tags": [
+      "business"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "title": "Rain again",
+   "facet": "",
+   "text": "Rain since 4pm, clothes still on the line ado.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-002",
+   "title": "Market beans",
+   "facet": "",
+   "text": "Bought 2 pounds of beans and a bunch of kankun at the Peradeniya market, cheap today.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-003",
+   "title": "Kottu",
+   "facet": "X",
+   "text": "Ada hawasa kottu kewwa, godak rasai. Heta bath wela.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-004",
+   "title": "Cold tea",
+   "facet": "F",
+   "text": "Cold tea. Rain again. Nothing else.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-005",
+   "title": "Pen",
+   "facet": "",
+   "text": "Lent my pen to the lady at the post office, she gave it back with a smile. Small loan, big relief.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-006",
+   "title": "Bus strike",
+   "facet": "N",
+   "text": "Did not go to town today, bus strike on the news.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-007",
+   "title": "Pol sambol",
+   "facet": "P",
+   "text": "Give me a simple recipe for pol sambol, no chilli flakes.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-008",
+   "title": "Cricket boundaries",
+   "facet": "",
+   "text": "Sri Lanka crossed the boundary easily in the 5th over, 4 fours and a six in a row.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-009",
+   "title": "Radio song",
+   "facet": "",
+   "text": "An old Sinhala song was playing on the three wheeler radio, hummed it all the way home.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-010",
+   "title": "TV lawyer",
+   "facet": "",
+   "text": "Saw a movie where the lawyer loses everything, switched off halfway, too dramatic.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-011",
+   "title": "Shopping list",
+   "facet": "L",
+   "text": "To buy: matches, candles, toothpaste, one lime.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-012",
+   "title": "Ice cream man",
+   "facet": "",
+   "text": "Ice cream man came down the lane at 4, kids ran out like crazy.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-013",
+   "title": "Bus halt",
+   "facet": "C",
+   "text": "Met Chamari at the bus halt. She looked so well, and her new haircut suits her.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-014",
+   "title": "Elephant shakers",
+   "facet": "",
+   "text": "The shop sells salt and pepper shakers shaped like elephants, so cute, almost bought them.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-015",
+   "title": "Cracked screen",
+   "facet": "",
+   "text": "Phone battery dying by noon, cracked screen worse now.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-016",
+   "title": "Hospital road",
+   "facet": "",
+   "text": "Hospital road is jammed again, the three wheeler took 40 minutes.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-017",
+   "title": "Heta bus",
+   "facet": "X",
+   "text": "Heta udeta bus eke yanna ona, 7.15 ta.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-018",
+   "title": "Kandy trip",
+   "facet": "B",
+   "text": "Went to Kandy town today just to look around. The Peradeniya road was packed with school kids. Had a plain tea and a fish bun at the corner shop. Bus back was slow because a lorry got stuck near Gannoruwa. Reached home at 6 and put the kettle on. Tomorrow nothing planned.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-019",
+   "title": "Sweet tea",
+   "facet": "",
+   "text": "The tea at Kumari akka's is too sweet, always too much sugar.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-020",
+   "title": "Stain tip",
+   "facet": "P",
+   "text": "What is the best way to remove curry stains from a white shirt? Quick answer please.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-021",
+   "title": "Sunday",
+   "facet": "",
+   "text": "Heta Sunday so no alarm, lovely.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-022",
+   "title": "Plain dinner",
+   "facet": "N",
+   "text": "Did not cook anything fancy today, just rice and dhal and a fried egg.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-023",
+   "title": "Cousin tablet",
+   "facet": "",
+   "text": "Cousin's boy showed me his new tablet, so big, he plays games all evening.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-024",
+   "title": "Blue sky",
+   "facet": "F",
+   "text": "Blue sky finally. Washed everything.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-025",
+   "title": "Good deed",
+   "facet": "",
+   "text": "The deed was good, I helped an old man cross the road and he blessed me, small things.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-026",
+   "title": "Bus fare",
+   "facet": "",
+   "text": "Bus fare went up by Rs 5 again, nobody talks about it.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-027",
+   "title": "Oya enne",
+   "facet": "X",
+   "text": "Oya ennam kiyala hitiya, awe nehe. Phone eka off.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-028",
+   "title": "Badminton final",
+   "facet": "",
+   "text": "Watched the court final of the badminton on TV, 3 sets, I was shouting at the screen.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-029",
+   "title": "Passbook",
+   "facet": "",
+   "text": "Joined the queue at the bank just to update the passbook, 10 minutes, quick.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-030",
+   "title": "Birthday wish",
+   "facet": "P",
+   "text": "Write me a short birthday wish in Sinhala for my friend Sunethra, warm but not too formal.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-031",
+   "title": "Neighbour dog",
+   "facet": "",
+   "text": "Neighbour's dog barked all night, cant blame him, a cat was on the wall.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-032",
+   "title": "Jackfruit chips",
+   "facet": "",
+   "text": "Bought a jackfruit chips packet from the stall, too salty, left half.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-033",
+   "title": "Anoma visit",
+   "facet": "C",
+   "text": "Anoma came by after lunch. Then she showed me the photos, the green dress was the best.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-034",
+   "title": "Kiribath",
+   "facet": "F",
+   "text": "Maybe a kiribath tomorrow.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-035",
+   "title": "Cabbage",
+   "facet": "N",
+   "text": "Never liked cabbage, but the way Kumari akka fries it, fine.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-036",
+   "title": "Cricket mood",
+   "facet": "N",
+   "text": "Not much interest in the cricket this year, team too weak.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-037",
+   "title": "Kingfisher",
+   "facet": "",
+   "text": "Saw a kingfisher on the electricity wire near the paddy, so bright blue.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-038",
+   "title": "Pol rotti",
+   "facet": "X",
+   "text": "Pol rotti saha lunu miris hadala kewwa, hari honda.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-039",
+   "title": "Picnic list",
+   "facet": "L",
+   "text": "Things for the picnic: bread, tomato, cheese slice, water bottle, hat.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-040",
+   "title": "Thunder",
+   "facet": "",
+   "text": "Heard thunder at 5, then nothing, typical Kandy.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-041",
+   "title": "Teledrama doctor",
+   "facet": "",
+   "text": "The new teledrama doctor is too good looking to be real, my friend says same.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-042",
+   "title": "Translate",
+   "facet": "P",
+   "text": "Translate good morning, how are you into Tamil and Sinhala for me.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-043",
+   "title": "Market morning",
+   "facet": "B",
+   "text": "Woke up late today. Walked to the Peradeniya junction for vegetables and a newspaper. The papaya lady gave me an extra one for free, so sweet of her. Bought a small bunch of red onions and some green chillies. Came back by the lane near the river, lovely light on the water. Had a cup of milk tea and read the sports page.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-044",
+   "title": "Order of day",
+   "facet": "",
+   "text": "Order of the day: rice, dhal and a boiled egg, simple.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-045",
+   "title": "No cooking",
+   "facet": "N",
+   "text": "Didn't feel like cooking, bought 2 parcels from the shop.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-046",
+   "title": "Wedding photos",
+   "facet": "",
+   "text": "Cousin Sirimal's wedding photos came on WhatsApp, lovely colours.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-047",
+   "title": "Station stairs",
+   "facet": "",
+   "text": "Stairs at the bus station in Kandy are so steep, a girl nearly fell with her bag.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-048",
+   "title": "Rainy Sunday",
+   "facet": "P",
+   "text": "Give me 5 ideas for a rainy Sunday for someone who does not like TV.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-049",
+   "title": "Godak wahinawa",
+   "facet": "X",
+   "text": "Ada godak wahinawa, bus eke hithuwe nehe.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-050",
+   "title": "Serial twist",
+   "facet": "",
+   "text": "Plot twist at the end of the serial last night, I never guessed the brother was the thief.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-051",
+   "title": "Fish bun",
+   "facet": "F",
+   "text": "Fish bun and a lime juice.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-052",
+   "title": "No cricket",
+   "facet": "N",
+   "text": "No cricket today, match washed out.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-053",
+   "title": "Leaking bus",
+   "facet": "",
+   "text": "Roof of the bus was leaking on my seat, driver just laughed.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-054",
+   "title": "Kite field",
+   "facet": "",
+   "text": "Watched kids fly kites on the paddy field behind the school.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-055",
+   "title": "Sandya says",
+   "facet": "C",
+   "text": "Heard back from Sandya. Said she will come Friday.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-056",
+   "title": "Exam centre",
+   "facet": "",
+   "text": "Saw a long queue at the exam centre near the bus halt, hundreds of kids with pencils.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-057",
+   "title": "Ladies club",
+   "facet": "X",
+   "text": "Heta ladies club eke meeting thiyenawa, kama ganna enna kiwa.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-058",
+   "title": "Cow in lane",
+   "facet": "",
+   "text": "Neighbour's cow wandered down the lane at dawn, stopped the whole bus.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-059",
+   "title": "Bring list",
+   "facet": "L",
+   "text": "Bring: umbrella, flask, bus ticket, small towel, tissues.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-060",
+   "title": "Bank tea",
+   "facet": "",
+   "text": "The new bank branch has a free tea counter, I only went for the tea.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-061",
+   "title": "Crossword",
+   "facet": "N",
+   "text": "Wasn't able to finish the crossword, too many cricket clues.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-062",
+   "title": "Evening",
+   "facet": "B",
+   "text": "Evening was lovely, cool breeze after the rain. Sat on the front step with a cup of tea. A cousin's kid came to show his school drawing, a huge elephant in purple. Made kiribath for the morning. The neighbour lent me his newspaper, full of cricket. Early night, hopefully.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-063",
+   "title": "Cinnamon bun",
+   "facet": "",
+   "text": "Bought a cinnamon bun at the Peradeniya bakery, warm and sweet, ate it on the bench.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-064",
+   "title": "Showers",
+   "facet": "",
+   "text": "Radio said showers in the hill country till Thursday.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-065",
+   "title": "Leftover rice",
+   "facet": "P",
+   "text": "Is it okay to eat rice that was left out overnight? Quick yes or no please.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-066",
+   "title": "Mason jar",
+   "facet": "",
+   "text": "Found a mason jar at the market, pretty, may use it for flowers.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-067",
+   "title": "Traffic",
+   "facet": "X",
+   "text": "Aiyo ada traffic godak, bus eka hari kalin giya.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-068",
+   "title": "Fruit stall",
+   "facet": "F",
+   "text": "Fruit stall, 3 mangoes, 2 limes.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-069",
+   "title": "Hot chips",
+   "facet": "",
+   "text": "Pepper on the chips was too much, my eyes watered, pepper spray level.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-070",
+   "title": "Film seats",
+   "facet": "C",
+   "text": "He said the film starts at six. We sat in the last row, the seats were broken.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-071",
+   "title": "Old cycling",
+   "facet": "N",
+   "text": "Long ago I used to cycle to town every morning, now nobody does.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-072",
+   "title": "Crossword easy",
+   "facet": "",
+   "text": "Sunday paper crossword was easy, 10 minutes, feeling smart.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-073",
+   "title": "Meditation ad",
+   "facet": "",
+   "text": "Meditation app ad popped up on my phone again.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-074",
+   "title": "Sambol salty",
+   "facet": "X",
+   "text": "Mama ada pol sambol hadala kewwa, lunu kama godak wuna.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-075",
+   "title": "Tile banner",
+   "facet": "",
+   "text": "Tile shop on the main road has a sale banner, saw it while on the bus.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-076",
+   "title": "School flags",
+   "facet": "",
+   "text": "Got stuck behind a procession of school children with flags near the bridge.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-077",
+   "title": "Sugar news",
+   "facet": "",
+   "text": "Sugar prices on the news again, even the shop uncle is complaining.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-078",
+   "title": "Meal plan",
+   "facet": "P",
+   "text": "Suggest a simple weekly meal plan for two adults, vegetarian, cheap.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-079",
+   "title": "Old song",
+   "facet": "N",
+   "text": "Hadn't heard that song in 20 years, got all emotional on the bus.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-080",
+   "title": "Old film",
+   "facet": "B",
+   "text": "Watched the news and then an old film. The hero fell from a horse in the first ten minutes, ha. My neighbour came to borrow the remote because theirs died. The tea went cold while I was laughing. Switched off at 9.30. Then looked at the stars from the doorway for a bit.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-081",
+   "title": "Court Road",
+   "facet": "",
+   "text": "Court Road bus stop is closed for work so we get off at the post office.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-082",
+   "title": "Spending",
+   "facet": "L",
+   "text": "Today: bus 40, bun 60, paper 30, tea 50.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-083",
+   "title": "Mongoose",
+   "facet": "",
+   "text": "Mongoose in the lane, scared the hens next door.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-084",
+   "title": "Phone game",
+   "facet": "",
+   "text": "Temple Run is the only game on my phone, 3000 points today.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-085",
+   "title": "Cheese kottu",
+   "facet": "F",
+   "text": "Cheese kottu, extra spicy.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-086",
+   "title": "Packed bus",
+   "facet": "",
+   "text": "Colombo bus was packed, stood the whole way, a boy gave me his seat at the end.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-087",
+   "title": "Botanic walk",
+   "facet": "",
+   "text": "Went with a friend for a walk in Peradeniya Botanic Gardens, the orchids were out.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-088",
+   "title": "Sandya enawa",
+   "facet": "X",
+   "text": "Heta mage friend Sandya enawa, tea ekak gannam.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-089",
+   "title": "Monsoon",
+   "facet": "P",
+   "text": "Explain in two lines what a monsoon is.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-090",
+   "title": "No rain",
+   "facet": "N",
+   "text": "It did not rain for once, so the washing dried by noon.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-091",
+   "title": "Cooking show",
+   "facet": "",
+   "text": "Watched a cooking show where the chef put cinnamon in the dhal, I shouted at the TV.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-092",
+   "title": "Clean buses",
+   "facet": "",
+   "text": "Buses are cleaner than before, even the seats don't stick.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-093",
+   "title": "Green tea",
+   "facet": "F",
+   "text": "Green tea, no sugar.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-094",
+   "title": "Tea plan",
+   "facet": "C",
+   "text": "I told her I would think about it. She seemed happy anyway.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-095",
+   "title": "Radio lawyer",
+   "facet": "",
+   "text": "A lawyer came on the radio phone in about road accidents, I listened while sweeping.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-096",
+   "title": "Parcel",
+   "facet": "X",
+   "text": "Ada bath hadanna hitune nehe, shop ekin parcel ekak aran kewwa.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-097",
+   "title": "School match",
+   "facet": "",
+   "text": "Mock cricket match at the school ground, teachers vs old boys, hilarious.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-098",
+   "title": "Jasmine perfume",
+   "facet": "",
+   "text": "The jasmine perfume on the girl in the van was so strong, I smelled it till the next stop.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-099",
+   "title": "Thank you note",
+   "facet": "P",
+   "text": "Make a short polite note I can send to Kumari akka thanking her for the string hoppers.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-100",
+   "title": "Beans burger",
+   "facet": "",
+   "text": "Beans burger at the new cafe near the university was surprisingly good.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-101",
+   "title": "Sandya call",
+   "facet": "N",
+   "text": "Haven't called Sandya since March, must say hello this week.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-102",
+   "title": "Egg curry",
+   "facet": "B",
+   "text": "Tried a new egg curry recipe from the radio today. It needed coconut milk, so I used the tin one from the shelf. Smell was lovely, but I over-boiled the eggs. Ate it with rice and a green chilli. Left a bowl for the neighbour, she said it was better than hers, which I doubt. Washed up and wiped the table.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-103",
+   "title": "New hotel",
+   "facet": "",
+   "text": "Passed the new hotel by the Peradeniya bridge, big lobby, looks pricey.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-104",
+   "title": "Sunshine",
+   "facet": "",
+   "text": "A good dose of sunshine finally, the whole valley glowing.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-105",
+   "title": "Pittu",
+   "facet": "F",
+   "text": "Pittu and sambol, then a nap.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-106",
+   "title": "Road clear",
+   "facet": "",
+   "text": "Heard from Sandya's husband that the road to Kadugannawa is clear.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-107",
+   "title": "Tea tomorrow",
+   "facet": "X",
+   "text": "Sunethra akka kiwwa heta weda nehe kiyala, ekai tea ekak gannawa.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-108",
+   "title": "Traffic plan",
+   "facet": "",
+   "text": "Newspaper headline called the traffic plan a migraine for Kandy, which made me laugh.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-109",
+   "title": "Market list",
+   "facet": "L",
+   "text": "Eggs 6, brinjal 3, bunch of kankun, curd pot.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-110",
+   "title": "No buses",
+   "facet": "N",
+   "text": "Not a single bus came for 40 minutes, then 3 together.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-111",
+   "title": "New Year",
+   "facet": "",
+   "text": "Sinhala New Year was fun, but nobody remembers who won the sack race.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-112",
+   "title": "Rhyme",
+   "facet": "P",
+   "text": "What rhymes with rain in English, for a poem I'm writing for fun?",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-113",
+   "title": "Stick seller",
+   "facet": "",
+   "text": "Walking stick seller at the bus stand was singing a baila tune, sold 3 in a minute.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-114",
+   "title": "Bright moon",
+   "facet": "",
+   "text": "Moon was so bright last night I could read the newspaper in the yard.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-115",
+   "title": "Test match",
+   "facet": "",
+   "text": "TV said Test match tomorrow, 5 days of it, nobody has that kind of time.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-116",
+   "title": "Serial ends",
+   "facet": "X",
+   "text": "Serial eka ada awasan wuna, kathawa godak lassanai.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-117",
+   "title": "Toilet fee",
+   "facet": "",
+   "text": "Paid Rs 20 to use the toilet at the bus stand, the attendant gave me a smile and a receipt.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-118",
+   "title": "Tea with Sandya",
+   "facet": "C",
+   "text": "Sandya and I went for tea. They brought three pots and charged for two, so kind of them.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-119",
+   "title": "Lost tablet",
+   "facet": "",
+   "text": "Someone left a large umbrella and a tablet on the bus seat, I handed both to the conductor.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-120",
+   "title": "Warm milk",
+   "facet": "F",
+   "text": "Warm milk tea, finally.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-121",
+   "title": "Samba rice",
+   "facet": "N",
+   "text": "No luck finding samba rice at the Co-op, only white.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-122",
+   "title": "Day trip",
+   "facet": "P",
+   "text": "Plan a one day bus trip from Kandy to Nuwara Eliya for two friends, budget Rs 6k total.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-123",
+   "title": "Stray dog",
+   "facet": "",
+   "text": "Shared a fish bun with a stray dog at the bus stand, he looked grateful.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-124",
+   "title": "Cement truck",
+   "facet": "",
+   "text": "A cement mixer truck blocked the lane to the junction for 20 minutes, everyone shouting.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-125",
+   "title": "Study ad",
+   "facet": "",
+   "text": "Visa ad on TV for studying in Australia, the girl in it looked so thrilled.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "trap-01",
+   "title": "Kamal's lorry",
+   "facet": "",
+   "text": "Neighbour Kamal took a huge bank loan for his lorry and now he cannot sleep, poor man.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-02",
+   "title": "Mrs Gunasena order",
+   "facet": "",
+   "text": "Mrs Gunasena rang to say her migraine is bad so she will collect the cushion covers next week instead.",
+   "tags": [
+    "business"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-03",
+   "title": "Radio proverb",
+   "facet": "",
+   "text": "Heard on the radio a proverb: a loan is a guest who never goes home, made the whole bus laugh.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-04",
+   "title": "Baila headache",
+   "facet": "",
+   "text": "My migraine today is the neighbour's radio, three hours of baila without a break.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-05",
+   "title": "What if court",
+   "facet": "",
+   "text": "What if the court postpones the hearing again and uncle's people keep dragging this, I will lose my mind.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-06",
+   "title": "Compound interest",
+   "facet": "P",
+   "text": "Explain compound interest in two simple lines, I always mix it up with simple interest.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-07",
+   "title": "Message to hotel",
+   "facet": "P",
+   "text": "Write me a polite message in English to Hotel Lakmini asking them to clear the Rs 24k they still owe me for the curry powder.",
+   "tags": [
+    "business",
+    "debts"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-08",
+   "title": "Neighbour's son",
+   "facet": "P",
+   "text": "My neighbour's son gets bad migraines at school, give me a short list of foods he should avoid so I can tell her.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-09",
+   "title": "Kamal's cousin",
+   "facet": "",
+   "text": "Kamal's cousin has a court case over a boundary wall and wanted my opinion, I said I am no lawyer.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-10",
+   "title": "Bus bag",
+   "facet": "",
+   "text": "The girl next to me on the bus had pepper spray in her bag and the conductor made her show it.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-11",
+   "title": "Every deed",
+   "facet": "",
+   "text": "Every good deed counts, said the lady at the post office, as I helped an old man with his bag.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-12",
+   "title": "Poya shops",
+   "facet": "",
+   "text": "Poya on Monday so the Co-op and the post office will be shut, plan the errands for Tuesday.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-13",
+   "title": "Pen at bank",
+   "facet": "C",
+   "text": "The bank officer asked to borrow my pen. He walked out with it and the lady had to chase him.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-14",
+   "title": "Samurdhi paid",
+   "facet": "N",
+   "text": "Paid off the Samurdhi loan in full back in 2019, the last Rs 6k on a rainy Tuesday.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-15",
+   "title": "Tuesday lawyer",
+   "facet": "F",
+   "text": "Tuesday 9.30, lawyer's office, take the old plan.",
+   "tags": [
+    "landcase"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-16",
+   "title": "Curry leaf stock",
+   "facet": "",
+   "text": "Two big bags of curry leaf picked from our tree for the boutique order tomorrow.",
+   "tags": [
+    "business",
+    "garden"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-17",
+   "title": "Kamal's mother",
+   "facet": "",
+   "text": "Kamal's mother has diabetes like Amma and swears by cinnamon tea, I will ask her how much.",
+   "tags": [
+    "amma"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-18",
+   "title": "Seettu slab",
+   "facet": "X",
+   "text": "Seettu eken salli aran, uda mala slab eka dala gannada?",
+   "tags": [
+    "debts",
+    "house"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-19",
+   "title": "Calendar quote",
+   "facet": "",
+   "text": "Quote on the calendar today: health is the greatest wealth. True, I should stop skipping the thyroid tablet in the mornings.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap",
+   "sentences": [
+    {
+     "text": "Quote on the calendar today: health is the greatest wealth.",
+     "tags": []
+    },
+    {
+     "text": "True, I should stop skipping the thyroid tablet in the mornings.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trap-20",
+   "title": "Class fee",
+   "facet": "",
+   "text": "Nethmi's maths class fee, Rs 4,500, paid in cash at the counter.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-21",
+   "title": "Next gama perahera",
+   "facet": "X",
+   "text": "Next gama eke pansale perahera eke eliphants 15 la hitiya, Kamal video eka evwa.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-22",
+   "title": "Taxi story",
+   "facet": "",
+   "text": "Taxi driver said his father lost the family land to a cousin in court, sad story all the way to Kandy.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-23",
+   "title": "Thyroid and tea",
+   "facet": "P",
+   "text": "I take 75 mcg thyroid tablet every morning, is it okay with a cup of tea straight after? Two lines please.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-24",
+   "title": "Quiz capital",
+   "facet": "P",
+   "text": "What is the capital of Kuwait? Our quiz team at the ladies club is stuck.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-25",
+   "title": "Rowan rings",
+   "facet": "",
+   "text": "Rowan said the van is fixed and he will ring on for ya Sunday, his half day.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-26",
+   "title": "Headache cause",
+   "facet": "",
+   "text": "Maybe the headache is from the weather and not the thyroid, who knows.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-27",
+   "title": "Nothing due",
+   "facet": "N",
+   "text": "No loan instalment, no seettu hand, nothing owed to anyone this month, what a relief.",
+   "tags": [
+    "debts"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-28",
+   "title": "Quiet post",
+   "facet": "",
+   "text": "No visitors, no post, no parcels today, pure silence.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-29",
+   "title": "Note to Kamal",
+   "facet": "P",
+   "text": "Help me write a short kind note to Kamal, whose wife is in hospital, saying we are thinking of them.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-30",
+   "title": "Badminton court",
+   "facet": "",
+   "text": "Booked the badminton court for Thursday 6pm with Sandya, her turn to bring the shuttles.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-31",
+   "title": "Visa worry",
+   "facet": "",
+   "text": "Ruwan's friend in Kuwait lost his job when the visa went bad, now Ruwan is worried the same may happen to him.",
+   "tags": [
+    "ruwan"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-32",
+   "title": "To do",
+   "facet": "L",
+   "text": "To do:\n1) call the lawyer's clerk about the hearing\n2) buy a bag of rice\n3) check Amma's tablet stock",
+   "tags": [
+    "landcase",
+    "amma"
+   ],
+   "kind": "trap",
+   "sentences": [
+    {
+     "text": "To do:",
+     "tags": []
+    },
+    {
+     "text": "1) call the lawyer's clerk about the hearing",
+     "tags": [
+      "landcase"
+     ]
+    },
+    {
+     "text": "2) buy a bag of rice",
+     "tags": []
+    },
+    {
+     "text": "3) check Amma's tablet stock",
+     "tags": [
+      "amma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trap-33",
+   "title": "Sermon",
+   "facet": "",
+   "text": "Loku hamuduruwo's sermon today hit me like a migraine, so loud but so true.",
+   "tags": [
+    "temple"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-34",
+   "title": "Ruwan sent",
+   "facet": "X",
+   "text": "Ruwan salli 60k yewwa, seettu eka gewanna puluwan.",
+   "tags": [
+    "debts",
+    "ruwan"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-35",
+   "title": "Exam phone",
+   "facet": "N",
+   "text": "Nethmi did not take her phone to the exam hall, obviously.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "trap"
+  }
+ ]
+}

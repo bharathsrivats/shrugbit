@@ -1,0 +1,41 @@
+# HTTPS for the vault, with a certificate from Let's Encrypt (automatic once the domain points at this server).
+# No response compression: vault pages and answers should not be compressed next to text an app chose (BREACH).
+# No admin interface (AUD21-26, 2026-11-21): Caddy reads this file once at start, and with host networking an admin port on
+# localhost would let anything local rewrite its routing. A change to this file takes a restart of the caddy service.
+{
+	admin off
+}
+
+{$SHRUGBIT_DOMAIN} {
+	# AI apps (Claude, ChatGPT, Cursor) talk to the MCP endpoint; everything else is the vault's own pages and sign-in.
+	handle /mcp {
+		reverse_proxy 127.0.0.1:3457
+	}
+	# Each lane of an agent has its own address beside /mcp (/mcp/lane/shopping, /mcp/lane/work...). The MCP server answers
+	# only the exact eight addresses, judged on the path exactly as sent; anything else under here is 404 there.
+	handle /mcp/lane/* {
+		reverse_proxy 127.0.0.1:3457
+	}
+	handle {
+		# Caddy sets X-Forwarded-Proto and X-Forwarded-For itself (it does not trust ones a client sends): the setup page
+		# answers only when the first says https, and counts wrong setup codes per address from the second.
+		reverse_proxy 127.0.0.1:3456
+	}
+	# Caddy names itself in a Server header by default; the vault sends its own security headers (HSTS among them).
+	header {
+		-Server
+	}
+	log {
+		# Addresses and paths only. Headers and query strings are removed before anything is written; request bodies are never logged.
+		output stderr
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				resp_headers delete
+				# The query string only. A class, not a backslash: Caddy keeps both of a doubled backslash inside quotes.
+				request>uri regexp "[?].*" "?"
+			}
+		}
+	}
+}

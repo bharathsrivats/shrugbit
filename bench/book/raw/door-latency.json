@@ -1,0 +1,47 @@
+{
+  "command": "npx tsx scripts/bench-book-door.ts --rounds 5 --per-round 1000 --windows 20 --reads 500",
+  "commit": "b1c1c23",
+  "machine": "Mac16,12",
+  "cores": 10,
+  "memoryGB": 16,
+  "node": "v22.23.2",
+  "loadAtStart": "2.02 2.52 2.76",
+  "startedAt": "2026-11-19T03:00:48.639Z",
+  "seed": 1118,
+  "note": "on this Mac, through the local entry (127.0.0.1 with the public Host), not through Tailscale; virtual clock for the 15-minute window",
+  "D_latency_approved_read": {
+    "label": "on this Mac, through the local entry, not through Tailscale",
+    "readsPerToolPerPath": 500,
+    "calls": "tools/call get_context and search, alternating order, resetRateLimits() before each pair (the per-hour limits are not what is measured)",
+    "get_context": {
+      "publicEntry": {
+        "p50_ms": 2.23,
+        "p95_ms": 3.04,
+        "ok200": 500,
+        "carriedPlantedLine": 500
+      },
+      "localMcp": {
+        "p50_ms": 2.15,
+        "p95_ms": 2.94,
+        "ok200": 500,
+        "carriedPlantedLine": 500
+      }
+    },
+    "search": {
+      "publicEntry": {
+        "p50_ms": 6.85,
+        "p95_ms": 8.49,
+        "ok200": 500,
+        "carriedPlantedLine": 500
+      },
+      "localMcp": {
+        "p50_ms": 6.78,
+        "p95_ms": 8.44,
+        "ok200": 500,
+        "carriedPlantedLine": 500
+      }
+    }
+  },
+  "loadAtEnd": "2.17 2.53 2.76",
+  "finishedAt": "2026-11-19T03:00:58.705Z"
+}

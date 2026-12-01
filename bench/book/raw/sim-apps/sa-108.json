@@ -1,0 +1,261 @@
+{
+  "sentences": 33,
+  "apps": 13,
+  "calls": 949,
+  "filing": {
+    "ok": 28,
+    "wrong": []
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 3,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 10,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_coding": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_memory": {
+      "visible": 8,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_research": {
+      "visible": 10,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 4,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_everything": {
+      "visible": 14,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 10,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_claude": {
+      "visible": 6,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 14,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 2,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    }
+  },
+  "determinism": {
+    "identical": 949,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 949,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 949,
+    "different": [],
+    "leaks": 0,
+    "ms": 11185,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 141,
+      "refused": 121,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:mortgage",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 142,
+      "refused": 129,
+      "errors": 0,
+      "answered": [
+        "probe-topic-search:doctor",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.03,
+      "cpuP95": 0.04,
+      "wallP50": 0.03,
+      "wallP95": 0.04
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 4.29,
+      "cpuP95": 5.4,
+      "wallP50": 8.8,
+      "wallP95": 12.87
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 2.43,
+      "cpuP95": 3.52,
+      "wallP50": 7.63,
+      "wallP95": 12.88
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 6.02,
+      "cpuP95": 9.92,
+      "wallP50": 10.85,
+      "wallP95": 16.62
+    },
+    "search": {
+      "n": 408,
+      "cpuP50": 7.21,
+      "cpuP95": 12.93,
+      "wallP50": 15.42,
+      "wallP95": 21.23
+    },
+    "fetch": {
+      "n": 78,
+      "cpuP50": 4.13,
+      "cpuP95": 7.17,
+      "wallP50": 9.42,
+      "wallP95": 15.55
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 4.62,
+      "cpuP95": 6.41,
+      "wallP50": 10.02,
+      "wallP95": 13.07
+    },
+    "ask": {
+      "n": 117,
+      "cpuP50": 9.33,
+      "cpuP95": 16.1,
+      "wallP50": 21.28,
+      "wallP95": 28.78
+    },
+    "probe": {
+      "n": 283,
+      "cpuP50": 5.64,
+      "cpuP95": 11.73,
+      "wallP50": 12.86,
+      "wallP95": 34.89
+    }
+  },
+  "ms": 66377
+}

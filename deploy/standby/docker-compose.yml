@@ -1,0 +1,68 @@
+# Standby on the person's own backup server (docs/STANDBY.md): the read-only copy, behind HTTPS. No vault, no model, no Iron Chest.
+#
+# The Mac pushes sealed files over SSH into backups/standby in the backup user's home folder (read-only here) and takes the sealed log back from
+# backups/standby-log there (written here). The process runs as the backup user's own id so both sides can reach their
+# folder and nothing else. Set STANDBY_UID and STANDBY_GID to `id -u shrugbit-backup` and `id -g shrugbit-backup`, and
+# SHRUGBIT_DOMAIN to the server's name, in deploy/standby/.env. STANDBY_BACKUP_HOME is the backup user's home folder (default: the
+# one the rented server creates).
+#
+# The key that opens the copy lives only in this process's memory, after the person types the standby passphrase at /open, and is
+# wiped when the opening ends or the process stops. No swap on the host (as for the full server): swap would write that memory to disk.
+x-tight: &tight
+  restart: unless-stopped
+  network_mode: host
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges=true]
+  ulimits:
+    core: 0
+  pids_limit: 256
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  standby:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+    <<: *tight
+    user: "${STANDBY_UID:?set STANDBY_UID}:${STANDBY_GID:?set STANDBY_GID}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    environment:
+      SHRUGBIT_PUBLIC_URL: https://${SHRUGBIT_DOMAIN:?set SHRUGBIT_DOMAIN}
+      SHRUGBIT_STANDBY_IN: /standby-in
+      # Two memory arenas: on a 70-day run with 12 vaults, memory outside the JavaScript heap grew 1.0 to 1.7 MB a day with the
+      # system default and 0.3 to 0.5 with this (measured 2026-11-21, steady-state run 3 diagnosis).
+      MALLOC_ARENA_MAX: "2"
+      SHRUGBIT_STANDBY_OUT: /standby-out
+    volumes:
+      - ${STANDBY_BACKUP_HOME:-/home/shrugbit-backup}/backups/standby:/standby-in:ro
+      - ${STANDBY_BACKUP_HOME:-/home/shrugbit-backup}/backups/standby-log:/standby-out
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get({host:'127.0.0.1',port:3459,path:'/healthz',headers:{host:process.env.SHRUGBIT_PUBLIC_URL.slice(8)}},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    command: ["node", "--disable-sigusr1", "dist/index.js", "standby-serve", "--port", "3459"]
+
+  caddy:
+    image: caddy:2.11.7@sha256:36c24ad91a7ff7bc4c87fe22bfa8df3c4b18da0773d73fc12ee2c52b98c0bb7e
+    <<: *tight
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    environment:
+      SHRUGBIT_DOMAIN: ${SHRUGBIT_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,8 @@
+scripts/bench-embed-latency.ts, 2026-11-13: the two embedding models per sentence, on the sentences of a made-up 2,000-note vault, batches of 32 with the tag layer prefix, local Ollama, machine shared with another thread running tests (load 5 to 9). Warm: mxbai is 1.6 times embeddinggemma (30.4 vs 18.8 ms per sentence); resident memory 762 vs 618 MB; installed size 669 vs 338 MB.
+2000 notes, 2006 distinct sentences; 1003 cold pass, 1003 warm pass
+  embeddinggemma:300m-qat-q8_0: cold pass 20.6 s = 20.5 ms per sentence (includes loading); warm pass 18.9 s = 18.8 ms per sentence
+  resident: embeddinggemma:300m-qat-q8_0 e84a7acc2394 618 MB 100% GPU 2048 About a minute from now
+  installed: embeddinggemma:300m-qat-q8_0 e84a7acc2394 338 MB 6 weeks ago
+mxbai-embed-large:latest: cold pass 27.4 s = 27.3 ms per sentence (includes loading); warm pass 30.4 s = 30.4 ms per sentence
+  resident: mxbai-embed-large:latest 468836162de7 762 MB 100% GPU 512 About a minute from now
+  installed: mxbai-embed-large:latest 468836162de7 669 MB 3 months ago

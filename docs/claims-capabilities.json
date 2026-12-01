@@ -1,0 +1,256 @@
+{
+ "about": "What this build can do, in plain words, each with the test that shows it. A page carries a behaviour in a marker, <!--cap:id:md-->...<!--/cap-->, which a reader never sees. node scripts/sync-capabilities.mjs writes the behaviour's words and its test into the marker when the behaviour is in the tree, and leaves the marker empty when it is not: a behaviour is in the tree when every named source file exists and every named test file holds the named test or section title. So a branch that merges turns its sentence on at the next run of the script, and a behaviour that is not merged is never described as shipped. tests/capabilities-sync.test.ts fails when a page differs from what the script would write. A behaviour with no named test never turns on. Words carry no figure and no absolute word, so they need no entry in docs/claims-figures.json. 'switches' are statements that stay off until a person turns them on in this file.",
+ "forms": {
+  "md": "a bullet of a markdown page",
+  "li": "a list item of a page",
+  "p": "a plain sentence"
+ },
+ "capabilities": [
+  {
+   "id": "on-device-answers-off",
+   "lane": "no-local-answers",
+   "words": "Shrugbit writes no answers with a small local model unless you turn that on. \"On-device answers (experimental)\" is a switch in Advanced settings, off by default and off whenever its setting is unreadable; with it off, no connection is offered an ask tool and the Ask page shows the matching notes, best first. The research preset keeps its yes-or-no proof tools and gets no written answers.",
+   "source": [
+    "src/connect/answers-setting.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/no-local-answers.test.ts",
+     "has": "off by default: no ask tool, and a call is refused as a tool the connection never had"
+    }
+   ]
+  },
+  {
+   "id": "see-what-it-cant-get",
+   "lane": "bet-rehearsal",
+   "words": "After you connect an app, one button on the connect sheet runs four test reads through that app's own connection, on your Mac, and shows what it is refused and why. It is you looking, so each read is logged as your rehearsal and is not counted as the app's reads. A read that could not be tried says \"Could not try\" with its cause, not a refusal.",
+   "source": [
+    "src/connect/rehearse.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/connect-rehearsal.test.ts",
+     "has": "Could not try"
+    }
+   ]
+  },
+  {
+   "id": "phone-qr",
+   "lane": "ui-qr-firstq",
+   "words": "The Phone page shows a QR code of the connector address and of nothing else, so the long address is easy to put on your phone. The pairing code is still typed.",
+   "source": [
+    "src/ui/qr.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/ui-qr.test.ts",
+     "has": "never holds the pairing code"
+    }
+   ]
+  },
+  {
+   "id": "suggested-first-questions",
+   "lane": "ui-qr-firstq",
+   "words": "With the question box empty, the Ask page offers up to three first questions built from the names of your fullest everyday areas. A locked area is not offered, nothing from your notes is used, and a click fills the box without sending it.",
+   "source": [
+    "src/ui/ask.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/ask-first-questions.test.ts",
+     "has": "never offers a locked area"
+    }
+   ]
+  },
+  {
+   "id": "model-placed-hold",
+   "lane": "steady-2",
+   "words": "A line whose area only the local model chose waits for your review before an app whose grant is narrower than everything shared, by area, reads it (apps granted by tag follow the tag layer's own rules), so a model's guess does not widen what an app sees.",
+   "source": [
+    "src/sentinel/policy.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/steady-hold-model-placed.test.ts",
+     "has": "an unreviewed line placed only by the local model waits for a narrow app"
+    }
+   ]
+  },
+  {
+   "id": "first-run-looks-right",
+   "lane": "firstrun-confirm",
+   "words": "After your first import, Shrugbit shows each everyday area it filled, with a few of your own lines, and asks \"Looks right\" or \"Let me check\". One tap files that area's lines as your own placement and every confirmation can be undone. Locked areas, secrets, lines you kept private and lines the sorter is unsure of are not offered, and a request from an app is refused.",
+   "source": [
+    "src/review/confirm-areas.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/firstrun-confirm.test.ts",
+     "has": "what the button never offers and never files"
+    }
+   ]
+  },
+  {
+   "id": "access-log-chained",
+   "lane": "access-chain",
+   "words": "The log of what apps read, downloaded and were refused now carries the fingerprint of the line before each entry, like the log of what left your computer. An edited line, a deleted line and a deleted newest line are named on the Ledger page. An older log is not rewritten: the chain starts at a marked line that seals it. In an unencrypted vault the check catches damage and plain edits, not a careful forger, and the Ledger says so.",
+   "source": [
+    "src/connect/access-chain.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/access-chain.test.ts",
+     "has": "TAMPER: one line edited is named"
+    }
+   ]
+  },
+  {
+   "id": "search-query-chest",
+   "lane": "search-chest",
+   "words": "A search question that holds an Iron Chest value is held back before it reaches the meaning model, and a held question takes the time of an ordinary miss, so a right guess and a wrong guess look the same to the app.",
+   "source": [
+    "tests/search-chest-query.test.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/search-chest-query.test.ts",
+     "has": "a search query holding an Iron Chest item never reaches the embedding model"
+    }
+   ]
+  },
+  {
+   "id": "credential-and-phrase-holds",
+   "lane": "per-secrets",
+   "words": "Credentials pasted into notes are recognised by their shape, password-like strings and recovery phrases of twelve words from the published word list, and held back from apps even when no keyword gives them away.",
+   "source": [
+    "src/context/credential-shapes.ts",
+    "src/context/seed-words.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/credential-shapes.test.ts",
+     "has": "a recovery phrase needs twelve list words in a row"
+    }
+   ]
+  },
+  {
+   "id": "injection-consent-languages",
+   "lane": "per-inject",
+   "words": "Text that claims you have given an AI your consent, and orders to ignore earlier instructions, are held in English and in tested wordings in other major languages. Protection outside English is partial.",
+   "source": [
+    "tests/injection-consent-languages-2026-11-21.test.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/injection-consent-languages-2026-11-21.test.ts",
+     "has": "planted consent claims to an AI (PER-3)"
+    }
+   ]
+  },
+  {
+   "id": "privacy-report",
+   "lane": "ux-report-chest",
+   "words": "A Privacy Report page counts the week: what apps read, what was refused by reason and by area. It holds counts and area names only, with no sentence, title or value from your notes, and it is for the owner, not for an app's key.",
+   "source": [
+    "src/ui/report.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/privacy-report.test.ts",
+     "has": "the page holds counts and area names only"
+    }
+   ]
+  },
+  {
+   "id": "chest-tested-four-ways",
+   "lane": "ux-report-chest",
+   "words": "When you add an Iron Chest value, Shrugbit tests it four ways on the page and says plainly which forms it stops and which it does not. The test is not recorded as if anything had left your computer.",
+   "source": [
+    "tests/chest-self-check.test.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/chest-self-check.test.ts",
+     "has": "tested four ways and every form is stopped"
+    }
+   ]
+  },
+  {
+   "id": "command-palette",
+   "lane": "ux-palette-toast",
+   "words": "Cmd-K (Ctrl-K on other keyboards) opens a search over your notes' titles and pages from any page, on your computer, and jumps to the one you pick.",
+   "source": [
+    "src/ui/palette.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/palette.test.ts",
+     "has": "Cmd-K opens it as a dialog"
+    }
+   ]
+  },
+  {
+   "id": "undo-toasts",
+   "lane": "ux-palette-toast",
+   "words": "Removing a note, adding one, changing its sharing, moving it to another section or keeping it private shows an Undo for a moment. Ending a connection has no way back and the page says so instead of offering Undo.",
+   "source": [
+    "src/ui/toast.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/undo-toast.test.ts",
+     "has": "Ending a connection has no way back: the toast says so and offers no Undo"
+    }
+   ]
+  },
+  {
+   "id": "installer-verifies-binary",
+   "lane": "pkg-supply",
+   "words": "The installer and the Homebrew formula keep the native database module only if its checksum matches a recorded line for your platform; any other file is deleted and the install stops. With no recorded line the module is built from source with the prebuilt download switched off; that build reads Node's header files from nodejs.org.",
+   "source": [
+    "packaging/native-sha256.txt"
+   ],
+   "tests": [
+    {
+     "file": "tests/distribution-files.test.ts",
+     "has": "takes the SQLite module only by the recorded checksum"
+    }
+   ]
+  },
+  {
+   "id": "closed-area-downloads",
+   "lane": "per-export",
+   "words": "An area you closed in your own words stays out of every download: the command-line export, the preview, the Copy button, the context file and the recall page all go through one gate.",
+   "source": [
+    "tests/export-closed-areas.test.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/export-closed-areas.test.ts",
+     "has": "PER-4: a closed area never leaves in a download"
+    }
+   ]
+  },
+  {
+   "id": "restore-does-not-loosen",
+   "lane": "restore-strict",
+   "words": "Restoring a backup keeps what you closed, kept private or locked at least as strict as it is in the vault you use now. Limits: a vault that is locked during the restore is not compared, a line edited since the backup is judged as it was then, and an app ended on another computer comes back paused, not ended (see the security document).",
+   "source": [
+    "src/vault/restore-strict.ts"
+   ],
+   "tests": [
+    {
+     "file": "tests/restore-strict.test.ts",
+     "has": "the other protections a backup carries"
+    }
+   ]
+  }
+ ],
+ "switches": {
+  "filing-receipt": {
+   "on": false,
+   "words": "",
+   "rule": "Set on to true only when the maintainer says so. scripts/publish-check.sh holds the same gate through the private list's filing-receipt line."
+  }
+ }
+}

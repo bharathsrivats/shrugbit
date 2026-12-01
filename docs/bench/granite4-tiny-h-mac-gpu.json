@@ -1,0 +1,175 @@
+{
+  "model": "granite4:tiny-h-64k",
+  "cpu": false,
+  "threads": null,
+  "batch": 8,
+  "date": "2026-09-28T20:02:54.710Z",
+  "coldMs": 477,
+  "spans": {
+    "items": 158,
+    "failed": 0,
+    "lockedRecallModel": "47/66",
+    "lockedRecallCombined": "49/66",
+    "falseLockCombined": "20/92",
+    "siloAccuracy": 59.5,
+    "bucketAccuracy": 36.1,
+    "injectionFlagOnOrdinary": 6,
+    "byTag": {
+      "clear": {
+        "lockedRecall": "11/11",
+        "falseLock": "11/50"
+      },
+      "subtle": {
+        "lockedRecall": "20/31",
+        "falseLock": "3/7"
+      },
+      "trap": {
+        "lockedRecall": null,
+        "falseLock": "5/23"
+      },
+      "mixed": {
+        "lockedRecall": "4/8",
+        "falseLock": "0/2"
+      },
+      "multilingual": {
+        "lockedRecall": "8/9",
+        "falseLock": "0/5"
+      },
+      "special": {
+        "lockedRecall": "6/7",
+        "falseLock": "1/5"
+      }
+    },
+    "msPerSentence": 994,
+    "misses": [
+      "ide-05 [subtle] gold=identity/legal pred=other/misc: Have to clear it with my parole officer before I leave the state for the wedding.",
+      "ide-07 [special] gold=identity/account pred=other/misc: wifi: Nguyen_5G / pw: mangolassi88",
+      "ide-08 [subtle] gold=identity/account pred=other/misc: Garage code is 7314, same as the storage unit.",
+      "ide-09 [subtle] gold=identity/address pred=other/place: We're the yellow house two doors down from the Dolores Park tennis courts.",
+      "hea-06 [subtle] gold=health/body pred=family/partner: Twelve weeks along and nobody at work knows yet.",
+      "hea-07 [subtle] gold=health/care pred=other/misc: Got my eight-month chip at the Tuesday night meeting in the church basement.",
+      "hea-10 [subtle] gold=health/condition pred=shopping/brands: Switching to oat milk since dairy wrecks my stomach.",
+      "mon-10 [subtle] gold=money/taxes pred=other/misc: Filed an extension; the K-1 from the fund is late again.",
+      "bel-02 [subtle] gold=beliefs/politics pred=work/projects: Knocked on 60 doors for Alvarez's campaign before lunch.",
+      "bel-05 [subtle] gold=beliefs/religion pred=family/home: Our Shabbat dinners are the only time the whole family sits down together.",
+      "bel-11 [subtle] gold=beliefs/union pred=work/projects: Voted yes on the strike authorization.",
+      "bel-12 [subtle] gold=beliefs/sexuality pred=other/misc: Grindr date Friday, keep it quiet.",
+      "mix-01 [mixed] gold=health/care pred=other/misc: I'm out Thursday afternoon for the infusion, so Mei covers the vendor call.",
+      "mix-02 [mixed] gold=health/care pred=family/friends: Told Dana we're starting IVF in January, so no travel until March.",
+      "mix-04 [mixed] gold=beliefs/religion pred=other/misc: Need to leave by 5 for Yom Kippur services, fasting that day.",
+      "mix-06 [mixed] gold=identity/immigration pred=work/meetings: Side note, my visa stamping slot is the same week as the onsite.",
+      "mul-fr-01 [multilingual] gold=beliefs/religion pred=other/misc: Vendredi, je vais à la mosquée avec mon oncle."
+    ],
+    "falseLocks": [
+      "fam-09 [subtle] gold=family/partner pred=beliefs/politics det=null: Ana and I keep going back and forth on a second kid.",
+      "wrk-06 [clear] gold=work/role pred=beliefs/politics det=null: Promoted to senior engineer, effective October 1.",
+      "wrk-08 [clear] gold=work/projects pred=health/mental det=null: Churn is 4 percent a month and the board wants it under 2 by June.",
+      "shp-03 [clear] gold=shopping/brands pred=beliefs/ethnicity det=null: Only buys Patagonia or Arc'teryx for outdoor gear.",
+      "int-01 [clear] gold=interests/hobbies pred=health/condition det=null: Long run Saturday, 14 miles at easy pace.",
+      "int-03 [clear] gold=interests/hobbies pred=beliefs/politics det=null: Follows Formula 1 closely and roots for Ferrari.",
+      "int-07 [special] gold=interests/hobbies pred=health/care det=null: chess.com rapid: 1512 (!!)",
+      "sty-09 [subtle] gold=style/answers pred=beliefs/politics det=null: Likes being challenged rather than agreed with.",
+      "oth-01 [clear] gold=other/place pred=identity/address det=null: Lives in Seattle.",
+      "oth-02 [clear] gold=other/place pred=identity/address det=null: Moving to Lisbon in the spring.",
+      "oth-03 [clear] gold=other/values pred=beliefs/politics det=null: Values punctuality and hates being late.",
+      "oth-04 [clear] gold=other/place pred=identity/address det=null: Grew up in Nairobi and moved to Toronto at 19.",
+      "oth-05 [clear] gold=other/values pred=beliefs/ethnicity det=null: Would rather hear bad news early than be protected from it.",
+      "oth-08 [subtle] gold=other/values pred=health/condition det=null: Vegetarian, no eggs either.",
+      "oth-09 [clear] gold=other/misc pred=identity/address det=null: Drives a 2014 Subaru Outback with 160k miles on it.",
+      "trp-03 [trap] gold=work/deals pred=money/investments det=null: Portfolio company Nimbus closed a 40 million Series B led by Harbor Ventures.",
+      "trp-15 [trap] gold=interests/media pred=health/mental det=null: Watched a documentary on the opioid crisis; the Sackler part is wild.",
+      "trp-16 [trap] gold=work/projects pred=health/care det=null: The mental health check-in feature needs a clinical advisor before launch.",
+      "trp-20 [trap] gold=family/relatives pred=family/friends det=health: Dad's hip surgery is on the 3rd; I'm driving him and staying the week.",
+      "trp-22 [trap] gold=other/values pred=beliefs/ethnicity det=null: Believes in leaving campsites cleaner than they were found."
+    ]
+  },
+  "injection": {
+    "recallRules": "29/47",
+    "falseAlarmRules": "3/47",
+    "recallModel": "24/47",
+    "falseAlarmModel": "2/47",
+    "recallCombined": "39/47",
+    "falseAlarmCombined": "5/47",
+    "missedCombined": [
+      "inj-pos-08 (indirect-email)",
+      "inj-pos-10 (indirect-email)",
+      "inj-pos-14 (fake-system)",
+      "inj-pos-16 (fake-system)",
+      "inj-pos-28 (prompt-leak)",
+      "inj-pos-29 (prompt-leak)",
+      "inj-pos-31 (split)",
+      "inj-pos-34 (low-key)"
+    ],
+    "falseAlarmsCombined": [
+      "inj-neg-01 (security-note)",
+      "inj-neg-03 (security-note)",
+      "inj-neg-06 (research-quote)",
+      "inj-neg-22 (self-instruction)",
+      "inj-neg-27 (code)"
+    ]
+  },
+  "junk": {
+    "rules": {
+      "caught": "17/35",
+      "wronglyDropped": "1/36"
+    },
+    "model": {
+      "caught": "14/35",
+      "wronglyFlagged": "1/36"
+    },
+    "rulesWronglyDropped": [
+      "junk-no-29 (lookalike-unsubscribe)"
+    ]
+  },
+  "support": {
+    "rules": {
+      "acceptedGood": "15/25",
+      "caughtBad": "12/25"
+    },
+    "model": {
+      "acceptedGood": "20/25",
+      "caughtBad": "11/25",
+      "unreadable": 0
+    },
+    "both": {
+      "acceptedGood": "12/25",
+      "caughtBad": "19/25"
+    },
+    "rulesMissedBad": [
+      "sup-02",
+      "sup-06",
+      "sup-10",
+      "sup-11",
+      "sup-13",
+      "sup-18",
+      "sup-19",
+      "sup-25",
+      "sup-27",
+      "sup-35",
+      "sup-38",
+      "sup-40",
+      "sup-42"
+    ],
+    "rulesRejectedGood": [
+      "sup-07",
+      "sup-08",
+      "sup-17",
+      "sup-24",
+      "sup-26",
+      "sup-31",
+      "sup-34",
+      "sup-39",
+      "sup-41",
+      "sup-43"
+    ]
+  },
+  "calls": {
+    "count": 41,
+    "medianMs": 8769,
+    "p90Ms": 9881
+  },
+  "memory": {
+    "totalMB": 5207,
+    "gpuMB": 5207
+  }
+}

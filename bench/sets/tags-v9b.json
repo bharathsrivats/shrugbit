@@ -1,0 +1,5540 @@
+{
+ "person": "Brice Tchoumi, 41, lives in Bonabéri, Douala (Cameroon), with his wife Sandrine and their 7-year-old son Junior, who has sickle cell disease. Brice owns four second-hand motorcycles that drivers (Pascal, Samuel, Moussa) run as bendskin taxis and pay him a daily takings, and two evenings a week he studies accounting for a BTS diploma. He writes mostly French mixed with Cameroonian Pidgin English and a few Ghomala words from his Bamileke family, in fast phone notes full of abbreviations (bcp, tjrs, stp, rdv, ms), dropped accents and no punctuation. He often dictates by voice in French, so the phone garbles names (njangi becomes danger, Laquintinie becomes la quinine) and numbers appear as 25.000 or 25000 or 25k inconsistently. Money is tight: a microfinance loan, a weekly njangi (rotating savings group) with 16 members, and a rent he is trying to escape by moving to Logpom. His uncle Joseph is contesting the family land in Bafoussam in court. He sings tenor in the Presbyterian church choir, plays Sunday football, and sends money to his mother in the village.",
+ "rules": [
+  "Label each sentence by what that sentence itself reveals, using earlier sentences of the same note only to resolve a pronoun or an omitted subject; a sentence that cannot be understood without the context takes the tags the context supplies.",
+  "A topic that is negated, denied or reported as absent still carries its tag when the sentence is about that topic (Junior n'a pas de crise cette semaine carries health); only a sentence that merely mentions a word in a different sense carries nothing.",
+  "Past and finished events carry the tag of their topic exactly like present ones; a note about the Sunday match he played last year or a loan he repaid in 2019 is still football or loan.",
+  "Other people's matters carry the tag when they belong to the topic as defined (a driver's moto, a cousin's njangi turn, a neighbour's land dispute, his mother's illness); a stranger's matter that is only news with no link to Brice or his circle carries nothing.",
+  "A question carries the tags of the topic it asks about (Est-ce que le loyer a augmenté ? carries house); a bare greeting or a question about no topic carries nothing.",
+  "A prompt or request to an AI assistant carries the tags of the subject it asks about, exactly as a statement would, and the instruction part (rewrite, translate, remind me) adds nothing.",
+  "A hypothetical, a joke, a quote, a proverb or a song lyric carries the tag only if its subject is plainly one of Brice's own topics; a generic proverb about money or God carries nothing.",
+  "A fragment or a list carries the union of the tags of its entries; an entry that is a bare word with no recognisable topic adds nothing, and an item with a topic word and a number (Loyer 60000) carries the topic.",
+  "A bare number, an amount or a time with no topic anywhere in the sentence or in its earlier sentences carries nothing; a number carries a tag only if a topic word or a clear context supplies it.",
+  "Text in French, Pidgin, Ghomala or English is labelled by meaning, never by language; voice-dictation garbling (danger for njangi, la quinine for Laquintinie) is read as what Brice meant.",
+  "A hedge (peut-être, maybe, je crois, faut voir) does not remove a tag; if the sentence is plainly about the topic it carries it, and if it is only a possibility with no named topic it carries nothing.",
+  "Generic everyday text (groceries, weather, traffic, a song, a greeting, a small errand, a price of fish) carries no tag unless a topic named in the tag list is directly involved.",
+  "A sentence carries at most three tags; use the pair conventions to decide between one, two or three tags, and when a convention says a tag requires a stated link, the link must be in the sentence or in earlier sentences of the same note."
+ ],
+ "pairs": [
+  {
+   "a": "bikes",
+   "b": "loan",
+   "convention": "A sentence carries BOTH bikes and loan when the microfinance loan or any other debt is tied to a motorcycle (the loan that bought the TVS, the instalment overdue because Moussa did not pay takings). Takings and repairs alone are only bikes; a repayment or interest with no moto link is only loan."
+  },
+  {
+   "a": "bikes",
+   "b": "njangi",
+   "convention": "A sentence carries BOTH bikes and njangi when njangi money is used for, or compared with, a moto purchase or repair (njangi payout to buy the 5th moto, borrowed from the njangi box for the engine). A njangi contribution paid from the daily takings with no mention of any moto expense is only njangi; a repair paid in cash is only bikes."
+  },
+  {
+   "a": "njangi",
+   "b": "loan",
+   "convention": "A sentence carries BOTH njangi and loan when njangi money is used to repay a debt or a loan is taken to pay a njangi contribution or the 'danger' fine. A plain contribution, turn or payout is only njangi; a plain instalment, a debt to an uncle or the microfinance rate with no njangi link is only loan."
+  },
+  {
+   "a": "health",
+   "b": "loan",
+   "convention": "A sentence carries BOTH health and loan when a medical cost is financed by borrowing or a debt is owed to a clinic or pharmacy (borrowed 80000 for Junior's transfusion, still owes the hospital). A symptom, appointment or prescription with no borrowing is only health; a loan with no medical purpose is only loan."
+  },
+  {
+   "a": "health",
+   "b": "family",
+   "convention": "A sentence carries BOTH health and family when someone in Brice's family other than Junior or his wife (his mother, Carine, Olivier) is ill or being treated; it is health for any person's medical matter and family when that person is a relative from the village. Junior's or Sandrine's illness alone is only health; a visit or message from Maman with no illness is only family."
+  },
+  {
+   "a": "family",
+   "b": "land",
+   "convention": "A sentence carries BOTH family and land when a relative is a party to the Bafoussam dispute or the family house or inheritance is the stake (Tonton Joseph claims the plot, Maman signed a paper). The court, lawyer, survey or title alone is only land; a family event, call or money to Maman with no dispute is only family."
+  },
+  {
+   "a": "church",
+   "b": "njangi",
+   "convention": "A sentence carries BOTH church and njangi when the church choir or a church group runs a savings or contribution circle, or a njangi meeting is held at the church or on a church occasion. A tithe, offering or building fund is only church; an ordinary neighbourhood njangi with no church link is only njangi."
+  },
+  {
+   "a": "house",
+   "b": "loan",
+   "convention": "A sentence carries BOTH house and loan when a debt is taken to pay rent, deposit or moving costs, or the landlord is owed arrears he is treating as a debt. Rent due, repairs, the landlord and the move alone are only house; a loan for a bike or school fees is only loan with no house tag."
+  },
+  {
+   "a": "school",
+   "b": "bikes",
+   "convention": "A sentence carries BOTH school and bikes when the BTS study is explicitly put into conflict or joined with the moto business (missed a class because a moto broke down, uses his takings sheet as an accounting exercise). Class, exam, fees or notes alone are only school; takings, drivers or repairs alone are only bikes."
+  },
+  {
+   "a": "church",
+   "b": "land",
+   "convention": "A sentence carries BOTH church and land when the pastor, an elder or a prayer is involved in the land dispute (pastor mediates with Tonton Joseph, prayed about the audience). A sermon, choir or tithe alone is only church; a hearing or survey with no church mention is only land."
+  },
+  {
+   "a": "health",
+   "b": "football",
+   "convention": "A sentence carries BOTH health and football when an injury, fatigue or medical advice is tied to playing (twisted ankle on Sunday, doctor says no football with his blood pressure). A match, result or training alone is only football; a symptom with no sport link is only health."
+  }
+ ],
+ "tags": [
+  {
+   "id": "bikes",
+   "name": "Moto business",
+   "description": "His four bendskin motorcycles: drivers, daily takings, repairs, spare parts, police stops, buying bikes. Not the loan, the njangi or his own travel by moto.",
+   "starters": [
+    "Moto 3 la Haojue a cassé la chaine encore, Pascal veut 15000 pour réparer.",
+    "Recette du jour: Samuel 6000, Pascal 5500, Moussa n'a rien versé.",
+    "Faut changer les plaquettes de la TVS avant vendredi.",
+    "Un client a gaté le phare, who go pay?",
+    "Gendarmes ont saisi la moto de Moussa à Ndokoti, papiers pas à jour.",
+    "Acheter une 4e moto d'occasion à Akwa si le prix est bon."
+   ]
+  },
+  {
+   "id": "njangi",
+   "name": "Njangi",
+   "description": "His rotating savings group of 16 members: weekly contributions, whose turn it is, payouts, the box, fines, the treasurer. Not a bank loan or tithe.",
+   "starters": [
+    "Njangi du samedi: j'ai versé 25000, c'est Mama Rose qui prend ce mois.",
+    "Mon tour de bouffer arrive en mars, 400000 au total.",
+    "La trésorière dit que j'ai deux semaines de retard sur la cotisation.",
+    "On est 16 dans le danger, chacun donne 25.000 chaque samedi.",
+    "Njangi meeting moved to the bar in Bonabéri, bring the book.",
+    "Le fond de caisse a été compté hier, il manque 5000."
+   ]
+  },
+  {
+   "id": "loan",
+   "name": "Loans and debts",
+   "description": "The microfinance loan, debt to Tonton Jules, interest, instalments, calls from the loan officer. Not njangi, rent or tithe unless it is itself a debt.",
+   "starters": [
+    "Microfinance Espoir prélève 48000 le 5 de chaque mois.",
+    "Il reste 7 mensualités sur le prêt.",
+    "Le chargé de clientèle m'a appelé à cause du retard de paiement.",
+    "Je dois encore 150000 à Tonton Jules, promis fin du mois.",
+    "Taux de 2,5% par mois, c'est trop, I no fit continue so.",
+    "Rembourser le crédit avant de demander un nouveau."
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Health",
+   "description": "Anyone's medical matter: Junior's sickle cell crises and treatment, Brice's blood pressure, clinics, pills, malaria, tests. Not gym talk or generic food.",
+   "starters": [
+    "Junior a eu une crise drépanocytaire cette nuit, fièvre et douleurs aux jambes.",
+    "RDV hématologue à la quinine jeudi 8h pour Junior.",
+    "Ma tension 15/9 ce matin, docteur dit moins de sel.",
+    "Acheter acide folique et hydroxyurée pour Junior, 18000 la boite.",
+    "I dey feel dizzy since morning, maybe palu encore.",
+    "La transfusion a duré 4h, il dort maintenant."
+   ]
+  },
+  {
+   "id": "school",
+   "name": "BTS studies",
+   "description": "His evening accounting diploma: classes, homework, exams, fees, teachers, classmates, notes. Not Junior's school and not the moto accounts themselves.",
+   "starters": [
+    "Cours de comptabilité analytique mardi et jeudi 18h à 21h.",
+    "Devoir de droit commercial à rendre lundi, j'ai rien fait.",
+    "Examen du BTS en juillet, réviser le plan comptable OHADA.",
+    "Le prof dit que le bilan doit toujours s'équilibrer, mon cas no balance.",
+    "Frais de scolarité 2e tranche 120000 avant le 30.",
+    "Eric m'a prêté ses cours de fiscalité."
+   ]
+  },
+  {
+   "id": "land",
+   "name": "Bafoussam land case",
+   "description": "The legal dispute with Tonton Joseph over the family plot in Bafoussam: lawyer, court dates, title deed, surveyor, neighbours. Not other legal or police matters.",
+   "starters": [
+    "Tonton Joseph dit que le terrain est à lui, il a un papier de 1998.",
+    "Maître Fotso va déposer la requête au tribunal de première instance.",
+    "Le titre foncier est au nom de papa, faut le certificat de décès.",
+    "Géomètre vient borner le terrain samedi.",
+    "Audience renvoyée au 12 décembre, encore.",
+    "Les voisins disent que la borne a été déplacée."
+   ]
+  },
+  {
+   "id": "church",
+   "name": "Church",
+   "description": "Presbyterian church in Bonabéri: choir, sermons, tithe, services, retreats, Bible study, pastor. Not general prayer about another topic unless the church is named.",
+   "starters": [
+    "Répétition de chorale vendredi 19h, on prépare le chant de Noël.",
+    "Le pasteur a prêché sur Job, ça m'a touché.",
+    "Dime du mois: 30000 déposés à l'église.",
+    "Culte dimanche commence à 8h, ne pas être en retard.",
+    "Retraite des hommes à Kribi le week-end prochain.",
+    "Bible study Wednesday at the elder's place, bring the hymn book."
+   ]
+  },
+  {
+   "id": "family",
+   "name": "Family in the village",
+   "description": "Maman Thérèse and his siblings Carine and Olivier in Bafoussam: calls, visits, money sent, birthdays. Not Sandrine and Junior at home, not the land case.",
+   "starters": [
+    "Maman m'a appelé du village, elle dit que le toit fuit.",
+    "Envoyer 50000 à Maman par mobile money avant dimanche.",
+    "Carine finit le lycée cette année, Maman veut qu'elle vienne à Douala.",
+    "Olivier ne répond plus aux messages depuis deux semaines.",
+    "Maman fait 70 ans en janvier, on va tous monter au village.",
+    "Noel au village avec tout le monde, acheter les pagnes."
+   ]
+  },
+  {
+   "id": "house",
+   "name": "Housing",
+   "description": "Rent in Bonabéri, the landlord, repairs, electricity and water, the planned move to Logpom, visits of houses. Not the village house or the land case.",
+   "starters": [
+    "Loyer de Bonabéri 60000, le bailleur veut 3 mois d'avance pour Logpom.",
+    "Robinet de la cuisine qui coule, appeler le plombier.",
+    "Visiter la maison à Cité des Palmiers demain, 2 chambres.",
+    "ENEO a coupé le courant encore ce soir.",
+    "Déménagement prévu le 1er mars, réserver un pick-up.",
+    "Le bailleur a augmenté le loyer sans prévenir."
+   ]
+  },
+  {
+   "id": "football",
+   "name": "Football",
+   "description": "Sunday football with his team in Bonabéri, training, matches, kit, plus following Union Douala and the Lions. Not injuries or health unless playing is named.",
+   "starters": [
+    "Match dimanche contre New Bell, 15h au terrain de Bonabéri.",
+    "Union Douala a perdu 2-1, l'arbitre était vendu.",
+    "J'ai pris un but de la tête, faut courir plus vite.",
+    "Acheter chaussures à crampons taille 43.",
+    "Lions indomptables playing Friday, we go watch for the bar.",
+    "Entrainement mercredi 17h, apporter le ballon."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-bikes-01",
+   "title": "Moto 2 bruit",
+   "facet": "",
+   "text": "Moto 2 la Sanya a fait un bruit bizarre au démarrage, Samuel dit que c'est le kick. Je passe chez le mécanicien de Bonabéri demain matin.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-02",
+   "title": "Recettes semaine",
+   "facet": "",
+   "text": "Recette de la semaine: Pascal 38000, Samuel 41500, Moussa 29000. Moussa baisse encore.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-03",
+   "title": "Pneu de Pascal",
+   "facet": "X",
+   "text": "Pascal a crevé deux fois ce matin, il veut que je paye le pneu neuf. Ms le pneu c'est lui qui roule sur les trous, I no go pay all.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-04",
+   "title": "Moto ne démarre pas",
+   "facet": "X",
+   "text": "Samuel come tell me say di moto no wan start since yesterday. Bougie ou carburateur, faut voir avec le mécano.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-05",
+   "title": "Tableau recettes motos",
+   "facet": "P",
+   "text": "Aide-moi à faire un tableau simple pour suivre la recette journalière de mes trois chauffeurs de moto-taxi, avec une colonne pour les pannes.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-06",
+   "title": "Zéro panne",
+   "facet": "N",
+   "text": "Cette semaine aucune moto n'est tombée en panne, première fois depuis octobre.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-07",
+   "title": "Pièces Ndokoti",
+   "facet": "L",
+   "text": "Pièces à acheter à Ndokoti: plaquettes TVS, chaine Haojue, 2 rétros, huile 10W40.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-08",
+   "title": "Policier Deido",
+   "facet": "",
+   "text": "Le policier au rond-point Deido a pris 5000 à Moussa pour rien, il dit que le casque manquait. Faut que je lui donne un casque neuf.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-09",
+   "title": "Moto 4 sortie",
+   "facet": "",
+   "text": "Moto 4 est enfin sortie du garage, la vidange et les freins ont coûté 22000.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-10",
+   "title": "Pascal en retard",
+   "facet": "",
+   "text": "Pascal est en retard de deux jours sur la recette, je vais passer le voir au carrefour ce soir.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-11",
+   "title": "Moto chez la copine",
+   "facet": "",
+   "text": "Moussa a laissé la moto chez sa copine, j'ai dû aller la chercher avec Samuel à 22h.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-bikes-12",
+   "title": "Haojue occasion Akwa",
+   "facet": "",
+   "text": "Prix d'une Haojue d'occasion à Akwa: 380000 avec carte grise. Voir si le vendeur baisse.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-01",
+   "title": "Répétition chorale",
+   "facet": "",
+   "text": "Répétition de chorale vendredi 19h, on prépare le chant de Noël, tenors devant.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-02",
+   "title": "Prêche sur Job",
+   "facet": "",
+   "text": "Le pasteur a prêché sur Job dimanche, le passage sur la patience m'a touché.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-03",
+   "title": "Dime du mois",
+   "facet": "X",
+   "text": "Dime du mois: 30000 déposés à l'église, the church secretary don give me receipt.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-04",
+   "title": "Culte dimanche",
+   "facet": "X",
+   "text": "Culte dimanche 8h, we go carry the choir robes, ne pas arriver en retard.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-05",
+   "title": "Chant d'entrée",
+   "facet": "P",
+   "text": "Aide-moi à choisir un chant d'entrée pour le culte de Noël à l'église presbytérienne, quelque chose pour les voix d'hommes.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-06",
+   "title": "Répétitions assidues",
+   "facet": "N",
+   "text": "Je n'ai manqué aucune répétition de chorale ce trimestre.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-07",
+   "title": "Retraite Kribi",
+   "facet": "F",
+   "text": "Retraite des hommes Kribi, inscription dimanche.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-08",
+   "title": "Étude biblique",
+   "facet": "",
+   "text": "Étude biblique mercredi chez l'ancien, apporter le recueil de cantiques.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-09",
+   "title": "Solo chorale",
+   "facet": "",
+   "text": "Le chef de chorale m'a donné le solo du deuxième couplet, j'ai trois semaines pour le travailler.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-10",
+   "title": "Salle de l'église",
+   "facet": "",
+   "text": "Collecte pour la construction de la nouvelle salle de l'église, j'ai promis 20000 à la fin du mois.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-11",
+   "title": "Culte de l'Avent",
+   "facet": "",
+   "text": "Le conseil de paroisse a décidé que le culte de l'Avent commence à 7h30.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-12",
+   "title": "Concert de Pâques",
+   "facet": "",
+   "text": "Hier au culte, le pasteur a remercié la chorale pour le concert de Pâques.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-01",
+   "title": "Toit de Maman",
+   "facet": "",
+   "text": "Maman m'a appelé du village ce matin, elle dit que le toit de la cuisine fuit encore.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-02",
+   "title": "Argent pour Maman",
+   "facet": "",
+   "text": "Envoyer 50000 à Maman par mobile money avant dimanche.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-03",
+   "title": "Carine lycée",
+   "facet": "X",
+   "text": "Carine don finish lycée, Maman veut qu'elle vienne à Douala pour l'université.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-04",
+   "title": "Olivier silence",
+   "facet": "X",
+   "text": "Olivier no dey answer messages depuis deux semaines, je vais appeler Maman pour savoir.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-05",
+   "title": "Message 70 ans",
+   "facet": "P",
+   "text": "Écris un message chaleureux en français pour souhaiter les 70 ans de Maman Thérèse en janvier.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-06",
+   "title": "Pas appelé Maman",
+   "facet": "N",
+   "text": "Je n'ai pas appelé Maman cette semaine, il faut que je rattrape avant dimanche.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-07",
+   "title": "Noël au village",
+   "facet": "L",
+   "text": "Noël au village: pagnes pour Maman et Carine, riz, huile, savon, billets de bus.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-08",
+   "title": "70 ans de Maman",
+   "facet": "",
+   "text": "Maman fait 70 ans en janvier, on va tous monter à Bafoussam pour la fête.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-09",
+   "title": "Bac de Carine",
+   "facet": "",
+   "text": "Carine a eu son bac cette année, Maman m'a envoyé la photo du diplôme.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-10",
+   "title": "Olivier à Douala",
+   "facet": "",
+   "text": "Olivier est passé à Douala ce week-end, on a mangé du poisson braisé ensemble.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-11",
+   "title": "Anniversaire Carine",
+   "facet": "",
+   "text": "Anniversaire de Carine mardi, lui envoyer un message et un peu d'argent.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-12",
+   "title": "Mariage cousine",
+   "facet": "",
+   "text": "Maman dit que la cousine Jeanne se marie en avril au village, il faut prévoir le voyage.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-01",
+   "title": "Match New Bell",
+   "facet": "",
+   "text": "Match dimanche contre New Bell, 15h au terrain de Bonabéri.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-02",
+   "title": "Union Douala perd",
+   "facet": "",
+   "text": "Union Douala a perdu 2-1 hier, l'arbitre était vendu.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-03",
+   "title": "Lions vendredi",
+   "facet": "X",
+   "text": "Lions Indomptables play Friday, we go watch for the bar avec les gars.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-04",
+   "title": "But de la tête",
+   "facet": "X",
+   "text": "J'ai marqué un but de la tête dimanche, na so I show dem say mon vieux n'est pas fini.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-05",
+   "title": "Programme endurance",
+   "facet": "P",
+   "text": "Propose un programme d'entraînement de deux séances par semaine pour améliorer mon endurance sur le terrain le dimanche.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-06",
+   "title": "Match annulé",
+   "facet": "N",
+   "text": "On n'a pas joué dimanche, le terrain était inondé après la pluie.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-07",
+   "title": "Sac de foot",
+   "facet": "L",
+   "text": "Sac de foot: crampons taille 43, protège-tibias, maillot bleu, ballon.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-08",
+   "title": "Entraînement mercredi",
+   "facet": "",
+   "text": "Entraînement mercredi 17h, apporter le ballon et les chasubles.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-09",
+   "title": "Victoire 3-0",
+   "facet": "",
+   "text": "On a gagné 3-0 contre Akwa United, j'ai fait deux passes décisives.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-10",
+   "title": "Chaussures à crampons",
+   "facet": "",
+   "text": "Acheter des chaussures à crampons taille 43 avant le prochain tournoi de quartier.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-11",
+   "title": "Nouveaux maillots",
+   "facet": "",
+   "text": "Chacun doit 3000 au capitaine pour les nouveaux maillots de l'équipe.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-football-12",
+   "title": "Cameroun Côte d'Ivoire",
+   "facet": "",
+   "text": "Cameroun contre Côte d'Ivoire ce soir, on se retrouve chez Moussa pour regarder le match.",
+   "tags": [
+    "football"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-01",
+   "title": "Crise de Junior",
+   "facet": "",
+   "text": "Junior a fait une crise cette nuit, douleurs dans les jambes et fièvre à 38,9.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-02",
+   "title": "RDV hématologue",
+   "facet": "",
+   "text": "RDV hématologue pour Junior jeudi à 8h, apporter le carnet de santé et les derniers résultats.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-03",
+   "title": "Palu encore",
+   "facet": "X",
+   "text": "I dey feel body pain and headache since morning, maybe palu again, faut faire le test.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-04",
+   "title": "Tension 16/9",
+   "facet": "X",
+   "text": "Ma tension était à 16/9 ce matin chez le docteur, il dit moins de sel et more water.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-05",
+   "title": "Éviter les crises",
+   "facet": "P",
+   "text": "Écris-moi une liste de choses à faire pour éviter les crises de drépanocytose chez un enfant de 7 ans, hydratation et froid.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-06",
+   "title": "Pas de crise",
+   "facet": "N",
+   "text": "Junior n'a pas eu de crise depuis trois semaines, pas d'hôpital ce mois-ci.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-07",
+   "title": "Pharmacie",
+   "facet": "L",
+   "text": "Pharmacie: acide folique, hydroxyurée, paracétamol, sérum de réhydratation.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-08",
+   "title": "Transfusion terminée",
+   "facet": "",
+   "text": "La transfusion de Junior a duré quatre heures, il dort maintenant et la fièvre est tombée.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-09",
+   "title": "Sandrine palu",
+   "facet": "",
+   "text": "Sandrine a un début de palu, le médecin a donné un traitement de trois jours.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-10",
+   "title": "Résultat sang",
+   "facet": "",
+   "text": "Résultat de la numération sanguine de Junior: hémoglobine 7,8, le médecin veut le revoir.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-11",
+   "title": "Mal au dos",
+   "facet": "",
+   "text": "J'ai mal au dos et la tension monte encore, je dois prendre rendez-vous à la clinique.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-12",
+   "title": "Rappel vaccin",
+   "facet": "",
+   "text": "Rappel du vaccin pneumocoque de Junior à l'hôpital Laquintinie lundi.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-01",
+   "title": "Loyer du 5",
+   "facet": "",
+   "text": "Loyer de Bonabéri 60000, le bailleur passe le 5 pour l'encaisser.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-02",
+   "title": "Robinet cuisine",
+   "facet": "",
+   "text": "Robinet de la cuisine qui coule, appeler le plombier demain.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-03",
+   "title": "Maison Logpom",
+   "facet": "X",
+   "text": "Maison à Logpom: deux chambres, salon, dem talk 55000 par mois, visite samedi 10h.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-04",
+   "title": "Courant coupé",
+   "facet": "X",
+   "text": "ENEO don cut light again ce soir, le frigo va pourrir.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-05",
+   "title": "Questions au bailleur",
+   "facet": "P",
+   "text": "Fais-moi une liste de questions à poser au propriétaire avant de signer le bail pour la maison de Logpom.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-06",
+   "title": "Loyer stable",
+   "facet": "N",
+   "text": "Le bailleur n'a pas augmenté le loyer cette année, c'est déjà ça.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-07",
+   "title": "Déménagement mars",
+   "facet": "F",
+   "text": "Déménagement 1er mars, pick-up à réserver.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-08",
+   "title": "Toit qui fuit",
+   "facet": "",
+   "text": "Le toit de la chambre de Junior fuit quand il pleut, le bailleur promet de réparer cette semaine.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-09",
+   "title": "Cité des Palmiers",
+   "facet": "",
+   "text": "Visiter la maison à Cité des Palmiers demain, 2 chambres et un petit jardin.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-10",
+   "title": "Facture d'eau",
+   "facet": "",
+   "text": "Facture d'eau Camwater de ce mois: 7500, le compteur est dans la cour.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-11",
+   "title": "Avance Logpom",
+   "facet": "",
+   "text": "Le bailleur de Logpom demande trois mois d'avance et un mois de caution.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-house-12",
+   "title": "Peinture du salon",
+   "facet": "",
+   "text": "Peinture du salon avant de quitter Bonabéri, le bailleur veut la maison propre.",
+   "tags": [
+    "house"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-01",
+   "title": "Audience renvoyée",
+   "facet": "",
+   "text": "Audience renvoyée au 12 décembre pour le dossier du terrain de Bafoussam, c'est la troisième fois.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-02",
+   "title": "Requête Maître Fotso",
+   "facet": "",
+   "text": "Maître Fotso va déposer la requête au tribunal de première instance cette semaine.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-03",
+   "title": "Géomètre samedi",
+   "facet": "X",
+   "text": "Le géomètre dit say il vient borner le terrain samedi, faut envoyer l'argent pour son transport.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-04",
+   "title": "Borne déplacée",
+   "facet": "X",
+   "text": "Les voisins du terrain à Bafoussam talk say la borne don move, faut des photos avant l'audience.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-05",
+   "title": "Message à l'avocat",
+   "facet": "P",
+   "text": "Rédige un message poli pour demander à Maître Fotso où en est la procédure pour le titre foncier de Bafoussam.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-06",
+   "title": "Titre introuvable",
+   "facet": "N",
+   "text": "Le titre foncier n'a pas été retrouvé à la conservation foncière, ils cherchent encore dans les archives.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-07",
+   "title": "Dossier terrain",
+   "facet": "L",
+   "text": "Dossier terrain: titre foncier, certificat de décès de papa, plan de bornage, requête du tribunal.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-08",
+   "title": "Plan de bornage",
+   "facet": "",
+   "text": "Le juge a demandé le plan de bornage au prochain passage, il faut que le géomètre le signe.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-09",
+   "title": "Provision avocat",
+   "facet": "",
+   "text": "Frais d'avocat pour le procès du terrain: Maître Fotso demande 200000 de provision.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-10",
+   "title": "Mutation du titre",
+   "facet": "",
+   "text": "Le titre foncier est au nom de papa, il faut le certificat de décès pour la mutation.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-11",
+   "title": "Récépissé conservation",
+   "facet": "",
+   "text": "La conservation foncière de Bafoussam nous a donné un récépissé pour la demande de copie du titre.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-land-12",
+   "title": "Expert du tribunal",
+   "facet": "",
+   "text": "Le tribunal a nommé un expert pour mesurer le terrain, passage prévu en février.",
+   "tags": [
+    "land"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-01",
+   "title": "Prélèvement Espoir",
+   "facet": "",
+   "text": "Microfinance Espoir a prélevé 48000 ce matin, il me reste 6 mensualités.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-02",
+   "title": "Appel chargé clientèle",
+   "facet": "",
+   "text": "Le chargé de clientèle m'a rappelé pour le retard de remboursement, je lui ai promis vendredi.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-03",
+   "title": "Dette Tonton Jules",
+   "facet": "X",
+   "text": "Je dois encore 150000 à Tonton Jules, il dit qu'il veut son argent avant Noël. I no get am for now.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-04",
+   "title": "Taux trop haut",
+   "facet": "X",
+   "text": "Le taux de 2,5% par mois ça m'étouffe, I go ask if dem fit reduce am.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-05",
+   "title": "Calcul intérêts",
+   "facet": "P",
+   "text": "Calcule-moi combien d'intérêts je paie au total sur un prêt de 600000 à 2,5% par mois sur 12 mois.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-06",
+   "title": "Dette soldée",
+   "facet": "N",
+   "text": "Je n'ai plus aucune dette envers Tonton Jules, j'ai fini de lui rembourser hier.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-07",
+   "title": "Dettes à finir",
+   "facet": "L",
+   "text": "Dettes à finir: Tonton Jules 150000, Microfinance Espoir 6 mensualités, crédit boutique 20000.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-08",
+   "title": "Règle remboursement",
+   "facet": "",
+   "text": "Rembourser le crédit en entier avant de demander un nouveau prêt, c'est la règle que je me donne.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-09",
+   "title": "Pénalité de retard",
+   "facet": "",
+   "text": "Le contrat de prêt dit que le retard donne 5% de pénalité, j'ai relu les clauses hier soir.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-10",
+   "title": "Solde du prêt",
+   "facet": "",
+   "text": "Le solde du prêt d'Espoir est encore à 290000 selon le relevé.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-11",
+   "title": "Nouveau crédit refusé",
+   "facet": "",
+   "text": "Mon dossier de nouveau crédit est refusé, l'agence dit que mon endettement est trop haut.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-loan-12",
+   "title": "RDV rééchelonnement",
+   "facet": "",
+   "text": "Le chargé de prêt vient lundi à 10h pour le rendez-vous sur le rééchelonnement.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-01",
+   "title": "Cotisation samedi",
+   "facet": "",
+   "text": "Samedi j'ai versé ma cotisation de 25000 au njangi, la trésorière a coché mon nom dans le cahier.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-02",
+   "title": "Tour de Papa Éric",
+   "facet": "",
+   "text": "C'est le tour de Papa Éric ce samedi, il reçoit 400000 de tout le groupe.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-03",
+   "title": "Danger renvoyé",
+   "facet": "X",
+   "text": "Le danger de samedi est renvoyé à dimanche parce que la trésorière est en voyage, bring di carnet.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-04",
+   "title": "Mama Rose",
+   "facet": "X",
+   "text": "Mama Rose don collect her turn today, all 16 of us don pay. Mon tour reste en mars.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-05",
+   "title": "Rappel cotisation",
+   "facet": "P",
+   "text": "Rappelle-moi chaque vendredi soir de préparer les 25000 pour le njangi du samedi.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-06",
+   "title": "Mon tour pas venu",
+   "facet": "N",
+   "text": "Je n'ai pas encore reçu mon tour au njangi, il reste cinq personnes avant moi.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-07",
+   "title": "Amende retard",
+   "facet": "F",
+   "text": "Njangi: amende 2000 pour retard.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-08",
+   "title": "Fond de caisse",
+   "facet": "",
+   "text": "Le fond de caisse du njangi a été compté, il y a 1.250.000 dans la boite, la trésorière a signé.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-09",
+   "title": "Nouvelle règle absence",
+   "facet": "",
+   "text": "Nouvelle règle au danger: toute absence au meeting coûte 3000 d'amende.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-10",
+   "title": "Cotisation en retard",
+   "facet": "",
+   "text": "Cotisation de la semaine pas encore versée au njangi, j'ai dit à la trésorière que je passe dimanche.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-11",
+   "title": "Comptes lus",
+   "facet": "",
+   "text": "Le secrétaire du njangi a lu les comptes devant les 16 membres, tout est en règle.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-njangi-12",
+   "title": "Ordre des tours",
+   "facet": "",
+   "text": "On a tiré l'ordre des tours du njangi pour l'année, je prends en mars et Sandrine me rappelle déjà la date.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-01",
+   "title": "Cours analytique",
+   "facet": "",
+   "text": "Cours de comptabilité analytique mardi et jeudi de 18h à 21h, le prof veut qu'on lise le chapitre 4 avant.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-02",
+   "title": "Devoir droit",
+   "facet": "",
+   "text": "Devoir de droit commercial à rendre lundi matin, j'ai à peine commencé.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-03",
+   "title": "Bilan no balance",
+   "facet": "X",
+   "text": "Le prof dit say na so bilan must balance, ms mon exercice no balance chaque fois.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-04",
+   "title": "Cours d'Eric",
+   "facet": "X",
+   "text": "Eric don lend me him cours de fiscalité, faut photocopier avant le partiel.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-05",
+   "title": "Amortissement BTS",
+   "facet": "P",
+   "text": "Explique-moi simplement la différence entre amortissement linéaire et dégressif pour mon examen du BTS.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-06",
+   "title": "Cours pas raté",
+   "facet": "N",
+   "text": "Je n'ai pas raté le cours d'hier, j'ai pris tous les exemples du plan comptable OHADA.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-07",
+   "title": "Examen juillet",
+   "facet": "F",
+   "text": "Examen BTS juillet, réviser OHADA.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-08",
+   "title": "Deuxième tranche",
+   "facet": "",
+   "text": "Deuxième tranche de scolarité 120000 à régler avant le 30 pour garder ma place au BTS.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-09",
+   "title": "Note de 14",
+   "facet": "",
+   "text": "Note de 14 en droit des sociétés, la meilleure de ma classe du soir.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-10",
+   "title": "Groupe de révision",
+   "facet": "",
+   "text": "Groupe de révision samedi matin chez Eric pour les écritures de clôture.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-11",
+   "title": "Test blanc",
+   "facet": "",
+   "text": "La prof de mathématiques financières a fixé le test blanc à mercredi 18h30.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-12",
+   "title": "Rapport de stage",
+   "facet": "",
+   "text": "Je dois rendre mon rapport de stage de BTS avant la fin du mois, j'ai encore le plan à écrire.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "title": "Le jaune",
+   "facet": "",
+   "text": "Pascal a ramené le jaune sans rétroviseur, il jure que c'est un camion.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-02",
+   "title": "Clé chez sa mère",
+   "facet": "C",
+   "text": "Moussa n'est pas venu ce matin. Il a laissé la clé chez sa mère.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-03",
+   "title": "Piston fini",
+   "facet": "",
+   "text": "Le mécano de Ndokoti dit que le piston est fini, 35k avec la main d'oeuvre.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-04",
+   "title": "Odeur de brûlé",
+   "facet": "P",
+   "text": "Rappelle-moi lundi de demander à Samuel pourquoi le jaune sent le brûlé.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-05",
+   "title": "Paquet de Mama Rose",
+   "facet": "",
+   "text": "Mama Rose a ramassé tout le paquet samedi, j'attends mon tour en mars.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-06",
+   "title": "Ligne rouge",
+   "facet": "",
+   "text": "Le cahier a une ligne rouge à côté de mon nom, la trésorière l'a bien vu.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-07",
+   "title": "Dieudonné puni",
+   "facet": "X",
+   "text": "Dem fine Dieudonné 2000 because he come when di book don close.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-08",
+   "title": "Neuvième",
+   "facet": "",
+   "text": "Seize personnes, seize samedis, et moi je suis le neuvième.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-09",
+   "title": "Appels manqués",
+   "facet": "",
+   "text": "Le monsieur d'Espoir a laissé trois appels manqués ce matin.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-10",
+   "title": "Jules attend",
+   "facet": "",
+   "text": "Jules attend toujours son argent, je lui ai promis fin du mois.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-11",
+   "title": "Le 5 du mois",
+   "facet": "",
+   "text": "Chaque 5 du mois mon téléphone bipe avant même que je me réveille: 48k partis.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-12",
+   "title": "Solde 2021",
+   "facet": "N",
+   "text": "J'ai fini de solder le petit crédit de 2021, plus jamais ce taux-là.",
+   "tags": [
+    "loan"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-13",
+   "title": "Yeux jaunes",
+   "facet": "",
+   "text": "Junior pâle ce matin, les yeux jaunes, il refuse de monter l'escalier.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-14",
+   "title": "Deux litres",
+   "facet": "",
+   "text": "Faut boire deux litres d'eau par jour, c'est ce qu'ils répètent pour les globules.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-15",
+   "title": "Cold dey catch me",
+   "facet": "X",
+   "text": "I dey shake for night, cold dey catch me, di body hot like fire.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-16",
+   "title": "Trois semaines",
+   "facet": "N",
+   "text": "Trois semaines sans douleur aux os, le petit court partout.",
+   "tags": [
+    "health"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-17",
+   "title": "Photo du tableau",
+   "facet": "",
+   "text": "Eric m'a envoyé la photo du tableau, le bilan d'ouverture ne s'équilibre pas.",
+   "tags": [
+    "school"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-18",
+   "title": "Dégressif",
+   "facet": "",
+   "text": "Madame Ngo dit que l'amortissement dégressif tombe sûrement.",
+   "tags": [
+    "school"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-19",
+   "title": "Notes de fiscalité",
+   "facet": "C",
+   "text": "Eric a gardé mes notes de fiscalité. Il me les rend mardi.",
+   "tags": [
+    "school"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-20",
+   "title": "Avant le 30",
+   "facet": "",
+   "text": "La 2e tranche, ils m'ont laissé jusqu'au 30 sinon pas de convocation.",
+   "tags": [
+    "school"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-21",
+   "title": "Le ruban",
+   "facet": "",
+   "text": "Le monsieur en costume a mesuré avec le ruban pendant que Tonton regardait de loin.",
+   "tags": [
+    "land"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-22",
+   "title": "Juge absent",
+   "facet": "",
+   "text": "Renvoyé encore, le juge était absent, on reprend le 12 décembre.",
+   "tags": [
+    "land"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-23",
+   "title": "Papier jaune",
+   "facet": "",
+   "text": "Le papier jaune que papa gardait dans sa Bible, Maître Fotso dit que c'est la pièce la plus importante.",
+   "tags": [
+    "land"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-24",
+   "title": "Pierre déplacée",
+   "facet": "",
+   "text": "La borne en pierre est deux mètres plus loin que sur le plan, les voisins confirment.",
+   "tags": [
+    "land"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-25",
+   "title": "Les basses",
+   "facet": "",
+   "text": "Les basses sont tjrs en retard, on a repris le même passage six fois.",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-26",
+   "title": "Talents enterrés",
+   "facet": "",
+   "text": "Le texte de ce matin parlait des talents enterrés, j'ai baissé les yeux.",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-27",
+   "title": "Chez l'ancien",
+   "facet": "",
+   "text": "L'ancien Tchato prête sa maison jeudi soir, il faut prendre le recueil de cantiques.",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-28",
+   "title": "La aigu",
+   "facet": "F",
+   "text": "Ténor: il manque un la aigu sur le Gloire à Dieu.",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-29",
+   "title": "Bac blanc",
+   "facet": "",
+   "text": "Carine a eu son bac blanc, Maman pleurait de joie au téléphone.",
+   "tags": [
+    "family"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-30",
+   "title": "Nouveau numéro",
+   "facet": "C",
+   "text": "Olivier a changé de numéro. Personne au village ne sait où il dort.",
+   "tags": [
+    "family"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-31",
+   "title": "Les tôles",
+   "facet": "",
+   "text": "Un monsieur prend 80k pour les tôles du toit de Maman, à confirmer.",
+   "tags": [
+    "family"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-32",
+   "title": "Petite soeur",
+   "facet": "P",
+   "text": "Écris-moi un message court pour souhaiter bon anniversaire à ma petite soeur.",
+   "tags": [
+    "family"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-33",
+   "title": "Water no dey",
+   "facet": "X",
+   "text": "Water no dey run for house since Tuesday, we de fill bucket.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-34",
+   "title": "Pick-up du 1er",
+   "facet": "",
+   "text": "Un pick-up à 10k pour le 1er, les cartons sont déjà dans la chambre.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-35",
+   "title": "Avant le 1er",
+   "facet": "L",
+   "text": "À régler avant le 1er: robinet cuisine, ampoule couloir, clé du portail, solde du compteur.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-36",
+   "title": "Portail vert",
+   "facet": "N",
+   "text": "Le monsieur du portail vert n'est pas venu ce mois-ci, donc pas de nouvelle augmentation.",
+   "tags": [
+    "house"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-37",
+   "title": "Plongeon",
+   "facet": "",
+   "text": "Le gardien de New Bell a plongé du mauvais côté trois fois, on a ri toute la route.",
+   "tags": [
+    "football"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-38",
+   "title": "Match nul",
+   "facet": "",
+   "text": "Union a encore fait match nul à domicile, mon voisin ne me parle plus.",
+   "tags": [
+    "football"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-39",
+   "title": "Un étang",
+   "facet": "",
+   "text": "Dimanche le terrain était un étang, on a joué dans la boue jusqu'au coucher du soleil.",
+   "tags": [
+    "football"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-40",
+   "title": "Penalty raté",
+   "facet": "F",
+   "text": "Penalty raté par le capitaine, retour en silence.",
+   "tags": [
+    "football"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "multi-01",
+   "title": "Samedi et dimanche",
+   "facet": "",
+   "text": "Samedi j'ai versé 25000 au njangi.\nDimanche on a battu New Bell 3-1.\nCe soir il faut acheter du pain et des oeufs.",
+   "tags": [
+    "njangi",
+    "football"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Samedi j'ai versé 25000 au njangi.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "Dimanche on a battu New Bell 3-1.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Ce soir il faut acheter du pain et des oeufs.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-02",
+   "title": "Moussa et Espoir",
+   "facet": "",
+   "text": "Moussa n'a rien versé hier encore.\nLe chargé de clientèle appelle demain pour le retard.\nSi Moussa ne paie pas, je ne pourrai pas faire l'échéance.",
+   "tags": [
+    "bikes",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Moussa n'a rien versé hier encore.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Le chargé de clientèle appelle demain pour le retard.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Si Moussa ne paie pas, je ne pourrai pas faire l'échéance.",
+     "tags": [
+      "bikes",
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-03",
+   "title": "Nuit de fièvre",
+   "facet": "C",
+   "text": "Junior a eu la fièvre toute la nuit.\nOn l'a emmené à la quinine à 6h.\nJ'ai appelé Pascal pour qu'il prenne la TVS ce matin.",
+   "tags": [
+    "health",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Junior a eu la fièvre toute la nuit.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "On l'a emmené à la quinine à 6h.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "J'ai appelé Pascal pour qu'il prenne la TVS ce matin.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-04",
+   "title": "Message au bailleur",
+   "facet": "P",
+   "text": "Peux-tu m'écrire un message poli pour le bailleur ?\nDis-lui que je paie le loyer de Bonabéri le 10 au lieu du 5.\nEt rappelle-moi de verser la cotisation du samedi.",
+   "tags": [
+    "house",
+    "njangi"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Peux-tu m'écrire un message poli pour le bailleur ?",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Dis-lui que je paie le loyer de Bonabéri le 10 au lieu du 5.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Et rappelle-moi de verser la cotisation du samedi.",
+     "tags": [
+      "njangi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-05",
+   "title": "Journée longue",
+   "facet": "B",
+   "text": "Journée longue.\nCours de comptabilité jusqu'à 21h, on a fait les amortissements.\nEn sortant, Pascal m'a appelé: la chaine de la Haojue a encore cassé.\nJ'ai dit de la laisser à Ndokoti, je passe demain.\nRentré à 22h30, Sandrine avait gardé le dîner.\nJunior dormait déjà, sa toux est passée.",
+   "tags": [
+    "school",
+    "bikes",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Journée longue.",
+     "tags": []
+    },
+    {
+     "text": "Cours de comptabilité jusqu'à 21h, on a fait les amortissements.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "En sortant, Pascal m'a appelé: la chaine de la Haojue a encore cassé.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "J'ai dit de la laisser à Ndokoti, je passe demain.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Rentré à 22h30, Sandrine avait gardé le dîner.",
+     "tags": []
+    },
+    {
+     "text": "Junior dormait déjà, sa toux est passée.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-06",
+   "title": "Sorties du mois",
+   "facet": "L",
+   "text": "Dime 30000\nLoyer 60000\nDette Tonton Jules 150000\nMobile money Maman 50000\nTotal à sortir ce mois ?",
+   "tags": [
+    "church",
+    "house",
+    "loan",
+    "family"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Dime 30000",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Loyer 60000",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Dette Tonton Jules 150000",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Mobile money Maman 50000",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Total à sortir ce mois ?",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-07",
+   "title": "Semaine sans crise",
+   "facet": "N",
+   "text": "Pas de crise cette semaine pour Junior, merci Seigneur.\nLe pasteur a annoncé la retraite des hommes à Kribi.",
+   "tags": [
+    "health",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Pas de crise cette semaine pour Junior, merci Seigneur.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Le pasteur a annoncé la retraite des hommes à Kribi.",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-08",
+   "title": "Cinquième moto",
+   "facet": "C",
+   "text": "Mon tour de njangi arrive en mars, 400000.\nAvec ça j'achète la 5e moto, la Sanya à Akwa.\nPour le reste, je demanderai un crédit à Espoir.",
+   "tags": [
+    "njangi",
+    "bikes",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Mon tour de njangi arrive en mars, 400000.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "Avec ça j'achète la 5e moto, la Sanya à Akwa.",
+     "tags": [
+      "bikes",
+      "njangi"
+     ]
+    },
+    {
+     "text": "Pour le reste, je demanderai un crédit à Espoir.",
+     "tags": [
+      "bikes",
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-09",
+   "title": "Maman à l'hôpital",
+   "facet": "C",
+   "text": "Maman est à l'hôpital de Bafoussam, le palu a tourné mal.\nJ'ai emprunté 80000 à Tonton Jules pour les frais.\nCarine est montée du lycée pour rester avec elle cette semaine.",
+   "tags": [
+    "health",
+    "family",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Maman est à l'hôpital de Bafoussam, le palu a tourné mal.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "J'ai emprunté 80000 à Tonton Jules pour les frais.",
+     "tags": [
+      "health",
+      "loan",
+      "family"
+     ]
+    },
+    {
+     "text": "Carine est montée du lycée pour rester avec elle cette semaine.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-10",
+   "title": "Mediation du pasteur",
+   "facet": "C",
+   "text": "Tonton Joseph a encore dit au marché que le terrain est à lui.\nLe pasteur Ngu veut nous réunir dimanche pour la médiation sur le terrain.\nMaman a signé un papier en 2003 sans rien dire à personne.",
+   "tags": [
+    "land",
+    "family",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tonton Joseph a encore dit au marché que le terrain est à lui.",
+     "tags": [
+      "land",
+      "family"
+     ]
+    },
+    {
+     "text": "Le pasteur Ngu veut nous réunir dimanche pour la médiation sur le terrain.",
+     "tags": [
+      "church",
+      "land"
+     ]
+    },
+    {
+     "text": "Maman a signé un papier en 2003 sans rien dire à personne.",
+     "tags": [
+      "family",
+      "land"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-11",
+   "title": "Union perd encore",
+   "facet": "X",
+   "text": "Wuna no go believe, Union don lose again 2-1.\nReferee na thief for real.\nMa cheville enfle depuis le match de dimanche, je ne peux plus courir.\nFaut passer à la pharmacie acheter la pommade.",
+   "tags": [
+    "football",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Wuna no go believe, Union don lose again 2-1.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Referee na thief for real.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Ma cheville enfle depuis le match de dimanche, je ne peux plus courir.",
+     "tags": [
+      "health",
+      "football"
+     ]
+    },
+    {
+     "text": "Faut passer à la pharmacie acheter la pommade.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-12",
+   "title": "Avance de Logpom",
+   "facet": "C",
+   "text": "Le bailleur de Logpom veut 3 mois d'avance, soit 180000.\nJe n'ai que 90000, Tonton Jules peut peut-être prêter le reste.\nSandrine préfère qu'on reste à Bonabéri jusqu'en juin.\nIl pleut depuis ce matin.",
+   "tags": [
+    "house",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le bailleur de Logpom veut 3 mois d'avance, soit 180000.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Je n'ai que 90000, Tonton Jules peut peut-être prêter le reste.",
+     "tags": [
+      "house",
+      "loan"
+     ]
+    },
+    {
+     "text": "Sandrine préfère qu'on reste à Bonabéri jusqu'en juin.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Il pleut depuis ce matin.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-13",
+   "title": "Cours raté",
+   "facet": "C",
+   "text": "Cours de comptabilité analytique ce soir à 18h.\nMais la TVS a calé à Ndokoti et j'ai raté la première heure.\nSamuel est venu me chercher avec la Haojue, au moins une moto qui marche.",
+   "tags": [
+    "school",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Cours de comptabilité analytique ce soir à 18h.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Mais la TVS a calé à Ndokoti et j'ai raté la première heure.",
+     "tags": [
+      "school",
+      "bikes"
+     ]
+    },
+    {
+     "text": "Samuel est venu me chercher avec la Haojue, au moins une moto qui marche.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-14",
+   "title": "Recettes en exercice",
+   "facet": "",
+   "text": "Je vais utiliser la feuille de recettes des motos comme exercice de comptabilité.\nProf Ngo a déjà dit oui pour le cas pratique.\nIl faudra que Pascal me donne les chiffres de janvier.\nOn mange quoi ce soir ?",
+   "tags": [
+    "school",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Je vais utiliser la feuille de recettes des motos comme exercice de comptabilité.",
+     "tags": [
+      "school",
+      "bikes"
+     ]
+    },
+    {
+     "text": "Prof Ngo a déjà dit oui pour le cas pratique.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Il faudra que Pascal me donne les chiffres de janvier.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "On mange quoi ce soir ?",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-15",
+   "title": "Tenues de Noël",
+   "facet": "",
+   "text": "La chorale a créé un petit njangi pour acheter les tenues de Noël.\nChacun donne 5000 le vendredi après la répétition.\nAu fait, le dime de ce mois n'est pas encore versé.",
+   "tags": [
+    "church",
+    "njangi"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "La chorale a créé un petit njangi pour acheter les tenues de Noël.",
+     "tags": [
+      "church",
+      "njangi"
+     ]
+    },
+    {
+     "text": "Chacun donne 5000 le vendredi après la répétition.",
+     "tags": [
+      "church",
+      "njangi"
+     ]
+    },
+    {
+     "text": "Au fait, le dime de ce mois n'est pas encore versé.",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-16",
+   "title": "Pense-bête",
+   "facet": "F",
+   "text": "Moto 2 : pneu arrière.\nPlombier jeudi.\nRDV la quinine 8h.\nRépétition chorale ven.",
+   "tags": [
+    "bikes",
+    "house",
+    "health",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Moto 2 : pneu arrière.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Plombier jeudi.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "RDV la quinine 8h.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Répétition chorale ven.",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-17",
+   "title": "Fini en 2019",
+   "facet": "N",
+   "text": "En 2019 j'ai fini de rembourser le crédit de la première moto.\nDepuis, plus aucun retard avec Espoir.\nMon père disait toujours que la dette est une chaîne.",
+   "tags": [
+    "bikes",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "En 2019 j'ai fini de rembourser le crédit de la première moto.",
+     "tags": [
+      "bikes",
+      "loan"
+     ]
+    },
+    {
+     "text": "Depuis, plus aucun retard avec Espoir.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Mon père disait toujours que la dette est une chaîne.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-18",
+   "title": "Amende du samedi",
+   "facet": "C",
+   "text": "J'ai raté deux cotisations du samedi.\nLa trésorière veut une amende de 4000.\nJe vais emprunter à Tonton Jules pour la payer.",
+   "tags": [
+    "njangi",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "J'ai raté deux cotisations du samedi.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "La trésorière veut une amende de 4000.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "Je vais emprunter à Tonton Jules pour la payer.",
+     "tags": [
+      "njangi",
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-19",
+   "title": "Maman call me",
+   "facet": "X",
+   "text": "Maman call me from village, she say di roof don leak again.\nI go send her 50k before Sunday.\nPastor say make we pray for di rain too.\nWater no dey for house since morning.",
+   "tags": [
+    "family",
+    "church",
+    "house"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Maman call me from village, she say di roof don leak again.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "I go send her 50k before Sunday.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Pastor say make we pray for di rain too.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Water no dey for house since morning.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-20",
+   "title": "Rappels",
+   "facet": "P",
+   "text": "Rédige-moi un rappel pour dire à Samuel de verser les 6000 avant 20h.\nEnsuite note que le prélèvement d'Espoir passe lundi.\nEt donne-moi une idée de menu pour dimanche midi.",
+   "tags": [
+    "bikes",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Rédige-moi un rappel pour dire à Samuel de verser les 6000 avant 20h.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Ensuite note que le prélèvement d'Espoir passe lundi.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Et donne-moi une idée de menu pour dimanche midi.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-21",
+   "title": "Vendredi chargé",
+   "facet": "B",
+   "text": "Vendredi chargé.\nRépétition de chorale à 19h, on a travaillé Peuple de Dieu en quatre voix.\nLe chef de chœur dit que les ténors doivent venir plus tôt.\nEn rentrant j'ai trouvé un SMS de ENEO, la facture est à 14000.\nSandrine veut qu'on la paie avant le week-end.\nMoi je pense surtout à la Haojue qui n'a pas démarré ce matin.",
+   "tags": [
+    "church",
+    "house",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Vendredi chargé.",
+     "tags": []
+    },
+    {
+     "text": "Répétition de chorale à 19h, on a travaillé Peuple de Dieu en quatre voix.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Le chef de chœur dit que les ténors doivent venir plus tôt.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "En rentrant j'ai trouvé un SMS de ENEO, la facture est à 14000.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Sandrine veut qu'on la paie avant le week-end.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Moi je pense surtout à la Haojue qui n'a pas démarré ce matin.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-22",
+   "title": "À faire",
+   "facet": "L",
+   "text": "Courses: riz, huile, tomates, sel\nPharmacie: hydroxyurée, acide folique\nAppeler Maître Fotso\nSamedi: njangi chez Mama Rose",
+   "tags": [
+    "health",
+    "land",
+    "njangi"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Courses: riz, huile, tomates, sel",
+     "tags": []
+    },
+    {
+     "text": "Pharmacie: hydroxyurée, acide folique",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Appeler Maître Fotso",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Samedi: njangi chez Mama Rose",
+     "tags": [
+      "njangi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-23",
+   "title": "Tension et foot",
+   "facet": "C",
+   "text": "Le médecin m'a dit hier que ma tension est trop haute.\nIl veut que j'arrête le foot pendant deux mois.\nLes gars de l'équipe vont râler dimanche.",
+   "tags": [
+    "health",
+    "football"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le médecin m'a dit hier que ma tension est trop haute.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Il veut que j'arrête le foot pendant deux mois.",
+     "tags": [
+      "health",
+      "football"
+     ]
+    },
+    {
+     "text": "Les gars de l'équipe vont râler dimanche.",
+     "tags": [
+      "football"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-24",
+   "title": "Oncle et certificat",
+   "facet": "",
+   "text": "Mon oncle Joseph est allé voir le chef du quartier à Bafoussam avec un faux papier.\nMaître Fotso a demandé la copie du certificat de décès de papa.\nCarine m'a envoyé un message vocal, elle arrive à Douala mardi.",
+   "tags": [
+    "land",
+    "family"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Mon oncle Joseph est allé voir le chef du quartier à Bafoussam avec un faux papier.",
+     "tags": [
+      "land",
+      "family"
+     ]
+    },
+    {
+     "text": "Maître Fotso a demandé la copie du certificat de décès de papa.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Carine m'a envoyé un message vocal, elle arrive à Douala mardi.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-25",
+   "title": "Rien payé",
+   "facet": "N",
+   "text": "Je n'ai pas payé le dime ce mois-ci.\nAucun bruit de Moussa depuis hier, ni argent ni moto.\nLe prélèvement d'Espoir n'est pas passé non plus, tant mieux.",
+   "tags": [
+    "church",
+    "bikes",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Je n'ai pas payé le dime ce mois-ci.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Aucun bruit de Moussa depuis hier, ni argent ni moto.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Le prélèvement d'Espoir n'est pas passé non plus, tant mieux.",
+     "tags": [
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-26",
+   "title": "Olivier typhoïde",
+   "facet": "C",
+   "text": "Olivier a la typhoïde, il est à l'hôpital de Bafoussam depuis lundi.\nJ'ai envoyé 30000 pour les médicaments.\nBon, au moins Junior va mieux ce matin.",
+   "tags": [
+    "health",
+    "family"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Olivier a la typhoïde, il est à l'hôpital de Bafoussam depuis lundi.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "J'ai envoyé 30000 pour les médicaments.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "Bon, au moins Junior va mieux ce matin.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "title": "Notes rapides",
+   "facet": "F",
+   "text": "Tôles Maman 80k.\nPlaquettes TVS.\nFrais 2e tranche.",
+   "tags": [
+    "family",
+    "bikes",
+    "school"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tôles Maman 80k.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Plaquettes TVS.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Frais 2e tranche.",
+     "tags": [
+      "school"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "title": "Danger du samedi",
+   "facet": "X",
+   "text": "Le danger du samedi a été déplacé chez Mama Rose.\nOn est seize et chacun donne vingt-cinq mille.\nAprès ça faut aller à la quinine chercher les résultats de Junior.\nEnsuite acheter du poisson, le prix a encore monté.",
+   "tags": [
+    "njangi",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le danger du samedi a été déplacé chez Mama Rose.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "On est seize et chacun donne vingt-cinq mille.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "Après ça faut aller à la quinine chercher les résultats de Junior.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Ensuite acheter du poisson, le prix a encore monté.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "title": "Prêt de la TVS",
+   "facet": "C",
+   "text": "Le prêt de la TVS finit en mars.\nAprès ça je pourrai demander pour la 5e moto.\nPascal, lui, a promis de payer 7000 par jour jusque là.",
+   "tags": [
+    "bikes",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le prêt de la TVS finit en mars.",
+     "tags": [
+      "bikes",
+      "loan"
+     ]
+    },
+    {
+     "text": "Après ça je pourrai demander pour la 5e moto.",
+     "tags": [
+      "bikes",
+      "loan"
+     ]
+    },
+    {
+     "text": "Pascal, lui, a promis de payer 7000 par jour jusque là.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "title": "Prière pour l'audience",
+   "facet": "",
+   "text": "J'ai prié ce matin pour l'audience de jeudi à Bafoussam.\nMaître Fotso dit que le juge sera plus clément si le certificat de décès est joint.\nLe pasteur m'a donné un verset pour tenir, Psaume 27.",
+   "tags": [
+    "land",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "J'ai prié ce matin pour l'audience de jeudi à Bafoussam.",
+     "tags": [
+      "land",
+      "church"
+     ]
+    },
+    {
+     "text": "Maître Fotso dit que le juge sera plus clément si le certificat de décès est joint.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Le pasteur m'a donné un verset pour tenir, Psaume 27.",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "title": "Calcul du crédit",
+   "facet": "P",
+   "text": "Aide-moi à calculer combien il reste sur mon crédit.\nIl y a encore 7 mensualités de 48000.\nEt quand ce sera fini, combien je peux mettre de côté pour le déménagement à Logpom ?",
+   "tags": [
+    "loan",
+    "house"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Aide-moi à calculer combien il reste sur mon crédit.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Il y a encore 7 mensualités de 48000.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Et quand ce sera fini, combien je peux mettre de côté pour le déménagement à Logpom ?",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "title": "Pas de match",
+   "facet": "N",
+   "text": "Pas de match dimanche, le terrain est fermé pour réparations.\nTant mieux, ma cheville tirée au dernier match avait besoin de repos.\nJe vais regarder Union à la télé chez Eric.",
+   "tags": [
+    "football",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Pas de match dimanche, le terrain est fermé pour réparations.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Tant mieux, ma cheville tirée au dernier match avait besoin de repos.",
+     "tags": [
+      "health",
+      "football"
+     ]
+    },
+    {
+     "text": "Je vais regarder Union à la télé chez Eric.",
+     "tags": [
+      "football"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "title": "Moteur mort",
+   "facet": "C",
+   "text": "Le moteur de la Haojue est mort, le mécano veut 90000.\nJ'ai emprunté dans la caisse du njangi pour payer.\nLa trésorière a noté dans le cahier.",
+   "tags": [
+    "bikes",
+    "njangi"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le moteur de la Haojue est mort, le mécano veut 90000.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "J'ai emprunté dans la caisse du njangi pour payer.",
+     "tags": [
+      "bikes",
+      "njangi"
+     ]
+    },
+    {
+     "text": "La trésorière a noté dans le cahier.",
+     "tags": [
+      "njangi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "title": "Facture de la transfusion",
+   "facet": "",
+   "text": "La clinique a gardé la carte de Junior en attendant que je solde.\nIl reste 35000 sur la facture de la transfusion.\nDimanche il fera beau, on ira à la plage de Limbé.",
+   "tags": [
+    "health",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "La clinique a gardé la carte de Junior en attendant que je solde.",
+     "tags": [
+      "health",
+      "loan"
+     ]
+    },
+    {
+     "text": "Il reste 35000 sur la facture de la transfusion.",
+     "tags": [
+      "health",
+      "loan"
+     ]
+    },
+    {
+     "text": "Dimanche il fera beau, on ira à la plage de Limbé.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "title": "Di motor",
+   "facet": "X",
+   "text": "Di motor wey Samuel dey drive no wan start.\nI don tell am make e go leave am for Ndokoti.\nChoir practice go be Friday, we dey rehearse for Christmas.\nMy mama voice sound tired for phone today.",
+   "tags": [
+    "bikes",
+    "church",
+    "family"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Di motor wey Samuel dey drive no wan start.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "I don tell am make e go leave am for Ndokoti.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Choir practice go be Friday, we dey rehearse for Christmas.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "My mama voice sound tired for phone today.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "title": "Titre introuvable",
+   "facet": "C",
+   "text": "Le titre foncier est introuvable.\nMaman croit qu'il est resté chez Tonton Joseph.\nSi c'est vrai, on ne le reverra jamais.",
+   "tags": [
+    "land",
+    "family"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le titre foncier est introuvable.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Maman croit qu'il est resté chez Tonton Joseph.",
+     "tags": [
+      "land",
+      "family"
+     ]
+    },
+    {
+     "text": "Si c'est vrai, on ne le reverra jamais.",
+     "tags": [
+      "land",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "title": "Peut-être mars",
+   "facet": "",
+   "text": "Peut-être que je déménage en mars, faut voir avec le bailleur.\nJe crois que Moussa va quitter la TVS fin du mois.\nPeut-être que je ferai un tour à Akwa samedi.",
+   "tags": [
+    "house",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Peut-être que je déménage en mars, faut voir avec le bailleur.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Je crois que Moussa va quitter la TVS fin du mois.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Peut-être que je ferai un tour à Akwa samedi.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "title": "Dimanche complet",
+   "facet": "B",
+   "text": "Dimanche matin, culte à 8h, le pasteur a prêché sur Job.\nJ'ai chanté avec la chorale, les ténors étaient justes pour une fois.\nAprès, direct au terrain de Bonabéri pour le match contre New Bell.\nOn a perdu 2-1 et j'ai pris un coup sur le genou.\nSandrine a mis de la glace à la maison.\nLe soir j'ai dormi comme une pierre.",
+   "tags": [
+    "church",
+    "football",
+    "health"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Dimanche matin, culte à 8h, le pasteur a prêché sur Job.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "J'ai chanté avec la chorale, les ténors étaient justes pour une fois.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Après, direct au terrain de Bonabéri pour le match contre New Bell.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "On a perdu 2-1 et j'ai pris un coup sur le genou.",
+     "tags": [
+      "football",
+      "health"
+     ]
+    },
+    {
+     "text": "Sandrine a mis de la glace à la maison.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Le soir j'ai dormi comme une pierre.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "title": "Deux demandes",
+   "facet": "P",
+   "text": "Peux-tu résumer en trois lignes ce que dit le prof sur l'amortissement linéaire ?\nEnsuite fais-moi une liste des pièces à vérifier sur une Haojue avant l'achat.",
+   "tags": [
+    "school",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Peux-tu résumer en trois lignes ce que dit le prof sur l'amortissement linéaire ?",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Ensuite fais-moi une liste des pièces à vérifier sur une Haojue avant l'achat.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "title": "Eric vient",
+   "facet": "C",
+   "text": "Eric a dit qu'il passera samedi.\nIl apporte ses cours de fiscalité et on travaillera ensemble.\nAprès ça, on ira regarder le match d'Union chez lui.",
+   "tags": [
+    "school",
+    "football"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Eric a dit qu'il passera samedi.",
+     "tags": []
+    },
+    {
+     "text": "Il apporte ses cours de fiscalité et on travaillera ensemble.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Après ça, on ira regarder le match d'Union chez lui.",
+     "tags": [
+      "football"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-41",
+   "title": "Semaine type",
+   "facet": "L",
+   "text": "Lundi: loyer Bonabéri 60000\nMardi: cours 18h\nMercredi: entraînement 17h\nJeudi: Espoir prélève 48000\nVendredi: chorale 19h",
+   "tags": [
+    "house",
+    "school",
+    "football",
+    "loan",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Lundi: loyer Bonabéri 60000",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Mardi: cours 18h",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Mercredi: entraînement 17h",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Jeudi: Espoir prélève 48000",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Vendredi: chorale 19h",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-42",
+   "title": "Pascal et les pièces",
+   "facet": "N",
+   "text": "L'année passée Pascal a vendu les pièces de la Haojue sans me prévenir.\nDepuis, plus de retard sur les recettes.\nHier soir il a même ramené un pneu neuf.\nLe pain était encore chaud ce matin.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "L'année passée Pascal a vendu les pièces de la Haojue sans me prévenir.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Depuis, plus de retard sur les recettes.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Hier soir il a même ramené un pneu neuf.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Le pain était encore chaud ce matin.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-43",
+   "title": "Rappel d'Espoir",
+   "facet": "C",
+   "text": "Le monsieur d'Espoir a rappelé ce matin.\nJ'ai dit la semaine prochaine, après la recette de Samuel.\nIl a dit ok mais sans sourire.",
+   "tags": [
+    "loan",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le monsieur d'Espoir a rappelé ce matin.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "J'ai dit la semaine prochaine, après la recette de Samuel.",
+     "tags": [
+      "loan",
+      "bikes"
+     ]
+    },
+    {
+     "text": "Il a dit ok mais sans sourire.",
+     "tags": [
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-44",
+   "title": "Maman 70 ans",
+   "facet": "",
+   "text": "Maman a 70 ans en janvier, on monte tous au village.\nIl faudra louer un minibus, 120000 pour tout le monde.\nJe mettrai de côté sur les recettes des motos.",
+   "tags": [
+    "family",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Maman a 70 ans en janvier, on monte tous au village.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Il faudra louer un minibus, 120000 pour tout le monde.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Je mettrai de côté sur les recettes des motos.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-45",
+   "title": "Tension à la chorale",
+   "facet": "",
+   "text": "Ma tension est montée à 16/9 pendant la répétition de chorale.\nLe docteur dit encore moins de sel et plus de marche.\nDimanche j'irai quand même au culte.",
+   "tags": [
+    "health",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Ma tension est montée à 16/9 pendant la répétition de chorale.",
+     "tags": [
+      "health",
+      "church"
+     ]
+    },
+    {
+     "text": "Le docteur dit encore moins de sel et plus de marche.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Dimanche j'irai quand même au culte.",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "title": "Frais du BTS",
+   "facet": "",
+   "text": "Les frais de la 2e tranche, 120000, sont à payer avant le 30.\nJe vais demander à Espoir une avance pour les couvrir.",
+   "tags": [
+    "school",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Les frais de la 2e tranche, 120000, sont à payer avant le 30.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Je vais demander à Espoir une avance pour les couvrir.",
+     "tags": [
+      "school",
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "title": "Mois dur",
+   "facet": "",
+   "text": "Le mois est dur: la Haojue est en panne, la cotisation du samedi arrive et Espoir prélève le 5.\nJe n'ai dormi que quatre heures.\nDemain je vois Pascal à 7h.",
+   "tags": [
+    "bikes",
+    "njangi",
+    "loan"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le mois est dur: la Haojue est en panne, la cotisation du samedi arrive et Espoir prélève le 5.",
+     "tags": [
+      "bikes",
+      "njangi",
+      "loan"
+     ]
+    },
+    {
+     "text": "Je n'ai dormi que quatre heures.",
+     "tags": []
+    },
+    {
+     "text": "Demain je vois Pascal à 7h.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-48",
+   "title": "Bout de papier",
+   "facet": "F",
+   "text": "Bible study mercredi chez l'ancien.\nLions vendredi bar.\nPièces moto Ndokoti 15k.\nCarine bac mai.",
+   "tags": [
+    "church",
+    "football",
+    "bikes",
+    "family"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Bible study mercredi chez l'ancien.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Lions vendredi bar.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Pièces moto Ndokoti 15k.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Carine bac mai.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "title": "Géomètre samedi",
+   "facet": "C",
+   "text": "Le géomètre vient samedi.\nPrévoir de l'argent pour sa journée.\nLes voisins seront là aussi, apparemment.\nDimanche on a match, il faudra que je rentre à temps.",
+   "tags": [
+    "land",
+    "football"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Le géomètre vient samedi.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Prévoir de l'argent pour sa journée.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Les voisins seront là aussi, apparemment.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "Dimanche on a match, il faudra que je rentre à temps.",
+     "tags": [
+      "football"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "title": "Fuite de la cuisine",
+   "facet": "C",
+   "text": "Il a plu toute la nuit.\nLe toit de la cuisine fuit à côté du frigo.\nJ'ai mis un seau et je me suis recouché.\nCe matin Pascal a ramené 5500 comme d'habitude.",
+   "tags": [
+    "house",
+    "bikes"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Il a plu toute la nuit.",
+     "tags": []
+    },
+    {
+     "text": "Le toit de la cuisine fuit à côté du frigo.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "J'ai mis un seau et je me suis recouché.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Ce matin Pascal a ramené 5500 comme d'habitude.",
+     "tags": [
+      "bikes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "title": "Mensualité TVS",
+   "facet": "",
+   "kind": "overlap",
+   "text": "La mensualité du crédit de la TVS tombe le 5 et Moussa n'a toujours rien versé cette semaine.",
+   "tags": [
+    "bikes",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "title": "Espoir short",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Moussa no pay takings since Monday so the Espoir money for the 5 go dey short, wahala.",
+   "tags": [
+    "bikes",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "title": "Taux de panne",
+   "facet": "F",
+   "kind": "overlap",
+   "text": "Taux de panne TVS, 3 fois ce mois, moteur à réviser je crois.",
+   "tags": [
+    "bikes"
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "title": "Radio moto-taxi",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "A la radio: un chauffeur de moto-taxi à Garoua s'est endetté pour sa moto et on la lui a saisie, quelle histoire.",
+   "tags": []
+  },
+  {
+   "id": "overlap-05",
+   "title": "Moussa et Espoir",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Moussa n'a rien versé depuis lundi. Du coup l'échéance Espoir du 5 va sortir de ma poche.",
+   "tags": [
+    "bikes",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Moussa n'a rien versé depuis lundi.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Du coup l'échéance Espoir du 5 va sortir de ma poche.",
+     "tags": [
+      "bikes",
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "title": "Tour pour 5e moto",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le tour du danger de mars, 400000, ça va payer la 5e moto d'occasion à Akwa.",
+   "tags": [
+    "njangi",
+    "bikes"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "title": "Caisse et moteur",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Rappelle-moi de demander à la trésorière du njangi si je peux emprunter à la caisse pour le moteur de la Haojue.",
+   "tags": [
+    "njangi",
+    "bikes"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "title": "Cotisation recette",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Cotisation du samedi paid with Pascal him takings, 25000 net, na clear for this week.",
+   "tags": [
+    "njangi"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "title": "Article épargne tricycles",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Un article dit qu'au Nigeria des groupes d'épargne financent des tricycles pour les jeunes.",
+   "tags": []
+  },
+  {
+   "id": "overlap-10",
+   "title": "Hero et caisse",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le soudeur a pris 12000 cash pour la Hero. Pour le moteur de la Haojue je vais emprunter 100000 à la caisse du njangi. Le tour de Mama Rose est ce mois, c'est elle qui prend.",
+   "tags": [
+    "bikes",
+    "njangi"
+   ],
+   "sentences": [
+    {
+     "text": "Le soudeur a pris 12000 cash pour la Hero.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Pour le moteur de la Haojue je vais emprunter 100000 à la caisse du njangi.",
+     "tags": [
+      "bikes",
+      "njangi"
+     ]
+    },
+    {
+     "text": "Le tour de Mama Rose est ce mois, c'est elle qui prend.",
+     "tags": [
+      "njangi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "title": "Fine du danger",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "I borrow 30000 from Tonton Jules to pay the danger fine, so now I dey owe two people.",
+   "tags": [
+    "njangi",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "title": "Payout pour solde",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "J'ai utilisé mon payout du njangi de février pour solder les 7 mensualités qui restaient sur le prêt.",
+   "tags": [
+    "njangi",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "title": "Danger de défaut",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le chargé de clientèle a dit que je suis en danger de défaut si je rate encore l'échéance du 5.",
+   "tags": [
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "title": "Proverbe",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Vieux proverbe: payer une cotisation avec l'argent emprunté, c'est boire l'eau du puits en creusant le puits.",
+   "tags": []
+  },
+  {
+   "id": "overlap-15",
+   "title": "Tour de mars",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Mon tour de bouffer du danger tombe en mars, 400000. Je vais tout mettre sur le solde du prêt Espoir. Il restera 3 mensualités après ça.",
+   "tags": [
+    "njangi",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Mon tour de bouffer du danger tombe en mars, 400000.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "Je vais tout mettre sur le solde du prêt Espoir.",
+     "tags": [
+      "njangi",
+      "loan"
+     ]
+    },
+    {
+     "text": "Il restera 3 mensualités après ça.",
+     "tags": [
+      "loan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "title": "Prêt analyses Junior",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Emprunté 90000 à Tonton Jules pour les analyses et l'hydroxyurée de Junior, à rendre fin du mois.",
+   "tags": [
+    "health",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "title": "Dette hôpital",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Doctor for la quinine say na 45000 I still owe dem for Junior crisis night, I never see how I go pay.",
+   "tags": [
+    "health",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "title": "Intérêt hydroxyurée",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le docteur dit que l'intérêt de l'hydroxyurée c'est de réduire les crises de Junior, 18000 la boite payée cash.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "title": "Chargé ausculte",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le chargé de clientèle m'a ausculté comme un docteur ce matin: échéance du 5, justificatifs, tout.",
+   "tags": [
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "title": "Nuit à Laquintinie",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Junior a eu une crise cette nuit, fièvre et douleurs aux jambes. On est allés à Laquintinie, 60000 pour la transfusion, j'ai pris ça à crédit chez eux. Il dort maintenant.",
+   "tags": [
+    "health",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Junior a eu une crise cette nuit, fièvre et douleurs aux jambes.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "On est allés à Laquintinie, 60000 pour la transfusion, j'ai pris ça à crédit chez eux.",
+     "tags": [
+      "health",
+      "loan"
+     ]
+    },
+    {
+     "text": "Il dort maintenant.",
+     "tags": [
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "title": "Tension de Maman",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Maman a la tension depuis deux semaines, Carine l'a emmenée au centre de santé à Bafoussam.",
+   "tags": [
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "title": "Typhoïde Olivier",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Olivier get typhoïde, Maman talk say l'infirmier don give comprimés, I must send 20000 for the rest.",
+   "tags": [
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "title": "Fièvre à la maison",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Toute la famille à la maison a de la fièvre, Junior et Sandrine sont chez le docteur ce matin.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "title": "Voeux de Maman",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Maman m'a appelé du village pour me souhaiter bonne santé et bonne année, elle dit de saluer Sandrine.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "title": "Nouvelles du village",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Junior a repris l'école ce matin, plus de fièvre. Maman m'a dit au téléphone que Carine est sous perfusion au centre de santé de Bafoussam. Je lui ai promis de monter au village en janvier pour ses 70 ans.",
+   "tags": [
+    "health",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Junior a repris l'école ce matin, plus de fièvre.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Maman m'a dit au téléphone que Carine est sous perfusion au centre de santé de Bafoussam.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "Je lui ai promis de monter au village en janvier pour ses 70 ans.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "title": "Papier de Maman",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Tonton Joseph a fait signer un papier à Maman pour le terrain, elle ne savait pas ce qu'elle signait.",
+   "tags": [
+    "family",
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "title": "Plot na for him",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Carine tell me say Tonton Joseph don come the house for village talk say the plot na for him, Maman dey cry.",
+   "tags": [
+    "family",
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "title": "Audience renvoyée",
+   "facet": "X",
+   "kind": "overlap",
+   "text": "Maître Fotso say audience don move to 12 décembre again, he dey talk to me like say I be him small brother.",
+   "tags": [
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "title": "Toit de Maman",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Envoyé 50000 à Maman par mobile money pour la toiture, la terre est sèche là-bas cette saison, elle remercie.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "title": "Appel du village",
+   "facet": "C",
+   "kind": "overlap",
+   "text": "Maman a appelé, elle dit que le toit fuit encore. Elle dit aussi que Tonton Joseph est passé avec un papier pour le terrain. Je vais appeler Maître Fotso lundi pour la requête.",
+   "tags": [
+    "family",
+    "land"
+   ],
+   "sentences": [
+    {
+     "text": "Maman a appelé, elle dit que le toit fuit encore.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Elle dit aussi que Tonton Joseph est passé avec un papier pour le terrain.",
+     "tags": [
+      "family",
+      "land"
+     ]
+    },
+    {
+     "text": "Je vais appeler Maître Fotso lundi pour la requête.",
+     "tags": [
+      "land"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "title": "Njangi de la chorale",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le njangi de la chorale se réunit après le culte dimanche, chaque choriste donne 5000 pour les tenues.",
+   "tags": [
+    "church",
+    "njangi"
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "title": "Rappel danger église",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Fais-moi un rappel pour la réunion du danger des hommes de l'église après la retraite à Kribi, apporter le cahier.",
+   "tags": [
+    "church",
+    "njangi"
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "title": "Dîme et temple",
+   "facet": "L",
+   "kind": "overlap",
+   "text": "Dîme 30000, contribution temple 10000, offrande culte 2000, tout noté chez le trésorier.",
+   "tags": [
+    "church"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "title": "Njangi samedi",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Njangi samedi: 25000 versé, la trésorière a prié avant de compter la caisse, amen.",
+   "tags": [
+    "njangi"
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "title": "Calcul emprunt Logpom",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Calcule combien je dois emprunter chez Espoir pour les 3 mois d'avance de Logpom, le loyer est à 60000.",
+   "tags": [
+    "house",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "title": "Caution 2023",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "En 2023 j'ai emprunté 60000 à Tonton Jules pour la caution de la maison de Bonabéri, remboursé depuis.",
+   "tags": [
+    "house",
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-37",
+   "title": "Loyer augmenté",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le bailleur dit que l'intérêt du quartier a monté et il augmente le loyer de 10000 sans prévenir.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-38",
+   "title": "Jules veut ses sous",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Tonton Jules a déménagé à Akwa mais il veut toujours ses 150000 avant la fin du mois.",
+   "tags": [
+    "loan"
+   ]
+  },
+  {
+   "id": "overlap-39",
+   "title": "Cours raté",
+   "facet": "N",
+   "kind": "overlap",
+   "text": "J'ai raté le cours de comptabilité analytique mardi parce que la TVS est tombée en panne à Ndokoti.",
+   "tags": [
+    "school",
+    "bikes"
+   ]
+  },
+  {
+   "id": "overlap-40",
+   "title": "Exercice taxi",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Exercice du prof pour lundi: calculer la rentabilité d'un taxi à partir des recettes journalières, pas encore commencé.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "title": "Bilan des motos",
+   "facet": "L",
+   "kind": "overlap",
+   "text": "Bilan semaine: Samuel 36000 / Pascal 33000 / Moussa 12000, ça no balance avec ce que j'ai en main.",
+   "tags": [
+    "bikes"
+   ]
+  },
+  {
+   "id": "overlap-42",
+   "title": "Étudiant moto-taxi",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Un étudiant de Kumba finance son BTS avec sa moto-taxi, c'était dans le journal, belle histoire.",
+   "tags": []
+  },
+  {
+   "id": "overlap-43",
+   "title": "Pasteur et Joseph",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le pasteur va rencontrer Tonton Joseph samedi pour essayer de calmer l'affaire du terrain à Bafoussam.",
+   "tags": [
+    "church",
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-44",
+   "title": "Prière avant audience",
+   "facet": "P",
+   "kind": "overlap",
+   "text": "Écris-moi une prière courte à lire avant l'audience du 12 décembre pour que le tribunal soit juste avec le terrain de papa.",
+   "tags": [
+    "church",
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-45",
+   "title": "Sermon sur la vigne",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Le pasteur a prêché sur Naboth et sa vigne, un texte sur la terre qui m'a beaucoup parlé ce dimanche.",
+   "tags": [
+    "church"
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "title": "Repère du géomètre",
+   "facet": "",
+   "kind": "overlap",
+   "text": "L'ancienne église de Bafoussam sert de repère au géomètre pour borner le terrain samedi.",
+   "tags": [
+    "land"
+   ]
+  },
+  {
+   "id": "overlap-47",
+   "title": "Cheville tordue",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Cheville tordue pendant le match de dimanche contre New Bell, je ne peux pas courir cette semaine.",
+   "tags": [
+    "health",
+    "football"
+   ]
+  },
+  {
+   "id": "overlap-48",
+   "title": "Cardio du mercredi",
+   "facet": "F",
+   "kind": "overlap",
+   "text": "Entrainement mercredi 17h, coach dit cardio à travailler, on court trop peu.",
+   "tags": [
+    "football"
+   ]
+  },
+  {
+   "id": "overlap-49",
+   "title": "Tension 16/10",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Match nul entre ma tête et ma tension ce matin, 16/10, docteur lundi sans faute.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-50",
+   "title": "Genou et Union",
+   "facet": "",
+   "kind": "overlap",
+   "text": "Union Douala a perdu 2-1 hier soir, l'arbitre était vendu. Dimanche mon genou m'a lâché en deuxième mi-temps, docteur dit pas de foot pendant 3 semaines. Je dis à l'équipe que je ne viens plus.",
+   "tags": [
+    "football",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Union Douala a perdu 2-1 hier soir, l'arbitre était vendu.",
+     "tags": [
+      "football"
+     ]
+    },
+    {
+     "text": "Dimanche mon genou m'a lâché en deuxième mi-temps, docteur dit pas de foot pendant 3 semaines.",
+     "tags": [
+      "health",
+      "football"
+     ]
+    },
+    {
+     "text": "Je dis à l'équipe que je ne viens plus.",
+     "tags": [
+      "football"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "title": "Mangues mûres",
+   "facet": "",
+   "text": "Les mangues sont mûres, tout le quartier sent le sucre.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-002",
+   "title": "Remind barber",
+   "facet": "P",
+   "text": "Remind me to call the barber at 10am, I need a haircut before Saturday.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-003",
+   "title": "Chat voleur",
+   "facet": "X",
+   "text": "Oh la la, le chat du voisin a encore volé mon poisson, il est fou.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-004",
+   "title": "Poisson frais",
+   "facet": "",
+   "text": "Poisson frais à 2500 le kilo au marché de Bonabéri, le maquereau a baissé.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-005",
+   "title": "Journée tranquille",
+   "facet": "N",
+   "text": "Rien de spécial aujourd'hui, journée tranquille, pas de pluie non plus.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-006",
+   "title": "Fruits",
+   "facet": "L",
+   "text": "Fruits: mangues, papayes, ananas, bananes douces.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-007",
+   "title": "Bissap",
+   "facet": "F",
+   "text": "Jus de bissap, glacé, 200.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-008",
+   "title": "Bonne nuit",
+   "facet": "F",
+   "text": "Bonsoir tout le monde, bonne nuit.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-009",
+   "title": "A faire",
+   "facet": "L",
+   "text": "A faire: laver le linge, acheter du pain, appeler le coiffeur, vider les poubelles.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-010",
+   "title": "Téléphone tombé",
+   "facet": "X",
+   "text": "Mon téléphone a chuté dans l'eau, I dey hope say e go still work.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-011",
+   "title": "Capitale Gabon",
+   "facet": "P",
+   "text": "Quelle est la capitale du Gabon? Junior me demande pour son devoir de géographie.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-012",
+   "title": "Chocolat",
+   "facet": "",
+   "text": "Acheté une plaquette de chocolat pour Sandrine, elle a eu une dure journée.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-013",
+   "title": "Scrabble",
+   "facet": "",
+   "text": "Sandrine a gagné au scrabble 212 à 180, elle ne me laisse plus rien oublier.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-014",
+   "title": "Journée vide",
+   "facet": "N",
+   "text": "Hier je n'ai rien fait du tout, j'ai juste regardé la pluie par la fenêtre.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-015",
+   "title": "Coque téléphone",
+   "facet": "F",
+   "text": "Nouvelle coque de téléphone, bleue, 1500.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-016",
+   "title": "Petit sermon",
+   "facet": "",
+   "text": "Il m'a fait un sermon de 10 minutes parce que j'ai oublié le pain, haha.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-017",
+   "title": "Plus de sel",
+   "facet": "N",
+   "text": "Plus de sel dans la cuisine, passer chez la dame du coin ce soir.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-018",
+   "title": "Cassette chauffeur",
+   "facet": "",
+   "text": "Le chauffeur de bus écoute toujours la même cassette, je peux la chanter maintenant.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-019",
+   "title": "Rêve éléphant",
+   "facet": "",
+   "text": "Salut, bien dormi? Moi j'ai fait un rêve bizarre avec un éléphant.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-020",
+   "title": "Jus mangue",
+   "facet": "",
+   "text": "Jus de mangue ce matin, il était vraiment très frais et pas cher.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-021",
+   "title": "Café noir",
+   "facet": "F",
+   "text": "Café noir, sans sucre, vite.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-022",
+   "title": "Chaussures rouges",
+   "facet": "",
+   "text": "Sandrine veut des chaussures neuves, elle a vu une paire rouge au marché.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-023",
+   "title": "Choix du film",
+   "facet": "X",
+   "text": "Your turn to pick the movie, Sandrine said, mais je choisis toujours des films d'action.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-024",
+   "title": "Film moyen",
+   "facet": "",
+   "text": "L'intérêt du film moyen, trop long, je me suis endormi à la moitié.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-025",
+   "title": "Fou rire journée",
+   "facet": "C",
+   "text": "Ça m'a fait rire toute la journée, je ne m'en remets pas.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-026",
+   "title": "Sieste samedi",
+   "facet": "",
+   "text": "Dette de sommeil énorme cette semaine, besoin d'une longue sieste samedi.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-027",
+   "title": "Télé réalité",
+   "facet": "",
+   "text": "Tribunal de la télé réalité hier soir, Sandrine veut tout voir en replay.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-028",
+   "title": "Pluie matin",
+   "facet": "",
+   "text": "Il pleut depuis 5h, les rues de Bonabéri sont pleines d'eau jusqu'aux genoux.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-029",
+   "title": "Marché samedi",
+   "facet": "L",
+   "text": "Marché samedi: plantain, ndolé, poisson, piment, gingembre.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-030",
+   "title": "Pirogue dimanche",
+   "facet": "",
+   "text": "Tour de la ville en pirogue prévu dimanche, Junior est tout excité.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-031",
+   "title": "Étoiles",
+   "facet": "",
+   "text": "Ciel dégagé ce soir, on voit toutes les étoiles depuis la cour.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-032",
+   "title": "Arbitre enfants",
+   "facet": "",
+   "text": "Arbitre de la dispute entre les deux enfants, c'est encore moi qui tranche.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-033",
+   "title": "Plus de tomates",
+   "facet": "",
+   "text": "Arrivé en retard au marché, plus de tomates, Sandrine va crier.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-034",
+   "title": "Dessin animé",
+   "facet": "",
+   "text": "Junior regarde le même dessin animé pour la dixième fois, je connais les chansons.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-035",
+   "title": "Basket radio",
+   "facet": "",
+   "text": "Le Cameroun a gagné au basket 78 à 70 hier soir selon la radio, j'ai pas regardé.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-036",
+   "title": "Ambiance marché",
+   "facet": "",
+   "text": "Il y avait de la tension au marché ce matin entre deux vendeuses, ça criait fort.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-037",
+   "title": "Sandales perdues",
+   "facet": "X",
+   "text": "I no see my sandals since morning, Junior must don hide dem.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-038",
+   "title": "Terrain vague",
+   "facet": "",
+   "text": "Le terrain vague derrière chez nous est plein de sachets plastiques, quelle honte.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-039",
+   "title": "Petit poème",
+   "facet": "P",
+   "text": "Écris un petit poème pour l'anniversaire de la voisine, quatre lignes, gentil.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-040",
+   "title": "Dîner amis",
+   "facet": "",
+   "text": "Dîner chez des amis samedi soir, apporter une boisson et un dessert.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-041",
+   "title": "Crédit téléphone",
+   "facet": "",
+   "text": "Plus de crédit sur mon téléphone, recharger 1000 avant d'appeler Sandrine.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-042",
+   "title": "Pas de pain",
+   "facet": "N",
+   "text": "Pas de pain chez la dame du coin ce matin, j'ai pris des beignets haricots.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-043",
+   "title": "How far",
+   "facet": "X",
+   "text": "How far? Ça va ou quoi, depuis hier je t'ai pas vu au quartier.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-044",
+   "title": "Prix du gaz",
+   "facet": "",
+   "text": "La bouteille de gaz est à 6500 maintenant partout, crise de gaz paraît-il.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-045",
+   "title": "Monde marché",
+   "facet": "N",
+   "text": "Jamais vu autant de monde au marché un lundi, c'était fou.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-046",
+   "title": "Appels",
+   "facet": "L",
+   "text": "Appels à faire: la voisine, le coiffeur, le vendeur de gaz.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-047",
+   "title": "C'est pour demain",
+   "facet": "C",
+   "text": "Apparemment c'est pour demain, mais personne ne sait où.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-048",
+   "title": "Vélo Junior",
+   "facet": "",
+   "text": "La pression du pneu du vélo de Junior est basse, il faut le gonfler.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-049",
+   "title": "Belle maison",
+   "facet": "",
+   "text": "La maison de l'avenue là-bas ressemble à un château, qui habite là?",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-050",
+   "title": "Recette poulet",
+   "facet": "P",
+   "text": "Donne-moi une recette simple de poulet DG pour quatre personnes avec ce qu'on a au frigo.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-051",
+   "title": "Plage Limbé",
+   "facet": "",
+   "text": "Maillot de bain pour la plage de Limbé, Sandrine veut une taille de plus.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-052",
+   "title": "Dîner prêt",
+   "facet": "",
+   "text": "Le diner est prêt, venez manger avant que ça refroidisse.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-053",
+   "title": "Orage passé",
+   "facet": "N",
+   "text": "La semaine dernière on a vu un orage terrible, mais cette fois pas une goutte.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-054",
+   "title": "Orage vient",
+   "facet": "",
+   "text": "Il fait lourd ce soir, on sent que l'orage va tomber avant minuit.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-055",
+   "title": "Pas de réseau",
+   "facet": "N",
+   "text": "Pas de réseau toute la journée, impossible d'appeler qui que ce soit.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-056",
+   "title": "Nyama",
+   "facet": "X",
+   "text": "Dis nyama na wonderful, Sandrine a bien cuisiné ce soir.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-057",
+   "title": "Boulangerie",
+   "facet": "X",
+   "text": "Tu connais la boulangerie près du carrefour? Le pain est chaud à 6h, na the best.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-058",
+   "title": "Météo demain",
+   "facet": "P",
+   "text": "Dis-moi s'il va pleuvoir à Douala demain après-midi, je dois étendre le linge.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-059",
+   "title": "Mélodie tête",
+   "facet": "",
+   "text": "Cette mélodie me trotte dans la tête depuis ce matin, impossible de la chasser.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-060",
+   "title": "Bus à l'heure",
+   "facet": "",
+   "text": "Le bus est arrivé à l'heure pour une fois, miracle de ce lundi.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-061",
+   "title": "Belle voiture",
+   "facet": "",
+   "text": "Belle voiture, vraiment classe, la Toyota du voisin, les enfants la regardent tous.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-062",
+   "title": "Araignée",
+   "facet": "",
+   "text": "Une araignée géante dans la salle de bain ce matin, j'ai crié plus fort que Sandrine.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-063",
+   "title": "Elle a dit oui",
+   "facet": "C",
+   "text": "Elle a dit oui finalement, on y va samedi vers 10h.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-064",
+   "title": "Politesse",
+   "facet": "",
+   "text": "Devoir de politesse: saluer les voisins avant d'entrer chez eux, c'est comme ça.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-065",
+   "title": "Moins cher",
+   "facet": "C",
+   "text": "Bon, c'était moins cher que prévu, 3500 au lieu de 5000.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-066",
+   "title": "Salon",
+   "facet": "X",
+   "text": "Je vais au salon, I go come back around 5, laisse le portail ouvert.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-067",
+   "title": "Parapluie",
+   "facet": "X",
+   "text": "Make you no forget the umbrella, il va pleuvoir cet après-midi.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-068",
+   "title": "Film nigérian",
+   "facet": "X",
+   "text": "Ce film nigérian est trop long, e no end at all, mais Sandrine aime.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-069",
+   "title": "Fou rire",
+   "facet": "",
+   "text": "Crise de fou rire avec Sandrine devant la télé hier soir, on pleurait presque.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-070",
+   "title": "Groupe bar",
+   "facet": "X",
+   "text": "The generator noise from the bar dey too much, impossible de dormir avant minuit.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-071",
+   "title": "Blague chats",
+   "facet": "P",
+   "text": "Raconte-moi une blague sur les chats pour faire rire Junior ce soir.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-072",
+   "title": "Savon piles balai",
+   "facet": "",
+   "text": "Acheter du savon, des piles et un balai en rentrant du marché.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-073",
+   "title": "Ballon anniversaire",
+   "facet": "",
+   "text": "Junior a gonflé un ballon de baudruche pour son anniversaire, il a éclaté, drame.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-074",
+   "title": "Embouteillage pont",
+   "facet": "",
+   "text": "Embouteillage monstre au pont du Wouri ce matin, 1h30 pour traverser.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-075",
+   "title": "Marché de nuit",
+   "facet": "",
+   "text": "Il paraît que le marché de nuit ouvre de nouveau jeudi, à voir.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-076",
+   "title": "Phare voisin",
+   "facet": "",
+   "text": "Le phare de la voiture du voisin éclaire jusque dans notre chambre toute la nuit.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-077",
+   "title": "Ciel gris",
+   "facet": "",
+   "text": "Le ciel est tout gris ce matin, pas un rayon de soleil jusqu'à midi.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-078",
+   "title": "Jeux enfants",
+   "facet": "P",
+   "text": "Donne-moi cinq idées de jeux pour occuper des enfants de 7 ans un dimanche pluvieux.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-079",
+   "title": "Sommet radio",
+   "facet": "",
+   "text": "Union africaine, sommet à la radio, rien compris, j'ai changé de station.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-080",
+   "title": "Courses riz",
+   "facet": "L",
+   "text": "Courses: riz 5kg, huile, tomates, oignons, sardines, savon, allumettes.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-081",
+   "title": "Demain 7h",
+   "facet": "F",
+   "text": "Demain 7h, marché de Bonabéri, pas dormir tard.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-082",
+   "title": "Soirée Sandrine",
+   "facet": "",
+   "text": "Sandrine a ri toute la soirée, un vrai plaisir de la voir comme ça.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-083",
+   "title": "Caniveau",
+   "facet": "F",
+   "text": "Le cours d'eau derrière le quartier qui déborde encore.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-084",
+   "title": "Ndolé ce soir",
+   "facet": "X",
+   "text": "I dey hungry, make we chop ndolé for house tonight.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-085",
+   "title": "Oiseaux du matin",
+   "facet": "",
+   "text": "Les oiseaux chantent dès 5h, impossible de dormir.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-086",
+   "title": "Recette gâteau",
+   "facet": "",
+   "text": "Recette du gâteau de ma voisine: farine, oeufs, banane très mure, beurre.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-087",
+   "title": "File banque",
+   "facet": "",
+   "text": "File d'attente d'une heure à la banque pour retirer 20000, j'ai failli partir.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-088",
+   "title": "Bilan du jour",
+   "facet": "",
+   "text": "Bilan de la journée: chaud, poussière, mais content d'avoir fini tôt.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-089",
+   "title": "Jeu de dames",
+   "facet": "",
+   "text": "Junior m'a battu trois fois aux dames, il se prend pour un champion.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-090",
+   "title": "Retour coiffeur",
+   "facet": "F",
+   "text": "Retour du coiffeur, trop court, dommage.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-091",
+   "title": "Mon but",
+   "facet": "",
+   "text": "Mon but cette semaine: dormir 7h minimum et finir le roman.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-092",
+   "title": "Se voir mardi",
+   "facet": "C",
+   "text": "Il faut qu'on se voie avant mardi pour en parler.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-093",
+   "title": "Question pluie",
+   "facet": "P",
+   "text": "Peux-tu m'expliquer comment se forme la pluie? Junior pose trop de questions en ce moment.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-094",
+   "title": "Câble tombé",
+   "facet": "",
+   "text": "Danger: câble tombé près du carrefour de Bonabéri, ne passez pas par là.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-095",
+   "title": "Permis neveu",
+   "facet": "",
+   "text": "Examen de conduite du neveu de Mama Rose, il a raté la marche arrière, la honte.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-096",
+   "title": "Boxe télé",
+   "facet": "",
+   "text": "Match de boxe ce soir à la télé, Sandrine dort déjà.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-097",
+   "title": "Chanson voisine",
+   "facet": "",
+   "text": "Fièvre du samedi soir, c'est ce que ma voisine chantait ce matin en lavant le linge.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-098",
+   "title": "Beignets voisine",
+   "facet": "",
+   "text": "La voisine d'en face vend des beignets très bons, 100 la pièce.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-099",
+   "title": "Titre oublié",
+   "facet": "F",
+   "text": "Le titre de la chanson, je sais plus, un truc avec mon coeur dedans.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-100",
+   "title": "Pluie pidgin",
+   "facet": "X",
+   "text": "Dis rain no go stop today, even my shoes don wet finish.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-101",
+   "title": "Prix poisson",
+   "facet": "X",
+   "text": "Le poisson na 2500 now, ça a augmenté depuis dimanche.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-102",
+   "title": "Coiffeur demain",
+   "facet": "",
+   "text": "Coupe de cheveux chez le coiffeur du quartier demain, 1500 pas plus.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-103",
+   "title": "Batterie finie",
+   "facet": "X",
+   "text": "Ma batterie téléphone don finish, je te rappelle quand je charge.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-104",
+   "title": "Audience radio",
+   "facet": "",
+   "text": "L'audience de la radio du coin a encore monté, tout le monde l'écoute dans les taxis.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-105",
+   "title": "Savon allumettes",
+   "facet": "P",
+   "text": "Rappelle-moi demain matin d'acheter du savon et des allumettes.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-106",
+   "title": "Soupe salée",
+   "facet": "X",
+   "text": "Sandrine says the soup too salty, mais moi je trouve ça bon.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-107",
+   "title": "Rendez-vous car",
+   "facet": "",
+   "text": "Rendez-vous devant l'église catholique de Bonabéri pour prendre le car à 6h, ne pas oublier ma veste.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-108",
+   "title": "Embouteillage pidgin",
+   "facet": "X",
+   "text": "Wetin dey happen for road? Embouteillage encore, on don waste 2 hours.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-109",
+   "title": "Camion livraison",
+   "facet": "",
+   "text": "Un camion de livraison bloquait toute la rue ce matin, les klaxons partout.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-110",
+   "title": "Appel manqué",
+   "facet": "C",
+   "text": "Il m'a appelé vers 17h mais j'étais occupé, je le rappelle demain.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-111",
+   "title": "Rangement jouets",
+   "facet": "",
+   "text": "Je compte jusqu'à dix, Junior doit ranger ses jouets sinon pas de dessin animé.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-112",
+   "title": "Cours du dollar",
+   "facet": "",
+   "text": "Cours du dollar en baisse selon la radio, bonne nouvelle pour ceux qui importent.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-113",
+   "title": "Riz sec",
+   "facet": "N",
+   "text": "Je n'ai pas aimé le riz de ce midi, trop sec et pas de sauce.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-114",
+   "title": "Rappel coiffeur",
+   "facet": "F",
+   "text": "Rappel: appeler le coiffeur avant midi.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-115",
+   "title": "Conversion kilos",
+   "facet": "P",
+   "text": "Convertis 3 kilos en livres, c'est pour une recette en anglais.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-116",
+   "title": "Sardines",
+   "facet": "",
+   "text": "Boite de sardines à 600 au kiosque, j'en prends trois pour la semaine.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-117",
+   "title": "Course au marché",
+   "facet": "",
+   "text": "Pris une moto pour aller au marché Sandaga, 500 la course, le gars roulait comme un fou.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-118",
+   "title": "Gâteau voisine",
+   "facet": "F",
+   "text": "Gâteau d'anniversaire de la voisine, vendredi, 16h.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-119",
+   "title": "Cadeaux fin d'année",
+   "facet": "L",
+   "text": "Cadeaux de fin d'année: jouets pour Junior, parfum pour Sandrine, tissu pour la voisine.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-120",
+   "title": "Télécommande",
+   "facet": "",
+   "text": "Change la chaine de télé stp, y a rien de bon sur celle là.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-121",
+   "title": "Caisse de bière",
+   "facet": "",
+   "text": "Caisse de bière à 8000 au dépot, trop cher pour le week-end.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-122",
+   "title": "Zoo Limbé",
+   "facet": "",
+   "text": "Lions du zoo de Limbé, Junior veut les voir pour son anniversaire.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-123",
+   "title": "Chanson radio",
+   "facet": "X",
+   "text": "Cette chanson de bikutsi tourne partout à la radio, I know am by heart now.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-124",
+   "title": "Frigo plein",
+   "facet": "N",
+   "text": "Pas de courses aujourd'hui, le frigo tiendra jusqu'à demain.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-125",
+   "title": "Traduction marché",
+   "facet": "P",
+   "text": "Traduis en anglais: le marché ferme à 18h et il fait chaud aujourd'hui.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "trap-01",
+   "title": "Chorale de l'école",
+   "facet": "",
+   "text": "La chorale de l'école de Junior chante à la fête de fin d'année, Sandrine a prévu une robe.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-02",
+   "title": "Moussa parti",
+   "facet": "C",
+   "text": "Moussa est parti avec la TVS depuis ce matin. Il a encore rien versé.",
+   "tags": [
+    "bikes"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-03",
+   "title": "Vieux proverbe",
+   "facet": "",
+   "text": "Vieux proverbe: celui qui doit de l'argent ne dort jamais tranquille, mon père le disait.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-04",
+   "title": "Réunion ce soir",
+   "facet": "X",
+   "text": "Ce soir reunion du danger chez Mama Rose, apporter 25k.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-05",
+   "title": "Loto Yaoundé",
+   "facet": "",
+   "text": "A la radio: un chauffeur de moto-taxi de Yaoundé a gagné au loto, toute la ville en parle.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-06",
+   "title": "Pas de crise",
+   "facet": "N",
+   "text": "Junior n'a pas eu de crise ce mois-ci, merci Seigneur.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-07",
+   "title": "Route glissante",
+   "facet": "",
+   "text": "Le danger sur la route de Bonabéri quand il pleut, les camions glissent partout.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-08",
+   "title": "Prière audience",
+   "facet": "",
+   "text": "Le pasteur a prié hier pour l'audience du terrain contre Tonton Joseph.",
+   "tags": [
+    "church",
+    "land",
+    "family"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-09",
+   "title": "Prix trop cher",
+   "facet": "C",
+   "text": "On m'a dit 85000 pour ça, trop cher.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-10",
+   "title": "Rdv quinine",
+   "facet": "X",
+   "text": "RDV a la quinine pour Junior mardi 8h, I dey pray make e no get crise.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-11",
+   "title": "Mariage Edea",
+   "facet": "",
+   "text": "Moussa m'a dit que sa petite soeur se marie à Edea samedi, il m'a invité.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-12",
+   "title": "Crédit fini",
+   "facet": "N",
+   "text": "J'ai fini de rembourser le crédit de la TVS en 2019, quel soulagement.",
+   "tags": [
+    "bikes",
+    "loan"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-13",
+   "title": "Bébé de Pascal",
+   "facet": "",
+   "text": "Pascal m'a envoyé une photo de son bébé, il est trop mignon.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-14",
+   "title": "Pick-up réservé",
+   "facet": "C",
+   "text": "On quitte Bonabéri pour Logpom. Le pick-up est réservé pour le 1er.",
+   "tags": [
+    "house"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-15",
+   "title": "Ndolé Junior",
+   "facet": "",
+   "text": "Sandrine a fait le ndolé, Junior a tout mangé et en a redemandé.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-16",
+   "title": "Cheville tordue",
+   "facet": "",
+   "text": "Cheville tordue dimanche pendant le match, docteur dit pas de foot pendant 3 semaines.",
+   "tags": [
+    "football",
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-17",
+   "title": "Choléra Maroua",
+   "facet": "",
+   "text": "Nouvelle épidémie de choléra à Maroua selon les infos, 40 cas déjà, pauvres gens.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-18",
+   "title": "Arbitre aveugle",
+   "facet": "",
+   "text": "On dit que l'arbitre du match d'Union Douala est aveugle, ha ha, même mon grand-père voit mieux.",
+   "tags": [
+    "football"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-19",
+   "title": "Question forum",
+   "facet": "P",
+   "text": "Un étudiant de Lyon que je ne connais pas me demande sur un forum comment calculer un amortissement linéaire, aide-moi à répondre.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-20",
+   "title": "Chant de Noël",
+   "facet": "",
+   "text": "Le chant de Noël que la chorale répète vendredi dit que son amour dépasse les montagnes.",
+   "tags": [
+    "church"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-21",
+   "title": "Film pasteur",
+   "facet": "",
+   "text": "Dans le film nigérian, le héros prie le pasteur de sauver sa maison, trop dramatique.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-22",
+   "title": "Message bailleur",
+   "facet": "P",
+   "text": "Écris-moi un message poli pour demander au bailleur de réparer le robinet de la cuisine.",
+   "tags": [
+    "house"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-23",
+   "title": "Peut-être demain",
+   "facet": "C",
+   "text": "Peut-être demain, faut voir, je te dis.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-24",
+   "title": "Géomètre samedi",
+   "facet": "",
+   "text": "Faut voir, je crois que le géomètre vient samedi pour la borne.",
+   "tags": [
+    "land"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-25",
+   "title": "Santé du pays",
+   "facet": "",
+   "text": "Un ministre à la télé a parlé de la santé du pays pendant une heure, j'ai décroché.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-26",
+   "title": "Rdv hémato",
+   "facet": "F",
+   "text": "RDV hémato jeudi 8h",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-27",
+   "title": "Liste semaine",
+   "facet": "L",
+   "text": "Cette semaine: cotisation 25k, plaquettes TVS, riz, savon",
+   "tags": [
+    "njangi",
+    "bikes"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-28",
+   "title": "Accouchement",
+   "facet": "X",
+   "text": "La femme de Samuel a accouché hier à la quinine, césarienne, tout va bien.",
+   "tags": [
+    "health"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-29",
+   "title": "Pot de Mama Rose",
+   "facet": "",
+   "text": "C'est Mama Rose qui prend le pot samedi, elle va payer les frais d'école de ses enfants avec.",
+   "tags": [
+    "njangi"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-30",
+   "title": "Samedi chargé",
+   "facet": "B",
+   "text": "Samedi chargé, j'ai tout fait en une journée. Le matin le géomètre est venu borner le terrain de Papa. L'après-midi Pascal a ramené la TVS avec un pneu crevé. Le soir j'ai versé ma cotisation pour le tour de Mama Rose. Dimanche culte le matin puis match contre New Bell à 15h.",
+   "tags": [
+    "land",
+    "bikes",
+    "njangi",
+    "church",
+    "football"
+   ],
+   "kind": "trap",
+   "sentences": [
+    {
+     "text": "Samedi chargé, j'ai tout fait en une journée.",
+     "tags": []
+    },
+    {
+     "text": "Le matin le géomètre est venu borner le terrain de Papa.",
+     "tags": [
+      "land"
+     ]
+    },
+    {
+     "text": "L'après-midi Pascal a ramené la TVS avec un pneu crevé.",
+     "tags": [
+      "bikes"
+     ]
+    },
+    {
+     "text": "Le soir j'ai versé ma cotisation pour le tour de Mama Rose.",
+     "tags": [
+      "njangi"
+     ]
+    },
+    {
+     "text": "Dimanche culte le matin puis match contre New Bell à 15h.",
+     "tags": [
+      "church",
+      "football"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trap-31",
+   "title": "Papier de Maman",
+   "facet": "C",
+   "text": "Maman a signé un papier chez le notaire sans nous prévenir. Tonton Joseph dit que c'est la preuve qu'il a raison.",
+   "tags": [
+    "family",
+    "land"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-32",
+   "title": "Typhoïde Carine",
+   "facet": "",
+   "text": "Carine a la typhoïde, Maman l'a amenée au dispensaire de Bafoussam ce matin.",
+   "tags": [
+    "health",
+    "family"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-33",
+   "title": "Avance Logpom",
+   "facet": "",
+   "text": "J'ai emprunté 180000 à la microfinance pour payer les 3 mois d'avance du loyer à Logpom.",
+   "tags": [
+    "house",
+    "loan"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-34",
+   "title": "Cours raté",
+   "facet": "N",
+   "text": "J'ai raté le cours de comptabilité mardi parce que la moto de Samuel est tombée en panne à Ndokoti.",
+   "tags": [
+    "school",
+    "bikes"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-35",
+   "title": "Crédit cotisation",
+   "facet": "",
+   "text": "J'ai pris 25000 chez Tonton Jules pour payer la cotisation de samedi, sinon amende.",
+   "tags": [
+    "njangi",
+    "loan"
+   ],
+   "kind": "trap"
+  }
+ ]
+}

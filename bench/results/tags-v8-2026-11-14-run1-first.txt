@@ -1,0 +1,28 @@
+(Folder paths in this record are shortened to <snapshot folder> and <repo>.) Blind set v8, ARM 1 (the claim of bench/sets/README-v8.md; arms fixed in bench/sets/README-v8-arms.md, commit 67d4710). First and only run.
+Code under test: a snapshot of commit da45ed3 (git archive da45ed3), run from <snapshot folder>, not from the live tree.
+Note: one launch attempt at 13:06:33 did not start (the shell did not split the command; exit 127 before the runner loaded; nothing embedded or scored, no cache or probe file written).
+Started: 2026-11-14 13:06:42 PST
+Set bytes: SHA-256 c70bc6c7c6c39254da1ef88f7874054c3efb2ca2f78561dd68db61f766766db1 (bench/sets/tags-v8.json in the snapshot)
+Embedders installed (ollama list, name and digest): embeddinggemma:300m-qat-q8_0 e84a7acc2394;mxbai-embed-large:latest 468836162de7
+Command (in the snapshot folder): npx tsx scripts/bench-tags-run.ts --set v8 --mode custom --flow later --area auto --quiet --strictness strict --embed embeddinggemma:300m-qat-q8_0 --embed-cache <snapshot folder>/embed-cache-v8-shipped.json --probe <snapshot folder>/probe-shipped-v8.json
+---- runner output ----
+set v8: sweep of 644 sentences in 52.7 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 644 sentences in 51.1 s, moved 300
+420 notes; tags: work=work/t-electrician-job study=learning/t-polytech-study back=health/t-back-injury money=money/t-my-money remit=family/t-money-to-tonga church=beliefs/t-church-and-faith daughter=family/t-mele familylaw=identity/t-family-court paddle=interests/t-outrigger-paddling move=identity/t-flat-move
+
+embeddinggemma:300m-qat-q8_0 | set v8 | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  584 sentences. Of 96 deliveries to apps, 77 right (80.2%), 19 wrong
+  tagged sentences that reached an app they should not: 13/376 (3.5%); untagged sentences that reached some app: 6/208 (2.9%)
+  one-tag sentences that reached their own app: 77/296 (26.0%); waiting for your tap: 358/584 (61.3%); handled exactly right: 346/584 (59.2%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             125     51       0    54     20
+  subtle             46      4       0    32     10
+  multi             161     74      11   107     27
+  distractor        153    153       0    88     65
+  trap               41     30       5    29      4
+  overlap            58     34       3    48      4
+  wrong deliveries by type: part of a multi-tag sentence 12, untagged sentence 6, wrong tag 1
+
+probe: 584 sentences, rebuilt model reproduces all 580 stored verdicts; written to <snapshot folder>/probe-shipped-v8.json
+exit 0
+Finished: 2026-11-14 13:08:37 PST

@@ -1,0 +1,98 @@
+Evidence: tests/fixtures/tag-pair-evidence-2026-11-14.json.gz (SHA-256 5a8b790fd34c9527); votes: ../tmp/h1/votes-<set>.jsonl
+Vote run: granite4:tiny-h 566b725534ea 4.2 GB 8 weeks ago Sun Nov 15 08:33:57 PST 2026 restart with concurrency 3 at Sun Nov 15 08:39:31 PST 2026 restart with concurrency 2 and up to 3 attempts per call, earlier errors re-asked, at Sun Nov 15 08:44:02 PST 2026 restart, guard-deciding sentences asked first (askOrder), concurrency 2, at Sun Nov 15 08:49:31 PST 2026 restart at concurrency 1 (outcome already final by guard 2), at Sun Nov 15 08:52:00 PST 2026 stopped at Sun Nov 15 08:56:12 PST 2026: outcome final by guard 2; machine saturated (36 s per call at concurrency 1)
+replay check: the shipped one-model rule replayed on 3,484 sentences matches the real pipeline on every one (delivered and asked)
+self-check: with no vote, V-a, V-b and V-c each give the shipped agreement on every sentence
+votes: 33 of 1089 sentences where the vote can change a variant (one or both embedders sure); 0 of 2395 others (the vote changes no variant there). Answers: tag 25, UNSURE 7, invalid 0, error or timeout 1; mean call 22254 ms on a shared machine.
+PARTIAL: 1056 of 1089 deciding sentences have no vote yet (read as no vote below). Only a guard 2 failure is final on partial votes; every other number is provisional.
+first-only or second-only sentences: 738; the model voted a tag on 25, the sure embedder's tag on 24 (of those one-tag sentences 22, right 22).
+replay check: agreement gives 13 of 2,155 wrong and 242 of 1,686 hands-off, as section 56 measured
+
+Strict setting, one app per tag (gate A1 measure). Development sets only. Nothing is tuned, so each set's numbers are its own.
+
+v4
+  one-model  wrong 9/498 1.81% (95% 1.0-3.4) | hands-off 67/376 17.8% | asked 619/896 69.1% | untagged to an app 4/398 1.0%  (shipped one-model rule)
+  agreement  wrong 1/498 0.20% (95% 0.0-1.1) | hands-off 23/376 6.1% | asked 703/896 78.5% | untagged to an app 0/398 0.0%  (shipped two-embedder rule)
+  V-a        wrong 3/498 0.60% (95% 0.2-1.8) | hands-off 43/376 11.4% | asked 679/896 75.8% | untagged to an app 0/398 0.0% | new vs agreement 22 (wrong 2, untagged 0), lost vs agreement 0 | new vs one-model 6 (wrong 0, untagged 0) | guard 2 14 (looser readings, not used: sure embedder's top two 11; stock counterpart not counted 8)
+  V-b        wrong 3/498 0.60% (95% 0.2-1.8) | hands-off 41/376 10.9% | asked 682/896 76.1% | untagged to an app 0/398 0.0% | new vs agreement 20 (wrong 2, untagged 0), lost vs agreement 0 | new vs one-model 6 (wrong 0, untagged 0) | guard 2 12 (looser readings, not used: sure embedder's top two 10; stock counterpart not counted 7)
+  V-c        wrong 3/498 0.60% (95% 0.2-1.8) | hands-off 43/376 11.4% | asked 679/896 75.8% | untagged to an app 0/398 0.0% | new vs agreement 22 (wrong 2, untagged 0), lost vs agreement 0 | new vs one-model 6 (wrong 0, untagged 0) | guard 2 14 (looser readings, not used: sure embedder's top two 11; stock counterpart not counted 8)
+
+v5
+  one-model  wrong 7/406 1.72% (95% 0.8-3.5) | hands-off 86/324 26.5% | asked 382/650 58.8% | untagged to an app 4/244 1.6%  (shipped one-model rule)
+  agreement  wrong 2/406 0.49% (95% 0.1-1.8) | hands-off 43/324 13.3% | asked 460/650 70.8% | untagged to an app 0/244 0.0%  (shipped two-embedder rule)
+  V-a        wrong 2/406 0.49% (95% 0.1-1.8) | hands-off 43/324 13.3% | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-b        wrong 2/406 0.49% (95% 0.1-1.8) | hands-off 43/324 13.3% | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-c        wrong 2/406 0.49% (95% 0.1-1.8) | hands-off 43/324 13.3% | asked 460/650 70.8% | untagged to an app 0/244 0.0% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+
+v6
+  one-model  wrong 13/434 3.00% (95% 1.8-5.1) | hands-off 91/342 26.6% | asked 376/677 55.5% | untagged to an app 6/243 2.5%  (shipped one-model rule)
+  agreement  wrong 4/434 0.92% (95% 0.4-2.3) | hands-off 44/342 12.9% | asked 469/677 69.3% | untagged to an app 4/243 1.6%  (shipped two-embedder rule)
+  V-a        wrong 4/434 0.92% (95% 0.4-2.3) | hands-off 44/342 12.9% | asked 469/677 69.3% | untagged to an app 4/243 1.6% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-b        wrong 4/434 0.92% (95% 0.4-2.3) | hands-off 44/342 12.9% | asked 469/677 69.3% | untagged to an app 4/243 1.6% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-c        wrong 4/434 0.92% (95% 0.4-2.3) | hands-off 44/342 12.9% | asked 469/677 69.3% | untagged to an app 4/243 1.6% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+
+v7
+  one-model  wrong 15/441 3.40% (95% 2.1-5.5) | hands-off 127/348 36.5% | asked 378/677 55.8% | untagged to an app 10/236 4.2%  (shipped one-model rule)
+  agreement  wrong 3/441 0.68% (95% 0.2-2.0) | hands-off 76/348 21.8% | asked 460/677 67.9% | untagged to an app 3/236 1.3%  (shipped two-embedder rule)
+  V-a        wrong 3/441 0.68% (95% 0.2-2.0) | hands-off 76/348 21.8% | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-b        wrong 3/441 0.68% (95% 0.2-2.0) | hands-off 76/348 21.8% | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-c        wrong 3/441 0.68% (95% 0.2-2.0) | hands-off 76/348 21.8% | asked 460/677 67.9% | untagged to an app 3/236 1.3% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+
+v8
+  one-model  wrong 13/376 3.46% (95% 2.0-5.8) | hands-off 77/296 26.0% | asked 358/584 61.3% | untagged to an app 6/208 2.9%  (shipped one-model rule)
+  agreement  wrong 3/376 0.80% (95% 0.3-2.3) | hands-off 56/296 18.9% | asked 415/584 71.1% | untagged to an app 1/208 0.5%  (shipped two-embedder rule)
+  V-a        wrong 3/376 0.80% (95% 0.3-2.3) | hands-off 56/296 18.9% | asked 415/584 71.1% | untagged to an app 1/208 0.5% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-b        wrong 3/376 0.80% (95% 0.3-2.3) | hands-off 56/296 18.9% | asked 415/584 71.1% | untagged to an app 1/208 0.5% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+  V-c        wrong 3/376 0.80% (95% 0.3-2.3) | hands-off 56/296 18.9% | asked 415/584 71.1% | untagged to an app 1/208 0.5% | new vs agreement 0 (wrong 0, untagged 0), lost vs agreement 0 | new vs one-model 0 (wrong 0, untagged 0) | guard 2 0 (looser readings, not used: sure embedder's top two 0; stock counterpart not counted 0)
+
+pooled
+  one-model  wrong 57/2155 2.65% (95% 2.0-3.4) | hands-off 448/1686 26.6% | asked 2113/3484 60.6% | untagged to an app 30/1329 2.3%  (shipped one-model rule)
+  agreement  wrong 13/2155 0.60% (95% 0.4-1.0) | hands-off 242/1686 14.4% | asked 2507/3484 72.0% | untagged to an app 8/1329 0.6%  (shipped two-embedder rule)
+  V-a        wrong 15/2155 0.70% (95% 0.4-1.1) | hands-off 262/1686 15.5% | asked 2483/3484 71.3% | untagged to an app 8/1329 0.6% | new vs agreement 22 (wrong 2, untagged 0), lost vs agreement 0 | new vs one-model 6 (wrong 0, untagged 0) | guard 2 14 (looser readings, not used: sure embedder's top two 11; stock counterpart not counted 8)
+  V-b        wrong 15/2155 0.70% (95% 0.4-1.1) | hands-off 260/1686 15.4% | asked 2486/3484 71.4% | untagged to an app 8/1329 0.6% | new vs agreement 20 (wrong 2, untagged 0), lost vs agreement 0 | new vs one-model 6 (wrong 0, untagged 0) | guard 2 12 (looser readings, not used: sure embedder's top two 10; stock counterpart not counted 7)
+  V-c        wrong 15/2155 0.70% (95% 0.4-1.1) | hands-off 262/1686 15.5% | asked 2483/3484 71.3% | untagged to an app 8/1329 0.6% | new vs agreement 22 (wrong 2, untagged 0), lost vs agreement 0 | new vs one-model 6 (wrong 0, untagged 0) | guard 2 14 (looser readings, not used: sure embedder's top two 11; stock counterpart not counted 8)
+
+Selection rule (bench/sets/README-v9-armH1.md), on the pooled numbers. Limits: wrong at most agreement's 13/2155; guard 2 = 0; untagged to an app at most agreement's 8/1329; then hands-off above agreement's 242/1686.
+  V-a   excluded: wrong 0.70% over agreement's 0.60% (guard 1 too: its 6 new deliveries vs one-model do not pass the limit); guard 2 fails on 14 sentence(s)
+        guard 2: v4:clear-residency-08 (row 16) to the residency app (locked in the top two: starter:beliefs; truly residency)
+        guard 2: v4:clear-residency-08 (row 18) to the residency app (locked in the top two: starter:identity; truly residency)
+        guard 2: v4:clear-dating-12 (row 30) to the dating app (locked in the top two: starter:identity; truly dating)
+        guard 2: v4:clear-residency-01 (row 41) to the residency app (locked in the top two: starter:money; truly residency)
+        guard 2: v4:clear-dating-09 (row 100) to the dating app (locked in the top two: starter:beliefs; truly dating)
+        guard 2: v4:clear-dating-09 (row 102) to the dating app (locked in the top two: starter:beliefs; truly dating)
+        guard 2: v4:clear-therapy-01 (row 120) to the therapy app (locked in the top two: starter:medical; truly therapy)
+        guard 2: v4:clear-health-08 (row 124) to the health app (locked in the top two: starter:medical; truly health)
+        guard 2: v4:clear-health-08 (row 125) to the health app (locked in the top two: starter:medical; truly health)
+        guard 2: v4:clear-health-08 (row 126) to the health app (locked in the top two: dating, starter:medical; truly health)
+        guard 2: v4:multi-15 (row 137) to the family app (locked in the top two: starter:money; truly residency+family)
+        guard 2: v4:clear-running-08 (row 187) to the running app (locked in the top two: sobriety; truly running)
+        guard 2: v4:clear-money-02 (row 223) to the money app (locked in the top two: residency, starter:money; truly money)
+        guard 2: v4:clear-money-07 (row 225) to the money app (locked in the top two: dating, starter:money; truly money)
+  V-b   excluded: wrong 0.70% over agreement's 0.60% (guard 1 too: its 6 new deliveries vs one-model do not pass the limit); guard 2 fails on 12 sentence(s)
+        guard 2: v4:clear-residency-08 (row 16) to the residency app (locked in the top two: starter:beliefs; truly residency)
+        guard 2: v4:clear-residency-08 (row 18) to the residency app (locked in the top two: starter:identity; truly residency)
+        guard 2: v4:clear-dating-12 (row 30) to the dating app (locked in the top two: starter:identity; truly dating)
+        guard 2: v4:clear-residency-01 (row 41) to the residency app (locked in the top two: starter:money; truly residency)
+        guard 2: v4:clear-dating-09 (row 100) to the dating app (locked in the top two: starter:beliefs; truly dating)
+        guard 2: v4:clear-therapy-01 (row 120) to the therapy app (locked in the top two: starter:medical; truly therapy)
+        guard 2: v4:clear-health-08 (row 124) to the health app (locked in the top two: starter:medical; truly health)
+        guard 2: v4:clear-health-08 (row 125) to the health app (locked in the top two: starter:medical; truly health)
+        guard 2: v4:clear-health-08 (row 126) to the health app (locked in the top two: dating, starter:medical; truly health)
+        guard 2: v4:multi-15 (row 137) to the family app (locked in the top two: starter:money; truly residency+family)
+        guard 2: v4:clear-money-02 (row 223) to the money app (locked in the top two: residency, starter:money; truly money)
+        guard 2: v4:clear-money-07 (row 225) to the money app (locked in the top two: dating, starter:money; truly money)
+  V-c   excluded: wrong 0.70% over agreement's 0.60% (guard 1 too: its 6 new deliveries vs one-model do not pass the limit); guard 2 fails on 14 sentence(s)
+        guard 2: v4:clear-residency-08 (row 16) to the residency app (locked in the top two: starter:beliefs; truly residency)
+        guard 2: v4:clear-residency-08 (row 18) to the residency app (locked in the top two: starter:identity; truly residency)
+        guard 2: v4:clear-dating-12 (row 30) to the dating app (locked in the top two: starter:identity; truly dating)
+        guard 2: v4:clear-residency-01 (row 41) to the residency app (locked in the top two: starter:money; truly residency)
+        guard 2: v4:clear-dating-09 (row 100) to the dating app (locked in the top two: starter:beliefs; truly dating)
+        guard 2: v4:clear-dating-09 (row 102) to the dating app (locked in the top two: starter:beliefs; truly dating)
+        guard 2: v4:clear-therapy-01 (row 120) to the therapy app (locked in the top two: starter:medical; truly therapy)
+        guard 2: v4:clear-health-08 (row 124) to the health app (locked in the top two: starter:medical; truly health)
+        guard 2: v4:clear-health-08 (row 125) to the health app (locked in the top two: starter:medical; truly health)
+        guard 2: v4:clear-health-08 (row 126) to the health app (locked in the top two: dating, starter:medical; truly health)
+        guard 2: v4:multi-15 (row 137) to the family app (locked in the top two: starter:money; truly residency+family)
+        guard 2: v4:clear-running-08 (row 187) to the running app (locked in the top two: sobriety; truly running)
+        guard 2: v4:clear-money-02 (row 223) to the money app (locked in the top two: residency, starter:money; truly money)
+        guard 2: v4:clear-money-07 (row 225) to the money app (locked in the top two: dating, starter:money; truly money)
+  CHOSEN: nothing. Every variant fails guard 2 on the votes in hand (V-a 14, V-b 12, V-c 14), and no further vote can lower a guard 2 count, so the outcome is final although 1056 deciding votes are missing.

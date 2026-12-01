@@ -1,0 +1,57 @@
+set v3: sweep of 649 sentences in 10.1 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 649 sentences in 4.0 s, moved 267
+400 notes; tags: health=health/t-health mom=family/t-caring-for-mom money=money/t-my-money clients=work/t-freelance-clients family=family/t-family school=family/t-kids-school faith=beliefs/t-faith home=family/t-house-home
+
+embeddinggemma:300m-qat-q8_0 | set v3 | mode custom | flow later | area auto | relaxed (hold below margin 0)
+  608 sentences. Of 108 deliveries to apps, 78 right (72.2%), 30 wrong
+  tagged sentences that reached an app they should not: 24/350 (6.9%); untagged sentences that reached some app: 6/258 (2.3%)
+  one-tag sentences that reached their own app: 78/283 (27.6%); waiting for your tap: 7/608 (1.2%); handled exactly right: 377/608 (62.0%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             177     63       3     6    105
+  subtle             49      7       0     0     43
+  multi              65     35      15     0     44
+  distractor        197    193       4     1    192
+  trap               61     54       2     0     59
+  overlap            59     25       6     0     50
+  wrong deliveries by type: part of a multi-tag sentence 20, wrong tag 4, untagged sentence 6
+
+embeddinggemma:300m-qat-q8_0 | set v3 | mode custom | flow later | area auto | balanced (hold below margin 0.02)
+  608 sentences. Of 94 deliveries to apps, 73 right (77.7%), 21 wrong
+  tagged sentences that reached an app they should not: 16/350 (4.6%); untagged sentences that reached some app: 5/258 (1.9%)
+  one-tag sentences that reached their own app: 73/283 (25.8%); waiting for your tap: 90/608 (14.8%); handled exactly right: 377/608 (62.0%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             177     59       0    21     97
+  subtle             49      7       0     0     43
+  multi              65     37      12    11     37
+  distractor        197    194       3    40    154
+  trap               61     54       2     8     51
+  overlap            59     26       4    10     42
+  wrong deliveries by type: part of a multi-tag sentence 16, untagged sentence 5
+
+embeddinggemma:300m-qat-q8_0 | set v3 | mode custom | flow later | area auto | strict (hold below margin 0.05)
+  608 sentences. Of 73 deliveries to apps, 59 right (80.8%), 14 wrong
+  tagged sentences that reached an app they should not: 10/350 (2.9%); untagged sentences that reached some app: 4/258 (1.6%)
+  one-tag sentences that reached their own app: 59/283 (20.8%); waiting for your tap: 186/608 (30.6%); handled exactly right: 370/608 (60.9%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             177     49       0    42     86
+  subtle             49      5       0     7     38
+  multi              65     42       7    21     32
+  distractor        197    195       2    79    116
+  trap               61     54       2    22     37
+  overlap            59     25       3    15     40
+  wrong deliveries by type: part of a multi-tag sentence 10, untagged sentence 4
+
+after 93 taps (every other waiting sentence), re-sorted in 6.5 s
+
+strict, scored only on the sentences you did not tap
+  515 sentences. Of 88 deliveries to apps, 66 right (75.0%), 22 wrong
+  tagged sentences that reached an app they should not: 14/309 (4.5%); untagged sentences that reached some app: 8/206 (3.9%)
+  one-tag sentences that reached their own app: 66/251 (26.3%); waiting for your tap: 96/515 (18.6%); handled exactly right: 311/515 (60.4%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             156     52       1    25     78
+  subtle             45      6       1     2     36
+  multi              55     34      10    11     29
+  distractor        156    151       5    39    112
+  trap               51     43       3    11     37
+  overlap            52     25       2     8     39
+  wrong deliveries by type: part of a multi-tag sentence 10, wrong tag 4, untagged sentence 8

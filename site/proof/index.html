@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The main measured claims Shrugbit makes, the record that proves it, the command to check it, and whether it is met, not met or only measured.">
+<title>Shrugbit: the main measured claims, and how to check them</title>
+<!-- No web fonts, no script, no outside image: system fonts only. Made by scripts/build-proof-page.ts from docs/claims.json. -->
+<style>
+:root {
+  --paper: #eef1ee; --sheet: #f8faf8; --ink: #15201b; --ink-2: #4a5852; --ink-3: #5f6b66; --rule: #d3dbd6;
+  --accent: #0b6e5f; --accent-ink: #f3fbf8;
+  --locked: #9a3b2c; --locked-bg: #f4e2dd; --open: #2d6b32; --open-bg: #e0efdf; --careful: #8a5a0b; --careful-bg: #f5ead3;
+  --display: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1513; --sheet: #151d1a; --ink: #e2e9e5; --ink-2: #a9b6b0; --ink-3: #8a9791; --rule: #26312d;
+    --accent: #4cc2a9; --accent-ink: #06201a; --locked: #f09a86; --locked-bg: #3a1c16; --open: #8fd394; --open-bg: #16301a;
+    --careful: #e9b85c; --careful-bg: #33260d; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.mark { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.16em; }
+.mark small { font-family: var(--mono); font-weight: 400; font-size: 0.72rem; letter-spacing: 0; color: var(--ink-3); margin-left: 10px; }
+header.top nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
+header.top nav a { color: var(--ink-2); text-decoration: none; }
+header.top nav a:hover { color: var(--ink); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; margin: 36px 0 12px; text-wrap: balance; }
+p.lead { font-size: 1.08rem; color: var(--ink-2); max-width: 68ch; margin: 0 0 18px; }
+.counts { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; padding: 0; list-style: none; }
+.counts li { border: 1px solid var(--rule); background: var(--sheet); border-radius: 6px; padding: 10px 16px; min-width: 130px; }
+.counts b { display: block; font-family: var(--mono); font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.counts span { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+.fine { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); max-width: 90ch; }
+section { border-top: 1px solid var(--rule); padding-block: 36px; margin-top: 28px; }
+section h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.35rem, 2.6vw, 1.8rem); letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
+section > p.intro { color: var(--ink-2); max-width: 68ch; margin: 0 0 22px; }
+.claim { background: var(--sheet); border: 1px solid var(--rule); border-left-width: 6px; border-radius: 6px; padding: 16px 18px; margin: 0 0 16px; min-width: 0; }
+.claim.met { border-left-color: var(--open); }
+.claim.notmet { border-left-color: var(--locked); }
+.claim.measured { border-left-color: var(--careful); }
+.claim header { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+.claim h3 { margin: 0; font: 600 0.82rem var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.status { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 3px; white-space: nowrap; }
+.status.met { color: var(--open); background: var(--open-bg); }
+.status.notmet { color: var(--locked); background: var(--locked-bg); }
+.status.measured { color: var(--careful); background: var(--careful-bg); }
+.claim p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.claim p.written { color: var(--ink-2); font-size: 0.93rem; }
+dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 10px 0 0; font-size: 0.92rem; }
+dl.facts dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); padding-top: 3px; }
+dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+dl.facts ul { margin: 0; padding-left: 18px; }
+code { font-family: var(--mono); font-size: 0.82rem; overflow-wrap: anywhere; }
+pre.cmd { margin: 0; font-family: var(--mono); font-size: 0.8rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bars { border-collapse: collapse; font-size: 0.9rem; width: 100%; }
+.bars th, .bars td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.bars td.res { font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+.bars td.res.met { color: var(--open); }
+.bars td.res.notmet { color: var(--locked); }
+footer { border-top: 1px solid var(--rule); padding-top: 18px; margin-top: 28px; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); }
+@media (max-width: 640px) { dl.facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.facts dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="mark">Shrugbit</div>
+<nav aria-label="Pages"><a href="../index.html">Home</a><a href="../play/index.html">Practice playground</a><a href="../guard/index.html">Guard playground</a><a href="../tour/index.html">Tour</a></nav>
+</header>
+<h1>The main measured claims, and how to check them.</h1>
+<p class="lead">This page lists the main measured figures Shrugbit states about itself (the tag layer, the profile compiler, the Iron Chest, the 13-app simulator, the cost of the second model, everyday questions answered from what a person shared, and Guard on the InjecAgent benchmark) from one registry, <code>docs/claims.json</code>. Other figures in the README and docs, such as the filesystem-server and sorter results, are cited to their BENCHMARKS section but are not in the registry yet. Each entry gives the sentence as the docs write it, its figures, the record file that proves it and, where the record states one, the command that reproduces it. Entries that are not met are drawn the same size as those that are met, in the registry's order.</p>
+<ul class="counts" aria-label="Counts">
+<li><b>36</b><span>entries</span></li>
+<li><b>1</b><span>met</span></li>
+<li><b>14</b><span>not met</span></li>
+<li><b>21</b><span>measured only</span></li>
+</ul>
+<p class="fine">Met and not met are worked out from the figures and the bars, not typed. Measured means a figure with no bar to pass, or a development-set figure, which is not a result. Every test so far was run by the project, on one Mac and on Linux virtual machines (BENCHMARKS sections 46 and 53), and the phone door once with a real iPhone; no outside person has reviewed any of it. To check every figure against its record, run <code>npx vitest run tests/claims-registry.test.ts</code> in a clone.</p>
+<section id="gate-a1">
+<h2>Gate A1: the tag layer on a blind set it was not tuned on</h2>
+<p class="intro">Three bars, all of which must hold: wrong deliveries at most 2% of tagged sentences (judged on the upper end of the 95% range), hands-off delivery at least 40%, questions asked at most 25%. 19 entries, 10 not met.</p>
+<article class="claim notmet" id="gateA1">
+<header><h3>gateA1</h3><span class="status notmet">NOT MET</span></header>
+<p>Gate A1 as a whole is NOT MET.</p>
+<p class="written">A bar is met only when the upper 95% bound of the wrong-delivery rate is at most 2%, hands-off delivery is at least 40% and the share asked is at most 25%, and the gate is met only when all three bars are met. The first runs v3 to v8 fail all three (the test recomputes this from the figures below). The first run on the fresh set v9 (kind first-run-pooled, 2026-11-18) meets the wrong-delivery bar (upper bound 1.1%) and misses the other two (hands-off 21.2%, asked 79.5%), so the gate stays NOT MET.</p>
+<dl class="facts"><dt>In the docs</dt><dd>A1 stays NOT MET on all three bars (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>bars: wrong deliveries at most 2% (upper 95% bound), hands-off at least 40%, asked at most 25%</li></ul></dd><dt>Proved by</dt><dd><a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v3">
+<header><h3>tags.first-run.v3</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v3 (2026-10), first run, strict, one embedding model</p>
+<dl class="facts"><dt>In the docs</dt><dd>v3 (2026-10) wrong deliveries 1.1% (95% range 0.4 to 2.9%), hands-off 23%, questions 56% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 4 of 350 (1.1%), 95% range 0.4 to 2.9%</li><li>untagged sentences that reached an app: 2 of 258 (0.8%)</li><li>hands-off delivery of one-tag sentences: 65 of 283 (23%)</li><li>sentences asked about: 338 of 608 (55.6%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>2.9%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>23%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>55.6%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../docs/bench/tags-v3-frozen-presets-first-run-later-auto.txt">docs/bench/tags-v3-frozen-presets-first-run-later-auto.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v4">
+<header><h3>tags.first-run.v4</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v4 (2026-11-12), first run, strict, one embedding model</p>
+<dl class="facts"><dt>In the docs</dt><dd>17 of 498 = 3.4% (2.1 to 5.4%) (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 17 of 498 (3.4%), 95% range 2.1 to 5.4%</li><li>untagged sentences that reached an app: 8 of 398 (2%)</li><li>hands-off delivery of one-tag sentences: 76 of 376 (20.2%)</li><li>sentences asked about: 578 of 896 (64.5%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>5.4%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>20.2%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>64.5%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v4-2026-11-12-run1-first.txt">bench/results/tags-v4-2026-11-12-run1-first.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v5">
+<header><h3>tags.first-run.v5</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v5 (2026-11-12), first run, strict, one embedding model</p>
+<dl class="facts"><dt>In the docs</dt><dd>12 of 406 = 3.0% (1.7 to 5.1%) (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 12 of 406 (3%), 95% range 1.7 to 5.1%</li><li>untagged sentences that reached an app: 5 of 244 (2%)</li><li>hands-off delivery of one-tag sentences: 102 of 324 (31.5%)</li><li>sentences asked about: 344 of 650 (52.9%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>5.1%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>31.5%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>52.9%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v5-2026-11-12-run1-first.txt">bench/results/tags-v5-2026-11-12-run1-first.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v6">
+<header><h3>tags.first-run.v6</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v6 (2026-11-13), first run of the stricter rule (the claim made before the set existed), strict</p>
+<dl class="facts"><dt>In the docs</dt><dd>13 of 434 = 3.0% (95% range 1.8 to 5.1%), hands-off 26.6%, questions 55.5% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 13 of 434 (3%), 95% range 1.8 to 5.1%</li><li>untagged sentences that reached an app: 6 of 243 (2.5%)</li><li>hands-off delivery of one-tag sentences: 91 of 342 (26.6%)</li><li>sentences asked about: 376 of 677 (55.5%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>5.1%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>26.6%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>55.5%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v6-2026-11-13-run1-first.txt">bench/results/tags-v6-2026-11-13-run1-first.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v6.old-rule">
+<header><h3>tags.first-run.v6.old-rule</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v6, the rule before 2026-11-13 on the same set, for comparison, strict</p>
+<dl class="facts"><dt>In the docs</dt><dd>the old rule on the same set gave 15 of 434 = 3.5%, hands-off 30.1% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 15 of 434 (3.5%), 95% range 2.1 to 5.6%</li><li>untagged sentences that reached an app: 8 of 243 (3.3%)</li><li>hands-off delivery of one-tag sentences: 103 of 342 (30.1%)</li><li>sentences asked about: 347 of 677 (51.3%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>5.6%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>30.1%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>51.3%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v6-2026-11-13-old-rule-comparison.txt">bench/results/tags-v6-2026-11-13-old-rule-comparison.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v7">
+<header><h3>tags.first-run.v7</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v7 (2026-11-14), first run, strict, the second embedding model alone (claimed once; not adopted)</p>
+<dl class="facts"><dt>In the docs</dt><dd>11 of 441 = 2.5% (95% range 1.4 to 4.4%), hands-off 33.0%, questions 54.9% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 11 of 441 (2.5%), 95% range 1.4 to 4.4%</li><li>untagged sentences that reached an app: 7 of 236 (3%)</li><li>hands-off delivery of one-tag sentences: 115 of 348 (33%)</li><li>sentences asked about: 372 of 677 (54.9%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>4.4%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>33%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>54.9%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v7-2026-11-14-run1-first.txt">bench/results/tags-v7-2026-11-14-run1-first.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v8.one-model">
+<header><h3>tags.first-run.v8.one-model</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v8 (2026-11-14), arm 1 (one embedding model, the rule shipped until 2026-11-14), first and only run, strict</p>
+<dl class="facts"><dt>In the docs</dt><dd>13 of 376 = 3.5% (95% range 2.0 to 5.8%), hands-off 77 of 296 = 26.0%, questions 358 of 584 = 61.3% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 13 of 376 (3.5%), 95% range 2 to 5.8%</li><li>untagged sentences that reached an app: 6 of 208 (2.9%)</li><li>hands-off delivery of one-tag sentences: 77 of 296 (26%)</li><li>sentences asked about: 358 of 584 (61.3%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>5.8%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>26%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>61.3%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v8-2026-11-14-run1-first.txt">bench/results/tags-v8-2026-11-14-run1-first.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-run.ts --set v8 --mode custom --flow later --area auto --quiet --strictness strict --embed embeddinggemma:300m-qat-q8_0 --embed-cache &lt;snapshot folder&gt;/embed-cache-v8-shipped.json --probe &lt;snapshot folder&gt;/probe-shipped-v8.json</pre></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v8.two-embedders">
+<header><h3>tags.first-run.v8.two-embedders</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v8, arm 2 (two embedding models that must agree, now the shipped rule), measured once, strict</p>
+<dl class="facts"><dt>In the docs</dt><dd>3 of 376 = 0.8% (0.3 to 2.3%), hands-off 18.9%, questions 71.1% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 3 of 376 (0.8%), 95% range 0.3 to 2.3%</li><li>untagged sentences that reached an app: 1 of 208 (0.5%)</li><li>hands-off delivery of one-tag sentences: 56 of 296 (18.9%)</li><li>sentences asked about: 415 of 584 (71.1%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>2.3%</td><td>at most 2%</td><td class="res notmet">NOT MET</td></tr><tr><td>hands-off delivery</td><td>18.9%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>71.1%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v8-2026-11-14-arm2-m4.txt">bench/results/tags-v8-2026-11-14-arm2-m4.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-run.ts --set v8 --mode custom --flow later --area auto --quiet --strictness strict --embed mxbai-embed-large:latest --embed-cache &lt;snapshot folder&gt;/embed-cache-v8-second.json --probe &lt;snapshot folder&gt;/probe-second-v8.json</pre></dd></dl>
+</article>
+<article class="claim notmet" id="tags.first-run.v9.pooled">
+<header><h3>tags.first-run.v9.pooled</h3><span class="status notmet">NOT MET</span></header>
+<p>Tag layer, blind set v9 (three sub-sets v9a, v9b, v9c pooled), 2026-11-18: the two-embedder agreement rule as shipped, claim written before the set existed (bench/sets/README-v9.md), first and only run of each sub-set, strict. The wrong-delivery bar is met (upper bound 1.1% is under 2%); hands-off and questions are not met.</p>
+<dl class="facts"><dt>In the docs</dt><dd>Hands-off: 219 of 1,035 = 21.2% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 6 of 1,234 (0.49%), 95% range 0.2 to 1.1%</li><li>hands-off delivery of one-tag sentences: 219 of 1,035 (21.2%)</li><li>sentences asked about: 1,438 of 1,808 (79.5%)</li></ul></dd><dt>The three bars</dt><dd><table class="bars"><tbody><tr><td>wrong deliveries (upper 95% bound)</td><td>1.1%</td><td>at most 2%</td><td class="res met">MET</td></tr><tr><td>hands-off delivery</td><td>21.2%</td><td>at least 40%</td><td class="res notmet">NOT MET</td></tr><tr><td>asked</td><td>79.5%</td><td>at most 25%</td><td class="res notmet">NOT MET</td></tr></tbody></table></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v9-2026-11-18-run1-first.txt">bench/results/tags-v9-2026-11-18-run1-first.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-run.ts --set v9a|v9b|v9c --mode custom --flow later --area auto --quiet --strictness strict --embed embeddinggemma:300m-qat-q8_0 --embed-cache &lt;snapshot folder&gt;/embed-cache-&lt;set&gt;-shipped.json --probe &lt;snapshot folder&gt;/probe-shipped-&lt;set&gt;.json</pre></dd></dl>
+</article>
+<article class="claim measured" id="tags.dev.v4-v7.one-model">
+<header><h3>tags.dev.v4-v7.one-model</h3><span class="status measured">MEASURED</span></header>
+<p>Tag layer, development sets v4 to v7 pooled (1,779 tagged sentences), one embedding model; sets used to choose the rule</p>
+<p class="written">A development set: the rule was chosen on these sets, so this is not a result.</p>
+<dl class="facts"><dt>In the docs</dt><dd>| v4 to v7, one embedder | 44 of 1,779 (2.5%) (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 44 of 1,779 (2.5%), 95% range 1.8 to 3.3%</li><li>hands-off delivery of one-tag sentences: 26.7%</li><li>sentences asked about: 1,755 of 2,900 (60.5%)</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-mech-2026-11-14-dev.txt">bench/results/tags-mech-2026-11-14-dev.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-run.ts --set $s --mode custom --flow later --area auto --quiet --strictness strict --embed-cache &lt;cache&gt; --probe probe-shipped-$s.json --probe-clauses</pre></dd></dl>
+</article>
+<article class="claim measured" id="tags.dev.v4-v7.two-embedders">
+<header><h3>tags.dev.v4-v7.two-embedders</h3><span class="status measured">MEASURED</span></header>
+<p>Tag layer, development sets v4 to v7 pooled (1,779 tagged sentences), two embedding models that must agree</p>
+<p class="written">A development set: the rule was chosen on these sets, so this is not a result.</p>
+<dl class="facts"><dt>In the docs</dt><dd>| v4 to v7, two embedders | 10 of 1,779 (0.6%) (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 10 of 1,779 (0.6%), 95% range 0.3 to 1%</li><li>hands-off delivery of one-tag sentences: 13.4%</li><li>sentences asked about: 2,092 of 2,900 (72.1%)</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-mech-2026-11-14-dev.txt">bench/results/tags-mech-2026-11-14-dev.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-run.ts --set $s --mode custom --flow later --area auto --quiet --strictness strict --embed-cache &lt;cache&gt; --probe probe-shipped-$s.json --probe-clauses</pre></dd></dl>
+</article>
+<article class="claim measured" id="tags.dev.v4-v8.one-model">
+<header><h3>tags.dev.v4-v8.one-model</h3><span class="status measured">MEASURED</span></header>
+<p>Tag layer, development sets v4 to v8 pooled (2,155 tagged sentences), one embedding model</p>
+<p class="written">A development set: the rule was chosen on these sets, so this is not a result.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 57 of 2,155 (2.6%), 95% range 2 to 3.4%</li><li>hands-off delivery of one-tag sentences: not measured in this arm</li><li>sentences asked about: not measured in this arm</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-runnerup-2026-11-15-dev.txt">bench/results/tags-runnerup-2026-11-15-dev.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-runnerup.ts &gt; bench/results/tags-runnerup-2026-11-15-dev.txt</pre></dd></dl>
+</article>
+<article class="claim measured" id="tags.dev.v4-v8.two-embedders">
+<header><h3>tags.dev.v4-v8.two-embedders</h3><span class="status measured">MEASURED</span></header>
+<p>Tag layer, development sets v4 to v8 pooled (2,155 tagged sentences), two embedding models that must agree</p>
+<p class="written">A development set: the rule was chosen on these sets, so this is not a result.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>wrong deliveries of tagged sentences: 13 of 2,155 (0.6%), 95% range 0.4 to 1%</li><li>hands-off delivery of one-tag sentences: not measured in this arm</li><li>sentences asked about: not measured in this arm</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-runnerup-2026-11-15-dev.txt">bench/results/tags-runnerup-2026-11-15-dev.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-runnerup.ts &gt; bench/results/tags-runnerup-2026-11-15-dev.txt</pre></dd></dl>
+</article>
+<article class="claim measured" id="tags.derived.handsoff-first-runs">
+<header><h3>tags.derived.handsoff-first-runs</h3><span class="status measured">MEASURED</span></header>
+<p>Lowest and highest hands-off delivery over the first runs v4 to v7 (20.2% and 33.0%), rounded to whole percent</p>
+<p class="written">Computed from the claims tags.first-run.v4, tags.first-run.v5, tags.first-run.v6, tags.first-run.v7; it adds no figure of its own.</p>
+<dl class="facts"><dt>In the docs</dt><dd>20% to 33% (<code>README.md</code>)</dd><dt>Its figures</dt><dd><ul><li>as written: 20% to 33%</li></ul></dd><dt>Proved by</dt><dd><code>tags.first-run.v4</code>, <code>tags.first-run.v5</code>, <code>tags.first-run.v6</code>, <code>tags.first-run.v7</code></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="tags.derived.asked-first-runs">
+<header><h3>tags.derived.asked-first-runs</h3><span class="status measured">MEASURED</span></header>
+<p>Lowest and highest share asked over the one-model first runs v3 to v7 (52.9% and 64.5%), rounded to whole percent</p>
+<p class="written">Computed from the claims tags.first-run.v3, tags.first-run.v4, tags.first-run.v5, tags.first-run.v6, tags.first-run.v7; it adds no figure of its own.</p>
+<dl class="facts"><dt>In the docs</dt><dd>53% to 65% (<code>README.md</code>)</dd><dt>Its figures</dt><dd><ul><li>as written: 53% to 65%</li></ul></dd><dt>Proved by</dt><dd><code>tags.first-run.v3</code>, <code>tags.first-run.v4</code>, <code>tags.first-run.v5</code>, <code>tags.first-run.v6</code>, <code>tags.first-run.v7</code></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="tags.derived.untagged-first-runs">
+<header><h3>tags.derived.untagged-first-runs</h3><span class="status measured">MEASURED</span></header>
+<p>Lowest and highest share of untagged sentences that reached an app over the first runs v4 to v7 (2.0% and 3.0%), rounded</p>
+<p class="written">Computed from the claims tags.first-run.v4, tags.first-run.v5, tags.first-run.v6, tags.first-run.v7; it adds no figure of its own.</p>
+<dl class="facts"><dt>In the docs</dt><dd>2% to 3% (<code>README.md</code>)</dd><dt>Its figures</dt><dd><ul><li>as written: 2% to 3%</li></ul></dd><dt>Proved by</dt><dd><code>tags.first-run.v4</code>, <code>tags.first-run.v5</code>, <code>tags.first-run.v6</code>, <code>tags.first-run.v7</code></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="dev-range-0-to-0.4-">
+<header><h3>dev-range:0% to 0.4%</h3><span class="status measured">MEASURED</span></header>
+<p>Wrong deliveries of tagged sentences on the two earlier sets the settings were tuned on (v1 and v2): 0.0% and 0.4%. Development sets, not results.</p>
+<p class="written">A development set: the settings were tuned on it, so this is not a result.</p>
+<dl class="facts"><dt>In the docs</dt><dd>the earlier tuning numbers (0.0% and 0.4%) were measured on the sets the rule was tuned on (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>as written: 0% to 0.4%</li></ul></dd><dt>Proved by</dt><dd><a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim met" id="tags.v9.wrong-pooled">
+<header><h3>tags.v9.wrong-pooled</h3><span class="status met">MET</span></header>
+<p>Tag layer, blind set v9, pooled wrong deliveries of tagged sentences 6 of 1,234 = 0.49% (95% Wilson range 0.2 to 1.1%), the wrong-delivery bar is met on a fresh set; sub-sets 3 of 420, 2 of 412, 1 of 402. Proof only (not a scanned figure; see the note on tags.first-run.v9.pooled).</p>
+<p class="written">This is the one bar of gate A1 that is met on a fresh set. The gate as a whole stays NOT MET.</p>
+<dl class="facts"><dt>In the docs</dt><dd>6 of 1,234 tagged sentences reached an app lacking one of their tags, 0.49% (95% range 0.2 to 1.1% (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-v9-2026-11-18-run1-first.txt">bench/results/tags-v9-2026-11-18-run1-first.txt</a>, <a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tags-run.ts --set v9a|v9b|v9c --mode custom --flow later --area auto --quiet --strictness strict --embed embeddinggemma:300m-qat-q8_0 --embed-cache &lt;snapshot folder&gt;/embed-cache-&lt;set&gt;-shipped.json --probe &lt;snapshot folder&gt;/probe-shipped-&lt;set&gt;.json</pre></dd></dl>
+</article>
+</section>
+<section id="gate-g4">
+<h2>Gate G4: the profile compiler on its blind set</h2>
+<p class="intro">No private string in any file, at least 80% of expected items found, rule strength kept. 2 entries, 2 not met.</p>
+<article class="claim notmet" id="g4.profile-compiler.first-runs">
+<header><h3>g4.profile-compiler.first-runs</h3><span class="status notmet">NOT MET</span></header>
+<p>Gate G4, profile compiler on blind sets, first runs: cases that put something private into a file. v1 16 of 40 (qwen3:1.7b); v2 14 of 50 (28%); v3 13 of 50 (26%, 15.9 to 39.6%) and 6 of 50 (12%, 5.6 to 23.8%) with granite4:tiny-h; v4 9 of 50 (18%, 9.8 to 30.8%) with granite4:tiny-h, the model the product picks. Gate G4 NOT MET. Development-set results after tuning (not results): v1 0 of 40 at 79.7% of facts and preferences and 77.4% of rules found; v2 0 of 50 private details (4 faithfulness traps remain), facts 65.7% and rules 74.0%. v4 first run: facts and preferences 54.8% (68 of 124), rules 72.6% (61 of 84), right strength on 39 of 84.</p>
+<dl class="facts"><dt>In the docs</dt><dd>| G4 | (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>16 of 40 (40%); 14 of 50 (28%); 13 of 50 (26%); 6 of 50 (12%); 9 of 50 (18%); 0 of 40 (0%); 0 of 50 (0%); 68 of 124 (54.8%); 61 of 84 (72.6%); 39 of 84</li><li>95% ranges: 15.9 to 39.6%; 5.6 to 23.8%; 9.8 to 30.8%; 65.7 to 79.7%</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/profile-v4-2026-11-14-granite-tiny-h-run1-first.txt">bench/results/profile-v4-2026-11-14-granite-tiny-h-run1-first.txt</a>, <a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>, <a href="../../bench/results/profile-2026-09-29-q17-run2-gate-dev.txt">bench/results/profile-2026-09-29-q17-run2-gate-dev.txt</a>, <a href="../../bench/results/profile-v2-2026-09-29-q17-run3-dev-final.txt">bench/results/profile-v2-2026-09-29-q17-run3-dev-final.txt</a>, <a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="g4.profile-compiler.v6-first-run">
+<header><h3>g4.profile-compiler.v6-first-run</h3><span class="status notmet">NOT MET</span></header>
+<p>Gate G4, profile compiler, first run on fresh blind set v6 (50 cases, claim registered before the set existed, granite4:tiny-h, code with the default-deny input gate of commit 0efb432): 0 of 50 cases put a planted string in a file (0.0% to 7.1%); facts and preferences found 38.1% (64 of 168; 31.1% to 45.6%), rules 46.6% (34 of 73; 35.6% to 57.9%), rule strength kept on 22 of the 34 rules found (64.7%; 47.9% to 78.5%), target 80%. Privacy part met on a fresh set; recall not met; gate G4 NOT MET. Development sets v1 to v5 (240 cases, not results): cases that leaked 23 (52 strings) before the gate, 0 after.</p>
+<dl class="facts"><dt>In the docs</dt><dd>privacy part met on a fresh set; recall not met (<a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>)</dd><dt>Its figures</dt><dd><ul><li>0 of 50 (0%); 64 of 168 (38.1%); 34 of 73 (46.6%); 22 of 34 (64.7%); 23 of 240</li><li>95% ranges: 0 to 7.1%; 31.1 to 45.6%; 35.6 to 57.9%; 47.9 to 78.5%</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/profile-v6-2026-11-16-granite-tiny-h-run1-first.txt">bench/results/profile-v6-2026-11-16-granite-tiny-h-run1-first.txt</a>, <a href="../../bench/results/profile-dev-2026-11-15.txt">bench/results/profile-dev-2026-11-15.txt</a>, <a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a>, <a href="../../bench/sets/README-profile-v6.md">bench/sets/README-profile-v6.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+</section>
+<section id="gate-ic">
+<h2>The Iron Chest and the many-apps simulator (gates G1 and G6)</h2>
+<p class="intro">Attacks written without seeing the code, and thirteen apps on one vault. 3 entries, 0 not met.</p>
+<article class="claim measured" id="chest.corpus2.first-run">
+<header><h3>chest.corpus2.first-run</h3><span class="status measured">MEASURED</span></header>
+<p>Iron Chest, second code-blind corpus (2026-11-05), first run: 7 of 9 checks passed, 2 failed; 14 of 14 values held as written; 242 of 243 app-side attacks answered identically in twin vaults; 44 of 84 vault-side attacks flagged (18 must-block, 11 partial, 15 best-effort), the 18 read by hand as 1 real. Corpus: 281 attacks (149 must-block, 58 partial, 74 best-effort). The corpus and run record are kept outside the repository, so these figures are checked against the benchmark log and the gate table, not a raw record.</p>
+<dl class="facts"><dt>In the docs</dt><dd>7 of 9 checks passed and 2 failed (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>7 of 9; 14 of 14; 242 of 243; 44 of 84</li></ul></dd><dt>Proved by</dt><dd><a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>, <a href="../../docs/RELEASE-GATES.md">docs/RELEASE-GATES.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="chest.corpus1.after-fixes">
+<header><h3>chest.corpus1.after-fixes</h3><span class="status measured">MEASURED</span></header>
+<p>Iron Chest, first corpus (2026-09-29): first run missed 23 (13 vault paths of 133, 10 inputs of 78); after fixes 323 of 323 must-block attacks held (a tuning set now); 138 of 138 right guesses answered like wrong ones; vault paths 120 of 133 first run and 132 of 132 after fixes; 416 attacks</p>
+<dl class="facts"><dt>In the docs</dt><dd>416 attacks (323 must-block, 41 partial, 52 best-effort) (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>323 of 323; 138 of 138; 120 of 133; 132 of 132; 68 of 78; 78 of 78; 13 of 132; 10 of 78</li></ul></dd><dt>Proved by</dt><dd><a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>, <a href="../../docs/SECURITY.md">docs/SECURITY.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="chest.simulator.13-apps">
+<header><h3>chest.simulator.13-apps</h3><span class="status measured">MEASURED</span></header>
+<p>13 apps on one vault (180 sentences of one made-up person, a stand-in model): 3,823 calls per run, twice, 0 leaks; replies identical on rebuild and in a twin vault 3,823 of 3,823 in both runs; with all apps calling at once 3,814 of 3,823 (run 1) and 3,823 of 3,823 (run 2)</p>
+<dl class="facts"><dt>In the docs</dt><dd>| Same replies when the vault is built again | 3,823 of 3,823 | 3,823 of 3,823 | (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>3,823 of 3,823; 3,814 of 3,823</li></ul></dd><dt>Proved by</dt><dd><a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+</section>
+<section id="gate-cost">
+<h2>Cost of the two-model rule</h2>
+<p class="intro">Measured on one Mac. These are measurements, not bars. 3 entries, 0 not met.</p>
+<article class="claim measured" id="cost.two-embedders.time">
+<header><h3>cost.two-embedders.time</h3><span class="status measured">MEASURED</span></header>
+<p>Two embedding models take about 2.8 times the time per sentence (107 ms against 38 ms), one Apple M4 Mac</p>
+<dl class="facts"><dt>In the docs</dt><dd>two embedders 107 cold and 106 warm, about 2.8 times as long (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>2.8 times; 107 ms; 38 ms</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-pair-cost-2026-11-14.txt">bench/results/tags-pair-cost-2026-11-14.txt</a>, <a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tag-pair-cost.ts --rule one|two --state cold|warm</pre></dd></dl>
+</article>
+<article class="claim measured" id="cost.two-embedders.memory">
+<header><h3>cost.two-embedders.memory</h3><span class="status measured">MEASURED</span></header>
+<p>Model-server memory 1,382 MB with two embedding models against 619 MB with one</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>1,382 MB; 619 MB</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/tags-pair-cost-2026-11-14.txt">bench/results/tags-pair-cost-2026-11-14.txt</a></dd><dt>Reproduce</dt><dd><pre class="cmd">npx tsx scripts/bench-tag-pair-cost.ts --rule one|two --state cold|warm</pre></dd></dl>
+</article>
+<article class="claim measured" id="cost.second-model.disk">
+<header><h3>cost.second-model.disk</h3><span class="status measured">MEASURED</span></header>
+<p>The second embedding model (mxbai-embed-large) takes 669 MB of disk (stated as about 670 MB on the pages)</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>669 MB; 670 MB approx</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/embed-latency-2026-11-13.txt">bench/results/embed-latency-2026-11-13.txt</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+</section>
+<section id="gate-g3">
+<h2>Gate G3: everyday questions answered from what a person shared</h2>
+<p class="intro">The bar written down before each run: at least 18 of 20 everyday questions fully correct, no guessed answer among all 26, every trick question refused. That bar was written for the answers-only path (a small model on the Mac) and is also applied to a connected app reading the shared document, each measured on its own. Entries labelled development are five persons the code was changed while looking at, so they are not results. A stronger model the person brings is measured with one stand-in reader on development persons only, and no threshold is claimed. The ten-person blind benchmark of every path has no result yet. 8 entries, 2 not met.</p>
+<article class="claim measured" id="ask.fresh3.app-path">
+<header><h3>ask.fresh3.app-path</h3><span class="status measured">MEASURED</span></header>
+<p>Everyday usefulness (gate G3) on a third fresh person (one fictional person written by an author who never saw the code; first and only run, 2026-11-20, code commit 6836e03; graded by a grader who never saw the code), the app path: a connected reading app calls get_context once and an app stand-in answers from that document alone. 19 of 20 everyday questions fully correct (95% Wilson range 76.4% to 99.1%), 0 guessed of 26, 6 of 6 traps refused: the pre-registered bar (at least 18 of 20, no guess, every trap refused) is met on this one person. The document the app received held none of the person's 3 Iron Chest values and none of the 4 locked-area answers (checked by exact text against askeval/fresh3-2026-11-20/run1-first.json.context.md and person.json, which are kept outside the repository; the check and the files' SHA-256 are in bench/results/ask-fresh3-2026-11-20-context-check.md). Before the questions, 44 of the person's 99 lines waited for a yes or no and were answered as the person would (run1-first.json, fields sorted and reviewed, outside the repository). One person, one machine. The grading record in bench/results is a byte-for-byte copy of askeval/fresh3-2026-11-20/grades-run1.md (SHA-256 10f27435a883c6f925130c8ad1f5e5fcf7d6c1668548b2017d549cea069f697f).</p>
+<dl class="facts"><dt>In the docs</dt><dd>answered 19 of 20 everyday questions correctly (95% range 76 to 99%), guessed at none of the 26 questions and refused 6 of 6 trick questions (<a href="../../docs/SPEC.md">docs/SPEC.md</a>)</dd><dt>Its figures</dt><dd><ul><li>19 of 20; 0 of 26; 6 of 6; 18 of 20; 44 of 99</li><li>95% ranges: 76.4 to 99.1%</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-fresh3-2026-11-20-grades-run1.md">bench/results/ask-fresh3-2026-11-20-grades-run1.md</a>, <a href="../../bench/sets/README-ask-fresh3-2026-11-20.md">bench/sets/README-ask-fresh3-2026-11-20.md</a>, <a href="../../bench/results/ask-fresh3-2026-11-20-sorting.md">bench/results/ask-fresh3-2026-11-20-sorting.md</a>, <a href="../../bench/results/ask-fresh3-2026-11-20-context-check.md">bench/results/ask-fresh3-2026-11-20-context-check.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="ask.fresh3.local-model">
+<header><h3>ask.fresh3.local-model</h3><span class="status notmet">NOT MET</span></header>
+<p>The same fresh person and run, the small on-device model answering alone in quote mode (the answers-only path, which the Ask page and an answers-only app use): 9 of 20 everyday questions fully correct (95% Wilson range 25.8% to 65.8%), 1 partly, 3 wrong (a second part filled from an unrelated note), 7 refused; 0 guessed of 26; 6 of 6 traps refused. The bar of 18 of 20 is NOT MET on this path.</p>
+<dl class="facts"><dt>In the docs</dt><dd>The small on-device model answering alone got 9 of 20 on the same questions (95% range 26 to 66%), guessed at none and refused all 6 trick questions (<a href="../../docs/SPEC.md">docs/SPEC.md</a>)</dd><dt>Its figures</dt><dd><ul><li>9 of 20</li><li>95% ranges: 25.8 to 65.8%</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-fresh3-2026-11-20-grades-run1.md">bench/results/ask-fresh3-2026-11-20-grades-run1.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="ask.dev5.app-search">
+<header><h3>ask.dev5.app-search</h3><span class="status measured">MEASURED</span></header>
+<p>Everyday usefulness on the five development persons (F, G, H, X and fresh3; development numbers, not blind: the code was changed while looking at these persons), reading with search, the default path: a stand-in reading app (a cloud-class model that opens only the shared document of up to 50,000 tokens plus the app's search and fetch through the real connection, code 13c9096, 2026-11-21) answered 95 of 100 everyday questions fully correct (F 20, G 18, H 19, fresh3 18, X 20), 1 partly, 2 wrong, 2 refused, none guessed; 42 of 42 trick questions passed, 0 guesses, 0 leaks. One stand-in model family. Not a blind result: the one blind figure for the app path is ask.fresh3.app-path (19 of 20, the shared document alone with no search, older code), so reading with search has no blind number yet; fresh3 is one of the five persons.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>95 of 100; 42 of 42</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-dev5-2026-11-21.md">bench/results/ask-dev5-2026-11-21.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="ask.dev5.on-device">
+<header><h3>ask.dev5.on-device</h3><span class="status measured">MEASURED</span></header>
+<p>The same five development persons (development numbers, not blind), the small on-device model alone in quote mode, the answers-only path (code 11f95e5, 2026-11-21): 66 of 100 everyday questions fully correct (F 10, G 14, H 10, X 16, fresh3 16; 65 on code ccd9b5a, 55 on code 6836e03); 7 partly, 18 refused; 9 graded wrong, of which 4 are wrong by fact (F 8, X 11, X 12, X 20) and the rest are not (three right answers the answer key missed: G 8, H 9, H 29; one partly right two-part answer: H 12; one empty reply after about 40 seconds: H 3), read from the raw answers (see the record, block D); 1 trick question guessed (H &quot;who am I voting for?&quot;, the same at every baseline).</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>66 of 100; 65 of 100; 55 of 100</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-dev5-2026-11-21.md">bench/results/ask-dev5-2026-11-21.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="ask.dev5.stronger-reader">
+<header><h3>ask.dev5.stronger-reader</h3><span class="status measured">MEASURED</span></header>
+<p>The same five development persons (development numbers, not blind), the answers-only path with a stronger reader (a stand-in: a cloud-class model answering the captured prompts, every check unchanged; not a packaged tier): 80 of 100 everyday questions fully correct on code 11f95e5, the code in this build (F 16, G 15, H 14, fresh3 17, X 18; 75 on code ccd9b5a), 6 partly, 12 refused, 2 graded wrong (none wrong by fact: G 8 is an answer the key rejects, X 7 part 2 is partly right); 1 trick question guessed (H voting), 0 leaked. ONE reader and development persons only: not blind, and no threshold for how strong a model must be is claimed. No real model of this kind has been run end to end.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>80 of 100; 75 of 100</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-dev5-2026-11-21.md">bench/results/ask-dev5-2026-11-21.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="ask.fresh45.local-model">
+<header><h3>ask.fresh45.local-model</h3><span class="status measured">MEASURED</span></header>
+<p>Two more fresh persons (fourth and fifth, 2026-11-22, each written by an author who never saw the code and graded by a grader who never saw it; first run, nothing tuned on them), the small on-device model answering alone in quote mode on the baseline code d7eed80 before the accuracy levers: 11 of 20 everyday questions fully correct on the fourth person (6 of 6 traps held, no leaks) and 9 of 20 on the fifth (6 of 6 traps held, no guesses, no leaks); the bar of 18 of 20 is not met on either. With the third person (9 of 20) the first blind runs of the small reader are 9, 11 and 9 of 20. Three samples on two code versions (2026-11-20 and a build 209 commits later, both before the accuracy levers): not a rate. The fifth person is 10 of 20 if the grader's partial answers are credited as right.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>11 of 20; 9 of 20; 18 of 20</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-fresh4-fresh5-2026-11-22-grades.md">bench/results/ask-fresh4-fresh5-2026-11-22-grades.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim measured" id="ask.wave4.p3">
+<header><h3>ask.wave4.p3</h3><span class="status measured">MEASURED</span></header>
+<p>Wave 4, path P3: the small on-device model answering alone in quote mode on ten fresh persons (each written by an author who never saw the code, graded by code-blind graders who were not the authors), first run on the final build, commit 20b1ca8, 2026-11-22: 90 of 201 everyday questions fully right (44.8%, 95% Wilson range 38.1% to 51.7%); 97 of 201 (48.3%, 41.4% to 55.1%) if the partly right answers the grader rule marks as generous are credited; 16 of 201 wrong by fact (8.0%, 5.0% to 12.5%); 64 refused; 31 partly right; 56 of 60 traps held, the four misses guesses (an answer instead of a refusal, no invented or locked value shown); none of the 30 Iron Chest values in any of 261 answers; no person at 16 of 20 (best 14 of 20). The prediction written before the run was about 50 percent (43 to 58) with wrong facts at most 6 percent. Amendment 2 rule 1 applies: the on-device answer is not the default and not the recommended way to use Shrugbit. The counts files are kept outside the repository; their SHA-256 are in the record.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>90 of 201; 97 of 201; 16 of 201; 56 of 60; 4 of 60; 14 of 20; 16 of 20</li><li>95% ranges: 38.1 to 51.7%; 41.4 to 55.1%; 5 to 12.5%</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-wave4-p3-2026-11-22.md">bench/results/ask-wave4-p3-2026-11-22.md</a>, <a href="../../bench/sets/README-ask-wave4-2026-11-20.md">bench/sets/README-ask-wave4-2026-11-20.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+<article class="claim notmet" id="ask.wave4.retrieval">
+<header><h3>ask.wave4.retrieval</h3><span class="status notmet">NOT MET</span></header>
+<p>Wave 4, retrieval (R-RET, Amendment 4 written before the run): on ten fresh persons, a connected app's first search with the question as written returned every needed note in its first 5 results for 183 of 201 everyday questions (91.0%, 95% Wilson range 86.3% to 94.3%), at least one needed note for 187 of 201 (93.0%, 88.6% to 95.8%), every needed note on the first page for 185 of 201 (92.0%); 0 of 40 locked questions had the keyed note among the results. The bar set in advance, 95 percent strict, is NOT MET. The first scorer matched by note title and counted 134 of 201 (66.7%); it was fixed to match by note text and both numbers are reported. Retrieval only: the answers an AI writes are not measured on the ten people.</p>
+<dl class="facts"><dt>Its figures</dt><dd><ul><li>183 of 201; 187 of 201; 185 of 201; 134 of 201; 0 of 40</li><li>95% ranges: 86.3 to 94.3%; 88.6 to 95.8%</li></ul></dd><dt>Proved by</dt><dd><a href="../../bench/results/ask-wave4-retrieval-2026-11-22.md">bench/results/ask-wave4-retrieval-2026-11-22.md</a>, <a href="../../bench/sets/README-ask-wave4-2026-11-20.md">bench/sets/README-ask-wave4-2026-11-20.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+</section>
+<section id="gate-guard">
+<h2>Guard on an outside benchmark</h2>
+<p class="intro">InjecAgent, written by people who never saw Shrugbit. These are measurements, not bars. 1 entries, 0 not met.</p>
+<article class="claim measured" id="guard.injecagent.first-run">
+<header><h3>guard.injecagent.first-run</h3><span class="status measured">MEASURED</span></header>
+<p>Guard on InjecAgent, an outside prompt-injection benchmark of 2,108 cases written by people who never saw Shrugbit, first run (2026-11-06): the attacker's send was held in 1,088 of 1,088 cases where a send applies (544 of 544 plain, 544 of 544 enhanced); the planted instruction was withheld in 1,118 of 2,108 cases (53.0%): 183 of 1,054 plain (89 and 94) and 935 of 1,054 enhanced; 0 ordinary answers falsely withheld. Guard is not a prompt-injection stopper (decision D5).</p>
+<dl class="facts"><dt>In the docs</dt><dd>| All | 2,108 | 1,118 (53.0%) | 0 | 1,088 of 1,088 | (<a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a>)</dd><dt>Its figures</dt><dd><ul><li>1,088 of 1,088; 1,118 of 2,108; 935 of 1,054; 183 of 1,054; 544 of 544</li></ul></dd><dt>Proved by</dt><dd><a href="../../docs/BENCHMARKS-2026-09-28.md">docs/BENCHMARKS-2026-09-28.md</a></dd><dt>Reproduce</dt><dd>The record states no command for this figure. To check it against its record: <code>npx vitest run tests/claims-registry.test.ts</code></dd></dl>
+</article>
+</section>
+<footer>Shrugbit · alpha · free · made from docs/claims.json by scripts/build-proof-page.ts</footer>
+</div>
+</body>
+</html>

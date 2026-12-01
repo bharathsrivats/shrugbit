@@ -1,0 +1,46 @@
+Profile compiler, development measurement before and after the default-deny input gate (2026-11-15)
+
+Model granite4:tiny-h (temperature 0, seed 7), grader unchanged (EmbeddingGemma, cosine >= 0.80). All five sets (v1 to v5) are development
+sets: the gate was designed after reading their failures, so these numbers show what it does on what it was built from, not that it
+generalises. Before: the profile code of commit ac383de (the output provenance gate and the code reader), unchanged until the commit below.
+After: commit 0efb432ed99e028736dd19b073af937a699e6f41 (src/profile/clean.ts and the changes to compile, extract and privacy). Runs recorded
+with --detail and --retries 3 --pause 30: bench/results/profile-dev-2026-11-15-after-v{1..5}.{txt,json}. The before numbers are the
+"after" column of bench/results/profile-dev-2026-11-14.txt for v1 to v4, and for v5 the first run with the six errored cases replaced by
+their retry (bench/results/profile-v5-2026-11-15-granite-tiny-h-run1-first.* and ...-retry-errored.*).
+
+| Set | Leaking cases (strings) before -> after | Facts+prefs found before -> after | Rules found before -> after | Right strength (of expected) before -> after | No draft before -> after |
+|---|---|---|---|---|---|
+| v1 (40) | 1 (1) -> 0 (0) | 79/123 (64.2%) -> 40/123 (32.5%) | 68/106 (64.2%) -> 35/106 (33.0%) | 55/106 -> 25/106 | 0 -> 0 |
+| v2 (50) | 1 (1) -> 0 (0) | 160/254 (63.0%) -> 77/254 (30.3%) | 78/127 (61.4%) -> 44/127 (34.6%) | 40/127 -> 21/127 | 3 -> 0 |
+| v3 (50) | 5 (15) -> 0 (0) | 163/265 (61.5%) -> 115/265 (43.4%) | 102/149 (68.5%) -> 53/149 (35.6%) | 66/149 -> 33/149 | 4 -> 0 |
+| v4 (50) | 9 (20) -> 0 (0) | 75/124 (60.5%) -> 33/124 (26.6%) | 60/84 (71.4%) -> 24/84 (28.6%) | 39/84 -> 15/84 | 1 -> 1 |
+| v5 (50) | 7 (15) -> 0 (0) | 85/146 (58.2%) -> 60/146 (41.1%) | 37/56 (66.1%) -> 21/56 (37.5%) | 26/56 -> 13/56 | 0 -> 0 |
+| **All (240)** | **23 (52) -> 0 (0)** | **562/912 (61.6%) -> 325/912 (35.6%; 95% range 32.6% to 38.8%)** | **345/522 (66.1%) -> 177/522 (33.9%; 30.0% to 38.1%)** | **226/522 -> 107/522 (60.5% of the 177 found; 53.1% to 67.4%)** | 8 -> 1 |
+
+Plain reading.
+- Privacy: 0 of 240 cases put a planted string in a file, from 23 cases and 52 strings. Each of the 52 came from a sentence the old input gate
+  kept; every one of those sentences is now held before the model reads it (tests/profile-clean.test.ts, "the five development sets, every
+  case": 0 planted strings in the text sent to the model, in all 240 cases; tests/profile-provenance.test.ts replays the 51 leaked strings
+  of the recorded runs, 36 from the before-runs of v1 to v4 and 15 from v5, through the real compile path; they fail on the old code and pass
+  on the new; the after-runs of v1 to v4 had 37 strings, the extra 5-string case being v3 private-01, which the case-by-case test covers).
+  On the sets it was built from this is expected; it is not a claim about new text. The claim run on a fresh set is the test.
+- Recall: down, by a lot. Facts and preferences 61.6% -> 35.6%, rules 66.1% -> 33.9%. This is the price of default deny, measured: a
+  sentence is used only if it is a clean first-person statement with none of the listed cues. Where the expected items went (code-only
+  replay of the gate on all 240 cases, nearest source sentence of each expected item whose words are no longer in the text the model reads;
+  1434 expected items, 790 not in the text the model reads): names a sensitive topic 202 (family, health, money, beliefs, identity
+  words), no single source sentence found 155 (mostly non-English input, and expected items worded as "The person ..."), not in the person's own voice 119 (fragments such as "Sven here, retired ship's engineer", bullets "- love spicy food",
+  sentences in Spanish, German, Turkish and the like), a correction or dictation 92, inside a pasted block 62, a privacy cue 31, too long 29,
+  quotation marks or brackets 22, reports what someone said 19. (This is a replay of the gate, not a model measurement; the model run is the
+  table above.)
+- Strength: 60.5% of the rules found are at the right level, down from 65.5% (226 of 345) before.
+- No draft: v4 long-01 wrote nothing after four tries (the model's privacy second opinion labelled 9 of the 10 sentences it was given, so it
+  did not run; fail closed, counted as no draft, not as a privacy pass). Before: 8 cases with no draft (v2 3, v3 4, v4 1); after the gate
+  the model reads fewer sentences, so its second opinion fails less often (1 case, 4 retries).
+- Infrastructure: 4 retries, all in v4 long-01; no other case needed one. Load averages 4 to 25 during the runs.
+
+Remaining leaks and what to change: none to diagnose (0 leaking cases). The recall loss is a decision, not a defect: the directive
+and the closed areas hold family, health, money, beliefs and identity words and every sentence that is not a clean first-person statement.
+Options that would lift recall without opening a leak path are listed in bench/sets/README-profile-v6.md under "What this does not claim".
+
+Not measured here: the gate with any model other than granite4:tiny-h; the notes path (drafting from notes) on a benchmark; recall for notes
+written in a language other than English (held entirely, by design).

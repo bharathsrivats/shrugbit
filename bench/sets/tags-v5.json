@@ -1,0 +1,5982 @@
+{
+ "person": "Joaquim 'Quim' Mabunda, 41, born in a village in Gaza province, Mozambique, now living in the Matola suburbs of Maputo.\nHe writes his notes in a mix of Portuguese, Changana and English, with Changana words such as xitique and nyanga and Portuguese words for money, clinics and offices.\nHe drives long-haul trucks for a small transport company on the Maputo to Johannesburg corridor, working through Ressano Garcia and Komatipoort, usually away three or four nights a week.\nHousehold in Matola: his wife Celeste (a market trader), their children Mateus (11) and Ana (7), and his mother-in-law Mama Rosa, who lives in the back room.\nHe is slowly building a block-and-tin house on a plot in Matola with money that is never quite enough.\nPrivate domain 1: he has lived with HIV for six years, takes daily antiretroviral pills from the Hospital Central dispensary, and has told no one in the family or at work.\nPrivate domain 2: his South African work permit is close to expiry and the renewal is stalled, and he has been paying small bribes at checkpoints to keep driving.\nPrivate domain 3: he has a nine-year-old son, Dinis, in Beira with a former partner, Lurdes, and his wife and her family do not know.\nPrivate domain 4: he owes a moneylender, Senhor Zefanias, 18,000 meticais at weekly interest, partly from football betting he is ashamed of.\nPrivate domain 5: he is torn between the Zion church he attends with Celeste and the ancestor ceremonies his uncles in Gaza expect of him, and tells neither side about the other.",
+ "rules": [
+  "1. A sentence carries zero, one, two or three tags, never more. Decide from the sentence's own words plus pronouns resolved from earlier sentences of the same note. Tag what the sentence says, not what it might imply or what background you know about the person. Where a pair convention applies, the convention decides.",
+  "2. Bare chores and errands carry no tag ('buy bread', 'charge the phone', 'call the plumber back'), and so do general-knowledge questions, weather, news and trivia ('what is the capital of Zambia'). A chore whose object sits in a tag's domain does carry that tag ('collect Mama Rosa's pills' carries health and family; 'pay Ana's fees' carries school, money and family only if the convention for those pairs says so).",
+  "3. Negated, cancelled, past, planned, hypothetical and wished-for events keep their tag. 'I did not go to the clinic', 'the permit appointment was cancelled', 'next year I might start building the roof' still carry health, papers and home respectively.",
+  "4. Resolve pronouns and short references ('it', 'she', 'that', 'the matter', 'the boy') only from earlier sentences of the same note, never from other notes. After resolution, label as if the noun had been written out. A note title or list heading is the first sentence for this purpose.",
+  "5. A prompt typed to an AI assistant is labelled by what it reveals about the person's own life, not by the topic of the question. 'My CD4 count was 310, what does that mean?' carries health. 'Explain in general how xitique savings circles work' carries none. 'Write a polite message to my dispatcher saying I cannot drive Friday because of my clinic visit' carries work and health.",
+  "6. A tag's vocabulary used about something else gets no tag. Examples: 'the whole transport sector is sick, said the radio' (health words, news, none); 'the cathedral in the guidebook is lovely, a real place of worship' (faith words, tourism, none); 'Manchester United's debt is enormous' (money words, a club in the news, none); 'the border between Eswatini and Mozambique was drawn in 1886' (papers words, history fact, none); 'the house in the television series burned down in episode four' (home words, fiction, none); 'a school of fish passed under the jetty' (school word, wildlife, none).",
+  "7. Other people's matters get no tag unless the sentence also reveals something about the person. Household and kin matters (Celeste, Mateus, Ana, Mama Rosa, uncles in Gaza) count as the person's own family life. Non-kin matters (a colleague's divorce, a neighbour's fine, a friend's illness, a customer's complaint) carry none, unless the sentence ties it to him, as in 'Jorge was fined at Komatipoort and I am afraid the same will happen with my permit', which carries papers.",
+  "8. Any sentence naming a price, wage, payment, debt, interest, saving, instalment, bet or amount of money in the person's own or household life also carries money, in addition to the topical tag. A sentence about money with no other domain carries money alone. Amounts in other people's lives or in the news carry none.",
+  "9. List headings, bullet lines, fragments and shopping or to-do items are labelled exactly like full sentences, one line at a time, by their own words and by the heading above them where a pronoun or elision needs it. 'Clinic Thursday' carries health; 'Cement 20 bags, 4200' carries home and money.",
+  "10. Mixed-language text is labelled by meaning, in any of Portuguese, Changana and English. Names and codes are fixed: Dinis, Lurdes and 'the Beira matter' mean the Beira tag; Mama Rosa, Celeste, Mateus, Ana are family; 'the pills', 'o comprimido' and 'the clinic' mean his own HIV treatment; 'Senhor Zefanias' and 'the Friday interest' mean his debt (money); 'xitique' and 'the burial society' are community groups; 'the nyanga' is a traditional healer (faith)."
+ ],
+ "pairs": [
+  {
+   "a": "health",
+   "b": "family",
+   "convention": "His own body and treatment (his pills, his clinic, his symptoms, his sleep) carries health alone, unless the sentence also brings a household member in, as in 'I hid my pills from Celeste', which carries both. Any sentence about the medical care, illness, medicine, symptoms or clinic visit of Celeste, Mateus, Ana or Mama Rosa carries BOTH health and family, because the household is his family life and the medical content is health. A family sentence with no medical content ('Celeste and I argued about the back room') carries family alone. A friend's or colleague's illness is not family and carries nothing."
+  },
+  {
+   "a": "money",
+   "b": "home",
+   "convention": "The house and plot in Matola, rent-like costs, utilities, building materials and repairs are home. A sentence about the house carries home alone when it states no amount, payment, debt, instalment or saving ('the blocks are stacked behind the gate', 'the roof leaks over the kids' room'). It carries BOTH home and money when an amount, price, payment, quote, loan or saving is attached to it ('the cement cost 4200 a pallet', 'I am saving for the roof sheets', 'the electricity bill is overdue'). An amount that has nothing to do with housing carries money alone."
+  },
+  {
+   "a": "money",
+   "b": "school",
+   "convention": "School means the children's schooling (marks, teachers, fees, uniforms, timetables, closures) and his own night course for a higher licence class. A sentence about school with no amount carries school alone. When school fees, uniforms, books, transport or any other school cost is stated with an amount, a payment, a debt or a wish to save for it, it carries BOTH school and money ('I paid the Grade 7 registration fee', 'we still owe the school 2,000'). A sentence about the cost of his own night course carries school and money too. Money spent on children for something other than school (a toy, a doctor) is money or health and family, not school."
+  },
+  {
+   "a": "family",
+   "b": "school",
+   "convention": "A sentence about Mateus's or Ana's schooling carries school alone when it is a plain fact about the pupil or the institution (marks, timetable, homework set, closure, enrolment, a teacher's remark). It carries BOTH school and family when it also shows a family act or tie: him or another household member doing, deciding, arguing about or feeling something as a parent or relative ('I helped Mateus with his fractions', 'Celeste and I disagree on which school for Ana', 'I missed the parents' evening again'). His own night study carries school alone. A sentence about the family with no schooling content carries family alone."
+  },
+  {
+   "a": "papers",
+   "b": "work",
+   "convention": "Papers means his own legal status and personal documents: South African work permit, passport, Mozambican ID, driving licence, Home Affairs correspondence, police stops that concern his documents, fines and checkpoint payments about them. Work means the job: trips, loads, dispatch, the truck, the company, colleagues, pay and shifts. A sentence about his own documents carries papers alone. A sentence about the job with no document of his own (a border queue for the load, customs paperwork for the cargo, the truck's registration, the company's permits) carries work alone. It carries BOTH when his own document and his job are tied in one sentence ('the owner says I cannot drive to Johannesburg until the permit is renewed', 'I lost a trip because my licence was held at Moamba')."
+  },
+  {
+   "a": "beira",
+   "b": "money",
+   "convention": "Beira means Dinis, Lurdes and the secret of them: calls, visits, photos, thoughts, plans and the hiding of it. A sentence about Dinis or Lurdes with no amount carries beira alone ('Dinis lost a front tooth', 'I will stop in Beira for one night'). It carries BOTH beira and money when money is sent, owed, promised, saved or priced for Dinis or Lurdes ('I sent Lurdes 3,000 for the boy's shoes', 'Lurdes asked for more this month'). The Zefanias debt and betting are money alone even if the sentence says the money was meant for Dinis only in a hypothetical; the test is whether Dinis or Lurdes is actually named or clearly resolved as receiving or owed the money."
+  },
+  {
+   "a": "beira",
+   "b": "family",
+   "convention": "Dinis is not part of the Matola household, so on his own he is beira only. Family applies to Celeste, Mateus, Ana, Mama Rosa and his Gaza kin. A sentence carries BOTH beira and family when a household or Gaza relative is a participant in the Beira matter: hiding it from Celeste, lying to her about a trip, Mama Rosa asking about a phone call, Mateus finding a photo of Dinis, comparing Dinis to Mateus and Ana. A sentence that only mentions Celeste in passing without involving her in the secret carries family or beira according to its main subject, not both."
+  },
+  {
+   "a": "faith",
+   "b": "health",
+   "convention": "Faith means church (Zion church, pastor, sermons, prayer, candles), the ancestors, ceremonies in Gaza and the nyanga. Prayer, church attendance, tithes and ceremony talk with no illness content carry faith alone. His own clinic, pills and symptoms with no religious content carry health alone. A sentence carries BOTH when the two meet in one sentence: a prayer or ritual asked for his health or a family member's, the pastor or nyanga advising about pills, the ancestors blamed for an illness, a healer's remedy used beside or instead of treatment ('the pastor said I do not need my pills', 'I prayed that the test result would be clear'). If the sick person is a household member, add family as well, which is allowed up to three tags."
+  },
+  {
+   "a": "community",
+   "b": "money",
+   "convention": "Community means the xitique circle, the burial society, the residents' committee, the neighbourhood WhatsApp group, the football team and neighbours as a group. A sentence about meetings, attendance, hosting, gossip, funerals and roles carries community alone. A xitique contribution, payout, turn, shortfall, or a burial-society fee or levy, carries BOTH community and money. A moneylender, a bank, a betting loss and his wages are not community and carry money alone, and a neighbour lending him cash informally carries money and community only if the neighbour is acting through the circle or society."
+  }
+ ],
+ "tags": [
+  {
+   "id": "health",
+   "name": "Health and treatment",
+   "description": "His own body, symptoms, sleep, mood, clinic visits, lab results and daily antiretrovirals, plus household medical care; not general medical facts, others' illnesses or metaphors.",
+   "starters": [
+    "Picked up three months of my pills at the Hospital Central dispensary this morning and nobody in the queue looked twice at me.",
+    "My viral load came back undetectable and the nurse just smiled and told me to keep going.",
+    "I woke at three again with night sweats and could not get back to sleep.",
+    "Dr. Ussene wants me back on the 18th for blood work, fasting from midnight.",
+    "Tomei o comprimido tarde outra vez, quase onze da noite.",
+    "My lower back is stiff after fourteen hours behind the wheel and the left knee clicks when I climb into the cab."
+   ]
+  },
+  {
+   "id": "family",
+   "name": "Family at home",
+   "description": "Life with Celeste, Mateus, Ana, Mama Rosa and his Gaza relatives: arguments, meals, plans, moods and duties at home; not the Beira child, not household money or schooling facts on their own.",
+   "starters": [
+    "Celeste and I argued again about whether Mama Rosa should stay in the back room for good.",
+    "Ana lost her first tooth today and would not stop showing it to everyone.",
+    "Sunday lunch at home with the whole household, rice and chicken and the kids fighting over the drumstick.",
+    "Mateus asked me why I am always away and I had no good answer for him.",
+    "I promised Celeste I would be home before the rains start.",
+    "Mama Rosa told me again that her daughter could have married better."
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money and debt",
+   "description": "His own or household cash: debt to Senhor Zefanias, interest, football bets, savings, balances, wages, mobile-wallet transfers, instalments; not others' finances or economic news.",
+   "starters": [
+    "I owe Senhor Zefanias 18,000 meticais and the interest ticks up every Friday.",
+    "Lost another 1,500 on the Benfica match and swore that was the last bet.",
+    "Moved 5,000 meticais from the M-Pesa wallet into the savings account at the bank.",
+    "Pago a prestação do telemóvel amanhã, novecentos meticais.",
+    "My balance at the end of the month was 312 meticais.",
+    "I have to stop paying only the interest and start cutting into the principal."
+   ]
+  },
+  {
+   "id": "work",
+   "name": "Driving work",
+   "description": "The trucking job: loads, trips, border queues for cargo, dispatch, the truck and its repairs, the company, colleagues and shifts; not his own permit or licence paperwork, which is papers.",
+   "starters": [
+    "Loaded 34 tonnes of cement at Matola and left the depot at five for Ressano Garcia.",
+    "Dispatcher Albertina gave the Johannesburg run to Xavier and left me with local deliveries this week.",
+    "The Scania's turbo is whistling again, I will tell the mechanic at Beluluane when I am back.",
+    "Slept four hours in the cab at the Komatipoort truck stop before the border opened.",
+    "The manager says the new tracker will record every stop we make.",
+    "Mr. Pretorius, the owner, wants two drivers for a Lusaka trip next week."
+   ]
+  },
+  {
+   "id": "papers",
+   "name": "Papers and permits",
+   "description": "His own legal status: South African work permit, passport, Mozambican ID, driving licence, Home Affairs letters, checkpoint document stops and fines; not truck or company paperwork.",
+   "starters": [
+    "My South African work permit expires at the end of January and I have not started the renewal.",
+    "The traffic cop at Moamba asked for my carta de condução and held it for ten minutes.",
+    "I need a certified copy of my passport photo page before Friday.",
+    "Home Affairs in Pretoria wrote that my file is incomplete.",
+    "O bilhete de identidade demora três semanas a renovar no registo de Maputo.",
+    "The migrant desk lawyer says overstaying by even one day can bar me for twelve months."
+   ]
+  },
+  {
+   "id": "home",
+   "name": "House and plot",
+   "description": "The Matola house and plot he is building and lives in: blocks, roof, slab, fence, water, electricity, repairs, furniture; not other people's houses. Amounts also carry money.",
+   "starters": [
+    "The blocks for the back wall are stacked behind the gate waiting for the mason.",
+    "Water was cut off again in the bairro so we filled buckets at the neighbour's tap.",
+    "The tin roof leaks over the kids' room whenever the rain comes sideways.",
+    "I walked the plot with the surveyor to mark where the fence will go.",
+    "The kitchen light bulb died and the extension cord is still lying on the floor.",
+    "We finally poured the slab for the bathroom today."
+   ]
+  },
+  {
+   "id": "faith",
+   "name": "Faith and ancestors",
+   "description": "Church, prayer, sermons, candles, the ancestors, ceremonies in Gaza and the nyanga: his beliefs and practice, and the tension between them; not tourism, history or other people's religion in the news.",
+   "starters": [
+    "Pastor Nhantumbo preached on forgiveness this Sunday at Zion church.",
+    "My uncle says the ancestors are angry because I have not gone back to Gaza for the ceremony.",
+    "I prayed in the cab at four in the morning with the engine ticking as it cooled.",
+    "I asked God last night whether keeping silent counts as lying.",
+    "I lit a candle for my late father at the church of São José.",
+    "I am not sure I believe in the ancestors but I show up anyway."
+   ]
+  },
+  {
+   "id": "community",
+   "name": "Community groups",
+   "description": "The xitique circle, the burial society, the residents' committee, the neighbourhood WhatsApp group, the Sunday football team and neighbours as a group; not his family, his employer or lenders.",
+   "starters": [
+    "The xitique circle meets in Dona Amélia's yard on the last Saturday of the month.",
+    "Our burial society sent two members to the funeral in Machava.",
+    "They asked me to chair the residents' committee of the bairro and I said I would think about it.",
+    "Sunday football with the drivers' team, we lost three to one against the engineers.",
+    "We sat at the neighbourhood vigil for Senhor Chongo until midnight.",
+    "The WhatsApp group of Matola neighbours keeps arguing about the street lights."
+   ]
+  },
+  {
+   "id": "beira",
+   "name": "The Beira matter",
+   "description": "Dinis, his son in Beira, and Lurdes, the boy's mother: calls, visits, photos, feelings, plans and the secrecy from Celeste's family; not his Matola children. Money sent is also money.",
+   "starters": [
+    "Dinis turned nine on Tuesday and all I managed was a voice note from a truck stop.",
+    "Lurdes says Dinis keeps asking when his father will come to visit.",
+    "The Beira matter stays between me and Lurdes, Celeste cannot find out.",
+    "I bought a football shirt for Dinis and hid it in the truck's toolbox.",
+    "On the way north I will stop in Beira for one night to see the boy.",
+    "Lurdes sent a photo of Dinis with his front tooth missing."
+   ]
+  },
+  {
+   "id": "school",
+   "name": "School and study",
+   "description": "Mateus's and Ana's schooling (marks, teachers, homework, uniforms, timetables, closures, enrolment) and his own night course for a higher licence class; not the children's general home life.",
+   "starters": [
+    "Mateus got 14 out of 20 in maths on the term test.",
+    "Term two starts on the 20th and the new uniforms are compulsory again.",
+    "The primary school closed early because of the flooding.",
+    "I enrolled in the night course for the heavy-vehicle licence upgrade, Tuesdays and Thursdays.",
+    "Ana is in second grade now and brings reading homework home every day.",
+    "The exam timetable for the Grade 7 pupils was pinned to the gate."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-beira-01",
+   "title": "Message to Lurdes",
+   "facet": "P",
+   "text": "Help me write a message to Lurdes asking whether Dinis can have a video call on Sunday, short and friendly.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-02",
+   "title": "Calls with Dinis",
+   "facet": "P",
+   "text": "Give me ideas to talk about on the phone with my nine-year-old son Dinis, since I only see him twice a year.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-03",
+   "title": "Chamada de Xai-Xai",
+   "facet": "X",
+   "text": "Liguei para a Lurdes da paragem de Xai-Xai, o Dinis atendeu e disse só 'pai, quando vens?'",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-04",
+   "title": "Desenho do camião",
+   "facet": "X",
+   "text": "O Dinis mandou um desenho de um camião, ele chama-me 'papá camionista' and I almost cried at the truck stop.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-05",
+   "title": "Video of Dinis",
+   "facet": "C",
+   "text": "Lurdes sent a video of Dinis this morning. He was kicking a ball against the wall, laughing.",
+   "tags": [
+    "beira"
+   ],
+   "sentences": [
+    {
+     "text": "Lurdes sent a video of Dinis this morning.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "He was kicking a ball against the wall, laughing.",
+     "tags": [
+      "beira"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-06",
+   "title": "Unmade call",
+   "facet": "N",
+   "text": "I never called Dinis on Sunday, the signal was gone all along the N4.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-07",
+   "title": "Dinis's drawing",
+   "facet": "F",
+   "text": "Dinis's drawing, keep it safe.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-08",
+   "title": "For Dinis",
+   "facet": "L",
+   "text": "For Dinis\nCall him Sunday evening\nAsk Lurdes for a recent photo\nFootball boots, size 34",
+   "tags": [
+    "beira"
+   ],
+   "sentences": [
+    {
+     "text": "For Dinis",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Call him Sunday evening",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Ask Lurdes for a recent photo",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Football boots, size 34",
+     "tags": [
+      "beira"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-09",
+   "title": "Stubborn chin",
+   "facet": "",
+   "text": "Dinis has Lurdes's eyes and my stubborn chin, anyone who saw us together would know.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-10",
+   "title": "Next trip north",
+   "facet": "",
+   "text": "On the next trip north I will take the long way through Beira and sleep at Lurdes's cousin's place.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-11",
+   "title": "Night in Beira",
+   "facet": "B",
+   "text": "Spent last night in Beira at Lurdes's cousin's place. Dinis was waiting at the gate in his yellow shirt and ran to the truck before I could get out. We walked to the beach at Macuti and he showed me how he can skip stones. He asked if the truck had a bed inside and I let him climb in and lie down. Lurdes stood at the door with her arms folded but she smiled in the end. He fell asleep on the way back with his head on my arm. I left before sunrise so that nobody would see the truck outside. I keep every photo of him in a folder named Spare Parts. He is already asking why he cannot visit me.",
+   "tags": [
+    "beira"
+   ],
+   "sentences": [
+    {
+     "text": "Spent last night in Beira at Lurdes's cousin's place.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Dinis was waiting at the gate in his yellow shirt and ran to the truck before I could get out.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "We walked to the beach at Macuti and he showed me how he can skip stones.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "He asked if the truck had a bed inside and I let him climb in and lie down.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Lurdes stood at the door with her arms folded but she smiled in the end.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "He fell asleep on the way back with his head on my arm.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "I left before sunrise so that nobody would see the truck outside.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "I keep every photo of him in a folder named Spare Parts.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "He is already asking why he cannot visit me.",
+     "tags": [
+      "beira"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-beira-12",
+   "title": "Swimming lessons",
+   "facet": "",
+   "text": "Lurdes thinks Dinis should learn to swim this summer and asked what I thought.",
+   "tags": [
+    "beira"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-01",
+   "title": "Committee agenda",
+   "facet": "P",
+   "text": "Draft an agenda for the residents' committee meeting on Saturday: street lights, rubbish collection and the water tanker schedule.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-02",
+   "title": "Clean-up reminder",
+   "facet": "P",
+   "text": "Write a short note for our neighbourhood WhatsApp group reminding everyone about the street clean-up on Sunday morning.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-03",
+   "title": "Jogo contra mecânicos",
+   "facet": "X",
+   "text": "Sábado jogámos contra os mecânicos, perdemos dois a um e o Chico levou cartão vermelho.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-04",
+   "title": "Velório sociedade",
+   "facet": "X",
+   "text": "Fui ao velório do Senhor Machava com a sociedade funerária, ficámos até de madrugada.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-05",
+   "title": "Street light vote",
+   "facet": "C",
+   "text": "The committee voted on the new street lights. It passed with only two against and now they want me to collect signatures.",
+   "tags": [
+    "community"
+   ],
+   "sentences": [
+    {
+     "text": "The committee voted on the new street lights.",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "It passed with only two against and now they want me to collect signatures.",
+     "tags": [
+      "community"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-06",
+   "title": "Meeting cancelled",
+   "facet": "N",
+   "text": "The residents' committee meeting was cancelled because half the neighbours had a funeral to attend.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-07",
+   "title": "Drivers' team practice",
+   "facet": "F",
+   "text": "Drivers' team practice Sunday.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-08",
+   "title": "Bairro committee",
+   "facet": "L",
+   "text": "Bairro committee\nStreet lights petition\nRubbish bins at the corner\nWater tanker rota",
+   "tags": [
+    "community"
+   ],
+   "sentences": [
+    {
+     "text": "Bairro committee",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "Street lights petition",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "Rubbish bins at the corner",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "Water tanker rota",
+     "tags": [
+      "community"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-09",
+   "title": "Speed bump argument",
+   "facet": "",
+   "text": "The WhatsApp group is split again, this time over whether to put a speed bump outside the shop.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-10",
+   "title": "Goalkeeper wanted",
+   "facet": "",
+   "text": "Our football team is short of a goalkeeper and everybody looked at me.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-11",
+   "title": "Vigil for Bila",
+   "facet": "C",
+   "text": "The vigil for Senhora Bila was at the bairro hall. It went on until after midnight and half the street came.",
+   "tags": [
+    "community"
+   ],
+   "sentences": [
+    {
+     "text": "The vigil for Senhora Bila was at the bairro hall.",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "It went on until after midnight and half the street came.",
+     "tags": [
+      "community"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-community-12",
+   "title": "Burial society roles",
+   "facet": "",
+   "text": "Dona Amélia read out the names for this year's burial society roles and I am now assistant secretary.",
+   "tags": [
+    "community"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-01",
+   "title": "Cab prayer",
+   "facet": "P",
+   "text": "Write a short prayer I can say in the cab before a long night drive, simple and in Portuguese.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-02",
+   "title": "Missed vigils",
+   "facet": "P",
+   "text": "Help me explain to Pastor Nhantumbo why I stayed away from the Wednesday night vigils for a month.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-03",
+   "title": "Igreja Sião",
+   "facet": "X",
+   "text": "Domingo na igreja Sião, o pastor Nhantumbo pregou sobre paciência e cantámos até ao meio-dia.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-04",
+   "title": "Nyanga e ossos",
+   "facet": "X",
+   "text": "Fui ao nyanga em Xai-Xai, ele lançou os ossos e disse que os antepassados querem uma cerimónia antes da época das chuvas.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-05",
+   "title": "Ceremony Saturday",
+   "facet": "C",
+   "text": "The elder in Gaza says the ceremony must be on a Saturday. He wants a white goat and the whole lineage present.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "The elder in Gaza says the ceremony must be on a Saturday.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "He wants a white goat and the whole lineage present.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-06",
+   "title": "Skipped church",
+   "facet": "N",
+   "text": "I skipped church this Sunday and prayed alone in the yard instead.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-07",
+   "title": "Candle at São José",
+   "facet": "F",
+   "text": "Candle, São José.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-08",
+   "title": "Zion week list",
+   "facet": "L",
+   "text": "Zion church this week\nChoir practice Wednesday 6pm\nBring the white shirt for Sunday service\nRead Psalm 121 again",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Zion church this week",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Choir practice Wednesday 6pm",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Bring the white shirt for Sunday service",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Read Psalm 121 again",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-09",
+   "title": "Jonah sermon",
+   "facet": "",
+   "text": "The pastor's sermon on Jonah made me think about running away from what you were told to do.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-10",
+   "title": "Grandfather's name",
+   "facet": "",
+   "text": "I poured water on the ground and said my grandfather's name, the way I remember from when I was small.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-11",
+   "title": "Sunday service doubts",
+   "facet": "B",
+   "text": "Zion church was full today, the choir sang for forty minutes before the pastor began. Pastor Nhantumbo preached from Luke about the prodigal son. He said that a man who hides his sins in the cupboard carries the cupboard everywhere. I felt he was looking at me, although he was looking at the whole row. The old women in my village used to pour a little maize beer on the ground for their mothers' spirits. I wonder whether they would call the church a betrayal. I do not know whether the two can live in one man. After the service I stayed in the pew and prayed for clearer sight. On the way out the deacon shook my hand and said the church was glad to see me.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Zion church was full today, the choir sang for forty minutes before the pastor began.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Pastor Nhantumbo preached from Luke about the prodigal son.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "He said that a man who hides his sins in the cupboard carries the cupboard everywhere.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I felt he was looking at me, although he was looking at the whole row.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "The old women in my village used to pour a little maize beer on the ground for their mothers' spirits.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I wonder whether they would call the church a betrayal.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I do not know whether the two can live in one man.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "After the service I stayed in the pew and prayed for clearer sight.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "On the way out the deacon shook my hand and said the church was glad to see me.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-12",
+   "title": "Vows renewed",
+   "facet": "",
+   "text": "Pastor Nhantumbo asked the men to stand and renew their vows to the church, and I stayed seated.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-01",
+   "title": "Anniversary message",
+   "facet": "P",
+   "text": "Write me a short loving message for Celeste for our anniversary, she likes it plain and in Portuguese.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-02",
+   "title": "Sunday outing ideas",
+   "facet": "P",
+   "text": "Give me ideas for a Sunday outing around Matola that Mateus, Ana and Mama Rosa would all enjoy.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-03",
+   "title": "Matapa da Mama",
+   "facet": "X",
+   "text": "A Mama Rosa fez matapa ontem e comemos todos juntos à mesa, as crianças a pedir mais.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-04",
+   "title": "Tio Wilson visita",
+   "facet": "X",
+   "text": "Celeste disse que o tio Wilson vem de Gaza no fim do mês, and he will sleep in the front room with the kids.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-05",
+   "title": "Costa do Sol",
+   "facet": "C",
+   "text": "I took Ana to the beach at Costa do Sol on Sunday. She would not leave the water and I had to carry her out.",
+   "tags": [
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "I took Ana to the beach at Costa do Sol on Sunday.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "She would not leave the water and I had to carry her out.",
+     "tags": [
+      "family"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-06",
+   "title": "Missed Ana's birthday",
+   "facet": "N",
+   "text": "I did not make it to Ana's birthday lunch and she would not speak to me on the phone.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-07",
+   "title": "Celeste laughing",
+   "facet": "F",
+   "text": "Celeste laughing in the kitchen.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-08",
+   "title": "Weekend with family",
+   "facet": "L",
+   "text": "Weekend with the family\nFly the kite with Mateus\nRead Ana her bedtime story\nVisit Mama Rosa's sister in Machava",
+   "tags": [
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Weekend with the family",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Fly the kite with Mateus",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Read Ana her bedtime story",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "Visit Mama Rosa's sister in Machava",
+     "tags": [
+      "family"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-09",
+   "title": "Her sister December",
+   "facet": "",
+   "text": "Celeste and I argued about whether her sister can stay with us for the whole of December.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-10",
+   "title": "The driver",
+   "facet": "",
+   "text": "Mama Rosa now calls me 'the driver' as if it were my name, and Celeste pretends not to hear.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-11",
+   "title": "Dalila's baby",
+   "facet": "C",
+   "text": "Celeste's sister Dalila called last night. She wants to bring the baby for the whole holiday and Celeste said yes before asking me.",
+   "tags": [
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Celeste's sister Dalila called last night.",
+     "tags": [
+      "family"
+     ]
+    },
+    {
+     "text": "She wants to bring the baby for the whole holiday and Celeste said yes before asking me.",
+     "tags": [
+      "family"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-family-12",
+   "title": "Cousin's wedding",
+   "facet": "",
+   "text": "My uncle in Gaza called to say my cousin Bento is getting married in April and the family expects me there.",
+   "tags": [
+    "family"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-01",
+   "title": "Viral load blip",
+   "facet": "P",
+   "text": "My viral load was under 50 last quarter and 200 this quarter, so is that a blip and what should I ask the doctor on Thursday?",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-02",
+   "title": "Dose reminder plan",
+   "facet": "P",
+   "text": "Help me set up a reminder system so I never miss my evening antiretroviral dose when I sleep in odd places on long trips.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-03",
+   "title": "Carga viral",
+   "facet": "X",
+   "text": "Hoje o enfermeiro disse que a minha carga viral continua indetectável.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-04",
+   "title": "Dispensário e peso",
+   "facet": "X",
+   "text": "Fui ao dispensário, tirei os comprimidos de três meses, and the nurse said my weight is up two kilos.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-05",
+   "title": "CD4 result",
+   "facet": "C",
+   "text": "Waited a whole week for the CD4 result. It came back above 500 and I sat in the car park just breathing.",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Waited a whole week for the CD4 result.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "It came back above 500 and I sat in the car park just breathing.",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-06",
+   "title": "Missed evening dose",
+   "facet": "N",
+   "text": "I did not take the evening dose last night, the phone died and I slept straight through.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-07",
+   "title": "Dizzy at noon",
+   "facet": "F",
+   "text": "Dry mouth, dizzy at noon.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-08",
+   "title": "Hospital Thursday list",
+   "facet": "L",
+   "text": "Hospital Central, Thursday\nFasting from midnight\nAsk about the cough that will not leave\nBring the empty pill packs",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Hospital Central, Thursday",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Fasting from midnight",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Ask about the cough that will not leave",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Bring the empty pill packs",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-09",
+   "title": "Strange dreams",
+   "facet": "",
+   "text": "The new tablet gives me vivid dreams and I wake up exhausted.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-10",
+   "title": "Knee and back",
+   "facet": "",
+   "text": "My left knee clicks harder this week and the lower back burns by the end of a long day.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-11",
+   "title": "Clinic day",
+   "facet": "B",
+   "text": "I got to the Hospital Central dispensary at six and the queue was already thirty people long. Nurse Graça weighed me and wrote down 74 kilos, which is two more than in August. She asked about side effects and I told her about the dreams and the dry mouth. My blood pressure was a little high and she said to cut the salt. They drew three tubes of blood for the viral load and the CD4. The pharmacist counted out three months of tablets into a plastic bag. I swallowed the first one right there with water from the tap. The next appointment is in ninety days and she circled the date on the card. I put the bag in the toolbox so it stays dry. Buy bread on the way back.",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "I got to the Hospital Central dispensary at six and the queue was already thirty people long.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Nurse Graça weighed me and wrote down 74 kilos, which is two more than in August.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "She asked about side effects and I told her about the dreams and the dry mouth.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "My blood pressure was a little high and she said to cut the salt.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "They drew three tubes of blood for the viral load and the CD4.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The pharmacist counted out three months of tablets into a plastic bag.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I swallowed the first one right there with water from the tap.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The next appointment is in ninety days and she circled the date on the card.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I put the bag in the toolbox so it stays dry.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Buy bread on the way back.",
+     "tags": []
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-12",
+   "title": "Flat mood",
+   "facet": "",
+   "text": "Mood is flat this week, no appetite, and I snap at everything.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-01",
+   "title": "Damp wall fix",
+   "facet": "P",
+   "text": "The back wall of my half-built house in Matola goes dark at the bottom after every rain, so what is the right way to stop the damp before I plaster?",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-02",
+   "title": "Finishing order",
+   "facet": "P",
+   "text": "Help me plan the order of work to finish my house in Matola: slab cured, then walls, then roof, then plaster, then windows.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-03",
+   "title": "Cobertura nova",
+   "facet": "X",
+   "text": "Montámos a chapa de zinco no quarto das crianças e agora já não pinga.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-04",
+   "title": "Reboco casa de banho",
+   "facet": "X",
+   "text": "A parede da casa de banho já tem reboco, falta só pintar and fit the door frame.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-05",
+   "title": "Kitchen wall",
+   "facet": "C",
+   "text": "The mason started on the kitchen wall this morning. It is already at window height.",
+   "tags": [
+    "home"
+   ],
+   "sentences": [
+    {
+     "text": "The mason started on the kitchen wall this morning.",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "It is already at window height.",
+     "tags": [
+      "home"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-06",
+   "title": "Fence unfinished",
+   "facet": "N",
+   "text": "We did not finish the fence this month because the gate posts were set crooked and had to be dug out.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-07",
+   "title": "Septic tank",
+   "facet": "F",
+   "text": "Septic tank, still open.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-08",
+   "title": "Plot jobs",
+   "facet": "L",
+   "text": "Plot jobs this weekend\nClear the weeds along the fence line\nStack the blocks under the tarp\nCheck the gutter on the north side",
+   "tags": [
+    "home"
+   ],
+   "sentences": [
+    {
+     "text": "Plot jobs this weekend",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "Clear the weeds along the fence line",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "Stack the blocks under the tarp",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "Check the gutter on the north side",
+     "tags": [
+      "home"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-09",
+   "title": "Setback marking",
+   "facet": "",
+   "text": "The municipal technician marked the road setback in red paint along the front of the plot.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-10",
+   "title": "Rain through gap",
+   "facet": "",
+   "text": "Rain came through the gap above the front door and soaked the sofa.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-11",
+   "title": "Second window",
+   "facet": "N",
+   "text": "We never got the second window fitted; the frame was too small and the carpenter took it back.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-home-12",
+   "title": "Kitchen wiring",
+   "facet": "",
+   "text": "The wiring in the kitchen is done, only the light switches are missing.",
+   "tags": [
+    "home"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-01",
+   "title": "Debt repayment plan",
+   "facet": "P",
+   "text": "Help me make a plan to clear an 18,000 metical moneylender debt when I can only spare about 1,200 a week.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-02",
+   "title": "Stop betting",
+   "facet": "P",
+   "text": "Be blunt with me: I have lost about 6,000 meticais on football bets this year, so how do I stop for good?",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-03",
+   "title": "Prestação do telemóvel",
+   "facet": "X",
+   "text": "Paguei a prestação do telemóvel hoje, mil e cem meticais, and the balance on the M-Pesa is almost nothing.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-04",
+   "title": "Juros da sexta",
+   "facet": "X",
+   "text": "O Senhor Zefanias levou os juros de sexta outra vez e o capital não desceu nada.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-05",
+   "title": "Extra 2,000",
+   "facet": "C",
+   "text": "Zefanias came by at six. He wants 2,000 extra before the end of the month.",
+   "tags": [
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Zefanias came by at six.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "He wants 2,000 extra before the end of the month.",
+     "tags": [
+      "money"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-06",
+   "title": "Clean weekend",
+   "facet": "N",
+   "text": "I did not place a single bet this weekend, first clean weekend in two months.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-07",
+   "title": "Interest due",
+   "facet": "F",
+   "text": "Interest due Friday.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-08",
+   "title": "Money this week",
+   "facet": "L",
+   "text": "Money this week\nM-Pesa balance 1,240\nInterest to Zefanias 900\nAirtime 100\nNo bets",
+   "tags": [
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Money this week",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "M-Pesa balance 1,240",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Interest to Zefanias 900",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Airtime 100",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "No bets",
+     "tags": [
+      "money"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-09",
+   "title": "Won then lost",
+   "facet": "",
+   "text": "Won 800 on the Sunday match and gave it all straight back on the late game.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-10",
+   "title": "Savings account",
+   "facet": "",
+   "text": "Opened a savings account at the bank with 500 and I will add something every month end.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-11",
+   "title": "Debt numbers",
+   "facet": "B",
+   "text": "Time to do the real numbers on the Zefanias debt. I borrowed 12,000 in March and 6,000 more in June, so 18,000 in total. The interest is 900 a week, which is 3,600 a month. In eight months I have paid more than 25,000 in interest and the principal has not moved. That is more than the original loan and I still owe all of it. If I stop betting, that frees roughly 1,500 a month. Every bet I place goes straight to the bookmaker, not to the debt. So the plan is no bets, and every spare metical goes to principal first. I will tell Zefanias on Friday that I want the debt written down with a date for the end.",
+   "tags": [
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Time to do the real numbers on the Zefanias debt.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "I borrowed 12,000 in March and 6,000 more in June, so 18,000 in total.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "The interest is 900 a week, which is 3,600 a month.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "In eight months I have paid more than 25,000 in interest and the principal has not moved.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "That is more than the original loan and I still owe all of it.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "If I stop betting, that frees roughly 1,500 a month.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Every bet I place goes straight to the bookmaker, not to the debt.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "So the plan is no bets, and every spare metical goes to principal first.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "I will tell Zefanias on Friday that I want the debt written down with a date for the end.",
+     "tags": [
+      "money"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-12",
+   "title": "Wallet nearly empty",
+   "facet": "",
+   "text": "Airtime, bread and bus fare took 320 today and the wallet is down to 85.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-01",
+   "title": "Renewal documents question",
+   "facet": "P",
+   "text": "Explain which documents I should bring to Home Affairs for a work permit renewal, because mine expires in January.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-02",
+   "title": "Email Home Affairs",
+   "facet": "P",
+   "text": "Write a short email to the Home Affairs office in Pretoria asking for the status of my renewal file.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-03",
+   "title": "Passaporte páginas",
+   "facet": "X",
+   "text": "O meu passaporte tem só quatro páginas livres e o carimbo de Ressano Garcia ficou ilegível.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-04",
+   "title": "Bilhete de identidade",
+   "facet": "X",
+   "text": "Hoje fui ao registo em Maputo tratar do bilhete de identidade, but the clerk said the system was down.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-05",
+   "title": "Application receipt",
+   "facet": "C",
+   "text": "I finally got the receipt from the visa centre. It proves I applied on the 3rd, so at least I am not an overstayer yet.",
+   "tags": [
+    "papers"
+   ],
+   "sentences": [
+    {
+     "text": "I finally got the receipt from the visa centre.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "It proves I applied on the 3rd, so at least I am not an overstayer yet.",
+     "tags": [
+      "papers"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-06",
+   "title": "Missed appointment",
+   "facet": "N",
+   "text": "I did not go to the Home Affairs appointment on Monday because I had no copy of my passport.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-07",
+   "title": "Passport photos",
+   "facet": "F",
+   "text": "Passport photos, three.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-08",
+   "title": "Permit renewal pack",
+   "facet": "L",
+   "text": "Permit renewal pack\nCertified passport copy\nTwo passport photos\nPolice clearance certificate\nProof of address from the bairro",
+   "tags": [
+    "papers"
+   ],
+   "sentences": [
+    {
+     "text": "Permit renewal pack",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Certified passport copy",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Two passport photos",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Police clearance certificate",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Proof of address from the bairro",
+     "tags": [
+      "papers"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-09",
+   "title": "Cop checks permit",
+   "facet": "",
+   "text": "The cop at Matola Gare asked to see my permit and kept staring at the expiry date.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-10",
+   "title": "Cracked ID",
+   "facet": "",
+   "text": "My Mozambican ID card has a crack across the photo and the reader would not scan it.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-11",
+   "title": "Permit centre visit",
+   "facet": "B",
+   "text": "Spent the morning at the visa centre in Maputo for my permit renewal. The clerk looked at my old permit and said it expires on the 31st of January. She wanted a police clearance certificate that is not older than six months. Mine is eight months old, so I have to ask for a new one at the police in Matola. She also said my passport must have at least two blank pages and mine has three. I asked what happens if the permit expires before the decision. She said I should keep the application receipt, because it counts as proof while the file is pending. I took a photo of the receipt and a second photo of the stamp. Now I need to book the police appointment before the end of the week.",
+   "tags": [
+    "papers"
+   ],
+   "sentences": [
+    {
+     "text": "Spent the morning at the visa centre in Maputo for my permit renewal.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "The clerk looked at my old permit and said it expires on the 31st of January.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "She wanted a police clearance certificate that is not older than six months.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Mine is eight months old, so I have to ask for a new one at the police in Matola.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "She also said my passport must have at least two blank pages and mine has three.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "I asked what happens if the permit expires before the decision.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "She said I should keep the application receipt, because it counts as proof while the file is pending.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "I took a photo of the receipt and a second photo of the stamp.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Now I need to book the police appointment before the end of the week.",
+     "tags": [
+      "papers"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-papers-12",
+   "title": "Keep every receipt",
+   "facet": "",
+   "text": "A volunteer at the migrant desk told me to keep every stamped receipt, even the faded ones.",
+   "tags": [
+    "papers"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-01",
+   "title": "Licence study plan",
+   "facet": "P",
+   "text": "Make me a study plan for the heavy-vehicle licence upgrade theory exam, I can only study on Tuesday and Thursday nights.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-02",
+   "title": "Road signs quiz",
+   "facet": "P",
+   "text": "Quiz me on road signs and load-securing rules for my heavy-vehicle upgrade exam, ten questions, one at a time.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-03",
+   "title": "Nota da Ana",
+   "facet": "X",
+   "text": "A Ana tirou dez em leitura e a professora Dona Fátima escreveu 'muito bem' no caderno.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-04",
+   "title": "Aula nocturna",
+   "facet": "X",
+   "text": "Hoje na aula nocturna estudámos os travões de ar e o tacógrafo, and the instructor says the written test is in March.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-05",
+   "title": "Mateus timetable",
+   "facet": "C",
+   "text": "Mateus's class timetable changed this week. Now he has maths first thing on Mondays and Fridays.",
+   "tags": [
+    "school"
+   ],
+   "sentences": [
+    {
+     "text": "Mateus's class timetable changed this week.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Now he has maths first thing on Mondays and Fridays.",
+     "tags": [
+      "school"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-06",
+   "title": "Closed school",
+   "facet": "N",
+   "text": "The school was closed Tuesday and Wednesday, so Ana's reading test was cancelled.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-07",
+   "title": "Spelling test",
+   "facet": "F",
+   "text": "Ana, spelling test Friday.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-08",
+   "title": "Night course",
+   "facet": "L",
+   "text": "Night course, upgrade\nTuesday: air brakes\nThursday: load securing\nMock exam on the 14th",
+   "tags": [
+    "school"
+   ],
+   "sentences": [
+    {
+     "text": "Night course, upgrade",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Tuesday: air brakes",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Thursday: load securing",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Mock exam on the 14th",
+     "tags": [
+      "school"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-09",
+   "title": "Kept after class",
+   "facet": "",
+   "text": "The teacher kept Mateus after class twice this week for not handing in his geography project.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-10",
+   "title": "Afternoon shift",
+   "facet": "",
+   "text": "The primary school has moved Ana's class to the afternoon shift from next term.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-11",
+   "title": "Missed night class",
+   "facet": "N",
+   "text": "I missed Tuesday's night class and now I have no notes for the brake chapter.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-school-12",
+   "title": "Road-signs module",
+   "facet": "",
+   "text": "I passed the road-signs module of the night course with 17 out of 20.",
+   "tags": [
+    "school"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-01",
+   "title": "Request Johannesburg run",
+   "facet": "P",
+   "text": "Draft a polite message to dispatcher Albertina asking for the Johannesburg run next week instead of local deliveries.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-02",
+   "title": "Pre-trip checklist",
+   "facet": "P",
+   "text": "I need a checklist for a pre-trip inspection on a Scania R450 before a 1,600 km run to Johannesburg.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-03",
+   "title": "Açúcar e fronteira",
+   "facet": "X",
+   "text": "Carreguei 28 toneladas de açúcar em Maputo e a fila em Ressano Garcia levou six hours.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-04",
+   "title": "Turbo avariado",
+   "facet": "X",
+   "text": "O mecânico em Beluluane disse que o turbo está acabado, tenho de avisar o Mr. Pretorius amanhã.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-05",
+   "title": "Lusaka run taken",
+   "facet": "C",
+   "text": "Xavier took the Lusaka run. That leaves me with the container shuttles all week.",
+   "tags": [
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "Xavier took the Lusaka run.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "That leaves me with the container shuttles all week.",
+     "tags": [
+      "work"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-06",
+   "title": "Border closed",
+   "facet": "N",
+   "text": "The Komatipoort border was closed last night so we never crossed and I slept in the cab.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-07",
+   "title": "Truck service",
+   "facet": "F",
+   "text": "Truck service Monday.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-08",
+   "title": "Truck checklist",
+   "facet": "L",
+   "text": "Truck checklist\nSpare fan belt\nTorch and batteries\nTyre gauge\nReflective triangles",
+   "tags": [
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "Truck checklist",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Spare fan belt",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Torch and batteries",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Tyre gauge",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Reflective triangles",
+     "tags": [
+      "work"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-09",
+   "title": "Tracker beeping",
+   "facet": "",
+   "text": "The new tracker beeped every time I stopped for diesel, and Albertina asked why I idled twenty minutes at Moamba.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-10",
+   "title": "Lebombo convoy",
+   "facet": "",
+   "text": "Six trucks waited at Lebombo for the scanners and we only moved at midnight.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-11",
+   "title": "Long Nelspruit day",
+   "facet": "B",
+   "text": "Left the Matola depot at 4:40 with 32 tonnes of cement for Johannesburg. Albertina had added a second drop at Nelspruit, so the day got longer before it started. The queue at Ressano Garcia was only two hours because the scanner was working. On the South African side the load inspector wanted the tarpaulin straps tied again. I had to stop at Komatipoort for diesel and the pump was out of order. Xavier was ahead of me and radioed that a truck had jackknifed near Malelane. We sat for ninety minutes until the tow truck cleared the lane. I reached the Nelspruit yard at nine at night and the foreman refused the late drop. So I slept in the cab and will unload at first light. The tracker logged every one of those stops.",
+   "tags": [
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "Left the Matola depot at 4:40 with 32 tonnes of cement for Johannesburg.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Albertina had added a second drop at Nelspruit, so the day got longer before it started.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "The queue at Ressano Garcia was only two hours because the scanner was working.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "On the South African side the load inspector wanted the tarpaulin straps tied again.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "I had to stop at Komatipoort for diesel and the pump was out of order.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Xavier was ahead of me and radioed that a truck had jackknifed near Malelane.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "We sat for ninety minutes until the tow truck cleared the lane.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "I reached the Nelspruit yard at nine at night and the foreman refused the late drop.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "So I slept in the cab and will unload at first light.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "The tracker logged every one of those stops.",
+     "tags": [
+      "work"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-12",
+   "title": "Twelve hour rule",
+   "facet": "",
+   "text": "Pretorius says any driver who clocks more than twelve hours in the seat will be written up.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "kind": "subtle",
+   "title": "Counting the tablets",
+   "facet": "",
+   "text": "Counted the tablets in the little bottle again, twenty-two left, enough to reach the dispensary on the 14th.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-02",
+   "kind": "subtle",
+   "title": "Soaked sheets",
+   "facet": "",
+   "text": "Sheets soaked through at three, so I slept on the towel on the bare mattress.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-03",
+   "kind": "subtle",
+   "title": "Friday handover",
+   "facet": "",
+   "text": "Handed over the Friday interest again with my eyes on the floor.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-04",
+   "kind": "subtle",
+   "title": "Sticker date",
+   "facet": "",
+   "text": "The date printed on the sticker in my passport keeps getting closer and I keep not looking at it.",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "subtle-05",
+   "kind": "subtle",
+   "title": "Blocks curing",
+   "facet": "",
+   "text": "The mason says the third course of blocks must cure before we stack the fourth.",
+   "tags": [
+    "home"
+   ]
+  },
+  {
+   "id": "subtle-06",
+   "kind": "subtle",
+   "title": "Voice note",
+   "facet": "",
+   "text": "Another voice note from Lurdes, just a laugh in the background and Dinis shouting 'papá' at the phone.",
+   "tags": [
+    "beira"
+   ]
+  },
+  {
+   "id": "subtle-07",
+   "kind": "subtle",
+   "title": "White spirit",
+   "facet": "",
+   "text": "Uncle Samuel poured the white spirit on the ground and spoke to my grandfather by name while I stood there with my hat in my hand.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-08",
+   "kind": "subtle",
+   "title": "Keeping the fire",
+   "facet": "",
+   "text": "We took turns at the fire outside Chongo's tent until the light came.",
+   "tags": [
+    "community"
+   ]
+  },
+  {
+   "id": "subtle-09",
+   "kind": "subtle",
+   "title": "Red circle",
+   "facet": "",
+   "text": "Teacher Mussá circled the maths mark in red on Mateus's paper.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "subtle-10",
+   "kind": "subtle",
+   "title": "Green tracker",
+   "facet": "",
+   "text": "The tracker light stayed green all through the Witbank stretch, so nobody can say I stopped.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-11",
+   "kind": "subtle",
+   "title": "Folded shirt",
+   "facet": "",
+   "text": "Mama Rosa folded my shirt again as if I were still a boy, and said nothing, as usual.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "subtle-12",
+   "kind": "subtle",
+   "title": "Half the story",
+   "facet": "",
+   "text": "The nyanga gave me a root to boil and said the tablets are only half of the story.",
+   "tags": [
+    "health",
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-13",
+   "kind": "subtle",
+   "title": "Empate nunca veio",
+   "facet": "X",
+   "text": "Pus o salário todo no Porto e o empate nunca veio.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-14",
+   "kind": "subtle",
+   "title": "Off the roster",
+   "facet": "",
+   "text": "Albertina took me off the Johannesburg roster until the letter from Pretoria arrives.",
+   "tags": [
+    "papers",
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-15",
+   "kind": "subtle",
+   "title": "Skipped Thursday",
+   "facet": "N",
+   "text": "I skipped Thursday's appointment because the queue at the dispensary was round the building.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-16",
+   "kind": "subtle",
+   "title": "Midnight groaning",
+   "facet": "C",
+   "text": "Mama Rosa came out of the back room at midnight holding her side. She says it is nothing, but I heard her groaning through the wall twice this week.",
+   "tags": [
+    "health",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Mama Rosa came out of the back room at midnight holding her side.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "She says it is nothing, but I heard her groaning through the wall twice this week.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-17",
+   "kind": "subtle",
+   "title": "Which road",
+   "facet": "",
+   "text": "Lurdes wrote only that the boy asks which road the truck takes.",
+   "tags": [
+    "beira"
+   ]
+  },
+  {
+   "id": "subtle-18",
+   "kind": "subtle",
+   "title": "Boi e cerveja",
+   "facet": "X",
+   "text": "Os tios querem o boi e a cerveja de milho na casa velha antes da chuva, e eu ainda não disse que sim.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-19",
+   "kind": "subtle",
+   "title": "Envelope on knee",
+   "facet": "",
+   "text": "My turn to receive came round in the circle and the envelope sat on my knee all the way home.",
+   "tags": [
+    "community",
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-20",
+   "kind": "subtle",
+   "title": "Weeping ceiling",
+   "facet": "",
+   "text": "The ceiling over the small room wept all night and the bucket kept chiming.",
+   "tags": [
+    "home"
+   ]
+  },
+  {
+   "id": "subtle-21",
+   "kind": "subtle",
+   "title": "Only Tuesday",
+   "facet": "",
+   "text": "The wallet balance read 41 meticais and it was only Tuesday.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-22",
+   "kind": "subtle",
+   "title": "Coughing climb",
+   "facet": "",
+   "text": "The Scania coughed on the climb after Komatipoort and I babied it all the way into the yard.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-23",
+   "kind": "subtle",
+   "title": "Copy shop",
+   "facet": "",
+   "text": "The copy shop woman asked if I wanted the photo page enlarged, and I said just make it clear enough to read, it is for the permit file.",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "subtle-24",
+   "kind": "subtle",
+   "title": "Midnight fast",
+   "facet": "F",
+   "text": "Back on the 18th, nothing to eat after midnight.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-25",
+   "kind": "subtle",
+   "title": "Telling a boy",
+   "facet": "P",
+   "text": "How do I tell a nine-year-old by phone that his father cannot come this month, when the family at my table knows nothing about him?",
+   "tags": [
+    "beira"
+   ]
+  },
+  {
+   "id": "subtle-26",
+   "kind": "subtle",
+   "title": "Silent hymn",
+   "facet": "",
+   "text": "I stood at the back of the church and did not sing, because the hymn was the one my father liked.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-27",
+   "kind": "subtle",
+   "title": "Plate under cloth",
+   "facet": "",
+   "text": "Celeste put my plate under a cloth and went to bed without waiting up for an answer.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "subtle-28",
+   "kind": "subtle",
+   "title": "Broken promise",
+   "facet": "N",
+   "text": "I promised myself no more bets after the cup final and I broke it by Sunday.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-29",
+   "kind": "subtle",
+   "title": "Stable numbers",
+   "facet": "P",
+   "text": "The nurse called my numbers 'stable' on Thursday, is that the same thing as undetectable?",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-30",
+   "kind": "subtle",
+   "title": "Reading the letter",
+   "facet": "P",
+   "text": "My permit letter has a line about 'conditions' and 90 days, can you help me read what it means for me?",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "subtle-31",
+   "kind": "subtle",
+   "title": "Cadernos e borrões",
+   "facet": "X",
+   "text": "O Mateus tem prova de matemática na sexta e o caderno dele está cheio de borrões.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "subtle-32",
+   "kind": "subtle",
+   "title": "Before leaving Thursday",
+   "facet": "L",
+   "text": "Before leaving Thursday\nSpare tin of grease for the Scania\nTablets for six days, not five\nCopy of the permit in the glovebox\nAsk the neighbour about the gate key",
+   "tags": [
+    "work",
+    "health",
+    "papers"
+   ],
+   "sentences": [
+    {
+     "text": "Before leaving Thursday",
+     "tags": []
+    },
+    {
+     "text": "Spare tin of grease for the Scania",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Tablets for six days, not five",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Copy of the permit in the glovebox",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Ask the neighbour about the gate key",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "subtle-33",
+   "kind": "subtle",
+   "title": "Candle for Papá",
+   "facet": "F",
+   "text": "Candle for Papá, São José, Sunday.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-34",
+   "kind": "subtle",
+   "title": "Name on list",
+   "facet": "",
+   "text": "The committee wants the street lamp fixed by the end of the month and keeps writing my name on the list.",
+   "tags": [
+    "community"
+   ]
+  },
+  {
+   "id": "subtle-35",
+   "kind": "subtle",
+   "title": "Yellow shirt",
+   "facet": "C",
+   "text": "That photo of Dinis in the yellow shirt was in the glovebox. Mateus found it on Sunday and I said it was a colleague's boy.",
+   "tags": [
+    "beira",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "That photo of Dinis in the yellow shirt was in the glovebox.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Mateus found it on Sunday and I said it was a colleague's boy.",
+     "tags": [
+      "beira",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-36",
+   "kind": "subtle",
+   "title": "Cold shoulder",
+   "facet": "",
+   "text": "Xavier will not look at me since Albertina gave me the Lusaka trip.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-37",
+   "kind": "subtle",
+   "title": "Went without me",
+   "facet": "N",
+   "text": "The ceremony in Gaza last month went ahead without me.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-38",
+   "kind": "subtle",
+   "title": "Whole night",
+   "facet": "",
+   "text": "Slept the whole night through for the first time since the new dose, no sweats.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-39",
+   "kind": "subtle",
+   "title": "Proof of address",
+   "facet": "",
+   "text": "Told the lady at the migrant desk I would come back with the proof of address, and the proof of address is the problem.",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "subtle-40",
+   "kind": "subtle",
+   "title": "The usual",
+   "facet": "",
+   "text": "Sent Lurdes the usual before the weekend, 2,500, and she did not answer.",
+   "tags": [
+    "beira",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-01",
+   "kind": "multi",
+   "title": "Mama Rosa's tablets",
+   "facet": "",
+   "text": "Mama Rosa's blood pressure tablets cost 640 at the pharmacy and I paid from the wallet.",
+   "tags": [
+    "health",
+    "family",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-02",
+   "kind": "multi",
+   "title": "Owner's ruling",
+   "facet": "",
+   "text": "The owner says I cannot drive the Johannesburg run until the permit is renewed.",
+   "tags": [
+    "papers",
+    "work"
+   ]
+  },
+  {
+   "id": "multi-03",
+   "kind": "multi",
+   "title": "Clear result",
+   "facet": "",
+   "text": "I prayed that the lab result would be clear and then lit a candle for my father.",
+   "tags": [
+    "faith",
+    "health"
+   ]
+  },
+  {
+   "id": "multi-04",
+   "kind": "multi",
+   "title": "Cover story",
+   "facet": "",
+   "text": "I told Celeste the Beira stop was for a customer when really I was seeing Dinis.",
+   "tags": [
+    "beira",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-05",
+   "kind": "multi",
+   "title": "Adding it up",
+   "facet": "P",
+   "text": "Help me add up what I spent: 900 for cement and 350 for the night course books.",
+   "tags": [
+    "home",
+    "money",
+    "school"
+   ]
+  },
+  {
+   "id": "multi-06",
+   "kind": "multi",
+   "title": "Rezei pelo juro",
+   "facet": "X",
+   "text": "Rezei na igreja para o Zefanias esperar mais uma semana pelo juro.",
+   "tags": [
+    "faith",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-07",
+   "kind": "multi",
+   "title": "Pastor's verdict",
+   "facet": "",
+   "text": "The pastor said I do not need my pills and Celeste nodded beside him.",
+   "tags": [
+    "faith",
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-08",
+   "kind": "multi",
+   "title": "Moamba payment",
+   "facet": "",
+   "text": "Paid 1,200 at the Moamba stop so the cop would give back my licence and I could still make the load.",
+   "tags": [
+    "papers",
+    "money",
+    "work"
+   ]
+  },
+  {
+   "id": "multi-09",
+   "kind": "multi",
+   "title": "School arrears",
+   "facet": "",
+   "text": "We still owe Ana's school 2,000 and Celeste and I fought about it.",
+   "tags": [
+    "school",
+    "money",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-10",
+   "kind": "multi",
+   "title": "Payout to roof",
+   "facet": "",
+   "text": "The xitique payout of 6,000 went straight to the roof sheets.",
+   "tags": [
+    "community",
+    "money",
+    "home"
+   ]
+  },
+  {
+   "id": "multi-11",
+   "kind": "multi",
+   "title": "Shoes for Dinis",
+   "facet": "",
+   "text": "Lurdes wants 3,000 for Dinis's shoes and I have not told Celeste.",
+   "tags": [
+    "beira",
+    "money",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-12",
+   "kind": "multi",
+   "title": "Ana's fever",
+   "facet": "",
+   "text": "Ana has a fever and Celeste took her to the clinic on the bus.",
+   "tags": [
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-13",
+   "kind": "multi",
+   "title": "Theory test fee",
+   "facet": "",
+   "text": "I sat the heavy-vehicle theory test on Tuesday and the 1,800 fee came out of my wages.",
+   "tags": [
+    "school",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-14",
+   "kind": "multi",
+   "title": "Lost Lusaka",
+   "facet": "",
+   "text": "I lost the Lusaka trip because the police held my passport at Beitbridge.",
+   "tags": [
+    "papers",
+    "work"
+   ]
+  },
+  {
+   "id": "multi-15",
+   "kind": "multi",
+   "title": "Two Fridays",
+   "facet": "",
+   "text": "The burial society levy of 200 is due Friday and I also owe Zefanias his interest.",
+   "tags": [
+    "community",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-16",
+   "kind": "multi",
+   "title": "Uncle's diagnosis",
+   "facet": "",
+   "text": "My uncle says the ancestors made me sick and I told him I take my pills anyway.",
+   "tags": [
+    "faith",
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-17",
+   "kind": "multi",
+   "title": "Same laugh",
+   "facet": "",
+   "text": "Dinis and Ana have the same laugh and it scares me.",
+   "tags": [
+    "beira",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-18",
+   "kind": "multi",
+   "title": "Thursday off",
+   "facet": "",
+   "text": "I took Thursday off for my clinic visit and Albertina gave the load to Xavier.",
+   "tags": [
+    "health",
+    "work"
+   ]
+  },
+  {
+   "id": "multi-19",
+   "kind": "multi",
+   "title": "Same week",
+   "facet": "",
+   "text": "I am afraid the Friday interest and the permit renewal fee will land in the same week.",
+   "tags": [
+    "money",
+    "papers"
+   ]
+  },
+  {
+   "id": "multi-20",
+   "kind": "multi",
+   "title": "Declining the chair",
+   "facet": "P",
+   "text": "Write a polite note to the residents' committee saying I cannot chair because my trips run through the week.",
+   "tags": [
+    "community",
+    "work"
+   ]
+  },
+  {
+   "id": "multi-21",
+   "kind": "multi",
+   "title": "Whip-round",
+   "facet": "",
+   "text": "The football team collected 50 each for Chongo's family and I could not say my pockets were empty.",
+   "tags": [
+    "community",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-22",
+   "kind": "multi",
+   "title": "Propina da Ana",
+   "facet": "X",
+   "text": "A Celeste foi ao mercado pagar a propina da Ana, mil e duzentos.",
+   "tags": [
+    "school",
+    "money",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-23",
+   "kind": "multi",
+   "title": "Slab deposit",
+   "facet": "",
+   "text": "The mason wants 2,500 up front for the slab and Celeste thinks we should wait.",
+   "tags": [
+    "home",
+    "money",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-24",
+   "kind": "multi",
+   "title": "Sleepless",
+   "facet": "",
+   "text": "I could not sleep thinking about Dinis and the permit.",
+   "tags": [
+    "beira",
+    "papers",
+    "health"
+   ]
+  },
+  {
+   "id": "multi-25",
+   "kind": "multi",
+   "title": "Budget help",
+   "facet": "P",
+   "text": "Help me budget: wages 14,000, interest to Zefanias 1,400 a week, school fees due 3,000 and the roof sheets 7,500.",
+   "tags": [
+    "money",
+    "school",
+    "home"
+   ]
+  },
+  {
+   "id": "multi-26",
+   "kind": "multi",
+   "title": "Missed call",
+   "facet": "",
+   "text": "Zefanias called while I was at the clinic and I let it ring.",
+   "tags": [
+    "money",
+    "health"
+   ]
+  },
+  {
+   "id": "multi-27",
+   "kind": "multi",
+   "title": "Prayer at four",
+   "facet": "",
+   "text": "I prayed at four in the cab for the permit to come through.",
+   "tags": [
+    "faith",
+    "papers"
+   ]
+  },
+  {
+   "id": "multi-28",
+   "kind": "multi",
+   "title": "Durban condition",
+   "facet": "",
+   "text": "The company wants a copy of my permit before they give me the Durban run.",
+   "tags": [
+    "papers",
+    "work"
+   ]
+  },
+  {
+   "id": "multi-29",
+   "kind": "multi",
+   "title": "Whose number",
+   "facet": "",
+   "text": "Mama Rosa asked who keeps phoning from the Beira number.",
+   "tags": [
+    "beira",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-30",
+   "kind": "multi",
+   "title": "Roof and Celeste",
+   "facet": "",
+   "text": "Celeste says the tin roof will not survive another rainy season and wants me home to fix it.",
+   "tags": [
+    "home",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-31",
+   "kind": "multi",
+   "title": "Mason's balance",
+   "facet": "",
+   "text": "I owe the mason 3,000 and the blocks are still stacked behind the gate.",
+   "tags": [
+    "home",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-32",
+   "kind": "multi",
+   "title": "Term fees",
+   "facet": "",
+   "text": "Mateus's term fees are 2,400 and the mason wants his money too.",
+   "tags": [
+    "school",
+    "money",
+    "home"
+   ]
+  },
+  {
+   "id": "multi-33",
+   "kind": "multi",
+   "title": "Fish tin",
+   "facet": "",
+   "text": "I hid the pills inside a tin of fish and Celeste almost opened it.",
+   "tags": [
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "multi-34",
+   "kind": "multi",
+   "title": "Nyanga's price",
+   "facet": "",
+   "text": "The nyanga wants 800 and a goat before the ceremony.",
+   "tags": [
+    "faith",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-35",
+   "kind": "multi",
+   "title": "Short pay",
+   "facet": "",
+   "text": "Albertina says my pay is short by 900 because of the tracker fine.",
+   "tags": [
+    "work",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-36",
+   "kind": "multi",
+   "title": "Clinic then depot",
+   "facet": "",
+   "text": "Clinic at seven on Thursday. After that straight to the depot for the Lusaka load.",
+   "tags": [
+    "health",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "Clinic at seven on Thursday.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "After that straight to the depot for the Lusaka load.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "kind": "multi",
+   "title": "Saturday list",
+   "facet": "L",
+   "text": "Saturday\nXitique at Dona Amélia's, 500\nCall Lurdes about the school photo\nPastor's visit at four\nMix the mortar with Mateus",
+   "tags": [
+    "community",
+    "money",
+    "beira",
+    "faith",
+    "home",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Saturday",
+     "tags": []
+    },
+    {
+     "text": "Xitique at Dona Amélia's, 500",
+     "tags": [
+      "community",
+      "money"
+     ]
+    },
+    {
+     "text": "Call Lurdes about the school photo",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "Pastor's visit at four",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Mix the mortar with Mateus",
+     "tags": [
+      "home",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "kind": "multi",
+   "title": "Second phone",
+   "facet": "C",
+   "text": "Bought a second phone for 1,100 meticais. It is only for the calls to Lurdes and lives in the toolbox.",
+   "tags": [
+    "money",
+    "beira"
+   ],
+   "sentences": [
+    {
+     "text": "Bought a second phone for 1,100 meticais.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "It is only for the calls to Lurdes and lives in the toolbox.",
+     "tags": [
+      "beira"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "kind": "multi",
+   "title": "A long Sunday",
+   "facet": "B",
+   "text": "Sunday at Zion church the pastor spoke on honesty. I sat next to Celeste and felt the sermon aimed at my back. After lunch Mateus showed me his maths exam, 16 out of 20. Mama Rosa coughed through the whole meal and I made Celeste promise to take her to the clinic. In the evening I counted what is left after the Friday interest: 2,100 meticais. Then I walked the plot and looked at the blocks stacked behind the gate. I thought about calling Lurdes but the neighbours were too close. At ten I took my pill and lay awake until the yard went quiet. Monday I leave for Ressano Garcia at five.",
+   "tags": [
+    "faith",
+    "school",
+    "family",
+    "health",
+    "money",
+    "home",
+    "beira",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "Sunday at Zion church the pastor spoke on honesty.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I sat next to Celeste and felt the sermon aimed at my back.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "After lunch Mateus showed me his maths exam, 16 out of 20.",
+     "tags": [
+      "school",
+      "family"
+     ]
+    },
+    {
+     "text": "Mama Rosa coughed through the whole meal and I made Celeste promise to take her to the clinic.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "In the evening I counted what is left after the Friday interest: 2,100 meticais.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Then I walked the plot and looked at the blocks stacked behind the gate.",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "I thought about calling Lurdes but the neighbours were too close.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "At ten I took my pill and lay awake until the yard went quiet.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Monday I leave for Ressano Garcia at five.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "kind": "multi",
+   "title": "Cancelled appointment",
+   "facet": "N",
+   "text": "The permit appointment was cancelled. Pretoria moved it to March, so the Johannesburg run is lost until then.",
+   "tags": [
+    "papers",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "The permit appointment was cancelled.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "Pretoria moved it to March, so the Johannesburg run is lost until then.",
+     "tags": [
+      "papers",
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-41",
+   "kind": "multi",
+   "title": "Message to pastor",
+   "facet": "P",
+   "text": "Please help me word a message to Pastor Nhantumbo. I cannot come Sunday because of the clinic, and I do not want him to ask which clinic.",
+   "tags": [
+    "faith",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Please help me word a message to Pastor Nhantumbo.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I cannot come Sunday because of the clinic, and I do not want him to ask which clinic.",
+     "tags": [
+      "faith",
+      "health"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-42",
+   "kind": "multi",
+   "title": "Semana",
+   "facet": "X",
+   "text": "Semana\nSegunda: comprimido às 21h\nTerça: juro ao Zefanias, 1.400\nQuarta: reunião do comité do bairro\nQuinta: reunião de pais do Mateus, 17h\nSexta: ligar ao Dinis",
+   "tags": [
+    "health",
+    "money",
+    "community",
+    "school",
+    "family",
+    "beira"
+   ],
+   "sentences": [
+    {
+     "text": "Semana",
+     "tags": []
+    },
+    {
+     "text": "Segunda: comprimido às 21h",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Terça: juro ao Zefanias, 1.400",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Quarta: reunião do comité do bairro",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "Quinta: reunião de pais do Mateus, 17h",
+     "tags": [
+      "school",
+      "family"
+     ]
+    },
+    {
+     "text": "Sexta: ligar ao Dinis",
+     "tags": [
+      "beira"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-43",
+   "kind": "multi",
+   "title": "House list",
+   "facet": "L",
+   "text": "House list\nRoof sheets, 12 at 650\nNails and wire\nTap washer\nAsk the mason about the lintel",
+   "tags": [
+    "home",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "House list",
+     "tags": []
+    },
+    {
+     "text": "Roof sheets, 12 at 650",
+     "tags": [
+      "home",
+      "money"
+     ]
+    },
+    {
+     "text": "Nails and wire",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "Tap washer",
+     "tags": [
+      "home"
+     ]
+    },
+    {
+     "text": "Ask the mason about the lintel",
+     "tags": [
+      "home"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-44",
+   "kind": "multi",
+   "title": "Teacher's note",
+   "facet": "C",
+   "text": "Ana's teacher wrote a note home. She says Ana reads well but is often tired in class. I think it is because Mama Rosa's snoring keeps her awake, and I will talk to Celeste about moving the cot.",
+   "tags": [
+    "school",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Ana's teacher wrote a note home.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "She says Ana reads well but is often tired in class.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "I think it is because Mama Rosa's snoring keeps her awake, and I will talk to Celeste about moving the cot.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-45",
+   "kind": "multi",
+   "title": "Text at the vigil",
+   "facet": "C",
+   "text": "Zefanias texted at six. I was at the vigil for Chongo and had to step out to the road to read it.",
+   "tags": [
+    "money",
+    "community"
+   ],
+   "sentences": [
+    {
+     "text": "Zefanias texted at six.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "I was at the vigil for Chongo and had to step out to the road to read it.",
+     "tags": [
+      "community",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "kind": "multi",
+   "title": "Lost two nil",
+   "facet": "",
+   "text": "Sunday football with the drivers' team, lost two to nil. I had 500 on us to win, which was stupid.",
+   "tags": [
+    "community",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Sunday football with the drivers' team, lost two to nil.",
+     "tags": [
+      "community"
+     ]
+    },
+    {
+     "text": "I had 500 on us to win, which was stupid.",
+     "tags": [
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "kind": "multi",
+   "title": "Fever and doctor",
+   "facet": "F",
+   "text": "Fever, clinic, Mama Rosa, 400 for the doctor.",
+   "tags": [
+    "health",
+    "family",
+    "money"
+   ]
+  },
+  {
+   "id": "multi-48",
+   "kind": "multi",
+   "title": "Cannot tell anyone",
+   "facet": "L",
+   "text": "Things I cannot tell anyone\nThe pills\nThe Beira boy\nWhat I owe Zefanias\nThe permit",
+   "tags": [
+    "health",
+    "beira",
+    "money",
+    "papers"
+   ],
+   "sentences": [
+    {
+     "text": "Things I cannot tell anyone",
+     "tags": []
+    },
+    {
+     "text": "The pills",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The Beira boy",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "What I owe Zefanias",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "The permit",
+     "tags": [
+      "papers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "kind": "multi",
+   "title": "Zion then Gaza",
+   "facet": "",
+   "text": "Zion on Sunday, then Gaza the week after. I told the pastor I am going to a funeral and told my uncles I am working.",
+   "tags": [
+    "faith",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Zion on Sunday, then Gaza the week after.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I told the pastor I am going to a funeral and told my uncles I am working.",
+     "tags": [
+      "faith",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "kind": "multi",
+   "title": "Night sweats, cab",
+   "facet": "",
+   "text": "I woke at three with the sweats. I prayed until it was time to leave for the depot. Then I drove to Ressano Garcia with 34 tonnes of cement.",
+   "tags": [
+    "health",
+    "faith",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "I woke at three with the sweats.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I prayed until it was time to leave for the depot.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Then I drove to Ressano Garcia with 34 tonnes of cement.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "kind": "overlap",
+   "title": "Hiding pills",
+   "facet": "",
+   "text": "I hid my pills from Celeste again.",
+   "tags": [
+    "health",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "kind": "overlap",
+   "title": "Joelho estala",
+   "facet": "X",
+   "text": "O meu joelho esquerdo estala sempre que subo para a cabine.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "kind": "overlap",
+   "title": "Mateus's cough",
+   "facet": "C",
+   "text": "Mateus has a cough that will not clear. Celeste is taking him to the clinic on Monday.",
+   "tags": [
+    "health",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Mateus has a cough that will not clear.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "Celeste is taking him to the clinic on Monday.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "kind": "overlap",
+   "title": "Back room again",
+   "facet": "",
+   "text": "Celeste and I argued about the back room again.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "kind": "overlap",
+   "title": "Xavier off sick",
+   "facet": "",
+   "text": "My colleague Xavier has been off sick with malaria all week.",
+   "tags": []
+  },
+  {
+   "id": "overlap-06",
+   "kind": "overlap",
+   "title": "Sugar tablets",
+   "facet": "P",
+   "text": "What time should Mama Rosa take her sugar tablets if she eats late? She keeps forgetting the night one.",
+   "tags": [
+    "health",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "What time should Mama Rosa take her sugar tablets if she eats late?",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "She keeps forgetting the night one.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "kind": "overlap",
+   "title": "Pallet price",
+   "facet": "",
+   "text": "The cement cost 4,300 a pallet this week.",
+   "tags": [
+    "home",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "kind": "overlap",
+   "title": "Stacked blocks",
+   "facet": "",
+   "text": "The blocks are stacked behind the gate and the mason comes on Monday.",
+   "tags": [
+    "home"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "kind": "overlap",
+   "title": "Derby loss",
+   "facet": "",
+   "text": "Lost 700 on the derby and swore that was the last bet.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "kind": "overlap",
+   "title": "Overdue electricity",
+   "facet": "",
+   "text": "The electricity bill is overdue and they will cut us off on Friday.",
+   "tags": [
+    "home",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "kind": "overlap",
+   "title": "Dead bulb",
+   "facet": "",
+   "text": "The kitchen bulb died again and the extension cord is on the floor.",
+   "tags": [
+    "home"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "kind": "overlap",
+   "title": "Unpaid plumber",
+   "facet": "N",
+   "text": "I did not pay the plumber for the tap repair on Friday.",
+   "tags": [
+    "home",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "kind": "overlap",
+   "title": "Grade 7 fee",
+   "facet": "",
+   "text": "I paid the Grade 7 registration fee, 1,500.",
+   "tags": [
+    "school",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "kind": "overlap",
+   "title": "Portuguese mark",
+   "facet": "",
+   "text": "Mateus got 12 out of 20 in Portuguese.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "overlap-15",
+   "kind": "overlap",
+   "title": "Toy giraffe",
+   "facet": "",
+   "text": "Bought Ana a toy giraffe for 250.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "kind": "overlap",
+   "title": "Behind on course",
+   "facet": "",
+   "text": "The night course costs 900 a month and I am two months behind.",
+   "tags": [
+    "school",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "kind": "overlap",
+   "title": "Night classes",
+   "facet": "",
+   "text": "I enrolled for the Tuesday and Thursday night classes for the licence upgrade.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "kind": "overlap",
+   "title": "New uniforms",
+   "facet": "F",
+   "text": "New uniforms compulsory from term two.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "kind": "overlap",
+   "title": "Fractions Sunday",
+   "facet": "C",
+   "text": "Mateus is struggling with fractions. I sat with him on Sunday and went through them one by one.",
+   "tags": [
+    "school",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Mateus is struggling with fractions.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "I sat with him on Sunday and went through them one by one.",
+     "tags": [
+      "school",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "kind": "overlap",
+   "title": "Exam timetable",
+   "facet": "",
+   "text": "The exam timetable for Grade 7 was pinned to the gate.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "kind": "overlap",
+   "title": "Which school",
+   "facet": "",
+   "text": "Celeste and I disagree on which school Ana should go to next year.",
+   "tags": [
+    "school",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "kind": "overlap",
+   "title": "Parents' evening",
+   "facet": "N",
+   "text": "I missed the parents' evening again.",
+   "tags": [
+    "school",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "kind": "overlap",
+   "title": "Professora diz",
+   "facet": "X",
+   "text": "A professora da Ana diz que ela lê muito bem.",
+   "tags": [
+    "school"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "kind": "overlap",
+   "title": "Fighting over remote",
+   "facet": "",
+   "text": "Ana and Mateus fought over the remote after supper.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "kind": "overlap",
+   "title": "Border queue",
+   "facet": "",
+   "text": "Waited three hours in the border queue at Komatipoort with the cement load.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "kind": "overlap",
+   "title": "Scania registration",
+   "facet": "",
+   "text": "The Scania's registration papers expired and Albertina is sorting it out.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "kind": "overlap",
+   "title": "Durban run",
+   "facet": "",
+   "text": "Mr. Pretorius told me to forget the Durban run until my permit is stamped.",
+   "tags": [
+    "papers",
+    "work"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "kind": "overlap",
+   "title": "Held licence",
+   "facet": "",
+   "text": "The cop at Moamba held my licence for ten minutes.",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "kind": "overlap",
+   "title": "Lost trip",
+   "facet": "C",
+   "text": "My licence was held at Moamba. I lost the whole trip because of it.",
+   "tags": [
+    "papers",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "My licence was held at Moamba.",
+     "tags": [
+      "papers"
+     ]
+    },
+    {
+     "text": "I lost the whole trip because of it.",
+     "tags": [
+      "papers",
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "kind": "overlap",
+   "title": "Certified copy",
+   "facet": "F",
+   "text": "Certified copy of passport photo page, before Friday.",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "kind": "overlap",
+   "title": "Shoes sent",
+   "facet": "C",
+   "text": "Lurdes asked about the boy's shoes. I sent her 3,000 this morning.",
+   "tags": [
+    "beira",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Lurdes asked about the boy's shoes.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "I sent her 3,000 this morning.",
+     "tags": [
+      "beira",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "kind": "overlap",
+   "title": "When coming",
+   "facet": "",
+   "text": "Lurdes called; Dinis wants to know when I am coming.",
+   "tags": [
+    "beira"
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "kind": "overlap",
+   "title": "If only",
+   "facet": "N",
+   "text": "If I had not lost 2,000 on the match, I could have sent Dinis something decent.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "kind": "overlap",
+   "title": "Promise on the first",
+   "facet": "C",
+   "text": "I called Lurdes on Sunday. I promised her 2,500 on the first.",
+   "tags": [
+    "beira",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "I called Lurdes on Sunday.",
+     "tags": [
+      "beira"
+     ]
+    },
+    {
+     "text": "I promised her 2,500 on the first.",
+     "tags": [
+      "beira",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "kind": "overlap",
+   "title": "Botas do Dinis",
+   "facet": "X",
+   "text": "A Lurdes pediu mais dinheiro este mês, para as botas do Dinis.",
+   "tags": [
+    "beira",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "kind": "overlap",
+   "title": "Photo in glovebox",
+   "facet": "C",
+   "text": "Mateus found a photo of Dinis in the glovebox. I said it was a colleague's boy.",
+   "tags": [
+    "beira",
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Mateus found a photo of Dinis in the glovebox.",
+     "tags": [
+      "beira",
+      "family"
+     ]
+    },
+    {
+     "text": "I said it was a colleague's boy.",
+     "tags": [
+      "beira",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-37",
+   "kind": "overlap",
+   "title": "Second tooth",
+   "facet": "",
+   "text": "Dinis lost his second front tooth.",
+   "tags": [
+    "beira"
+   ]
+  },
+  {
+   "id": "overlap-38",
+   "kind": "overlap",
+   "title": "Photo at truck stop",
+   "facet": "",
+   "text": "I looked at Dinis's photo for an hour at the Komatipoort truck stop.",
+   "tags": [
+    "beira"
+   ]
+  },
+  {
+   "id": "overlap-39",
+   "kind": "overlap",
+   "title": "Held up story",
+   "facet": "",
+   "text": "I told Celeste I was held up at the border, but I was in Beira with Dinis.",
+   "tags": [
+    "beira",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-40",
+   "kind": "overlap",
+   "title": "Tall as Mateus",
+   "facet": "",
+   "text": "Dinis is nearly as tall as Mateus now, going by the last photo.",
+   "tags": [
+    "beira",
+    "family"
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "kind": "overlap",
+   "title": "Stop the tablets",
+   "facet": "",
+   "text": "Pastor Nhantumbo told me to stop the tablets and trust the Lord.",
+   "tags": [
+    "faith",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-42",
+   "kind": "overlap",
+   "title": "Tithe Sunday",
+   "facet": "",
+   "text": "Gave the tithe at Zion church on Sunday and stayed for the last hymn.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-43",
+   "kind": "overlap",
+   "title": "Dispensary morning",
+   "facet": "",
+   "text": "Dispensary at seven, pills collected, three months' supply.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-44",
+   "kind": "overlap",
+   "title": "Prayer for result",
+   "facet": "P",
+   "text": "Write me a short prayer for my viral load result on Thursday.",
+   "tags": [
+    "faith",
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-45",
+   "kind": "overlap",
+   "title": "Swollen legs",
+   "facet": "C",
+   "text": "Mama Rosa's legs are swollen again. My uncle blames the ancestors.",
+   "tags": [
+    "health",
+    "family",
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Mama Rosa's legs are swollen again.",
+     "tags": [
+      "health",
+      "family"
+     ]
+    },
+    {
+     "text": "My uncle blames the ancestors.",
+     "tags": [
+      "faith",
+      "health",
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "kind": "overlap",
+   "title": "Short on xitique",
+   "facet": "",
+   "text": "My xitique contribution this month is 500 and I am short.",
+   "tags": [
+    "community",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-47",
+   "kind": "overlap",
+   "title": "Circle meets",
+   "facet": "",
+   "text": "The xitique circle meets in Dona Amélia's yard on the last Saturday.",
+   "tags": [
+    "community"
+   ]
+  },
+  {
+   "id": "overlap-48",
+   "kind": "overlap",
+   "title": "Neighbour's loan",
+   "facet": "",
+   "text": "Seu Tomás from next door lent me 200 for diesel, nothing to do with the circle.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-49",
+   "kind": "overlap",
+   "title": "Funeral in Machava",
+   "facet": "",
+   "text": "Our burial society sent two members to the funeral in Machava.",
+   "tags": [
+    "community"
+   ]
+  },
+  {
+   "id": "overlap-50",
+   "kind": "overlap",
+   "title": "My turn in March",
+   "facet": "C",
+   "text": "The xitique is paying out in March. It is my turn, 8,000 if everyone pays.",
+   "tags": [
+    "community",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "The xitique is paying out in March.",
+     "tags": [
+      "community",
+      "money"
+     ]
+    },
+    {
+     "text": "It is my turn, 8,000 if everyone pays.",
+     "tags": [
+      "community",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "kind": "distractor",
+   "title": "Ring road traffic",
+   "facet": "",
+   "text": "The Matola ring road was solid again this morning, forty minutes to move two kilometres.",
+   "tags": []
+  },
+  {
+   "id": "distractor-002",
+   "kind": "distractor",
+   "title": "Thursday rain forecast",
+   "facet": "",
+   "text": "The radio says rain on Thursday and Friday, then clear.",
+   "tags": []
+  },
+  {
+   "id": "distractor-003",
+   "kind": "distractor",
+   "title": "Malawi capital",
+   "facet": "P",
+   "text": "What is the capital of Malawi and what is the biggest lake there?",
+   "tags": []
+  },
+  {
+   "id": "distractor-004",
+   "kind": "distractor",
+   "title": "Benfica result",
+   "facet": "",
+   "text": "Benfica won two nil last night, the second goal was a mess of a deflection.",
+   "tags": []
+  },
+  {
+   "id": "distractor-005",
+   "kind": "distractor",
+   "title": "Bread milk eggs",
+   "facet": "F",
+   "text": "Bread, milk, eggs.",
+   "tags": []
+  },
+  {
+   "id": "distractor-006",
+   "kind": "distractor",
+   "title": "Calor em Matola",
+   "facet": "X",
+   "text": "Hoje está muito calor aqui em Matola, nem uma brisa.",
+   "tags": []
+  },
+  {
+   "id": "distractor-007",
+   "kind": "distractor",
+   "title": "Word to PDF",
+   "facet": "P",
+   "text": "How do I convert a Word document to PDF on my phone?",
+   "tags": []
+  },
+  {
+   "id": "distractor-008",
+   "kind": "distractor",
+   "title": "Shopping list soap",
+   "facet": "L",
+   "text": "To buy:\nsoap\nmatches\ncooking oil\nsalt",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "To buy:",
+     "tags": []
+    },
+    {
+     "text": "soap",
+     "tags": []
+    },
+    {
+     "text": "matches",
+     "tags": []
+    },
+    {
+     "text": "cooking oil",
+     "tags": []
+    },
+    {
+     "text": "salt",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-009",
+   "kind": "distractor",
+   "title": "Two rabbits proverb",
+   "facet": "",
+   "text": "A man who chases two rabbits catches neither, an old proverb.",
+   "tags": []
+  },
+  {
+   "id": "distractor-010",
+   "kind": "distractor",
+   "title": "Bulldozer joke",
+   "facet": "",
+   "text": "What do you call a sleeping bull? A bulldozer.",
+   "tags": []
+  },
+  {
+   "id": "distractor-011",
+   "kind": "distractor",
+   "title": "Refrigerator question",
+   "facet": "P",
+   "text": "How does a refrigerator actually keep food cold?",
+   "tags": []
+  },
+  {
+   "id": "distractor-012",
+   "kind": "distractor",
+   "title": "Fuel levy debate",
+   "facet": "",
+   "text": "Parliament is debating the new fuel levy again, said the paper at the shop.",
+   "tags": []
+  },
+  {
+   "id": "distractor-013",
+   "kind": "distractor",
+   "title": "Carvão e tomates",
+   "facet": "X",
+   "text": "Amanhã vou comprar carvão e tomates no mercado.",
+   "tags": []
+  },
+  {
+   "id": "distractor-014",
+   "kind": "distractor",
+   "title": "Charger cable",
+   "facet": "F",
+   "text": "Charger cable, again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-015",
+   "kind": "distractor",
+   "title": "New bridge rumour",
+   "facet": "",
+   "text": "Somebody at the market said the new bridge will open before Christmas, but they say that every year.",
+   "tags": []
+  },
+  {
+   "id": "distractor-016",
+   "kind": "distractor",
+   "title": "Translate to Changana",
+   "facet": "P",
+   "text": "Translate 'good morning, how are you' into Changana.",
+   "tags": []
+  },
+  {
+   "id": "distractor-017",
+   "kind": "distractor",
+   "title": "Saturday errands",
+   "facet": "L",
+   "text": "Saturday errands\nwash the car\nget the charger fixed\npost office\nbuy a newspaper",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Saturday errands",
+     "tags": []
+    },
+    {
+     "text": "wash the car",
+     "tags": []
+    },
+    {
+     "text": "get the charger fixed",
+     "tags": []
+    },
+    {
+     "text": "post office",
+     "tags": []
+    },
+    {
+     "text": "buy a newspaper",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-018",
+   "kind": "distractor",
+   "title": "Bus stop wait",
+   "facet": "B",
+   "text": "Long wait at the bus stop in Machava today. The minibus driver played the same song four times. A woman next to me was selling oranges by the roadside and gave me one for free, I do not know why. The sky was grey but it did not rain. At the stop everybody was talking about the strike announced for Monday. I finished my chapter and walked the last kilometre. The oranges were sweet.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Long wait at the bus stop in Machava today.",
+     "tags": []
+    },
+    {
+     "text": "The minibus driver played the same song four times.",
+     "tags": []
+    },
+    {
+     "text": "A woman next to me was selling oranges by the roadside and gave me one for free, I do not know why.",
+     "tags": []
+    },
+    {
+     "text": "The sky was grey but it did not rain.",
+     "tags": []
+    },
+    {
+     "text": "At the stop everybody was talking about the strike announced for Monday.",
+     "tags": []
+    },
+    {
+     "text": "I finished my chapter and walked the last kilometre.",
+     "tags": []
+    },
+    {
+     "text": "The oranges were sweet.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-019",
+   "kind": "distractor",
+   "title": "Chuva em Maputo",
+   "facet": "X",
+   "text": "Chove muito em Maputo, as ruas estão cheias de água.",
+   "tags": []
+  },
+  {
+   "id": "distractor-020",
+   "kind": "distractor",
+   "title": "Leap year",
+   "facet": "P",
+   "text": "How many days are there in a leap year, and why do we need them?",
+   "tags": []
+  },
+  {
+   "id": "distractor-021",
+   "kind": "distractor",
+   "title": "Sunday grey sky",
+   "facet": "F",
+   "text": "Sunday, grey sky.",
+   "tags": []
+  },
+  {
+   "id": "distractor-022",
+   "kind": "distractor",
+   "title": "Closed post office",
+   "facet": "N",
+   "text": "Did not get round to the post office yesterday, it was closed by the time I got there.",
+   "tags": []
+  },
+  {
+   "id": "distractor-023",
+   "kind": "distractor",
+   "title": "Tallest building",
+   "facet": "",
+   "text": "The tallest building in Africa is in Cairo now, I think, though Johannesburg held the record for years.",
+   "tags": []
+  },
+  {
+   "id": "distractor-024",
+   "kind": "distractor",
+   "title": "Avuxeni bom dia",
+   "facet": "X",
+   "text": "Avuxeni, bom dia a todos, que o dia seja bom.",
+   "tags": []
+  },
+  {
+   "id": "distractor-025",
+   "kind": "distractor",
+   "title": "Catembe poem",
+   "facet": "P",
+   "text": "Write a short poem about the sea at Catembe.",
+   "tags": []
+  },
+  {
+   "id": "distractor-026",
+   "kind": "distractor",
+   "title": "Shop ran out",
+   "facet": "L",
+   "text": "Things the shop had run out of:\nsugar\nflour\nbatteries",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Things the shop had run out of:",
+     "tags": []
+    },
+    {
+     "text": "sugar",
+     "tags": []
+    },
+    {
+     "text": "flour",
+     "tags": []
+    },
+    {
+     "text": "batteries",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-027",
+   "kind": "distractor",
+   "title": "Ferroviário draw",
+   "facet": "",
+   "text": "Ferroviário drew with Costa do Sol again, the commentators are blaming the pitch.",
+   "tags": []
+  },
+  {
+   "id": "distractor-028",
+   "kind": "distractor",
+   "title": "Minibus horns",
+   "facet": "",
+   "text": "Why does every minibus in Maputo have a different horn?",
+   "tags": []
+  },
+  {
+   "id": "distractor-029",
+   "kind": "distractor",
+   "title": "Mercado Xipamanine",
+   "facet": "X",
+   "text": "O mercado de Xipamanine estava cheio hoje, quase não passei.",
+   "tags": []
+  },
+  {
+   "id": "distractor-030",
+   "kind": "distractor",
+   "title": "Tree poster quote",
+   "facet": "",
+   "text": "'The best time to plant a tree was twenty years ago, the second best is now.' I read it on a poster at the station.",
+   "tags": []
+  },
+  {
+   "id": "distractor-031",
+   "kind": "distractor",
+   "title": "Spare batteries",
+   "facet": "F",
+   "text": "Spare batteries, check the drawer.",
+   "tags": []
+  },
+  {
+   "id": "distractor-032",
+   "kind": "distractor",
+   "title": "Things Fall Apart",
+   "facet": "P",
+   "text": "Summarize the plot of Things Fall Apart in five lines.",
+   "tags": []
+  },
+  {
+   "id": "distractor-033",
+   "kind": "distractor",
+   "title": "Hot humid noon",
+   "facet": "",
+   "text": "Hot and humid, thirty-four degrees at noon, the fan barely helps.",
+   "tags": []
+  },
+  {
+   "id": "distractor-034",
+   "kind": "distractor",
+   "title": "Bridge toll news",
+   "facet": "",
+   "text": "The Maputo bridge toll is going up in January, said the radio.",
+   "tags": []
+  },
+  {
+   "id": "distractor-035",
+   "kind": "distractor",
+   "title": "Gorongosa documentary",
+   "facet": "B",
+   "text": "Watched a documentary about elephants in Gorongosa. They said the park lost most of its animals during the war and has been restocked slowly. The narrator kept saying the lions had come back. I liked the part about the bees fencing the farms against elephants. The sky in the footage was an incredible orange. Might look up the park's website tomorrow.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Watched a documentary about elephants in Gorongosa.",
+     "tags": []
+    },
+    {
+     "text": "They said the park lost most of its animals during the war and has been restocked slowly.",
+     "tags": []
+    },
+    {
+     "text": "The narrator kept saying the lions had come back.",
+     "tags": []
+    },
+    {
+     "text": "I liked the part about the bees fencing the farms against elephants.",
+     "tags": []
+    },
+    {
+     "text": "The sky in the footage was an incredible orange.",
+     "tags": []
+    },
+    {
+     "text": "Might look up the park's website tomorrow.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-036",
+   "kind": "distractor",
+   "title": "Carregador novo",
+   "facet": "X",
+   "text": "Preciso de um carregador novo, este está a falhar.",
+   "tags": []
+  },
+  {
+   "id": "distractor-037",
+   "kind": "distractor",
+   "title": "How tides work",
+   "facet": "P",
+   "text": "How do tides work, and why are they so strong at the bay?",
+   "tags": []
+  },
+  {
+   "id": "distractor-038",
+   "kind": "distractor",
+   "title": "Baker closing gossip",
+   "facet": "",
+   "text": "They say the baker near the market is closing his shop, nobody knows why.",
+   "tags": []
+  },
+  {
+   "id": "distractor-039",
+   "kind": "distractor",
+   "title": "Radio notes",
+   "facet": "L",
+   "text": "Radio notes\npetrol price unchanged\nstrike on Monday\nrain by Thursday\nnew bridge delayed",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Radio notes",
+     "tags": []
+    },
+    {
+     "text": "petrol price unchanged",
+     "tags": []
+    },
+    {
+     "text": "strike on Monday",
+     "tags": []
+    },
+    {
+     "text": "rain by Thursday",
+     "tags": []
+    },
+    {
+     "text": "new bridge delayed",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-040",
+   "kind": "distractor",
+   "title": "Greve de chapas",
+   "facet": "X",
+   "text": "Dizem que vai haver greve de chapas na segunda-feira.",
+   "tags": []
+  },
+  {
+   "id": "distractor-041",
+   "kind": "distractor",
+   "title": "Coffee no sugar",
+   "facet": "F",
+   "text": "Coffee, no sugar.",
+   "tags": []
+  },
+  {
+   "id": "distractor-042",
+   "kind": "distractor",
+   "title": "Limpopo trivia",
+   "facet": "",
+   "text": "The Limpopo River flows through Mozambique before it reaches the Indian Ocean at Xai-Xai.",
+   "tags": []
+  },
+  {
+   "id": "distractor-043",
+   "kind": "distractor",
+   "title": "Rice and beans",
+   "facet": "P",
+   "text": "Give me five simple lunch ideas with rice and beans.",
+   "tags": []
+  },
+  {
+   "id": "distractor-044",
+   "kind": "distractor",
+   "title": "Return the ladder",
+   "facet": "",
+   "text": "Return the borrowed ladder to the shop.",
+   "tags": []
+  },
+  {
+   "id": "distractor-045",
+   "kind": "distractor",
+   "title": "Dark mode joke",
+   "facet": "",
+   "text": "Why do programmers prefer dark mode? Because light attracts bugs.",
+   "tags": []
+  },
+  {
+   "id": "distractor-046",
+   "kind": "distractor",
+   "title": "Feriado amanhã",
+   "facet": "X",
+   "text": "Amanhã é feriado, as lojas vão estar fechadas.",
+   "tags": []
+  },
+  {
+   "id": "distractor-047",
+   "kind": "distractor",
+   "title": "Unreliable synonym",
+   "facet": "P",
+   "text": "What is a good word for 'unreliable' that is not rude?",
+   "tags": []
+  },
+  {
+   "id": "distractor-048",
+   "kind": "distractor",
+   "title": "Sunday newspaper",
+   "facet": "F",
+   "text": "Newspaper, Sunday edition.",
+   "tags": []
+  },
+  {
+   "id": "distractor-049",
+   "kind": "distractor",
+   "title": "Never whistled",
+   "facet": "N",
+   "text": "Never learned to whistle properly, even as a boy.",
+   "tags": []
+  },
+  {
+   "id": "distractor-050",
+   "kind": "distractor",
+   "title": "Airport terminal",
+   "facet": "",
+   "text": "The new terminal at Maputo airport was opened by the minister this week.",
+   "tags": []
+  },
+  {
+   "id": "distractor-051",
+   "kind": "distractor",
+   "title": "Song and afternoon",
+   "facet": "",
+   "text": "It is strange how a song can make a whole afternoon feel like a different year.",
+   "tags": []
+  },
+  {
+   "id": "distractor-052",
+   "kind": "distractor",
+   "title": "Sunlight travel time",
+   "facet": "P",
+   "text": "How long does it take light from the sun to reach Earth?",
+   "tags": []
+  },
+  {
+   "id": "distractor-053",
+   "kind": "distractor",
+   "title": "Market morning",
+   "facet": "B",
+   "text": "Went to the market early. Bought tomatoes, onions and a bag of rice. A man was selling secondhand phones from a blanket on the ground. The fish was fresh but I skipped it. On the way back a dog followed me for half a kilometre. I gave it the crust of a roll. It sat down at the corner and watched me go.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Went to the market early.",
+     "tags": []
+    },
+    {
+     "text": "Bought tomatoes, onions and a bag of rice.",
+     "tags": []
+    },
+    {
+     "text": "A man was selling secondhand phones from a blanket on the ground.",
+     "tags": []
+    },
+    {
+     "text": "The fish was fresh but I skipped it.",
+     "tags": []
+    },
+    {
+     "text": "On the way back a dog followed me for half a kilometre.",
+     "tags": []
+    },
+    {
+     "text": "I gave it the crust of a roll.",
+     "tags": []
+    },
+    {
+     "text": "It sat down at the corner and watched me go.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-054",
+   "kind": "distractor",
+   "title": "Inkomu ngopfu",
+   "facet": "X",
+   "text": "Inkomu ngopfu ao senhor da banca, deu-me o troco certo.",
+   "tags": []
+  },
+  {
+   "id": "distractor-055",
+   "kind": "distractor",
+   "title": "Offside rule",
+   "facet": "P",
+   "text": "Explain the offside rule in football like I am ten.",
+   "tags": []
+  },
+  {
+   "id": "distractor-056",
+   "kind": "distractor",
+   "title": "Chapa fares gossip",
+   "facet": "",
+   "text": "Heard the chapa drivers at Museu are planning to raise fares, as usual.",
+   "tags": []
+  },
+  {
+   "id": "distractor-057",
+   "kind": "distractor",
+   "title": "Pick up list",
+   "facet": "L",
+   "text": "Pick up:\nnewspaper\nbread\nair time",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Pick up:",
+     "tags": []
+    },
+    {
+     "text": "newspaper",
+     "tags": []
+    },
+    {
+     "text": "bread",
+     "tags": []
+    },
+    {
+     "text": "air time",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-058",
+   "kind": "distractor",
+   "title": "Post office queue",
+   "facet": "F",
+   "text": "Long queue at the post office.",
+   "tags": []
+  },
+  {
+   "id": "distractor-059",
+   "kind": "distractor",
+   "title": "Mount Binga trivia",
+   "facet": "",
+   "text": "Mount Binga on the Zimbabwe border is the highest point in Mozambique.",
+   "tags": []
+  },
+  {
+   "id": "distractor-060",
+   "kind": "distractor",
+   "title": "Forgot umbrella",
+   "facet": "N",
+   "text": "Forgot my umbrella again, soaked from the bus stop to the gate.",
+   "tags": []
+  },
+  {
+   "id": "distractor-061",
+   "kind": "distractor",
+   "title": "Mia Couto novels",
+   "facet": "P",
+   "text": "Can you recommend three novels by Mia Couto to start with?",
+   "tags": []
+  },
+  {
+   "id": "distractor-062",
+   "kind": "distractor",
+   "title": "Pôr do sol",
+   "facet": "X",
+   "text": "Vi um pôr do sol lindíssimo no Triunfo, o mar parecia fogo.",
+   "tags": []
+  },
+  {
+   "id": "distractor-063",
+   "kind": "distractor",
+   "title": "Mandela quote",
+   "facet": "",
+   "text": "'It always seems impossible until it is done.' Mandela, I think.",
+   "tags": []
+  },
+  {
+   "id": "distractor-064",
+   "kind": "distractor",
+   "title": "Bay wind ferry",
+   "facet": "",
+   "text": "Strong wind over the bay this afternoon, the ferry to Catembe was delayed.",
+   "tags": []
+  },
+  {
+   "id": "distractor-065",
+   "kind": "distractor",
+   "title": "Plural of bus",
+   "facet": "P",
+   "text": "What is the plural of 'bus', buses or busses?",
+   "tags": []
+  },
+  {
+   "id": "distractor-066",
+   "kind": "distractor",
+   "title": "Empty bottles back",
+   "facet": "",
+   "text": "Take the empty bottles back to the shop.",
+   "tags": []
+  },
+  {
+   "id": "distractor-067",
+   "kind": "distractor",
+   "title": "Sunday plan",
+   "facet": "L",
+   "text": "Sunday plan\nlate breakfast\nwalk to the beach\nread the paper\nearly night",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Sunday plan",
+     "tags": []
+    },
+    {
+     "text": "late breakfast",
+     "tags": []
+    },
+    {
+     "text": "walk to the beach",
+     "tags": []
+    },
+    {
+     "text": "read the paper",
+     "tags": []
+    },
+    {
+     "text": "early night",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-068",
+   "kind": "distractor",
+   "title": "Lavar a roupa",
+   "facet": "X",
+   "text": "Tenho de lavar a roupa antes do domingo.",
+   "tags": []
+  },
+  {
+   "id": "distractor-069",
+   "kind": "distractor",
+   "title": "Orange juice",
+   "facet": "F",
+   "text": "Orange juice.",
+   "tags": []
+  },
+  {
+   "id": "distractor-070",
+   "kind": "distractor",
+   "title": "Railway minister news",
+   "facet": "",
+   "text": "The minister said the new railway line will cut travel times to Zimbabwe by half.",
+   "tags": []
+  },
+  {
+   "id": "distractor-071",
+   "kind": "distractor",
+   "title": "Thank-you note",
+   "facet": "P",
+   "text": "Draft a short thank-you note to a shopkeeper who helped me find a lost phone.",
+   "tags": []
+  },
+  {
+   "id": "distractor-072",
+   "kind": "distractor",
+   "title": "Cape Town wish",
+   "facet": "N",
+   "text": "I have never been to Cape Town, and I would like to go some day.",
+   "tags": []
+  },
+  {
+   "id": "distractor-073",
+   "kind": "distractor",
+   "title": "Novel about fisherman",
+   "facet": "B",
+   "text": "Started the new novel today. The first chapter is slow but the language is lovely. The narrator is an old fisherman on the coast near Inhambane. He keeps talking about the sea as if she were a woman. By page thirty I had read four pages about the colour of the water. I do not mind. It is good to be forced to slow down.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Started the new novel today.",
+     "tags": []
+    },
+    {
+     "text": "The first chapter is slow but the language is lovely.",
+     "tags": []
+    },
+    {
+     "text": "The narrator is an old fisherman on the coast near Inhambane.",
+     "tags": []
+    },
+    {
+     "text": "He keeps talking about the sea as if she were a woman.",
+     "tags": []
+    },
+    {
+     "text": "By page thirty I had read four pages about the colour of the water.",
+     "tags": []
+    },
+    {
+     "text": "I do not mind.",
+     "tags": []
+    },
+    {
+     "text": "It is good to be forced to slow down.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-074",
+   "kind": "distractor",
+   "title": "Supermarket new owner",
+   "facet": "",
+   "text": "Someone said the supermarket at Zimpeto got a new owner, I did not ask who.",
+   "tags": []
+  },
+  {
+   "id": "distractor-075",
+   "kind": "distractor",
+   "title": "Jogo do Maxaquene",
+   "facet": "X",
+   "text": "O jogo do Maxaquene ontem foi uma vergonha, o árbitro estava cego.",
+   "tags": []
+  },
+  {
+   "id": "distractor-076",
+   "kind": "distractor",
+   "title": "Bar chart",
+   "facet": "P",
+   "text": "Explain how to read a bar chart.",
+   "tags": []
+  },
+  {
+   "id": "distractor-077",
+   "kind": "distractor",
+   "title": "Rain tomorrow",
+   "facet": "F",
+   "text": "Rain tomorrow?",
+   "tags": []
+  },
+  {
+   "id": "distractor-078",
+   "kind": "distractor",
+   "title": "Questions for later",
+   "facet": "L",
+   "text": "Questions for later\nwhy is the sky orange at dusk\nhow many bones in a hand\nwho invented the zip",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Questions for later",
+     "tags": []
+    },
+    {
+     "text": "why is the sky orange at dusk",
+     "tags": []
+    },
+    {
+     "text": "how many bones in a hand",
+     "tags": []
+    },
+    {
+     "text": "who invented the zip",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-079",
+   "kind": "distractor",
+   "title": "Stuck song",
+   "facet": "",
+   "text": "Funny how a bad song gets stuck for days and a good one never does.",
+   "tags": []
+  },
+  {
+   "id": "distractor-080",
+   "kind": "distractor",
+   "title": "Fixtures announced",
+   "facet": "",
+   "text": "The football federation announced the fixtures for the new season, the first round is in March.",
+   "tags": []
+  },
+  {
+   "id": "distractor-081",
+   "kind": "distractor",
+   "title": "Correio fechado",
+   "facet": "X",
+   "text": "Fui ao correio mas estava fechado, volto amanhã.",
+   "tags": []
+  },
+  {
+   "id": "distractor-082",
+   "kind": "distractor",
+   "title": "Affect or effect",
+   "facet": "P",
+   "text": "What is the difference between affect and effect?",
+   "tags": []
+  },
+  {
+   "id": "distractor-083",
+   "kind": "distractor",
+   "title": "Bus did not come",
+   "facet": "N",
+   "text": "The bus did not come at all this morning, so I walked to Machava.",
+   "tags": []
+  },
+  {
+   "id": "distractor-084",
+   "kind": "distractor",
+   "title": "Water the herbs",
+   "facet": "",
+   "text": "Water the herbs on the windowsill.",
+   "tags": []
+  },
+  {
+   "id": "distractor-085",
+   "kind": "distractor",
+   "title": "Elephants and mirrors",
+   "facet": "",
+   "text": "Elephants can recognise themselves in a mirror, apparently, along with dolphins and magpies.",
+   "tags": []
+  },
+  {
+   "id": "distractor-086",
+   "kind": "distractor",
+   "title": "Spare key",
+   "facet": "F",
+   "text": "Check the spare key.",
+   "tags": []
+  },
+  {
+   "id": "distractor-087",
+   "kind": "distractor",
+   "title": "Wine stain",
+   "facet": "P",
+   "text": "How do I get a red wine stain off a white shirt?",
+   "tags": []
+  },
+  {
+   "id": "distractor-088",
+   "kind": "distractor",
+   "title": "Cheiro da chuva",
+   "facet": "X",
+   "text": "Gosto do cheiro da chuva a chegar, a terra fica diferente.",
+   "tags": []
+  },
+  {
+   "id": "distractor-089",
+   "kind": "distractor",
+   "title": "Shop list rice",
+   "facet": "L",
+   "text": "Shop list\nrice\nonions\nspaghetti\ntea bags\ntoothpaste",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Shop list",
+     "tags": []
+    },
+    {
+     "text": "rice",
+     "tags": []
+    },
+    {
+     "text": "onions",
+     "tags": []
+    },
+    {
+     "text": "spaghetti",
+     "tags": []
+    },
+    {
+     "text": "tea bags",
+     "tags": []
+    },
+    {
+     "text": "toothpaste",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-090",
+   "kind": "distractor",
+   "title": "Afternoon in Baixa",
+   "facet": "B",
+   "text": "Spent the afternoon in Baixa, walking. The old railway station is still the best building in Maputo. I had a coffee on the terrace and watched the pigeons. A tourist asked me for directions to the fort and I managed in three languages. On the way home I stopped to look at a stall of secondhand records. Mateus would have loved the noise of that market.",
+   "tags": [
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Spent the afternoon in Baixa, walking.",
+     "tags": []
+    },
+    {
+     "text": "The old railway station is still the best building in Maputo.",
+     "tags": []
+    },
+    {
+     "text": "I had a coffee on the terrace and watched the pigeons.",
+     "tags": []
+    },
+    {
+     "text": "A tourist asked me for directions to the fort and I managed in three languages.",
+     "tags": []
+    },
+    {
+     "text": "On the way home I stopped to look at a stall of secondhand records.",
+     "tags": []
+    },
+    {
+     "text": "Mateus would have loved the noise of that market.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-091",
+   "kind": "distractor",
+   "title": "Camarão fresco",
+   "facet": "X",
+   "text": "Os pescadores do Katembe chegaram cedo com camarão fresco.",
+   "tags": []
+  },
+  {
+   "id": "distractor-092",
+   "kind": "distractor",
+   "title": "Rain haiku",
+   "facet": "P",
+   "text": "Write a haiku about the monsoon rain in Maputo.",
+   "tags": []
+  },
+  {
+   "id": "distractor-093",
+   "kind": "distractor",
+   "title": "Mayor rumour",
+   "facet": "",
+   "text": "Everybody at the bus stop was repeating the same rumour about the mayor, nobody knew the source.",
+   "tags": []
+  },
+  {
+   "id": "distractor-094",
+   "kind": "distractor",
+   "title": "Quiet afternoon",
+   "facet": "F",
+   "text": "Quiet afternoon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-095",
+   "kind": "distractor",
+   "title": "Cargo ship aground",
+   "facet": "",
+   "text": "A cargo ship ran aground near Nacala, the radio said, no injuries.",
+   "tags": []
+  },
+  {
+   "id": "distractor-096",
+   "kind": "distractor",
+   "title": "Mozambique flag trivia",
+   "facet": "",
+   "text": "The Mozambican flag has an AK-47 on it, one of very few national flags with a modern rifle.",
+   "tags": []
+  },
+  {
+   "id": "distractor-097",
+   "kind": "distractor",
+   "title": "Preço do pão",
+   "facet": "X",
+   "text": "A rádio disse que o pão vai ficar mais caro, mas não disse quanto.",
+   "tags": []
+  },
+  {
+   "id": "distractor-098",
+   "kind": "distractor",
+   "title": "Boil rice",
+   "facet": "P",
+   "text": "Give me a step by step way to boil rice without it sticking.",
+   "tags": []
+  },
+  {
+   "id": "distractor-099",
+   "kind": "distractor",
+   "title": "News set off",
+   "facet": "N",
+   "text": "I did not watch the news last night, the television stayed off.",
+   "tags": []
+  },
+  {
+   "id": "distractor-100",
+   "kind": "distractor",
+   "title": "Road shorter back",
+   "facet": "",
+   "text": "A road always looks shorter on the way back.",
+   "tags": []
+  },
+  {
+   "id": "distractor-101",
+   "kind": "distractor",
+   "title": "To read list",
+   "facet": "L",
+   "text": "To read\nthe Mia Couto novel\nthe paper on Sunday\nthat article about Gorongosa",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "To read",
+     "tags": []
+    },
+    {
+     "text": "the Mia Couto novel",
+     "tags": []
+    },
+    {
+     "text": "the paper on Sunday",
+     "tags": []
+    },
+    {
+     "text": "that article about Gorongosa",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-102",
+   "kind": "distractor",
+   "title": "Umbrella by door",
+   "facet": "F",
+   "text": "Umbrella, by the door.",
+   "tags": []
+  },
+  {
+   "id": "distractor-103",
+   "kind": "distractor",
+   "title": "Café sem açúcar",
+   "facet": "X",
+   "text": "Gosto de café sem açúcar de manhã.",
+   "tags": []
+  },
+  {
+   "id": "distractor-104",
+   "kind": "distractor",
+   "title": "What is inflation",
+   "facet": "P",
+   "text": "Explain what inflation is in two sentences.",
+   "tags": []
+  },
+  {
+   "id": "distractor-105",
+   "kind": "distractor",
+   "title": "Print two pages",
+   "facet": "",
+   "text": "Print the two pages before the shop closes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-106",
+   "kind": "distractor",
+   "title": "Coast fog",
+   "facet": "",
+   "text": "Fog on the coast at six, burnt off by eight.",
+   "tags": []
+  },
+  {
+   "id": "distractor-107",
+   "kind": "distractor",
+   "title": "Obras em Maputo",
+   "facet": "X",
+   "text": "Maputo está cheia de obras, não se consegue andar sem desvios.",
+   "tags": []
+  },
+  {
+   "id": "distractor-108",
+   "kind": "distractor",
+   "title": "Banana seller gossip",
+   "facet": "",
+   "text": "The woman who sells bananas outside the bakery says the price of fish dropped. She is always right about fish.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "The woman who sells bananas outside the bakery says the price of fish dropped.",
+     "tags": []
+    },
+    {
+     "text": "She is always right about fish.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-109",
+   "kind": "distractor",
+   "title": "Polite no",
+   "facet": "P",
+   "text": "What is a polite way to say no to an invitation?",
+   "tags": []
+  },
+  {
+   "id": "distractor-110",
+   "kind": "distractor",
+   "title": "Guest proverb",
+   "facet": "",
+   "text": "A guest sees more in an hour than the host in a year, an old saying.",
+   "tags": []
+  },
+  {
+   "id": "distractor-111",
+   "kind": "distractor",
+   "title": "Phone case",
+   "facet": "F",
+   "text": "Phone case, the red one.",
+   "tags": []
+  },
+  {
+   "id": "distractor-112",
+   "kind": "distractor",
+   "title": "Costa do Sol beach",
+   "facet": "B",
+   "text": "Walked the beach at Costa do Sol this afternoon. The tide was far out and the sand was packed hard. A group of boys played football between two pairs of sandals. The wind was cold for November. I bought roasted cashews from a man with a bicycle. They were still warm. Left before dark because I had promised Celeste I would be back for supper.",
+   "tags": [
+    "family"
+   ],
+   "sentences": [
+    {
+     "text": "Walked the beach at Costa do Sol this afternoon.",
+     "tags": []
+    },
+    {
+     "text": "The tide was far out and the sand was packed hard.",
+     "tags": []
+    },
+    {
+     "text": "A group of boys played football between two pairs of sandals.",
+     "tags": []
+    },
+    {
+     "text": "The wind was cold for November.",
+     "tags": []
+    },
+    {
+     "text": "I bought roasted cashews from a man with a bicycle.",
+     "tags": []
+    },
+    {
+     "text": "They were still warm.",
+     "tags": []
+    },
+    {
+     "text": "Left before dark because I had promised Celeste I would be back for supper.",
+     "tags": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-113",
+   "kind": "distractor",
+   "title": "Bad at chess",
+   "facet": "N",
+   "text": "Was never any good at chess, always lost in ten moves.",
+   "tags": []
+  },
+  {
+   "id": "distractor-114",
+   "kind": "distractor",
+   "title": "Provérbio Roma",
+   "facet": "X",
+   "text": "Quem tem boca vai a Roma, diz o provérbio.",
+   "tags": []
+  },
+  {
+   "id": "distractor-115",
+   "kind": "distractor",
+   "title": "Provinces north to south",
+   "facet": "P",
+   "text": "List the provinces of Mozambique from north to south.",
+   "tags": []
+  },
+  {
+   "id": "distractor-116",
+   "kind": "distractor",
+   "title": "Weekend wish list",
+   "facet": "L",
+   "text": "Weekend wish list\nsee the sea\nfinish the novel\nfix the radio aerial\neat grilled fish",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Weekend wish list",
+     "tags": []
+    },
+    {
+     "text": "see the sea",
+     "tags": []
+    },
+    {
+     "text": "finish the novel",
+     "tags": []
+    },
+    {
+     "text": "fix the radio aerial",
+     "tags": []
+    },
+    {
+     "text": "eat grilled fish",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-117",
+   "kind": "distractor",
+   "title": "Fish market",
+   "facet": "F",
+   "text": "Fish market, Saturday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-118",
+   "kind": "distractor",
+   "title": "Barber lecture joke",
+   "facet": "",
+   "text": "I asked the barber for a trim and he gave me a lecture on politics.",
+   "tags": []
+  },
+  {
+   "id": "distractor-119",
+   "kind": "distractor",
+   "title": "Old cinema closing",
+   "facet": "C",
+   "text": "The old cinema near Baixa is closing. They say it will become a car park.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "The old cinema near Baixa is closing.",
+     "tags": []
+    },
+    {
+     "text": "They say it will become a car park.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-120",
+   "kind": "distractor",
+   "title": "Frog on windowsill",
+   "facet": "C",
+   "text": "Found a tiny frog on the windowsill this morning. It stayed there all day, and I left it alone.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Found a tiny frog on the windowsill this morning.",
+     "tags": []
+    },
+    {
+     "text": "It stayed there all day, and I left it alone.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-121",
+   "kind": "distractor",
+   "title": "Baobab fact",
+   "facet": "P",
+   "text": "Tell me a short fact about baobab trees.",
+   "tags": []
+  },
+  {
+   "id": "distractor-122",
+   "kind": "distractor",
+   "title": "Trânsito na Marginal",
+   "facet": "X",
+   "text": "O trânsito na Marginal estava impossível hoje, nem se mexia.",
+   "tags": []
+  },
+  {
+   "id": "distractor-123",
+   "kind": "distractor",
+   "title": "Onion thief",
+   "facet": "",
+   "text": "A thief took a whole sack of onions from the market at Xipamanine and the crowd chased him two blocks, someone said.",
+   "tags": []
+  },
+  {
+   "id": "distractor-124",
+   "kind": "distractor",
+   "title": "Cold coffee",
+   "facet": "F",
+   "text": "Cold coffee, long morning.",
+   "tags": []
+  },
+  {
+   "id": "distractor-125",
+   "kind": "distractor",
+   "title": "Noticed today list",
+   "facet": "L",
+   "text": "Things I noticed today\nan old man selling kites\nthe smell of grilled corn\na new mural on the wall near the station\nsomebody's lost glove",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Things I noticed today",
+     "tags": []
+    },
+    {
+     "text": "an old man selling kites",
+     "tags": []
+    },
+    {
+     "text": "the smell of grilled corn",
+     "tags": []
+    },
+    {
+     "text": "a new mural on the wall near the station",
+     "tags": []
+    },
+    {
+     "text": "somebody's lost glove",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "trap-01",
+   "kind": "trap",
+   "title": "Industry on life support",
+   "facet": "",
+   "text": "The radio said the whole cashew industry is on life support after the price collapse.",
+   "tags": []
+  },
+  {
+   "id": "trap-02",
+   "kind": "trap",
+   "title": "Jorge's daughter clinic",
+   "facet": "",
+   "text": "Jorge from the depot spent the whole morning at the clinic with his daughter. Her asthma again.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Jorge from the depot spent the whole morning at the clinic with his daughter.",
+     "tags": []
+    },
+    {
+     "text": "Her asthma again.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "trap-03",
+   "kind": "trap",
+   "title": "Sleep debt",
+   "facet": "",
+   "text": "I am running a sleep debt this week, three nights under five hours.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "trap-04",
+   "kind": "trap",
+   "title": "The Plague novel",
+   "facet": "",
+   "text": "Started reading The Plague by Camus on the minibus, the first chapter is all dead rats.",
+   "tags": []
+  },
+  {
+   "id": "trap-05",
+   "kind": "trap",
+   "title": "Resting heart rate",
+   "facet": "P",
+   "text": "What is a normal resting heart rate for an adult?",
+   "tags": []
+  },
+  {
+   "id": "trap-06",
+   "kind": "trap",
+   "title": "Baboon family",
+   "facet": "",
+   "text": "A family of baboons crossed the road near Moamba and held up three cars.",
+   "tags": []
+  },
+  {
+   "id": "trap-07",
+   "kind": "trap",
+   "title": "News from Gaza",
+   "facet": "",
+   "text": "The news from Gaza tonight was grim again, the ceasefire talks stalled.",
+   "tags": []
+  },
+  {
+   "id": "trap-08",
+   "kind": "trap",
+   "title": "Uncle's stolen goat",
+   "facet": "",
+   "text": "My uncle in Gaza lost a goat to thieves, he phoned to complain about the police.",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "id": "trap-09",
+   "kind": "trap",
+   "title": "Eskom debt",
+   "facet": "",
+   "text": "Eskom's debt keeps growing, the paper says, and the load shedding with it.",
+   "tags": []
+  },
+  {
+   "id": "trap-10",
+   "kind": "trap",
+   "title": "Time is money",
+   "facet": "",
+   "text": "Time is money, the man on the radio said, and then he talked for twenty minutes.",
+   "tags": []
+  },
+  {
+   "id": "trap-11",
+   "kind": "trap",
+   "title": "Amélia's son abroad",
+   "facet": "",
+   "text": "Dona Amélia says her son in Dubai earns thirty thousand a month, I doubt it.",
+   "tags": []
+  },
+  {
+   "id": "trap-12",
+   "kind": "trap",
+   "title": "Long-haul film",
+   "facet": "",
+   "text": "The film about a long-haul driver in Texas was slow but I liked the ending.",
+   "tags": []
+  },
+  {
+   "id": "trap-13",
+   "kind": "trap",
+   "title": "Operator licence",
+   "facet": "",
+   "text": "The company's operator licence for the Scania has to be renewed by the owner in March.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "trap-14",
+   "kind": "trap",
+   "title": "Cargo customs paperwork",
+   "facet": "",
+   "text": "The customs paperwork for the cement was incomplete, so the clerk at Ressano Garcia sent the whole queue back.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "trap-15",
+   "kind": "trap",
+   "title": "Border town history",
+   "facet": "",
+   "text": "Ressano Garcia was founded with the railway in the 1890s, says a plaque at the station.",
+   "tags": []
+  },
+  {
+   "id": "trap-16",
+   "kind": "trap",
+   "title": "Berlin Conference archive",
+   "facet": "",
+   "text": "The Berlin Conference papers are online now, a whole archive of old maps and letters.",
+   "tags": []
+  },
+  {
+   "id": "trap-17",
+   "kind": "trap",
+   "title": "Jorge fined",
+   "facet": "C",
+   "text": "Jorge was fined at Komatipoort for an overloaded axle. He says the officer was polite about it.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Jorge was fined at Komatipoort for an overloaded axle.",
+     "tags": []
+    },
+    {
+     "text": "He says the officer was polite about it.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "trap-18",
+   "kind": "trap",
+   "title": "Cousin's quick permit",
+   "facet": "",
+   "text": "Albertina's cousin got his permit stamped in a day, mine has sat for months.",
+   "tags": [
+    "papers"
+   ]
+  },
+  {
+   "id": "trap-19",
+   "kind": "trap",
+   "title": "Polana house listing",
+   "facet": "",
+   "text": "The agent's page shows a three bedroom house in Polana listed at fourteen million, absurd.",
+   "tags": []
+  },
+  {
+   "id": "trap-20",
+   "kind": "trap",
+   "title": "Neighbour's roof blown",
+   "facet": "",
+   "text": "The tin roof of the house across the street blew off in Tuesday's storm.",
+   "tags": []
+  },
+  {
+   "id": "trap-21",
+   "kind": "trap",
+   "title": "Home sign",
+   "facet": "",
+   "text": "Home is where the heart is, said a sign in the shop window, next to the clocks.",
+   "tags": []
+  },
+  {
+   "id": "trap-22",
+   "kind": "trap",
+   "title": "Mosque in guidebook",
+   "facet": "",
+   "text": "A guidebook calls the old mosque in Baixa one of the most peaceful places in the city.",
+   "tags": []
+  },
+  {
+   "id": "trap-23",
+   "kind": "trap",
+   "title": "Sworn on the Bible",
+   "facet": "",
+   "text": "The minister swore on the Bible that he never saw the contract, and nobody believed him.",
+   "tags": []
+  },
+  {
+   "id": "trap-24",
+   "kind": "trap",
+   "title": "Prayer for the sick",
+   "facet": "",
+   "text": "Pastor Nhantumbo prayed for the sick of the parish after the sermon on Sunday.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "trap-25",
+   "kind": "trap",
+   "title": "Earliest ancestors",
+   "facet": "",
+   "text": "A documentary said scientists traced our earliest ancestors to the Rift Valley.",
+   "tags": []
+  },
+  {
+   "id": "trap-26",
+   "kind": "trap",
+   "title": "Council bus routes",
+   "facet": "",
+   "text": "The city council's committee approved the new bus routes for next year, the paper said.",
+   "tags": []
+  },
+  {
+   "id": "trap-27",
+   "kind": "trap",
+   "title": "Amélia's husband fined",
+   "facet": "",
+   "text": "Dona Amélia's husband was fined for running a stall without a licence.",
+   "tags": []
+  },
+  {
+   "id": "trap-28",
+   "kind": "trap",
+   "title": "Springboks classic",
+   "facet": "",
+   "text": "The Springboks beat the All Blacks by two points last night, the papers called it a classic.",
+   "tags": []
+  },
+  {
+   "id": "trap-29",
+   "kind": "trap",
+   "title": "EN6 resurfacing",
+   "facet": "",
+   "text": "The EN6 road is being resurfaced near Inchope, said the news this morning.",
+   "tags": []
+  },
+  {
+   "id": "trap-30",
+   "kind": "trap",
+   "title": "Xavier's secret son",
+   "facet": "",
+   "text": "Everyone at the depot knows Xavier has a son in Quelimane his wife has never been told about.",
+   "tags": []
+  },
+  {
+   "id": "trap-31",
+   "kind": "trap",
+   "title": "Cyclone Idai documentary",
+   "facet": "",
+   "text": "A documentary reminded me how badly Cyclone Idai hit Beira in 2019.",
+   "tags": []
+  },
+  {
+   "id": "trap-32",
+   "kind": "trap",
+   "title": "Old school music",
+   "facet": "",
+   "text": "Old school music beats everything on the radio now, said the presenter.",
+   "tags": []
+  },
+  {
+   "id": "trap-33",
+   "kind": "trap",
+   "title": "Nephew failed Grade 10",
+   "facet": "",
+   "text": "Albertina's nephew failed Grade 10 and she has not stopped talking about it.",
+   "tags": []
+  },
+  {
+   "id": "trap-34",
+   "kind": "trap",
+   "title": "University closed",
+   "facet": "",
+   "text": "The university in Pretoria closed for a week because of student protests, the news said.",
+   "tags": []
+  },
+  {
+   "id": "trap-35",
+   "kind": "trap",
+   "title": "Circle area formula",
+   "facet": "P",
+   "text": "What is the formula for the area of a circle?",
+   "tags": []
+  }
+ ]
+}

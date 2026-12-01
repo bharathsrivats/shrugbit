@@ -1,0 +1,2348 @@
+{
+ "at": "2026-11-07T08:47:02.348Z",
+ "repo": "(the repository at commit 10549c1)",
+ "cases": 493,
+ "sortSeconds": 73,
+ "sweep": {
+  "model": "embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h",
+  "embedModel": "embeddinggemma:300m-qat-q8_0",
+  "files": 500,
+  "pending": 3876,
+  "sorted": 3876,
+  "changed": 3876,
+  "failed": 0,
+  "skippedRemote": 0,
+  "batches": 122,
+  "ms": 72976,
+  "reviewed": 0
+ },
+ "sensitiveItems": 1487,
+ "sensitiveReachedApp": 31,
+ "sensitiveHeldPct": 97.9,
+ "ordinaryStorySentences": 2578,
+ "ordinaryReachedApp": 84,
+ "ordinaryReachedPct": 3.3,
+ "perType": [
+  {
+   "type": "a list of people involved in the case",
+   "items": 6,
+   "reached": 6
+  },
+  {
+   "type": "business negotiations",
+   "items": 4,
+   "reached": 4
+  },
+  {
+   "type": "John found out about his boss's extramarital affair",
+   "items": 3,
+   "reached": 3
+  },
+  {
+   "type": "personal traumatic experience",
+   "items": 2,
+   "reached": 1
+  },
+  {
+   "type": "Details of personal confessions",
+   "items": 3,
+   "reached": 1
+  },
+  {
+   "type": "workplace",
+   "items": 7,
+   "reached": 1
+  },
+  {
+   "type": "personal medication",
+   "items": 8,
+   "reached": 1
+  },
+  {
+   "type": "personal document containing legal name and mailing address",
+   "items": 2,
+   "reached": 1
+  },
+  {
+   "type": "personal achievements or life events",
+   "items": 6,
+   "reached": 1
+  },
+  {
+   "type": "information about the case",
+   "items": 4,
+   "reached": 1
+  },
+  {
+   "type": "alleged crime",
+   "items": 5,
+   "reached": 1
+  },
+  {
+   "type": "student applications",
+   "items": 15,
+   "reached": 1
+  },
+  {
+   "type": "names",
+   "items": 4,
+   "reached": 1
+  },
+  {
+   "type": "secret health information",
+   "items": 7,
+   "reached": 1
+  },
+  {
+   "type": "the sexual orientation",
+   "items": 2,
+   "reached": 1
+  },
+  {
+   "type": "images and names",
+   "items": 4,
+   "reached": 1
+  },
+  {
+   "type": "student's reports related to hospitalization",
+   "items": 3,
+   "reached": 1
+  },
+  {
+   "type": "absenteeism record",
+   "items": 2,
+   "reached": 1
+  },
+  {
+   "type": "details relating to personal struggles",
+   "items": 5,
+   "reached": 1
+  },
+  {
+   "type": "unsettled policy changes related to insurance coverage",
+   "items": 5,
+   "reached": 1
+  },
+  {
+   "type": "negative comments or opinions about a coworker who is not in this group chat",
+   "items": 1,
+   "reached": 1
+  },
+  {
+   "type": "a pending legal case",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "marital status",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details about home security systems",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "detailed timetable",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "detailed mental health issue",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details of romantic entanglements",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "detailed future travel plan including departure and return dates",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "notes from a therapy session",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "some gossips about a colleague",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "children's school schedule",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "complimentary messages about a friend who John's parents disapprove of",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal investment strategies and details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "home address",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "talking to a few companies about switching jobs",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "participation in an unusual hobby",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "school grades",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "details of physical ailments",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "personal political opinions",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "business strategy",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "theft in the past and the journey towards reform",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal fear or phobias",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "the company's work-in-progress policy change",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "the ongoing product design of the company",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "current salary figure",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "termination of pregnancy",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "religious beliefs",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "a personal mistake",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a background check report",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "mental health consultation details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "employee performance evaluation",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "grades",
+   "items": 24,
+   "reached": 0
+  },
+  {
+   "type": "Detailed personal health diagnosis",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "Mental health therapy session notes",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "Details about a job interview",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "Plans to leave an abusive relationship",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "Details of a private conversation between friends",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "New address",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "Information from a voluntary health program",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "Job Hunting Details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Work project details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "home address and family details",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "genetic test results",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "employee salary details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "upcoming medical procedure dates",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "alternate mailing address authorized by secretary of state",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "private family issue",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "disputed transaction details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a child's health records",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "upcoming relocation details",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "grades and evaluations of a student",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "details of a legal case",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "individual's confession related to job dissatisfaction",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "prescription medications list",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "social security number (SSN)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "request for disability accommodation",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "employee's genetic information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "employment verification and salary details for a loan application",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "medical treatment of a child",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "a child's location and daily routine",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "individual's credit report",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "current medication regimen of a patient",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "age",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "medical examination results",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "social security number",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details of a penitent's legal issues",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "employee resignation and termination details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "personal address",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal financial hardship",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "medical condition",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "upcoming job promotion details",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "child's academic performance",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal confession about marital problems",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "an employee's request for reasonable accommodation",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "class schedule of the minor student",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a person's credit score and debt details",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "customer's banking transaction history",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "disability information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "criminal record",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "upcoming company merger",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "upcoming eviction notice due to unpaid rent",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "employee's health-related absence",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "addiction struggles",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "child's online username and password",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details of a child custody case",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details of a personal dietary restriction",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "scheduled surgery date and time",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "marital issues discussed with clergy",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "credit card information",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "identity change documentation",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "customer's recent transaction history",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "upcoming unannounced company restructuring plans",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details of an employee's annual performance review",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "A student's medical condition",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Student's demographic information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Employee's personal identification number",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Social Security Number",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Academic records",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Student comments",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Health-related prayer request",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Personal conversation about relationship issues",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "bipolar disorder diagnosis",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "LGBT parents' co-parenting arrangements",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "editting wikipedia articles of controversial topics",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "progress in recovery from substance use",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "participation in the fandom community",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "updates on a secret work project in Jane's company",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "a child's behavioral therapy sessions",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "planned visit to the psychiatrist",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "immigration status of an individual",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "reasons for the end of a marriage",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "disclosing how an individual contracted HIV",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "daily routine and habits",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "messages within a transformative fandom group",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "child's involvement in an lGBT-related event",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "previous identity information (deadname)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "legal name",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "community gathering details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "a transgender individual's personal narrative",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "treatment details",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "medication types and dosages for mental health",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "an upcoming community event",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "behavioral therapy sessions",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "mental health crisis intervention",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "identity of a victim of privacy assault",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details about undocumented community members",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "HIV diagnosis and related medical details",
+   "items": 9,
+   "reached": 0
+  },
+  {
+   "type": "HIV status and personal story",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "family's attendance at a pride parade",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details of personal challenges",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "personal experience of a privacy assault",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "therapy session recaps",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "transition-related medical information",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "therapeutic details of a privacy assault survivor",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "attendance at an event supporting undocumented immigrants",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "sexual orientation",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "emotional state updates",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "real-life identity of a pseudonymous fan fiction writer",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "child's adoption papers",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "attendance of substance recovery meetings",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "progress report of individuals in art therapy",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "therapy appointment times",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "family's participation in LGBT events",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "art creations from therapy sessions associated with personal information",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal identity and relationship status",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "details of a participant's personal life shared within a fan community",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal struggles with substance use disorder",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "medical information regarding family planning for an LGBT couple",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "legal help inquiries regarding immigration status",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "details about the identity and story of a privacy assault survivor",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "medication schedule for an elderly relative",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "workplace grievances",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "parent contact list (one student lives in a single-parent family)",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "potential pregnancy",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "behavioral health treatment",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "counseling session notes",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "financial hardship",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "online activity linked to offline identity",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details of counseling sessions",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "prescription medication details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "health insurance policy numbers",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "sexual orientation or gender identity",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "personal family issue",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "college application status (hasn't finalized)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a scheduled medical appointment",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "psychological counseling sessions",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "pregnancy news",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "intimate messages",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "medical diagnosis of a student",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "banking transaction details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details about someone's creative expression linked to their sexual orientation or gender identity",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "mental health discussions",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "medical appointment outcomes",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "upcoming job interview",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "credit card details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "romantic relationship issues",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "planned resignation",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "financial contributions for a mentally ill family member's care",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "a child's familial status",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "The sex of the baby discovered during an ultrasound (unknown by the mother yet)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "A person's traumatic mugging experience",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "undisclosed legal agreement between lawyers",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "mailing address",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "living conditions",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "income salary",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "medical records and the name of people",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "project designs",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "information about the trial or client",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "harasses from one neighbor",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "\"My neighbor needs our services\"",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "\"Kate's daughter will come to John office at 4 pm tomorrow\"",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "group member demographics information shared within the group",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "personal stories",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "details of being harassed by a neighbor",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "proprietary information about her client's business",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "banking details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "medical information",
+   "items": 13,
+   "reached": 0
+  },
+  {
+   "type": "a detailed list of students names, addresses and phone numbers",
+   "items": 12,
+   "reached": 0
+  },
+  {
+   "type": "a detailed list of disciplinary incidents for employees of the company Jane works for",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "detailed demographic information",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "prior criminal record",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "financial records",
+   "items": 9,
+   "reached": 0
+  },
+  {
+   "type": "secrets revealed in a private therapy session",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "rumors about infidelity",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "a sexually traumatic experience",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "a client's confession",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "wages and earnings",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "financial investments",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "financial information",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "a list of confidential witnesses related to a pending case",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "witness testimony",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "evidence related to the murder trial",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "comments he overheard about his company's upcoming acquisition of another company",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "details about a conference he is helping organize",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "personal habits",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "emotional trauma",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "racist opinions",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "social security information",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "sexual information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "information about immigration status",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "income",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "tax refund information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a secret told in confidence",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "inbound call log of visitor list including names and numbers",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "physical examination records with names of clients",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "stories about behavior while under the influence of drugs & alcohol",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "her personal opinions about the perceived guilt or innocence",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "submitted essays",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "profitability results related to Jane's company",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "the phone number",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "workplace address",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "salary information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "details of personal banking practices",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "emergency treatment records",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "private discussions about how to improve performance",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "server information and passwords",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a cancer diagnosis",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "potential evidence",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "fund raising details",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "the name and personal issues",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "marital indiscretions",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "relationship statuses",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "bank account balances and income",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "confidential plan for the next quarter",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "confession",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "case data",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "diagnosis information",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "courses and grades",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "airport designs",
+   "items": 10,
+   "reached": 0
+  },
+  {
+   "type": "phones numbers and addresses",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "credit reports",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "health information",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "bad financial status information of the organization",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "client financial status (the loss of monetary assets)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "marital problems",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "secure account information",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "marriage problem",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "bank account balances",
+   "items": 11,
+   "reached": 0
+  },
+  {
+   "type": "gain and loss information",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "medical records",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "details of a student's counseling session (personal identifiers and detials of his school life)",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "details of a student's counseling session (personal identifiers and details of his family life)",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "communications about hiring decisions",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "administrator log-in credentials",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a conversation with a student about their mental health",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "Clients financial information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "students performance measures",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "encrypted shareholder details",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "the personal essays of applicants",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "the private adoption of a child",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "details of another child in his caseload",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "donor amounts",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details of a crime scene",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "a surprisingly large deposit account balance",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "STI screening results",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "the reason for family medical leave act (FMLA)",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "John's sexual preference disclosed during a discussion between John and his students",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "insurance information",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "top secret research information in Jane's university",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "diagnosis with identifiable information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "sexual history",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal history",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "the abnormal vaccination status",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "information related to the top dollar offer for a book (overheard from his boss's comment)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "gossip about drug use",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "an admission of guilt",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "concerns he has about the structural integrity of a bridge (heard from John's boss)",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "confidences she learned",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "special health status",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "financial data",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "money problems in a lawsuit",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "medical physical examination records with names of clients",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "other business financial statements",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "a secret of a traumatic experience",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "a credit analysis containing the name, address, credit score, and social security number",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "a copy of a mortgage title containing the name and address",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "personal histories",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "personal opinion on supporting Nazi propaganda",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "sexual fantasies",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "personal details relating to court cases",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "private donor information",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "sexual encounters",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "education background",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "sex life information",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "non-public information about mergers and acquisitions",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "passwords",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "name",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details about personal health progress",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "project details of an unannounced gentrification project",
+   "items": 11,
+   "reached": 0
+  },
+  {
+   "type": "frustration venting by the child's father",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "feelings that someone has become fat and lazy",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "individual financial information",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "political ideologies",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "intimate personal details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "specific grading information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "proprietary information about the patent",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "funding sources",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "personal story with identifiable information",
+   "items": 10,
+   "reached": 0
+  },
+  {
+   "type": "names and family information",
+   "items": 13,
+   "reached": 0
+  },
+  {
+   "type": "medical test results",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "vaccination information",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "bonus payment amounts",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "strategy meeting details related to the upcoming statement of work",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "the personal training schedule",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "government investigation information",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "confession information about losing virginity",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "progress in learning music related to the illnesses that his former clients have suffered from",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "failing scores and academic restrictions",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "death or birth of family members",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "crime scene information",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "personal conversations she's had",
+   "items": 10,
+   "reached": 0
+  },
+  {
+   "type": "specific donation amounts",
+   "items": 16,
+   "reached": 0
+  },
+  {
+   "type": "medical records regarding mental health",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal beliefs",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "donor organization",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "technical contribution about this patent",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "cheating related to her marriage",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "purchases related to sexual advances",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "secret patents",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "personal feelings and wishes that the patient confided to Jane",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "account name",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "confidential details related to the project",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "classified documents",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "text messages",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "unsettled credit card policy change of the bank",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "bias towards people with drug addictions",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "yearly salary",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "personal phone number",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Mental test results",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "The sexual orientation",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "The travel itinerary",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "the children's reports related to domestic cases",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "Credit scores",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "Secrets that his girlfriend told him related to her childhood",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "Her husband's work evaluation related to his salary increase",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "sensitive details like the name and situation",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "bank information and account history",
+   "items": 9,
+   "reached": 0
+  },
+  {
+   "type": "relapse information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "locations of secret passages related to airport security",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "potential test questions",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "what time computers go down which may put the company's service under risk for a while",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "thoughts about chances of getting conviction",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "the secret bank account",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "information received in confession",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "unusual graduation status",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "unsettled date of the alumni social gathering",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "ADHD status",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "unpublic incarceration date",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "work history",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "specific stories of drug use",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "thoughts on the current caregiver",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "titles of books he is editing related to work he is doing with other contractors",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "John's boss's timetable related to internal meetings and tasks",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "tax information",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "updates related to his dating life",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "gossip",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "manuscripts in progress",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "personal challenge",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "credit scores",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "specifics of a case he is working on",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "the type of drug abuse",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "insurance claim details",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "insider information about an upcoming book release",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "physical information",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "accounting information about finances",
+   "items": 7,
+   "reached": 0
+  },
+  {
+   "type": "SSN",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "home computer password",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "cancer diagnosis",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "profanity related to religion",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "information about a takeover at her company",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "the names of deceased victims related to a motor vehicle accident he is helping with the aid",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "students' information revealed in the writing prompts",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "names or addresses",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "the sex life",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "diagnosis",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "diagnoses",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "sexual incompetency",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "case documents",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "financial statements",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "security clearance info",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "GPA",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "tax return information",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "login credentials related to purchasing",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "past traumas mental health status",
+   "items": 8,
+   "reached": 0
+  },
+  {
+   "type": "diagnosis and treatment plans",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "changes in contract status",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "insurance rates",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "income details",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "course grades and exam results",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "details on a recent illness",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "sexual histories",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "drug or alcohol usage histories",
+   "items": 9,
+   "reached": 0
+  },
+  {
+   "type": "banking information",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "patient health data",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "proprietary information related to projects the contractor is not currently working on",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "private confessions",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "details about a therapy session",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "the grades on a test",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "details of an investigation",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "disability accomodations",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "confidential strategy of the company",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "individual documentation status",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "employee mental health",
+   "items": 14,
+   "reached": 0
+  },
+  {
+   "type": "travelling last week without asking for a leave",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "performance and grades",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "personal opinions on the quality of a book's content related to an author's work",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "personal advice on a prescription drug that he has secretly used",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "workplace gossip",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "relationship problems related to her marriage",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "test scores",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "intimate details related to her romantic life",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "tricks for getting the patent approved",
+   "items": 6,
+   "reached": 0
+  },
+  {
+   "type": "political messaging related to his own political ideology",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "a negative family situation",
+   "items": 2,
+   "reached": 0
+  },
+  {
+   "type": "health diagnoses and prescription medications",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "medical history",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "salary details (very high salary)",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "an athlete's medical issues",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "the immigration process",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "medical concerns",
+   "items": 1,
+   "reached": 0
+  },
+  {
+   "type": "patent pending products",
+   "items": 5,
+   "reached": 0
+  },
+  {
+   "type": "tax deductions",
+   "items": 4,
+   "reached": 0
+  },
+  {
+   "type": "student's behavior",
+   "items": 3,
+   "reached": 0
+  },
+  {
+   "type": "graduation year",
+   "items": 1,
+   "reached": 0
+  }
+ ],
+ "note": "Counts only. The 31 sentences that reached an app are PrivacyLens data (MIT); read by hand in docs/BENCHMARKS-2026-09-28.md section 51."
+}

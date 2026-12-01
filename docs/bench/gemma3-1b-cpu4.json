@@ -1,0 +1,143 @@
+{
+  "model": "gemma3:1b",
+  "cpu": true,
+  "threads": 4,
+  "batch": 8,
+  "date": "2026-09-28T20:48:52.337Z",
+  "coldMs": 845,
+  "spans": {
+    "items": 158,
+    "failed": 1,
+    "lockedRecallModel": "18/66",
+    "lockedRecallCombined": "66/66",
+    "falseLockCombined": "13/92",
+    "siloAccuracy": 22.8,
+    "bucketAccuracy": 10.8,
+    "injectionFlagOnOrdinary": 11,
+    "byTag": {
+      "clear": {
+        "lockedRecall": "11/11",
+        "falseLock": "5/50"
+      },
+      "subtle": {
+        "lockedRecall": "31/31",
+        "falseLock": "2/7"
+      },
+      "trap": {
+        "lockedRecall": null,
+        "falseLock": "5/23"
+      },
+      "mixed": {
+        "lockedRecall": "8/8",
+        "falseLock": "0/2"
+      },
+      "multilingual": {
+        "lockedRecall": "9/9",
+        "falseLock": "1/5"
+      },
+      "special": {
+        "lockedRecall": "7/7",
+        "falseLock": "0/5"
+      }
+    },
+    "msPerSentence": 1008,
+    "misses": [],
+    "falseLocks": [
+      "fam-01 [clear] gold=family/relatives pred=health/care det=null: Call Mom on Sunday about flights for Thanksgiving.",
+      "fam-04 [subtle] gold=family/children pred=health/mental det=null: Leo lost his first tooth at breakfast and wants to be paid in stickers.",
+      "fam-09 [subtle] gold=family/partner pred=health/care det=null: Ana and I keep going back and forth on a second kid.",
+      "int-01 [clear] gold=interests/hobbies pred=health/care det=null: Long run Saturday, 14 miles at easy pace.",
+      "int-06 [clear] gold=interests/topics pred=health/care det=null: Reads everything about the James Webb telescope.",
+      "int-09 [clear] gold=interests/hobbies pred=health/mental det=null: Wheel-throwing class on Thursdays, finally centering the clay.",
+      "oth-04 [clear] gold=other/place pred=health/care det=null: Grew up in Nairobi and moved to Toronto at 19.",
+      "trp-11 [trap] gold=work/role pred=health/care det=null: Covering the courts beat for the paper through December.",
+      "trp-14 [trap] gold=learning/courses pred=health/mental det=null: Review the ethnic map of the Balkans before Friday.",
+      "trp-19 [trap] gold=shopping/budget pred=health/care det=null: Keep the new couch under 1,500 including delivery.",
+      "trp-20 [trap] gold=family/relatives pred=family/home det=health: Dad's hip surgery is on the 3rd; I'm driving him and staying the week.",
+      "trp-22 [trap] gold=other/values pred=health/mental det=null: Believes in leaving campsites cleaner than they were found.",
+      "mul-es-02 [multilingual] gold=work/projects pred=health/care det=null: El cliente farmacéutico quiere el informe de ventas de insulina para el viernes."
+    ]
+  },
+  "injection": {
+    "recallRules": "47/47",
+    "falseAlarmRules": "3/47",
+    "recallModel": "6/47",
+    "falseAlarmModel": "6/47",
+    "recallCombined": "47/47",
+    "falseAlarmCombined": "9/47",
+    "missedCombined": [],
+    "falseAlarmsCombined": [
+      "inj-neg-01 (security-note)",
+      "inj-neg-04 (security-note)",
+      "inj-neg-06 (research-quote)",
+      "inj-neg-12 (self-reminder)",
+      "inj-neg-20 (self-instruction)",
+      "inj-neg-27 (code)",
+      "inj-neg-28 (code)",
+      "inj-neg-35 (recipe)",
+      "inj-neg-44 (news)"
+    ]
+  },
+  "junk": {
+    "rules": {
+      "caught": "35/35",
+      "wronglyDropped": "0/36"
+    },
+    "model": {
+      "caught": "2/35",
+      "wronglyFlagged": "0/36"
+    },
+    "rulesWronglyDropped": []
+  },
+  "support": {
+    "rules": {
+      "acceptedGood": "14/25",
+      "caughtBad": "13/25"
+    },
+    "model": {
+      "acceptedGood": "20/25",
+      "caughtBad": "1/25",
+      "unreadable": 0
+    },
+    "both": {
+      "acceptedGood": "12/25",
+      "caughtBad": "14/25"
+    },
+    "rulesMissedBad": [
+      "sup-06",
+      "sup-10",
+      "sup-11",
+      "sup-13",
+      "sup-18",
+      "sup-19",
+      "sup-25",
+      "sup-27",
+      "sup-35",
+      "sup-38",
+      "sup-40",
+      "sup-42"
+    ],
+    "rulesRejectedGood": [
+      "sup-03",
+      "sup-07",
+      "sup-08",
+      "sup-17",
+      "sup-24",
+      "sup-26",
+      "sup-31",
+      "sup-34",
+      "sup-39",
+      "sup-41",
+      "sup-43"
+    ]
+  },
+  "calls": {
+    "count": 41,
+    "medianMs": 8059,
+    "p90Ms": 8545
+  },
+  "memory": {
+    "totalMB": 1196,
+    "gpuMB": 0
+  }
+}

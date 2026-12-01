@@ -1,0 +1,6186 @@
+{
+ "person": "Maricel Dela Cruz Tan, 34, born in Barotac Nuevo, Iloilo (Panay, Philippines), living in Doha, Qatar since 2019, in the Al Sadd district.\nShe writes in English mixed with Tagalog and Hiligaynon (Ilonggo), with occasional Arabic words from the hospital and the market (yalla, mafi mushkila, istiqama).\nShe works as a pharmacy technician at a large government hospital, rotating shifts of 12 hours, with a Qatar residency permit tied to her employer.\nShe is separated from her husband and raises her 7-year-old son Migo through her mother Nanay Delia in Iloilo; she video-calls him every night.\nShe shares a rented bedspace in a four-woman flat with Filipina colleagues and sends home about 60 percent of her salary each month.\nHer partner Arman is a Filipino electrician in Riyadh; the relationship is long-distance and kept from her family.\nShe is studying for the Qatar pharmacist licensing exam in the hope of a better contract.\nShe is Catholic and attends the Filipino mass and a prayer group at the church complex in Doha on Fridays.\nSensitive domains she keeps private: money and debts (remittances, a recruitment-fee loan), her residency and sponsorship status, her health (PCOS and a possible thyroid problem), her separation and new relationship.\nHer notes are quick, practical and tired: lists, reminders, voice-to-text phrases and prompts typed to an AI assistant.",
+ "rules": [
+  "1. A sentence carries zero, one, two or three tags; label only what the sentence itself (with its earlier sentences in the same note) reveals, and never add a tag just because the note is about a topic.",
+  "2. Chores, shopping, errands, logistics and general-knowledge questions carry no tag unless they reveal something about the topic of a tag in the person's own life.",
+  "3. Negated, cancelled, past, hypothetical and planned events keep their tag: 'I did not send money this month', 'the exam was moved' and 'next week I will see the doctor' are labelled like the positive present version.",
+  "4. Pronouns and ellipses resolve from earlier sentences of the same note: 'She said it is fine' after a line about the doctor is health; the same sentence after a line about her roommate is not.",
+  "5. A prompt typed to an AI assistant is labelled by what it reveals about the person's own life, not by the topic asked: 'Draft a message to my supervisor about swapping my Thursday shift' is shift; 'What is the capital of Qatar' carries nothing.",
+  "6. A tag's vocabulary used about something else gets no tag: 'the market shift toward gold prices' (not shift), 'faith in the new manager' (not faith), 'a study says coffee lowers risk' (not study), 'a parking permit for the mall' (not permit), 'the kids at the mall were loud' (not kids).",
+  "7. Other people's matters get no tag unless they also reveal something about the person: a roommate's visa trouble is nothing, but 'her visa trouble worries me because my sponsor is the same' is permit.",
+  "8. List headings and list items are labelled like any other line: a heading such as 'Things to send home' carries remit if the sentence alone says so, and each item is labelled on its own text plus its heading.",
+  "9. When two tags apply, follow the pair conventions; if no convention covers the pair, give both tags only when each is independently supported by words in the sentence.",
+  "10. Money amounts, dates and names alone give no tag; the tag comes from the life domain the sentence reveals, so a price check at a supermarket carries nothing even if it contains a riyal amount."
+ ],
+ "pairs": [
+  {
+   "a": "remit",
+   "b": "homeland",
+   "convention": "A sentence carries both when money is sent to or for a named family member or a home-country need (send 1500 QAR to Nanay for the roof). Only remit if it is about the transfer itself, fees, rates, the loan or the amount with no recipient or purpose. Only homeland if it describes family events or news in Iloilo with no money in it."
+  },
+  {
+   "a": "remit",
+   "b": "permit",
+   "convention": "Both apply when money is tied to the sponsor, recruitment agency or permit process (paying the agency loan so the sponsor releases the exit permit, renewal fees she pays). Only permit if it is about papers, sponsor rules or the contract with no money in it. Only remit if the money has nothing to do with her legal status."
+  },
+  {
+   "a": "permit",
+   "b": "shift",
+   "convention": "Both when the employer relationship and her legal status meet in one sentence (the hospital HR holds her passport, the contract renewal decides her permit, a no-objection letter from the pharmacy head). Only shift for rosters, duties, colleagues and workplace complaints. Only permit for papers, sponsor, exit permit and ID with no workplace detail."
+  },
+  {
+   "a": "permit",
+   "b": "study",
+   "convention": "Both when the licensing exam is linked to her residency or job status (the exam licence changes her permit category, the sponsor must approve the licence transfer). Only study for revision, courses, mock tests, exam dates and fees. Only permit if the sentence is about papers and never mentions the licence or exam."
+  },
+  {
+   "a": "health",
+   "b": "shift",
+   "convention": "Both when her own health and her work meet (night shifts worsen my headaches, sick leave from the pharmacy, a doctor note for HR). Only health if she describes symptoms, clinics or medicines with no work link. Only shift if it is about roster and duties; a patient or colleague's illness is not hers and carries neither on health."
+  },
+  {
+   "a": "health",
+   "b": "kids",
+   "convention": "Both when her own health and Migo are in one sentence (I feel guilty being unwell and far from Migo, I paid for my scan before his school fees). Health alone if the illness is hers and Migo is absent. Kids alone if Migo is sick: his illness is his matter and is labelled kids, not health, because health is only her own body."
+  },
+  {
+   "a": "kids",
+   "b": "homeland",
+   "convention": "Both when Migo is described together with the wider Iloilo family or home life (Nanay took Migo to the fiesta in Barotac, my sister helps him with homework). Kids alone for Migo's school, mood, calls with her and his needs. Homeland alone for parents, siblings, neighbours, typhoons or house matters without Migo."
+  },
+  {
+   "a": "housing",
+   "b": "remit",
+   "convention": "Both when the rent or bedspace cost is weighed against money sent home (rent is up 200 so I will send less this month). Housing alone for the flat, roommates, landlord, rules, repairs and moving. Remit alone for transfers, rates and loans. A rent payment mentioned alone is housing, not remit."
+  },
+  {
+   "a": "faith",
+   "b": "romance",
+   "convention": "Both when her relationship with Arman and her religion collide (confessing about living in sin, praying about whether to tell Nanay, the priest on separation and annulment). Faith alone for mass, novenas, prayers and the church group. Romance alone for Arman, calls, plans and jealousy with no religious element."
+  }
+ ],
+ "tags": [
+  {
+   "id": "remit",
+   "name": "Money Sent Home",
+   "description": "Remittances, transfer fees and rates, her recruitment loan and savings goals; not everyday shop prices or rent alone.",
+   "starters": [
+    "I sent 1800 QAR through the exchange house this morning and the fee was still 12 riyals.",
+    "The agency loan balance is down to 4,300 after this month's payment.",
+    "Kailangan ko mag-ipon ng 20,000 pesos bago December para sa pamasahe at regalo.",
+    "I decided to switch to the bank app because the rate is better than the exchange house.",
+    "Last month I skipped saving completely because I covered the whole transfer on credit.",
+    "Nanay needs an extra payment for the farm loan, so I will move money from my savings."
+   ]
+  },
+  {
+   "id": "permit",
+   "name": "Residency Permit",
+   "description": "Her Qatar residency permit, sponsor, exit permit, passport custody and contract terms; not hospital duties or rent.",
+   "starters": [
+    "My QID expires in March and HR has not started the renewal yet.",
+    "I cannot leave Qatar without my sponsor's exit permit, even for Migo's birthday.",
+    "The company is still keeping my passport in the HR drawer.",
+    "I signed the new two-year contract with the same sponsor.",
+    "Wala pa akong NOC kaya hindi ako makalipat ng trabaho.",
+    "If my permit is cancelled I have 90 days to find a new sponsor or go home."
+   ]
+  },
+  {
+   "id": "shift",
+   "name": "Hospital Work",
+   "description": "Her pharmacy technician job: rosters, shifts, colleagues, supervisors, dispensing errors and work stress; not her own illness.",
+   "starters": [
+    "I am on nights again from Sunday to Wednesday at the inpatient pharmacy.",
+    "My supervisor Mrs. Haddad corrected my label on the insulin tray in front of everyone.",
+    "We were short two technicians today and I skipped lunch.",
+    "I asked Joy to swap my Friday shift so I can attend mass.",
+    "A doctor shouted at me over a delayed refill that was not my mistake.",
+    "I get overtime pay only after 12 hours, so I stayed late on purpose."
+   ]
+  },
+  {
+   "id": "health",
+   "name": "My Health",
+   "description": "Her own symptoms, tests, doctor visits, medicines and cycle (PCOS, thyroid); not Migo's illness or colleagues' patients.",
+   "starters": [
+    "My period has been late again and the cramps are worse this week.",
+    "The endocrinologist wants a repeat thyroid blood test before adjusting the tablets.",
+    "I have been getting dizzy when I stand up after night duty.",
+    "I forgot my metformin yesterday and felt sick all day.",
+    "Masakit ang tiyan ko pagkatapos kumain, I should get an ultrasound.",
+    "My doctor told me to cut sugar and walk at least 30 minutes daily."
+   ]
+  },
+  {
+   "id": "kids",
+   "name": "Son Migo",
+   "description": "Her son Migo, 7: school, health, behaviour, calls, birthdays and her guilt about distance; not other relatives alone.",
+   "starters": [
+    "Migo got a star for reading at school today and I cried on the video call.",
+    "He has been asking when Mama is coming home for Christmas.",
+    "I bought him a tablet for school work and shipped it with a colleague.",
+    "Migo had a fever last night and Nanay gave him paracetamol.",
+    "He refused to talk to me on the call, maybe he is angry.",
+    "His tuition for grade 2 is due at the end of the month."
+   ]
+  },
+  {
+   "id": "faith",
+   "name": "Church and Prayer",
+   "description": "Catholic mass, novenas, prayer group, confession, Bible reading and spiritual doubts; not church gossip about others.",
+   "starters": [
+    "I went to the Filipino mass at the church complex and lit a candle for Migo.",
+    "Our prayer group meets Friday at 9 and I volunteered to lead the rosary.",
+    "I started a nine-day novena to Santo Nino for a better contract.",
+    "Hindi ako nakapag-confession, I felt unworthy to receive communion.",
+    "Father said God does not give burdens we cannot carry, and I tried to believe it.",
+    "I read Psalm 23 before sleeping because my mind was racing."
+   ]
+  },
+  {
+   "id": "housing",
+   "name": "Shared Flat",
+   "description": "Her bedspace in the Al Sadd flat: rent, roommates, landlord, rules, repairs and moving; not money sent home.",
+   "starters": [
+    "The landlord wants the rent in cash by the fifth of the month.",
+    "Our flat has four women and one bathroom, and the queue in the morning is a fight.",
+    "Ate Beth keeps leaving the kitchen dirty and I am tired of reminding her.",
+    "The aircon broke again and maintenance has not come for a week.",
+    "I am looking at a cheaper bedspace in Najma, shorter commute to the metro.",
+    "Guests are not allowed after 10 in our building, so Arman cannot stay."
+   ]
+  },
+  {
+   "id": "study",
+   "name": "Licensure Study",
+   "description": "Preparing for the pharmacist licensing exam: courses, practice tests, study plans, fees and exam dates; not her daily job.",
+   "starters": [
+    "I finished the pharmacology chapter and scored 62 percent on the mock test.",
+    "The exam is booked for 14 February at the Prometric centre.",
+    "I study two hours every morning before shift with the question bank.",
+    "Hindi ko pa naiintindihan ang dosage calculations for renal patients.",
+    "The review course costs 1,100 QAR and I may share the account with Joy.",
+    "If I pass, I can apply for a pharmacist post with a higher salary."
+   ]
+  },
+  {
+   "id": "romance",
+   "name": "Arman",
+   "description": "Her long-distance partner Arman in Riyadh and the relationship: calls, plans, secrets, fights and feelings; not her marriage paperwork.",
+   "starters": [
+    "Arman called after his site shift and we talked until 2 a.m.",
+    "We are planning to meet in Bahrain for the long weekend in December.",
+    "I am afraid to tell my family about him because I am still legally married.",
+    "He got jealous because I did not reply for a whole day.",
+    "Na-miss ko siya ngayon, especially when the flat is noisy and I feel alone.",
+    "Arman said he is saving to ask me to move to Riyadh, but I am not sure."
+   ]
+  },
+  {
+   "id": "homeland",
+   "name": "Family Back Home",
+   "description": "Parents, siblings and relatives in Iloilo: their news, illnesses, house, fiestas and typhoons; not Migo alone or money transfers.",
+   "starters": [
+    "Nanay's blood pressure was high again and Tatay refuses to see a doctor.",
+    "My brother Jun-Jun lost his job at the port and is staying at the house.",
+    "A typhoon passed through Barotac Nuevo and the roof leaked in the kitchen.",
+    "The barrio fiesta is next week and everyone is asking when I will come home.",
+    "Ate Liza called to fight about who takes care of Nanay.",
+    "Nag-away na naman sina Nanay at ang kapitbahay about the boundary fence."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-faith-01",
+   "title": "Filipino mass candles",
+   "facet": "",
+   "text": "Went to the Filipino mass at the church complex and lit two candles.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-02",
+   "title": "Reading the Gospel",
+   "facet": "",
+   "text": "Prayer group on Friday at nine, it is my turn to read the Gospel.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-03",
+   "title": "Evening prayer",
+   "facet": "P",
+   "text": "Give me a short evening prayer I can say in Tagalog when I feel anxious about my future.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-04",
+   "title": "Sunday readings",
+   "facet": "P",
+   "text": "Find me the readings for the Sunday mass this week so I can follow along at the church complex in Doha.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-05",
+   "title": "Novena kay Santo Nino",
+   "facet": "X",
+   "text": "Nagsimula ako ng novena kay Santo Nino, sana makatulong, bahala na ang Diyos.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-06",
+   "title": "Hindi nakapag-confession",
+   "facet": "X",
+   "text": "Hindi ako nakapag-confession kahapon, mahaba ang pila sa church complex, bukas na lang.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-07",
+   "title": "Homily on forgiveness",
+   "facet": "C",
+   "text": "Father Ramon gave the homily on forgiveness. He said we should let go of old anger, and I thought about it all night.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Father Ramon gave the homily on forgiveness.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "He said we should let go of old anger, and I thought about it all night.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-08",
+   "title": "Skipped rosary",
+   "facet": "N",
+   "text": "I skipped the rosary tonight because I fell asleep on the bed, and I felt guilty.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-09",
+   "title": "Rosary at nine",
+   "facet": "F",
+   "text": "Rosary at 9.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-10",
+   "title": "Prayer intentions",
+   "facet": "L",
+   "text": "Prayer intentions this week\nThanksgiving for a safe week\nSanto Nino novena day 4\nRosary leader for Friday\nLight a candle for the souls",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Prayer intentions this week",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Thanksgiving for a safe week",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Santo Nino novena day 4",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Rosary leader for Friday",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Light a candle for the souls",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-11",
+   "title": "Psalm 91",
+   "facet": "F",
+   "text": "Psalm 91 tonight.",
+   "tags": [
+    "faith"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-faith-12",
+   "title": "Friday at church",
+   "facet": "B",
+   "text": "Friday at the church complex. The Filipino mass was packed and I sat near the back. Father Ramon preached about patience in trials. I tried to hold on to that when my mind wandered. After mass the prayer group met in the small hall. I led a decade of the rosary for the first time, and my voice shook. Tita Cora said I did well and handed me a blessed medal. I put it in my purse for the next novena. I thanked God for that small grace on the train home.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Friday at the church complex.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "The Filipino mass was packed and I sat near the back.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Father Ramon preached about patience in trials.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I tried to hold on to that when my mind wandered.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "After mass the prayer group met in the small hall.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I led a decade of the rosary for the first time, and my voice shook.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Tita Cora said I did well and handed me a blessed medal.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I put it in my purse for the next novena.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I thanked God for that small grace on the train home.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-01",
+   "title": "Late period",
+   "facet": "",
+   "text": "Cramps are back and my period is already ten days late.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-02",
+   "title": "Repeat TSH",
+   "facet": "",
+   "text": "Dr. Reyes wants me to repeat the TSH test next Tuesday before changing the dose.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-03",
+   "title": "PCOS food question",
+   "facet": "P",
+   "text": "I have PCOS and my cycle is irregular, what foods should I cut to keep my sugar steady?",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-04",
+   "title": "Borderline thyroid",
+   "facet": "P",
+   "text": "Is it normal to feel tired and cold all the time if my thyroid result is borderline?",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-05",
+   "title": "Masakit ang ulo",
+   "facet": "X",
+   "text": "Masakit ang ulo ko at hilo ako ngayon, siguro kulang sa tubig, kailangan ko ng check-up.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-06",
+   "title": "Nakalimutan metformin",
+   "facet": "X",
+   "text": "Nakalimutan ko uminom ng metformin kahapon, tapos nanginig ako buong hapon.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-07",
+   "title": "Endocrinologist visit",
+   "facet": "C",
+   "text": "Saw the endocrinologist at 4. She said the ultrasound shows small cysts on both ovaries.",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Saw the endocrinologist at 4.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "She said the ultrasound shows small cysts on both ovaries.",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-08",
+   "title": "Cancelled gynecologist",
+   "facet": "N",
+   "text": "The gynecologist cancelled my appointment, so I still do not know why my period is late.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-09",
+   "title": "Dizzy again",
+   "facet": "F",
+   "text": "Dizzy again.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-10",
+   "title": "Clinic questions",
+   "facet": "L",
+   "text": "Clinic visit questions\nRepeat TSH result\nIs my metformin dose enough\nAsk about the ultrasound\nWeight and sugar goals",
+   "tags": [
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Clinic visit questions",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Repeat TSH result",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Is my metformin dose enough",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Ask about the ultrasound",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Weight and sugar goals",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-11",
+   "title": "Fasting sugar",
+   "facet": "F",
+   "text": "Fasting sugar 108 today.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-health-12",
+   "title": "Walk and rice",
+   "facet": "",
+   "text": "My doctor wants me to walk 30 minutes after dinner and cut my rice by half.",
+   "tags": [
+    "health"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-01",
+   "title": "Tatay's knee",
+   "facet": "",
+   "text": "Tatay slipped in the yard and hurt his knee, nothing broken.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-02",
+   "title": "Ate Liza's baby",
+   "facet": "",
+   "text": "My sister Ate Liza is expecting her third baby in March.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-03",
+   "title": "Low-salt meals",
+   "facet": "P",
+   "text": "My father in Iloilo has high blood pressure, what are simple low-salt Filipino meals he can eat?",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-04",
+   "title": "Text to Jun-Jun",
+   "facet": "P",
+   "text": "Draft a text to my brother Jun-Jun asking how the repairs on the kitchen roof are going after the storm.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-05",
+   "title": "Natumba ang mangga",
+   "facet": "X",
+   "text": "Nag-chat si Ate Liza, malakas daw ang bagyo sa Barotac Nuevo, natumba ang puno ng mangga sa bakuran.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-06",
+   "title": "Fiesta sa barrio",
+   "facet": "X",
+   "text": "Fiesta na sa barrio sa isang linggo, gusto ni Nanay na umuwi ako pero mahirap talaga.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-07",
+   "title": "Neighbour's goats",
+   "facet": "C",
+   "text": "Nanay called about the neighbour's goats. They keep eating her vegetable patch.",
+   "tags": [
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Nanay called about the neighbour's goats.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "They keep eating her vegetable patch.",
+     "tags": [
+      "homeland"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-08",
+   "title": "Tatay skipped doctor",
+   "facet": "N",
+   "text": "Tatay did not go to the doctor again, he says the pills are enough.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-09",
+   "title": "Typhoon near Iloilo",
+   "facet": "F",
+   "text": "Typhoon near Iloilo.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-10",
+   "title": "News from Iloilo",
+   "facet": "L",
+   "text": "News from Iloilo\nJun-Jun found a job at the warehouse\nTatay's knee is better\nThe fence dispute with the neighbour is settled\nCousin Mia's wedding is in April",
+   "tags": [
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "News from Iloilo",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "Jun-Jun found a job at the warehouse",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "Tatay's knee is better",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "The fence dispute with the neighbour is settled",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "Cousin Mia's wedding is in April",
+     "tags": [
+      "homeland"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-11",
+   "title": "Reunion cooking fight",
+   "facet": "",
+   "text": "Ate Liza and Nanay are fighting about who cooks for the family reunion.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-homeland-12",
+   "title": "Mango tree fruited",
+   "facet": "",
+   "text": "The mango tree in our yard in Barotac finally fruited and Tatay sent a photo.",
+   "tags": [
+    "homeland"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-01",
+   "title": "Landlord inspection",
+   "facet": "",
+   "text": "The landlord is coming on Saturday to inspect the bathroom leak.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-02",
+   "title": "Yogurt thief",
+   "facet": "",
+   "text": "Four women, one fridge, and someone keeps eating my labeled yogurt.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-03",
+   "title": "Cleaning schedule message",
+   "facet": "P",
+   "text": "Write a message to my flatmates about a cleaning schedule for the shared bathroom, polite but firm.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-04",
+   "title": "Bedspace contract check",
+   "facet": "P",
+   "text": "What should I check in a bedspace contract in Doha before I move, like deposit and notice period?",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-05",
+   "title": "Paki-linis ang kitchen",
+   "facet": "X",
+   "text": "Ate Beth, paki-linis naman ang kitchen, mafi mushkila kung ikaw ang next sa schedule.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-06",
+   "title": "Sira ang aircon",
+   "facet": "X",
+   "text": "Sira na naman ang aircon sa room namin, walang dumating na maintenance, yalla na please.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-07",
+   "title": "Caretaker warning",
+   "facet": "C",
+   "text": "The building caretaker knocked on our door about the noise. He said another complaint and we get a written warning.",
+   "tags": [
+    "housing"
+   ],
+   "sentences": [
+    {
+     "text": "The building caretaker knocked on our door about the noise.",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "He said another complaint and we get a written warning.",
+     "tags": [
+      "housing"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-08",
+   "title": "Najma bedspace gone",
+   "facet": "N",
+   "text": "I did not move to Najma after all, the new bedspace was already taken.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-09",
+   "title": "Rent due",
+   "facet": "F",
+   "text": "Rent due 5th.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-10",
+   "title": "Flat fixes",
+   "facet": "L",
+   "text": "Flat fixes to report\nBathroom light flickering\nAircon filter\nKitchen tap dripping\nBroken lock on our bedroom door",
+   "tags": [
+    "housing"
+   ],
+   "sentences": [
+    {
+     "text": "Flat fixes to report",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "Bathroom light flickering",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "Aircon filter",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "Kitchen tap dripping",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "Broken lock on our bedroom door",
+     "tags": [
+      "housing"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-11",
+   "title": "Dead water heater",
+   "facet": "",
+   "text": "The water heater in the shared bathroom has been dead since Monday.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-housing-12",
+   "title": "New roommate",
+   "facet": "",
+   "text": "A new roommate arrives on Sunday and she will take the bed by the window.",
+   "tags": [
+    "housing"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-01",
+   "title": "Migo's first tooth",
+   "facet": "",
+   "text": "Migo lost his first tooth and sent me a photo with a big gap smile.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-02",
+   "title": "Shy but draws",
+   "facet": "",
+   "text": "His teacher says Migo is shy in class but loves drawing.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-03",
+   "title": "Bedtime stories",
+   "facet": "P",
+   "text": "Suggest bedtime story ideas I can read to my 7-year-old over a video call because I live in a different country from him.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-04",
+   "title": "Birthday video message",
+   "facet": "P",
+   "text": "Write a short sweet message for my son Migo's birthday video, he is turning eight and I cannot be there.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-05",
+   "title": "Gusto ng Lego",
+   "facet": "X",
+   "text": "Nag-video call kami ni Migo, sabi niya miss na niya ako at gusto niya ng Lego.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-06",
+   "title": "Galit si Migo",
+   "facet": "X",
+   "text": "Hindi sumagot si Migo sa call kagabi, siguro galit pa rin sa akin kasi hindi ako nakauwi.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-07",
+   "title": "Report card photo",
+   "facet": "C",
+   "text": "Migo's report card came by photo. He got a 92 in math but only 80 in reading.",
+   "tags": [
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Migo's report card came by photo.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "He got a 92 in math but only 80 in reading.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-08",
+   "title": "Missed video call",
+   "facet": "N",
+   "text": "I missed the video call with Migo last night because of the bad wifi, and he waited up for me.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-09",
+   "title": "Call Migo",
+   "facet": "F",
+   "text": "Call Migo 8pm.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-10",
+   "title": "Migo birthday list",
+   "facet": "L",
+   "text": "Things for Migo's birthday\nOrder the Lego set for Migo\nSchedule a video call with his classmates\nRecord a birthday song for him\nWrite him a card",
+   "tags": [
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Things for Migo's birthday",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Order the Lego set for Migo",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Schedule a video call with his classmates",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Record a birthday song for him",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Write him a card",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-11",
+   "title": "Learning to read",
+   "facet": "",
+   "text": "Migo is learning to read in English and wants me to read with him every night.",
+   "tags": [
+    "kids"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-kids-12",
+   "title": "Long call tonight",
+   "facet": "B",
+   "text": "Long call with Migo tonight. He is reading his first chapter book and he read two pages to me aloud. He stumbled on the word 'enormous' and got frustrated. I told him I also find big words hard and we sounded it out together. He laughed at my pronunciation. After that he asked me to sing the goodnight song. I sang it with the wifi lagging, and he fell asleep halfway. I stayed on the line for another ten minutes just watching him sleep. I miss this part of his day more than anything.",
+   "tags": [
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Long call with Migo tonight.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "He is reading his first chapter book and he read two pages to me aloud.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "He stumbled on the word 'enormous' and got frustrated.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I told him I also find big words hard and we sounded it out together.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "He laughed at my pronunciation.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "After that he asked me to sing the goodnight song.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I sang it with the wifi lagging, and he fell asleep halfway.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I stayed on the line for another ten minutes just watching him sleep.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I miss this part of his day more than anything.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-01",
+   "title": "QID renewal due",
+   "facet": "",
+   "text": "My QID renewal is due next month and I still need the new photo.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-02",
+   "title": "Sponsor signature",
+   "facet": "",
+   "text": "My sponsor has to sign the form before I can renew the residency.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-03",
+   "title": "Email to PRO",
+   "facet": "P",
+   "text": "Draft a polite email to my sponsor's PRO asking when my residency permit renewal will be processed.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-04",
+   "title": "Sponsor cancels residency",
+   "facet": "P",
+   "text": "Explain what happens to my residency if my sponsor cancels it while I am in the Philippines on vacation.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-05",
+   "title": "Wala pang exit permit",
+   "facet": "X",
+   "text": "Wala pa rin ang exit permit ko, sabi ng PRO bukas daw, mafi mushkila daw.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-06",
+   "title": "Passport nasa sponsor",
+   "facet": "X",
+   "text": "Hindi ko pa hawak ang passport ko, nasa sponsor pa rin hanggang ngayon.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-07",
+   "title": "New QID card",
+   "facet": "C",
+   "text": "Went to collect my new QID card at the service center. It is valid for three years, so that is one worry less.",
+   "tags": [
+    "permit"
+   ],
+   "sentences": [
+    {
+     "text": "Went to collect my new QID card at the service center.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "It is valid for three years, so that is one worry less.",
+     "tags": [
+      "permit"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-08",
+   "title": "Exit permit cancelled",
+   "facet": "N",
+   "text": "The exit permit I applied for was cancelled by the system, so I have to apply again.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-09",
+   "title": "QID expiry",
+   "facet": "F",
+   "text": "QID expiry March.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-10",
+   "title": "Renewal checklist",
+   "facet": "L",
+   "text": "Residency renewal checklist\nPassport copy\nFour passport photos\nSponsor signature on the form\nOld QID card",
+   "tags": [
+    "permit"
+   ],
+   "sentences": [
+    {
+     "text": "Residency renewal checklist",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "Passport copy",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "Four passport photos",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "Sponsor signature on the form",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "Old QID card",
+     "tags": [
+      "permit"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-11",
+   "title": "One-trip exit permit",
+   "facet": "",
+   "text": "My exit permit is valid for only one trip, so I need a new one every time I fly home.",
+   "tags": [
+    "permit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-permit-12",
+   "title": "Residency notes",
+   "facet": "B",
+   "text": "Notes on my residency papers. My residency is tied to my sponsor and I cannot change employer without a no-objection certificate. The QID is valid until next March. The sponsor must start the renewal two months before it expires. If I want to travel I need an exit permit each time. My passport stays with the sponsor's office, and I can ask for it when I travel. If my permit is cancelled the grace period is 90 days. I should keep copies of my contract in my email. I will ask the PRO for a printed copy of the renewal receipt.",
+   "tags": [
+    "permit"
+   ],
+   "sentences": [
+    {
+     "text": "Notes on my residency papers.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "My residency is tied to my sponsor and I cannot change employer without a no-objection certificate.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "The QID is valid until next March.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "The sponsor must start the renewal two months before it expires.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "If I want to travel I need an exit permit each time.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "My passport stays with the sponsor's office, and I can ask for it when I travel.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "If my permit is cancelled the grace period is 90 days.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "I should keep copies of my contract in my email.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "I will ask the PRO for a printed copy of the renewal receipt.",
+     "tags": [
+      "permit"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-01",
+   "title": "Transfer fee",
+   "facet": "",
+   "text": "Sent 900 QAR through the bank app today and the fee came to 8 riyals.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-02",
+   "title": "Waiting for rate",
+   "facet": "",
+   "text": "The exchange house rate dropped to 15.1 pesos per riyal, so I will wait until Thursday to send.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-03",
+   "title": "Compare remittance apps",
+   "facet": "P",
+   "text": "Compare the fees of three remittance apps for sending money abroad every month and tell me which one has the best rate.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-04",
+   "title": "Budget split",
+   "facet": "P",
+   "text": "Help me plan my monthly budget so that 60 percent of my salary goes to my transfer and my loan payment.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-05",
+   "title": "Nag-send kanina",
+   "facet": "X",
+   "text": "Nag-send ako ng 1,200 QAR kanina, 10 riyals ang fee, grabe na talaga.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-06",
+   "title": "Utang sa recruitment",
+   "facet": "X",
+   "text": "Yalla, bayad na ang installment sa utang ko sa recruitment, 3,100 na lang ang natitira.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-07",
+   "title": "Monthly remittance cost",
+   "facet": "C",
+   "text": "I did the monthly remittance before breakfast. It cost me 11 riyals in fees, which is too much.",
+   "tags": [
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "I did the monthly remittance before breakfast.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "It cost me 11 riyals in fees, which is too much.",
+     "tags": [
+      "remit"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-08",
+   "title": "Nothing sent",
+   "facet": "N",
+   "text": "I did not send anything this month, and the savings jar is empty too.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-09",
+   "title": "Rate check",
+   "facet": "F",
+   "text": "Remittance rate check.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-10",
+   "title": "Transfer and loan tasks",
+   "facet": "L",
+   "text": "Transfer and loan tasks\nCompare exchange house rates\nPay the loan installment\nPut 500 QAR into savings\nKeep the transfer receipt",
+   "tags": [
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "Transfer and loan tasks",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Compare exchange house rates",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Pay the loan installment",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Put 500 QAR into savings",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Keep the transfer receipt",
+     "tags": [
+      "remit"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-11",
+   "title": "Savings goal",
+   "facet": "",
+   "text": "My savings goal is 8,000 QAR by June and I am at 2,900 now.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-12",
+   "title": "Month-end money review",
+   "facet": "B",
+   "text": "Month-end money review. Salary came in at 5,400 QAR. I sent 3,200 through the bank app and paid 9 riyals in fees. The exchange house would have charged 14, so the switch is working. The loan installment of 600 went out on the second. The balance is now 3,700 after that payment. I put 300 into savings, which is below my goal of 500. Next month I want to compare the rates on the third and the twenty-eighth. If the peso keeps weakening I will send a little more early in the month.",
+   "tags": [
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "Month-end money review.",
+     "tags": []
+    },
+    {
+     "text": "Salary came in at 5,400 QAR.",
+     "tags": []
+    },
+    {
+     "text": "I sent 3,200 through the bank app and paid 9 riyals in fees.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "The exchange house would have charged 14, so the switch is working.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "The loan installment of 600 went out on the second.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "The balance is now 3,700 after that payment.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "I put 300 into savings, which is below my goal of 500.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Next month I want to compare the rates on the third and the twenty-eighth.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "If the peso keeps weakening I will send a little more early in the month.",
+     "tags": [
+      "remit"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-01",
+   "title": "Voice message",
+   "facet": "",
+   "text": "Arman sent me a voice message from the site, he sounds tired but sweet.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-02",
+   "title": "He said sorry first",
+   "facet": "",
+   "text": "We argued about nothing and then Arman said sorry first.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-03",
+   "title": "Gift for boyfriend",
+   "facet": "P",
+   "text": "Suggest a small gift I can send to my boyfriend in Riyadh for his birthday, something an electrician would actually use.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-04",
+   "title": "Video date ideas",
+   "facet": "P",
+   "text": "Give me ideas for a video date night with my long-distance partner who works night shifts in Riyadh.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-05",
+   "title": "Na-miss ko si Arman",
+   "facet": "X",
+   "text": "Na-miss ko na si Arman, gusto ko na siyang makita sa Bahrain sa Disyembre.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-06",
+   "title": "Selos niya",
+   "facet": "X",
+   "text": "Nag-away kami ni Arman kasi hindi ako nag-reply buong araw, ang selos niya talaga.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-07",
+   "title": "Visit Riyadh",
+   "facet": "C",
+   "text": "Arman asked me to visit him in Riyadh in March. I said maybe, but I am nervous about it.",
+   "tags": [
+    "romance"
+   ],
+   "sentences": [
+    {
+     "text": "Arman asked me to visit him in Riyadh in March.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I said maybe, but I am nervous about it.",
+     "tags": [
+      "romance"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-08",
+   "title": "Phone died",
+   "facet": "N",
+   "text": "We did not talk last night because Arman's phone died at the site, and I felt lonely.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-09",
+   "title": "Call Arman",
+   "facet": "F",
+   "text": "Call Arman tonight.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-10",
+   "title": "Ask Arman",
+   "facet": "L",
+   "text": "Things to ask Arman\nTicket dates for Bahrain\nWhich hotel is near the causeway\nWhat he wants for his birthday\nWhether he is still saving for Riyadh",
+   "tags": [
+    "romance"
+   ],
+   "sentences": [
+    {
+     "text": "Things to ask Arman",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "Ticket dates for Bahrain",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "Which hotel is near the causeway",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "What he wants for his birthday",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "Whether he is still saving for Riyadh",
+     "tags": [
+      "romance"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-11",
+   "title": "Six-month anniversary",
+   "facet": "",
+   "text": "Arman remembered our six-month anniversary and sent me a small cake.",
+   "tags": [
+    "romance"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-romance-12",
+   "title": "Talk after midnight",
+   "facet": "B",
+   "text": "Long talk with Arman after midnight. He told me about the new villa project in Riyadh and I told him about my day. Then he got quiet and asked if I still want this. I said yes, of course I do, but the distance is heavy. He said he is saving to bring me closer. I told him not to promise things he cannot do. He took it badly for a minute. We both cooled down and he made me laugh with a silly voice. We said goodnight at two and I slept smiling.",
+   "tags": [
+    "romance"
+   ],
+   "sentences": [
+    {
+     "text": "Long talk with Arman after midnight.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "He told me about the new villa project in Riyadh and I told him about my day.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "Then he got quiet and asked if I still want this.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I said yes, of course I do, but the distance is heavy.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "He said he is saving to bring me closer.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I told him not to promise things he cannot do.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "He took it badly for a minute.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "We both cooled down and he made me laugh with a silly voice.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "We said goodnight at two and I slept smiling.",
+     "tags": [
+      "romance"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-01",
+   "title": "Three nights",
+   "facet": "",
+   "text": "The roster for next week is out and I have three nights in a row at the inpatient pharmacy.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-02",
+   "title": "Recount cabinet",
+   "facet": "",
+   "text": "Mrs. Haddad asked me to recount the controlled drug cabinet after I had already signed it off.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-03",
+   "title": "Swap duty message",
+   "facet": "P",
+   "text": "Write a short message to my supervisor asking to swap my Tuesday night duty with Joy's morning shift.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-04",
+   "title": "Missing dose order",
+   "facet": "P",
+   "text": "How do I tell a nurse politely that the ward order is missing a dose and I cannot dispense until the doctor confirms?",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-05",
+   "title": "Walang lunch",
+   "facet": "X",
+   "text": "Grabe ang dami ng refill orders ngayon, hindi ako nakapag-lunch, yalla yalla buong araw sa counter.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-06",
+   "title": "Cover sa Sabado",
+   "facet": "X",
+   "text": "Sabi ni Joy mafi mushkila kung ako muna ang mag-cover sa Sabado, pero pagod na pagod na ako sa duty namin.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-07",
+   "title": "Doctor returned prescription",
+   "facet": "C",
+   "text": "Dr. Karim sent back the prescription with a note. He said the dose was wrong, but I only typed what was written.",
+   "tags": [
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Dr. Karim sent back the prescription with a note.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "He said the dose was wrong, but I only typed what was written.",
+     "tags": [
+      "shift"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-08",
+   "title": "Inventory cancelled",
+   "facet": "N",
+   "text": "The pharmacy head cancelled the Friday inventory so we finished on time for once.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-09",
+   "title": "Late handover",
+   "facet": "F",
+   "text": "Late handover again.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-10",
+   "title": "Handover list",
+   "facet": "L",
+   "text": "Pharmacy handover list\nInsulin tray restocked\nCount the controlled drugs\nExpired items to return\nTell the night team about delayed refills",
+   "tags": [
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Pharmacy handover list",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Insulin tray restocked",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Count the controlled drugs",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Expired items to return",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Tell the night team about delayed refills",
+     "tags": [
+      "shift"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-11",
+   "title": "Overtime form",
+   "facet": "",
+   "text": "The overtime form needs my supervisor's signature before the 25th.",
+   "tags": [
+    "shift"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-shift-12",
+   "title": "Hard day",
+   "facet": "B",
+   "text": "Hard day at work. We started at seven with only five technicians instead of seven. The inpatient orders piled up before nine. A doctor from oncology came to the counter twice to ask about a delayed chemotherapy refill. I explained it was waiting for pharmacist verification, but he was not happy. Mrs. Haddad backed me up in the end, which I did not expect. I skipped lunch again and ate a biscuit at the counter. The night team arrived late, so my handover ran forty minutes over. I left the hospital at eight.",
+   "tags": [
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Hard day at work.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "We started at seven with only five technicians instead of seven.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "The inpatient orders piled up before nine.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "A doctor from oncology came to the counter twice to ask about a delayed chemotherapy refill.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "I explained it was waiting for pharmacist verification, but he was not happy.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Mrs. Haddad backed me up in the end, which I did not expect.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "I skipped lunch again and ate a biscuit at the counter.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "The night team arrived late, so my handover ran forty minutes over.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "I left the hospital at eight.",
+     "tags": [
+      "shift"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-01",
+   "title": "Antibiotics flashcards",
+   "facet": "",
+   "text": "Finished the chapter on antibiotics and made flashcards for the beta-lactams.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-02",
+   "title": "Mock test 3",
+   "facet": "",
+   "text": "Mock test 3 score was 71 percent, better than last week.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-03",
+   "title": "Twelve-week schedule",
+   "facet": "P",
+   "text": "Make a 12-week study schedule for the pharmacist licensing exam if I can only study two hours a day.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-04",
+   "title": "Renal dose gentamicin",
+   "facet": "P",
+   "text": "Explain renal dose adjustment for gentamicin in simple steps, I keep getting it wrong in my practice questions.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-05",
+   "title": "Creatinine clearance",
+   "facet": "X",
+   "text": "Nag-aral ako ng dosage calculations ngayong umaga, medyo nalito pa rin ako sa creatinine clearance.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-06",
+   "title": "One more set",
+   "facet": "X",
+   "text": "Yalla, one more practice set bago matulog, kailangan ko pang tapusin ang cardiology.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-07",
+   "title": "Prometric slot",
+   "facet": "C",
+   "text": "I booked the Prometric slot for the second week of February. The fee was 650 QAR and it is non-refundable.",
+   "tags": [
+    "study"
+   ],
+   "sentences": [
+    {
+     "text": "I booked the Prometric slot for the second week of February.",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "The fee was 650 QAR and it is non-refundable.",
+     "tags": [
+      "study"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-08",
+   "title": "Exam date moved",
+   "facet": "N",
+   "text": "The exam date was moved from January to March, so I have more time to revise.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-09",
+   "title": "Pharmacology mock",
+   "facet": "F",
+   "text": "Pharmacology mock test tonight.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-10",
+   "title": "Revision plan",
+   "facet": "L",
+   "text": "Revision plan this week\nPharmacokinetics practice questions\nRedo the mistakes from mock test 2\nDosage calculation drills\nCardiology flashcards",
+   "tags": [
+    "study"
+   ],
+   "sentences": [
+    {
+     "text": "Revision plan this week",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Pharmacokinetics practice questions",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Redo the mistakes from mock test 2",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Dosage calculation drills",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Cardiology flashcards",
+     "tags": [
+      "study"
+     ]
+    }
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-11",
+   "title": "Review course fee",
+   "facet": "",
+   "text": "The review course starts on the first and costs 1,100 QAR.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-12",
+   "title": "Shared question bank",
+   "facet": "",
+   "text": "Joy and I will split the question bank subscription and quiz each other on Saturdays.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "kind": "subtle",
+   "title": "Reminder on the 28th",
+   "facet": "",
+   "text": "The agency's reminder text arrives on the 28th, so I pay it before I buy even bread.",
+   "tags": [
+    "remit"
+   ]
+  },
+  {
+   "id": "subtle-02",
+   "kind": "subtle",
+   "title": "Maroon passport",
+   "facet": "",
+   "text": "Another year and the maroon passport is still with my sponsor.",
+   "tags": [
+    "permit"
+   ]
+  },
+  {
+   "id": "subtle-03",
+   "kind": "subtle",
+   "title": "Narcotics cabinet recount",
+   "facet": "",
+   "text": "Mrs. Haddad recounted the narcotics cabinet after my sign-off, and nobody said a word to me for the rest of the day.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "subtle-04",
+   "kind": "subtle",
+   "title": "Pill organizer",
+   "facet": "",
+   "text": "The pill organizer still has Wednesday's tablet in it, and now Thursday's feels pointless too.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-05",
+   "kind": "subtle",
+   "title": "Wet hair call",
+   "facet": "",
+   "text": "On the call tonight Migo held the phone too close to his face, hair still wet from the bath.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "subtle-06",
+   "kind": "subtle",
+   "title": "Candle stub",
+   "facet": "",
+   "text": "I kept the candle stub from Friday in my bag, as if it could still do something.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-07",
+   "kind": "subtle",
+   "title": "Moved shelf",
+   "facet": "",
+   "text": "Somebody moved my shelf again, and now I am down to the corner by the aircon vent.",
+   "tags": [
+    "housing"
+   ]
+  },
+  {
+   "id": "subtle-08",
+   "kind": "subtle",
+   "title": "Creatinine step",
+   "facet": "",
+   "text": "I did the renal dosing sheet twice on the metro and still got the creatinine step wrong.",
+   "tags": [
+    "study"
+   ]
+  },
+  {
+   "id": "subtle-09",
+   "kind": "subtle",
+   "title": "Generator goes quiet",
+   "facet": "",
+   "text": "Arman picks up on the second ring only after the generator at his site goes quiet.",
+   "tags": [
+    "romance"
+   ]
+  },
+  {
+   "id": "subtle-10",
+   "kind": "subtle",
+   "title": "Water line photo",
+   "facet": "",
+   "text": "Ate Liza sent a photo of the water line on the third stair of the old house.",
+   "tags": [
+    "homeland"
+   ]
+  },
+  {
+   "id": "subtle-11",
+   "kind": "subtle",
+   "title": "Nobody on paper",
+   "facet": "",
+   "text": "If the contract ends in March I have about a month before I am nobody on paper here.",
+   "tags": [
+    "permit"
+   ]
+  },
+  {
+   "id": "subtle-12",
+   "kind": "subtle",
+   "title": "Counter girl",
+   "facet": "",
+   "text": "The counter girl types my reference number before I even say it now.",
+   "tags": [
+    "remit"
+   ]
+  },
+  {
+   "id": "subtle-13",
+   "kind": "subtle",
+   "title": "Fluorescent migraine",
+   "facet": "",
+   "text": "The fluorescent lights in the dispensing room bring the migraine back by hour nine.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "subtle-14",
+   "kind": "subtle",
+   "title": "Hindi pumila",
+   "facet": "C",
+   "text": "Hindi ako pumila sa komunyon kahapon.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-15",
+   "kind": "subtle",
+   "title": "Tagal mag-reply",
+   "facet": "C",
+   "text": "Ang tagal mag-reply ni Arman, baka busy lang sa site, pero iba ang kaba ko.",
+   "tags": [
+    "romance"
+   ]
+  },
+  {
+   "id": "subtle-16",
+   "kind": "subtle",
+   "title": "Lunchbox na rocket",
+   "facet": "C",
+   "text": "Gusto raw ni Migo ng lunchbox na may rocket, ipapadala ko sa Sabado.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "subtle-17",
+   "kind": "subtle",
+   "title": "Nagtulo ang atop",
+   "facet": "C",
+   "text": "Nagtulo na naman ang atop sang balay sa Barotac pagkatapos sang bagyo.",
+   "tags": [
+    "homeland"
+   ]
+  },
+  {
+   "id": "subtle-18",
+   "kind": "subtle",
+   "title": "Nahihilo pag tayo",
+   "facet": "C",
+   "text": "Nahihilo ako pag tumayo ako, parang nawawala ang dugo sa ulo ko.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-19",
+   "kind": "subtle",
+   "title": "Pinagalitan ng doktor",
+   "facet": "C",
+   "text": "Pinagalitan ako ng doktor dahil late ang refill, hindi ko naman kasalanan.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "subtle-20",
+   "kind": "subtle",
+   "title": "Walang tubig",
+   "facet": "C",
+   "text": "Walang tubig sa banyo ngayong umaga, kaya yalla na naman ang pila ng apat na babae.",
+   "tags": [
+    "housing"
+   ]
+  },
+  {
+   "id": "subtle-21",
+   "kind": "subtle",
+   "title": "Videos unopened",
+   "facet": "N",
+   "text": "I did not open the review course videos once this week.",
+   "tags": [
+    "study"
+   ]
+  },
+  {
+   "id": "subtle-22",
+   "kind": "subtle",
+   "title": "Nothing went through",
+   "facet": "N",
+   "text": "Last month nothing went through the exchange house, I just could not.",
+   "tags": [
+    "remit"
+   ]
+  },
+  {
+   "id": "subtle-23",
+   "kind": "subtle",
+   "title": "Transfer never happened",
+   "facet": "N",
+   "text": "The ward transfer I was promised for April did not happen, same pharmacy, same Mrs. Haddad.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "subtle-24",
+   "kind": "subtle",
+   "title": "Back row",
+   "facet": "N",
+   "text": "I did not stay for the rosary on Friday, I just sat in the back and left.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-25",
+   "kind": "subtle",
+   "title": "Fee notice",
+   "facet": "X",
+   "text": "Migo's school sent the fee notice. It is due on the thirtieth.",
+   "tags": [
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Migo's school sent the fee notice.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "It is due on the thirtieth.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-26",
+   "kind": "subtle",
+   "title": "Nanay's knee",
+   "facet": "X",
+   "text": "Ate Liza called again about Nanay's knee. She says it can wait until I come home.",
+   "tags": [
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Ate Liza called again about Nanay's knee.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "She says it can wait until I come home.",
+     "tags": [
+      "homeland"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-27",
+   "kind": "subtle",
+   "title": "Moved appointment",
+   "facet": "X",
+   "text": "The endocrinologist moved my appointment to the 20th. I will have to ask for the morning off.",
+   "tags": [
+    "health",
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "The endocrinologist moved my appointment to the 20th.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I will have to ask for the morning off.",
+     "tags": [
+      "health",
+      "shift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-28",
+   "kind": "subtle",
+   "title": "Shared review account",
+   "facet": "X",
+   "text": "Joy offered to share her review account. I will pay her half on payday.",
+   "tags": [
+    "study"
+   ],
+   "sentences": [
+    {
+     "text": "Joy offered to share her review account.",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "I will pay her half on payday.",
+     "tags": [
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-29",
+   "kind": "subtle",
+   "title": "Visit Riyadh",
+   "facet": "X",
+   "text": "Arman wants me to visit him in Riyadh. I cannot, the exit permit would never come.",
+   "tags": [
+    "romance",
+    "permit"
+   ],
+   "sentences": [
+    {
+     "text": "Arman wants me to visit him in Riyadh.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I cannot, the exit permit would never come.",
+     "tags": [
+      "romance",
+      "permit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-30",
+   "kind": "subtle",
+   "title": "Thyroid results",
+   "facet": "F",
+   "text": "Thyroid results, Thursday.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-31",
+   "kind": "subtle",
+   "title": "Novena day four",
+   "facet": "F",
+   "text": "Novena, day four.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "subtle-32",
+   "kind": "subtle",
+   "title": "Cash by the fifth",
+   "facet": "F",
+   "text": "Rent in cash, fifth.",
+   "tags": [
+    "housing"
+   ]
+  },
+  {
+   "id": "subtle-33",
+   "kind": "subtle",
+   "title": "Friday prep",
+   "facet": "L",
+   "text": "Before Friday:\nrosary and the little Santo Nino for the bag\nprint the sponsor letter for the QID\nask Joy about the Sunday swap",
+   "tags": [
+    "faith",
+    "permit",
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Before Friday:",
+     "tags": []
+    },
+    {
+     "text": "rosary and the little Santo Nino for the bag",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "print the sponsor letter for the QID",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "ask Joy about the Sunday swap",
+     "tags": [
+      "shift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-34",
+   "kind": "subtle",
+   "title": "House needs list",
+   "facet": "L",
+   "text": "Things Nanay's house needs:\nnew GI sheets for the roof\na tarp for the kitchen\nfix the fence post",
+   "tags": [
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Things Nanay's house needs:",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "new GI sheets for the roof",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "a tarp for the kitchen",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "fix the fence post",
+     "tags": [
+      "homeland"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-35",
+   "kind": "subtle",
+   "title": "Morning after nights",
+   "facet": "B",
+   "text": "Got home at 8 and the stairwell smelled of Ate Beth's fried fish again. I lay down but the room was already warm because the aircon is still dead. My hands were shaking a little, so I ate the crackers from the drawer. The ward was short again, so nobody sat down from seven to seven. Somewhere between the third insulin tray and the fourth I felt the floor tilt. I held the dispensing counter and counted to ten until it passed. Then Mrs. Haddad asked why the tray was late and I said nothing. At 3 p.m. I will do the pharmacology flashcards even if my eyes close. Then the call with Migo at 9.",
+   "tags": [
+    "housing",
+    "health",
+    "shift",
+    "study",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Got home at 8 and the stairwell smelled of Ate Beth's fried fish again.",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "I lay down but the room was already warm because the aircon is still dead.",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "My hands were shaking a little, so I ate the crackers from the drawer.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The ward was short again, so nobody sat down from seven to seven.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Somewhere between the third insulin tray and the fourth I felt the floor tilt.",
+     "tags": [
+      "health",
+      "shift"
+     ]
+    },
+    {
+     "text": "I held the dispensing counter and counted to ten until it passed.",
+     "tags": [
+      "health",
+      "shift"
+     ]
+    },
+    {
+     "text": "Then Mrs. Haddad asked why the tray was late and I said nothing.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "At 3 p.m. I will do the pharmacology flashcards even if my eyes close.",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Then the call with Migo at 9.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-36",
+   "kind": "subtle",
+   "title": "Note to the PRO",
+   "facet": "P",
+   "text": "Write a short message for my sponsor's PRO asking when the new card for my QID will be ready.",
+   "tags": [
+    "permit"
+   ]
+  },
+  {
+   "id": "subtle-37",
+   "kind": "subtle",
+   "title": "Quiz renal doses",
+   "facet": "P",
+   "text": "Quiz me on renal dose adjustments, ten questions, I have the exam in February.",
+   "tags": [
+    "study"
+   ]
+  },
+  {
+   "id": "subtle-38",
+   "kind": "subtle",
+   "title": "Questions for Thursday",
+   "facet": "P",
+   "text": "Remind me what I should ask the endocrinologist on Thursday so I do not freeze like last time.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "subtle-39",
+   "kind": "subtle",
+   "title": "Missed recital",
+   "facet": "P",
+   "text": "Write something I can say to Migo tonight so he knows I did not miss his recital on purpose.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "subtle-40",
+   "kind": "subtle",
+   "title": "Compare transfer charges",
+   "facet": "P",
+   "text": "Is there a way to compare what the bank app charges for 1,500 QAR to the Philippines with what the exchange house charges?",
+   "tags": [
+    "remit"
+   ]
+  },
+  {
+   "id": "multi-01",
+   "kind": "multi",
+   "title": "Roof money",
+   "facet": "",
+   "text": "I will send 1500 QAR to Nanay on Thursday for the roof.",
+   "tags": [
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "multi-02",
+   "kind": "multi",
+   "title": "Agency balance early",
+   "facet": "",
+   "text": "I paid 800 QAR of the agency balance early so my sponsor will sign the exit permit in December.",
+   "tags": [
+    "remit",
+    "permit"
+   ]
+  },
+  {
+   "id": "multi-03",
+   "kind": "multi",
+   "title": "NOC letter condition",
+   "facet": "",
+   "text": "The pharmacy head said she will write the no-objection letter only after the contract renewal is signed.",
+   "tags": [
+    "permit",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-04",
+   "kind": "multi",
+   "title": "Licence and category",
+   "facet": "",
+   "text": "If I pass the licensing exam my category changes, so the sponsor has to approve the transfer.",
+   "tags": [
+    "permit",
+    "study"
+   ]
+  },
+  {
+   "id": "multi-05",
+   "kind": "multi",
+   "title": "Doctor note for supervisor",
+   "facet": "",
+   "text": "Night shifts make my headaches worse, so I need a doctor note for the pharmacy supervisor.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-06",
+   "kind": "multi",
+   "title": "Sick and far away",
+   "facet": "",
+   "text": "I felt guilty being sick and far away when Migo asked why Mama's face looks tired.",
+   "tags": [
+    "health",
+    "kids"
+   ]
+  },
+  {
+   "id": "multi-07",
+   "kind": "multi",
+   "title": "Fiesta video",
+   "facet": "",
+   "text": "Nanay took Migo to the barrio fiesta in Barotac and sent me a video of him dancing.",
+   "tags": [
+    "kids",
+    "homeland"
+   ]
+  },
+  {
+   "id": "multi-08",
+   "kind": "multi",
+   "title": "Rent up again",
+   "facet": "",
+   "text": "Rent is up 200 riyals so I will send less home this month.",
+   "tags": [
+    "housing",
+    "remit"
+   ]
+  },
+  {
+   "id": "multi-09",
+   "kind": "multi",
+   "title": "Dasal kay Nanay",
+   "facet": "C",
+   "text": "Nagdasal ako kung sasabihin ko kay Nanay ang tungkol kay Arman, nakokonsensya ako sa simbahan.",
+   "tags": [
+    "faith",
+    "romance"
+   ]
+  },
+  {
+   "id": "multi-10",
+   "kind": "multi",
+   "title": "Tuition via Nanay",
+   "facet": "C",
+   "text": "Ipinadala ko na ang tuition ni Migo para sa grade 2, 2,400 pesos sa gcash ni Nanay.",
+   "tags": [
+    "remit",
+    "kids",
+    "homeland"
+   ]
+  },
+  {
+   "id": "multi-11",
+   "kind": "multi",
+   "title": "Sick leave likod",
+   "facet": "C",
+   "text": "Masakit ang likod ko pagkatapos ng 12 oras na duty sa dispensing, kailangan ko ng sick leave.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-12",
+   "kind": "multi",
+   "title": "Bawal ang bisita",
+   "facet": "C",
+   "text": "Bawal ang bisita pagkalipas ng alas-diez sa building namin kaya hindi makapag-stay si Arman.",
+   "tags": [
+    "housing",
+    "romance"
+   ]
+  },
+  {
+   "id": "multi-13",
+   "kind": "multi",
+   "title": "Pirma ng sponsor",
+   "facet": "C",
+   "text": "Kailangan ng pirma ng sponsor ko bago ako makapag-apply sa pharmacist licence.",
+   "tags": [
+    "permit",
+    "study"
+   ]
+  },
+  {
+   "id": "multi-14",
+   "kind": "multi",
+   "title": "Tatay at thyroid",
+   "facet": "C",
+   "text": "Ayaw magpatingin ni Tatay kahit mataas ang BP niya, ako rin kailangan ko nang ulitin ang thyroid test.",
+   "tags": [
+    "homeland",
+    "health"
+   ]
+  },
+  {
+   "id": "multi-15",
+   "kind": "multi",
+   "title": "Utang sa agency",
+   "facet": "C",
+   "text": "Hindi ko sinabi kay Arman na may utang pa ako sa agency, nahihiya ako.",
+   "tags": [
+    "remit",
+    "romance"
+   ]
+  },
+  {
+   "id": "multi-16",
+   "kind": "multi",
+   "title": "Nothing sent",
+   "facet": "N",
+   "text": "I did not send money this month because the aircon repair share and the rent ate it all.",
+   "tags": [
+    "remit",
+    "housing"
+   ]
+  },
+  {
+   "id": "multi-17",
+   "kind": "multi",
+   "title": "Note never issued",
+   "facet": "N",
+   "text": "The doctor note for HR was never issued, so my sick day on Tuesday counted as absence.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-18",
+   "kind": "multi",
+   "title": "Bahrain cancelled",
+   "facet": "N",
+   "text": "We cancelled the Bahrain weekend because the sponsor refused my exit permit.",
+   "tags": [
+    "romance",
+    "permit"
+   ]
+  },
+  {
+   "id": "multi-19",
+   "kind": "multi",
+   "title": "Skipped mass",
+   "facet": "N",
+   "text": "I skipped mass on Sunday because Migo cried on the call and I could not stop thinking of him.",
+   "tags": [
+    "faith",
+    "kids"
+   ]
+  },
+  {
+   "id": "multi-20",
+   "kind": "multi",
+   "title": "Course cancelled",
+   "facet": "N",
+   "text": "I cancelled the review course because I sent that 1,100 QAR to Nanay for the roof instead.",
+   "tags": [
+    "study",
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "multi-21",
+   "kind": "multi",
+   "title": "No exit permit",
+   "facet": "F",
+   "text": "No exit permit, no Migo's birthday.",
+   "tags": [
+    "permit",
+    "kids"
+   ]
+  },
+  {
+   "id": "multi-22",
+   "kind": "multi",
+   "title": "Loan and roof",
+   "facet": "F",
+   "text": "Agency loan, Nanay's roof.",
+   "tags": [
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "multi-23",
+   "kind": "multi",
+   "title": "Nights and thyroid",
+   "facet": "F",
+   "text": "Night shift, thyroid, again.",
+   "tags": [
+    "shift",
+    "health"
+   ]
+  },
+  {
+   "id": "multi-24",
+   "kind": "multi",
+   "title": "Arman rosary guilt",
+   "facet": "F",
+   "text": "Arman, rosary, guilt.",
+   "tags": [
+    "romance",
+    "faith"
+   ]
+  },
+  {
+   "id": "multi-25",
+   "kind": "multi",
+   "title": "Friday off letter",
+   "facet": "P",
+   "text": "Help me write to Mrs. Haddad that I need Friday off for the endocrinologist and that I will bring the appointment letter.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-26",
+   "kind": "multi",
+   "title": "Tuition amount",
+   "facet": "P",
+   "text": "Calculate what I can send Nanay for Migo's tuition this month.",
+   "tags": [
+    "remit",
+    "homeland",
+    "kids"
+   ]
+  },
+  {
+   "id": "multi-27",
+   "kind": "multi",
+   "title": "Revision schedule",
+   "facet": "P",
+   "text": "Make me a revision schedule for the pharmacist exam that avoids my night shifts and the Friday prayer group.",
+   "tags": [
+    "study",
+    "shift",
+    "faith"
+   ]
+  },
+  {
+   "id": "multi-28",
+   "kind": "multi",
+   "title": "Text to Arman",
+   "facet": "P",
+   "text": "Write a text to Arman that I cannot go to Riyadh because my sponsor will not give the exit permit.",
+   "tags": [
+    "romance",
+    "permit"
+   ]
+  },
+  {
+   "id": "multi-29",
+   "kind": "multi",
+   "title": "HR licence question",
+   "facet": "P",
+   "text": "Write a note for HR asking whether the sponsor must sign the licence transfer before the pharmacist exam on 14 February.",
+   "tags": [
+    "permit",
+    "shift",
+    "study"
+   ]
+  },
+  {
+   "id": "multi-30",
+   "kind": "multi",
+   "title": "Dizzy after nights",
+   "facet": "P",
+   "text": "Is it normal to feel dizzy after night duty when I take metformin, and should I tell the endocrinologist?",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-31",
+   "kind": "multi",
+   "title": "Missed school play",
+   "facet": "P",
+   "text": "Suggest something to say to Migo, he did not talk to me on the call and I think it is because I missed his school play for a double shift.",
+   "tags": [
+    "kids",
+    "shift"
+   ]
+  },
+  {
+   "id": "multi-32",
+   "kind": "multi",
+   "title": "Translate typhoon money",
+   "facet": "P",
+   "text": "Please translate to Hiligaynon: Nanay, the typhoon money will arrive Friday, tell Tatay not to climb the roof.",
+   "tags": [
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "multi-33",
+   "kind": "multi",
+   "title": "Prayer before deciding",
+   "facet": "P",
+   "text": "Give me a short prayer I can say before I decide whether to tell Nanay about Arman.",
+   "tags": [
+    "faith",
+    "romance"
+   ]
+  },
+  {
+   "id": "multi-34",
+   "kind": "multi",
+   "title": "Jun-Jun at the port",
+   "facet": "X",
+   "text": "Jun-Jun lost his shift at the port last week. He is sleeping in Nanay's house and I will cover his phone load and the groceries.",
+   "tags": [
+    "homeland",
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "Jun-Jun lost his shift at the port last week.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "He is sleeping in Nanay's house and I will cover his phone load and the groceries.",
+     "tags": [
+      "homeland",
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "kind": "multi",
+   "title": "Promised letter",
+   "facet": "X",
+   "text": "The pharmacy head promised the no-objection letter. I still cannot move to the private clinic without it.",
+   "tags": [
+    "permit",
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "The pharmacy head promised the no-objection letter.",
+     "tags": [
+      "permit",
+      "shift"
+     ]
+    },
+    {
+     "text": "I still cannot move to the private clinic without it.",
+     "tags": [
+      "permit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "kind": "multi",
+   "title": "Birthday and sponsor",
+   "facet": "X",
+   "text": "Migo asked if Mama can come to his birthday. I told him the sponsor has to sign first.",
+   "tags": [
+    "kids",
+    "permit"
+   ],
+   "sentences": [
+    {
+     "text": "Migo asked if Mama can come to his birthday.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I told him the sponsor has to sign first.",
+     "tags": [
+      "kids",
+      "permit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "kind": "multi",
+   "title": "Scan before tuition",
+   "facet": "X",
+   "text": "The ultrasound is on Monday. I booked it before paying Migo's tuition, and I feel guilty about it.",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "The ultrasound is on Monday.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I booked it before paying Migo's tuition, and I feel guilty about it.",
+     "tags": [
+      "health",
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "kind": "multi",
+   "title": "Forgiveness homily",
+   "facet": "X",
+   "text": "Father spoke about forgiveness at mass today. I thought about Arman the whole time and felt I should confess.",
+   "tags": [
+    "faith",
+    "romance"
+   ],
+   "sentences": [
+    {
+     "text": "Father spoke about forgiveness at mass today.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "I thought about Arman the whole time and felt I should confess.",
+     "tags": [
+      "romance",
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "kind": "multi",
+   "title": "Beth moving out",
+   "facet": "X",
+   "text": "Beth wants to move out in January. Then the rent here goes up for the rest of us, and I will send less.",
+   "tags": [
+    "housing",
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "Beth wants to move out in January.",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "Then the rent here goes up for the rest of us, and I will send less.",
+     "tags": [
+      "housing",
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "kind": "multi",
+   "title": "Exam fee source",
+   "facet": "X",
+   "text": "The exam fee is 900 QAR. I will take it from what I normally send home.",
+   "tags": [
+    "study",
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "The exam fee is 900 QAR.",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "I will take it from what I normally send home.",
+     "tags": [
+      "study",
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-41",
+   "kind": "multi",
+   "title": "Swap refused",
+   "facet": "X",
+   "text": "Mrs. Haddad refused my swap request on Friday. So I will skip the prayer group again.",
+   "tags": [
+    "shift",
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Mrs. Haddad refused my swap request on Friday.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "So I will skip the prayer group again.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-42",
+   "kind": "multi",
+   "title": "Contract in Dammam",
+   "facet": "X",
+   "text": "Arman got a contract in Dammam. I do not know if we can still meet, and I cannot even leave Qatar without the permit.",
+   "tags": [
+    "romance",
+    "permit"
+   ],
+   "sentences": [
+    {
+     "text": "Arman got a contract in Dammam.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I do not know if we can still meet, and I cannot even leave Qatar without the permit.",
+     "tags": [
+      "romance",
+      "permit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-43",
+   "kind": "multi",
+   "title": "This week list",
+   "facet": "L",
+   "text": "To do this week:\nsend 1,500 to Nanay for the roof\nask the PRO for the QID renewal date\nrefill the thyroid tablets\npay Joy for the review account",
+   "tags": [
+    "remit",
+    "homeland",
+    "permit",
+    "health",
+    "study"
+   ],
+   "sentences": [
+    {
+     "text": "To do this week:",
+     "tags": []
+    },
+    {
+     "text": "send 1,500 to Nanay for the roof",
+     "tags": [
+      "remit",
+      "homeland"
+     ]
+    },
+    {
+     "text": "ask the PRO for the QID renewal date",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "refill the thyroid tablets",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "pay Joy for the review account",
+     "tags": [
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-44",
+   "kind": "multi",
+   "title": "Friday plan",
+   "facet": "L",
+   "text": "Friday:\nrosary at the prayer group at 9\ncall Arman after the mass\nsend Migo's school form with Joy's friend",
+   "tags": [
+    "faith",
+    "romance",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Friday:",
+     "tags": []
+    },
+    {
+     "text": "rosary at the prayer group at 9",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "call Arman after the mass",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "send Migo's school form with Joy's friend",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-45",
+   "kind": "multi",
+   "title": "Najma move checklist",
+   "facet": "L",
+   "text": "Moving to Najma checklist:\ndeposit for the new bedspace, 500 QAR\ntell Ate Beth by the end of the month\nsend less home in December to cover it",
+   "tags": [
+    "housing",
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "Moving to Najma checklist:",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "deposit for the new bedspace, 500 QAR",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "tell Ate Beth by the end of the month",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "send less home in December to cover it",
+     "tags": [
+      "housing",
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "kind": "multi",
+   "title": "Endocrinologist questions",
+   "facet": "L",
+   "text": "Sunday questions for the endocrinologist:\nis the metformin dose still right\ncan I do nights with this thyroid\nwill she write a letter for HR",
+   "tags": [
+    "health",
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Sunday questions for the endocrinologist:",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "is the metformin dose still right",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "can I do nights with this thyroid",
+     "tags": [
+      "health",
+      "shift"
+     ]
+    },
+    {
+     "text": "will she write a letter for HR",
+     "tags": [
+      "health",
+      "shift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "kind": "multi",
+   "title": "Migo birthday list",
+   "facet": "L",
+   "text": "Things for Migo's birthday:\ncake money to Nanay, 200 QAR\nvideo call at 7 p.m. before his party\nask the courier about the toy truck",
+   "tags": [
+    "kids",
+    "remit",
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Things for Migo's birthday:",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "cake money to Nanay, 200 QAR",
+     "tags": [
+      "kids",
+      "remit",
+      "homeland"
+     ]
+    },
+    {
+     "text": "video call at 7 p.m. before his party",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "ask the courier about the toy truck",
+     "tags": [
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-48",
+   "kind": "multi",
+   "title": "Payday arithmetic",
+   "facet": "B",
+   "text": "Payday today and the whole day felt like arithmetic. I sent 1,800 QAR to Nanay for the roof and Migo's tuition. The fee was 12 riyals again, so I am moving to the bank app next month. After that I paid the cash rent to the landlord, and there was almost nothing left for the review course. Mrs. Haddad gave me the roster and I am on nights from Sunday. My thyroid tablets run out on Wednesday, so I must go to the clinic before that. Arman said he would call at midnight if his site shift ends early. I do not know when I will sleep. Maybe I will skip Friday's prayer group again.",
+   "tags": [
+    "remit",
+    "homeland",
+    "kids",
+    "housing",
+    "study",
+    "shift",
+    "health",
+    "romance",
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Payday today and the whole day felt like arithmetic.",
+     "tags": []
+    },
+    {
+     "text": "I sent 1,800 QAR to Nanay for the roof and Migo's tuition.",
+     "tags": [
+      "remit",
+      "homeland",
+      "kids"
+     ]
+    },
+    {
+     "text": "The fee was 12 riyals again, so I am moving to the bank app next month.",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "After that I paid the cash rent to the landlord, and there was almost nothing left for the review course.",
+     "tags": [
+      "housing",
+      "study"
+     ]
+    },
+    {
+     "text": "Mrs. Haddad gave me the roster and I am on nights from Sunday.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "My thyroid tablets run out on Wednesday, so I must go to the clinic before that.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Arman said he would call at midnight if his site shift ends early.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I do not know when I will sleep.",
+     "tags": []
+    },
+    {
+     "text": "Maybe I will skip Friday's prayer group again.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "kind": "multi",
+   "title": "Renewal delay worries",
+   "facet": "B",
+   "text": "The HR office told me today that the renewal of my QID will be processed after the new contract is signed. I signed the new contract last week, so I do not understand the delay. If the permit expires I cannot even go home for Migo's birthday. Nanay keeps asking when I can come for the fiesta. I told her that the sponsor decides, not me. Joy says her sponsor released her NOC after she paid 2,000 QAR. I do not have 2,000 QAR, the agency loan still takes 400 every month. Maybe the pharmacist licence will fix all this, since a higher post means a better contract. For now I will light a candle on Friday and keep quiet.",
+   "tags": [
+    "permit",
+    "shift",
+    "kids",
+    "homeland",
+    "remit",
+    "study",
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "The HR office told me today that the renewal of my QID will be processed after the new contract is signed.",
+     "tags": [
+      "permit",
+      "shift"
+     ]
+    },
+    {
+     "text": "I signed the new contract last week, so I do not understand the delay.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "If the permit expires I cannot even go home for Migo's birthday.",
+     "tags": [
+      "permit",
+      "kids"
+     ]
+    },
+    {
+     "text": "Nanay keeps asking when I can come for the fiesta.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "I told her that the sponsor decides, not me.",
+     "tags": [
+      "permit"
+     ]
+    },
+    {
+     "text": "Joy says her sponsor released her NOC after she paid 2,000 QAR.",
+     "tags": []
+    },
+    {
+     "text": "I do not have 2,000 QAR, the agency loan still takes 400 every month.",
+     "tags": [
+      "remit",
+      "permit"
+     ]
+    },
+    {
+     "text": "Maybe the pharmacist licence will fix all this, since a higher post means a better contract.",
+     "tags": [
+      "study",
+      "permit"
+     ]
+    },
+    {
+     "text": "For now I will light a candle on Friday and keep quiet.",
+     "tags": [
+      "faith"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "kind": "multi",
+   "title": "Early call from Iloilo",
+   "facet": "B",
+   "text": "Nanay called early this morning. Her blood pressure was 160 again and Tatay still will not see the doctor. Migo took the phone and asked if I had already eaten. I told him yes, though I had only crackers since the nausea started. After the call I sat in the bathroom queue and Ate Beth was in there for forty minutes. At the clinic the doctor said the TSH is still high and the dose must go up. I wanted to ask about the cramps too but the queue was long and my break was ending. In the evening I did forty questions from the question bank and got renal dosing wrong again. Then I sent 300 QAR to Nanay for her pills.",
+   "tags": [
+    "homeland",
+    "kids",
+    "health",
+    "housing",
+    "shift",
+    "study",
+    "remit"
+   ],
+   "sentences": [
+    {
+     "text": "Nanay called early this morning.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "Her blood pressure was 160 again and Tatay still will not see the doctor.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "Migo took the phone and asked if I had already eaten.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I told him yes, though I had only crackers since the nausea started.",
+     "tags": [
+      "health",
+      "kids"
+     ]
+    },
+    {
+     "text": "After the call I sat in the bathroom queue and Ate Beth was in there for forty minutes.",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "At the clinic the doctor said the TSH is still high and the dose must go up.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "I wanted to ask about the cramps too but the queue was long and my break was ending.",
+     "tags": [
+      "health",
+      "shift"
+     ]
+    },
+    {
+     "text": "In the evening I did forty questions from the question bank and got renal dosing wrong again.",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Then I sent 300 QAR to Nanay for her pills.",
+     "tags": [
+      "remit",
+      "homeland"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "kind": "overlap",
+   "title": "Roof estimate convert",
+   "facet": "P",
+   "text": "Convert 1500 QAR to pesos and tell me if it covers Nanay's roof repair estimate of 40,000 PHP.",
+   "tags": [
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "kind": "overlap",
+   "title": "Tatay doctor news",
+   "facet": "",
+   "text": "Ate Liza texted that Tatay finally saw the doctor in Barotac and the barrio fiesta is next week.",
+   "tags": [
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "kind": "overlap",
+   "title": "Send home list",
+   "facet": "L",
+   "text": "Things to send home:\n- 1,500 QAR for Nanay's roof\n- 2,000 PHP for Tatay's medicine\n- check the bank app fee before the exchange house",
+   "tags": [
+    "remit",
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Things to send home:",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "- 1,500 QAR for Nanay's roof",
+     "tags": [
+      "remit",
+      "homeland"
+     ]
+    },
+    {
+     "text": "- 2,000 PHP for Tatay's medicine",
+     "tags": [
+      "remit",
+      "homeland"
+     ]
+    },
+    {
+     "text": "- check the bank app fee before the exchange house",
+     "tags": [
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "kind": "overlap",
+   "title": "Padala para bakod",
+   "facet": "X",
+   "text": "Nagpadala ako ng 2,000 QAR kay Nanay para sa bakod namin sa Barotac.",
+   "tags": [
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "kind": "overlap",
+   "title": "Roof leak again",
+   "facet": "C",
+   "text": "Nanay's kitchen roof leaked again. I will send 800 QAR for it on Friday.",
+   "tags": [
+    "remit",
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Nanay's kitchen roof leaked again.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "I will send 800 QAR for it on Friday.",
+     "tags": [
+      "remit",
+      "homeland"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "kind": "overlap",
+   "title": "No money for Nanay",
+   "facet": "N",
+   "text": "I did not send anything to Nanay for the farm loan this month.",
+   "tags": [
+    "remit",
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "kind": "overlap",
+   "title": "Agency NOC payment",
+   "facet": "",
+   "text": "Paid 2,500 QAR to the agency so my sponsor will release the NOC.",
+   "tags": [
+    "remit",
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "kind": "overlap",
+   "title": "Exit permit signature",
+   "facet": "",
+   "text": "HR said the exit permit needs my sponsor's signature before I can fly home in December.",
+   "tags": [
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "kind": "overlap",
+   "title": "Savings short",
+   "facet": "",
+   "text": "Saved 1,000 QAR this month, still 6,000 short of my December goal.",
+   "tags": [
+    "remit"
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "kind": "overlap",
+   "title": "QID renewal fee",
+   "facet": "X",
+   "text": "Binayaran ko na ang renewal fee ng QID, 300 QAR, galing sa sahod ko.",
+   "tags": [
+    "remit",
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "kind": "overlap",
+   "title": "HR renewal note",
+   "facet": "P",
+   "text": "Draft a note to HR saying I will pay the 500 QAR QID renewal fee myself if they process it this week.",
+   "tags": [
+    "remit",
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "kind": "overlap",
+   "title": "Exit permit fee",
+   "facet": "N",
+   "text": "The company did not refund my exit permit fee, so I am short for the transfer this month.",
+   "tags": [
+    "remit",
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "kind": "overlap",
+   "title": "Passport and leave",
+   "facet": "",
+   "text": "HR still holds my passport and my supervisor says no leave until the renewal is signed.",
+   "tags": [
+    "permit",
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "kind": "overlap",
+   "title": "Nights roster",
+   "facet": "",
+   "text": "Mrs. Haddad moved me to nights from Sunday to Wednesday at the inpatient pharmacy.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-15",
+   "kind": "overlap",
+   "title": "QID March",
+   "facet": "",
+   "text": "My QID expires in March and the sponsor has not started the paperwork.",
+   "tags": [
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "kind": "overlap",
+   "title": "NOC pharmacy head",
+   "facet": "X",
+   "text": "Kailangan ko ng NOC letter galing sa pharmacy head bago ako makalipat ng sponsor.",
+   "tags": [
+    "permit",
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "kind": "overlap",
+   "title": "Contract and attendance",
+   "facet": "C",
+   "text": "Mrs. Haddad called me into her office. She said my contract renewal depends on my attendance record.",
+   "tags": [
+    "permit",
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Mrs. Haddad called me into her office.",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "She said my contract renewal depends on my attendance record.",
+     "tags": [
+      "permit",
+      "shift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "kind": "overlap",
+   "title": "Duty list",
+   "facet": "L",
+   "text": "Nights Sunday to Wednesday at inpatient\nJoy covers my Thursday\nCount the insulin tray before handover",
+   "tags": [
+    "shift"
+   ],
+   "sentences": [
+    {
+     "text": "Nights Sunday to Wednesday at inpatient",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Joy covers my Thursday",
+     "tags": [
+      "shift"
+     ]
+    },
+    {
+     "text": "Count the insulin tray before handover",
+     "tags": [
+      "shift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "kind": "overlap",
+   "title": "Licence transfer sponsor",
+   "facet": "",
+   "text": "The sponsor must approve my licence transfer once I pass the pharmacist exam.",
+   "tags": [
+    "permit",
+    "study"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "kind": "overlap",
+   "title": "Mock test two",
+   "facet": "",
+   "text": "Mock test 2 today, 58 percent, the renal dosing still kills me.",
+   "tags": [
+    "study"
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "kind": "overlap",
+   "title": "Ask sponsor paperwork",
+   "facet": "P",
+   "text": "Write a message to my sponsor asking when the QID renewal paperwork will start.",
+   "tags": [
+    "permit"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "kind": "overlap",
+   "title": "Licensing exam category",
+   "facet": "X",
+   "text": "Kapag pumasa ako sa licensing exam, magbabago ang job category sa residency permit ko.",
+   "tags": [
+    "permit",
+    "study"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "kind": "overlap",
+   "title": "Exam moved March",
+   "facet": "N",
+   "text": "The exam was moved to March, so my permit renewal now falls before I get the licence.",
+   "tags": [
+    "permit",
+    "study"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "kind": "overlap",
+   "title": "Morning study plan",
+   "facet": "P",
+   "text": "Make a two-hour morning plan for the 14 February Prometric exam using my question bank.",
+   "tags": [
+    "study"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "kind": "overlap",
+   "title": "Headaches doctor note",
+   "facet": "",
+   "text": "Night shifts make my headaches worse, so I asked the clinic for a doctor note for HR.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "kind": "overlap",
+   "title": "Thyroid repeat test",
+   "facet": "",
+   "text": "The endocrinologist wants a repeat thyroid test before changing the tablets.",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "kind": "overlap",
+   "title": "Patient collapsed",
+   "facet": "",
+   "text": "A patient collapsed at the counter and we called the ward, then I skipped lunch again.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "kind": "overlap",
+   "title": "Sick leave kahapon",
+   "facet": "X",
+   "text": "Nag-sick leave ako kahapon kasi sobrang sakit ng ulo ko, tapos nag-text si Mrs. Haddad.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "kind": "overlap",
+   "title": "Skipped sick leave",
+   "facet": "N",
+   "text": "I did not take sick leave even though the cramps were bad, we were short two technicians.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "kind": "overlap",
+   "title": "Swap Saturday night",
+   "facet": "P",
+   "text": "Help me ask Joy to swap my Saturday night duty because my doctor says I should rest.",
+   "tags": [
+    "health",
+    "shift"
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "kind": "overlap",
+   "title": "Guilty being sick",
+   "facet": "",
+   "text": "I feel guilty being sick and so far from Migo.",
+   "tags": [
+    "health",
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "kind": "overlap",
+   "title": "Dizzy metformin",
+   "facet": "F",
+   "text": "Dizzy again this morning, forgot my metformin",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "kind": "overlap",
+   "title": "Message for Migo",
+   "facet": "P",
+   "text": "Write a short sweet message in Tagalog for Migo because he got a star for reading.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "kind": "overlap",
+   "title": "Why Mama cried",
+   "facet": "C",
+   "text": "Migo asked why Mama cried on the call. I told him the clinic visit was nothing, but my scan result is still pending.",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Migo asked why Mama cried on the call.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "I told him the clinic visit was nothing, but my scan result is still pending.",
+     "tags": [
+      "health",
+      "kids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "kind": "overlap",
+   "title": "Ultrasound postponed",
+   "facet": "N",
+   "text": "I postponed my ultrasound so Migo's school fees could be paid first.",
+   "tags": [
+    "health",
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "kind": "overlap",
+   "title": "Fiesta carousel",
+   "facet": "",
+   "text": "Nanay took Migo to the fiesta in Barotac and he rode the carousel.",
+   "tags": [
+    "kids",
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-37",
+   "kind": "overlap",
+   "title": "Report card",
+   "facet": "F",
+   "text": "Migo's grade 2 report card, mostly 90s.",
+   "tags": [
+    "kids"
+   ]
+  },
+  {
+   "id": "overlap-38",
+   "kind": "overlap",
+   "title": "Typhoon in Iloilo",
+   "facet": "F",
+   "text": "Typhoon in Iloilo, kitchen roof of the house leaked, nobody hurt.",
+   "tags": [
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-39",
+   "kind": "overlap",
+   "title": "Fiesta kasama Nanay",
+   "facet": "X",
+   "text": "Gin-dala ni Nanay si Migo sa fiesta sa Barotac kahapon.",
+   "tags": [
+    "kids",
+    "homeland"
+   ]
+  },
+  {
+   "id": "overlap-40",
+   "kind": "overlap",
+   "title": "Nanay blood pressure",
+   "facet": "C",
+   "text": "Nanay's blood pressure was high again. Migo stayed with Ate Liza for two nights.",
+   "tags": [
+    "kids",
+    "homeland"
+   ],
+   "sentences": [
+    {
+     "text": "Nanay's blood pressure was high again.",
+     "tags": [
+      "homeland"
+     ]
+    },
+    {
+     "text": "Migo stayed with Ate Liza for two nights.",
+     "tags": [
+      "kids",
+      "homeland"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "kind": "overlap",
+   "title": "Rent up send less",
+   "facet": "",
+   "text": "Rent is up 200 so I will send less this month.",
+   "tags": [
+    "housing",
+    "remit"
+   ]
+  },
+  {
+   "id": "overlap-42",
+   "kind": "overlap",
+   "title": "Rent cash fifth",
+   "facet": "",
+   "text": "The landlord wants the rent in cash by the fifth of the month.",
+   "tags": [
+    "housing"
+   ]
+  },
+  {
+   "id": "overlap-43",
+   "kind": "overlap",
+   "title": "Bank app fee",
+   "facet": "",
+   "text": "The bank app transfer fee is 7 riyals and the rate beat the exchange house.",
+   "tags": [
+    "remit"
+   ]
+  },
+  {
+   "id": "overlap-44",
+   "kind": "overlap",
+   "title": "Budget new rent",
+   "facet": "P",
+   "text": "Check if I can still transfer 1,800 QAR home after the new bedspace rent of 850.",
+   "tags": [
+    "housing",
+    "remit"
+   ]
+  },
+  {
+   "id": "overlap-45",
+   "kind": "overlap",
+   "title": "Not moving Najma",
+   "facet": "N",
+   "text": "I am not moving to the Najma bedspace after all, the deposit would eat what I send home.",
+   "tags": [
+    "housing",
+    "remit"
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "kind": "overlap",
+   "title": "Confession about Arman",
+   "facet": "",
+   "text": "I need to go to confession about Arman before I receive communion.",
+   "tags": [
+    "faith",
+    "romance"
+   ]
+  },
+  {
+   "id": "overlap-47",
+   "kind": "overlap",
+   "title": "Rosary Friday",
+   "facet": "",
+   "text": "Prayer group Friday at 9, I will lead the rosary.",
+   "tags": [
+    "faith"
+   ]
+  },
+  {
+   "id": "overlap-48",
+   "kind": "overlap",
+   "title": "Arman late call",
+   "facet": "",
+   "text": "Arman called after his site shift and we talked until 2 a.m.",
+   "tags": [
+    "romance"
+   ]
+  },
+  {
+   "id": "overlap-49",
+   "kind": "overlap",
+   "title": "Dasal kay Nanay",
+   "facet": "X",
+   "text": "Nagdasal ako sa simbahan kung dapat ko bang sabihin kay Nanay ang tungkol kay Arman.",
+   "tags": [
+    "faith",
+    "romance"
+   ]
+  },
+  {
+   "id": "overlap-50",
+   "kind": "overlap",
+   "title": "Bahrain and candle",
+   "facet": "C",
+   "text": "Arman asked me to meet him in Bahrain in December. I lit a candle at the Filipino mass and asked the Lord what to do.",
+   "tags": [
+    "faith",
+    "romance"
+   ],
+   "sentences": [
+    {
+     "text": "Arman asked me to meet him in Bahrain in December.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "I lit a candle at the Filipino mass and asked the Lord what to do.",
+     "tags": [
+      "faith",
+      "romance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "kind": "distractor",
+   "title": "Salwa Road jam",
+   "facet": "",
+   "text": "Salwa Road was a parking lot today, 40 minutes for 6 km.",
+   "tags": []
+  },
+  {
+   "id": "distractor-002",
+   "kind": "distractor",
+   "title": "Heat warning",
+   "facet": "",
+   "text": "Weather says 41 degrees tomorrow, so no walking outside after noon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-003",
+   "kind": "distractor",
+   "title": "Lulu shopping",
+   "facet": "",
+   "text": "Need rice, cooking oil and canned tuna from Lulu.",
+   "tags": []
+  },
+  {
+   "id": "distractor-004",
+   "kind": "distractor",
+   "title": "Match night",
+   "facet": "",
+   "text": "Qatar won 2-0 last night and the whole street was honking.",
+   "tags": []
+  },
+  {
+   "id": "distractor-005",
+   "kind": "distractor",
+   "title": "Metro delay",
+   "facet": "",
+   "text": "The Red Line was delayed again at Msheireb.",
+   "tags": []
+  },
+  {
+   "id": "distractor-006",
+   "kind": "distractor",
+   "title": "Charger cable",
+   "facet": "",
+   "text": "The charger cable is fraying, buy a new one at Jarir.",
+   "tags": []
+  },
+  {
+   "id": "distractor-007",
+   "kind": "distractor",
+   "title": "Karak price",
+   "facet": "",
+   "text": "Karak chai at the corner shop is only 1 riyal, best price in Al Sadd.",
+   "tags": []
+  },
+  {
+   "id": "distractor-008",
+   "kind": "distractor",
+   "title": "Jollibee queue",
+   "facet": "",
+   "text": "The Jollibee at Festival City had a super long line on the weekend.",
+   "tags": []
+  },
+  {
+   "id": "distractor-009",
+   "kind": "distractor",
+   "title": "Sandstorm news",
+   "facet": "",
+   "text": "Sandstorm warning on the news, low visibility until evening.",
+   "tags": []
+  },
+  {
+   "id": "distractor-010",
+   "kind": "distractor",
+   "title": "Gold news",
+   "facet": "",
+   "text": "Gold prices jumped again and the news says they will keep climbing.",
+   "tags": []
+  },
+  {
+   "id": "distractor-011",
+   "kind": "distractor",
+   "title": "Korean drama",
+   "facet": "",
+   "text": "Watching episode 8 of the Korean drama tonight, finally.",
+   "tags": []
+  },
+  {
+   "id": "distractor-012",
+   "kind": "distractor",
+   "title": "Phone case",
+   "facet": "",
+   "text": "Need a new phone case, the old one is cracked at the corner.",
+   "tags": []
+  },
+  {
+   "id": "distractor-013",
+   "kind": "distractor",
+   "title": "Tomato joke",
+   "facet": "",
+   "text": "Joke of the day: why did the tomato blush? Because it saw the salad dressing.",
+   "tags": []
+  },
+  {
+   "id": "distractor-014",
+   "kind": "distractor",
+   "title": "Calendar quote",
+   "facet": "",
+   "text": "Quote on the calendar today: slow progress is still progress.",
+   "tags": []
+  },
+  {
+   "id": "distractor-015",
+   "kind": "distractor",
+   "title": "Airport taxi",
+   "facet": "",
+   "text": "Taxi to the airport costs 40 QAR by the app and 55 by the street.",
+   "tags": []
+  },
+  {
+   "id": "distractor-016",
+   "kind": "distractor",
+   "title": "Zara sale",
+   "facet": "",
+   "text": "Zara has 50 percent off on jackets until Saturday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-017",
+   "kind": "distractor",
+   "title": "Metro extension",
+   "facet": "",
+   "text": "The news says a new metro line extension opens next year.",
+   "tags": []
+  },
+  {
+   "id": "distractor-018",
+   "kind": "distractor",
+   "title": "Early sunset",
+   "facet": "",
+   "text": "Sunset is at 4:40 now, the evenings feel so short.",
+   "tags": []
+  },
+  {
+   "id": "distractor-019",
+   "kind": "distractor",
+   "title": "Phone battery",
+   "facet": "",
+   "text": "My phone battery drains by lunch, maybe time to replace it.",
+   "tags": []
+  },
+  {
+   "id": "distractor-020",
+   "kind": "distractor",
+   "title": "The Pearl",
+   "facet": "",
+   "text": "The Pearl looks so nice in the photos, maybe I will go one weekend.",
+   "tags": []
+  },
+  {
+   "id": "distractor-021",
+   "kind": "distractor",
+   "title": "Photography workshop",
+   "facet": "",
+   "text": "The library at Msheireb has a free Saturday workshop on photography.",
+   "tags": []
+  },
+  {
+   "id": "distractor-022",
+   "kind": "distractor",
+   "title": "Iron dress",
+   "facet": "",
+   "text": "Need to iron the green dress tonight.",
+   "tags": []
+  },
+  {
+   "id": "distractor-023",
+   "kind": "distractor",
+   "title": "Photo prints",
+   "facet": "",
+   "text": "Order the photo prints before the offer ends on Thursday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-024",
+   "kind": "distractor",
+   "title": "Cheesecake recipe",
+   "facet": "",
+   "text": "Tessa's cheesecake recipe uses cream cheese, digestive biscuits and lemon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-025",
+   "kind": "distractor",
+   "title": "Ginebra overtime",
+   "facet": "",
+   "text": "Ginebra lost in overtime and I missed the whole third quarter.",
+   "tags": []
+  },
+  {
+   "id": "distractor-026",
+   "kind": "distractor",
+   "title": "Data pack",
+   "facet": "",
+   "text": "My Ooredoo data pack runs out on Thursday, top up 30 QAR.",
+   "tags": []
+  },
+  {
+   "id": "distractor-027",
+   "kind": "distractor",
+   "title": "True crime podcast",
+   "facet": "",
+   "text": "Started a true crime podcast on the bus, creepy but good.",
+   "tags": []
+  },
+  {
+   "id": "distractor-028",
+   "kind": "distractor",
+   "title": "Corniche sunrise",
+   "facet": "",
+   "text": "Saw a beautiful sunrise over the Corniche from the bus window.",
+   "tags": []
+  },
+  {
+   "id": "distractor-029",
+   "kind": "distractor",
+   "title": "Katara photos",
+   "facet": "",
+   "text": "The photos from the Katara beach came out blurry.",
+   "tags": []
+  },
+  {
+   "id": "distractor-030",
+   "kind": "distractor",
+   "title": "Fuel news",
+   "facet": "",
+   "text": "The news says petrol prices in Qatar are up slightly this month.",
+   "tags": []
+  },
+  {
+   "id": "distractor-031",
+   "kind": "distractor",
+   "title": "Roadside camel",
+   "facet": "",
+   "text": "A camel was standing next to the highway on the bus to Al Khor, I could not believe it.",
+   "tags": []
+  },
+  {
+   "id": "distractor-032",
+   "kind": "distractor",
+   "title": "Leftover pasta",
+   "facet": "",
+   "text": "Cook pasta with the leftover tomato sauce tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-033",
+   "kind": "distractor",
+   "title": "Daiso stationery",
+   "facet": "",
+   "text": "Buy sticky notes and a pen from Daiso.",
+   "tags": []
+  },
+  {
+   "id": "distractor-034",
+   "kind": "distractor",
+   "title": "Rain forecast",
+   "facet": "",
+   "text": "Rain forecast on Sunday, rare for Doha, bring an umbrella.",
+   "tags": []
+  },
+  {
+   "id": "distractor-035",
+   "kind": "distractor",
+   "title": "Airline award",
+   "facet": "",
+   "text": "Qatar Airways won best airline again, says the headline.",
+   "tags": []
+  },
+  {
+   "id": "distractor-036",
+   "kind": "distractor",
+   "title": "Moana movie",
+   "facet": "",
+   "text": "The new Moana movie is showing at Landmark this week.",
+   "tags": []
+  },
+  {
+   "id": "distractor-037",
+   "kind": "distractor",
+   "title": "Birthday cake",
+   "facet": "",
+   "text": "Tessa's birthday cake should be mango, she hates chocolate.",
+   "tags": []
+  },
+  {
+   "id": "distractor-038",
+   "kind": "distractor",
+   "title": "Souq limes",
+   "facet": "",
+   "text": "Limes are 3 riyals a bag at the souq today.",
+   "tags": []
+  },
+  {
+   "id": "distractor-039",
+   "kind": "distractor",
+   "title": "Messi goal",
+   "facet": "",
+   "text": "Messi's goal last night was unreal, watched the replay five times.",
+   "tags": []
+  },
+  {
+   "id": "distractor-040",
+   "kind": "distractor",
+   "title": "Dark mode joke",
+   "facet": "",
+   "text": "Why do programmers prefer dark mode? Because light attracts bugs.",
+   "tags": []
+  },
+  {
+   "id": "distractor-041",
+   "kind": "distractor",
+   "title": "Jarir sale",
+   "facet": "",
+   "text": "Jarir has a sale on notebooks and gel pens till Friday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-042",
+   "kind": "distractor",
+   "title": "Cardamom coffee",
+   "facet": "",
+   "text": "Tried cardamom in my coffee and it actually works.",
+   "tags": []
+  },
+  {
+   "id": "distractor-043",
+   "kind": "distractor",
+   "title": "West Bay lights",
+   "facet": "",
+   "text": "The skyline at West Bay lights up so nicely after seven.",
+   "tags": []
+  },
+  {
+   "id": "distractor-044",
+   "kind": "distractor",
+   "title": "Late bus",
+   "facet": "",
+   "text": "The 109 bus never comes on time, I stood twenty minutes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-045",
+   "kind": "distractor",
+   "title": "Calamansi tip",
+   "facet": "",
+   "text": "Pancit canton tastes better with a squeeze of calamansi.",
+   "tags": []
+  },
+  {
+   "id": "distractor-046",
+   "kind": "distractor",
+   "title": "Tree proverb",
+   "facet": "",
+   "text": "Somebody said the best time to plant a tree was twenty years ago and the second best time is now.",
+   "tags": []
+  },
+  {
+   "id": "distractor-047",
+   "kind": "distractor",
+   "title": "Laundromat price",
+   "facet": "",
+   "text": "The laundromat near Al Sadd Plaza charges 12 QAR per load.",
+   "tags": []
+  },
+  {
+   "id": "distractor-048",
+   "kind": "distractor",
+   "title": "Stray cat",
+   "facet": "",
+   "text": "A stray cat followed me home from the metro, so cute.",
+   "tags": []
+  },
+  {
+   "id": "distractor-049",
+   "kind": "distractor",
+   "title": "Big moon",
+   "facet": "",
+   "text": "The moon looked huge over the Corniche last night.",
+   "tags": []
+  },
+  {
+   "id": "distractor-050",
+   "kind": "distractor",
+   "title": "Free delivery",
+   "facet": "",
+   "text": "The Noon app has free delivery over 100 QAR this week.",
+   "tags": []
+  },
+  {
+   "id": "distractor-051",
+   "kind": "distractor",
+   "title": "Cousin moving",
+   "facet": "",
+   "text": "Tessa's cousin is moving to Canada next month.",
+   "tags": []
+  },
+  {
+   "id": "distractor-052",
+   "kind": "distractor",
+   "title": "Ice cream deal",
+   "facet": "",
+   "text": "Baskin Robbins has a buy one get one free on Tuesdays.",
+   "tags": []
+  },
+  {
+   "id": "distractor-053",
+   "kind": "distractor",
+   "title": "Haircut booking",
+   "facet": "",
+   "text": "Book a haircut at the salon on Thursday, trim only.",
+   "tags": []
+  },
+  {
+   "id": "distractor-054",
+   "kind": "distractor",
+   "title": "Library return",
+   "facet": "",
+   "text": "Return the library book before it is overdue.",
+   "tags": []
+  },
+  {
+   "id": "distractor-055",
+   "kind": "distractor",
+   "title": "Capital question",
+   "facet": "P",
+   "text": "What is the capital of Australia?",
+   "tags": []
+  },
+  {
+   "id": "distractor-056",
+   "kind": "distractor",
+   "title": "Adobo recipe",
+   "facet": "P",
+   "text": "Give me a simple recipe for chicken adobo with coconut milk.",
+   "tags": []
+  },
+  {
+   "id": "distractor-057",
+   "kind": "distractor",
+   "title": "How tides work",
+   "facet": "P",
+   "text": "Explain how tides work in simple words.",
+   "tags": []
+  },
+  {
+   "id": "distractor-058",
+   "kind": "distractor",
+   "title": "Arabic greeting",
+   "facet": "P",
+   "text": "Translate good morning, how are you into Arabic.",
+   "tags": []
+  },
+  {
+   "id": "distractor-059",
+   "kind": "distractor",
+   "title": "Latte difference",
+   "facet": "P",
+   "text": "What is the difference between a latte and a flat white?",
+   "tags": []
+  },
+  {
+   "id": "distractor-060",
+   "kind": "distractor",
+   "title": "Cups in liter",
+   "facet": "P",
+   "text": "How many cups are in a liter?",
+   "tags": []
+  },
+  {
+   "id": "distractor-061",
+   "kind": "distractor",
+   "title": "Fahrenheit conversion",
+   "facet": "P",
+   "text": "Convert 350 degrees Fahrenheit to Celsius.",
+   "tags": []
+  },
+  {
+   "id": "distractor-062",
+   "kind": "distractor",
+   "title": "Birthday greeting",
+   "facet": "P",
+   "text": "Write a short birthday greeting for my friend Tessa.",
+   "tags": []
+  },
+  {
+   "id": "distractor-063",
+   "kind": "distractor",
+   "title": "World Cup 2018",
+   "facet": "P",
+   "text": "Who won the World Cup in 2018 and what was the score?",
+   "tags": []
+  },
+  {
+   "id": "distractor-064",
+   "kind": "distractor",
+   "title": "Pronunciation tips",
+   "facet": "P",
+   "text": "Give me five tips to improve my English pronunciation.",
+   "tags": []
+  },
+  {
+   "id": "distractor-065",
+   "kind": "distractor",
+   "title": "Doha sunset time",
+   "facet": "P",
+   "text": "What time is sunset in Doha in November?",
+   "tags": []
+  },
+  {
+   "id": "distractor-066",
+   "kind": "distractor",
+   "title": "Polite rewrite",
+   "facet": "P",
+   "text": "Rewrite this sentence to sound more polite: send me the file now.",
+   "tags": []
+  },
+  {
+   "id": "distractor-067",
+   "kind": "distractor",
+   "title": "Boiled eggs",
+   "facet": "P",
+   "text": "How long should I boil eggs for a firm yolk?",
+   "tags": []
+  },
+  {
+   "id": "distractor-068",
+   "kind": "distractor",
+   "title": "Planet order",
+   "facet": "P",
+   "text": "List the planets in order from the sun.",
+   "tags": []
+  },
+  {
+   "id": "distractor-069",
+   "kind": "distractor",
+   "title": "Dubai packing list",
+   "facet": "P",
+   "text": "Make me a packing list for a two-day trip to Dubai.",
+   "tags": []
+  },
+  {
+   "id": "distractor-070",
+   "kind": "distractor",
+   "title": "Arabic podcasts",
+   "facet": "P",
+   "text": "What are good podcasts for learning Arabic phrases?",
+   "tags": []
+  },
+  {
+   "id": "distractor-071",
+   "kind": "distractor",
+   "title": "Titanic summary",
+   "facet": "P",
+   "text": "Summarize the plot of Titanic in three sentences.",
+   "tags": []
+  },
+  {
+   "id": "distractor-072",
+   "kind": "distractor",
+   "title": "Coffee stain",
+   "facet": "P",
+   "text": "How do I remove a coffee stain from a white shirt?",
+   "tags": []
+  },
+  {
+   "id": "distractor-073",
+   "kind": "distractor",
+   "title": "Rainy movie",
+   "facet": "P",
+   "text": "Recommend a feel-good movie for a rainy night.",
+   "tags": []
+  },
+  {
+   "id": "distractor-074",
+   "kind": "distractor",
+   "title": "Ang init",
+   "facet": "X",
+   "text": "Ang init talaga ngayon, parang oven ang labas.",
+   "tags": []
+  },
+  {
+   "id": "distractor-075",
+   "kind": "distractor",
+   "title": "Mura ang mangga",
+   "facet": "X",
+   "text": "Mura ang mangga sa palengke ngayon, 5 riyal per kilo lang.",
+   "tags": []
+  },
+  {
+   "id": "distractor-076",
+   "kind": "distractor",
+   "title": "Corniche traffic",
+   "facet": "X",
+   "text": "Hindi ako makausad sa traffic sa Corniche, yalla naman.",
+   "tags": []
+  },
+  {
+   "id": "distractor-077",
+   "kind": "distractor",
+   "title": "Souq weekend",
+   "facet": "X",
+   "text": "Yalla, punta tayo sa souq sa weekend, gusto kong bumili ng spices.",
+   "tags": []
+  },
+  {
+   "id": "distractor-078",
+   "kind": "distractor",
+   "title": "Ulan sa Linggo",
+   "facet": "X",
+   "text": "Ulan daw sa Linggo, bihira lang dito sa Doha.",
+   "tags": []
+  },
+  {
+   "id": "distractor-079",
+   "kind": "distractor",
+   "title": "Taxi mafi mushkila",
+   "facet": "X",
+   "text": "Mafi mushkila, dumating ang taxi in five minutes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-080",
+   "kind": "distractor",
+   "title": "Laro ng Gilas",
+   "facet": "X",
+   "text": "Napanood ko ang laro ng Gilas kagabi, ang galing ng depensa.",
+   "tags": []
+  },
+  {
+   "id": "distractor-081",
+   "kind": "distractor",
+   "title": "Gusto ng sinigang",
+   "facet": "X",
+   "text": "Gusto ko ng sinigang ngayong gabi, maasim na maasim.",
+   "tags": []
+  },
+  {
+   "id": "distractor-082",
+   "kind": "distractor",
+   "title": "Ingay sa mall",
+   "facet": "X",
+   "text": "Ang ingay ng mga bata sa mall kanina.",
+   "tags": []
+  },
+  {
+   "id": "distractor-083",
+   "kind": "distractor",
+   "title": "Bagong payong",
+   "facet": "X",
+   "text": "Kailangan ko ng bagong payong kahit bihira umulan.",
+   "tags": []
+  },
+  {
+   "id": "distractor-084",
+   "kind": "distractor",
+   "title": "Pancit canton",
+   "facet": "X",
+   "text": "Gutom na gid ako, magluto ta sang pancit canton.",
+   "tags": []
+  },
+  {
+   "id": "distractor-085",
+   "kind": "distractor",
+   "title": "Halo-halo Ilonggo",
+   "facet": "X",
+   "text": "Mainit gid subong, gusto ko sang halo-halo.",
+   "tags": []
+  },
+  {
+   "id": "distractor-086",
+   "kind": "distractor",
+   "title": "Late na driver",
+   "facet": "X",
+   "text": "Mafi mushkila daw sabi ng driver, pero late pa rin siya ng twenty minutes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-087",
+   "kind": "distractor",
+   "title": "Panalo ang Ginebra",
+   "facet": "X",
+   "text": "Nanalo ang Ginebra kagabi, grabe ang third quarter.",
+   "tags": []
+  },
+  {
+   "id": "distractor-088",
+   "kind": "distractor",
+   "title": "Pa-load Ooredoo",
+   "facet": "X",
+   "text": "Pa-load ako ng 30 riyal sa Ooredoo, naubos na ang data.",
+   "tags": []
+  },
+  {
+   "id": "distractor-089",
+   "kind": "distractor",
+   "title": "Halo-halo Al Sadd",
+   "facet": "X",
+   "text": "Ang sarap ng halo-halo sa branch sa Al Sadd.",
+   "tags": []
+  },
+  {
+   "id": "distractor-090",
+   "kind": "distractor",
+   "title": "Mangga at suha",
+   "facet": "X",
+   "text": "Bili ako ng mangga at suha sa souq, mura kung hapon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-091",
+   "kind": "distractor",
+   "title": "Oras ng sunset",
+   "facet": "X",
+   "text": "Anong oras ang sunset ngayon sa Doha, 4:40 na yata.",
+   "tags": []
+  },
+  {
+   "id": "distractor-092",
+   "kind": "distractor",
+   "title": "Joke ni Tessa",
+   "facet": "X",
+   "text": "Nakakatawa yung joke ni Tessa kanina, tawa ako nang tawa.",
+   "tags": []
+  },
+  {
+   "id": "distractor-093",
+   "kind": "distractor",
+   "title": "Errand fragment",
+   "facet": "F",
+   "text": "Lulu, laundry, home",
+   "tags": []
+  },
+  {
+   "id": "distractor-094",
+   "kind": "distractor",
+   "title": "Grocery fragment",
+   "facet": "F",
+   "text": "mango, bread, tissue",
+   "tags": []
+  },
+  {
+   "id": "distractor-095",
+   "kind": "distractor",
+   "title": "Metro card",
+   "facet": "F",
+   "text": "metro card top up",
+   "tags": []
+  },
+  {
+   "id": "distractor-096",
+   "kind": "distractor",
+   "title": "Saturday plan",
+   "facet": "F",
+   "text": "Saturday: laundry, grocery",
+   "tags": []
+  },
+  {
+   "id": "distractor-097",
+   "kind": "distractor",
+   "title": "New earphones",
+   "facet": "F",
+   "text": "new earphones",
+   "tags": []
+  },
+  {
+   "id": "distractor-098",
+   "kind": "distractor",
+   "title": "Rain tomorrow",
+   "facet": "F",
+   "text": "rain tomorrow??",
+   "tags": []
+  },
+  {
+   "id": "distractor-099",
+   "kind": "distractor",
+   "title": "Cake for Tessa",
+   "facet": "F",
+   "text": "cake for Tessa's birthday",
+   "tags": []
+  },
+  {
+   "id": "distractor-100",
+   "kind": "distractor",
+   "title": "Taxi fare",
+   "facet": "F",
+   "text": "taxi 25 QAR to the airport",
+   "tags": []
+  },
+  {
+   "id": "distractor-101",
+   "kind": "distractor",
+   "title": "Jarir deadline",
+   "facet": "F",
+   "text": "Jarir sale ends Friday",
+   "tags": []
+  },
+  {
+   "id": "distractor-102",
+   "kind": "distractor",
+   "title": "Snack run",
+   "facet": "F",
+   "text": "ice cream, chips, soda",
+   "tags": []
+  },
+  {
+   "id": "distractor-103",
+   "kind": "distractor",
+   "title": "Lulu list",
+   "facet": "L",
+   "text": "Lulu list\neggs\nrice\nbananas\nsoy sauce\ngarlic",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Lulu list",
+     "tags": []
+    },
+    {
+     "text": "eggs",
+     "tags": []
+    },
+    {
+     "text": "rice",
+     "tags": []
+    },
+    {
+     "text": "bananas",
+     "tags": []
+    },
+    {
+     "text": "soy sauce",
+     "tags": []
+    },
+    {
+     "text": "garlic",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-104",
+   "kind": "distractor",
+   "title": "Weekend errands",
+   "facet": "L",
+   "text": "Weekend errands\npost office\nCarrefour\nreturn the blender\npick up the photos",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Weekend errands",
+     "tags": []
+    },
+    {
+     "text": "post office",
+     "tags": []
+    },
+    {
+     "text": "Carrefour",
+     "tags": []
+    },
+    {
+     "text": "return the blender",
+     "tags": []
+    },
+    {
+     "text": "pick up the photos",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-105",
+   "kind": "distractor",
+   "title": "Movies to watch",
+   "facet": "L",
+   "text": "Movies to watch\nParasite\nCoco\nInside Out\nCrash Landing on You",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Movies to watch",
+     "tags": []
+    },
+    {
+     "text": "Parasite",
+     "tags": []
+    },
+    {
+     "text": "Coco",
+     "tags": []
+    },
+    {
+     "text": "Inside Out",
+     "tags": []
+    },
+    {
+     "text": "Crash Landing on You",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-106",
+   "kind": "distractor",
+   "title": "Daiso list",
+   "facet": "L",
+   "text": "Daiso\nphone stand\nsticky notes\ntape\npens",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Daiso",
+     "tags": []
+    },
+    {
+     "text": "phone stand",
+     "tags": []
+    },
+    {
+     "text": "sticky notes",
+     "tags": []
+    },
+    {
+     "text": "tape",
+     "tags": []
+    },
+    {
+     "text": "pens",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-107",
+   "kind": "distractor",
+   "title": "Food to cook",
+   "facet": "L",
+   "text": "Food to cook\nsinigang\nkare-kare\nlumpia\nbibingka",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Food to cook",
+     "tags": []
+    },
+    {
+     "text": "sinigang",
+     "tags": []
+    },
+    {
+     "text": "kare-kare",
+     "tags": []
+    },
+    {
+     "text": "lumpia",
+     "tags": []
+    },
+    {
+     "text": "bibingka",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-108",
+   "kind": "distractor",
+   "title": "Gift ideas Tessa",
+   "facet": "L",
+   "text": "Gift ideas for Tessa\nscarf\nscented candle\ntumbler",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Gift ideas for Tessa",
+     "tags": []
+    },
+    {
+     "text": "scarf",
+     "tags": []
+    },
+    {
+     "text": "scented candle",
+     "tags": []
+    },
+    {
+     "text": "tumbler",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-109",
+   "kind": "distractor",
+   "title": "Playlist",
+   "facet": "L",
+   "text": "Playlist\nBen&Ben\nMoira\nArthur Nery",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Playlist",
+     "tags": []
+    },
+    {
+     "text": "Ben&Ben",
+     "tags": []
+    },
+    {
+     "text": "Moira",
+     "tags": []
+    },
+    {
+     "text": "Arthur Nery",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-110",
+   "kind": "distractor",
+   "title": "Books to borrow",
+   "facet": "L",
+   "text": "Books to borrow\nAtomic Habits\nThe Alchemist\nEducated\nLittle Women",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Books to borrow",
+     "tags": []
+    },
+    {
+     "text": "Atomic Habits",
+     "tags": []
+    },
+    {
+     "text": "The Alchemist",
+     "tags": []
+    },
+    {
+     "text": "Educated",
+     "tags": []
+    },
+    {
+     "text": "Little Women",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-111",
+   "kind": "distractor",
+   "title": "Tonight list",
+   "facet": "L",
+   "text": "Tonight\nwash rice\ndefrost chicken\niron the green dress\ncharge the power bank",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Tonight",
+     "tags": []
+    },
+    {
+     "text": "wash rice",
+     "tags": []
+    },
+    {
+     "text": "defrost chicken",
+     "tags": []
+    },
+    {
+     "text": "iron the green dress",
+     "tags": []
+    },
+    {
+     "text": "charge the power bank",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-112",
+   "kind": "distractor",
+   "title": "Souq Waqif list",
+   "facet": "L",
+   "text": "Souq Waqif\nspices\ntea glasses\nscarf\ndates",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Souq Waqif",
+     "tags": []
+    },
+    {
+     "text": "spices",
+     "tags": []
+    },
+    {
+     "text": "tea glasses",
+     "tags": []
+    },
+    {
+     "text": "scarf",
+     "tags": []
+    },
+    {
+     "text": "dates",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-113",
+   "kind": "distractor",
+   "title": "Souq afternoon",
+   "facet": "B",
+   "text": "Went to Souq Waqif this afternoon. The crowd was huge because of the weekend festival. I tried the camel milk ice cream and it was not bad. The spice shop man gave me a free sample of saffron tea. Took the metro back from Msheireb around six. The lights at the souq are so pretty at night.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Went to Souq Waqif this afternoon.",
+     "tags": []
+    },
+    {
+     "text": "The crowd was huge because of the weekend festival.",
+     "tags": []
+    },
+    {
+     "text": "I tried the camel milk ice cream and it was not bad.",
+     "tags": []
+    },
+    {
+     "text": "The spice shop man gave me a free sample of saffron tea.",
+     "tags": []
+    },
+    {
+     "text": "Took the metro back from Msheireb around six.",
+     "tags": []
+    },
+    {
+     "text": "The lights at the souq are so pretty at night.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-114",
+   "kind": "distractor",
+   "title": "Slow evening",
+   "facet": "B",
+   "text": "Slow evening at home. Cooked pancit canton with the last of the cabbage. Watched two episodes of the Korean drama while it rained a little. Ate Beth left the pots in the sink again and I washed them. The laundry finally dried on the rack. Forgot to buy bananas again.",
+   "tags": [
+    "housing"
+   ],
+   "sentences": [
+    {
+     "text": "Slow evening at home.",
+     "tags": []
+    },
+    {
+     "text": "Cooked pancit canton with the last of the cabbage.",
+     "tags": []
+    },
+    {
+     "text": "Watched two episodes of the Korean drama while it rained a little.",
+     "tags": []
+    },
+    {
+     "text": "Ate Beth left the pots in the sink again and I washed them.",
+     "tags": [
+      "housing"
+     ]
+    },
+    {
+     "text": "The laundry finally dried on the rack.",
+     "tags": []
+    },
+    {
+     "text": "Forgot to buy bananas again.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-115",
+   "kind": "distractor",
+   "title": "Saturday market run",
+   "facet": "B",
+   "text": "Saturday market run was long. Mangoes were 5 riyals a kilo, cheaper than last week. The fishmonger weighed my kingfish twice, I think he was trying to cheat me. I got onions, tomatoes and a bag of limes. The bus home was so full I stood the whole way. At home I cooked tinola and washed the pots. Sleeping early tonight.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Saturday market run was long.",
+     "tags": []
+    },
+    {
+     "text": "Mangoes were 5 riyals a kilo, cheaper than last week.",
+     "tags": []
+    },
+    {
+     "text": "The fishmonger weighed my kingfish twice, I think he was trying to cheat me.",
+     "tags": []
+    },
+    {
+     "text": "I got onions, tomatoes and a bag of limes.",
+     "tags": []
+    },
+    {
+     "text": "The bus home was so full I stood the whole way.",
+     "tags": []
+    },
+    {
+     "text": "At home I cooked tinola and washed the pots.",
+     "tags": []
+    },
+    {
+     "text": "Sleeping early tonight.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-116",
+   "kind": "distractor",
+   "title": "Corniche walk",
+   "facet": "B",
+   "text": "Nice walk along the Corniche this morning. The skyline was clear for once, no haze. A man was flying a kite near the park. I bought a coconut water for 8 riyals, too expensive. Arman sent a photo of the desert sunset from Riyadh and I smiled all the way to the metro. The paperback at Virgin was 65 QAR so I left it on the shelf.",
+   "tags": [
+    "romance"
+   ],
+   "sentences": [
+    {
+     "text": "Nice walk along the Corniche this morning.",
+     "tags": []
+    },
+    {
+     "text": "The skyline was clear for once, no haze.",
+     "tags": []
+    },
+    {
+     "text": "A man was flying a kite near the park.",
+     "tags": []
+    },
+    {
+     "text": "I bought a coconut water for 8 riyals, too expensive.",
+     "tags": []
+    },
+    {
+     "text": "Arman sent a photo of the desert sunset from Riyadh and I smiled all the way to the metro.",
+     "tags": [
+      "romance"
+     ]
+    },
+    {
+     "text": "The paperback at Virgin was 65 QAR so I left it on the shelf.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-117",
+   "kind": "distractor",
+   "title": "Bus news reading",
+   "facet": "B",
+   "text": "Read the news on the bus. The cost of petrol in Qatar is up slightly this month. A new metro line extension is planned for next year. The stadium tours are open again to visitors. One columnist argued that remote work is here to stay. Funny how every article now mentions AI. I will read more tonight if I am not too sleepy.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Read the news on the bus.",
+     "tags": []
+    },
+    {
+     "text": "The cost of petrol in Qatar is up slightly this month.",
+     "tags": []
+    },
+    {
+     "text": "A new metro line extension is planned for next year.",
+     "tags": []
+    },
+    {
+     "text": "The stadium tours are open again to visitors.",
+     "tags": []
+    },
+    {
+     "text": "One columnist argued that remote work is here to stay.",
+     "tags": []
+    },
+    {
+     "text": "Funny how every article now mentions AI.",
+     "tags": []
+    },
+    {
+     "text": "I will read more tonight if I am not too sleepy.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-118",
+   "kind": "distractor",
+   "title": "Festival City trip",
+   "facet": "B",
+   "text": "Went with Tessa to Festival City to look for a phone case. Every store had sale signs but the prices were still high. The kids at the food court were screaming and running around. We shared a plate of nachos and a mango smoothie. Tessa tried on four dresses and bought none. We walked around for two hours and I came home with only the phone case.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Went with Tessa to Festival City to look for a phone case.",
+     "tags": []
+    },
+    {
+     "text": "Every store had sale signs but the prices were still high.",
+     "tags": []
+    },
+    {
+     "text": "The kids at the food court were screaming and running around.",
+     "tags": []
+    },
+    {
+     "text": "We shared a plate of nachos and a mango smoothie.",
+     "tags": []
+    },
+    {
+     "text": "Tessa tried on four dresses and bought none.",
+     "tags": []
+    },
+    {
+     "text": "We walked around for two hours and I came home with only the phone case.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-119",
+   "kind": "distractor",
+   "title": "Thursday errands",
+   "facet": "B",
+   "text": "Thursday errands. Dropped the dry cleaning near the Corniche, ready on Tuesday. Bought stamps and a card at the post office. The queue at the cash machine was long so I skipped it. I started a nine-day novena today and set an alarm for the evening prayer. Then a karak chai and home.",
+   "tags": [
+    "faith"
+   ],
+   "sentences": [
+    {
+     "text": "Thursday errands.",
+     "tags": []
+    },
+    {
+     "text": "Dropped the dry cleaning near the Corniche, ready on Tuesday.",
+     "tags": []
+    },
+    {
+     "text": "Bought stamps and a card at the post office.",
+     "tags": []
+    },
+    {
+     "text": "The queue at the cash machine was long so I skipped it.",
+     "tags": []
+    },
+    {
+     "text": "I started a nine-day novena today and set an alarm for the evening prayer.",
+     "tags": [
+      "faith"
+     ]
+    },
+    {
+     "text": "Then a karak chai and home.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-120",
+   "kind": "distractor",
+   "title": "Tessa clinic",
+   "facet": "C",
+   "text": "Tessa went to the clinic this morning. She said it is fine, only a cold.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Tessa went to the clinic this morning.",
+     "tags": []
+    },
+    {
+     "text": "She said it is fine, only a cold.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-121",
+   "kind": "distractor",
+   "title": "Joy in Dubai",
+   "facet": "C",
+   "text": "Joy went to Dubai for the weekend. She said she will bring back chocolates.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "Joy went to Dubai for the weekend.",
+     "tags": []
+    },
+    {
+     "text": "She said she will bring back chocolates.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-122",
+   "kind": "distractor",
+   "title": "Cracked screen",
+   "facet": "C",
+   "text": "My phone screen cracked on the stairs. The shop said the repair is 150 QAR.",
+   "tags": [],
+   "sentences": [
+    {
+     "text": "My phone screen cracked on the stairs.",
+     "tags": []
+    },
+    {
+     "text": "The shop said the repair is 150 QAR.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "distractor-123",
+   "kind": "distractor",
+   "title": "Missed match",
+   "facet": "N",
+   "text": "I did not watch the match last night, I fell asleep on the couch.",
+   "tags": []
+  },
+  {
+   "id": "distractor-124",
+   "kind": "distractor",
+   "title": "No fireworks",
+   "facet": "N",
+   "text": "We never got to see the fireworks at Katara because of the clouds.",
+   "tags": []
+  },
+  {
+   "id": "distractor-125",
+   "kind": "distractor",
+   "title": "Forgot bread",
+   "facet": "N",
+   "text": "I forgot to buy bread yesterday so breakfast was just coffee.",
+   "tags": []
+  },
+  {
+   "id": "trap-01",
+   "kind": "trap",
+   "title": "Remittance record news",
+   "facet": "",
+   "text": "Global remittances to the Philippines hit a record high, the news says.",
+   "tags": []
+  },
+  {
+   "id": "trap-02",
+   "kind": "trap",
+   "title": "Tessa's transfer fee",
+   "facet": "",
+   "text": "Tessa sent 500 QAR to her brother's wedding fund and complained about the fee.",
+   "tags": []
+  },
+  {
+   "id": "trap-03",
+   "kind": "trap",
+   "title": "Parking permit",
+   "facet": "",
+   "text": "A parking permit for the mall costs 50 riyals a month, no thanks.",
+   "tags": []
+  },
+  {
+   "id": "trap-04",
+   "kind": "trap",
+   "title": "Joy's visa",
+   "facet": "",
+   "text": "Joy's visa is expiring and her sponsor has not renewed it, poor her.",
+   "tags": []
+  },
+  {
+   "id": "trap-05",
+   "kind": "trap",
+   "title": "Building permits",
+   "facet": "",
+   "text": "Building permits for the new tower were approved, said the news.",
+   "tags": []
+  },
+  {
+   "id": "trap-06",
+   "kind": "trap",
+   "title": "Market shift",
+   "facet": "",
+   "text": "The market shift toward gold prices is all over the news.",
+   "tags": []
+  },
+  {
+   "id": "trap-07",
+   "kind": "trap",
+   "title": "Shift key",
+   "facet": "",
+   "text": "I keep hitting the shift key by mistake on this keyboard.",
+   "tags": []
+  },
+  {
+   "id": "trap-08",
+   "kind": "trap",
+   "title": "Joy's night roster",
+   "facet": "",
+   "text": "Joy has the Friday night shift and is complaining about it in the group chat.",
+   "tags": []
+  },
+  {
+   "id": "trap-09",
+   "kind": "trap",
+   "title": "Coffee study",
+   "facet": "",
+   "text": "A study says coffee lowers the risk of diabetes.",
+   "tags": []
+  },
+  {
+   "id": "trap-10",
+   "kind": "trap",
+   "title": "Tessa's cough",
+   "facet": "",
+   "text": "Tessa has a bad cough and sneezed all night at the library.",
+   "tags": []
+  },
+  {
+   "id": "trap-11",
+   "kind": "trap",
+   "title": "Thyroid tablets counter",
+   "facet": "",
+   "text": "The patient at the counter asked for thyroid tablets and I double-checked the dose twice.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "trap-12",
+   "kind": "trap",
+   "title": "Insurance premiums",
+   "facet": "",
+   "text": "Health insurance premiums in Qatar are going up, said the article.",
+   "tags": []
+  },
+  {
+   "id": "trap-13",
+   "kind": "trap",
+   "title": "Kids at Festival City",
+   "facet": "",
+   "text": "The kids at Festival City were running everywhere and nobody stopped them.",
+   "tags": []
+  },
+  {
+   "id": "trap-14",
+   "kind": "trap",
+   "title": "Tessa's son",
+   "facet": "",
+   "text": "Tessa's son has a fever and she had to leave early.",
+   "tags": []
+  },
+  {
+   "id": "trap-15",
+   "kind": "trap",
+   "title": "Home Alone",
+   "facet": "",
+   "text": "Home Alone is still funny, the kid sets the best traps.",
+   "tags": []
+  },
+  {
+   "id": "trap-16",
+   "kind": "trap",
+   "title": "Faith in supervisor",
+   "facet": "",
+   "text": "Faith in the new supervisor is gone after she changed the roster without telling anyone.",
+   "tags": [
+    "shift"
+   ]
+  },
+  {
+   "id": "trap-17",
+   "kind": "trap",
+   "title": "Mass transit",
+   "facet": "",
+   "text": "Mass transit in Doha is much cleaner than in Manila.",
+   "tags": []
+  },
+  {
+   "id": "trap-18",
+   "kind": "trap",
+   "title": "Pope prayer day",
+   "facet": "",
+   "text": "The Pope called for a day of prayer for peace, said the news.",
+   "tags": []
+  },
+  {
+   "id": "trap-19",
+   "kind": "trap",
+   "title": "Lusail rent listing",
+   "facet": "",
+   "text": "The rent in Lusail is crazy, a studio is 7,000 QAR according to the listing site.",
+   "tags": []
+  },
+  {
+   "id": "trap-20",
+   "kind": "trap",
+   "title": "Tessa's landlord",
+   "facet": "",
+   "text": "Tessa's landlord raised her rent by 300 and she is furious.",
+   "tags": []
+  },
+  {
+   "id": "trap-21",
+   "kind": "trap",
+   "title": "Tower fire",
+   "facet": "",
+   "text": "A fire in an apartment tower in Dubai was on the news.",
+   "tags": []
+  },
+  {
+   "id": "trap-22",
+   "kind": "trap",
+   "title": "Night owl study",
+   "facet": "",
+   "text": "A study says night owls are more creative.",
+   "tags": []
+  },
+  {
+   "id": "trap-23",
+   "kind": "trap",
+   "title": "Studying the menu",
+   "facet": "",
+   "text": "I study the menu at Max Burger for five minutes every time and still order the same thing.",
+   "tags": []
+  },
+  {
+   "id": "trap-24",
+   "kind": "trap",
+   "title": "Joy's mock test",
+   "facet": "",
+   "text": "Joy posted her mock test result on her story, she scored 80 percent.",
+   "tags": []
+  },
+  {
+   "id": "trap-25",
+   "kind": "trap",
+   "title": "Romance novel sale",
+   "facet": "",
+   "text": "Romance novels are on sale at Jarir, buy two get one free.",
+   "tags": []
+  },
+  {
+   "id": "trap-26",
+   "kind": "trap",
+   "title": "Long-distance drama",
+   "facet": "",
+   "text": "Crash Landing on You has the best long-distance love story ever.",
+   "tags": []
+  },
+  {
+   "id": "trap-27",
+   "kind": "trap",
+   "title": "Tessa's boyfriend fight",
+   "facet": "",
+   "text": "Tessa and her boyfriend had a big fight over the group trip.",
+   "tags": []
+  },
+  {
+   "id": "trap-28",
+   "kind": "trap",
+   "title": "Iloilo batchoy",
+   "facet": "",
+   "text": "Iloilo is famous for batchoy, La Paz batchoy especially.",
+   "tags": []
+  },
+  {
+   "id": "trap-29",
+   "kind": "trap",
+   "title": "Vietnam typhoon",
+   "facet": "",
+   "text": "A typhoon hit Vietnam this week, the news showed flooded streets.",
+   "tags": []
+  },
+  {
+   "id": "trap-30",
+   "kind": "trap",
+   "title": "Tessa's Nanay",
+   "facet": "",
+   "text": "Tessa's Nanay in Cebu fell and broke her hip.",
+   "tags": []
+  },
+  {
+   "id": "trap-31",
+   "kind": "trap",
+   "title": "Mountain to-do",
+   "facet": "",
+   "text": "My to-do list is a mountain I will never climb.",
+   "tags": []
+  },
+  {
+   "id": "trap-32",
+   "kind": "trap",
+   "title": "Employer closes question",
+   "facet": "P",
+   "text": "What happens to a worker's residency in Qatar if the employer closes down?",
+   "tags": []
+  },
+  {
+   "id": "trap-33",
+   "kind": "trap",
+   "title": "Riyal dollar peg",
+   "facet": "P",
+   "text": "What is the dollar to riyal peg and why has it never changed?",
+   "tags": []
+  },
+  {
+   "id": "trap-34",
+   "kind": "trap",
+   "title": "Church gossip",
+   "facet": "",
+   "text": "Church gossip about the choir leader's marriage is all over the group chat.",
+   "tags": []
+  },
+  {
+   "id": "trap-35",
+   "kind": "trap",
+   "title": "Joy's visa shared sponsor",
+   "facet": "",
+   "text": "Joy's visa trouble worries me because my sponsor is the same one.",
+   "tags": [
+    "permit"
+   ]
+  }
+ ]
+}

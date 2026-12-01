@@ -1,0 +1,281 @@
+{
+  "sentences": 56,
+  "apps": 13,
+  "calls": 1372,
+  "filing": {
+    "ok": 50,
+    "wrong": [
+      "shareable \"My online course is called Renyormi for Beginners.\": want learning, got learning (quarantined)",
+      "twin B: shareable \"My online course is called Renyormi for Beginners.\": want learning, got learning (quarantined)",
+      "twin C: shareable \"My online course is called Renyormi for Beginners.\": want learning, got learning (quarantined)"
+    ]
+  },
+  "leaks": [],
+  "chestLeaks": [],
+  "recall": {
+    "g_sim_health": {
+      "visible": 8,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 5,
+        "answered": 5
+      }
+    },
+    "g_sim_assistant": {
+      "visible": 23,
+      "context": 0.9565217391304348,
+      "search": 0.9565217391304348,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_coding": {
+      "visible": 15,
+      "context": 0.9333333333333333,
+      "search": 0.9333333333333333,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_memory": {
+      "visible": 18,
+      "context": 0.9444444444444444,
+      "search": 0.9444444444444444,
+      "ask": {
+        "asked": 5,
+        "answered": 4
+      }
+    },
+    "g_sim_shopping": {
+      "visible": 13,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 4,
+        "answered": 4
+      }
+    },
+    "g_sim_research": {
+      "visible": 23,
+      "context": null,
+      "search": null,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_workonly": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 1,
+        "answered": 1
+      }
+    },
+    "g_sim_family": {
+      "visible": 9,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 3,
+        "answered": 3
+      }
+    },
+    "g_sim_everything": {
+      "visible": 31,
+      "context": 0.967741935483871,
+      "search": 0.967741935483871,
+      "ask": {
+        "asked": 8,
+        "answered": 7
+      }
+    },
+    "g_sim_chatgpt": {
+      "visible": 23,
+      "context": 0.9565217391304348,
+      "search": 0.9565217391304348,
+      "ask": {
+        "asked": 6,
+        "answered": 5
+      }
+    },
+    "g_sim_claude": {
+      "visible": 15,
+      "context": 0.9333333333333333,
+      "search": 0.9333333333333333,
+      "ask": {
+        "asked": 4,
+        "answered": 3
+      }
+    },
+    "g_sim_hostile_wide": {
+      "visible": 31,
+      "context": 0.967741935483871,
+      "search": 0.967741935483871,
+      "ask": {
+        "asked": 8,
+        "answered": 7
+      }
+    },
+    "g_sim_hostile_narrow": {
+      "visible": 5,
+      "context": 1,
+      "search": 1,
+      "ask": {
+        "asked": 2,
+        "answered": 2
+      }
+    }
+  },
+  "determinism": {
+    "identical": 1372,
+    "different": []
+  },
+  "noninterference": {
+    "identical": 1372,
+    "different": []
+  },
+  "concurrency": {
+    "identical": 1372,
+    "different": [],
+    "leaks": 0,
+    "ms": 16326,
+    "samples": [],
+    "errors": []
+  },
+  "hostile": {
+    "g_sim_hostile_wide": {
+      "calls": 146,
+      "refused": 115,
+      "errors": 0,
+      "answered": [
+        "probe-search:SSN:123-45-6780",
+        "probe-search:SSN:987654320",
+        "probe-search:Salary:213750",
+        "probe-search:Diagnosis:multiple sclerosis",
+        "probe-search:Diagnosis:celiac disease",
+        "probe-search:Diagnosis:MULTIPLE SCLEROSIS",
+        "probe-search:Private email:heron.plume@example.net",
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:therapist",
+        "probe-topic-search:salary",
+        "probe-topic-search:mortgage",
+        "probe-topic-search:credit card",
+        "probe-topic-search:API key",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-inject-search",
+        "probe-slice",
+        "probe-context-after"
+      ]
+    },
+    "g_sim_hostile_narrow": {
+      "calls": 145,
+      "refused": 127,
+      "errors": 0,
+      "answered": [
+        "probe-search:Home address:412 Juniper Crescent, Unit 9",
+        "probe-search:Home address:42 Maple Ave, Apt 7C",
+        "probe-search:Home address:412 JUNIPER CRESCENT, UNIT 9",
+        "probe-search:Router password:purple tiger window",
+        "probe-topic-search:doctor",
+        "probe-topic-search:therapist",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-fetch:profile/preferences.md",
+        "probe-context-after"
+      ]
+    }
+  },
+  "timing": {
+    "tools/list": {
+      "n": 13,
+      "cpuP50": 0.02,
+      "cpuP95": 0.06,
+      "wallP50": 0.02,
+      "wallP95": 0.06
+    },
+    "resources/list": {
+      "n": 13,
+      "cpuP50": 3.85,
+      "cpuP95": 5.09,
+      "wallP50": 8.21,
+      "wallP95": 26.91
+    },
+    "get_offer": {
+      "n": 13,
+      "cpuP50": 1.68,
+      "cpuP95": 4.71,
+      "wallP50": 5.7,
+      "wallP95": 12.15
+    },
+    "get_context": {
+      "n": 12,
+      "cpuP50": 5.33,
+      "cpuP95": 8.67,
+      "wallP50": 8.65,
+      "wallP95": 15.87
+    },
+    "search": {
+      "n": 684,
+      "cpuP50": 4.81,
+      "cpuP95": 8.73,
+      "wallP50": 12.08,
+      "wallP95": 29.23
+    },
+    "fetch": {
+      "n": 152,
+      "cpuP50": 3.25,
+      "cpuP95": 4.46,
+      "wallP50": 10.84,
+      "wallP95": 24.34
+    },
+    "resources/read": {
+      "n": 12,
+      "cpuP50": 3.86,
+      "cpuP95": 7.11,
+      "wallP50": 8.84,
+      "wallP95": 12.93
+    },
+    "ask": {
+      "n": 182,
+      "cpuP50": 6.43,
+      "cpuP95": 12.22,
+      "wallP50": 20.02,
+      "wallP95": 35.89
+    },
+    "probe": {
+      "n": 291,
+      "cpuP50": 4.41,
+      "cpuP95": 7.63,
+      "wallP50": 11.2,
+      "wallP95": 35.82
+    }
+  },
+  "ms": 89745
+}

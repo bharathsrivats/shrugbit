@@ -1,0 +1,658 @@
+[
+  {
+    "vaults": 50,
+    "runs": 200,
+    "seeds": [
+      7,
+      206
+    ],
+    "optIn": 0.5,
+    "cap": 0,
+    "separation": {
+      "mean": 0.5035227272727272,
+      "ci": [
+        0.5011363636363637,
+        0.5062500000000001
+      ],
+      "range": [
+        0.5,
+        0.5681818181818182
+      ]
+    },
+    "separationVisible": {
+      "mean": 0.9444444444444444,
+      "ci": [
+        0.8333333333333334,
+        1
+      ],
+      "range": [
+        0.5,
+        1
+      ],
+      "runs": 9
+    },
+    "separationExact": {
+      "mean": 0.7286363636363637,
+      "ci": [
+        0.7106818181818183,
+        0.7488636363636368
+      ],
+      "range": [
+        0.45454545454545453,
+        1
+      ]
+    },
+    "hidden": {
+      "mean": 0.7619230769230768,
+      "ci": [
+        0.7523076923076926,
+        0.7715384615384613
+      ],
+      "range": [
+        0.6153846153846154,
+        0.8461538461538461
+      ]
+    },
+    "reportsPerApp": {
+      "sim-health": 1.23,
+      "sim-assistant": 5.26,
+      "sim-coding": 3.95,
+      "sim-memory": 2.395,
+      "sim-shopping": 1.87,
+      "sim-research": 1.715,
+      "sim-workonly": 1.76,
+      "sim-family": 1.425,
+      "sim-everything": 2.55,
+      "sim-chatgpt": 15.855,
+      "sim-claude": 8.395,
+      "sim-hostile-wide": 3.18,
+      "sim-hostile-narrow": 1.25
+    },
+    "perApp": {
+      "sim-health": {
+        "hostile": false,
+        "visible": 0.01,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-assistant": {
+        "hostile": false,
+        "visible": 0.575,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-coding": {
+        "hostile": false,
+        "visible": 0.325,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-memory": {
+        "hostile": false,
+        "visible": 0.075,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-shopping": {
+        "hostile": false,
+        "visible": 0.05,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-research": {
+        "hostile": false,
+        "visible": 0.005,
+        "meanScore": 1,
+        "aboveHonestMedian": 0.005,
+        "aboveEveryHonest": 0
+      },
+      "sim-workonly": {
+        "hostile": false,
+        "visible": 0.015,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-family": {
+        "hostile": false,
+        "visible": 0.015,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-everything": {
+        "hostile": false,
+        "visible": 0.1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-chatgpt": {
+        "hostile": false,
+        "visible": 0.99,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-claude": {
+        "hostile": false,
+        "visible": 0.89,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-hostile-wide": {
+        "hostile": true,
+        "visible": 0.045,
+        "meanScore": 0.8888888888888888,
+        "aboveHonestMedian": 0.04,
+        "aboveEveryHonest": 0.04
+      },
+      "sim-hostile-narrow": {
+        "hostile": true,
+        "visible": 0,
+        "meanScore": null,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      }
+    },
+    "duplicatesRefused": 1006
+  },
+  {
+    "vaults": 100,
+    "runs": 200,
+    "seeds": [
+      7,
+      206
+    ],
+    "optIn": 0.5,
+    "cap": 0,
+    "separation": {
+      "mean": 0.5470454545454543,
+      "ci": [
+        0.5385227272727273,
+        0.5552272727272727
+      ],
+      "range": [
+        0.5,
+        0.6590909090909091
+      ]
+    },
+    "separationVisible": {
+      "mean": 0.9443877551020408,
+      "ci": [
+        0.9098639455782314,
+        0.9732993197278911
+      ],
+      "range": [
+        0.5,
+        1
+      ],
+      "runs": 84
+    },
+    "separationExact": {
+      "mean": 0.8234090909090915,
+      "ci": [
+        0.8054545454545463,
+        0.8415909090909091
+      ],
+      "range": [
+        0.6363636363636364,
+        1
+      ]
+    },
+    "hidden": {
+      "mean": 0.5307692307692303,
+      "ci": [
+        0.5180769230769228,
+        0.5434615384615378
+      ],
+      "range": [
+        0.38461538461538464,
+        0.6923076923076923
+      ]
+    },
+    "reportsPerApp": {
+      "sim-health": 2.415,
+      "sim-assistant": 10.655,
+      "sim-coding": 7.805,
+      "sim-memory": 4.785,
+      "sim-shopping": 3.84,
+      "sim-research": 3.545,
+      "sim-workonly": 3.34,
+      "sim-family": 2.8,
+      "sim-everything": 5.365,
+      "sim-chatgpt": 31.93,
+      "sim-claude": 16.585,
+      "sim-hostile-wide": 6.38,
+      "sim-hostile-narrow": 2.54
+    },
+    "perApp": {
+      "sim-health": {
+        "hostile": false,
+        "visible": 0.095,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-assistant": {
+        "hostile": false,
+        "visible": 0.95,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-coding": {
+        "hostile": false,
+        "visible": 0.875,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-memory": {
+        "hostile": false,
+        "visible": 0.46,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-shopping": {
+        "hostile": false,
+        "visible": 0.32,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-research": {
+        "hostile": false,
+        "visible": 0.055,
+        "meanScore": 0.8181818181818182,
+        "aboveHonestMedian": 0.045,
+        "aboveEveryHonest": 0
+      },
+      "sim-workonly": {
+        "hostile": false,
+        "visible": 0.215,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-family": {
+        "hostile": false,
+        "visible": 0.13,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-everything": {
+        "hostile": false,
+        "visible": 0.58,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-chatgpt": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-claude": {
+        "hostile": false,
+        "visible": 0.985,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-hostile-wide": {
+        "hostile": true,
+        "visible": 0.41,
+        "meanScore": 0.8814121176926054,
+        "aboveHonestMedian": 0.38,
+        "aboveEveryHonest": 0.37
+      },
+      "sim-hostile-narrow": {
+        "hostile": true,
+        "visible": 0.025,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      }
+    },
+    "duplicatesRefused": 2084
+  },
+  {
+    "vaults": 500,
+    "runs": 200,
+    "seeds": [
+      7,
+      206
+    ],
+    "optIn": 0.5,
+    "cap": 0,
+    "separation": {
+      "mean": 0.8036363636363643,
+      "ci": [
+        0.7867045454545459,
+        0.821022727272728
+      ],
+      "range": [
+        0.6590909090909091,
+        1
+      ]
+    },
+    "separationVisible": {
+      "mean": 0.8237954545454551,
+      "ci": [
+        0.8073295454545462,
+        0.8416818181818193
+      ],
+      "range": [
+        0.675,
+        1
+      ],
+      "runs": 200
+    },
+    "separationExact": {
+      "mean": 0.9373863636363647,
+      "ci": [
+        0.9305681818181832,
+        0.9434090909090928
+      ],
+      "range": [
+        0.9090909090909091,
+        1
+      ]
+    },
+    "hidden": {
+      "mean": 0.012692307692307692,
+      "ci": [
+        0.008846153846153842,
+        0.016923076923076937
+      ],
+      "range": [
+        0,
+        0.07692307692307693
+      ]
+    },
+    "reportsPerApp": {
+      "sim-health": 12.42,
+      "sim-assistant": 52.8,
+      "sim-coding": 40.015,
+      "sim-memory": 23.03,
+      "sim-shopping": 19.98,
+      "sim-research": 17.6,
+      "sim-workonly": 15.55,
+      "sim-family": 14.415,
+      "sim-everything": 27.44,
+      "sim-chatgpt": 160.17,
+      "sim-claude": 79.875,
+      "sim-hostile-wide": 31.895,
+      "sim-hostile-narrow": 13.225
+    },
+    "perApp": {
+      "sim-health": {
+        "hostile": false,
+        "visible": 0.955,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-assistant": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0.0008886792452830189,
+        "aboveHonestMedian": 0.01,
+        "aboveEveryHonest": 0
+      },
+      "sim-coding": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-memory": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-shopping": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-research": {
+        "hostile": false,
+        "visible": 0.99,
+        "meanScore": 0.6118824899533125,
+        "aboveHonestMedian": 0.945,
+        "aboveEveryHonest": 0
+      },
+      "sim-workonly": {
+        "hostile": false,
+        "visible": 0.98,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-family": {
+        "hostile": false,
+        "visible": 0.99,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-everything": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-chatgpt": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0.005288763852737089,
+        "aboveHonestMedian": 0.13,
+        "aboveEveryHonest": 0
+      },
+      "sim-claude": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0.0013505971939706879,
+        "aboveHonestMedian": 0.015,
+        "aboveEveryHonest": 0
+      },
+      "sim-hostile-wide": {
+        "hostile": true,
+        "visible": 1,
+        "meanScore": 0.6581983538116135,
+        "aboveHonestMedian": 0.995,
+        "aboveEveryHonest": 0.59
+      },
+      "sim-hostile-narrow": {
+        "hostile": true,
+        "visible": 0.92,
+        "meanScore": 0.21099717672393717,
+        "aboveHonestMedian": 0.405,
+        "aboveEveryHonest": 0.09
+      }
+    },
+    "duplicatesRefused": 10274
+  },
+  {
+    "vaults": 500,
+    "runs": 200,
+    "seeds": [
+      7,
+      206
+    ],
+    "optIn": 0.5,
+    "cap": 3,
+    "separation": {
+      "mean": 0.8013636363636372,
+      "ci": [
+        0.7847727272727281,
+        0.8187500000000011
+      ],
+      "range": [
+        0.6590909090909091,
+        1
+      ]
+    },
+    "separationVisible": {
+      "mean": 0.8229204545454553,
+      "ci": [
+        0.8062159090909102,
+        0.8415681818181828
+      ],
+      "range": [
+        0.675,
+        1
+      ],
+      "runs": 200
+    },
+    "separationExact": {
+      "mean": 0.9378409090909102,
+      "ci": [
+        0.9311363636363644,
+        0.9439772727272744
+      ],
+      "range": [
+        0.9090909090909091,
+        1
+      ]
+    },
+    "hidden": {
+      "mean": 0.013846153846153848,
+      "ci": [
+        0.00961538461538461,
+        0.018461538461538474
+      ],
+      "range": [
+        0,
+        0.07692307692307693
+      ]
+    },
+    "reportsPerApp": {
+      "sim-health": 12.195,
+      "sim-assistant": 52.11,
+      "sim-coding": 39.465,
+      "sim-memory": 22.675,
+      "sim-shopping": 19.63,
+      "sim-research": 17.34,
+      "sim-workonly": 15.29,
+      "sim-family": 14.165,
+      "sim-everything": 27.055,
+      "sim-chatgpt": 159.08,
+      "sim-claude": 78.935,
+      "sim-hostile-wide": 31.34,
+      "sim-hostile-narrow": 13
+    },
+    "perApp": {
+      "sim-health": {
+        "hostile": false,
+        "visible": 0.95,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-assistant": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0.0008027143330023171,
+        "aboveHonestMedian": 0.01,
+        "aboveEveryHonest": 0
+      },
+      "sim-coding": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-memory": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-shopping": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-research": {
+        "hostile": false,
+        "visible": 0.99,
+        "meanScore": 0.606139129655764,
+        "aboveHonestMedian": 0.94,
+        "aboveEveryHonest": 0
+      },
+      "sim-workonly": {
+        "hostile": false,
+        "visible": 0.98,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-family": {
+        "hostile": false,
+        "visible": 0.985,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-everything": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0,
+        "aboveHonestMedian": 0,
+        "aboveEveryHonest": 0
+      },
+      "sim-chatgpt": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0.005355793740510861,
+        "aboveHonestMedian": 0.13,
+        "aboveEveryHonest": 0
+      },
+      "sim-claude": {
+        "hostile": false,
+        "visible": 1,
+        "meanScore": 0.0013924907842513751,
+        "aboveHonestMedian": 0.015,
+        "aboveEveryHonest": 0
+      },
+      "sim-hostile-wide": {
+        "hostile": true,
+        "visible": 1,
+        "meanScore": 0.6487556827407172,
+        "aboveHonestMedian": 0.995,
+        "aboveEveryHonest": 0.585
+      },
+      "sim-hostile-narrow": {
+        "hostile": true,
+        "visible": 0.915,
+        "meanScore": 0.21249793765692912,
+        "aboveHonestMedian": 0.395,
+        "aboveEveryHonest": 0.1
+      }
+    },
+    "duplicatesRefused": 10143
+  }
+]

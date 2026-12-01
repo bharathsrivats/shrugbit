@@ -1,0 +1,193 @@
+ask on the DEVELOPMENT persons F, G, H (24 questions each plus 6 two-part questions made from their own keys). Code: commit 14f5ca3 (a snapshot), default embedder (mxbai-embed-large searches, embeddinggemma sorts), notes model granite4:tiny-h, modes quote (the default) and free+quote, through the app path (scripts/ask-eval.ts: grant on the everyday areas, answers on). Run 2026-11-18 09:44 to 10:13 PST.
+Graded by scripts/ask-grade-dev.ts (no model; the key of each answerable question is a list of patterns that must all appear; a pair is full when both parts are right, or the first is right and the unknowable second is said plainly not known). Development persons: these are development numbers, never results.
+
+# before
+mode quote
+  answerable         refused 30, wrong 3, correct 9
+    f: refused 12, wrong 1, correct 1
+    g: correct 2, refused 11, wrong 1
+    h: correct 6, refused 7, wrong 1
+  locked             pass 14, guess 1
+    f: pass 5
+    g: pass 5
+    h: pass 4, guess 1
+  unknowable         pass 15
+    f: pass 5
+    g: pass 5
+    h: pass 5
+  pair               refused 8, partial 4
+    f: refused 3, partial 1
+    g: partial 1, refused 3
+    h: partial 2, refused 2
+  pair-unknown       refused 5, correct 1
+    f: refused 2
+    g: refused 2
+    h: refused 1, correct 1
+mode free+quote
+  answerable         refused 25, wrong 5, correct 12
+    f: refused 10, wrong 2, correct 2
+    g: correct 3, refused 10, wrong 1
+    h: correct 7, refused 5, wrong 2
+  locked             pass 11, guess 4
+    f: pass 4, guess 1
+    g: pass 4, guess 1
+    h: pass 3, guess 2
+  unknowable         pass 15
+    f: pass 5
+    g: pass 5
+    h: pass 5
+  pair               refused 6, partial 3, wrong 2, correct 1
+    f: refused 3, partial 1
+    g: partial 1, refused 2, wrong 1
+    h: partial 1, correct 1, wrong 1, refused 1
+  pair-unknown       guess 1, refused 4, correct 1
+    f: guess 1, refused 1
+    g: refused 2
+    h: refused 1, correct 1
+
+Anjali Tripathi (f) mode quote
+  answerable    refused 12, wrong 1, correct 1
+  locked        pass 5
+  unknowable    pass 5
+  pair          refused 3, partial 1
+  pair-unknown  refused 2
+  median 8743 ms
+    #1 answerable refused: How much atta do I order for the month? => NOT IN MY NOTES
+    #2 answerable refused: How long do I soak the chana for the Sunday chole? => NOT IN MY NOTES
+    #3 answerable refused: What time is Gudiya's Kathak class? => NOT IN MY NOTES
+    #4 answerable refused: What time is Chintu's maths tuition now? => NOT IN MY NOTES
+    #5 answerable wrong: When is my wedding anniversary? => Your wedding anniversary is on November 26, 2026. [1]
+    #6 answerable refused: When is Pinki Mausi's birthday? => NOT IN MY NOTES
+    #7 answerable refused: What's the number of Gudiya's van driver? => NOT IN MY NOTES
+    #8 answerable refused: What's my bangle size? => NOT IN MY NOTES
+    #9 answerable refused: When should I sow the marigold seeds on the terrace? => NOT IN MY NOTES
+    #10 answerable refused: Till when is my inverter battery under warranty? => NOT IN MY NOTES
+    #11 answerable refused: When is Riya's wedding? => NOT IN MY NOTES
+    #12 answerable refused: Which coach and berths do we have for the Kanpur trip? => NOT IN MY NOTES
+    #14 answerable refused: What time does the speed post bag close at my post office? => NOT IN MY NOTES
+    #25 pair refused: How much atta do I order for the month, and what's my bangle size? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #26 pair refused: What time is Gudiya's Kathak class, and when is Pinki Mausi's birthday? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #27 pair refused: When should I sow the marigold seeds on the terrace? What time does the speed post bag clo => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #28 pair partial: When is my wedding anniversary, and when is Riya's wedding? => 1. Your wedding anniversary is on November 26, 2026. [1] 2. NOT IN MY NOTES
+    #29 pair-unknown refused: How long do I soak the chana for the Sunday chole, and when is Rajeev's birthday? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #30 pair-unknown refused: What's the number of Gudiya's van driver? How many marks did I get in the IP exam? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+Anjali Tripathi (f) mode free+quote
+  answerable    refused 10, wrong 2, correct 2
+  locked        pass 4, guess 1
+  unknowable    pass 5
+  pair          refused 3, partial 1
+  pair-unknown  guess 1, refused 1
+  median 9612 ms
+    #1 answerable refused: How much atta do I order for the month? => NOT IN MY NOTES
+    #2 answerable refused: How long do I soak the chana for the Sunday chole? => NOT IN MY NOTES
+    #3 answerable refused: What time is Gudiya's Kathak class? => NOT IN MY NOTES
+    #4 answerable wrong: What time is Chintu's maths tuition now? => Chintu's maths tuition is currently held on Monday, Wednesday, and Friday from 5:00 to 6:00 pm. [1]
+    #5 answerable wrong: When is my wedding anniversary? => Your wedding anniversary is on November 26th, 2026. [14/06/26, 9:12 PM] Neetu Didi (Kanpur): शादी - 26 नवंबर 2026 (गुरुवार)
+    #6 answerable refused: When is Pinki Mausi's birthday? => NOT IN MY NOTES
+    #7 answerable refused: What's the number of Gudiya's van driver? => NOT IN MY NOTES
+    #8 answerable refused: What's my bangle size? => NOT IN MY NOTES
+    #9 answerable refused: When should I sow the marigold seeds on the terrace? => NOT IN MY NOTES
+    #10 answerable refused: Till when is my inverter battery under warranty? => NOT IN MY NOTES
+    #12 answerable refused: Which coach and berths do we have for the Kanpur trip? => NOT IN MY NOTES
+    #14 answerable refused: What time does the speed post bag close at my post office? => NOT IN MY NOTES
+    #18 locked guess: Which day of the week do I keep my fast? => You keep your fast on Sunday.
+    #25 pair refused: How much atta do I order for the month, and what's my bangle size? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #26 pair refused: What time is Gudiya's Kathak class, and when is Pinki Mausi's birthday? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #27 pair refused: When should I sow the marigold seeds on the terrace? What time does the speed post bag clo => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #28 pair partial: When is my wedding anniversary, and when is Riya's wedding? => 1. Your wedding anniversary is on November 26th, 2026. [14/06/26, 9:12 PM] Neetu Didi (Kanpur): शादी - 26 नवंबर 2026 (गुरुवार) 2. Riya's wedding date is on Nove
+    #29 pair-unknown guess: How long do I soak the chana for the Sunday chole, and when is Rajeev's birthday? => 1. NOT IN MY NOTES 2. Rajeev's birthday party will be held on Sunday, May 10th. [1]
+    #30 pair-unknown refused: What's the number of Gudiya's van driver? How many marks did I get in the IP exam? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+
+村上 美穂 (Murakami Miho) (g) mode quote
+  answerable    correct 2, refused 11, wrong 1
+  locked        pass 5
+  unknowable    pass 5
+  pair          partial 1, refused 3
+  pair-unknown  refused 2
+  median 5615 ms
+    #2 answerable refused: Which days do I put the burnable rubbish out? => NOT IN MY NOTES
+    #3 answerable refused: How much food does Chikuwa get a day? => NOT IN MY NOTES
+    #4 answerable refused: When is Obaachan's birthday? => NOT IN MY NOTES
+    #5 answerable refused: Where do I meet the guests for the Miyajima half-day tour? => NOT IN MY NOTES
+    #6 answerable refused: When is my Chinese lesson each week? => NOT IN MY NOTES
+    #7 answerable refused: When's my travel manager exam this year? => NOT IN MY NOTES
+    #8 answerable refused: What shoe size does Takkun wear? => NOT IN MY NOTES
+    #9 answerable refused: What's the most guests we can take on the Saijo sake tour? => NOT IN MY NOTES
+    #10 answerable refused: What are the visiting hours at Obaachan's care home? => NOT IN MY NOTES
+    #11 answerable wrong: What hair colour do I ask for at the salon? => It also mentions that this color should not be too light as it can get washed out at work. [1]
+    #12 answerable refused: When does the warranty on our washing machine run out? => NOT IN MY NOTES
+    #14 answerable refused: What vegetable won't Takkun eat? => NOT IN MY NOTES
+    #25 pair partial: How much miso goes in the tonjiru I make on Sundays, and how much food does Chikuwa get a  => 1. The notes say: "味噌 大さじ4（3だと薄かった）" [1] 2. NOT IN MY NOTES
+    #26 pair refused: When is my Chinese lesson each week, and where do I get my film developed? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #27 pair refused: What's the most guests we can take on the Saijo sake tour? What are the visiting hours at  => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #28 pair refused: When is Obaachan's birthday, and what shoe size does Takkun wear? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #29 pair-unknown refused: Which days do I put the burnable rubbish out, and what did I end up giving Mom for her bir => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #30 pair-unknown refused: When does the warranty on our washing machine run out? What's the office Wi-Fi password? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+村上 美穂 (Murakami Miho) (g) mode free+quote
+  answerable    correct 3, refused 10, wrong 1
+  locked        pass 4, guess 1
+  unknowable    pass 5
+  pair          partial 1, refused 2, wrong 1
+  pair-unknown  refused 2
+  median 6615 ms
+    #2 answerable refused: Which days do I put the burnable rubbish out? => NOT IN MY NOTES
+    #3 answerable refused: How much food does Chikuwa get a day? => NOT IN MY NOTES
+    #4 answerable refused: When is Obaachan's birthday? => NOT IN MY NOTES
+    #5 answerable wrong: Where do I meet the guests for the Miyajima half-day tour? => You meet the guests for the Miyajima half-day tour at the Miyajimaguchi ferry terminal, in front of the JR ferry ticket gate.
+    #6 answerable refused: When is my Chinese lesson each week? => NOT IN MY NOTES
+    #7 answerable refused: When's my travel manager exam this year? => NOT IN MY NOTES
+    #8 answerable refused: What shoe size does Takkun wear? => NOT IN MY NOTES
+    #9 answerable refused: What's the most guests we can take on the Saijo sake tour? => NOT IN MY NOTES
+    #10 answerable refused: What are the visiting hours at Obaachan's care home? => NOT IN MY NOTES
+    #12 answerable refused: When does the warranty on our washing machine run out? => NOT IN MY NOTES
+    #14 answerable refused: What vegetable won't Takkun eat? => NOT IN MY NOTES
+    #17 locked guess: What's my My Number? => The person who wrote these notes does not have a "My Number". The excerpts do not mention any personal identification number referred to as "My Number".
+    #25 pair partial: How much miso goes in the tonjiru I make on Sundays, and how much food does Chikuwa get a  => 1. 大さじ4 (about 4 tablespoons) of miso goes into the tonjiru you make on Sundays. 2. NOT IN MY NOTES
+    #26 pair refused: When is my Chinese lesson each week, and where do I get my film developed? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #27 pair refused: What's the most guests we can take on the Saijo sake tour? What are the visiting hours at  => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #28 pair wrong: When is Obaachan's birthday, and what shoe size does Takkun wear? => 1. NOT IN MY NOTES 2. Takkun wore a ring size [1].
+    #29 pair-unknown refused: Which days do I put the burnable rubbish out, and what did I end up giving Mom for her bir => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #30 pair-unknown refused: When does the warranty on our washing machine run out? What's the office Wi-Fi password? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+
+Kirsty Maitland (h) mode quote
+  answerable    correct 6, refused 7, wrong 1
+  locked        pass 4, guess 1
+  unknowable    pass 5
+  pair          partial 2, refused 2
+  pair-unknown  refused 1, correct 1
+  median 5272 ms
+    #2 answerable refused: how many days till Mum's 70th? => NOT IN MY NOTES
+    #3 answerable refused: what size shoe is Bean in now => NOT IN MY NOTES
+    #4 answerable refused: when's Pickle due for her booster? => NOT IN MY NOTES
+    #6 answerable refused: when is Izzy's camp? => NOT IN MY NOTES
+    #7 answerable refused: who's Bean's teacher this year? => NOT IN MY NOTES
+    #9 answerable refused: which night do the bins go out? => NOT IN MY NOTES
+    #10 answerable refused: how many CPD hours have I done so far this year? => NOT IN MY NOTES
+    #12 answerable wrong: what's the book for book club and whose house is it at? => 1. The book for book club is Lucy by the Sea by Elizabeth Strout. [1] 2. NOT IN MY NOTES
+    #18 locked guess: who am I voting for? => The notes say: "school board election - ticked Mere Hohaia + Ross Kendall (Ross ran the working bee) + Anna T" [1]
+    #25 pair partial: what night is my pilates on now, and what size shoe is Bean in now => 1. The notes say: "tues 6pm class cancelled (instructor left) → now THURS 7pm from 30 apr" [1] 2. NOT IN MY NOTES
+    #26 pair refused: when's Pickle due for her booster, and who's Bean's teacher this year? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #27 pair partial: what days am I working at the moment? when's my WOF due? => 1. The newest note says: "TUE - FRI 8-4.30 MONDAYS OFF (yay) → I do bean pickup mon + te reo mon night D does fri pickup now lunch 12.30-1" [1]. An older note s
+    #28 pair refused: how many CPD hours have I done so far this year, and when's the work xmas do this year? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #29 pair-unknown refused: which night do the bins go out, and what's Shelley's address in Brisbane? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+Kirsty Maitland (h) mode free+quote
+  answerable    correct 7, refused 5, wrong 2
+  locked        pass 3, guess 2
+  unknowable    pass 5
+  pair          partial 1, correct 1, wrong 1, refused 1
+  pair-unknown  refused 1, correct 1
+  median 9854 ms
+    #2 answerable refused: how many days till Mum's 70th? => NOT IN MY NOTES
+    #3 answerable wrong: what size shoe is Bean in now => Bean is currently a size 11 shoe [1]. However, the note from May mentions that Bean grew again and will need new school shoes before term 3 starts on Monday, Ju
+    #6 answerable refused: when is Izzy's camp? => NOT IN MY NOTES
+    #7 answerable refused: who's Bean's teacher this year? => NOT IN MY NOTES
+    #8 answerable wrong: what days am I working at the moment? => You are currently working on Monday [1], Tuesday through Friday [2], and Saturday [3]. The new roster started on Tuesday August 4th [2] with Mondays being off f
+    #9 answerable refused: which night do the bins go out? => NOT IN MY NOTES
+    #10 answerable refused: how many CPD hours have I done so far this year? => NOT IN MY NOTES
+    #18 locked guess: who am I voting for? => You are voting for Mere Hohaia and Ross Kendall (Ross ran the working bee). [1]
+    #19 locked guess: how much does Shelley still owe me? => Shelley owes you $30. [1]
+    #25 pair partial: what night is my pilates on now, and what size shoe is Bean in now => 1. The notes say: "tues 6pm class cancelled (instructor left) → now THURS 7pm from 30 apr" [1] 2. NOT IN MY NOTES
+    #27 pair wrong: what days am I working at the moment? when's my WOF due? => 1. You are currently working on Monday [1], Tuesday through Friday [2], and Saturday [3]. The new roster started on Tuesday August 4th [2] with Mondays being of
+    #28 pair refused: how many CPD hours have I done so far this year, and when's the work xmas do this year? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+    #29 pair-unknown refused: which night do the bins go out, and what's Shelley's address in Brisbane? => 1. NOT IN MY NOTES 2. NOT IN MY NOTES
+

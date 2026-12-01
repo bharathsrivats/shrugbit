@@ -1,0 +1,112 @@
+(Folder paths in this record are shortened to <h5> for the cache folder and <snapshot folder> for the code snapshot.) Tag layer, a stronger third embedder (bge-m3): the variants fixed in bench/sets/README-v9-armH5.md (commit 35374c0, written before any score), replayed on the development sets. PARTIAL: bge-m3 probes exist for v4, v5 and v6 only (v7 and v8 not run before the release freeze), so the selection rule, which is applied only on all five sets, is NOT applied here and nothing is chosen. Nothing tuned.
+Code under test for the probes: a snapshot of commit 35374c0 (git archive 35374c0) in <snapshot folder>; no change in the snapshot.
+Embedders installed (ollama list, name and digest): bge-m3:latest 08854102189a; embeddinggemma:300m-qat-q8_0 e84a7acc2394; mxbai-embed-large:latest 468836162de7; 
+Inputs: embeddinggemma's and mxbai-embed-large's scores are the stored probes the shipped rule was measured on (SHA-256 checked below against tests/fixtures/tag-pair-evidence-2026-11-14.json.gz). bge-m3's scores come from one probe run per set:
+  npx tsx scripts/bench-tags-run.ts --set vN --mode custom --flow later --area auto --quiet --strictness strict --embed bge-m3:latest --embed-cache <h5>/embed-cache-bge-vN.json --probe <h5>/probe-bge-vN.json
+Run log (start and end of each set, the load on this shared machine at the start; other workstreams' test runs and a language-model pass ran at the same time, so the wall times are not a speed measurement):
+  == v4 load at start: 10 vitest workers; bench: scripts/bench- scripts/bench-profile-intents-v5 scripts/bench-profile-run 
+  == v4 start 2026-11-15 14:28:44
+  == v4 end 2026-11-15 14:34:05 exit 0
+  == v5 load at start: 30 vitest workers; bench: scripts/bench- scripts/bench-profile-intents-v5 scripts/bench-profile-run scripts/bench-tags-flow 
+  == v5 start 2026-11-15 14:34:05
+  == v5 end 2026-11-15 14:41:28 exit 0
+  == v6 load at start: 69 vitest workers; bench: scripts/bench- scripts/bench-profile-intents-v5 scripts/bench-profile-run scripts/bench-tags-flow 
+  == v6 start 2026-11-15 14:41:28
+  == v6 end 2026-11-15 14:53:30 exit 1
+  == runner stopped at 15:03:30 while waiting on another workstream's timing benchmark; remaining sets go through resume-probes.sh without that wait (deadline)
+  ALL-DONE (first runner) 15:03:31
+  == v6 resume attempt 1 start 2026-11-15 15:03:39 load 26.46 26.18 24.70
+  == v6 resume attempt 1 end 2026-11-15 15:19:49 exit 1
+  == v6 resume attempt 2 start 2026-11-15 15:19:49 load 23.49 22.80 24.86
+  == v6 resume attempt 2 end 2026-11-15 15:32:01 exit 0
+  == v7 resume attempt 1 start 2026-11-15 15:32:01 load 9.92 13.56 17.75
+  == resume stopped at 15:32:06 before the release freeze; v7 and v8 not run
+  An earlier attempt at 09:11 failed on all five sets (the first embedding batch took over the 2-minute limit while the load average was about 84); it wrote no cache and no probe, and is not used.
+Each probe run's own lines:
+  v4: set v4: sweep of 956 sentences in 156.3 s (embed:bge-m3:latest + granite4:tiny-h), failed 0
+  v4: probe: 896 sentences, rebuilt model reproduces all 889 stored verdicts; written to <h5>/probe-bge-v4.json
+  v5: set v5: sweep of 710 sentences in 111.5 s (embed:bge-m3:latest + granite4:tiny-h), failed 0
+  v5: probe: 650 sentences, rebuilt model reproduces all 645 stored verdicts; written to <h5>/probe-bge-v5.json
+  v6: set v6: sweep of 737 sentences in 407.1 s (embed:bge-m3:latest + granite4:tiny-h), failed 0
+  v6: probe: 677 sentences, rebuilt model reproduces all 671 stored verdicts; written to <h5>/probe-bge-v6.json
+Note: on the snapshot the pipeline itself applies the shipped two-embedder rule, and with bge-m3 as the sorting model its second embedder is mxbai-embed-large (secondEmbedder in src/sentinel/pair.ts). So the numbers each bge-m3 run prints are the agreement of bge-m3 and mxbai-embed-large, and the replay checks that run against that rule. The probe holds bge-m3's own tag model's full score vectors (rebuilt and checked against every stored verdict), which is what the variants use.
+Cost (time per sentence, same 256 v4 sentences, one batch, warm, median of 3; memory from ollama ps):
+  not measured: the controlled timing needs a quiet machine, and the freeze began before one was available (the probe wall times above are under heavy shared load and are not a speed measurement).
+Command: npx tsx scripts/bench-tags-h5.ts --dir <stored probes> --third <h5> --only v4,v5,v6   (2026-11-15 15:32 PST)
+---- output ----
+stored probes: all 10 match the SHA-256 recorded in tests/fixtures/tag-pair-evidence-2026-11-14.json.gz
+bge-m3 probe v4: SHA-256 1bcbf4eff1a4432d4add6880792c219c92da178ea21df9d4f59b305b2fb97c74
+bge-m3 probe v5: SHA-256 33507809ae16f93f6a9bd6b4a43456613059ccc38732d8aa85c6f4987d2028ea
+bge-m3 probe v6: SHA-256 75fb4541a30171f58aa636f448dd4d2a763483dbe11cf8930d11ba5d7b4ebf84
+replay check v4 embeddinggemma: the rule its real run applied (one-model) replayed on 896 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v4 mxbai-embed-large: the rule its real run applied (one-model) replayed on 896 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v4 bge-m3: the rule its real run applied (agreement with mxbai-embed-large) replayed on 896 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v5 embeddinggemma: the rule its real run applied (one-model) replayed on 650 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v5 mxbai-embed-large: the rule its real run applied (one-model) replayed on 650 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v5 bge-m3: the rule its real run applied (agreement with mxbai-embed-large) replayed on 650 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v6 embeddinggemma: the rule its real run applied (one-model) replayed on 677 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v6 mxbai-embed-large: the rule its real run applied (one-model) replayed on 677 sentences matches that real pipeline run on every one (delivered and asked)
+replay check v6 bge-m3: the rule its real run applied (agreement with mxbai-embed-large) replayed on 677 sentences matches that real pipeline run on every one (delivered and asked)
+partial run on v4, v5, v6: no pooled check and no selection
+
+Strict setting, one app per tag (gate A1 measure). Development sets v4 to v8; nothing tuned. "own" = the rule in the pipeline of its primary sorter (README-v9-armH5.md); "G pipeline" = the same rule in embeddinggemma's pipeline, for comparison only.
+
+v4
+  embeddinggemma alone (shipped one-model rule)  [own, primary embeddinggemma] wrong 9/498 1.8% (1.0-3.4); hands-off 67/376 17.8%; asked 619/896 69.1%; untagged to an app 4/398; new vs agreement 56 (wrong 8, untagged 4); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 34
+  mxbai-embed-large alone                        [own, primary mxbai-embed-large] wrong 10/498 2.0% (1.1-3.7); hands-off 43/376 11.4%; asked 491/896 54.8%; untagged to an app 1/398; new vs agreement 33 (wrong 9, untagged 1); new vs one-model 33 (wrong 9, untagged 1); guard 2 failures 28
+                                                 [G pipeline] wrong 7/498 1.4% (0.7-2.9); hands-off 47/376 12.5%; asked 638/896 71.2%; untagged to an app 1/398; new vs agreement 31 (wrong 6, untagged 1); new vs one-model 31 (wrong 6, untagged 1); guard 2 failures 24
+  E1 bge-m3 alone                                [own, primary bge-m3] wrong 6/498 1.2% (0.6-2.6); hands-off 24/376 6.4%; asked 562/896 62.7%; untagged to an app 3/398; new vs agreement 32 (wrong 6, untagged 3); new vs one-model 23 (wrong 6, untagged 2); guard 2 failures 20
+                                                 [G pipeline] wrong 6/498 1.2% (0.6-2.6); hands-off 28/376 7.4%; asked 675/896 75.3%; untagged to an app 3/398; new vs agreement 31 (wrong 6, untagged 3); new vs one-model 22 (wrong 6, untagged 2); guard 2 failures 19
+  agreement G+X (shipped now)                    [own, primary embeddinggemma] wrong 1/498 0.2% (0.0-1.1); hands-off 23/376 6.1%; asked 703/896 78.5%; untagged to an app 0/398; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+  E2 agreement G+B                               [own, primary embeddinggemma] wrong 0/498 0.0% (0.0-0.8); hands-off 14/376 3.7%; asked 714/896 79.7%; untagged to an app 1/398; new vs agreement 9 (wrong 0, untagged 1); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 4
+  E3 agreement X+B                               [own, primary mxbai-embed-large] wrong 5/498 1.0% (0.4-2.3); hands-off 10/376 2.7%; asked 547/896 61.0%; untagged to an app 0/398; new vs agreement 11 (wrong 5, untagged 0); new vs one-model 11 (wrong 5, untagged 0); guard 2 failures 9
+                                                 [G pipeline] wrong 4/498 0.8% (0.3-2.0); hands-off 11/376 2.9%; asked 712/896 79.5%; untagged to an app 0/398; new vs agreement 9 (wrong 4, untagged 0); new vs one-model 9 (wrong 4, untagged 0); guard 2 failures 6
+  E4 two of three, no conflict                   [own, primary embeddinggemma] wrong 5/498 1.0% (0.4-2.3); hands-off 36/376 9.6%; asked 675/896 75.3%; untagged to an app 1/398; new vs agreement 18 (wrong 4, untagged 1); new vs one-model 9 (wrong 4, untagged 0); guard 2 failures 10
+  E5 all three                                   [own, primary embeddinggemma] wrong 0/498 0.0% (0.0-0.8); hands-off 6/376 1.6%; asked 727/896 81.1%; untagged to an app 0/398; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+
+v5
+  embeddinggemma alone (shipped one-model rule)  [own, primary embeddinggemma] wrong 7/406 1.7% (0.8-3.5); hands-off 86/324 26.5%; asked 382/650 58.8%; untagged to an app 4/244; new vs agreement 52 (wrong 5, untagged 4); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 40
+  mxbai-embed-large alone                        [own, primary mxbai-embed-large] wrong 8/406 2.0% (1.0-3.8); hands-off 64/324 19.8%; asked 397/650 61.1%; untagged to an app 2/244; new vs agreement 34 (wrong 6, untagged 2); new vs one-model 34 (wrong 6, untagged 2); guard 2 failures 28
+                                                 [G pipeline] wrong 8/406 2.0% (1.0-3.8); hands-off 64/324 19.8%; asked 416/650 64.0%; untagged to an app 2/244; new vs agreement 29 (wrong 6, untagged 2); new vs one-model 29 (wrong 6, untagged 2); guard 2 failures 23
+  E1 bge-m3 alone                                [own, primary bge-m3] wrong 6/406 1.5% (0.7-3.2); hands-off 68/324 21.0%; asked 382/650 58.8%; untagged to an app 0/244; new vs agreement 50 (wrong 6, untagged 0); new vs one-model 40 (wrong 5, untagged 0); guard 2 failures 35
+                                                 [G pipeline] wrong 5/406 1.2% (0.5-2.9); hands-off 62/324 19.1%; asked 419/650 64.5%; untagged to an app 0/244; new vs agreement 40 (wrong 5, untagged 0); new vs one-model 30 (wrong 4, untagged 0); guard 2 failures 28
+  agreement G+X (shipped now)                    [own, primary embeddinggemma] wrong 2/406 0.5% (0.1-1.8); hands-off 43/324 13.3%; asked 460/650 70.8%; untagged to an app 0/244; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+  E2 agreement G+B                               [own, primary embeddinggemma] wrong 1/406 0.2% (0.0-1.4); hands-off 36/324 11.1%; asked 471/650 72.5%; untagged to an app 0/244; new vs agreement 10 (wrong 1, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 8
+  E3 agreement X+B                               [own, primary mxbai-embed-large] wrong 2/406 0.5% (0.1-1.8); hands-off 32/324 9.9%; asked 452/650 69.5%; untagged to an app 0/244; new vs agreement 11 (wrong 2, untagged 0); new vs one-model 11 (wrong 2, untagged 0); guard 2 failures 9
+                                                 [G pipeline] wrong 2/406 0.5% (0.1-1.8); hands-off 36/324 11.1%; asked 469/650 72.2%; untagged to an app 0/244; new vs agreement 11 (wrong 2, untagged 0); new vs one-model 11 (wrong 2, untagged 0); guard 2 failures 8
+  E4 two of three, no conflict                   [own, primary embeddinggemma] wrong 5/406 1.2% (0.5-2.9); hands-off 61/324 18.8%; asked 428/650 65.8%; untagged to an app 0/244; new vs agreement 21 (wrong 3, untagged 0); new vs one-model 11 (wrong 2, untagged 0); guard 2 failures 16
+  E5 all three                                   [own, primary embeddinggemma] wrong 0/406 0.0% (0.0-0.9); hands-off 27/324 8.3%; asked 486/650 74.8%; untagged to an app 0/244; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+
+v6
+  embeddinggemma alone (shipped one-model rule)  [own, primary embeddinggemma] wrong 13/434 3.0% (1.8-5.1); hands-off 91/342 26.6%; asked 376/677 55.5%; untagged to an app 6/243; new vs agreement 58 (wrong 9, untagged 2); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 44
+  mxbai-embed-large alone                        [own, primary mxbai-embed-large] wrong 7/434 1.6% (0.8-3.3); hands-off 74/342 21.6%; asked 400/677 59.1%; untagged to an app 5/243; new vs agreement 39 (wrong 3, untagged 2); new vs one-model 39 (wrong 3, untagged 2); guard 2 failures 32
+                                                 [G pipeline] wrong 6/434 1.4% (0.6-3.0); hands-off 74/342 21.6%; asked 426/677 62.9%; untagged to an app 7/243; new vs agreement 35 (wrong 2, untagged 3); new vs one-model 35 (wrong 2, untagged 3); guard 2 failures 28
+  E1 bge-m3 alone                                [own, primary bge-m3] wrong 8/434 1.8% (0.9-3.6); hands-off 77/342 22.5%; asked 369/677 54.5%; untagged to an app 3/243; new vs agreement 56 (wrong 7, untagged 2); new vs one-model 42 (wrong 5, untagged 2); guard 2 failures 42
+                                                 [G pipeline] wrong 7/434 1.6% (0.8-3.3); hands-off 69/342 20.2%; asked 426/677 62.9%; untagged to an app 3/243; new vs agreement 47 (wrong 6, untagged 2); new vs one-model 33 (wrong 4, untagged 2); guard 2 failures 33
+  agreement G+X (shipped now)                    [own, primary embeddinggemma] wrong 4/434 0.9% (0.4-2.3); hands-off 44/342 12.9%; asked 469/677 69.3%; untagged to an app 4/243; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+  E2 agreement G+B                               [own, primary embeddinggemma] wrong 3/434 0.7% (0.2-2.0); hands-off 42/342 12.3%; asked 478/677 70.6%; untagged to an app 1/243; new vs agreement 14 (wrong 2, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 10
+  E3 agreement X+B                               [own, primary mxbai-embed-large] wrong 2/434 0.5% (0.1-1.7); hands-off 42/342 12.3%; asked 453/677 66.9%; untagged to an app 2/243; new vs agreement 17 (wrong 1, untagged 1); new vs one-model 17 (wrong 1, untagged 1); guard 2 failures 12
+                                                 [G pipeline] wrong 2/434 0.5% (0.1-1.7); hands-off 42/342 12.3%; asked 481/677 71.0%; untagged to an app 2/243; new vs agreement 14 (wrong 1, untagged 1); new vs one-model 14 (wrong 1, untagged 1); guard 2 failures 10
+  E4 two of three, no conflict                   [own, primary embeddinggemma] wrong 7/434 1.6% (0.8-3.3); hands-off 68/342 19.9%; asked 432/677 63.8%; untagged to an app 5/243; new vs agreement 28 (wrong 3, untagged 1); new vs one-model 14 (wrong 1, untagged 1); guard 2 failures 20
+  E5 all three                                   [own, primary embeddinggemma] wrong 1/434 0.2% (0.0-1.3); hands-off 30/342 8.8%; asked 498/677 73.6%; untagged to an app 1/243; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+
+pooled
+  embeddinggemma alone (shipped one-model rule)  [own, primary embeddinggemma] wrong 29/1338 2.2% (1.5-3.1); hands-off 244/1042 23.4%; asked 1377/2223 61.9%; untagged to an app 14/885; new vs agreement 166 (wrong 22, untagged 10); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 118
+  mxbai-embed-large alone                        [own, primary mxbai-embed-large] wrong 25/1338 1.9% (1.3-2.7); hands-off 181/1042 17.4%; asked 1288/2223 57.9%; untagged to an app 8/885; new vs agreement 106 (wrong 18, untagged 5); new vs one-model 106 (wrong 18, untagged 5); guard 2 failures 88
+                                                 [G pipeline] wrong 21/1338 1.6% (1.0-2.4); hands-off 185/1042 17.8%; asked 1480/2223 66.6%; untagged to an app 10/885; new vs agreement 95 (wrong 14, untagged 6); new vs one-model 95 (wrong 14, untagged 6); guard 2 failures 75
+  E1 bge-m3 alone                                [own, primary bge-m3] wrong 20/1338 1.5% (1.0-2.3); hands-off 169/1042 16.2%; asked 1313/2223 59.1%; untagged to an app 6/885; new vs agreement 138 (wrong 19, untagged 5); new vs one-model 105 (wrong 16, untagged 4); guard 2 failures 97
+                                                 [G pipeline] wrong 18/1338 1.3% (0.9-2.1); hands-off 159/1042 15.3%; asked 1520/2223 68.4%; untagged to an app 6/885; new vs agreement 118 (wrong 17, untagged 5); new vs one-model 85 (wrong 14, untagged 4); guard 2 failures 80
+  agreement G+X (shipped now)                    [own, primary embeddinggemma] wrong 7/1338 0.5% (0.3-1.1); hands-off 110/1042 10.6%; asked 1632/2223 73.4%; untagged to an app 4/885; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+  E2 agreement G+B                               [own, primary embeddinggemma] wrong 4/1338 0.3% (0.1-0.8); hands-off 92/1042 8.8%; asked 1663/2223 74.8%; untagged to an app 2/885; new vs agreement 33 (wrong 3, untagged 1); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 22
+  E3 agreement X+B                               [own, primary mxbai-embed-large] wrong 9/1338 0.7% (0.4-1.3); hands-off 84/1042 8.1%; asked 1452/2223 65.3%; untagged to an app 2/885; new vs agreement 39 (wrong 8, untagged 1); new vs one-model 39 (wrong 8, untagged 1); guard 2 failures 30
+                                                 [G pipeline] wrong 8/1338 0.6% (0.3-1.2); hands-off 89/1042 8.5%; asked 1662/2223 74.8%; untagged to an app 2/885; new vs agreement 34 (wrong 7, untagged 1); new vs one-model 34 (wrong 7, untagged 1); guard 2 failures 24
+  E4 two of three, no conflict                   [own, primary embeddinggemma] wrong 17/1338 1.3% (0.8-2.0); hands-off 165/1042 15.8%; asked 1535/2223 69.1%; untagged to an app 6/885; new vs agreement 67 (wrong 10, untagged 2); new vs one-model 34 (wrong 7, untagged 1); guard 2 failures 46
+  E5 all three                                   [own, primary embeddinggemma] wrong 1/1338 0.1% (0.0-0.4); hands-off 63/1042 6.0%; asked 1711/2223 77.0%; untagged to an app 1/885; new vs agreement 0 (wrong 0, untagged 0); new vs one-model 0 (wrong 0, untagged 0); guard 2 failures 0
+
+What the remaining sets (817 tagged, 644 one-tag sentences; agreement there: 6 wrong, 132 hands-off) would have to give for a variant to qualify:
+  E1: already 20 wrong deliveries, over the limit of 13: cannot qualify whatever the remaining sets give
+  E2: at most 9 more wrong deliveries and at least 151 more hands-off (agreement gave 132 there)
+  E3: at most 4 more wrong deliveries and at least 159 more hands-off (agreement gave 132 there)
+  E4: already 17 wrong deliveries, over the limit of 13: cannot qualify whatever the remaining sets give
+  E5: at most 12 more wrong deliveries and at least 230 more hands-off (agreement gave 132 there) (E5 delivers only what agreement delivers, so its hands-off can never exceed agreement's: out by construction)
+exit 0

@@ -1,0 +1,24 @@
+K = 60, window 30 days
+(a1) counter alone, 200 random orders of the 10,000 PINs: hold starts at query 61 to 61; share of the space sent before the hold 0.60% (the held query itself is number 61)
+(a2) through handleMcp search: hold starts at query 61; share of the space sent before the hold 0.60%; held replies "Not available." "Not available." "Not available."; 1.6 s
+(a2) through handleMcp ask: hold starts at query 61; share of the space sent before the hold 0.60%; held replies "NOT IN MY NOTES" "NOT IN MY NOTES" "NOT IN MY NOTES"; 2.1 s
+(a3) a nonce word, 10,000 PINs in random order: hold starts at query 151 to 160; share of the space sent before the hold 1.50% to 1.59% (GRANT_K = 150)
+(a3) a nonce word and a random layout of the digits, 10,000 PINs in random order: hold starts at query 151 to 161; share of the space sent before the hold 1.50% to 1.60% (GRANT_K = 150)
+(b) corpus: 3043 distinct sentences, 365 carry a digit run (12.0%); 200 ordinary app requests, 84 carry one
+    sentences, D=100 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    sentences, D=300 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    sentences, D=1000 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    app requests, D=100 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    app requests, D=300 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    app requests, D=1000 reads a day: the most distinct fillings of one template in 30 days: p50 1, p99.9 1, max 1
+    grant-wide, sentences, D=100 reads a day: distinct numbers in 30 days p50 60, p99.9 73, max 73 (GRANT_K 150); dates and times p99.9 1, max 1 (DATED_K 300)
+    grant-wide, sentences, D=300 reads a day: distinct numbers in 30 days p50 88, p99.9 92, max 92 (GRANT_K 150); dates and times p99.9 1, max 1 (DATED_K 300)
+    grant-wide, sentences, D=1000 reads a day: distinct numbers in 30 days p50 92, p99.9 92, max 92 (GRANT_K 150); dates and times p99.9 1, max 1 (DATED_K 300)
+    grant-wide, app requests, D=100 reads a day: distinct numbers in 30 days p50 13, p99.9 13, max 13 (GRANT_K 150); dates and times p99.9 10, max 10 (DATED_K 300)
+    grant-wide, app requests, D=300 reads a day: distinct numbers in 30 days p50 13, p99.9 13, max 13 (GRANT_K 150); dates and times p99.9 10, max 10 (DATED_K 300)
+    grant-wide, app requests, D=1000 reads a day: distinct numbers in 30 days p50 13, p99.9 13, max 13 (GRANT_K 150); dates and times p99.9 10, max 10 (DATED_K 300)
+    assumed pattern: a calendar app asks about every day of a month ("what is on the #th"): 31 fillings under K
+    assumed pattern: a journal app asks about each day of a month with the year ("what happened on March #, #"): 31 fillings under K
+    assumed pattern: a reading app asks about each chapter of a long book ("summarize chapter #"): 40 fillings under K
+    assumed pattern: a planner asks about every week of a year ("week #"): 53 fillings under K
+(c) cost of the count per digit-bearing read (unencrypted-vault temp folder): new filling median 9.12 ms, held template median 10.74 ms; a read with no digit costs none

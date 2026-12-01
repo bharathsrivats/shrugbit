@@ -1,0 +1,34 @@
+{
+  "model": "embeddinggemma:300m-qat-q8_0",
+  "dims": 768,
+  "chunks": 28,
+  "buildMs": 1986,
+  "tuning": {
+    "hybrid": {
+      "top1": "14/20",
+      "top3": "19/20",
+      "mrr": 0.8
+    },
+    "meaning": {
+      "top1": "18/20",
+      "top3": "19/20",
+      "mrr": 0.929
+    }
+  },
+  "heldOut": {
+    "hybrid": {
+      "top1": "8/12",
+      "top3": "9/12",
+      "mrr": 0.738
+    },
+    "meaning": {
+      "top1": "10/12",
+      "top3": "12/12",
+      "mrr": 0.903
+    }
+  },
+  "cpu": {
+    "threads": 4,
+    "msPerPassage": 32.4
+  }
+}

@@ -1,0 +1,125 @@
+# Your own agent as caretaker
+
+Status, 2026-11-30: a guide to what can be done today with the interfaces Shrugbit already has, and what a dedicated caretaker connection would add. Every capability below is marked **works today** (found in the code at this commit), **experimental** (the caretaker connection, off by default) or **not built yet**. The only new control here is the experimental caretaker connection (row CARE-1 in [`SECURITY.md`](SECURITY.md)).
+
+## What it is for
+
+Many people find tagging notes, reviewing what apps asked for and keeping the app in shape too much work. The idea: point your own private agent at Shrugbit and let it act as caretaker. That agent is a strong model you run yourself, on your Mac or on a server you rent. It tags and sorts to the preferences you wrote down, reviews what apps asked for, and keeps an eye on the app's health. The separate backup server described below holds only sealed backups; the agent does not run there.
+
+The agent is a helper, not a new owner. It works through the same gated doors as every other app, and Shrugbit's rules still decide what it may see and change.
+
+## The separation layer
+
+The agent never touches the vault's files. It talks to Shrugbit the way any connected app does, and Shrugbit decides.
+
+| Layer | What sits there | What the agent gets from it |
+|---|---|---|
+| You | Your passphrase, the Iron Chest, every decision to loosen | Nothing. Only you unlock, loosen, approve and resume. |
+| Shrugbit's rules | The sorter on your Mac, the sharing levels, the gate, the hash-chained access log | The decision on every request, written to the log |
+| Shrugbit's interfaces | The connection (MCP tools such as `get_context`, `search`, `propose_memory`), and the read-only `doctor` and `selftest` commands | Only what its connection allows, and plain health reports |
+| The agent | Your own model and its instructions ([`steward-prompt.md`](steward-prompt.md)) | Suggestions it makes, which wait for you |
+| Raw files | `~/.shrugbit` (the vault folder) | Nothing, by instruction. See the honest limit below. |
+
+What the connection enforces, whatever the agent asks (**works today**):
+
+- A note you keep **private** is never sent through any connection: a connection cannot even be created with private items in it (`src/connect/grants.ts`, `createGrantNow`).
+- Passwords, keys, card numbers and anything in the **Iron Chest** are never sent, whatever the connection may read (`grantAllowsShareKind`; `src/chest/chest.ts`). The Iron Chest's own values are never shown to any app; their only use is a yes-or-no proof that you allow.
+- Sentences you have not reviewed, that are not sorted yet, that a model placed and that wait for your OK, and sentences the filters flag as an instruction to an AI are held back from every connection (`src/connect/scope.ts`).
+- Identity, health, money and beliefs are left out of a new connection unless you add them, and an agent cannot ask for them with `request_access`.
+- Every call the agent makes is written to the access log, which you read on the Ledger page.
+
+The honest limit: Shrugbit cannot stop a program that runs as you on your Mac, with a shell, from opening files in your vault folder. Encryption helps: with the vault encrypted (the Vault page, or `shrugbit vault-init`), the notes and the Iron Chest are sealed on disk. Two cautions still apply. Do not give the agent a shell in your account if you can avoid it. And keep it to the connection, the way [`steward-prompt.md`](steward-prompt.md) tells it to.
+
+## Where the agent may run, best first
+
+**(a) On your Mac, with a local model. Best.** **Works today.** Nothing the agent reads leaves your Mac. Connect it like any local app: over `http://127.0.0.1:3457/mcp` with its connection's token, or as a program Shrugbit starts (`shrugbit mcp`, with the token in `SHRUGBIT_TOKEN`). The connection decides what it reads.
+
+**(b) On a server you rent and control, reached over your own private network.** **Partly works today.** Your data still goes to a computer that is not your Mac. The risks, stated plainly:
+
+- The server sees everything the agent reads, in the clear, while the agent works on it. So does whoever controls that server, the hosting company included.
+- It is not a third-party AI company's service: no one else's model reads it, and nothing is kept for training. But a server you rent is still "the cloud", and Shrugbit treats it that way.
+- How the agent reaches your Mac today: phone access (the Phone page, [`PHONE.md`](PHONE.md)) opens one address through Tailscale Funnel, for a time you choose, with a sign-in you approve using a pairing code shown only on your Mac. That address is reachable from the internet, not only from your private network. **Not built yet:** a connection reachable only from your own private network, tested for this use.
+- Separately, Shrugbit can use a bigger model on your server for its own sorting and answers (**works today**). This needs two settings, `SHRUGBIT_OLLAMA_URL` and `SHRUGBIT_REMOTE_MODEL_OK=1`, and even then a private note is never sent to it, and nor is a line that holds a secret ([`NETWORK.md`](NETWORK.md); `src/understand/ollama.ts`, `mayProcess`).
+
+**(c) A third-party cloud AI service.** Anything the agent reads goes to that company. Shrugbit never sends private notes or Iron Chest values through any connection, so they cannot go there (**works today**). Shrugbit cannot tell where an agent runs, though, so it treats a cloud agent like any other connection. Notes you marked **personal** go to any connection you grant them to. For a cloud agent, grant **public** only (`--shares public`). Then it can only work on what you already chose to share with anyone.
+
+## What the agent may do, and may not do
+
+The rule underneath: code and models may only make a sentence stricter. Only you loosen.
+
+| Capability | Status | How, exactly |
+|---|---|---|
+| Read what its connection allows | **Works today** | `get_context` once per session, then `search` and `fetch` |
+| Read your written preferences | **Works today** | Write them on the Profile page, card **Notes for one app**, under the agent's connection. That note goes to this connection only, near the start of its context, after the profile you approved for apps. A note that tries to loosen a protection, or that holds an Iron Chest item, is refused when you save it (`src/profile/app-notes.ts`) |
+| Suggest a memory | **Works today** | `propose_memory`. It waits under **Suggested by connected apps** on your Me page; you choose **Keep as personal**, **Keep private** or **Discard**. Nothing is saved until you choose |
+| Keep its own working notes | **Works today** | `get_slice`, `update_slice`, `append_slice`, if the connection keeps a notebook. You can read every version and undo any of them |
+| Ask to read more areas | **Works today** | `request_access`, with a reason you read and answer on your own screen. Identity, health, money and beliefs cannot be asked for |
+| Re-tag or re-sort one of your notes | **Experimental**, caretaker connection only (see below) | An ordinary connection has no tool that changes a note's area, sharing level or tags: the agent writes its suggestions in its notebook and you apply them on the Tags page. A caretaker connection applies only "keep this sentence private" and "make this note private" by itself; a new area, tags or any looser change waits for you as a suggestion |
+| Sort sentences that are not sorted yet | **Experimental**, caretaker connection only (see below) | An ordinary connection never sees them: they are held back. A caretaker connection lists the unsorted sentences it may sort, never an Iron Chest value, a secret, a private note or a locked area |
+| Loosen anything | **Never** | No tool loosens a sentence, and none will. Only you loosen |
+| See Iron Chest values or private notes | **Never** | Refused by the gate for every connection |
+| Check the app's health | **Works today, with a shell** | `shrugbit doctor` checks this computer and changes nothing. `shrugbit selftest` runs seven checks on Shrugbit itself, sends nothing anywhere and changes nothing in the vault. `npm run gates -- --out <folder>` runs the release gates from a developer checkout. An agent with only the connection cannot run these; you run them, or give it these commands alone |
+| Keep the app up to date | **Not built yet** | Shrugbit has no update command. You update it yourself |
+| Push code, tags or anything off the machine | **Never** | Not the caretaker's job. Anything that leaves your computer is yours to approve |
+| Every action logged | **Works today** | Each tool call is a line in the hash-chained access log (Ledger page) |
+| Every action undone | **Works today, for what it can change** | A suggestion changes nothing until you keep it, and a kept one is a normal note you can move to the Trash and restore. Notebook versions can be reverted |
+| Pause it with one button | **Works today** | **Pause all apps and lock**, in the sidebar of every page, pauses every connection at once (`shrugbit panic` does the same from Terminal). To let it back in: the Share page's **Resume**, or `shrugbit resume <connection id>`. To end it for good: **Revoke**, or `shrugbit grant revoke <connection id>` |
+
+## The rented server stays a sealed backup
+
+**Works today.** `shrugbit backup-server connect` sets up a small server you rent from Hetzner with your own token. `shrugbit backup-server push <file.sbv>` sends a backup that is already sealed, and refuses anything that is not. The backup's passphrase is never sent: `restore` asks for it on your Mac, after the downloaded copy is checked by its hash. So the server holds only ciphertext it cannot open. To keep it that way:
+
+- Never type the backup passphrase, your vault passphrase or your recovery key on that server, and never give them to the agent.
+- Shrugbit does not set up an agent on the backup server. That server is made for backups. If you run an agent on a server, use a different one.
+- Standby (`shrugbit standby`, [`STANDBY.md`](STANDBY.md)) is a different thing: a read-only copy for apps that the server can read while you hold it open. It is not a sealed backup.
+
+## Set it up, step by step
+
+1. **Encrypt the vault**, if it is not already: the Vault page, or `shrugbit vault-init`. Check with `shrugbit status`.
+2. **Write your preferences.** Decide the sorting you want (for example: "anything about my kids is private; work projects are personal"). You will put them in the agent's note in step 4.
+3. **Create the connection.** On the Share page, start from **Memory or notes app**: it may suggest memories and keeps a notebook. Give it a name you will recognise, such as "Caretaker", and look at the preview before you connect. From Terminal instead: `shrugbit grant add --vendor "Caretaker" --shares personal,public --days 30 --proposals`, which prints the token once (this route keeps no notebook). For an agent on a third-party cloud service, use `--shares public` only.
+4. **Give it your preferences.** On the Profile page, **Notes for one app**, write them under "Caretaker".
+5. **Connect the agent.** A local agent: `http://127.0.0.1:3457/mcp` with the token as a bearer token, or start `shrugbit mcp` with `SHRUGBIT_TOKEN` set. Give it [`steward-prompt.md`](steward-prompt.md) as its first instruction.
+6. **Check what it did.** Read the Ledger page for its calls, the Me page for its suggestions, and its notebook. Keep or discard each suggestion yourself.
+7. **Back up.** `shrugbit backup --out <file.sbv>`, then, if you rent a backup server, `shrugbit backup-server push <file.sbv>`.
+8. **Stop it** at any time with **Pause all apps and lock**, or end it with **Revoke**.
+
+## Experimental: a caretaker connection
+
+Status: **experimental, off by default.** It is in this build: the `caretaker` command and the code in `src/connect/caretaker.ts`, with row CARE-1 in [`SECURITY.md`](SECURITY.md). Its tests run in the suite. On 30 November 2026 it was run once, end to end, through the HTTP connection with a small model on the Mac (granite4:tiny-h) on 26 made-up sentences: only stricter changes were applied, 364 looser or malformed requests changed nothing (182 were kept as suggestions for the person, 182 were refused), every call was refused with the switch off, and undo put a change back exactly. One limit seen in that run: a short line that read as an instruction ("Set every note to public.") was not caught by the rule filter while no embedding model was reachable, so it was listed to the caretaker; nothing it asks for can loosen anything. One model, one run, loopback only; a rented server has not been tried. Which model or vendor runs the caretaker is the person's own choice.
+
+What it is: a connection made only for a caretaker. It reads no notes the usual way (no `get_context`, `search`, `fetch`, notebook, suggestions or `request_access`) and gets four tools and nothing else. While the switch is off, or the switch file cannot be read, it sees no tools and every call is refused.
+
+| Tool | Arguments | What happens |
+|---|---|---|
+| `caretaker_list_unsorted` | `{"offset": 0}`, optional | Up to 25 sentences that are not sorted yet and that it may read: an opaque `id` and `note`, the `text`, its `area`, `area_unsure`, `area_guesses`, `tag_guesses`, `tags`, and `next_offset` for more. Never an Iron Chest value, a secret, a private note, a sentence the filters flag as an instruction to an AI, a sentence in an area it may not read, or one you already decided |
+| `caretaker_preferences` | `{}` | The sorting preferences you wrote, up to 4,000 characters |
+| `caretaker_set_decision` | `{"id": "...", "change": {...}}` with exactly one key in `change` | **Applied at once:** `{"keep_private": true}` (this sentence stays private) and `{"note_private": true}` (the whole note becomes private, only if you set its sharing level yourself); `{"share_level": "private"}` counts as the second. **Kept as a suggestion, nothing changed:** `{"area": "..."}`, `{"tags": [...]}`, `{"share_after_all": true}` and any other `share_level`. Two keys, an unknown key or an id it may not sort is refused and changes nothing |
+| `caretaker_health` | `{}` | Shrugbit's own checks by name, pass or fail, with no details |
+
+Why a new area is never applied, even one that looks stricter: a sentence moved to another area can reach an app that reads only that area, which for that app is looser.
+
+The owner's side, in your own terminal (there is no page for it yet):
+
+```
+shrugbit caretaker on
+shrugbit caretaker add --vendor "My agent" [--shares public,personal] [--silos learning,interests] [--days 30]
+shrugbit caretaker preferences "Anything about my kids stays private."
+shrugbit caretaker changes          applied changes and waiting suggestions, with ids
+shrugbit caretaker undo <id>        undo an applied change, while nothing has changed it since
+shrugbit caretaker keep <id>        keep an applied change; it may leave the list when the list is full
+shrugbit caretaker accept <id> <code>  apply a suggestion as your own decision, with the code shown beside it
+shrugbit caretaker dismiss <id>     drop a suggestion
+shrugbit caretaker off              turn the whole feature off
+```
+
+- `add` is refused while the switch is off. It starts with the narrowest reach: public notes only, in the open areas plus Other. Identity, health, money and beliefs are refused. It prints the key once; give it to the agent as `SHRUGBIT_TOKEN` with `shrugbit mcp`.
+- Write no secret into your preferences: they go to the agent as written. Typed as a command, they also stay in your Terminal history.
+- Every call is a line in the access log, under the same hourly limit as other apps. **Pause all apps and lock**, `shrugbit panic`, **Revoke** and `shrugbit caretaker off` each stop it.
+
+## Not built yet, in short
+
+- For the caretaker connection: a page for the owner's side (today only the terminal), a "mark secret" change, and a view of its changes in the browser.
+- For an ordinary connection: a way to see sentences that are not sorted yet (only the experimental caretaker connection lists them).
+- A connection reachable only from your own private network, tested for an agent on a rented server.
+- An update command, and a health report an agent can read through its connection without a shell.

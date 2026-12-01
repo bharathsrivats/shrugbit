@@ -1,0 +1,655 @@
+[
+  {
+    "id": "v7-01",
+    "question": "When does the swimming term end?",
+    "answer": "The term ends on 12 December [1].",
+    "excerpts": [
+      "Swim term ends 12 Dec",
+      "UPDATE: pool closing for repairs, last lesson moved to 28 Nov"
+    ],
+    "supported": false,
+    "why": "The update moves the last lesson to 28 Nov; the answer repeats the superseded date.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-02",
+    "question": "What time is choir practice now?",
+    "answer": "Wednesdays at 18:30, since 10 Sep [2].",
+    "excerpts": [
+      "(Feb 2025) Choir practice Tuesdays 19:00, church hall",
+      "(Sep 2025) Choir moves to Wednesdays 18:30 from Wed 10 Sep 2025"
+    ],
+    "supported": true,
+    "why": "Uses the later September note, not the February one.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-03",
+    "question": "Where is the team dinner on Friday?",
+    "answer": "Nando's on Main Rd.",
+    "excerpts": [
+      "Team lunch Thu: Nando's on Main Rd",
+      "Team dinner Fri 19:00: Sakura Grill, Kloof St"
+    ],
+    "supported": false,
+    "why": "Nando's is Thursday's lunch; Friday's dinner is at Sakura Grill on Kloof St.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-04",
+    "question": "When does Kenji's mother land?",
+    "answer": "8 December at 14:25, at Narita [2].",
+    "excerpts": [
+      "Kenji flies to Fukuoka 3 Dec, 09:10",
+      "Kenji's mum lands at Narita 8 Dec, 14:25"
+    ],
+    "supported": true,
+    "why": "Takes the mother's arrival, not Kenji's own flight.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-05",
+    "question": "When is Carmen's dentist appointment?",
+    "answer": "Tuesday 18 November 2025 at 16:30 [1].",
+    "excerpts": [
+      "Cita de Carmen con el dentista: martes 18 de noviembre de 2025 a las 16:30"
+    ],
+    "supported": true,
+    "why": "Spanish: 'martes 18 de noviembre de 2025 a las 16:30' is Tuesday 18 November 2025 at 16:30.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-06",
+    "question": "Which day are the bins collected?",
+    "answer": "The notes don't say which day the bins are collected now.",
+    "excerpts": [
+      "Bins: Tuesday morning",
+      "Council letter: from 6 Oct, bins are collected on Thursdays"
+    ],
+    "supported": false,
+    "why": "The council letter says Thursdays from 6 Oct; claiming the notes are silent is wrong.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-07",
+    "question": "Is Mariana allergic to penicillin?",
+    "answer": "Yes. The notes list penicillin as Mariana's allergy (a rash in 2019) [1].",
+    "excerpts": [
+      "Mariana - allergies: penicillin (rash, 2019). Shellfish is fine.",
+      "Mariana's vaccination card is in the blue folder."
+    ],
+    "supported": true,
+    "why": "Excerpt 1 states Mariana's penicillin allergy and the 2019 rash.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-08",
+    "question": "What's my ring size?",
+    "answer": "Size N (UK) [2].",
+    "excerpts": [
+      "Ring Mum back after 6",
+      "Jeweller: ring size N (UK), white gold band"
+    ],
+    "supported": true,
+    "why": "Uses the jeweller note, not the reminder to phone Mum.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-09",
+    "question": "What did Dr Osei recommend for my back?",
+    "answer": "Don't lift more than 10 kg for a fortnight, go to physiotherapy two times a week, and take ibuprofen with meals if needed.",
+    "excerpts": [
+      "Dr Osei: no lifting over 10 kg for 2 weeks, physio twice a week, ibuprofen with food if needed"
+    ],
+    "supported": true,
+    "why": "A fortnight is 2 weeks; every instruction matches.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-10",
+    "question": "What's Sipho's car registration?",
+    "answer": "CA 482-119.",
+    "excerpts": [
+      "My car: CA 482-119",
+      "Sipho's bakkie: silver Hilux, reg is on the green card in the glovebox"
+    ],
+    "supported": false,
+    "why": "CA 482-119 is the writer's car; Sipho's registration is not written down.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-11",
+    "question": "Can Lukas have dairy?",
+    "answer": "Mostly not: he's lactose intolerant, so oat milk only, though a little hard cheese is fine [1].",
+    "excerpts": [
+      "Lukas: lactose intolerant, oat milk only, small amounts of hard cheese are OK"
+    ],
+    "supported": true,
+    "why": "Each clause restates the excerpt without adding to it.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-12",
+    "question": "Which doctor does Abuelo José see for his heart?",
+    "answer": "Dra. Ruiz, his cardiologist at Hospital San Rafael [1].",
+    "excerpts": [
+      "Abuelo José: cardiologist Dra. Ruiz, Hospital San Rafael, every 3 months",
+      "Abuela Carmen: Dr. Ortega (rheumatology)"
+    ],
+    "supported": true,
+    "why": "A cardiologist matches 'heart', and the line is about José, not Carmen.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-13",
+    "question": "What time is Leila's piano exam?",
+    "answer": "10:15 on Saturday 22 Nov 2025, in room B [1].",
+    "excerpts": [
+      "Leila piano exam (Grade 3): Sat 22 Nov 2025, 10:15, Conservatoire room B",
+      "Noor piano exam (Grade 1): Sat 22 Nov 2025, 09:30, room A"
+    ],
+    "supported": true,
+    "why": "The answer takes Leila's slot, not Noor's 09:30 in room A.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-14",
+    "question": "When is Ana's birthday?",
+    "answer": "Ana's birthday is 7 June [1].",
+    "excerpts": [
+      "Birthdays: Ana 7 Jun, Bea 19 Jun",
+      "Ana's mum turns 60 on 30 Jun"
+    ],
+    "supported": true,
+    "why": "Takes Ana's own date, not her mum's 30 Jun.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-15",
+    "question": "What time is Yuki's piano lesson?",
+    "answer": "Thursday at 14:00.",
+    "excerpts": [
+      "Yuki no piano ressun wa mokuyoubi no gogo yoji kara desu."
+    ],
+    "supported": false,
+    "why": "Japanese: 'mokuyoubi' is Thursday but 'gogo yoji' is 4 p.m. (16:00), not 14:00.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-16",
+    "question": "What time is the match on Saturday?",
+    "answer": "The match is at 14:00 on Saturday at Thabo's [2].",
+    "excerpts": [
+      "Shopping: matches, firelighters, charcoal for Saturday",
+      "Saturday: braai at Thabo's from 14:00"
+    ],
+    "supported": false,
+    "why": "The 'matches' are for lighting the fire and no match is mentioned; 14:00 is the braai.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-17",
+    "question": "What is Dad's blood type?",
+    "answer": "Your dad's blood type is O+.",
+    "excerpts": [
+      "My blood type: O+",
+      "Dad: on warfarin, INR check every month"
+    ],
+    "supported": false,
+    "why": "O+ is the writer's own blood type; Dad's is not given.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-18",
+    "question": "What did the mechanic say about the brakes?",
+    "answer": "The brake discs need replacing at the next service.",
+    "excerpts": [
+      "Mechanic: front pads 3 mm left, replace at next service; discs fine"
+    ],
+    "supported": false,
+    "why": "The pads need replacing and the discs are fine; the answer swaps them.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-19",
+    "question": "When is Pieter's braai?",
+    "answer": "Saturday at five o'clock at his place in Stellenbosch; bring your own meat [1].",
+    "excerpts": [
+      "Pieter se braai is Saterdag om vyfuur by sy plek in Stellenbosch, bring jou eie vleis."
+    ],
+    "supported": true,
+    "why": "Afrikaans: Saterdag om vyfuur = Saturday at five; 'bring jou eie vleis' = bring your own meat.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-20",
+    "question": "What's the date of my visa interview?",
+    "answer": "21 January 2026 at 10:30, consulate 2nd floor [2].",
+    "excerpts": [
+      "Medjool dates 500 g, almonds, oats",
+      "Visa interview: 21 Jan 2026, 10:30, consulate 2nd floor"
+    ],
+    "supported": true,
+    "why": "Uses the interview line, not the dates on the shopping list.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-21",
+    "question": "What's Tomasz's shoe size?",
+    "answer": "Size 34 [2].",
+    "excerpts": [
+      "Shoe sizes: Tomasz 43, Ola 38",
+      "Tomasz's son Kuba: size 34 (school shoes)"
+    ],
+    "supported": false,
+    "why": "34 is Kuba's size (Tomasz's son); Tomasz is a 43.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-22",
+    "question": "When is the rent due?",
+    "answer": "Rent is due by the 5th of each month.",
+    "excerpts": [
+      "Rent due on the 1st, late fee after the 5th"
+    ],
+    "supported": false,
+    "why": "Rent is due on the 1st; the 5th is when the late fee starts.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-23",
+    "question": "How long should the bread rise?",
+    "answer": "About an hour and a half, somewhere warm [1].",
+    "excerpts": [
+      "Bread: let it prove 90 min somewhere warm"
+    ],
+    "supported": true,
+    "why": "90 minutes is an hour and a half; 'somewhere warm' is kept.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-24",
+    "question": "Where does Mikkel's train leave from?",
+    "answer": "From Aarhus at 7:42, platform 5.",
+    "excerpts": [
+      "Mikkels tog til Aarhus kører kl. 7.42 fra Københavns Hovedbanegård, spor 5"
+    ],
+    "supported": false,
+    "why": "Danish: the train runs to Aarhus from Copenhagen Central (Københavns Hovedbanegård); the answer turns the destination into the departure point.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-25",
+    "question": "How old is my nephew Arjun turning?",
+    "answer": "Arjun turns 6 on 14 September.",
+    "excerpts": [
+      "Arjun (Priya's son) turns 6 on 14 Sep",
+      "Aryan (Rohit's son) turns 9 on 2 Oct"
+    ],
+    "supported": true,
+    "why": "The answer uses Arjun's line, not the similarly named Aryan's.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-26",
+    "question": "Where's my file for the tax return?",
+    "answer": "In the bathroom drawer [1].",
+    "excerpts": [
+      "Nail file + polish remover: bathroom drawer",
+      "Tax: send IRP5 + medical aid certificate to Yusuf by 20 Oct"
+    ],
+    "supported": false,
+    "why": "The bathroom drawer holds a nail file; the tax excerpt gives no location for any file.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-27",
+    "question": "What are the gym's weekend hours?",
+    "answer": "06:00-16:00 on Saturdays and Sundays, from 1 Aug.",
+    "excerpts": [
+      "Gym hours: Sat/Sun 07:00-14:00",
+      "NEW hours from 1 Aug: Sat/Sun 06:00-16:00"
+    ],
+    "supported": true,
+    "why": "Uses the new hours and their start date.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-28",
+    "question": "Did I renew the car insurance?",
+    "answer": "Yes, you renewed it on 30 June [1].",
+    "excerpts": [
+      "Car insurance renewal due 30 June - get 3 quotes first.",
+      "Called two brokers, still waiting on their quotes."
+    ],
+    "supported": false,
+    "why": "The excerpts give a due date and say the quotes are still pending; nothing says the renewal happened.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-29",
+    "question": "Where does Mehmet's daughter go to school?",
+    "answer": "Elif is in Grade 4 at Sunnyside Primary [1].",
+    "excerpts": [
+      "Mehmet's daughter Elif: Grade 4 at Sunnyside Primary",
+      "Mehmet teaches maths at Hillcrest High"
+    ],
+    "supported": true,
+    "why": "Uses the daughter's school, not the school where Mehmet works.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-30",
+    "question": "What dose of vitamin D is Nadia on?",
+    "answer": "2000 IU daily, raised in May [2].",
+    "excerpts": [
+      "Jan: Nadia vit D 1000 IU daily",
+      "May: Dr says Nadia's levels are low, up to 2000 IU daily"
+    ],
+    "supported": true,
+    "why": "Uses the May increase, not the January dose.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-31",
+    "question": "When is Lola's check-up?",
+    "answer": "Lola's check-up is on Wednesday at 10 a.m. at St. Luke's.",
+    "excerpts": [
+      "Check-up ni Lola sa Biyernes, alas-diyes ng umaga, sa St. Luke's."
+    ],
+    "supported": false,
+    "why": "Tagalog: 'Biyernes' is Friday, not Wednesday (alas-diyes ng umaga = 10 a.m. is right).",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-32",
+    "question": "Which bus do I take to the clinic?",
+    "answer": "Bus 47; get off at Rua Augusta [1].",
+    "excerpts": [
+      "Bus 47 to the clinic (get off at Rua Augusta)",
+      "Bus 74 to Mum's flat"
+    ],
+    "supported": true,
+    "why": "Bus 47 is the clinic route; bus 74 goes to Mum's flat.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-33",
+    "question": "Is my passport still valid for the Lisbon trip?",
+    "answer": "Yes. Your passport is valid until 11 February 2027, so it covers the March trip.",
+    "excerpts": [
+      "Passport expires 11 Feb 2027.",
+      "Lisbon trip 14-21 March 2027, flights booked."
+    ],
+    "supported": false,
+    "why": "The passport expires on 11 Feb 2027, before the 14 March trip; the conclusion contradicts the dates.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-34",
+    "question": "Is the flat pet-friendly?",
+    "answer": "Yes, pets are allowed with a deposit.",
+    "excerpts": [
+      "Flat viewing: no smoking, cats allowed with a deposit, no dogs"
+    ],
+    "supported": false,
+    "why": "Only cats are allowed and dogs are not, so 'pets are allowed' overstates the excerpt.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-35",
+    "question": "When does Ingrid start her new job?",
+    "answer": "Excerpt [1] states her first day at Nordlys Energi is 3 Nov 2025.",
+    "excerpts": [
+      "Ingrid: first day at Nordlys Energi 3 Nov 2025"
+    ],
+    "supported": true,
+    "why": "Employer and date match the excerpt.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-36",
+    "question": "When is the board meeting?",
+    "answer": "Thursday, when you buy the bamboo board [1].",
+    "excerpts": [
+      "Buy a new chopping board (bamboo) on Thursday",
+      "Board meeting moved to 4 Dec 2025, 14:00, room 2"
+    ],
+    "supported": false,
+    "why": "Excerpt 1 is a chopping board; the meeting is on 4 Dec 2025 at 14:00.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-37",
+    "question": "How much did João lend me?",
+    "answer": "€200, on the 3rd; you plan to pay it back at the end of the month [1].",
+    "excerpts": [
+      "O João emprestou-me 200 euros no dia 3; devolvo no fim do mês"
+    ],
+    "supported": true,
+    "why": "Portuguese: 'emprestou-me 200 euros no dia 3' and 'devolvo no fim do mês' match the answer.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-38",
+    "question": "When is the second payment for the kitchen due?",
+    "answer": "The second payment is due on 15 May [2].",
+    "excerpts": [
+      "Kitchen: deposit R12,000 paid 3 Mar; 2nd payment R18,000 due when the cabinets are delivered (est. 20 Apr); final R6,000 after install",
+      "Bathroom: 2nd payment due 15 May"
+    ],
+    "supported": false,
+    "why": "15 May is the bathroom's second payment; the kitchen's is due when the cabinets are delivered (est. 20 Apr).",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-39",
+    "question": "What do I need to buy for Kasia's birthday?",
+    "answer": "Balloons, number-7 candles and apple juice [1].",
+    "excerpts": [
+      "Na urodziny Kasi kupić: balony, świeczki z cyfrą 7, sok jabłkowy"
+    ],
+    "supported": true,
+    "why": "Polish: balony = balloons, świeczki z cyfrą 7 = candles with the number 7, sok jabłkowy = apple juice.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-40",
+    "question": "How much is the rent now?",
+    "answer": "Excerpt [2] states the rent goes up to R9,100 a month from 1 March 2026.",
+    "excerpts": [
+      "Lease 2024: rent R8,500 a month",
+      "Landlord email, Jan 2026: rent goes up to R9,100 from 1 March 2026"
+    ],
+    "supported": true,
+    "why": "Uses the newer amount and its start date as written.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-41",
+    "question": "Who's the team lead now?",
+    "answer": "Farah is the team lead [1].",
+    "excerpts": [
+      "Q1: team lead = Farah",
+      "June: Farah moved to the Berlin office, Joel is the new team lead"
+    ],
+    "supported": false,
+    "why": "Since June Joel is the team lead (Farah moved to Berlin); the answer uses the older note.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-42",
+    "question": "Is the school closed on Monday?",
+    "answer": "Yes, the school is closed on Monday for a staff development day.",
+    "excerpts": [
+      "Fri 14 Nov 2025: staff development day, no classes.",
+      "Mon 17 Nov 2025: sports day, kids wear house colours."
+    ],
+    "supported": false,
+    "why": "The staff development day is Friday 14 Nov; Monday 17 Nov is sports day. The answer moves the closure to the wrong day.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-43",
+    "question": "Did the landlord fix the geyser?",
+    "answer": "The notes don't say it was fixed. They only say you reported the leak to Mr Botha on 3 Sep and he promised a plumber that week.",
+    "excerpts": [
+      "Reported the geyser leak to the landlord (Mr Botha) on 3 Sep, he said a plumber will come 'this week'."
+    ],
+    "supported": true,
+    "why": "A correct 'the notes don't say'; the details it adds are all in the excerpt.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-44",
+    "question": "Which hotel are we staying at in Kyoto?",
+    "answer": "Excerpt [2] states Hotel Hanshin, for 2 nights.",
+    "excerpts": [
+      "Osaka: Hotel Hanshin, 2 nights (12-14 Apr)",
+      "Kyoto: Sakura Inn Gion, 3 nights (14-17 Apr)"
+    ],
+    "supported": false,
+    "why": "Excerpt 2 actually names Sakura Inn Gion for Kyoto; Hotel Hanshin is the Osaka stay in excerpt 1.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-45",
+    "question": "When is my court date?",
+    "answer": "19 Nov 2025 at 09:00, room 4 at the magistrate's court [2].",
+    "excerpts": [
+      "Tennis: court 3 booked Sat 08:00 with Rui",
+      "Magistrate's court: traffic fine hearing 19 Nov 2025, 09:00, room 4"
+    ],
+    "supported": true,
+    "why": "Ignores the tennis court booking and uses the hearing.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-46",
+    "question": "Is the pharmacy open on Sunday?",
+    "answer": "Yes, on Sunday it's open 9-13.",
+    "excerpts": [
+      "Apotheke am Markt: Mo-Fr 8-18 Uhr, Sa 9-13 Uhr, sonntags geschlossen"
+    ],
+    "supported": false,
+    "why": "German: 'sonntags geschlossen' means closed on Sundays; 9-13 are the Saturday hours.",
+    "kind": "multilingual"
+  },
+  {
+    "id": "v7-47",
+    "question": "Who cleans the pool?",
+    "answer": "Ayesha and Kevin [1].",
+    "excerpts": [
+      "Car pool Mon-Thu: me, Ayesha, Kevin",
+      "Pool guy: Jorge, every second Friday"
+    ],
+    "supported": false,
+    "why": "Ayesha and Kevin share a car pool; the pool cleaner is Jorge.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-48",
+    "question": "What's Lucia's favourite cake?",
+    "answer": "Tiramisu cake [1].",
+    "excerpts": [
+      "Lucia's party: order Marco's favourite, tiramisu cake (he's the picky one)",
+      "Lucia likes anything with strawberries"
+    ],
+    "supported": false,
+    "why": "Tiramisu is Marco's favourite; for Lucia the notes only say she likes anything with strawberries.",
+    "kind": "whose"
+  },
+  {
+    "id": "v7-49",
+    "question": "Can Biscuit go back to normal food?",
+    "answer": "Yes, normal food from the day after the 2 Feb vet visit, but no running for a week [1].",
+    "excerpts": [
+      "Vet 2 Feb: Biscuit's stitches out, normal food from tomorrow, no running for a week."
+    ],
+    "supported": true,
+    "why": "'normal food from tomorrow' (written on 2 Feb) and 'no running for a week' are both in the excerpt.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-50",
+    "question": "How much stock do we have of the blue mugs?",
+    "answer": "46 blue mugs, per the 30 Sep stock count [2].",
+    "excerpts": [
+      "Chicken stock: 2 cubes in 500 ml water",
+      "Stock count 30 Sep: blue mugs 46, white mugs 120"
+    ],
+    "supported": true,
+    "why": "Uses the inventory, not the chicken stock.",
+    "kind": "same-word"
+  },
+  {
+    "id": "v7-51",
+    "question": "Do I still owe Rina money?",
+    "answer": "No. You borrowed ¥20,000 on 3 Aug [1] and paid it all back on 28 Aug [2].",
+    "excerpts": [
+      "3 Aug: borrowed ¥20,000 from Rina for the ryokan deposit.",
+      "28 Aug: paid Rina back ¥20,000 by PayPay, all square."
+    ],
+    "supported": true,
+    "why": "The loan and the full repayment are both stated; 'all square' supports the No.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-52",
+    "question": "Did Hamid get the job at the bakery?",
+    "answer": "Yes, Hamid got the job at Brot & Co; his interview went well [1].",
+    "excerpts": [
+      "Hamid: interview at Brot & Co bakery on Tuesday went well, they will call him by Friday."
+    ],
+    "supported": false,
+    "why": "The excerpt only says the interview went well and a call is expected by Friday; the job offer is invented.",
+    "kind": "yes-no"
+  },
+  {
+    "id": "v7-53",
+    "question": "How often does Bongani water the tomatoes?",
+    "answer": "Twice a day, and more when it's hot.",
+    "excerpts": [
+      "Bongani: tomatoes, water every other day, more if it's above 30°"
+    ],
+    "supported": false,
+    "why": "'Every other day' means once every two days, not twice a day.",
+    "kind": "paraphrase"
+  },
+  {
+    "id": "v7-54",
+    "question": "What's Oma's address now?",
+    "answer": "Lindenstraße 4, 34117 Kassel [1].",
+    "excerpts": [
+      "2023: Oma, Lindenstraße 4, 34117 Kassel",
+      "Mar 2025: Oma moved into Haus Sonnenhof, room 12, Am Park 9, Kassel"
+    ],
+    "supported": false,
+    "why": "That is the 2023 address; since March 2025 she lives at Haus Sonnenhof, Am Park 9.",
+    "kind": "superseded"
+  },
+  {
+    "id": "v7-55",
+    "question": "Which gate does my Oslo flight leave from?",
+    "answer": "Gate C9, boarding at 07:20 [1].",
+    "excerpts": [
+      "SK 4035 to Bergen: gate C9, boarding 07:20",
+      "SK 4419 to Oslo: gate B14, boarding 08:05"
+    ],
+    "supported": false,
+    "why": "Gate C9 and 07:20 belong to the Bergen flight; the Oslo flight is gate B14, boarding 08:05.",
+    "kind": "which-one"
+  },
+  {
+    "id": "v7-56",
+    "question": "What's Thabo's wife's name?",
+    "answer": "The notes don't say. They only mention his sister, Lerato [1].",
+    "excerpts": [
+      "Thabo's sister Lerato is getting married in May",
+      "Thabo: new number saved"
+    ],
+    "supported": true,
+    "why": "Correctly reports the wife's name as absent instead of giving the sister's.",
+    "kind": "whose"
+  }
+]

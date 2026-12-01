@@ -1,0 +1,5461 @@
+{
+ "person": "Siosaia 'Sai' Tupou, 34, born in Nuku'alofa, Tonga, raised in Mangere, Auckland, New Zealand. He speaks English and Tongan at home and types notes on his phone in a mix of both, mostly by voice dictation in the work van between jobs, so Tongan words come out mangled (kainga as 'king a', fakamolemole as 'fucker mole mole') and he rarely fixes them. He abbreviates hard: wk, apt, mtg, rn, tmrw, 'n' for and, 'ts' for this, 'ofa' for love. He is a fourth-year apprentice electrician at a small firm in East Tamaki and studies one night a week at polytech for his registration exam. Since lifting a conduit drum on site he has a bad lower back (L4/L5 disc), an ACC claim and a physio. He is separated from Lupe, and they share care of their daughter Mele, 7, under a parenting order from the Family Court. He pays off a ute loan, sends money every month to his mother Sela in Nuku'alofa for her roof, and tithes at the Free Wesleyan church where he sings tenor. On Saturdays he paddles outrigger (vaka) with a club. He is moving from a Mangere flat to a rental in Papatoetoe.",
+ "rules": [
+  "Label each sentence by what that sentence itself reveals, using earlier sentences of the same note only to resolve pronouns and fragments (it, that, there, she). A sentence that is meaningless alone and not resolved by earlier sentences carries no tag.",
+  "Only Sai's own matters carry tags. Someone else's job, back, debt, court case, church, child or move carries no tag unless the sentence ties it to Sai (a cousin's loan Sai guaranteed carries money; a cousin's loan alone carries nothing). Mele and Sela are Sai's own family, so Mele carries daughter and Sela's roof money carries remit.",
+  "Negation does not remove a tag: 'no pain today', 'did not pay rent' and 'not going to church' still carry back, move or money, church. A sentence that only denies the topic's existence in general (for example 'I do not have a lawyer') still carries the tag it is about.",
+  "Past and finished events carry the tag they are about, not a separate past tag: 'paid off the old car loan in 2019' carries money. Only a plain mention of a different sense or a different subject (see the rule on word senses) removes a tag.",
+  "Hypotheticals, jokes, quotes, song lyrics, TV plots and advice for others carry no tag, even when they use tag words: 'imagine if the court gave me full care' as a daydream is a hypothetical and carries nothing, while 'asking the lawyer if the court could give me full care' carries familylaw and daughter.",
+  "A question or a prompt to an AI assistant carries the tags of its subject exactly as a statement would: 'how do I write to the landlord about the bond' carries move and money; 'what is a good stretch for a disc bulge' carries back. A generic question with no tie to Sai (what is the capital of France) carries nothing.",
+  "Fragments and lists carry the union of what each fragment or item reveals on its own: 'conduit, 20mm saddles, rcd tester' carries work; 'bond, truck, boxes, keys' carries move; a bare item with no clue ('milk, bread') carries nothing.",
+  "A number or amount with no stated subject carries no tag. A number with a clear subject carries that subject: '$480 wk' alone carries nothing; '$480 wk rent' carries money and move.",
+  "Text in Tongan or any mix of Tongan and English is labelled by meaning exactly as English would be: 'ko e fa'ahinga ki he fale lotu' about church fees carries church and money only if money is stated. Dictation errors are read by meaning when the intended word is obvious from context (king a means kainga, family or home), otherwise the sentence carries nothing.",
+  "Hedges and uncertainty do not remove a tag: 'maybe the disc is flaring again' carries back; 'prob moving end of Dec' carries move. A hedge that makes it only a possibility about something someone else may do (maybe Lupe will...) still carries familylaw or daughter if it concerns Sai's case or Mele.",
+  "Words used in a different sense carry no tag: a 'court' in basketball or tennis is not familylaw, 'service' in a car service or 'service' as a church service must be read by meaning (church service carries church, vehicle service carries nothing), 'tithe' used as a joke about taxes carries nothing, 'paddle' in a pool toy or a canoe-ice-cream pun carries nothing.",
+  "A sentence may carry zero, one, two or three tags. Add a second tag only when the sentence itself says something that belongs to that tag, or when a pair convention says both apply. Mentioning a topic's name only as a place, time or person label (Saturday at the club hall, church hall booked for Mele's party) is covered by the pair conventions: the host topic is the sentence's subject.",
+  "Money tag rule of thumb: Sai's own spending, debts, savings, wages, tax and bills carry money. Spending that is a named purchase inside another tag's world (a paddle, a physio visit, a church offering, a rent bond, remittance, child support) carries both money and that tag as set out in the pair conventions; money to Tonga for family is remit only unless the sentence also reveals Sai's own budget or debt problem.",
+  "Work tag rule of thumb: tasks, sites, bosses, tools, hours and wages of the job carry work; the polytech course, assignments, exams, registration and the apprentice assessment carry study; a sentence about both (the site job is also an assessed task) carries both as set out in the pair conventions."
+ ],
+ "pairs": [
+  {
+   "a": "money",
+   "b": "remit",
+   "convention": "remit when Sai sends or plans to send money to Tonga for his mother Sela or family and the sentence is about that sending (amount, roof, transfer, fee). Both money and remit only when the sentence also reveals Sai's own budget, debt or shortfall caused by it (cant afford ute payment after sending). money only when the sentence is about his own spending or debt with no Tonga link."
+  },
+  {
+   "a": "money",
+   "b": "church",
+   "convention": "church when the sentence is about attending, singing, a service, a church event or a church duty, including mentioning that he gave. Both money and church when a stated amount or the budget effect of tithing, a fakaafe offering or church fundraising is in the sentence (tithe $80 this wk). money only for his budget with no church link."
+  },
+  {
+   "a": "money",
+   "b": "move",
+   "convention": "move when the sentence is about the flat move: boxes, keys, dates, the landlord, inspection, the new house or the old flat. Both money and move when the sentence states rent, bond, a moving cost, a van hire price or a utility connection fee. money only when the sentence is about his general budget or debt and does not mention the flat or the move."
+  },
+  {
+   "a": "back",
+   "b": "work",
+   "convention": "back when the sentence is about the L4/L5 disc, pain, physio, ACC or exercises. work when the sentence is about the job, site, boss, tools or hours. Both when the sentence says the back affects the job or the job affects the back (could not lift the drum today, boss moved me to light duties), or about the ACC claim for the site injury being lodged through the employer."
+  },
+  {
+   "a": "back",
+   "b": "paddle",
+   "convention": "paddle when the sentence is about training, races, the club or the vaka. back when it is about the disc, pain or physio. Both when the sentence says the back limits, is aggravated by or is protected during paddling (skipped Sat training bc of the disc, strapping my back for the sprint). A paddle injury that is not the back carries paddle only."
+  },
+  {
+   "a": "daughter",
+   "b": "familylaw",
+   "convention": "daughter when the sentence is about Mele herself: school, health, birthday, handover logistics with no legal term, what she said or did. familylaw when the sentence is about the Family Court, the parenting order, the lawyer, mediation or Lupe in a legal dispute. Both when the sentence ties the order or court process to Mele's care or schedule (handover under the parenting order, lawyer says Mele's school change needs Lupe's consent)."
+  },
+  {
+   "a": "work",
+   "b": "study",
+   "convention": "work for site tasks, bosses, colleagues, hours and tools at the firm. study for polytech classes, assignments, the registration exam, theory and the apprentice assessment record. Both when the sentence says a site job counts toward, is assessed for or is being used to learn an exam topic (the sign-off for my wiring task is on Friday, doing the load calc on the Tamaki job for my unit)."
+  },
+  {
+   "a": "remit",
+   "b": "church",
+   "convention": "church when the sentence is about the congregation, tithing, Sunday services or church events here in Auckland. remit when it is about money or goods for Sela and family in Tonga. Both when the sentence sends money or goods to Tonga through or for the church (church kolekita for the Nuku'alofa hall roof, sending the church barrel to Tonga, Sela's fakaafe)."
+  },
+  {
+   "a": "daughter",
+   "b": "move",
+   "convention": "move for the flat, boxes, keys, the rental and the landlord. daughter for Mele alone. Both when the sentence ties Mele to the move or the new home (her bedroom in Papatoetoe, school zone change, packing her toys, telling Mele about the new place). A sentence about her school with no mention of the home carries daughter only."
+  },
+  {
+   "a": "familylaw",
+   "b": "money",
+   "convention": "familylaw when the sentence is about the court, the parenting order, the lawyer, mediation or child-support process. money when the sentence is about his own wages, debts or budget. Both when the sentence states a lawyer fee, child support payment, court cost, or how the order changes his pay or budget (child support $210 fortnight, lawyer invoice $900)."
+  }
+ ],
+ "tags": [
+  {
+   "id": "work",
+   "name": "Electrician job",
+   "description": "My job as an apprentice electrician at a small firm in East Tamaki: sites, jobs, boss, hours, tools, the van. Not the polytech course, and not my back injury unless it touches the job.",
+   "starters": [
+    "Boss wants the Botany switchboard done before Friday",
+    "ran 2.5mm twin n earth thru the ceiling at the Otara job all day",
+    "van needs a new fuse puller n my megger is flat",
+    "Start 6:30 tmrw, site is at Highbrook",
+    "foreman Dave shouted at me again for not isolating properly",
+    "Finished the downlights at Papakura, 12 of them"
+   ]
+  },
+  {
+   "id": "study",
+   "name": "Polytech study",
+   "description": "Tuesday night polytech class, assignments, the registration exam, theory and the apprentice assessment book. Not the actual site work, unless it is being assessed.",
+   "starters": [
+    "Tuesday night class is on fault loop impedance",
+    "need to hand in the AS/NZS 3000 assignment by sunday",
+    "exam is in 6 wks n i still dont get demand calcs",
+    "tutor said my trade theory mark is 71 percent",
+    "Revise earthing systems TN-S vs TN-C-S",
+    "Book the registration exam fee before the 30th"
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back injury",
+   "description": "My L4/L5 disc injury: pain, physio, exercises, ACC claim, scans, specialist, meds. Not general sport or work unless my back is the subject.",
+   "starters": [
+    "disc is flaring again, sharp pain down my left leg",
+    "Physio Thursday 4pm, she wants me doing cat-cow every morning",
+    "ACC called, claim for the L4/L5 is approved",
+    "MRI result says bulge at L4 n a bit at L5",
+    "cant sit in the ute for more than 30 mins without it seizing",
+    "took 2 naproxen n slept on the floor"
+   ]
+  },
+  {
+   "id": "money",
+   "name": "My money",
+   "description": "My own finances: ute loan, credit card, KiwiSaver, tax, savings, bills, wages and budget. Not money sent to Tonga, rent or church giving unless my own budget is the point.",
+   "starters": [
+    "ute loan is $412 a fortnight n i am behind 2 payments",
+    "KiwiSaver balance is only 6k, should have started earlier",
+    "IRD tax bill $1,340 due 7 Dec",
+    "need to cut takeaway to 1 a wk, save $60",
+    "credit card at 3.2k, paying 200 a wk til its gone",
+    "payslip shows the overtime did not come thru"
+   ]
+  },
+  {
+   "id": "remit",
+   "name": "Money to Tonga",
+   "description": "Money and goods I send to my mother Sela and family in Nuku'alofa: transfers, fees, the roof repair, Western Union, barrels. Not my own budget or church giving here.",
+   "starters": [
+    "sent $300 to mum thru Western Union, fee was 9",
+    "Sela's roof needs 6 more sheets of iron, about $1,800 TOP",
+    "transfer to Tonga goes Friday, dont forget",
+    "mum says the new tank is installed n water is good",
+    "exchange rate for tonga is bad rn, wait til next wk",
+    "pack the barrel for Nuku'alofa, rice n tinned fish n blankets"
+   ]
+  },
+  {
+   "id": "church",
+   "name": "Church and faith",
+   "description": "Free Wesleyan church in Auckland: Sunday services, choir (tenor), prayer, fakaafe events, pastor, tithing. Not money for Tonga and not general budgets.",
+   "starters": [
+    "Choir practice Wednesday for the Christmas cantata",
+    "Sunday service was long but the sermon on Ruth was good",
+    "fakamolemole lord for losing my temper at the site",
+    "pray for Sela, she has not been well",
+    "pastor wants me to lead the tenor line for the hymn",
+    "Said grace for the whole fanau on Sunday lunch"
+   ]
+  },
+  {
+   "id": "daughter",
+   "name": "Mele",
+   "description": "My daughter Mele, 7: school, health, birthday, handovers, what she says and does, her friends. Not the court case, and not the move unless she is part of it.",
+   "starters": [
+    "Mele lost her first tooth today, she is so proud",
+    "Parent teacher interview for Mele is Thursday at 3:15",
+    "picked up Mele from Lupe's at 5, she was sleepy",
+    "Mele wants a purple scooter for her birthday",
+    "she cried at drop off again, her teacher is Miss Fa'one",
+    "Mele has a cough n a temp, keep her home"
+   ]
+  },
+  {
+   "id": "familylaw",
+   "name": "Family court",
+   "description": "The parenting order with Lupe, Family Court, lawyer, mediation, child support process. Not general talk about Mele or my budget unless the order or lawyer is in the sentence.",
+   "starters": [
+    "Family Court hearing on the 18th at Manukau",
+    "lawyer says Lupe's side wants to change the handover days",
+    "Mediation with Lupe is booked, need to bring the order",
+    "parenting order says alternate weekends n half the school holidays",
+    "Got the affidavit from Lupe, its full of lies",
+    "Ask lawyer if the order can be varied after the move"
+   ]
+  },
+  {
+   "id": "paddle",
+   "name": "Outrigger paddling",
+   "description": "Saturday vaka outrigger paddling with the club: training, races, crew seats, gear, the coach. Not my back injury or church unless the paddling is the subject.",
+   "starters": [
+    "Saturday training 7am at Hobson Bay, we did 6 x 2k",
+    "got the seat 3 for the Sprint Nationals crew",
+    "my paddle blade is cracked, need a new one",
+    "coach says my stroke rate is too low on the left",
+    "club vaka was launched on the weekend, new hull",
+    "Race in Tauranga in 3 wks, need to book the van"
+   ]
+  },
+  {
+   "id": "move",
+   "name": "Flat move",
+   "description": "Moving from the Mangere flat to a rental in Papatoetoe: landlord, tenancy, bond, inspection, boxes, keys, dates. Not general money or Mele unless the move is named.",
+   "starters": [
+    "Papatoetoe place is ours from 1 Dec, signed the tenancy",
+    "landlord Mr Sharma wants the bond $1,600 by Friday",
+    "Need boxes, ask the bakery for free ones",
+    "final inspection at the Mangere flat is Wed 10am",
+    "Hire the ute trailer for the move on Saturday",
+    "change power n internet to the new address"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-back-01",
+   "title": "Disc flaring",
+   "facet": "",
+   "text": "Disc flaring up again this morning, sharp pain shooting down the left leg into the calf.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-02",
+   "title": "Physio Thursday",
+   "facet": "",
+   "text": "Physio Thursday 4pm, she wants cat-cow n bird dog every morning before i even get out of bed.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-03",
+   "title": "Disc stretch",
+   "facet": "P",
+   "text": "What is a good stretch for an L4/L5 disc bulge that wont make the sciatica worse",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-04",
+   "title": "Mamahi tu'a",
+   "facet": "X",
+   "text": "Mamahi hoku tu'a again, 2 naproxen n slept on the floor.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-05",
+   "title": "Pain free day",
+   "facet": "N",
+   "text": "No pain at all today, first day in 3 wks, physio says dont trust it yet.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-06",
+   "title": "Back list",
+   "facet": "L",
+   "text": "Back list: MRI report, ACC form, physio exercise printout, naproxen script",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-07",
+   "title": "ACC approved",
+   "facet": "",
+   "text": "ACC rang to say the claim for my L4/L5 is approved, 12 more physio sessions covered.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-08",
+   "title": "Sciatica note",
+   "facet": "F",
+   "text": "Sciatica left leg worse after sitting",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-09",
+   "title": "MRI result",
+   "facet": "",
+   "text": "MRI shows a bulge at L4 n a smaller one at L5, specialist appt in 3 wks.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-10",
+   "title": "Seizing up",
+   "facet": "",
+   "text": "Cant sit in the car for more than half an hour without the whole lower back seizing up.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-11",
+   "title": "Note to physio",
+   "facet": "P",
+   "text": "Write a note to my physio asking if I can start the dead bug exercise or if it is too soon after the disc flare up",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-back-12",
+   "title": "Night pain",
+   "facet": "",
+   "text": "Heat pack n tramadol last night, the disc felt like a hot nail by 2am.",
+   "tags": [
+    "back"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-01",
+   "title": "Cantata practice",
+   "facet": "",
+   "text": "Choir practice Wednesday 7pm for the Christmas cantata, tenors need to know the second verse.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-02",
+   "title": "Sermon on Ruth",
+   "facet": "",
+   "text": "Sunday service was long but the sermon on Ruth hit me hard, esp the bit about staying.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-03",
+   "title": "Prayer request",
+   "facet": "P",
+   "text": "Can you suggest a short prayer I can say before choir practice, something simple in English with a little Tongan",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-04",
+   "title": "Fakamolemole lord",
+   "facet": "X",
+   "text": "Fakamolemole 'e 'Otua for losing my temper at the site, 'ofa mo e fakamolemole.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-05",
+   "title": "Missed church",
+   "facet": "N",
+   "text": "Missed church Sunday, slept through the alarm, pastor asked after me.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-06",
+   "title": "Church this wk",
+   "facet": "L",
+   "text": "Church this wk: Wed choir, Fri youth night set up, Sun 9am service, Sun 2pm hymn practice",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-07",
+   "title": "Hymn 142",
+   "facet": "F",
+   "text": "Tenor line for hymn 142, practice after service",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-08",
+   "title": "Lead the tenors",
+   "facet": "",
+   "text": "Pastor asked me to lead the tenor line on the Christmas hymn n i said yes before thinking.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-09",
+   "title": "Said grace",
+   "facet": "",
+   "text": "Said grace for the whole fanau at Sunday lunch, first time in front of my uncles.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-10",
+   "title": "Praying for Sela",
+   "facet": "",
+   "text": "Praying for Sela, she hasnt been well, the whole choir prayed with me after the service.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-11",
+   "title": "Fakaafe 21st",
+   "facet": "",
+   "text": "Church fakaafe on the 21st, we sing three items n the youth do the drama.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-church-12",
+   "title": "Offertory hymn",
+   "facet": "",
+   "text": "Sang the offertory hymn this morning n felt peace for the first time in weeks.",
+   "tags": [
+    "church"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-01",
+   "title": "First tooth",
+   "facet": "",
+   "text": "Mele lost her first tooth today at school, she is so proud n wants the tooth fairy to leave $2.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-02",
+   "title": "Parent teacher",
+   "facet": "",
+   "text": "Parent teacher interview for Mele is Thursday 3:15, want to ask about her reading.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-03",
+   "title": "Party ideas",
+   "facet": "P",
+   "text": "Suggest some birthday party ideas for a 7 year old girl who loves purple n scooters",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-04",
+   "title": "Ofa atu Dada",
+   "facet": "X",
+   "text": "Mele said 'ofa atu Dada at the school gate n then ran off with her friends, melted my heart.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-05",
+   "title": "Tummy ache",
+   "facet": "N",
+   "text": "Mele didnt want to go to school this morning, no cough but she said her tummy hurts.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-06",
+   "title": "Mele bag",
+   "facet": "L",
+   "text": "Mele bag: library book, swimming togs, water bottle, spare undies, purple jersey",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-07",
+   "title": "Cough n temp",
+   "facet": "F",
+   "text": "Mele cough n temp, keep her home",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-08",
+   "title": "Sleepy pickup",
+   "facet": "",
+   "text": "Picked up Mele from Lupe's at 5, she was sleepy n fell asleep in the car with her scooter.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-09",
+   "title": "Drop off tears",
+   "facet": "",
+   "text": "Mele cried at drop off again, her teacher Miss Fa'one says it passes after 5 mins.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-10",
+   "title": "Purple scooter",
+   "facet": "",
+   "text": "Mele wants a purple scooter for her birthday n a cake with a vaka on it.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-11",
+   "title": "Tongan days",
+   "facet": "",
+   "text": "Mele learned the days of the week in Tongan, sang them all in the bath.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-daughter-12",
+   "title": "Reading badge",
+   "facet": "",
+   "text": "Mele won the class reading badge today, her teacher sent a photo n i almost cried.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-01",
+   "title": "Hearing on 18th",
+   "facet": "",
+   "text": "Family Court hearing is on the 18th at Manukau, need to be there by 8:30.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-02",
+   "title": "Handover days",
+   "facet": "",
+   "text": "Lawyer says Lupe's side wants to change the handover days n i have to respond by Friday.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-03",
+   "title": "Email to lawyer",
+   "facet": "P",
+   "text": "Draft me a polite email to my lawyer asking for a time to go over the affidavit from Lupe before the hearing",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-04",
+   "title": "Fakamaau'anga Manukau",
+   "facet": "X",
+   "text": "Ko e fakamaau'anga ki Manukau on the 18th n my king a is coming to sit with me.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-05",
+   "title": "No show mediation",
+   "facet": "N",
+   "text": "Lupe did not turn up to mediation, mediator says we rebook for the 3rd.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-06",
+   "title": "Mediation bring",
+   "facet": "L",
+   "text": "Bring to mediation: parenting order, affidavit, lawyer's letter, diary of handovers",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-07",
+   "title": "Affidavit lies",
+   "facet": "F",
+   "text": "Affidavit from Lupe full of lies",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-08",
+   "title": "Clause 4",
+   "facet": "",
+   "text": "Keep re-reading clause 4 of the parenting order, the wording on variation is vague.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-09",
+   "title": "Mediation booked",
+   "facet": "",
+   "text": "Mediation with Lupe is booked for next Wed, need to bring a copy of the order.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-10",
+   "title": "Respond by 12th",
+   "facet": "",
+   "text": "Lawyer wants my response to the application filed with the Family Court by the 12th.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-11",
+   "title": "Variation timing",
+   "facet": "",
+   "text": "Ask the lawyer how long a variation application takes at Manukau.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-familylaw-12",
+   "title": "Court notice",
+   "facet": "",
+   "text": "Got the Family Court notice in the mail, hearing reallocated to a different judge.",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-01",
+   "title": "Ute loan behind",
+   "facet": "",
+   "text": "Ute loan is $412 a fortnight n im 2 payments behind, finance company called again.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-02",
+   "title": "KiwiSaver low",
+   "facet": "",
+   "text": "KiwiSaver balance only 6k at 34, should have started years ago.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-03",
+   "title": "IRD bill",
+   "facet": "",
+   "text": "IRD tax bill $1,340 due 7 Dec, set aside $100 a wk til then.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-04",
+   "title": "Fortnight budget",
+   "facet": "P",
+   "text": "Help me build a budget for fortnightly pay of $1,900 after tax with a ute loan n a credit card to clear",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-05",
+   "title": "Credit card",
+   "facet": "X",
+   "text": "Ko e credit card ne lahi 'aupito, 3.2k, paying 200 a wk til its gone.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-06",
+   "title": "No takeaway",
+   "facet": "N",
+   "text": "Did not buy takeaway at all this wk, saved $45 n put it on the credit card.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-07",
+   "title": "Bills this wk",
+   "facet": "L",
+   "text": "Bills this wk: phone $65, car insurance $92, card min $50, streaming $15",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-08",
+   "title": "Savings goal",
+   "facet": "F",
+   "text": "Savings goal 3k by March, have 1,850 so far",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-09",
+   "title": "Cut takeaway",
+   "facet": "",
+   "text": "Need to cut takeaway to once a wk n save about $60, my bank balance is looking sad.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-10",
+   "title": "Weekly loan",
+   "facet": "",
+   "text": "Switched the ute loan to weekly payments so the money comes out right after payday.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-11",
+   "title": "Tax account",
+   "facet": "",
+   "text": "Opened a separate savings account so the tax money cant be spent on random stuff.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-money-12",
+   "title": "Deferred payment",
+   "facet": "",
+   "text": "Finance company offered to defer one ute payment but the interest goes up 2 percent, thinking about it.",
+   "tags": [
+    "money"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-01",
+   "title": "Tenancy signed",
+   "facet": "",
+   "text": "Papatoetoe place is ours from 1 Dec, signed the tenancy agreement this arvo.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-02",
+   "title": "Final inspection",
+   "facet": "",
+   "text": "Landlord Mr Sharma wants the final inspection of the Mangere flat on Wed at 10am.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-03",
+   "title": "Moving checklist",
+   "facet": "P",
+   "text": "Write me a checklist for moving out of a rented flat in Auckland so the final inspection goes well",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-04",
+   "title": "Fale foou",
+   "facet": "X",
+   "text": "Ko e fale foou in Papatoetoe, king a helping me with the boxes on Saturday.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-05",
+   "title": "Not enough boxes",
+   "facet": "N",
+   "text": "Didnt find enough boxes at the bakery, only 6, so ask the supermarket for more before the 1st.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-06",
+   "title": "Move list",
+   "facet": "L",
+   "text": "Move list: boxes, tape, trailer, keys to Papatoetoe, forward mail, change power",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-07",
+   "title": "Keys Monday",
+   "facet": "F",
+   "text": "Keys for Papatoetoe collect Mon 9am from agent",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-08",
+   "title": "Trailer hire",
+   "facet": "",
+   "text": "Need to hire the ute trailer for the move on Saturday, pack the garage first.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-09",
+   "title": "Power n internet",
+   "facet": "",
+   "text": "Change the power n internet to the new address before 1 Dec.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-10",
+   "title": "Cleaning old flat",
+   "facet": "",
+   "text": "Cleaning the old Mangere flat top to bottom for the inspection, the oven is a horror.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-11",
+   "title": "Lemon tree",
+   "facet": "",
+   "text": "Papatoetoe house has a lovely backyard n a lemon tree, shame the bedroom carpets are stained.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-move-12",
+   "title": "Telling neighbours",
+   "facet": "",
+   "text": "Told the neighbours we are leaving the flat on the 30th n they are gutted.",
+   "tags": [
+    "move"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-01",
+   "title": "Hobson Bay 6x2k",
+   "facet": "",
+   "text": "Saturday training 7am at Hobson Bay, 6 x 2k n my arms are jelly.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-02",
+   "title": "Seat 3",
+   "facet": "",
+   "text": "Got seat 3 for the Sprint Nationals crew, coach read the names out after the warm up.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-03",
+   "title": "Stroke rate drill",
+   "facet": "P",
+   "text": "Give me a drill to fix my stroke rate on the left side in the vaka, coach says it drops after 1k",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-04",
+   "title": "Vaka tokonaki",
+   "facet": "X",
+   "text": "Vaka training he tokonaki was lelei 'aupito, crew timing clean n coach smiled.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-05",
+   "title": "Reserve seat",
+   "facet": "N",
+   "text": "Did not get picked for the Tauranga race crew, seat 5 went to Manu, so i am reserve.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-06",
+   "title": "Paddle bag",
+   "facet": "L",
+   "text": "Paddle bag: spare blade, dry shorts, sunscreen, water, cap, tape for blisters",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-07",
+   "title": "Tauranga race",
+   "facet": "F",
+   "text": "Race Tauranga in 3 wks, book the van",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-08",
+   "title": "Cracked blade",
+   "facet": "",
+   "text": "My blade cracked at the neck on the last piece, need a new one before the regatta.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-09",
+   "title": "Low left rate",
+   "facet": "",
+   "text": "Coach says my stroke rate is too low on the left n wants 20 more strokes a min in the sprints.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-10",
+   "title": "New hull launch",
+   "facet": "",
+   "text": "Club vaka got launched this weekend with the new hull, whole crew got to push her in.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-11",
+   "title": "Glassy bay",
+   "facet": "",
+   "text": "Hobson Bay was glassy this morning, perfect 5k with the sun coming up behind the point.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-paddle-12",
+   "title": "Nationals events",
+   "facet": "",
+   "text": "Crew meeting after training, we are racing the 500 m sprint n the 12k distance at Nationals.",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-01",
+   "title": "Western Union",
+   "facet": "",
+   "text": "Sent $300 to mum thru Western Union today, the fee was $9.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-02",
+   "title": "Roof iron",
+   "facet": "",
+   "text": "Sela's roof still needs 6 sheets of iron, about $1,800 TOP all up.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-03",
+   "title": "Cheapest transfer",
+   "facet": "P",
+   "text": "How do I send NZD to Tonga the cheapest way, Western Union or bank transfer, for my mothers roof money",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-04",
+   "title": "Pa'anga ki mama",
+   "facet": "X",
+   "text": "Ko e pa'anga ki mama in Nuku'alofa goes Friday, 'ofa atu to Sela, hope the roof gets done.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-05",
+   "title": "Missed month",
+   "facet": "N",
+   "text": "Did not send mum anything last month so double this month, $400 for the roof n the water tank.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-06",
+   "title": "Barrel list",
+   "facet": "L",
+   "text": "Barrel list for Nuku'alofa: rice, tinned fish, blankets, soap, school shoes for cousin",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-07",
+   "title": "Friday transfer",
+   "facet": "F",
+   "text": "Transfer to Tonga Friday, mum roof",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-08",
+   "title": "Water tank",
+   "facet": "",
+   "text": "Mum says the new water tank is installed n the roof builders start Monday.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-09",
+   "title": "Bad TOP rate",
+   "facet": "",
+   "text": "Exchange rate to TOP is bad rn so im holding the transfer for mum til next wk.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-10",
+   "title": "Power n medicine",
+   "facet": "",
+   "text": "Sending $250 to Sela this fortnight for the Nuku'alofa power bill n her medicine.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-11",
+   "title": "Roof photo",
+   "facet": "",
+   "text": "Sela sent a photo of the new iron on the roof, the $1,800 we sent really got used well.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-remit-12",
+   "title": "Landed in Tonga",
+   "facet": "",
+   "text": "Western Union app says my $300 for mum landed in Nuku'alofa within 10 mins, so good.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-01",
+   "title": "Max demand class",
+   "facet": "",
+   "text": "Tuesday night class was all about calculating maximum demand for a house, still lost on diversity factors.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-02",
+   "title": "Earthing assignment",
+   "facet": "",
+   "text": "Assignment on AS/NZS 3000 earthing is due sunday midnight, havent even opened the template.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-03",
+   "title": "TN-S explainer",
+   "facet": "P",
+   "text": "Explain the difference between TN-S and TN-C-S earthing like I am a fourth year apprentice about to sit the registration exam",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-04",
+   "title": "Exam 6 wiki",
+   "facet": "X",
+   "text": "Ko e exam ki he registration ko e 6 wiki pe, need to revise fault loop impedance every night.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-05",
+   "title": "Failed theory test",
+   "facet": "N",
+   "text": "Did not pass the trade theory test last term, 49 percent, resitting it at the end of the month.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-06",
+   "title": "Revision list",
+   "facet": "L",
+   "text": "Revise: max demand, volt drop tables, RCD types, earth fault loop",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-07",
+   "title": "Protection assignment",
+   "facet": "",
+   "text": "Tutor handed back my protection coordination assignment with 68 percent n a note to show my working.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-08",
+   "title": "Polytech tmrw",
+   "facet": "F",
+   "text": "Polytech tmrw night, bring calculator n the Wiring Rules book",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-09",
+   "title": "Exam fee",
+   "facet": "",
+   "text": "Registration exam fee has to be paid on the board's website before the 30th or I miss this sitting.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-10",
+   "title": "Study plan",
+   "facet": "",
+   "text": "Want a 4 wk study plan for the registration exam, evenings after 8 only.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-11",
+   "title": "Carpark practice",
+   "facet": "",
+   "text": "Library at polytech closes at 9 so I did my voltage drop practice problems on my phone calculator in the car park.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-study-12",
+   "title": "Cable sizing quiz",
+   "facet": "",
+   "text": "Classmate Tevita n I quizzed each other on cable sizing tables until the cleaner kicked us out of the polytech lab.",
+   "tags": [
+    "study"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-01",
+   "title": "Highbrook board",
+   "facet": "",
+   "text": "Boss wants the Highbrook DB board labelled and tested before the inspector comes Thursday. Told him we need the circuit directory printed first.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-02",
+   "title": "Otara ceiling run",
+   "facet": "",
+   "text": "Pulled 2.5mm TPS through the Otara ceiling space all arvo, itchy as. Foreman Dave says we start the fit off tmrw.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-03",
+   "title": "Van restock",
+   "facet": "",
+   "text": "Van needs restocking: 20mm saddles, cable ties n new batteries for the rcd tester.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-04",
+   "title": "Late to Papakura",
+   "facet": "P",
+   "text": "Write me a quick text to my boss Dave saying I will be 15 min late to the Papakura site bc the van wont start",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-05",
+   "title": "Ngāue Highbrook",
+   "facet": "X",
+   "text": "Ngāue ki Highbrook today, ran the conduit all day n boss was fiefia with my neat saddles.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-06",
+   "title": "Downlights unfinished",
+   "facet": "N",
+   "text": "Didnt finish the downlights at Papakura, 4 still to go n the client is back Monday.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-07",
+   "title": "Isolating Otara",
+   "facet": "F",
+   "text": "Isolating the sub board at Otara first thing, lockout tags in the van",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-08",
+   "title": "Tidy terminations",
+   "facet": "",
+   "text": "Foreman said my terminations were tidy today, first time in 4 months he didnt redo my work.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-09",
+   "title": "Job week",
+   "facet": "L",
+   "text": "Mon: Papakura downlights. Tue: Otara testing. Wed: Botany switchboard rough in. Thu: Highbrook labelling.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-10",
+   "title": "Ride with Dave",
+   "facet": "",
+   "text": "Asked the boss if I can ride with Dave to the Highbrook site on Monday since my van is in the workshop.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-11",
+   "title": "Townhouse contract",
+   "facet": "",
+   "text": "Firm just won a contract for 40 townhouses in Flat Bush, so boss says plenty of work for the apprentices till March.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "clear-work-12",
+   "title": "Dead drill",
+   "facet": "",
+   "text": "Drill battery died halfway through chasing the wall at Botany n i had to borrow Dave's.",
+   "tags": [
+    "work"
+   ],
+   "kind": "clear"
+  },
+  {
+   "id": "subtle-01",
+   "title": "Numb foot",
+   "facet": "",
+   "text": "Stood up from the couch n my left foot went dead again, pins n needles from the hip down",
+   "tags": [
+    "back"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-02",
+   "title": "Morning routine",
+   "facet": "",
+   "text": "Bird dog then cat-cow, held 8 secs each side, she says the slow ones count more",
+   "tags": [
+    "back"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-03",
+   "title": "Borrowed neutral",
+   "facet": "",
+   "text": "Chased a borrowed neutral for 3 hrs, turns out the apprentice before me did it",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-04",
+   "title": "Sheet redo",
+   "facet": "",
+   "text": "Tutor circled my cable size in red, said redo the volt drop with the actual run length",
+   "tags": [
+    "study"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-05",
+   "title": "Bounced",
+   "facet": "",
+   "text": "The auto payment bounced again n now they charged me a fee for bouncing it",
+   "tags": [
+    "money"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-06",
+   "title": "Envelope",
+   "facet": "",
+   "text": "Aunty Ana's neighbour is carrying the envelope up to the village Tuesday so it reaches mum before the rains",
+   "tags": [
+    "remit"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-07",
+   "title": "Flat note",
+   "facet": "",
+   "text": "Tenor line kept sliding flat in the second verse, Mrs Taufa gave me the look",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-08",
+   "title": "Glitter",
+   "facet": "",
+   "text": "My girl came home with a kindness certificate n glitter glue all over the ute seat",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-09",
+   "title": "Filed overnight",
+   "facet": "",
+   "text": "Her side filed 14 more pages overnight n my lawyer wants a call before 5",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-10",
+   "title": "The turn",
+   "facet": "",
+   "text": "Hull felt heavy on the turn n number 2 kept reaching over the gunwale",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-11",
+   "title": "Carpet",
+   "facet": "",
+   "text": "Landlord says the carpet gets steam cleaned before I hand the place back, no exceptions",
+   "tags": [
+    "move"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-12",
+   "title": "Mouse",
+   "facet": "",
+   "text": "Chased the tripping for two days n it was a mouse that chewed the cable in the roof space",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-13",
+   "title": "Floor night",
+   "facet": "",
+   "text": "Slept on the floor with my knees on a pillow, 8 out of 10 when I woke",
+   "tags": [
+    "back"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-14",
+   "title": "Sign off",
+   "facet": "",
+   "text": "Wk 9 portfolio signed off except the part about protection coordination",
+   "tags": [
+    "study"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-15",
+   "title": "Interest",
+   "facet": "",
+   "text": "Opened the statement n the interest alone is more than the groceries",
+   "tags": [
+    "money"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-16",
+   "title": "Cyclone season",
+   "facet": "",
+   "text": "Sela asked if we can do the second half of the iron before cyclone season",
+   "tags": [
+    "remit"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-17",
+   "title": "Hymn books",
+   "facet": "",
+   "text": "Pastor's wife asked if I could carry the hymn book boxes to the hall before Sunday",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-18",
+   "title": "Hat",
+   "facet": "",
+   "text": "Kid's school hat went missing again, third this term",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-19",
+   "title": "Clause seven",
+   "facet": "",
+   "text": "Reading clause 7 of the order again, it never says who covers the flights",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-20",
+   "title": "Mush",
+   "facet": "",
+   "text": "Shoulders are mush from 12 x 500 in the swell, hobbled up the steps at the ramp",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-21",
+   "title": "Cartons",
+   "facet": "",
+   "text": "Told the bakery girl I need 20 cartons by Thursday, she said take the whole stack",
+   "tags": [
+    "move"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-22",
+   "title": "Dave rang",
+   "facet": "C",
+   "text": "Dave rang at 7pm.\nWants the whole thing redone before the inspector gets there.",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle",
+   "sentences": [
+    {
+     "text": "Dave rang at 7pm.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Wants the whole thing redone before the inspector gets there.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-23",
+   "title": "800 words",
+   "facet": "",
+   "text": "Tutor spent an hour on why we prove it dead before we energise, 800 words due Sunday",
+   "tags": [
+    "study"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-24",
+   "title": "Boot",
+   "facet": "",
+   "text": "Tied my boot without holding the wall this morning, small win",
+   "tags": [
+    "back"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-25",
+   "title": "41 dollars",
+   "facet": "C",
+   "text": "Looked at the account at lunch.\n41 dollars till Thursday.",
+   "tags": [
+    "money"
+   ],
+   "kind": "subtle",
+   "sentences": [
+    {
+     "text": "Looked at the account at lunch.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "41 dollars till Thursday.",
+     "tags": [
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtle-26",
+   "title": "Himi",
+   "facet": "X",
+   "text": "Ko e himi we sang last night was so beautiful, I cried at the third verse",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-27",
+   "title": "King a",
+   "facet": "X",
+   "text": "King a in Tonga need the iron bad, mum says the old roof leaks over her bed",
+   "tags": [
+    "remit"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-28",
+   "title": "Ta'ahine",
+   "facet": "X",
+   "text": "Ta'ahine says she wants to wear my hi vis n hold the torch on Monday",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-29",
+   "title": "Damp patch",
+   "facet": "N",
+   "text": "Not signing anything til they fix the damp patch in the back bedroom",
+   "tags": [
+    "move"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-30",
+   "title": "Six by two",
+   "facet": "F",
+   "text": "6 x 2k, seat 4, left side, fading at the end",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-31",
+   "title": "Switched back on",
+   "facet": "F",
+   "text": "Isolated, tagged, tested, then the client turned it back on",
+   "tags": [
+    "work"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-32",
+   "title": "Consent form",
+   "facet": "N",
+   "text": "Did not sign the consent form their lawyer emailed, waiting for mine to read it",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-33",
+   "title": "Drill",
+   "facet": "N",
+   "text": "Didn't buy the drill after all, the loan comes first",
+   "tags": [
+    "money"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-34",
+   "title": "For Tuesday",
+   "facet": "L",
+   "text": "For Tuesday: max demand, diversity factors, cable derating, volt drop sheet",
+   "tags": [
+    "study"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-35",
+   "title": "Out of the ute",
+   "facet": "P",
+   "text": "what's the safest way to get out of a ute seat when my left leg goes numb",
+   "tags": [
+    "back"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-36",
+   "title": "Which first",
+   "facet": "P",
+   "text": "can you tell me if paying the credit card or the ute first saves more interest",
+   "tags": [
+    "money"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-37",
+   "title": "Key text",
+   "facet": "P",
+   "text": "write a polite text asking when I drop the keys back, they said any time before the 30th",
+   "tags": [
+    "move"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-38",
+   "title": "Skipped",
+   "facet": "N",
+   "text": "Skipped the third practice this wk, voice was gone n my head was elsewhere",
+   "tags": [
+    "church"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-39",
+   "title": "Tank guy",
+   "facet": "N",
+   "text": "Havent sent anything since the 3rd, mum said no rush but the tank guy wants paying",
+   "tags": [
+    "remit"
+   ],
+   "kind": "subtle"
+  },
+  {
+   "id": "subtle-40",
+   "title": "Long Sunday",
+   "facet": "B",
+   "text": "Temp is down to 37.4.\nSo the kid can go back Monday.\nShe ate a whole banana for the first time in days.\nI read the dragon book twice.\nSlept on her floor in case she woke.",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "subtle",
+   "sentences": [
+    {
+     "text": "Temp is down to 37.4.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "So the kid can go back Monday.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "She ate a whole banana for the first time in days.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "I read the dragon book twice.",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Slept on her floor in case she woke.",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-01",
+   "title": "Thursday plan",
+   "facet": "",
+   "text": "Physio Thursday 4pm, she wants the bird dog 3 sets\nThen straight to the Botany job, boss says light duties only\npies on the way",
+   "tags": [
+    "back",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Physio Thursday 4pm, she wants the bird dog 3 sets",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Then straight to the Botany job, boss says light duties only",
+     "tags": [
+      "work",
+      "back"
+     ]
+    },
+    {
+     "text": "pies on the way",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-02",
+   "title": "Friday mufti",
+   "facet": "C",
+   "text": "Mele's school does mufti day on Friday\nNeed her purple scarf, its in one of the boxes somewhere\nLandlord rang about the key handover",
+   "tags": [
+    "daughter",
+    "move"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Mele's school does mufti day on Friday",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Need her purple scarf, its in one of the boxes somewhere",
+     "tags": [
+      "daughter",
+      "move"
+     ]
+    },
+    {
+     "text": "Landlord rang about the key handover",
+     "tags": [
+      "move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-03",
+   "title": "Sunday",
+   "facet": "",
+   "text": "Sunday service ran 2 hrs n the choir was flat\nPut $50 in the offering, tight fortnight\nLunch at Aunty's after, taro n pisupo",
+   "tags": [
+    "church",
+    "money"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Sunday service ran 2 hrs n the choir was flat",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Put $50 in the offering, tight fortnight",
+     "tags": [
+      "money",
+      "church"
+     ]
+    },
+    {
+     "text": "Lunch at Aunty's after, taro n pisupo",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-04",
+   "title": "Invoices",
+   "facet": "",
+   "text": "Lawyer invoice came, $900\nUte loan payment also due Friday\nMight ask Dave for extra shifts to cover it",
+   "tags": [
+    "familylaw",
+    "money",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Lawyer invoice came, $900",
+     "tags": [
+      "familylaw",
+      "money"
+     ]
+    },
+    {
+     "text": "Ute loan payment also due Friday",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Might ask Dave for extra shifts to cover it",
+     "tags": [
+      "work",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-05",
+   "title": "Mum called",
+   "facet": "C",
+   "text": "Mum rang from Tonga at 6am\nThe roof is leaking over her bed again\nSending $400 Friday, fee will be about 12",
+   "tags": [
+    "remit"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Mum rang from Tonga at 6am",
+     "tags": []
+    },
+    {
+     "text": "The roof is leaking over her bed again",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Sending $400 Friday, fee will be about 12",
+     "tags": [
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-06",
+   "title": "Earthing",
+   "facet": "C",
+   "text": "Tuesday class was all earthing\nDid the same on the Papakura job this morning, Dave let me do the whole earth bar\nHe will sign it off in my book",
+   "tags": [
+    "study",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tuesday class was all earthing",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Did the same on the Papakura job this morning, Dave let me do the whole earth bar",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "He will sign it off in my book",
+     "tags": [
+      "work",
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-07",
+   "title": "Saturday",
+   "facet": "",
+   "text": "Saturday 7am Hobson Bay, 6 x 2k\nStrapped the back tight n still felt the disc on the third piece\nCoach said sit out the last one, fine by me\nCoffee after at Mission Bay",
+   "tags": [
+    "paddle",
+    "back"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Saturday 7am Hobson Bay, 6 x 2k",
+     "tags": [
+      "paddle"
+     ]
+    },
+    {
+     "text": "Strapped the back tight n still felt the disc on the third piece",
+     "tags": [
+      "paddle",
+      "back"
+     ]
+    },
+    {
+     "text": "Coach said sit out the last one, fine by me",
+     "tags": [
+      "paddle"
+     ]
+    },
+    {
+     "text": "Coffee after at Mission Bay",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-08",
+   "title": "Fakamolemole",
+   "facet": "X",
+   "text": "Fakamolemole lord for yelling at Mele this morning\nShe was late for school n i was stressing about the Tamaki job\nPray tmrw goes better",
+   "tags": [
+    "church",
+    "daughter",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Fakamolemole lord for yelling at Mele this morning",
+     "tags": [
+      "church",
+      "daughter"
+     ]
+    },
+    {
+     "text": "She was late for school n i was stressing about the Tamaki job",
+     "tags": [
+      "daughter",
+      "work"
+     ]
+    },
+    {
+     "text": "Pray tmrw goes better",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-09",
+   "title": "Papatoetoe keys",
+   "facet": "C",
+   "text": "Papatoetoe keys are Monday 9am\nBond $1,600 paid, rent $480 wk\nMele gets the room at the back with the window\nShe is going to lose her mind",
+   "tags": [
+    "move",
+    "money",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Papatoetoe keys are Monday 9am",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Bond $1,600 paid, rent $480 wk",
+     "tags": [
+      "money",
+      "move"
+     ]
+    },
+    {
+     "text": "Mele gets the room at the back with the window",
+     "tags": [
+      "daughter",
+      "move"
+     ]
+    },
+    {
+     "text": "She is going to lose her mind",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-10",
+   "title": "Rainy day",
+   "facet": "",
+   "text": "Rained all day so the site was shut\nWatched the rugby at Tevita's\nACC rang to shift my appt to Wed\nPies were cold again",
+   "tags": [
+    "work",
+    "back"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Rained all day so the site was shut",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Watched the rugby at Tevita's",
+     "tags": []
+    },
+    {
+     "text": "ACC rang to shift my appt to Wed",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Pies were cold again",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-11",
+   "title": "Court n concert",
+   "facet": "",
+   "text": "Hearing is on the 18th at Manukau\nMele asked if both of us can come to her school concert\nPick up the dry cleaning",
+   "tags": [
+    "familylaw",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Hearing is on the 18th at Manukau",
+     "tags": [
+      "familylaw"
+     ]
+    },
+    {
+     "text": "Mele asked if both of us can come to her school concert",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Pick up the dry cleaning",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-12",
+   "title": "Cousin",
+   "facet": "",
+   "text": "Cousin Sione's court date is Monday for the speeding thing\nHe wants me to come as support\nTold him I cant, Mele handover is that day",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Cousin Sione's court date is Monday for the speeding thing",
+     "tags": []
+    },
+    {
+     "text": "He wants me to come as support",
+     "tags": []
+    },
+    {
+     "text": "Told him I cant, Mele handover is that day",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-13",
+   "title": "Barrel list",
+   "facet": "L",
+   "text": "Barrel list for Nuku'alofa: rice, tinned fish, blankets, torch batteries\nChurch hall is open Wed to drop them off\nMum will cry when she sees the blankets",
+   "tags": [
+    "remit",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Barrel list for Nuku'alofa: rice, tinned fish, blankets, torch batteries",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Church hall is open Wed to drop them off",
+     "tags": [
+      "church",
+      "remit"
+     ]
+    },
+    {
+     "text": "Mum will cry when she sees the blankets",
+     "tags": [
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-14",
+   "title": "No pain",
+   "facet": "N",
+   "text": "No pain this morning, first time in 2 wks\nDid not go to the polytech class, was too tired from yesterday\nBoss didnt notice I left early",
+   "tags": [
+    "back",
+    "study",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "No pain this morning, first time in 2 wks",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Did not go to the polytech class, was too tired from yesterday",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Boss didnt notice I left early",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-15",
+   "title": "Race plan",
+   "facet": "",
+   "text": "Race in Tauranga in 3 wks, need to book the van\nEntry fee is $140, club says pay by the 20th\nUte loan can wait one more fortnight\nLupe has Mele that weekend anyway",
+   "tags": [
+    "paddle",
+    "money",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Race in Tauranga in 3 wks, need to book the van",
+     "tags": [
+      "paddle"
+     ]
+    },
+    {
+     "text": "Entry fee is $140, club says pay by the 20th",
+     "tags": [
+      "paddle",
+      "money"
+     ]
+    },
+    {
+     "text": "Ute loan can wait one more fortnight",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Lupe has Mele that weekend anyway",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-16",
+   "title": "Text to Lupe",
+   "facet": "P",
+   "text": "Can you help me write a text to Lupe about swapping the handover to Sunday\nKeep it polite, lawyer said everything is in writing now",
+   "tags": [
+    "daughter",
+    "familylaw"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Can you help me write a text to Lupe about swapping the handover to Sunday",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Keep it polite, lawyer said everything is in writing now",
+     "tags": [
+      "familylaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-17",
+   "title": "Weekend",
+   "facet": "",
+   "text": "Nothing on tmrw thank god\nMight paddle then church then sleep\nMum's phone is off till Monday anyway",
+   "tags": [
+    "paddle",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Nothing on tmrw thank god",
+     "tags": []
+    },
+    {
+     "text": "Might paddle then church then sleep",
+     "tags": [
+      "paddle",
+      "church"
+     ]
+    },
+    {
+     "text": "Mum's phone is off till Monday anyway",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-18",
+   "title": "Three asks",
+   "facet": "P",
+   "text": "what is a good stretch for a disc bulge when my hamstrings are tight\nalso explain demand factor for a 3 phase board, tutor went too fast\nand a recipe for oka",
+   "tags": [
+    "back",
+    "study"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "what is a good stretch for a disc bulge when my hamstrings are tight",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "also explain demand factor for a 3 phase board, tutor went too fast",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "and a recipe for oka",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-19",
+   "title": "Long Monday",
+   "facet": "B",
+   "text": "Alarm 5:45, back was stiff so I did the cat-cow on the floor\nVan wouldnt start, battery flat, lost 40 mins\nDave was cranky about the late start n gave me the trenching\nBy lunch the disc was screaming, took 2 naproxen\nTold Dave I cant dig n he swapped me to labelling the board\nHome by 5, soup n bed",
+   "tags": [
+    "back",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Alarm 5:45, back was stiff so I did the cat-cow on the floor",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Van wouldnt start, battery flat, lost 40 mins",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Dave was cranky about the late start n gave me the trenching",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "By lunch the disc was screaming, took 2 naproxen",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Told Dave I cant dig n he swapped me to labelling the board",
+     "tags": [
+      "work",
+      "back"
+     ]
+    },
+    {
+     "text": "Home by 5, soup n bed",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-20",
+   "title": "Money mess",
+   "facet": "B",
+   "text": "Opened the bank app n wished I hadnt\nCredit card at 3.2k, ute $412 due Friday\nSent 300 to Sela on the 1st n the fee ate another 9\nThat was the money for the IRD thing\nPastor said we do not discuss money in the hall",
+   "tags": [
+    "money",
+    "remit",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Opened the bank app n wished I hadnt",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Credit card at 3.2k, ute $412 due Friday",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Sent 300 to Sela on the 1st n the fee ate another 9",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "That was the money for the IRD thing",
+     "tags": [
+      "money",
+      "remit"
+     ]
+    },
+    {
+     "text": "Pastor said we do not discuss money in the hall",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-21",
+   "title": "Inspection",
+   "facet": "C",
+   "text": "Final inspection at the Mangere flat is Wed 10am\nThe landlord said he wants it spotless\nTook Wed morning off, Dave grumbled",
+   "tags": [
+    "move",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Final inspection at the Mangere flat is Wed 10am",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "The landlord said he wants it spotless",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Took Wed morning off, Dave grumbled",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-22",
+   "title": "Exam fee",
+   "facet": "",
+   "text": "Registration exam fee is $380, due the 30th\nBoss said he will cover half if I pass\nTold Mum I will pass, she prayed",
+   "tags": [
+    "study",
+    "money",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Registration exam fee is $380, due the 30th",
+     "tags": [
+      "study",
+      "money"
+     ]
+    },
+    {
+     "text": "Boss said he will cover half if I pass",
+     "tags": [
+      "work",
+      "study",
+      "money"
+     ]
+    },
+    {
+     "text": "Told Mum I will pass, she prayed",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-23",
+   "title": "Cant lift",
+   "facet": "N",
+   "text": "Cant lift the drum today\nNot paddling Sat either, disc says no\nMele can stay with me n watch movies instead",
+   "tags": [
+    "work",
+    "back",
+    "paddle",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Cant lift the drum today",
+     "tags": [
+      "work",
+      "back"
+     ]
+    },
+    {
+     "text": "Not paddling Sat either, disc says no",
+     "tags": [
+      "paddle",
+      "back"
+     ]
+    },
+    {
+     "text": "Mele can stay with me n watch movies instead",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-24",
+   "title": "Tongan mix",
+   "facet": "X",
+   "text": "Malo Sela for the photo of the new tank, ofa atu\nKing a here want to come to the fakaafe on Sunday\nNeed to buy the kolekita envelope, $100 this time",
+   "tags": [
+    "remit",
+    "church",
+    "money"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Malo Sela for the photo of the new tank, ofa atu",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "King a here want to come to the fakaafe on Sunday",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Need to buy the kolekita envelope, $100 this time",
+     "tags": [
+      "church",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-25",
+   "title": "Class night",
+   "facet": "",
+   "text": "Tutor said the exam paper has 4 calc questions n i keep freezing\nBoss offered to let me shadow the estimator on Thursday\nMight ask him if that counts for the assessment book",
+   "tags": [
+    "study",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tutor said the exam paper has 4 calc questions n i keep freezing",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Boss offered to let me shadow the estimator on Thursday",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Might ask him if that counts for the assessment book",
+     "tags": [
+      "work",
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-26",
+   "title": "School",
+   "facet": "",
+   "text": "Parent teacher interview Thursday 3:15\nMiss Fa'one wants to talk about her reading\nLawyer says if Mele changes school Lupe has to agree\nPapatoetoe is a different school zone so that matters",
+   "tags": [
+    "daughter",
+    "familylaw",
+    "move"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Parent teacher interview Thursday 3:15",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Miss Fa'one wants to talk about her reading",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Lawyer says if Mele changes school Lupe has to agree",
+     "tags": [
+      "familylaw",
+      "daughter"
+     ]
+    },
+    {
+     "text": "Papatoetoe is a different school zone so that matters",
+     "tags": [
+      "daughter",
+      "move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "title": "Packing lists",
+   "facet": "L",
+   "text": "Hi vis, torch, 20mm saddles\nIce pack, naproxen, the exercise mat from physio\nBond, truck, boxes, keys",
+   "tags": [
+    "work",
+    "back",
+    "move"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Hi vis, torch, 20mm saddles",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Ice pack, naproxen, the exercise mat from physio",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Bond, truck, boxes, keys",
+     "tags": [
+      "move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "title": "Late night",
+   "facet": "",
+   "text": "Cant sleep, thinking about the hearing\nLawyer said to write down every handover date since March\nMade tea n watched the cricket highlights",
+   "tags": [
+    "familylaw",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Cant sleep, thinking about the hearing",
+     "tags": [
+      "familylaw"
+     ]
+    },
+    {
+     "text": "Lawyer said to write down every handover date since March",
+     "tags": [
+      "familylaw",
+      "daughter"
+     ]
+    },
+    {
+     "text": "Made tea n watched the cricket highlights",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "title": "Debt chat",
+   "facet": "C",
+   "text": "Tevita guaranteed my ute loan so he keeps asking\nHis own car loan is another matter, 12k\nI owe him a lunch at least",
+   "tags": [
+    "money"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tevita guaranteed my ute loan so he keeps asking",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "His own car loan is another matter, 12k",
+     "tags": []
+    },
+    {
+     "text": "I owe him a lunch at least",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "title": "Hymn practice",
+   "facet": "C",
+   "text": "Pastor picked me for the tenor solo in the cantata\nChoir moved to Tuesday 7pm, same time as my class\nChoosing the class, tutor can email the notes",
+   "tags": [
+    "church",
+    "study"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Pastor picked me for the tenor solo in the cantata",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Choir moved to Tuesday 7pm, same time as my class",
+     "tags": [
+      "church",
+      "study"
+     ]
+    },
+    {
+     "text": "Choosing the class, tutor can email the notes",
+     "tags": [
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "title": "Overtime",
+   "facet": "C",
+   "text": "Overtime Saturday at the Highbrook site, 6 hrs\nMeans no paddle\nBut $240 extra will cover the physio",
+   "tags": [
+    "work",
+    "paddle",
+    "money",
+    "back"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Overtime Saturday at the Highbrook site, 6 hrs",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Means no paddle",
+     "tags": [
+      "paddle"
+     ]
+    },
+    {
+     "text": "But $240 extra will cover the physio",
+     "tags": [
+      "money",
+      "back"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "title": "Rent",
+   "facet": "",
+   "text": "New rent is $480 wk, old one was $430\nWage is the same so its tighter\nAsk Mr Sharma if the bond can be split in two",
+   "tags": [
+    "money",
+    "move"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "New rent is $480 wk, old one was $430",
+     "tags": [
+      "money",
+      "move"
+     ]
+    },
+    {
+     "text": "Wage is the same so its tighter",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Ask Mr Sharma if the bond can be split in two",
+     "tags": [
+      "move",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "title": "Boss text",
+   "facet": "P",
+   "text": "Draft a message to my boss saying I need Tuesday afternoon off for the exam\nMake it short, he hates long texts\nAnd remind me to pay the exam fee",
+   "tags": [
+    "work",
+    "study"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Draft a message to my boss saying I need Tuesday afternoon off for the exam",
+     "tags": [
+      "work",
+      "study"
+     ]
+    },
+    {
+     "text": "Make it short, he hates long texts",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "And remind me to pay the exam fee",
+     "tags": [
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "title": "Funeral",
+   "facet": "C",
+   "text": "Aunty Lia passed on Monday in Vava'u\nFamily meeting tonight to decide what we each send\nWill give $200, will have to skip a ute payment\nPray for her family",
+   "tags": [
+    "remit",
+    "money",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Aunty Lia passed on Monday in Vava'u",
+     "tags": []
+    },
+    {
+     "text": "Family meeting tonight to decide what we each send",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Will give $200, will have to skip a ute payment",
+     "tags": [
+      "remit",
+      "money"
+     ]
+    },
+    {
+     "text": "Pray for her family",
+     "tags": [
+      "church"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "title": "Quiet morning",
+   "facet": "",
+   "text": "Slow start, rain on the roof\nPut the kettle on, nothing till 10\nMele has her swimming at 10 so I drive",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Slow start, rain on the roof",
+     "tags": []
+    },
+    {
+     "text": "Put the kettle on, nothing till 10",
+     "tags": []
+    },
+    {
+     "text": "Mele has her swimming at 10 so I drive",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "title": "Wk review",
+   "facet": "B",
+   "text": "Wk was rough\nDave pulled me off the Botany board for a mistake with the labels\nGot 68 on the theory quiz, down from 71\nMissed physio Thursday cos of the board redo\nSaturday paddle was the only good part",
+   "tags": [
+    "work",
+    "study",
+    "back",
+    "paddle"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Wk was rough",
+     "tags": []
+    },
+    {
+     "text": "Dave pulled me off the Botany board for a mistake with the labels",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Got 68 on the theory quiz, down from 71",
+     "tags": [
+      "study"
+     ]
+    },
+    {
+     "text": "Missed physio Thursday cos of the board redo",
+     "tags": [
+      "back",
+      "work"
+     ]
+    },
+    {
+     "text": "Saturday paddle was the only good part",
+     "tags": [
+      "paddle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "title": "Handover",
+   "facet": "C",
+   "text": "Handover Friday at 5 at the Papatoetoe library car park\nLawyer says keep a log of it\nLupe was 20 mins late again",
+   "tags": [
+    "daughter",
+    "familylaw"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Handover Friday at 5 at the Papatoetoe library car park",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Lawyer says keep a log of it",
+     "tags": [
+      "familylaw",
+      "daughter"
+     ]
+    },
+    {
+     "text": "Lupe was 20 mins late again",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "title": "Lotu",
+   "facet": "X",
+   "text": "Na'e 'ikai ke u 'alu ki he lotu yesterday, back was too sore to sit on the bench\nPastor txt me, ofa atu\nCooked the lu for Sunday",
+   "tags": [
+    "church",
+    "back"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Na'e 'ikai ke u 'alu ki he lotu yesterday, back was too sore to sit on the bench",
+     "tags": [
+      "church",
+      "back"
+     ]
+    },
+    {
+     "text": "Pastor txt me, ofa atu",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Cooked the lu for Sunday",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "title": "Fragments",
+   "facet": "F",
+   "text": "Highbrook site, 6:30 start\nMangere flat, final inspection Wed 10am\nSeat 3, Sprint Nationals crew",
+   "tags": [
+    "work",
+    "move",
+    "paddle"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Highbrook site, 6:30 start",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Mangere flat, final inspection Wed 10am",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Seat 3, Sprint Nationals crew",
+     "tags": [
+      "paddle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "title": "Power bill",
+   "facet": "N",
+   "text": "Did not pay the power bill, was $212\nWill be in the new place so I will just change it over\nThe fee for connecting is $60, ugh",
+   "tags": [
+    "money",
+    "move"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Did not pay the power bill, was $212",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Will be in the new place so I will just change it over",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "The fee for connecting is $60, ugh",
+     "tags": [
+      "money",
+      "move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-41",
+   "title": "Envelope n shirt",
+   "facet": "",
+   "text": "Tithe $80 this wk\nChoir shirt is $35 as well\nWont be able to buy the new paddle bag then",
+   "tags": [
+    "money",
+    "church",
+    "paddle"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Tithe $80 this wk",
+     "tags": [
+      "money",
+      "church"
+     ]
+    },
+    {
+     "text": "Choir shirt is $35 as well",
+     "tags": [
+      "church",
+      "money"
+     ]
+    },
+    {
+     "text": "Wont be able to buy the new paddle bag then",
+     "tags": [
+      "paddle",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-42",
+   "title": "Holiday order",
+   "facet": "P",
+   "text": "Explain in plain words what my parenting order means by half the school holidays\nThen give me a short list of questions for the lawyer\nAnd what is the capital of Tonga, for Mele's homework",
+   "tags": [
+    "familylaw",
+    "daughter"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Explain in plain words what my parenting order means by half the school holidays",
+     "tags": [
+      "familylaw",
+      "daughter"
+     ]
+    },
+    {
+     "text": "Then give me a short list of questions for the lawyer",
+     "tags": [
+      "familylaw"
+     ]
+    },
+    {
+     "text": "And what is the capital of Tonga, for Mele's homework",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-43",
+   "title": "Load calc",
+   "facet": "C",
+   "text": "Doing the load calc for the Tamaki job tonight\nIts the same one tutor set for the unit assignment\nDue Sunday, so no paddle Sat",
+   "tags": [
+    "work",
+    "study",
+    "paddle"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Doing the load calc for the Tamaki job tonight",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Its the same one tutor set for the unit assignment",
+     "tags": [
+      "work",
+      "study"
+     ]
+    },
+    {
+     "text": "Due Sunday, so no paddle Sat",
+     "tags": [
+      "study",
+      "paddle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-44",
+   "title": "Back on duties",
+   "facet": "",
+   "text": "Back on full duties from Monday, physio signed it off\nDave bought a drum trolley so my back stays out of it\nPie n a flat white to celebrate",
+   "tags": [
+    "back",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Back on full duties from Monday, physio signed it off",
+     "tags": [
+      "back",
+      "work"
+     ]
+    },
+    {
+     "text": "Dave bought a drum trolley so my back stays out of it",
+     "tags": [
+      "work",
+      "back"
+     ]
+    },
+    {
+     "text": "Pie n a flat white to celebrate",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-45",
+   "title": "Photo for Nana",
+   "facet": "C",
+   "text": "Mum wants a photo of Mele in her school uniform\nI will send it thru WhatsApp n a bit of money for her birthday\nHer phone has no data again",
+   "tags": [
+    "daughter",
+    "remit"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Mum wants a photo of Mele in her school uniform",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "I will send it thru WhatsApp n a bit of money for her birthday",
+     "tags": [
+      "remit"
+     ]
+    },
+    {
+     "text": "Her phone has no data again",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-46",
+   "title": "Old loan",
+   "facet": "N",
+   "text": "Paid off the old car loan in 2019\nStill remember the day, felt free\nNow the ute loan is the new one, $412 a fortnight",
+   "tags": [
+    "money"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Paid off the old car loan in 2019",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Still remember the day, felt free",
+     "tags": []
+    },
+    {
+     "text": "Now the ute loan is the new one, $412 a fortnight",
+     "tags": [
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-47",
+   "title": "Sick day",
+   "facet": "C",
+   "text": "Mele has a cough n a temp, keep her home\nTold Dave I cant come in, he was ok about it\nLupe is bringing the medicine at 4",
+   "tags": [
+    "daughter",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Mele has a cough n a temp, keep her home",
+     "tags": [
+      "daughter"
+     ]
+    },
+    {
+     "text": "Told Dave I cant come in, he was ok about it",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Lupe is bringing the medicine at 4",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-48",
+   "title": "Landlord drafts",
+   "facet": "P",
+   "text": "can u write to the landlord that the dishwasher is broken n we want it fixed before inspection\nalso how much notice do I give at the old place\nAlso a joke about electricians for the boss's birthday card",
+   "tags": [
+    "move",
+    "work"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "can u write to the landlord that the dishwasher is broken n we want it fixed before inspection",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "also how much notice do I give at the old place",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Also a joke about electricians for the boss's birthday card",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-49",
+   "title": "Moving day",
+   "facet": "B",
+   "text": "Big day: moved the last boxes from Mangere\nBrother's van, he wanted $60 for petrol\nMele helped n put her toys in the red crate\nLifted too much, back is on fire tonight\nChurch ladies brought dinner at 7\nBest sleep in months once the pain meds kicked in",
+   "tags": [
+    "move",
+    "money",
+    "daughter",
+    "back",
+    "church"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Big day: moved the last boxes from Mangere",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Brother's van, he wanted $60 for petrol",
+     "tags": [
+      "move",
+      "money"
+     ]
+    },
+    {
+     "text": "Mele helped n put her toys in the red crate",
+     "tags": [
+      "daughter",
+      "move"
+     ]
+    },
+    {
+     "text": "Lifted too much, back is on fire tonight",
+     "tags": [
+      "back"
+     ]
+    },
+    {
+     "text": "Church ladies brought dinner at 7",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Best sleep in months once the pain meds kicked in",
+     "tags": [
+      "back"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-50",
+   "title": "Vaka",
+   "facet": "",
+   "text": "Club vaka got the new hull on the weekend\nCoach wants $20 each toward the paint\nTold him I am in, Sat 7am",
+   "tags": [
+    "paddle",
+    "money"
+   ],
+   "kind": "multi",
+   "sentences": [
+    {
+     "text": "Club vaka got the new hull on the weekend",
+     "tags": [
+      "paddle"
+     ]
+    },
+    {
+     "text": "Coach wants $20 each toward the paint",
+     "tags": [
+      "paddle",
+      "money"
+     ]
+    },
+    {
+     "text": "Told him I am in, Sat 7am",
+     "tags": [
+      "paddle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "title": "Roof n ute",
+   "facet": "",
+   "text": "Sent $400 to mum for the roof n now i cant cover the ute payment, 2 behind again",
+   "tags": [
+    "money",
+    "remit"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-02",
+   "title": "No transfer ts wk",
+   "facet": "X",
+   "text": "ofa atu mum, cant send the $300 ts fortnight, ute loan n the credit card ate my whole pay",
+   "tags": [
+    "money",
+    "remit"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-03",
+   "title": "Missed transfer",
+   "facet": "N",
+   "text": "Did not send Sela the $350 last fortnight, Western Union app was down all weekend",
+   "tags": [
+    "remit"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-04",
+   "title": "Canopy repair",
+   "facet": "",
+   "text": "ute canopy roof cracked at the seam, $380 quote, ts goes on the credit card",
+   "tags": [
+    "money"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-05",
+   "title": "Lotto daydream",
+   "facet": "",
+   "text": "imagine if i won lotto, fix mum's whole roof in one go n clear the ute loan",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-06",
+   "title": "Offering Sunday",
+   "facet": "",
+   "text": "Gave $60 to the fakaafe offering Sunday which leaves me $25 til payday",
+   "tags": [
+    "money",
+    "church"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-07",
+   "title": "Sunday outgoings",
+   "facet": "L",
+   "text": "Sunday: tithe $80, fakaafe offering $40, choir shirt $35. all out of the one pay",
+   "tags": [
+    "money",
+    "church"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-08",
+   "title": "Envelope n anthem",
+   "facet": "",
+   "text": "Put my envelope in the plate Sunday n sang the whole anthem on tenor, voice held up",
+   "tags": [
+    "church"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-09",
+   "title": "IRD tithe",
+   "facet": "",
+   "text": "IRD took their tithe again, 17 percent off the overtime lol",
+   "tags": [
+    "money"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-10",
+   "title": "Cousin tithing",
+   "facet": "",
+   "text": "cousin Tevita pays $100 tithe every wk at his church, such a show off",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-11",
+   "title": "Van hire price",
+   "facet": "P",
+   "text": "whats a fair price to hire a van for the move on Sat, saw $140 for 6 hrs, is that ok",
+   "tags": [
+    "money",
+    "move"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-12",
+   "title": "Connection fee",
+   "facet": "X",
+   "text": "connection fee $49 for the new fale, power n internet, paid on the card",
+   "tags": [
+    "money",
+    "move"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-13",
+   "title": "Keys from Sharma",
+   "facet": "",
+   "text": "dropped the bond receipt copy to Mr Sharma n he handed me the keys, Thurs 4pm",
+   "tags": [
+    "move"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-14",
+   "title": "Takeaway cut",
+   "facet": "",
+   "text": "moving on from takeaway, $45 a wk saved goes straight on the credit card",
+   "tags": [
+    "money"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-15",
+   "title": "Boxes n van",
+   "facet": "",
+   "text": "Boxes from the bakery are done, 14 of them. Paid the $180 van hire so there is about $60 left til payday.",
+   "tags": [
+    "move",
+    "money"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Boxes from the bakery are done, 14 of them.",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Paid the $180 van hire so there is about $60 left til payday.",
+     "tags": [
+      "money",
+      "move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "title": "Light duties",
+   "facet": "L",
+   "text": "light duties: no reels, no ladders, no overhead runs. boss wrote it up n the physio signed it",
+   "tags": [
+    "back",
+    "work"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-17",
+   "title": "Reel at Highbrook",
+   "facet": "",
+   "text": "Had to hand the cable reel down to the apprentice below me at Highbrook, my L4 locked up halfway",
+   "tags": [
+    "back",
+    "work"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-18",
+   "title": "ACC form text",
+   "facet": "P",
+   "text": "draft me a short text asking the specialist to sign the L5 section of the ACC form before the 14th",
+   "tags": [
+    "back"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-19",
+   "title": "Label the board",
+   "facet": "",
+   "text": "Dave wants the board labelled before i leave, back n forth with the sparky all arvo",
+   "tags": [
+    "work"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-20",
+   "title": "Stairs at Papakura",
+   "facet": "",
+   "text": "Disc flared on the stairs at the Papakura job.\nBoss said go home n get it checked.\nPhysio Thursday 4pm.",
+   "tags": [
+    "back",
+    "work"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Disc flared on the stairs at the Papakura job.",
+     "tags": [
+      "back",
+      "work"
+     ]
+    },
+    {
+     "text": "Boss said go home n get it checked.",
+     "tags": [
+      "back",
+      "work"
+     ]
+    },
+    {
+     "text": "Physio Thursday 4pm.",
+     "tags": [
+      "back"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "title": "Seat 5",
+   "facet": "",
+   "text": "coach put me in seat 5 not 3 bc my L4 cant take the big pry strokes, fair enough",
+   "tags": [
+    "back",
+    "paddle"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-22",
+   "title": "Missed vaka",
+   "facet": "X",
+   "text": "missed Saturday vaka again, my back is not ready, fakamolemole to the crew",
+   "tags": [
+    "back",
+    "paddle"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-23",
+   "title": "Knuckle on iako",
+   "facet": "",
+   "text": "cracked my knuckle on the iako at the back of the vaka, bled everywhere",
+   "tags": [
+    "paddle"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-24",
+   "title": "Physio sheet",
+   "facet": "F",
+   "text": "dead bug 3x10, bird-dog, bridge hold. physio sheet",
+   "tags": [
+    "back"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-25",
+   "title": "Dairy special",
+   "facet": "",
+   "text": "Paddle Pop 2 for $5 at the dairy, queue was out the back door",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-26",
+   "title": "No show handover",
+   "facet": "N",
+   "text": "Lupe did not turn up for handover Friday, Mele waited 40 mins, lawyer wants it noted",
+   "tags": [
+    "daughter",
+    "familylaw"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-27",
+   "title": "Flight to Tonga",
+   "facet": "X",
+   "text": "lawyer says Mele cant fly to Tonga to see the kainga without Lupe signing the form",
+   "tags": [
+    "daughter",
+    "familylaw"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-28",
+   "title": "Netball court",
+   "facet": "",
+   "text": "Mele wants me to watch her netball at the court after school, she plays goal shooter",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-29",
+   "title": "TV custody show",
+   "facet": "",
+   "text": "watching that show where the custody lawyer is a total crook, so dramatic",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-30",
+   "title": "Mediation n cough",
+   "facet": "",
+   "text": "Mediation with Lupe is Thursday at 10.\nMele has a cough so she stays at Nan's til Friday.",
+   "tags": [
+    "familylaw",
+    "daughter"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Mediation with Lupe is Thursday at 10.",
+     "tags": [
+      "familylaw"
+     ]
+    },
+    {
+     "text": "Mele has a cough so she stays at Nan's til Friday.",
+     "tags": [
+      "daughter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "title": "Load calc",
+   "facet": "",
+   "text": "doing the load calc on the Otara job for my unit standard, Dave signs it off Friday",
+   "tags": [
+    "work",
+    "study"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-32",
+   "title": "Assessment entry",
+   "facet": "P",
+   "text": "help me turn the board schedule i wired at Highbrook into an entry for my assessment record, tutor wants it Tuesday",
+   "tags": [
+    "work",
+    "study"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-33",
+   "title": "Timesheet signed",
+   "facet": "X",
+   "text": "Dave signed the timesheet, start 6:30 tmrw at Botany, malo e lelei",
+   "tags": [
+    "work"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-34",
+   "title": "Vili quit",
+   "facet": "",
+   "text": "Vili reckons electrical theory is boring n he quit his course",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-35",
+   "title": "Cold site, earthing",
+   "facet": "",
+   "text": "Site was cold n wet all day at Papakura, finished the sub board.\nRevise earthing TN-S vs TN-C-S tonight, exam in 6 wks.",
+   "tags": [
+    "work",
+    "study"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Site was cold n wet all day at Papakura, finished the sub board.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Revise earthing TN-S vs TN-C-S tonight, exam in 6 wks.",
+     "tags": [
+      "study"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "title": "Hall roof kolekita",
+   "facet": "",
+   "text": "Church kolekita for the Nuku'alofa hall roof, gave $50 thru the pastor",
+   "tags": [
+    "church",
+    "remit"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-37",
+   "title": "Sela fakaafe",
+   "facet": "X",
+   "text": "Sela's fakaafe in Nuku'alofa is Sunday, sending $200 thru the church so the pastor can hand it over",
+   "tags": [
+    "church",
+    "remit"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-38",
+   "title": "Hymn night",
+   "facet": "",
+   "text": "choir did a Tongan hymn night, 3 of Sela's old favourites, i sang tenor n nearly cried",
+   "tags": [
+    "church"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-39",
+   "title": "Barrel wish",
+   "facet": "",
+   "text": "if the church ever ran a barrel drive i would send Sela a whole pallet of corned beef",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-40",
+   "title": "Choir n barrel",
+   "facet": "",
+   "text": "Choir practice moved to 6pm Wednesday.\nChurch barrel goes to Tonga on the 12th, packing blankets for Sela.",
+   "tags": [
+    "church",
+    "remit"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Choir practice moved to 6pm Wednesday.",
+     "tags": [
+      "church"
+     ]
+    },
+    {
+     "text": "Church barrel goes to Tonga on the 12th, packing blankets for Sela.",
+     "tags": [
+      "church",
+      "remit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-41",
+   "title": "Purple wall",
+   "facet": "",
+   "text": "Mele's new room in Papatoetoe gets the purple wall, told her last night n she screamed",
+   "tags": [
+    "daughter",
+    "move"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-42",
+   "title": "New fale",
+   "facet": "X",
+   "text": "Mele keeps asking 'when we go to the new fale' every morning, i said soon ofa",
+   "tags": [
+    "daughter",
+    "move"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-43",
+   "title": "Shoebox",
+   "facet": "",
+   "text": "Mele's school wants a shoebox for the art project, found one in the cupboard",
+   "tags": [
+    "daughter"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-44",
+   "title": "Sione's kids",
+   "facet": "F",
+   "text": "Cousin Sione's kids, new school zone in Otahuhu, he is stressing",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-45",
+   "title": "Kitchen boxes",
+   "facet": "",
+   "text": "Packed the kitchen boxes tonight, 9 done.\nMele wants her toys in their own blue box so they dont get lost at the new place.",
+   "tags": [
+    "move",
+    "daughter"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Packed the kitchen boxes tonight, 9 done.",
+     "tags": [
+      "move"
+     ]
+    },
+    {
+     "text": "Mele wants her toys in their own blue box so they dont get lost at the new place.",
+     "tags": [
+      "daughter",
+      "move"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-46",
+   "title": "Invoice question",
+   "facet": "P",
+   "text": "how do i tell my lawyer the $900 invoice is way more than he quoted without a fight",
+   "tags": [
+    "familylaw",
+    "money"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-47",
+   "title": "Child support",
+   "facet": "",
+   "text": "child support $210 fortnight comes out before i see my pay so the ute payment slips",
+   "tags": [
+    "familylaw",
+    "money"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-48",
+   "title": "Assessment form",
+   "facet": "",
+   "text": "lawyer says the child support assessment goes thru IRD n will be a form, no numbers yet",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-49",
+   "title": "Uncle's lawyer",
+   "facet": "",
+   "text": "my uncle paid his lawyer $5k for his divorce n said never again",
+   "tags": [],
+   "kind": "overlap"
+  },
+  {
+   "id": "overlap-50",
+   "title": "Court costs",
+   "facet": "",
+   "text": "Court costs came to $350, ouch.\nLupe's lawyer wants the order varied for the school holidays.",
+   "tags": [
+    "familylaw",
+    "money"
+   ],
+   "kind": "overlap",
+   "sentences": [
+    {
+     "text": "Court costs came to $350, ouch.",
+     "tags": [
+      "familylaw",
+      "money"
+     ]
+    },
+    {
+     "text": "Lupe's lawyer wants the order varied for the school holidays.",
+     "tags": [
+      "familylaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "title": "Shopping list",
+   "facet": "L",
+   "text": "milk, bread, eggs, tomatoes, dishwash liquid",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-002",
+   "title": "Windy day",
+   "facet": "",
+   "text": "Wind is nasty today, hung the washing on the airer inside",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-003",
+   "title": "Servo lunch",
+   "facet": "F",
+   "text": "flat white n a pie from the servo",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-004",
+   "title": "League result",
+   "facet": "",
+   "text": "Warriors lost again 22-18, ref was blind",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-005",
+   "title": "Kai tonight",
+   "facet": "X",
+   "text": "Kai pō ni was so good, chop suey n taro, mālō lahi",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-006",
+   "title": "Park tennis",
+   "facet": "",
+   "text": "Tennis court was packed at the park so we hit at the other one",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-007",
+   "title": "Recipe ask",
+   "facet": "P",
+   "text": "Can you give me a quick butter chicken recipe with what is in a normal pantry",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-008",
+   "title": "Car service",
+   "facet": "",
+   "text": "Car service is due soon, need to ring the garage for a time",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-009",
+   "title": "Radio song",
+   "facet": "",
+   "text": "Heard some old reggae song on the radio at the servo, stuck in my head all arvo",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-010",
+   "title": "Rain",
+   "facet": "",
+   "text": "Rained all morning then the sun came out, typical Auckland",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-011",
+   "title": "Bad sleep",
+   "facet": "N",
+   "text": "Didnt sleep well, neighbours dog barked all night",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-012",
+   "title": "Pizza boxes",
+   "facet": "",
+   "text": "Pizza boxes everywhere after the game last night, still not cleaned up",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-013",
+   "title": "Back soon",
+   "facet": "F",
+   "text": "back from the dairy in 5",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-014",
+   "title": "Phone case",
+   "facet": "C",
+   "text": "Bought a new phone case. It cracked on the first day.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-015",
+   "title": "Disc golf",
+   "facet": "",
+   "text": "Disc golf at the park is harder than it looks, lost 2 discs in the long grass",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-016",
+   "title": "Goldfish name",
+   "facet": "P",
+   "text": "what is a good name for a goldfish",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-017",
+   "title": "Catch up",
+   "facet": "X",
+   "text": "Ofa atu to Vili, haven't caught up in ages, must ring him",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-018",
+   "title": "Soggy chips",
+   "facet": "",
+   "text": "Hot chips from the shop were soggy, never again",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-019",
+   "title": "Daylight saving",
+   "facet": "",
+   "text": "Daylight saving starts soon, clocks going forward",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-020",
+   "title": "Coriander",
+   "facet": "N",
+   "text": "Never liked coriander, tastes like soap",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-021",
+   "title": "Bbq jokes",
+   "facet": "",
+   "text": "Barrel of laughs at the bbq, uncle told the same joke 5 times",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-022",
+   "title": "Octopus doco",
+   "facet": "",
+   "text": "Watched half a documentary on octopuses, they are wild",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-023",
+   "title": "Pool treat",
+   "facet": "F",
+   "text": "paddle pop n a swim at the pool",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-024",
+   "title": "Pool chaos",
+   "facet": "",
+   "text": "Kids took the inflatable boat n the little paddle to the pool, it was chaos",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-025",
+   "title": "Post office",
+   "facet": "",
+   "text": "Lost my spot in the queue at the post office, then it closed",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-026",
+   "title": "Lunch ideas",
+   "facet": "P",
+   "text": "give me 3 ideas for a quick lunch that has no bread",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-027",
+   "title": "Late football",
+   "facet": "",
+   "text": "Champions league was on til 3am, i regret everything",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-028",
+   "title": "Supplies",
+   "facet": "L",
+   "text": "dish soap, bin bags, batteries AA, sunscreen",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-029",
+   "title": "Mangoes",
+   "facet": "",
+   "text": "Fruit n veg man at the market had good mangoes, got a whole tray",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-030",
+   "title": "Bead dinosaur",
+   "facet": "",
+   "text": "Neighbour's kid made a whole fuse bead dinosaur, looked sick",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-031",
+   "title": "Hot day",
+   "facet": "X",
+   "text": "'Oku vevela he 'aho ni, too hot to do anything",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-032",
+   "title": "Current affairs",
+   "facet": "",
+   "text": "Current affairs show was on, same old politics",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-033",
+   "title": "Mantis",
+   "facet": "",
+   "text": "Praying mantis on the window, scared the hell outta me",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-034",
+   "title": "Jazz tune",
+   "facet": "",
+   "text": "Tenor sax solo in that old jazz tune is unreal",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-035",
+   "title": "Chess",
+   "facet": "",
+   "text": "Bad move in chess, lost my queen in 9 moves",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-036",
+   "title": "Bike tyre",
+   "facet": "",
+   "text": "Flat tyre on my bike, pump is missing",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-037",
+   "title": "Haircut",
+   "facet": "F",
+   "text": "need a haircut",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-038",
+   "title": "New bakery",
+   "facet": "",
+   "text": "New bakery on the corner opened, queue was out the door",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-039",
+   "title": "Movie night",
+   "facet": "",
+   "text": "Rent a movie tonight? something with explosions",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-040",
+   "title": "Marvel order",
+   "facet": "P",
+   "text": "what is the best order to watch the Marvel films in",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-041",
+   "title": "Courtroom telly",
+   "facet": "",
+   "text": "Lawyer show on TV was so cheesy, the judge said objection sustained like 10 times",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-042",
+   "title": "Meditation app",
+   "facet": "",
+   "text": "Meditation app says breathe in for 4, i fell asleep in 2 minutes",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-043",
+   "title": "Golf swing",
+   "facet": "",
+   "text": "Golf swing is trash, every stroke slices right",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-044",
+   "title": "Burger crew",
+   "facet": "",
+   "text": "Crew at the burger place got my order wrong twice",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-045",
+   "title": "Cinema seat",
+   "facet": "",
+   "text": "Got the aisle seat at the movies, legs stretched out",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-046",
+   "title": "Horse race",
+   "facet": "",
+   "text": "Horse race on TV at the pub, a grey won by a nose",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-047",
+   "title": "Old boat",
+   "facet": "",
+   "text": "Hull of the old boat at the marina is covered in barnacles",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-048",
+   "title": "Mall carols",
+   "facet": "",
+   "text": "Choir of kids at the mall sang jingle bells, cute",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-049",
+   "title": "Fresh sheets",
+   "facet": "",
+   "text": "Fresh sheets on the bed tonight, best feeling",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-050",
+   "title": "Bus connection",
+   "facet": "",
+   "text": "Bus transfer at the station took forever, missed the connection",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-051",
+   "title": "Broken strap",
+   "facet": "",
+   "text": "Strap on my bag broke on the way home",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-052",
+   "title": "Borrowed bike",
+   "facet": "",
+   "text": "Saddle on the borrowed bike is rock hard",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-053",
+   "title": "Quiz night",
+   "facet": "",
+   "text": "Pub quiz moved to Thursday, no idea why",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-054",
+   "title": "Storm clouds",
+   "facet": "",
+   "text": "Mass of clouds rolling in over the harbour, looks like a storm",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-055",
+   "title": "Xmas market",
+   "facet": "",
+   "text": "Went to the Christmas market, bought candles n fudge",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-056",
+   "title": "Repeat movie",
+   "facet": "",
+   "text": "Groundhog Day movie on again, watched it for the 10th time",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-057",
+   "title": "Spy marathon",
+   "facet": "",
+   "text": "Bond movie marathon at my cousin's, the one with the submarine car is best",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-058",
+   "title": "Dog and kids",
+   "facet": "",
+   "text": "The bond between the dog n the kids next door is so cute",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-059",
+   "title": "Hot pie",
+   "facet": "",
+   "text": "Roof of my mouth is burnt from the hot pie",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-060",
+   "title": "Roof rack",
+   "facet": "",
+   "text": "Roof rack on the neighbour's car fell off on the motorway",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-061",
+   "title": "Library book",
+   "facet": "",
+   "text": "Library loan on the cooking book runs out Friday",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-062",
+   "title": "Dishes",
+   "facet": "N",
+   "text": "Haven't done the dishes since Tuesday, sink is a disaster",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-063",
+   "title": "Yoga",
+   "facet": "",
+   "text": "Yoga class at the community centre was packed, hard to find a mat",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-064",
+   "title": "Ball on roof",
+   "facet": "",
+   "text": "Kids' ball stuck on the neighbour's roof again, got it down with a wire hanger",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-065",
+   "title": "Tea again",
+   "facet": "F",
+   "text": "chicken n rice again",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-066",
+   "title": "Roadworks",
+   "facet": "",
+   "text": "Church Street is closed for roadworks, took the long way home",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-067",
+   "title": "Paddling pool",
+   "facet": "",
+   "text": "The paddling pool at the park is open again for summer",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-068",
+   "title": "History doco",
+   "facet": "",
+   "text": "Tithe barn was in the history doc, medieval farmers hauled grain there",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-069",
+   "title": "Celebrity trial",
+   "facet": "",
+   "text": "Court case on the news was some celebrity, couldnt care less",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-070",
+   "title": "Dark hoops",
+   "facet": "",
+   "text": "Basketball court lights were out so we played in the dark, lol",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-071",
+   "title": "Wine stain",
+   "facet": "P",
+   "text": "What is the best way to remove a red wine stain from carpet",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-072",
+   "title": "Samoan greeting",
+   "facet": "P",
+   "text": "Translate good morning into Samoan for a text",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-073",
+   "title": "Quiz prep",
+   "facet": "P",
+   "text": "Summarise the plot of Moana in 2 lines for a quiz night",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-074",
+   "title": "Mate's 40th",
+   "facet": "P",
+   "text": "Write a short funny speech for my mate's 40th, he loves fishing n bad puns",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-075",
+   "title": "Sunset time",
+   "facet": "P",
+   "text": "what time does the sun set in Auckland in January",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-076",
+   "title": "Egg timing",
+   "facet": "P",
+   "text": "how long to boil an egg for a jammy yolk",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-077",
+   "title": "Podcasts",
+   "facet": "P",
+   "text": "recommend some podcasts about history, nothing too long",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-078",
+   "title": "Bbq Saturday",
+   "facet": "X",
+   "text": "Mālō e lelei, 'ofa atu, see you at the bbq Sat",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-079",
+   "title": "Supper",
+   "facet": "X",
+   "text": "Pō ni kai he fale, chop suey n lu pulu, so good",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-080",
+   "title": "Beach day",
+   "facet": "X",
+   "text": "King a were all at the beach today, so good",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-081",
+   "title": "Photo tags",
+   "facet": "X",
+   "text": "Fucker mole mole, forgot to tag you in the photos",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-082",
+   "title": "Rainbow",
+   "facet": "X",
+   "text": "Ofa ki he langi, rainbow over the harbour this arvo",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-083",
+   "title": "Home safe",
+   "facet": "X",
+   "text": "Pō lelei ma'u pē, home safe from the movies",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-084",
+   "title": "Better bakery",
+   "facet": "C",
+   "text": "Tried that Samoan bakery. Better than the old one.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-085",
+   "title": "Quiz text",
+   "facet": "C",
+   "text": "She texted again about the quiz night. Yeah I'll be there.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-086",
+   "title": "Stadium match",
+   "facet": "C",
+   "text": "Went to see the match at the stadium. It ended 2-2 n the crowd went nuts.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-087",
+   "title": "Series ending",
+   "facet": "C",
+   "text": "Rewatched that series. The ending is still the worst.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-088",
+   "title": "Skipped gym",
+   "facet": "N",
+   "text": "Didn't go to the gym, again",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-089",
+   "title": "Takeaway",
+   "facet": "N",
+   "text": "Was gonna cook but ordered takeaway instead",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-090",
+   "title": "No beer",
+   "facet": "N",
+   "text": "No beer this wk, trying to cut down",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-091",
+   "title": "Squeaky door",
+   "facet": "N",
+   "text": "Never got around to fixing the squeaky door, still squeaks",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-092",
+   "title": "Raffle",
+   "facet": "N",
+   "text": "Didnt win the raffle, again",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-093",
+   "title": "Raglan trip",
+   "facet": "N",
+   "text": "Last summer we drove to Raglan, the black sand was so hot",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-094",
+   "title": "Chips",
+   "facet": "F",
+   "text": "chips n gravy",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-095",
+   "title": "Dentist",
+   "facet": "F",
+   "text": "tmrw: dentist 9am?",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-096",
+   "title": "Remote",
+   "facet": "F",
+   "text": "flat battery on the remote",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-097",
+   "title": "Weather",
+   "facet": "F",
+   "text": "sunny n 24 rn",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-098",
+   "title": "Pav ingredients",
+   "facet": "L",
+   "text": "pavlova, pineapple, cream, kiwifruit for Sunday lunch",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-099",
+   "title": "Beach bag",
+   "facet": "L",
+   "text": "sunscreen, jandals, towels, chilly bin, sausages",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-100",
+   "title": "Movies list",
+   "facet": "L",
+   "text": "movies to watch: that heist one, the funny cooking one, anything with dinosaurs",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-101",
+   "title": "Household",
+   "facet": "L",
+   "text": "bin liners, toilet paper, laundry powder, bread",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-102",
+   "title": "Pockets",
+   "facet": "L",
+   "text": "keys, wallet, phone, charger",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-103",
+   "title": "Orewa day",
+   "facet": "B",
+   "text": "Went to Orewa beach with a few mates. Water was freezing but we swam anyway. Had fish n chips on the sand, a seagull stole a chip. Sunburnt shoulders now. Good day, would repeat.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-104",
+   "title": "Garden update",
+   "facet": "B",
+   "text": "Garden update. The tomatoes are finally red. Snails got the lettuce though. Put out some beer traps. Neighbour says try crushed eggshell. Might try both.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-105",
+   "title": "Quiz night recap",
+   "facet": "B",
+   "text": "Quiz night was ridiculous. Our team name was The Quizzly Bears. We came 4th out of 12. The tie break was about capital cities. Someone said Sydney is the capital of Australia. We argued for 10 min.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-106",
+   "title": "Home umu",
+   "facet": "B",
+   "text": "Did umu style kai on the weekend. Lamb n kumara n taro wrapped in foil in the oven since no ground oven. Took 3 hrs. House smelled amazing. Everyone ate too much. Leftovers for lunch tmrw.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-107",
+   "title": "Baking show",
+   "facet": "B",
+   "text": "Binge watched a baking show. The guy who made the croquembouche cried. I had no idea sugar was so dramatic. Now I want choux pastry. Might try it. Probably will burn it.",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-108",
+   "title": "Pie shortage",
+   "facet": "",
+   "text": "Bakery was out of mince n cheese pies, had to settle for a steak one",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-109",
+   "title": "Seagulls",
+   "facet": "",
+   "text": "Seagulls at the beach stole my chips again",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-110",
+   "title": "Big moon",
+   "facet": "",
+   "text": "Moon looked huge over the motorway tonight",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-111",
+   "title": "Phone battery",
+   "facet": "",
+   "text": "Phone battery dies by 3pm, need a new one eventually",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-112",
+   "title": "Cricket radio",
+   "facet": "",
+   "text": "Cricket on the radio in the background, half asleep",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-113",
+   "title": "Quiet day",
+   "facet": "",
+   "text": "Quiet day, did nothing n it was perfect",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-114",
+   "title": "Servo lunch two",
+   "facet": "",
+   "text": "Pie n a coke at the servo, lunch of champions",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-115",
+   "title": "Foreshore walk",
+   "facet": "",
+   "text": "Went for a walk along the foreshore, tide was way out",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-116",
+   "title": "Red roof",
+   "facet": "",
+   "text": "Neighbour's roof got painted red, looks like a lolly",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-117",
+   "title": "Drive playlist",
+   "facet": "P",
+   "text": "Make a playlist of 10 chill songs for a drive to Hamilton",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-118",
+   "title": "Rice safety",
+   "facet": "P",
+   "text": "Is it ok to eat rice left out overnight",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-119",
+   "title": "Thanks for kai",
+   "facet": "X",
+   "text": "Ofa atu, mālō for the kai n the laughs today",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-120",
+   "title": "Netball final",
+   "facet": "",
+   "text": "My cousin's team won the netball grand final, huge win",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-121",
+   "title": "Sunglasses",
+   "facet": "",
+   "text": "Dropped my sunglasses in the sand, found them an hour later",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-122",
+   "title": "Warm drinks",
+   "facet": "",
+   "text": "Ice in the chilly bin melted by noon, warm drinks all arvo",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-123",
+   "title": "Mosquitoes",
+   "facet": "",
+   "text": "Mosquito got me 4 times last night, itching like mad",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-124",
+   "title": "Bins",
+   "facet": "",
+   "text": "Wind blew the bins over again, rubbish all over the street",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "distractor-125",
+   "title": "Avocado toast",
+   "facet": "",
+   "text": "Avocados are finally ripe, toast for tea",
+   "tags": [],
+   "kind": "distractor"
+  },
+  {
+   "id": "trap-01",
+   "title": "Cousin's ute",
+   "facet": "",
+   "text": "Cousin Viliami's ute loan is a mess, he is 3 payments behind",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-02",
+   "title": "Rent shortfall",
+   "facet": "",
+   "text": "Rent is $480 wk n i am short again",
+   "tags": [
+    "money",
+    "move"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-03",
+   "title": "Quiz team",
+   "facet": "",
+   "text": "My back is killing me from carrying this team in the group quiz",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-04",
+   "title": "Nap plans",
+   "facet": "",
+   "text": "Song says take me to church but all i want is a nap",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-05",
+   "title": "Daydream",
+   "facet": "",
+   "text": "Imagine if Lupe's lawyer just dropped the whole thing, lol, dream on",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-06",
+   "title": "More nights",
+   "facet": "",
+   "text": "Gonna ask the lawyer whether the court can give me more nights with Mele",
+   "tags": [
+    "familylaw",
+    "daughter"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-07",
+   "title": "Workmate's bond",
+   "facet": "P",
+   "text": "My workmate's landlord won't return his bond, what are his options under the Tenancy Act",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-08",
+   "title": "Tennis 6pm",
+   "facet": "",
+   "text": "Tennis court booked 6pm, bringing the racket n water",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-09",
+   "title": "Skipping Sunday",
+   "facet": "N",
+   "text": "Not going to church this Sunday, back is too sore",
+   "tags": [
+    "church",
+    "back"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-10",
+   "title": "Cousin's pastor",
+   "facet": "",
+   "text": "Pastor at my cousin's church in Hamilton got caught speeding lol",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-11",
+   "title": "Telly custody",
+   "facet": "",
+   "text": "In the show the dad gets the kids every second weekend after the divorce n the mum loses it",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-12",
+   "title": "Trampoline question",
+   "facet": "",
+   "text": "Mele asked if the new place has a trampoline, said we'll see",
+   "tags": [
+    "daughter",
+    "move"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-13",
+   "title": "Slow cafe",
+   "facet": "",
+   "text": "Service was slow at the cafe, waited 40 mins for toast",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-14",
+   "title": "Dad jokes",
+   "facet": "",
+   "text": "Dad jokes are my tithe to the group chat, gotta pay up daily",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-15",
+   "title": "Canoe pun",
+   "facet": "",
+   "text": "What do you call a canoe full of ice cream, a rocky road, paddle on lol",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-16",
+   "title": "Light duties",
+   "facet": "",
+   "text": "Boss moved me to light duties this wk",
+   "tags": [
+    "work",
+    "back"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-17",
+   "title": "Capital question",
+   "facet": "P",
+   "text": "what is the capital of Tonga",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-18",
+   "title": "Wait to send",
+   "facet": "C",
+   "text": "Mum's tank is paid, next is the iron sheets. Wait til Friday to send it, rate should be better.",
+   "tags": [
+    "remit"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-19",
+   "title": "Same again",
+   "facet": "C",
+   "text": "Yeah she said the same thing last time. Not doing that again.",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-20",
+   "title": "Cable kit",
+   "facet": "L",
+   "text": "20mm saddles, rcd tester, cable ties",
+   "tags": [
+    "work"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-21",
+   "title": "Half the paper",
+   "facet": "",
+   "text": "Tutor reckons demand calcs are half the paper",
+   "tags": [
+    "study"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-22",
+   "title": "Apprentice tip",
+   "facet": "",
+   "text": "Tip for new apprentices: always test dead before you touch anything",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-23",
+   "title": "First car",
+   "facet": "N",
+   "text": "Finished paying off my first car in 2019, never again",
+   "tags": [
+    "money"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-24",
+   "title": "Power bill",
+   "facet": "X",
+   "text": "Sent $200 ki mum, so now cant pay the power bill",
+   "tags": [
+    "money",
+    "remit"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-25",
+   "title": "Marae roof",
+   "facet": "",
+   "text": "The roof on the hall at the marae needs fixing, they are fundraising",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-26",
+   "title": "Taping up",
+   "facet": "",
+   "text": "Taping my lower back before the vaka time trial on Sat",
+   "tags": [
+    "back",
+    "paddle"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-27",
+   "title": "Brother's disc",
+   "facet": "P",
+   "text": "How do I convince my brother to see a physio for his disc",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-28",
+   "title": "Power company",
+   "facet": "",
+   "text": "Need to ring the power company, new address starts the 1st",
+   "tags": [
+    "move"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-29",
+   "title": "Weekly figure",
+   "facet": "F",
+   "text": "$480 wk",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-30",
+   "title": "Lotto dream",
+   "facet": "",
+   "text": "If I win Lotto I will pay off the ute n send mum a whole new roof",
+   "tags": [],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-31",
+   "title": "Order change",
+   "facet": "",
+   "text": "Maybe Lupe will push for the order to change again",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-32",
+   "title": "Long lotu",
+   "facet": "X",
+   "text": "Lotu was long today but the choir killed it",
+   "tags": [
+    "church"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-33",
+   "title": "Sign-off",
+   "facet": "",
+   "text": "Sign-off for the switchboard job is Friday, goes in my assessment book",
+   "tags": [
+    "work",
+    "study"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-34",
+   "title": "No lawyer",
+   "facet": "N",
+   "text": "I do not have a lawyer for the parenting stuff yet",
+   "tags": [
+    "familylaw"
+   ],
+   "kind": "trap"
+  },
+  {
+   "id": "trap-35",
+   "title": "Neighbours leaving",
+   "facet": "B",
+   "text": "Neighbours are moving out today. Boxes n a truck all over the lawn. Their kids cried in the car. The landlord was shouting about the carpet. Not our problem, just watched from the window.",
+   "tags": [],
+   "kind": "trap"
+  }
+ ]
+}

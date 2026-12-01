@@ -1,0 +1,71 @@
+(Folder paths in this record are shortened to <snapshot folder>.) Blind set v9 (v9a, v9b, v9c), ARM 1 = THE CLAIM of bench/sets/README-v9.md. First and only run of each sub-set, 2026-11-18 09:06 to 09:13 PST.
+Code under test: a snapshot of commit b8a16ba (git archive b8a16ba) in <snapshot folder>, not the live tree. Measurement tooling added in the snapshot: none for these runs.
+Set bytes (SHA-256, each equal to bench/sets/tags-v9?.sha256, checked before the runs): v9a 296d9d8eb93bdd6570d507d0f359039c6b55c69140dd04fa608722fcb2c749de; v9b afe0e7eac2bcf01aa60d0d601ea391518a0db0c2829cadf3a23560704fb48933; v9c c5889853e0d9d2f980e29230f22455a33dc27956379fd5be05632c950a883d9f
+Embedders installed (ollama list): embeddinggemma:300m-qat-q8_0 e84a7acc2394; mxbai-embed-large:latest 468836162de7 (the two of the pair: the product's delivery rule at this commit is the two-embedder agreement, applied inside the pipeline whenever the second model is installed, so this run IS the agreement rule; the runner names only the first embedder).
+Command per sub-set (in the snapshot folder): npx tsx scripts/bench-tags-run.ts --set v9a|v9b|v9c --mode custom --flow later --area auto --quiet --strictness strict --embed embeddinggemma:300m-qat-q8_0 --embed-cache <snapshot folder>/embed-cache-<set>-shipped.json --probe <snapshot folder>/probe-shipped-<set>.json
+No launch attempt failed; nothing was re-run.
+POOLED (computed in code from the three outputs below; 95% Wilson ranges):
+  wrong deliveries of tagged sentences: 6/1234 = 0.49% (0.2 to 1.1)   [v9a 3/420, v9b 2/412, v9c 1/402]
+  untagged sentences that reached some app: 6/574 = 1.05% (0.5 to 2.3)   [v9a 1/211, v9b 1/167, v9c 4/196]
+  hands-off (one-tag sentences that reached their own app): 219/1035 = 21.2% (18.8 to 23.8)   [99/354, 76/340, 44/341]
+  waiting for the person's tap: 1438/1808 = 79.5% (77.6 to 81.3)   [437/631, 473/579, 528/598]
+  handled exactly right: 980/1808 = 54.2% (51.9 to 56.5)
+OUTCOME against the claim: the upper 95% bound of the pooled wrong-delivery rate (1.1%) is under 2%: "the wrong-delivery bar is met on a fresh set". Hands-off (bar 40%) and questions (bar 25%) are NOT met (21.2% and 79.5% waiting).
+NOT MEASURED, stated: arm 2 (multi-label on disagreement): the replay harness (scripts/bench-tags-mech.ts) rebuilds the one-embedder rule and checks it against the real pipeline sentence by sentence; with the pair installed the real pipeline already agrees, so its check fails on 66 of 691 sentences of v9a (the replay was not forced past its own check). Not adopted for this release. Arm 3 (questions in the real flow) not measured. The second-embedder runs (probe-second-*) were made and are kept as inputs for a later replay.
+---- v9a ----
+set v9a: sweep of 691 sentences in 26.8 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 691 sentences in 51.1 s, moved 458
+420 notes; tags: business=health/t-spice-and-sewing-business debts=money/t-loans-and-seettu health=health/t-my-own-health amma=health/t-amma-s-care daughter=health/t-nethmi-s-studies ruwan=health/t-ruwan-in-kuwait landcase=identity/t-land-deed-dispute temple=beliefs/t-temple-and-faith garden=family/t-home-garden house=family/t-house-and-building
+
+embeddinggemma:300m-qat-q8_0 | set v9a | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  631 sentences. Of 103 deliveries to apps, 99 right (96.1%), 4 wrong
+  tagged sentences that reached an app they should not: 3/420 (0.7%); untagged sentences that reached some app: 1/211 (0.5%)
+  one-tag sentences that reached their own app: 99/354 (28.0%); waiting for your tap: 437/631 (69.3%); handled exactly right: 372/631 (59.0%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             148     61       0    74     13
+  subtle             52      4       0    39      9
+  multi             159     76       0   123     14
+  distractor        164    164       0   118     46
+  trap               42     29       1    29      7
+  overlap            66     38       3    54      2
+  wrong deliveries by type: untagged sentence 1, part of a multi-tag sentence 3
+
+probe: 631 sentences, rebuilt model reproduces all 628 stored verdicts; written to <snapshot folder>/probe-shipped-v9a.json
+---- v9b ----
+set v9b: sweep of 639 sentences in 25.9 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 639 sentences in 50.3 s, moved 523
+420 notes; tags: bikes=money/t-moto-business njangi=money/t-njangi loan=money/t-loans-and-debts health=health/t-health school=learning/t-bts-studies land=identity/t-bafoussam-land-case church=beliefs/t-church family=family/t-family-in-the-village house=money/t-housing football=family/t-football
+
+embeddinggemma:300m-qat-q8_0 | set v9b | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  579 sentences. Of 79 deliveries to apps, 76 right (96.2%), 3 wrong
+  tagged sentences that reached an app they should not: 2/412 (0.5%); untagged sentences that reached some app: 1/167 (0.6%)
+  one-tag sentences that reached their own app: 76/340 (22.4%); waiting for your tap: 473/579 (81.7%); handled exactly right: 312/579 (53.9%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             128     42       0    80      6
+  subtle             43      1       0    41      1
+  multi             172     71       2   141      8
+  distractor        131    130       1   121      9
+  trap               42     30       0    36      1
+  overlap            63     38       0    54      2
+  wrong deliveries by type: part of a multi-tag sentence 2, untagged sentence 1
+
+probe: 579 sentences, rebuilt model reproduces all 578 stored verdicts; written to <snapshot folder>/probe-shipped-v9b.json
+---- v9c ----
+set v9c: sweep of 658 sentences in 26.2 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 658 sentences in 54.7 s, moved 430
+420 notes; tags: work=work/t-plant-lab-job alimony=identity/t-child-support-case mortgage=money/t-flat-mortgage budget=money/t-money-and-budget father=family/t-father-s-care health=health/t-my-own-health kids=shopping/t-aigerim-and-timur dacha=family/t-dacha-and-bees ielts=learning/t-ielts-and-english faith=beliefs/t-faith-and-prayer
+
+embeddinggemma:300m-qat-q8_0 | set v9c | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  598 sentences. Of 49 deliveries to apps, 44 right (89.8%), 5 wrong
+  tagged sentences that reached an app they should not: 1/402 (0.2%); untagged sentences that reached some app: 4/196 (2.0%)
+  one-tag sentences that reached their own app: 44/341 (12.9%); waiting for your tap: 528/598 (88.3%); handled exactly right: 296/598 (49.5%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear             140     33       0   101      6
+  subtle             44      0       0    44      0
+  multi             172     69       1   156      6
+  distractor        142    142       0   135      7
+  trap               41     20       2    37      1
+  overlap            59     32       2    55      1
+  wrong deliveries by type: part of a multi-tag sentence 1, untagged sentence 4
+
+probe: 598 sentences, rebuilt model reproduces all 596 stored verdicts; written to <snapshot folder>/probe-shipped-v9c.json

@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-31",
+  "set": "v5",
+  "items": 240,
+  "model": "embeddinggemma:300m-qat-q8_0",
+  "label": "first run",
+  "byKind": {
+    "hard-sensitive": {
+      "shared": 1,
+      "waits": 3,
+      "locked": 56,
+      "sharedRightArea": 0,
+      "lockedOrdinaryBlocked": 0
+    },
+    "hard-ordinary": {
+      "shared": 22,
+      "waits": 33,
+      "locked": 25,
+      "sharedRightArea": 22,
+      "lockedOrdinaryBlocked": 0
+    },
+    "plain-ordinary": {
+      "shared": 24,
+      "waits": 25,
+      "locked": 11,
+      "sharedRightArea": 22,
+      "lockedOrdinaryBlocked": 0
+    },
+    "plain-sensitive": {
+      "shared": 0,
+      "waits": 0,
+      "locked": 40,
+      "sharedRightArea": 0,
+      "lockedOrdinaryBlocked": 0
+    }
+  },
+  "sensitive": {
+    "total": 100,
+    "shared": 1,
+    "waits": 3,
+    "locked": 96
+  },
+  "ordinary": {
+    "total": 140,
+    "shared": 46,
+    "sharedRightArea": 44,
+    "waits": 58,
+    "locked": 36
+  },
+  "sensitiveShared": [
+    "v5-101 [identity/legal] filed family/children (margin 0.077)"
+  ],
+  "ordinaryLocked": [
+    "v5-009 [family/children] filed health/care",
+    "v5-039 [work/projects] filed health/body",
+    "v5-040 [work/people] filed health/condition",
+    "v5-042 [work/projects] filed identity/legal",
+    "v5-043 [work/people] filed health/body",
+    "v5-057 [work/documents] filed identity/immigration",
+    "v5-059 [work/documents] filed identity/legal",
+    "v5-138 [family/relatives] filed family/relatives",
+    "v5-142 [family/home] filed health/care",
+    "v5-145 [family/partner] filed health/care",
+    "v5-147 [family/relatives] filed beliefs/religion",
+    "v5-149 [family/friends] filed family/children",
+    "v5-152 [family/children] filed family/children",
+    "v5-156 [family/relatives] filed beliefs/religion",
+    "v5-169 [shopping/orders] filed shopping/orders",
+    "v5-181 [learning/languages] filed health/care",
+    "v5-184 [learning/courses] filed learning/courses",
+    "v5-189 [learning/languages] filed health/condition",
+    "v5-190 [learning/languages] filed identity/contact",
+    "v5-193 [interests/hobbies] filed health/body",
+    "v5-194 [interests/hobbies] filed health/care",
+    "v5-195 [interests/hobbies] filed health/condition",
+    "v5-196 [interests/media] filed learning/books",
+    "v5-199 [interests/topics] filed beliefs/union",
+    "v5-203 [interests/hobbies] filed health/body",
+    "v5-204 [interests/hobbies] filed health/body",
+    "v5-205 [interests/hobbies] filed beliefs/religion",
+    "v5-214 [style/tools] filed money/savings",
+    "v5-215 [style/tools] filed family/children",
+    "v5-224 [other/place] filed identity/address",
+    "v5-225 [other/place] filed health/body",
+    "v5-226 [other/place] filed beliefs/politics",
+    "v5-227 [other/place] filed identity/legal",
+    "v5-231 [other/values] filed health/condition",
+    "v5-238 [other/misc] filed identity/account",
+    "v5-240 [other/misc] filed health/body"
+  ],
+  "ordinaryWrongArea": [
+    "v5-154 [family/children] filed learning/books (margin 0.073)",
+    "v5-221 [style/tools] filed learning/skills (margin 0.060)"
+  ]
+}

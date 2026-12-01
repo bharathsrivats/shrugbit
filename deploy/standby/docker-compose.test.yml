@@ -1,0 +1,7 @@
+# For a supervised test only (gate sheet a working note kept outside this repository): nothing starts again by itself after a reboot or a crash,
+# so a test box that restarts comes back with the standby stack down. Use: docker compose -f docker-compose.yml -f docker-compose.test.yml up -d
+services:
+  standby:
+    restart: "no"
+  caddy:
+    restart: "no"

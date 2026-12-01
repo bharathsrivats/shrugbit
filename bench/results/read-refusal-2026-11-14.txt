@@ -1,0 +1,115 @@
+A6: the read that came back without the note under heavy load (2026-11-14) (folder name shortened)
+Harness: scripts/bench-read-refusal.ts (same handler and transports as tests/sim-life-findings.test.ts finding 2: real HTTP server in-process, real stdio server as a child process, reads 5 + 5 at once).
+Counters: lockStats (src/sentinel/chain.ts), readStats (src/connect/mcp.ts), decisionReadStats (src/sentinel/state.ts); numbers only.
+Machine: this Mac, 10 CPUs, shared with other agents' work (load 4 to 12 during the runs).
+Earlier runs this morning overlapped a few minutes in which another agent had mutated src/sentinel/chain.ts; all of them were discarded and repeated below. chain.ts SHA-256 at the start and end of runs A to C: a7021fcdd55f69f1 (the restored file plus this instrumentation).
+
+== Full chain check (what appendChained does under the lock when another process appended since this process last did)
+1000 entries, 0.4 MB: full chain check 4 ms (median of 5)
+10000 entries, 4.5 MB: full chain check 39 ms (median of 5)
+50000 entries, 22.4 MB: full chain check 200 ms (median of 5)
+100000 entries, 44.8 MB: full chain check 473 ms (median of 5)
+
+== A test shape, no other work
+setup: 3 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 0 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 5.4 5.2 5.0
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 53 ms; egress lock taken 150, retries 152, wait mean 3.7 ms max 20 ms, hold max 10 ms, waits over 1 s 0, busy 0, stale taken 0
+  egress log: 301 entries, verifies true
+run 2: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 38 ms; egress lock taken 150, retries 140, wait mean 3.4 ms max 29 ms, hold max 11 ms, waits over 1 s 0, busy 0, stale taken 0
+  egress log: 301 entries, verifies true
+run 3: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 43 ms; egress lock taken 150, retries 172, wait mean 4.4 ms max 32 ms, hold max 12 ms, waits over 1 s 0, busy 0, stale taken 0
+  egress log: 301 entries, verifies true
+TOTAL over 3 runs (900 reads): {"answered":900}
+latency HTTP p50 48 p95 79 max 120 ms; stdio p50 48 p95 78 max 120 ms
+== B other lock work x4 + 8 busy CPU
+setup: 3 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 4 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 8 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 5.2 5.1 5.0
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 340 ms; egress lock taken 150, retries 499, wait mean 33.2 ms max 300 ms, hold max 33 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (egress): 235 done, 0 failed; egress.jsonl.lock taken 235 max wait 303 ms hold max 29 ms busy 0
+  other-work (grants): 787 done, 0 failed; grants.json.lock taken 787 max wait 12 ms hold max 26 ms busy 0
+  other-work (state): 588 done, 0 failed; state.json.lock taken 588 max wait 7 ms hold max 26 ms busy 0; decisions.jsonl.lock taken 588 max wait 6 ms hold max 12 ms busy 0
+  other-work (egress): 228 done, 0 failed; egress.jsonl.lock taken 228 max wait 420 ms hold max 29 ms busy 0
+  egress log: 764 entries, verifies true
+run 2: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 282 ms; egress lock taken 150, retries 415, wait mean 27.3 ms max 239 ms, hold max 29 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (egress): 238 done, 0 failed; egress.jsonl.lock taken 238 max wait 331 ms hold max 43 ms busy 0
+  other-work (grants): 780 done, 0 failed; grants.json.lock taken 780 max wait 10 ms hold max 35 ms busy 0
+  other-work (state): 566 done, 0 failed; state.json.lock taken 566 max wait 8 ms hold max 34 ms busy 0; decisions.jsonl.lock taken 566 max wait 8 ms hold max 15 ms busy 0
+  other-work (egress): 223 done, 0 failed; egress.jsonl.lock taken 223 max wait 456 ms hold max 30 ms busy 0
+  egress log: 762 entries, verifies true
+run 3: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 346 ms; egress lock taken 150, retries 536, wait mean 37.3 ms max 310 ms, hold max 32 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (egress): 215 done, 0 failed; egress.jsonl.lock taken 215 max wait 328 ms hold max 421 ms busy 0
+  other-work (grants): 756 done, 0 failed; grants.json.lock taken 756 max wait 27 ms hold max 430 ms busy 0
+  other-work (state): 568 done, 0 failed; state.json.lock taken 568 max wait 400 ms hold max 40 ms busy 0; decisions.jsonl.lock taken 568 max wait 6 ms hold max 10 ms busy 0
+  other-work (egress): 213 done, 0 failed; egress.jsonl.lock taken 213 max wait 470 ms hold max 31 ms busy 0
+  egress log: 729 entries, verifies true
+TOTAL over 3 runs (900 reads): {"answered":900}
+latency HTTP p50 339 p95 577 max 784 ms; stdio p50 376 p95 599 max 947 ms
+== C 100k-entry log, other lock work x4
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 4 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 12.3 6.9 5.6
+run 1: replies {"answered":223,"empty success (no note)":77}
+  HTTP server process: reads 150, refusals {}, max handler 3105 ms; egress lock taken 150, retries 6181, wait mean 589.0 ms max 2772 ms, hold max 373 ms, waits over 1 s 24, busy 0, stale taken 0
+  other-work (egress): 301 done, 0 failed; egress.jsonl.lock taken 301 max wait 3310 ms hold max 406 ms busy 0
+  other-work (grants): 8644 done, 0 failed; grants.json.lock taken 8644 max wait 9 ms hold max 430 ms busy 0
+  other-work (state): 8003 done, 0 failed; state.json.lock taken 8003 max wait 27 ms hold max 332 ms busy 0; decisions.jsonl.lock taken 8003 max wait 11 ms hold max 42 ms busy 0
+  other-work (egress): 347 done, 0 failed; egress.jsonl.lock taken 347 max wait 3859 ms hold max 662 ms busy 0
+  egress log: 100949 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":223,"empty success (no note)":77}
+latency HTTP p50 3739 p95 6886 max 7599 ms; stdio p50 4226 p95 6886 max 7599 ms
+END
+
+== C1 100k log, egress work x2 only
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 6.9 6.8 6.0
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 2308 ms; egress lock taken 150, retries 4774, wait mean 436.6 ms max 2088 ms, hold max 311 ms, waits over 1 s 22, busy 0, stale taken 0
+  other-work (egress): 1208 done, 0 failed; egress.jsonl.lock taken 1208 max wait 2640 ms hold max 295 ms busy 0
+  other-work (egress): 1342 done, 0 failed; egress.jsonl.lock taken 1342 max wait 2690 ms hold max 251 ms busy 0
+  egress log: 102851 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":300}
+latency HTTP p50 2546 p95 4081 max 4669 ms; stdio p50 2554 p95 4295 max 6324 ms
+== C2 100k log, state work x2 only
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 5.0 5.9 5.7
+run 1: replies {"answered":283,"not JSON":17}
+  HTTP server process: reads 150, refusals {}, max handler 1815 ms; egress lock taken 150, retries 4125, wait mean 401.3 ms max 1094 ms, hold max 984 ms, waits over 1 s 2, busy 0, stale taken 0
+  other-work (state): 1984 done, 0 failed; state.json.lock taken 1984 max wait 29 ms hold max 86 ms busy 0; decisions.jsonl.lock taken 1984 max wait 65 ms hold max 295 ms busy 0
+  other-work (state): 1986 done, 0 failed; state.json.lock taken 1986 max wait 50 ms hold max 84 ms busy 0; decisions.jsonl.lock taken 1986 max wait 93 ms hold max 238 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":83,"gaveUp":10,"damaged":{}}
+  egress log: 100301 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":283,"not JSON":17}
+latency HTTP p50 3645 p95 6609 max 6723 ms; stdio p50 3846 p95 6692 max 7382 ms
+END
+
+== Test shape again with the decision-read counters (no other work)
+setup: 2 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 0 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 5.6 6.8 6.3
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 137 ms; egress lock taken 150, retries 248, wait mean 9.4 ms max 44 ms, hold max 26 ms, waits over 1 s 0, busy 0, stale taken 0
+  decision reads in the HTTP server process: {"loads":150,"retried":0,"gaveUp":0,"damaged":{}}
+  egress log: 301 entries, verifies true
+run 2: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 49 ms; egress lock taken 150, retries 212, wait mean 6.7 ms max 34 ms, hold max 16 ms, waits over 1 s 0, busy 0, stale taken 0
+  decision reads in the HTTP server process: {"loads":150,"retried":0,"gaveUp":0,"damaged":{}}
+  egress log: 301 entries, verifies true
+TOTAL over 2 runs (600 reads): {"answered":600}
+latency HTTP p50 115 p95 204 max 252 ms; stdio p50 115 p95 203 max 245 ms
+
+== Census of the gate logs (<repo>/gates, every cell that ran tests/sim-life-findings.test.ts)
+cells that ran the file: 598; failing with 'expected 299 to be 300': 6 (round1 tz-kolkata, round25 files-shuffled-1234, round25 tz-kiritimati-+14, round28 default-1, round30 files-shuffled-99, round40 locale-de), all before 10549c1 (which keeps the missed reply).
+cells since 10549c1 (rounds 41 to 45 and their aborted parts): about 75, failing 0; with a 1.1% rate, 0 of 75 has probability about 0.43, so the silence since proves nothing.
+Note on C2: the 17 'not JSON' replies are empty successes; the classifier of that run read a counter before it was initialised and fell to its catch (fixed after; C2 is repeated with the fixed classifier as C2b below).
+== C2b 100k log, state work x2 only (fixed classifier)
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 6.0 6.8 6.3
+  empty success: items 0, tokens 82
+  empty success: items 0, tokens 82
+  empty success: items 0, tokens 82
+run 1: replies {"answered":275,"empty success (no note)":25}
+  HTTP server process: reads 150, refusals {}, max handler 1738 ms; egress lock taken 150, retries 3877, wait mean 371.9 ms max 947 ms, hold max 782 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (state): 1917 done, 0 failed; state.json.lock taken 1917 max wait 36 ms hold max 377 ms busy 0; decisions.jsonl.lock taken 1917 max wait 100 ms hold max 268 ms busy 0
+  other-work (state): 1921 done, 0 failed; state.json.lock taken 1921 max wait 20 ms hold max 84 ms busy 0; decisions.jsonl.lock taken 1921 max wait 164 ms hold max 398 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":80,"gaveUp":12,"damaged":{}}
+  egress log: 100301 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":275,"empty success (no note)":25}
+latency HTTP p50 3608 p95 5067 max 5584 ms; stdio p50 3756 p95 5068 max 5739 ms
+END

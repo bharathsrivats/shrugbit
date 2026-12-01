@@ -1,0 +1,40 @@
+{
+  "name": "shrugbit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local vault for what AI apps know about you: every sentence sorted on your computer, every read gated and logged",
+  "license": "LicenseRef-PolyForm-Strict-1.0.0",
+  "type": "module",
+  "bin": {
+    "shrugbit": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "SHRUGBIT_PRACTICE=1 SHRUGBIT_HOME=./.demo tsx src/index.ts serve 3456 --with-shops",
+    "demo:open": "SHRUGBIT_HOME=./.demo tsx src/index.ts open 3456",
+    "demo:shops": "tsx src/index.ts demo-shops",
+    "gates": "sh scripts/gates.sh"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.4.0",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "better-sqlite3": "^11.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.1",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

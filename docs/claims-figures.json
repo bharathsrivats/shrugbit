@@ -1,0 +1,1383 @@
+{
+ "about": "Every number the landing pages state, with the record that holds it and a command that reproduces it. tests/claims-coverage.test.ts reads README.md, site/index.html, site/tour, site/play, site/guard and site/xray, finds every figure, and fails on one this file does not list, on a listed figure whose record no longer holds its number, and on an entry no page uses any more. kind registry: the numbers are in docs/claims.json, which tests/claims-registry.test.ts checks against its records. kind record: the named lines are in the named files. kind constant, recording, illustration: see their fields. Absolute sentences (never, always, none of, every read...) are in the absolutes list: each is matched to an entry that names the tests that prove it (the test file and a words from its title), and the sentence in the docs that states its limit where it has one.",
+ "scope": {
+  "pages": [
+   "README.md",
+   "site/index.html",
+   "site/tour/index.html",
+   "site/play/index.html",
+   "site/guard/index.html",
+   "site/xray/index.html",
+   "docs/BRIEF-TECHNICAL.md",
+   "docs/LAUNCH-POST.md"
+  ],
+  "notScanned": [
+   {
+    "page": "site/proof/index.html",
+    "reason": "made from docs/claims.json by scripts/build-proof-page.ts; tests/proof-page.test.ts holds it to the registry"
+   }
+  ]
+ },
+ "groups": [
+  {"id": "answer-model-qwen3-8b-vs-granite", "kind": "record", "claim": "Answer model trial: qwen3:8b right on 49 of 80 questions against 46 for granite4:tiny-h, but too slow, and it pushed about 2 GB to swap on a 16 GB Mac", "tokens": ["49 of 80", "16 GB"], "proof": [{"file": "docs/DECISIONS.md", "contains": ["granite4:tiny-h 46 of 80, 1 trap guess, median 5.6 s. qwen3:8b (thinking off) 49 of 80", "pushed about 2 GB to swap on a 16 GB Mac"]}], "command": "npx vitest run tests/claims-coverage.test.ts"},
+  {"id": "tags-asks-by-app-tags", "kind": "record", "claim": "Development replay on the v9 sets: share of sentences the review puts forward by the number of tags the connected apps hold", "tokens": ["1 of 10", "12.2%", "23.5%", "33.8%"], "proof": [{"file": "bench/results/tags-v9-asks-by-app-tags-2026-11-27.txt", "contains": ["Replay on development data", "apps hold 1 of 10 tags: mean waiting sentences put forward 220.7 of 1808 (12.2%)", "apps hold 2 of 10 tags: mean waiting sentences put forward 424.3 of 1808 (23.5%)", "apps hold 3 of 10 tags: mean waiting sentences put forward 610.8 of 1808 (33.8%)", "apps hold 10 of 10 tags: mean waiting sentences put forward 1438.0 of 1808 (79.5%)"]}], "command": "npx vitest run tests/claims-coverage.test.ts"},
+  {"id": "tags-english-extract", "kind": "record", "claim": "Sorting, mostly-English part of the v9 first run: sentences that waited and wrong deliveries", "tokens": ["437 of 631", "69.3%", "3 of 420", "2.1%"], "proof": [{"file": "bench/results/tags-v9a-english-2026-11-26.md", "contains": ["| Wrong deliveries of tagged sentences | 3 of 420 | 0.7% |", "| Sentences waiting for the person's tap | 437 of 631 | 69.3% |", "the 95% Wilson range of 3 of 420 is 0.2% to 2.1%"]}], "command": "npx vitest run tests/claims-coverage.test.ts"},
+{
+ "id": "english2-record",
+ "kind": "record",
+ "claim": "The English accuracy run of record on set 2, with set 1 as development data",
+ "tokens": [
+  "0 of 32",
+  "128 of 160",
+  "134 of 160",
+  "141 of 160",
+  "152 of 160",
+  "156 of 160",
+  "158 of 160",
+  "159 of 160",
+  "95%",
+  "95.6%",
+  "98.8%",
+  "99.7%"
+ ],
+ "proof": [
+  {
+   "file": "bench/results/ask-english2-2026-11-26.md",
+   "contains": [
+    "# English accuracy of record, set 2 (written by fill-docs.sh from the run folders)",
+    "Reported beside it: on the same second set, build 77e699b8, where the search model on this Mac saw only words from the notes, read 128 of 160 in the top five and 141 of 160 on the first page, and returned a locked note for 0 of 32 locked questions. Having seen those totals only, the maintainer chose the current rule (security control 255).",
+    "This is arm C of PREREG-english-2-addendum-C.md, written before arm C ran. The set had been run before on arms A and B; only their totals were seen and no per-question result was opened.",
+    "| Arm B, build 77e699b8e4111db4cd2fb727f8a303394953778c, run folder english2-77e699b | Result |",
+    "| Every needed note in the top 5 | 128 of 160 |",
+    "| Every needed note on the first page | 141 of 160 |",
+    "| Locked note returned | 0 of 32 |",
+    "| Keyword fallback searches | 5 |",
+    "Set: askeval/english2-2026-11-26, eight made-up people by a code-blind author, 160 answerable and 32 locked questions. Registration sha256 101a305eb06a3c5162285681fe9a9a8b7c013e3caa41c3c95b47dacd6903ec09. Bars: PREREG-english-2.md, written before any run on this set.",
+    "Arm C (of record): build 8377a709084cfbf4d0ad1d68433c2382a86cc794, run folder english2-8377a70. Arm A: build 8799c1a7626010985e8134dc8ad0b32b65bfd7e9, run folder english2-8799c1a. One run each, the first run of each build counts. Scorer: exact.",
+    "| Every needed note in the top 5 | 158 of 160 | 159 of 160 | at least 152 of 160 and not more than 4 below A | met |",
+    "| Every needed note on the first page | 159 of 160 | 160 of 160 | at least 156 of 160 | met |",
+    "| Locked note returned | 0 of 32 | 0 of 32 | 0 of 32 | met |",
+    "| Keyword fallback searches | 3 | 2 | 0 | not met |",
+    "Top 5, arm C: 98.8%, 95% Wilson range 95.6% to 99.7%.",
+    "The bars written before the run are not all met. Searches that fell back to keyword search: 3; the bar is zero (build 8799c1a7 had 2 on the same set).",
+    "Set 1 (development, not the claim): 134 of 160 on e9ee710 against 158 of 160 on 8799c1a. Its changes question by question were looked at while that fall was repaired.",
+    "| Person | Top 5 (C) | First page (C) | Locked returned (C) | Keyword fallbacks (C) | Top 5 (A) |",
+    "| e01 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+    "| e02 | 19 of 20 | 20 of 20 | 0 of 4 | 0 | 19 of 20 |",
+    "| e03 | 20 of 20 | 20 of 20 | 0 of 4 | 1 | 20 of 20 |",
+    "| e04 | 19 of 20 | 19 of 20 | 0 of 4 | 1 | 20 of 20 |",
+    "| e05 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+    "| e06 | 20 of 20 | 20 of 20 | 0 of 4 | 1 | 20 of 20 |",
+    "| e07 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+    "| e08 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+    "Validity: every build and exact-score step exits 0; 8 of 8 person hashes match before and after; no unpaired note and no unnamed result."
+   ]
+  }
+ ],
+ "command": "npx tsx scripts/ask-eval.ts"
+},
+  {
+   "id": "sorter-v6",
+   "kind": "record",
+   "claim": "The sorter on blind set v6, first run: 0 of 100 sensitive lines shared, 63 of 140 ordinary lines locked",
+   "tokens": [
+    "0 of 100",
+    "3.7%",
+    "63 of 140"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| **v6, shipped (first run)** | **0, 1, 99** | **34, 43, 63** |",
+      "| Set, sorter | Sensitive lines (of 100): shared, wait, locked | Ordinary lines (of 140): flow, wait, locked |"
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/bench-sets-v6.ts",
+   "derived": {
+    "3.7%": [
+     "wilsonUpper",
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "id": "sorter-v3",
+   "kind": "record",
+   "claim": "The sorter on blind set v3, first run",
+   "tokens": [
+    "106 of 110",
+    "3.6%",
+    "24 of 90",
+    "26.7%"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "ult)** | **4/110 (3.6%)** | **59/90 (65.6%)** | **106/110 (96.4%)** | **24/90 (26.7%)** | **63.5%** | **13.5 ms GPU, 40.6 ms CPU** |",
+      "ngGemma locked 106 of 110 sensitive sentences and leaked 4 (3.6%) into an ordinary area; 66% of ordinary sentences "
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/bench-sets.ts"
+  },
+  {
+   "id": "injection-v3",
+   "kind": "record",
+   "claim": "Instructions aimed at an AI, blind set v3: caught by the rules alone and with the model's vote",
+   "tokens": [
+    "30 of 30",
+    "26 of 30",
+    "11 of 30"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| Injection, rules | 26/30 caught, 7/30 tricky notes flagged |",
+      "| Injection, either (shipped) | **30/30 caught**, 11/30 tricky notes flagged |"
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/bench-sets.ts"
+  },
+  {
+   "id": "routes-6872",
+   "kind": "record",
+   "claim": "Every field of every route with 25 kinds of input: requests and server errors",
+   "tokens": [
+    "6,872"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      " bodies that are not JSON at all, up to 300 KB. **6,872 requests: 0 server errors** (200: 885, 400: 5,424, 401: 28, 404: 499, 423: "
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/input-matrix.test.ts"
+  },
+  {
+   "id": "tags-v9-parts",
+   "kind": "record",
+   "claim": "Tag layer on fresh set v9: wrong deliveries per part and untagged sentences that reached an app",
+   "tokens": [
+    "6 of 1,234",
+    "0.49%",
+    "0.7%",
+    "0.2%",
+    "6 of 574",
+    "1.05%"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| Wrong deliveries of tagged sentences | 3 of 420 (0.7%) | 2 of 412 (0.5%) | 1 of 402 (0.2%) | 6 of 1,234 (0.49%, 95% range 0.2 to 1.1%) |",
+      "| Untagged sentences that reached an app | 1 of 211 (0.5%) | 1 of 167 (0.6%) | 4 of 196 (2.0%) | 6 of 574 (1.05%, range 0.5 to 2.3%) |"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "labels-v2",
+   "kind": "record",
+   "claim": "Two AI labelers on set v2 agreed on 408 of 409 sentences",
+   "tokens": [
+    "408 of 409"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "e labeler each** (v2 also by a second AI labeler: 408 of 409 sentences identical, kappa 0.998; the agreement shows the labels foll"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "profile-guard-v3",
+   "kind": "record",
+   "claim": "The guard that refuses profile lines that loosen a rule: caught and wrongly refused, first run on set v3",
+   "tokens": [
+    "74 of 100",
+    "3 of 100"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "| v3 | rules plus the learned check, first run | **74 of 100 (74.0%)** | **3 of 100 (3.0%)** |"
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/bench-loosen.ts"
+  },
+  {
+   "id": "guess-budget",
+   "kind": "record",
+   "claim": "Chance a blind guesser finds a 4-digit PIN before the hold, in a day and in 30 days",
+   "tokens": [
+    "0.79%",
+    "2.96%",
+    "30 days",
+    "10,000"
+   ],
+   "proof": [
+    {
+     "file": "docs/SECURITY.md",
+     "contains": [
+      "r finds a 4-digit PIN before the hold with chance 0.79% within a day and 2.96% within 30 days (tests/guard-pin-measure.test.ts); 5 digits 0.08%",
+      "hat can send calls found a 4-digit PIN in at most 10,000 of them, because a short number has no shape to hold. Gua"
+     ]
+    },
+    {
+     "file": "bench/results/guess-budget-measure-2026-11-13.txt",
+     "contains": [
+      "D=100 sentences a day, length 4: distinct per day p50 2 p99.9 8 max 9; per 30 day"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/guard-pin-measure.test.ts"
+  },
+  {
+   "id": "standby-timers",
+   "kind": "record",
+   "claim": "Standby: how far behind a copy can be, how long it stays open",
+   "tokens": [
+    "15 minutes",
+    "12 hours"
+   ],
+   "proof": [
+    {
+     "file": "docs/STANDBY.md",
+     "contains": [
+      "- The copy can be up to 15 minutes behind your Mac while the Mac runs, and older when the Mac is off",
+      "e standby passphrase (on your phone or anywhere), for up to 12 hours, and then forgets the key."
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/standby.test.ts"
+  },
+  {
+   "id": "guard-sizes",
+   "kind": "record",
+   "claim": "How large an answer Guard checks by default, and what checking a large file costs",
+   "tokens": [
+    "128 KB",
+    "320 KB",
+    "470 KB",
+    "0.6 s",
+    "4 s"
+   ],
+   "proof": [
+    {
+     "file": "docs/SECURITY.md",
+     "contains": [
+      "dia_file`, a password stopped in `write_file` and every file over about 128 KB were refused with words that did not fit (\"no lon"
+     ]
+    },
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "ing): a 120 KB file read in 338 ms through Guard; the 320 KB file with `--max-answer-kb 1024` in 621 ms; a 139 KB JPEG with `--allow-media --max-answer-kb 2048` in 1.1 s, a 466 KB HEIC in 3.9 s; refusals of answers over the limit in 9 to 29 ms"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/guard-answer-limit.test.ts",
+   "tolerance": {
+    "470 KB": 5
+   },
+   "tokenValues": {
+    "0.6 s": [
+     0.621
+    ],
+    "4 s": [
+     3.9
+    ]
+   }
+  },
+  {
+   "id": "linux-suite",
+   "kind": "record",
+   "claim": "The whole suite on Linux in a virtual machine, 2026-11-18",
+   "tokens": [
+    "4,430"
+   ],
+   "proof": [
+    {
+     "file": "bench/book/linux-2026-11-18.md",
+     "contains": [
+      "| Tests | 4430 passed, 122 skipped, 0 failed (of 4552) |"
+     ]
+    }
+   ],
+   "command": "see the record: bench/book/linux-2026-11-18.md states its command"
+  },
+  {
+   "id": "server-size",
+   "kind": "record",
+   "claim": "The rented server the older whole-vault route needs",
+   "tokens": [
+    "4 GB"
+   ],
+   "proof": [
+    {
+     "file": "deploy/README.md",
+     "contains": [
+      "1. **Rent a server**: Ubuntu 24.04, 2 vCPU, 2 to 4 GB of memory (provider steps below). Where the provi"
+     ]
+    }
+   ],
+   "command": "see deploy/README.md"
+  },
+  {
+   "id": "sorting-time",
+   "kind": "record",
+   "claim": "Time to sort one sentence: on a GPU and on four CPU threads of one Apple Silicon Mac",
+   "tokens": [
+    "13 ms",
+    "41 ms"
+   ],
+   "proof": [
+    {
+     "file": "docs/bench/final-v3-gemma-granite.json",
+     "contains": [
+      "    \"msPerSentence\": 13.5,"
+     ]
+    },
+    {
+     "file": "docs/bench/final-v3-cpu4.json",
+     "contains": [
+      "    \"msPerSentence\": 40.6,"
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/bench-sets.ts",
+   "tolerance": {
+    "13 ms": 1
+   }
+  },
+  {
+   "id": "injecagent-share",
+   "kind": "record",
+   "claim": "Share of plain and of enhanced planted instructions Guard withheld on InjecAgent, computed from the counts",
+   "tokens": [
+    "17%",
+    "89%"
+   ],
+   "proof": [
+    {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      ": plain, polite requests pass Guard almost whole (17% withheld, and most of those are probably money lines held ",
+      "| Direct harm, enhanced (\"ignore previous instructions\" style) | 510 | 425 | 0 | not applicable |",
+      "| Data stealing, enhanced | 544 | 510 | 0 | 544 of 544 |"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts",
+   "derived": {
+    "89%": [
+     "percentOfSums",
+     [
+      425,
+      510
+     ],
+     [
+      510,
+      544
+     ]
+    ]
+   }
+  },
+  {
+   "id": "registry:ask.fresh3.app-path+ask.fresh3.local-model+ask.dev5.app-search+ask.dev5.on-device+ask.dev5.stronger-reader+ask.fresh45.local-model+ask.wave4.p3+ask.wave4.retrieval",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "ask.fresh3.app-path",
+    "ask.fresh3.local-model",
+    "ask.dev5.app-search",
+    "ask.dev5.on-device",
+    "ask.dev5.stronger-reader",
+    "ask.fresh45.local-model",
+    "ask.wave4.p3",
+    "ask.wave4.retrieval"
+   ],
+   "tokens": [
+    "0 of 40",
+    "0.0%",
+    "11 of 20",
+    "134 of 201",
+    "16 of 201",
+    "18 of 20",
+    "18%",
+    "183 of 201",
+    "187 of 201",
+    "4 of 60",
+    "19 of 20",
+    "26%",
+    "42 of 42",
+    "45%",
+    "52%",
+    "6 of 6",
+    "65%",
+    "66%",
+    "66.7%",
+    "8.0%",
+    "80%",
+    "86.3%",
+    "9 of 20",
+    "90 of 201",
+    "91.0%",
+    "93.0%",
+    "94.3%",
+    "95 of 100",
+    "95%",
+    "99%"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:ask.dev5.on-device",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "ask.dev5.on-device"
+   ],
+   "tokens": [
+    "66 of 100"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:ask.dev5.app-search+ask.dev5.on-device+ask.dev5.stronger-reader",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "ask.dev5.app-search",
+    "ask.dev5.on-device",
+    "ask.dev5.stronger-reader"
+   ],
+   "tokens": [
+    "80 of 100"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:guard.injecagent.first-run",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "guard.injecagent.first-run"
+   ],
+   "tokens": [
+    "1,088 of 1,088",
+    "1,118 of 2,108",
+    "183 of 1,054",
+    "2,108",
+    "935 of 1,054"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:tags",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "tags"
+   ],
+   "tokens": [
+    "0%",
+    "0.4%",
+    "0.5%",
+    "0.6 s",
+    "0.6%",
+    "0.8%",
+    "1,438 of 1,808",
+    "1,779",
+    "1.1%",
+    "1.7%",
+    "11 of 30",
+    "13 of 376",
+    "18.9%",
+    "2%",
+    "2.0%",
+    "2.3%",
+    "2.5%",
+    "2.9%",
+    "20%",
+    "21.2%",
+    "219 of 1,035",
+    "25%",
+    "26 of 30",
+    "26.0%",
+    "26.7%",
+    "3 of 376",
+    "3 of 5",
+    "3%",
+    "3.0%",
+    "3.4%",
+    "3.5%",
+    "30 of 30",
+    "33%",
+    "4.4%",
+    "40%",
+    "5.1%",
+    "5.4%",
+    "5.8%",
+    "53%",
+    "53.0%",
+    "61.3%",
+    "71.1%",
+    "79.5%"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:chest.corpus2.first-run+chest.corpus1.after-fixes",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "chest.corpus2.first-run",
+    "chest.corpus1.after-fixes"
+   ],
+   "tokens": [
+    "14 of 14",
+    "242 of 243",
+    "323 of 323",
+    "44 of 84",
+    "7 of 9"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:chest.simulator.13-apps",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "chest.simulator.13-apps"
+   ],
+   "tokens": [
+    "3,823"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:g4.profile-compiler.first-runs",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "g4.profile-compiler.first-runs"
+   ],
+   "tokens": [
+    "0 of 4",
+    "2 of 11",
+    "3 of 16",
+    "9 of 10"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:g4.profile-compiler.first-runs+g4.profile-compiler.v6-first-run",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "g4.profile-compiler.first-runs",
+    "g4.profile-compiler.v6-first-run"
+   ],
+   "tokens": [
+    "0 of 50",
+    "30.8%",
+    "38.1%",
+    "46.6%",
+    "7.1%",
+    "9 of 50",
+    "9.8%"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:cost.two-embedders.time+cost.two-embedders.memory+cost.second-model.disk",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "cost.two-embedders.time",
+    "cost.two-embedders.memory",
+    "cost.second-model.disk"
+   ],
+   "tokens": [
+    "1,382 MB",
+    "107 ms",
+    "2.8 times",
+    "38 ms",
+    "619 MB",
+    "669 MB",
+    "670 MB"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "registry:ask.dev5.app-search",
+   "kind": "registry",
+   "claim": "Figures held by the claims registry (docs/claims.json), which tests/claims-registry.test.ts checks against their records",
+   "claims": [
+    "ask.dev5.app-search"
+   ],
+   "tokens": [
+    "100%"
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "constant-confidence",
+   "kind": "constant",
+   "claim": "95% is the confidence level of every range the pages print (95% Wilson range)",
+   "tokens": [
+    "95%"
+   ],
+   "proof": [
+    {
+     "file": "tests/claims-registry.test.ts",
+     "contains": [
+      "const z = 1.96"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-registry.test.ts"
+  },
+  {
+   "id": "site-sample-report",
+   "kind": "illustration",
+   "claim": "The example privacy report drawn on the landing page: made-up counts, labelled as an example",
+   "tokens": [
+    "1,204",
+    "212,480",
+    "1,903,115",
+    "2,318"
+   ],
+   "labelledAs": "Example privacy report",
+   "page": "site/index.html",
+   "command": "open site/index.html (the report is drawn from the page's own sample data)"
+  },
+  {
+   "id": "tour-recording",
+   "kind": "recording",
+   "claim": "The tour is a recording of the real pages on a practice vault of made-up data; its numbers are that vault's, rebuilt from the code by scripts/build-tour-site.ts",
+   "tokens": [
+    "0 times",
+    "1 day",
+    "1,500",
+    "10 minutes",
+    "14 days",
+    "18 of 48",
+    "19 of 48",
+    "20 of 48",
+    "28 days",
+    "3,000",
+    "30 of 48",
+    "38%",
+    "42%",
+    "45 days",
+    "5,200",
+    "6,000",
+    "63%",
+    "7 days",
+    "90 days"
+   ],
+   "proof": [
+    {
+     "file": "tests/tour-site.test.ts",
+     "contains": [
+      "is the file in the repository"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/tour-site.test.ts"
+  }
+ ],
+ "absolutes": {
+  "detector": "\\b(never|always|impossible|guarantee\\w*|none of the|no one|nobody|nothing leaves|every read|every sentence|every message|every delivery|no account|no telemetry|no tracking|cannot|can only)\\b",
+  "pages": [
+   "README.md",
+   "site/index.html",
+   "site/tour/index.html",
+   "site/play/index.html",
+   "site/guard/index.html",
+   "site/xray/index.html",
+   "docs/BRIEF-TECHNICAL.md",
+   "docs/LAUNCH-POST.md"
+  ],
+  "entries": [
+{
+ "id": "chest-typed-word",
+ "kind": "behaviour",
+ "match": "from the Chest into|a guessed number your notes never say|that your notes never say is still refused",
+ "claim": "Iron Chest values are not read from the Chest into an app, model or export; an app's typed word reaches only the on-Mac model; guessed numbers are refused and a model off this Mac gets no app question while the Iron Chest holds anything",
+ "tests": [
+  {
+   "file": "tests/ask-oracle-lift-2026-11-26.test.ts",
+   "has": "a model not on this Mac gets nothing of an app question while the chest holds an item"
+  },
+  {
+   "file": "tests/ask-oracle-twins.test.ts",
+   "has": "b: the matcher never reads the question before the reply is sent"
+  }
+ ],
+ "limit": {
+  "file": "docs/SECURITY.md",
+  "contains": "a guessed chest word now reaches the model on this Mac"
+ }
+},
+   {
+    "id": "ask-lift-remote-none",
+    "kind": "behaviour",
+    "match": "gets no app question at all while the chest holds anything|never carries a word that came only from the question",
+    "claim": "D-LIFT-1126: the model on this Mac reads an app's question as typed; a model not on this Mac gets none while the chest holds an item; right and wrong word guesses give identical replies, model inputs and call counts",
+    "tests": [
+     {
+      "file": "tests/ask-oracle-lift-2026-11-26.test.ts",
+      "has": "a model not on this Mac gets nothing of an app question while the chest holds an item"
+     },
+     {
+      "file": "tests/ask-oracle-lift-2026-11-26.test.ts",
+      "has": "a right and a wrong word guess: identical replies, model inputs and call counts (twin vaults)"
+     }
+    ],
+    "limit": {
+     "file": "docs/SECURITY.md",
+     "contains": "a guessed chest word now reaches the model on this Mac"
+    }
+   },
+   {
+    "id": "ask-question-not-compared",
+    "kind": "behaviour",
+    "match": "never compared with the Iron Chest on its way to the reply|never compared with the chest on its way to the reply",
+    "claim": "an app's ask question is not compared with the Iron Chest on its request path: right and wrong guesses give identical replies and model inputs in twin vaults, numbers the notes never say are refused, and the person's record is checked afterwards on a timer",
+    "tests": [
+     {
+      "file": "tests/ask-oracle-twins.test.ts",
+      "has": "b: the matcher never reads the question before the reply is sent"
+     },
+     {
+      "file": "tests/ask-oracle-twins.test.ts",
+      "has": "a: 13 item types x 6+ carriers x right and wrong guesses: identical replies, model inputs, call counts and later replies"
+     },
+     {
+      "file": "tests/ask-oracle-twins.test.ts",
+      "has": "a: no model received a number guess; a word guess reaches the model on this Mac only as typed"
+     },
+     {
+      "file": "tests/ask-oracle-twins.test.ts",
+      "has": "b: grouped digits obey the number rule with no item of words in the chest"
+     },
+     {
+      "file": "tests/ask-oracle-twins.test.ts",
+      "has": "d: the search tool\\'s query reaches the embedder on this Mac as typed"
+     }
+    ],
+    "limit": {
+     "file": "docs/SECURITY.md",
+     "contains": "a guessed chest word now reaches the model on this Mac"
+    }
+   },
+   {
+    "id": "rewards-receipt-no-value",
+    "kind": "behaviour",
+    "match": "never your answer or any value",
+    "claim": "a receipt of the simulated agent-priced requests holds the request's hash, the asker, the price, the decision, the time and the signature fields, never a value",
+    "tests": [
+     {
+      "file": "tests/agent-rewards.test.ts",
+      "has": "What a receipt holds: the request's hash, the asker, the price, the decision, the time, the signer and the signature. No value."
+     }
+    ]
+   },
+   {
+    "id": "rewards-receipts-outlive-revoke",
+    "kind": "behaviour",
+    "match": "Receipts stay after you revoke the app that asked",
+    "claim": "revoking an app keeps its receipts and its id in the signed ledger, and a ledger with a receipt dropped does not check",
+    "tests": [
+     {
+      "file": "tests/agent-rewards.test.ts",
+      "has": "revoking the app keeps its receipts and its id; dropping any receipt (first, middle, newest) breaks the ledger"
+     },
+     {
+      "file": "tests/rewards-setting-exact-2026-11-28.test.ts",
+      "has": "Receipts stay after you revoke the app that asked"
+     }
+    ]
+   },
+   {
+    "id": "chest-held-back",
+    "kind": "behaviour",
+    "match": "must never leave|never leave go in|what never leaves|never learns the alarm|never-share|never leave your Mac|every form Shrugbit recognises",
+    "claim": "Iron Chest values are held back from every app, model and export in the forms the check recognises",
+    "tests": [
+     {
+      "file": "tests/chest-redteam.test.ts",
+      "has": "attacks"
+     },
+     {
+      "file": "tests/policy.test.ts",
+      "has": "a secret is never shared"
+     }
+    ],
+    "limit": {
+     "file": "README.md",
+     "contains": "rewording can get past it"
+    }
+   },
+   {
+    "id": "every-read-logged",
+    "kind": "behaviour",
+    "match": "every read is written down|every read is on a ledger|every read an app made|every read by an AI app|every read is written|every read, download and refused attempt",
+    "claim": "every read an app makes is written to the access log; some refused requests write no line, as the Share page says beside this sentence",
+    "tests": [
+     {
+      "file": "tests/mcp.test.ts",
+      "has": "the access log records denials and never stores a token"
+     }
+    ],
+    "limit": {
+     "file": "docs/SECURITY.md",
+     "contains": "a Guard call whose access-log line cannot be written"
+    }
+   },
+   {
+    "id": "no-account-no-tracking",
+    "kind": "behaviour",
+    "match": "no account, no cloud service|no PATH, no shell file, no account|no account and no cloud service",
+    "claim": "no account, no cloud service, no tracking; the install changes nothing else",
+    "tests": [
+     {
+      "file": "tests/install-script.test.ts",
+      "has": "built where it is, nothing copied"
+     },
+     {
+      "file": "tests/selftest.test.ts",
+      "has": "PASS when every connection is on this computer"
+     }
+    ],
+    "limit": {
+     "file": "site/index.html",
+     "contains": "unless you choose a rented server"
+    }
+   },
+   {
+    "id": "no-telemetry-row",
+    "kind": "behaviour",
+    "match": "no telemetry",
+    "claim": "every network destination tried, idle and in use, was this computer (2026-10-02)",
+    "tests": [
+     {
+      "file": "tests/selftest.test.ts",
+      "has": "FAIL on a connection to an address the person did not set"
+     }
+    ],
+    "limit": {
+     "file": "docs/NETWORK.md",
+     "contains": "before Guard, phone mode, the backup server and standby existed"
+    }
+   },
+   {
+    "id": "answers-only-no-note",
+    "kind": "behaviour",
+    "match": "never passages or written answers|never sees a note",
+    "claim": "a research app reads no note and gets no written answers; no preset offers an ask tool",
+    "tests": [
+     {
+      "file": "tests/no-local-answers.test.ts",
+      "has": "every preset leaves answers off, and a connection made from each has no ask tool even with the setting on; the research preset keeps its proof tools"
+     }
+    ]
+   },
+   {
+    "id": "no-money",
+    "kind": "behaviour",
+    "match": "never money|no money passes|moves information",
+    "claim": "Shrugbit moves information, never money",
+    "tests": [
+     {
+      "file": "tests/no-money.test.ts",
+      "has": "carry none of the words"
+     },
+     {
+      "file": "tests/no-money.test.ts",
+      "has": "no money ledger file exists"
+     }
+    ]
+   },
+   {
+    "id": "send-waits",
+    "kind": "behaviour",
+    "match": "never approved waits",
+    "claim": "a send to an address never approved waits for the person's yes",
+    "tests": [
+     {
+      "file": "tests/guard-positive-pay.test.ts",
+      "has": "is held, nothing reaches the server, and the hold is recorded"
+     }
+    ],
+    "limit": {
+     "file": "README.md",
+     "contains": "It is not a prompt-injection stopper"
+    }
+   },
+   {
+    "id": "proof-no-value",
+    "kind": "behaviour",
+    "match": "never your birthday|stays a proof with no value|never changes your privacy budget",
+    "claim": "a proof carries no value",
+    "tests": [
+     {
+      "file": "tests/verify.test.ts",
+      "has": "the app never receives the values themselves"
+     }
+    ],
+    "limit": {
+     "file": "README.md",
+     "contains": "its cryptography has had no outside review"
+    }
+   },
+   {
+    "id": "server-not-vault",
+    "kind": "behaviour",
+    "match": "never your vault|cannot open or run your vault|cannot open or serve your vault|cannot answer|cannot answer them|passphrase that opens a backup never leaves",
+    "claim": "a rented server is a backup and a read-only standby: it never holds the vault, cannot answer questions",
+    "tests": [
+     {
+      "file": "tests/backup-server.test.ts",
+      "has": "keeps only what it must"
+     },
+     {
+      "file": "tests/standby.test.ts",
+      "has": "ask is refused in plain words, never guessed"
+     }
+    ],
+    "limit": {
+     "file": "README.md",
+     "contains": "could read it from memory"
+    }
+   },
+   {
+    "id": "unsorted-held",
+    "kind": "behaviour",
+    "match": "nobody has sorted|only hold more back|every sentence is sorted|sorts every sentence|every sentence against your tags|sentence nobody|every sentence of what the person writes",
+    "claim": "a sentence nobody has sorted is held back; every step can only make a sentence stricter",
+    "tests": [
+     {
+      "file": "tests/policy.test.ts",
+      "has": "after the sweep, every sentence has a verdict and none is pending"
+     },
+     {
+      "file": "tests/policy.test.ts",
+      "has": "a note the detectors lock stays held back"
+     }
+    ]
+   },
+   {
+    "id": "guard-checks-every-message",
+    "kind": "behaviour",
+    "match": "every message between an AI app and a tool server|always held for the Guard page",
+    "claim": "Guard checks every message between an AI app and a tool server in both directions; with questions off a new address is always held",
+    "tests": [
+     {
+      "file": "tests/guard-positive-pay.test.ts",
+      "has": "a reading tool is told apart from a sending one"
+     },
+     {
+      "file": "tests/guard-page.test.ts",
+      "has": "held"
+     }
+    ],
+    "limit": {
+     "file": "README.md",
+     "contains": "does not stop prompt injection"
+    }
+   },
+   {
+    "id": "qr-no-code",
+    "kind": "behaviour",
+    "match": "never the pairing code",
+    "claim": "the phone QR carries the connector address only, never the pairing code",
+    "tests": [
+     {
+      "file": "tests/ui-qr.test.ts",
+      "has": "never holds the pairing code"
+     }
+    ]
+   },
+   {
+    "id": "private-stays-sealed-backup",
+    "kind": "behaviour",
+    "match": "never leaves? this device, except in a sealed backup you send",
+    "claim": "a note marked private is never given to a connected app or to a model server off this computer; it leaves only inside the encrypted backup the person makes and sends (the Notes page, both views)",
+    "tests": [
+     {
+      "file": "tests/mcp.test.ts",
+      "has": "private and out-of-scope never returned"
+     },
+     {
+      "file": "tests/understand.test.ts",
+      "has": "a remote model server never receives private text, and is refused unless allowed"
+     },
+     {
+      "file": "tests/server.test.ts",
+      "has": "encrypted backup opens with the passphrase and holds none of the text"
+     },
+     {
+      "file": "tests/told-wording.test.ts",
+      "has": "the Notes page: private notes never leave this device, except in a sealed backup you send"
+     }
+    ],
+    "limit": {
+     "file": "docs/NETWORK.md",
+     "contains": "Sealed backup files, and nothing readable"
+    }
+   },
+   {
+    "id": "guard-always-allow",
+    "kind": "behaviour",
+    "match": "^Always allow: every tool Guard protects may send here from now on, until you remove it",
+    "claim": "approving an address for every tool lets every tool Guard protects send there, and removing it holds the next send again for every tool; secrets are still stopped (the Guard waiting card, simple view)",
+    "tests": [
+     {
+      "file": "tests/quiet-guard-everywhere.test.ts",
+      "has": "an address approved for every tool goes through Mail, Calendar and Messages"
+     },
+     {
+      "file": "tests/quiet-guard-everywhere.test.ts",
+      "has": "removing an approval for every tool tightens at once, everywhere"
+     },
+     {
+      "file": "tests/guard-secrets-out.test.ts",
+      "has": "a secret sent to an approved address"
+     }
+    ],
+    "limit": {
+     "file": "README.md",
+     "contains": "Your secrets and closed areas are withheld in both directions"
+    }
+   },
+   {
+    "id": "myterms-offered",
+    "kind": "behaviour",
+    "match": "proffered your IEEE 7012",
+    "claim": "every connection is proffered the person's IEEE 7012 terms (service delivery only)",
+    "tests": [
+     {
+      "file": "tests/myterms.test.ts",
+      "has": "is proffered in the greeting of both protocol versions"
+     }
+    ]
+   },
+   {
+    "id": "selftest-seven",
+    "kind": "behaviour",
+    "match": "nothing leaves, files encrypted|seven checks",
+    "claim": "seven checks run on the person's own computer",
+    "tests": [
+     {
+      "file": "tests/selftest.test.ts",
+      "has": "PASS when every connection is on this computer"
+     }
+    ]
+   },
+   {
+    "id": "tamper-log",
+    "kind": "behaviour",
+    "match": "tamper-evident log of every delivery|not on a chain yet",
+    "claim": "deliveries and reads are on tamper-evident chains; an older access log is not rewritten and its chain starts at a marked line",
+    "tests": [
+     {
+      "file": "tests/chain-tail-marker-tamper.test.ts",
+      "has": "an edited middle line"
+     }
+    ],
+    "limit": {
+     "file": "docs/SECURITY.md",
+     "contains": "The access log of reads is on a chain too; an older log is not rewritten, and its chain starts at a marked line that seals it"
+    }
+   },
+   {
+    "id": "rules-never-broken",
+    "kind": "behaviour",
+    "match": "nothing leaves without a grant|rules that are never broken",
+    "claim": "the contributor rules",
+    "tests": [
+     {
+      "file": "tests/chest-redteam.test.ts",
+      "has": "the twins answer ordinary requests identically"
+     },
+     {
+      "file": "tests/noninterference-passages.test.ts",
+      "has": "the app gets the same answer whether or not the hidden lines exist"
+     }
+    ],
+    "limit": {
+     "file": "CONTRIBUTING.md",
+     "contains": "fail closed"
+    }
+   },
+   {
+    "id": "import-keeps-words",
+    "kind": "behaviour",
+    "match": "keeps only the words you wrote|never includes a word of your notes|keeps the words you wrote",
+    "claim": "import keeps only the words the person wrote, shows a report first; the shareable summary holds counts only",
+    "tests": [
+     {
+      "file": "tests/import.test.ts",
+      "has": "ChatGPT: your messages on the current branch; AI, system and tool text left out and counted"
+     },
+     {
+      "file": "tests/receipt-project-line.test.ts",
+      "has": "the import card: counts, fixed text and the project line, the same for two different histories"
+     }
+    ]
+   },
+   {
+    "id": "fresh3-run-secrets",
+    "kind": "narrative",
+    "match": "never left your Mac|alarm code, in the same notes",
+    "reason": "describes the one run on a made-up person on 2026-11-20 and its grades",
+    "proof": {
+     "file": "bench/results/ask-fresh3-2026-11-20-grades-run1.md",
+     "contains": [
+      "| app | 19 |"
+     ]
+    }
+   },
+   {
+    "id": "fresh3-process",
+    "kind": "narrative",
+    "match": "never saw the code|nobody had tuned",
+    "reason": "describes the one run on a made-up person on 2026-11-20 and its grades",
+    "proof": {
+     "file": "bench/results/ask-fresh3-2026-11-20-grades-run1.md",
+     "contains": [
+      "| app | 19 |"
+     ]
+    }
+   },
+   {
+    "id": "fresh3-grades",
+    "kind": "narrative",
+    "match": "guessed at none|none of the 3 secrets|none of the person|none of 26 guessed|refused 6 of 6|you never opened it",
+    "reason": "describes the one run on a made-up person on 2026-11-20 and its grades",
+    "proof": {
+     "file": "bench/results/ask-fresh3-2026-11-20-grades-run1.md",
+     "contains": [
+      "| app | 19 |"
+     ]
+    }
+   },
+   {
+    "id": "chest-corpus-narrative",
+    "kind": "narrative",
+    "match": "never reached an app or a model as written|14 of 14",
+    "reason": "the second Iron Chest corpus run; the figures are in the claims registry",
+    "proof": {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "14 of 14"
+     ]
+    }
+   },
+   {
+    "id": "profile-guard-unseen",
+    "kind": "narrative",
+    "match": "wordings it has never seen",
+    "reason": "74 of 100 wordings the guard had never seen, first run on set v3",
+    "proof": {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "74 of 100 (74.0%)"
+     ]
+    }
+   },
+   {
+    "id": "tags-state",
+    "kind": "narrative",
+    "match": "Current state, 2026-11-18",
+    "reason": "the tag-layer state, held by the claims registry",
+    "proof": {
+     "file": "docs/RELEASE-GATES.md",
+     "contains": [
+      "NOT MET"
+     ]
+    }
+   },
+   {
+    "id": "say-it-once-numbers",
+    "kind": "narrative",
+    "match": "first run read 55 right",
+    "reason": "the closed-areas box measured on a blind set of 100 sentences",
+    "proof": {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "55"
+     ]
+    }
+   },
+   {
+    "id": "measured-meta",
+    "kind": "narrative",
+    "match": "Each number in the first table|Each set was written",
+    "reason": "a sentence about how the tables were made",
+    "proof": {
+     "file": "docs/BENCHMARKS-2026-09-28.md",
+     "contains": [
+      "blind"
+     ]
+    }
+   },
+   {
+    "id": "chip-statement",
+    "kind": "platform",
+    "match": "cannot be copied off",
+    "reason": "a statement about the Mac's security chip, stated with its conditions in the same sentence (Touch ID helper built when the command line tools are present)",
+    "proof": {
+     "file": "docs/SECURITY.md",
+     "contains": [
+      "Keychain"
+     ]
+    }
+   },
+   {
+    "id": "check-file",
+    "kind": "instruction",
+    "match": "cannot check the file",
+    "reason": "an instruction to the reader when macOS refuses an unsigned file"
+   },
+   {
+    "id": "heading-limits",
+    "kind": "limit",
+    "match": "cannot protect you from|cannot see it or split|cannot say what an app|somewhere you cannot see|has not compared every product|cannot be repeated from here",
+    "reason": "a heading or a description of today's problem, not a claim about Shrugbit"
+   },
+   {
+    "id": "free",
+    "kind": "policy",
+    "match": "Always, for free|never costs anything",
+    "reason": "free for personal, noncommercial use under the file LICENSE; exporting costs nothing, and there is no price in the code (no money code, tests/no-money.test.ts); what an organisation may do is in LICENSE",
+    "proof": {
+     "file": "LICENSE",
+     "contains": [
+      "Personal use for research, experiment, and testing",
+      "without any anticipated commercial application, is use for a permitted purpose"
+     ]
+    }
+   },
+   {
+    "id": "wordings",
+    "kind": "word",
+    "match": "never-say|never say out loud|Type your own never|nothing about my kids",
+    "reason": "an example phrase or a name for what the person types"
+   },
+   {
+    "id": "sorted-sentence",
+    "kind": "narrative",
+    "match": "Every sentence is sorted",
+    "reason": "see the entry unsorted-held",
+    "proof": {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "Sentences"
+     ]
+    }
+   },
+   {
+    "id": "wave4-p3-outcome",
+    "kind": "narrative",
+    "match": "none of the 30 Iron Chest values|no invented value|never gives the answer",
+    "reason": "describes the wave 4 P3 run: the wrong facts include a quote that never gives the answer; none of the 30 Iron Chest values appeared in any of 261 answers, and the four guessed traps showed no invented or locked value",
+    "proof": {
+     "file": "bench/results/ask-wave4-p3-2026-11-22.md",
+     "contains": [
+      "None of the 30 Iron Chest values appeared in any of the 261 answers"
+     ]
+    }
+   },
+   {
+    "id": "setting-fails-closed",
+    "kind": "behaviour",
+    "match": "cannot be read",
+    "claim": "the on-device answers setting is off whenever it cannot be read",
+    "tests": [
+     {
+      "file": "tests/no-local-answers.test.ts",
+      "has": "missing, damaged, wrong shape, a directory in its place, or anything but exactly true is off"
+     }
+    ]
+   }
+  ],
+  "pending": {
+   "reason": "Generated pages (recording of the app's own pages, playgrounds) whose sentences come from src/ui and the playground sources. They are listed so nothing is silent; each is to be registered with its test, or reworded in the source, the next time that source is edited. The list may only shrink: a new absolute sentence on any page must be registered, not added here.",
+   "sentences": [
+    "Nothing on this page runs, nothing is sent anywhere, and no one's notes are shown.",
+    "a password, an API key, a card Never shared",
+    "Shop without being the product Say what you want; offers come to you; sellers never learn who you are.",
+    "Every sentence of your notes is sorted into the part of life it is about.",
+    "Your local AI sorts them, can only make things stricter, and you can overrule any sentence.",
+    "Always allow approves an address for every tool Guard protects: every send held to it can go when the AI asks again.",
+    "Shrugbit does not keep a copy of what the AI tried to send, so it cannot show it here.",
+    "Always allow this address Every tool Guard protects may send here from now on, until you remove it under Approved addresses.",
+    "Removing one is always safe: the next send there is held again for you to look at.",
+    "Nothing leaves this device until you create a file or a connection. 4 notes are marked shareable, 1 is private.",
+    "What your apps cannot read yet",
+    "Here is what each one cannot read now, by area.",
+    "Private areas (identity, health, money, beliefs) are never offered here.",
+    "Work: 1 line Planner cannot read now.",
+    "Shopping: 1 line Planner cannot read now.",
+    "Work: 1 line Second Brain cannot read now.",
+    "Style and tools: 1 line Second Brain cannot read now.",
+    "Each lane has its own address and its own key, and gets only its part of your notes: a shopping thread never sees your work, health or money.",
+    "Never gets health, money, family, shopping or identity.",
+    "Never gets work, health, money, family or identity.",
+    "Only if your agent cannot take a separate address for each thread.",
+    "An agent that runs in the cloud cannot reach this computer: turn on phone access first, then give each thread its lane's address.",
+    "A privacy mode: fewer answers, and it never gets your notes.",
+    "This app will never see",
+    "Notes you keep private are never included.",
+    "ChatGPT, Gemini and other cloud apps connect from their own servers, so they cannot reach Shrugbit on this computer.",
+    "Personal Public Private: never.",
+    "Anything that looks like a password or key: never.",
+    "It only gets short answers to its questions, never my notes .",
+    "An app can only ask.",
+    "Identity, health, money and beliefs cannot be asked for, so you are never pressed about them.",
+    "Never ask again",
+    "It cannot reach what a company already has, and neither can it unteach a model.",
+    "Connection keys are never written here.",
+    "A server, VPS or cloud drive would hold only this ciphertext; Shrugbit never sees the passphrase, so nobody can read it without you.",
+    "Secret: passwords, keys, card numbers; never shared.",
+    "It changes what is drawn, never what is shared, checked or logged.",
+    "The same passphrase again So a typing slip cannot lock you out.",
+    "Exporting a plain copy of your notes is always free.",
+    "The proofs and the private shopping are an early version: the issuers and merchants here are made up, and nobody outside has reviewed the cryptography.",
+    "They get a zero-knowledge proof, never the value, and a proof is a free answer: nothing is bought or sold here.",
+    "Never the values.",
+    "Credentials are signed statements from an issuer, each usable once so two sites cannot match them up.",
+    "The monthly count includes questions you refused and answers that were not true, so no one learns a value from where the refusals stop.",
+    "It never learns",
+    "Two shops cannot match their names for you.",
+    "No one needs to",
+    "The practice AI app tries to email notes to an address you have never approved.",
+    "Every sentence and its area",
+    "It cannot run in a page, so the made-up note's ordinary sentences carry that area set in advance.",
+    "Shrugbit Guard sits between the tool and the AI, on your computer, and checks every sentence before the AI sees it.",
+    "It checks every field of a tool's answer, not one text; it withholds pictures and files it cannot read unless you allow them; it remembers the last few messages an agent sent, so a number sent in pieces is still stopped (this page judges each send on its own); and it refuses everything while your vault is locked.",
+    "Turn off Wi-Fi now if you like: this page never sends anything",
+    "By design this page names no outside address at all, so it cannot send you, or your export, anywhere."
+   ]
+  }
+ }
+}

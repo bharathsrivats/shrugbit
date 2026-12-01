@@ -1,0 +1,116 @@
+Wait-once on the decisions read: before and after (2026-11-14, benchmark section 54)
+Same machine (this Mac, 10 CPUs, shared with other agents), same harness (scripts/bench-read-refusal.ts), same vault contents built fresh per run.
+Before: src/sentinel/state.ts SHA-256 20f83f3386cba426 (commit fe52ae0). After: 9c5b9c6679caf0a2 (the change in this commit).
+Caveats: (1) the machine's load was higher during the after runs (8 to 15) than during the before runs (5 to 13.5), so end-to-end latencies are not comparable between the two; the cost of the change is read from its own timer (secondLookMs). (2) During the after runs another agent edited state.ts in the shared tree (tag verdicts gain an optional second-embedder record); the file's SHA-256 at the end of the after runs is c7145ae10e768bd1. Those lines do not touch the decision read or any lock, and these runs write no tags.
+
+######## BEFORE
+20f83f3386cba426382036a38e0ad119e6810ec6255084fb31124ad7b22c060f  src/sentinel/state.ts
+a7021fcdd55f69f1e819c27a180709f0982f8ace898e786018b3a90fec6873f4  src/sentinel/chain.ts
+== N no saves, small log
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 0 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 5.3 3.2 2.2
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 54 ms; egress lock taken 150, retries 149, wait mean 3.3 ms max 15 ms, hold max 9 ms, waits over 1 s 0, busy 0, stale taken 0
+  decision reads in the HTTP server process: {"loads":150,"retried":0,"gaveUp":0,"damaged":{}}
+  egress log: 301 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":300}
+latency HTTP p50 49 p95 80 max 87 ms; stdio p50 49 p95 79 max 89 ms
+== S sorting saves x2, small log
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 5.3 3.2 2.3
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 75 ms; egress lock taken 150, retries 145, wait mean 4.8 ms max 16 ms, hold max 15 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (state): 167 done, 0 failed; state.json.lock taken 167 max wait 66 ms hold max 14 ms busy 0; decisions.jsonl.lock taken 167 max wait 1 ms hold max 15 ms busy 0
+  other-work (state): 159 done, 0 failed; state.json.lock taken 159 max wait 137 ms hold max 16 ms busy 0; decisions.jsonl.lock taken 159 max wait 1 ms hold max 15 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":9,"gaveUp":0,"damaged":{}}
+  egress log: 301 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":300}
+latency HTTP p50 110 p95 140 max 154 ms; stdio p50 109 p95 140 max 153 ms
+== C2 100k log, sorting saves x2 (2 runs)
+setup: 2 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 5.3 3.2 2.3
+  empty success: items 0, tokens 82
+  empty success: items 0, tokens 82
+  empty success: items 0, tokens 82
+run 1: replies {"answered":288,"empty success (no note)":12}
+  HTTP server process: reads 150, refusals {}, max handler 765 ms; egress lock taken 150, retries 1837, wait mean 167.0 ms max 385 ms, hold max 436 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (state): 1518 done, 0 failed; state.json.lock taken 1518 max wait 116 ms hold max 28 ms busy 0; decisions.jsonl.lock taken 1518 max wait 36 ms hold max 40 ms busy 0
+  other-work (state): 1537 done, 0 failed; state.json.lock taken 1537 max wait 28 ms hold max 26 ms busy 0; decisions.jsonl.lock taken 1537 max wait 39 ms hold max 48 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":70,"gaveUp":7,"damaged":{}}
+  egress log: 100301 entries, verifies true
+run 2: replies {"answered":292,"empty success (no note)":8}
+  HTTP server process: reads 150, refusals {}, max handler 1488 ms; egress lock taken 150, retries 3375, wait mean 318.2 ms max 908 ms, hold max 802 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (state): 1912 done, 0 failed; state.json.lock taken 1912 max wait 79 ms hold max 39 ms busy 0; decisions.jsonl.lock taken 1912 max wait 80 ms hold max 122 ms busy 0
+  other-work (state): 1913 done, 0 failed; state.json.lock taken 1913 max wait 65 ms hold max 52 ms busy 0; decisions.jsonl.lock taken 1913 max wait 126 ms hold max 302 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":41,"gaveUp":5,"damaged":{}}
+  egress log: 100301 entries, verifies true
+TOTAL over 2 runs (600 reads): {"answered":580,"empty success (no note)":20}
+latency HTTP p50 2231 p95 4659 max 6277 ms; stdio p50 2340 p95 4889 max 6278 ms
+== C 100k log, mixed other work x4
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 4 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 13.5 9.4 5.5
+  empty success: items 0, tokens 81
+  empty success: items 0, tokens 82
+  empty success: items 0, tokens 81
+run 1: replies {"answered":242,"empty success (no note)":55,"error -32003: Shrugbit is busy in another of its windows, so nothing was shared. Try":3}
+  HTTP server process: reads 150, refusals {}, max handler 4979 ms; egress lock taken 150, retries 8317, wait mean 861.3 ms max 3862 ms, hold max 1445 ms, waits over 1 s 47, busy 0, stale taken 0
+  other-work (egress): 269 done, 0 failed; egress.jsonl.lock taken 269 max wait 4528 ms hold max 1708 ms busy 0
+  other-work (grants): 10240 done, 0 failed; grants.json.lock taken 10240 max wait 38 ms hold max 585 ms busy 0
+  other-work (state): 7640 done, 0 failed; state.json.lock taken 7640 max wait 181 ms hold max 147 ms busy 0; decisions.jsonl.lock taken 7640 max wait 92 ms hold max 63 ms busy 0
+  other-work (egress): 301 done, 6 failed; egress.jsonl.lock taken 295 max wait 3717 ms hold max 933 ms busy 6
+  decision reads in the HTTP server process: {"loads":150,"retried":273,"gaveUp":31,"damaged":{}}
+  egress log: 100862 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":242,"empty success (no note)":55,"error -32003: Shrugbit is busy in another of its windows, so nothing was shared. Try":3}
+latency HTTP p50 5057 p95 9213 max 14869 ms; stdio p50 5815 p95 10985 max 14546 ms
+20f83f3386cba426382036a38e0ad119e6810ec6255084fb31124ad7b22c060f  src/sentinel/state.ts
+a7021fcdd55f69f1e819c27a180709f0982f8ace898e786018b3a90fec6873f4  src/sentinel/chain.ts
+END
+
+######## AFTER
+9c5b9c6679caf0a223cd8d065cd17f8ab0b587d6735ebb75c9fa1e8940979b76  src/sentinel/state.ts
+a7021fcdd55f69f1e819c27a180709f0982f8ace898e786018b3a90fec6873f4  src/sentinel/chain.ts
+== N no saves, small log
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 0 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 8.0 10.2 7.6
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 221 ms; egress lock taken 150, retries 227, wait mean 16.1 ms max 58 ms, hold max 51 ms, waits over 1 s 0, busy 0, stale taken 0
+  decision reads in the HTTP server process: {"loads":150,"retried":0,"gaveUp":0,"secondLookAnswered":0,"secondLookHeld":0,"secondLookMs":0,"secondLookMaxMs":0,"damaged":{}}
+  egress log: 301 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":300}
+latency HTTP p50 306 p95 469 max 537 ms; stdio p50 305 p95 466 max 527 ms
+== S sorting saves x2, small log
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 0 entries; 10 CPUs; load 10.9 10.8 7.8
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 381 ms; egress lock taken 150, retries 156, wait mean 22.4 ms max 112 ms, hold max 103 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (state): 124 done, 0 failed; state.json.lock taken 124 max wait 136 ms hold max 198 ms busy 0; decisions.jsonl.lock taken 124 max wait 29 ms hold max 252 ms busy 0
+  other-work (state): 124 done, 0 failed; state.json.lock taken 124 max wait 122 ms hold max 269 ms busy 0; decisions.jsonl.lock taken 124 max wait 40 ms hold max 103 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":6,"gaveUp":0,"secondLookAnswered":0,"secondLookHeld":0,"secondLookMs":0,"secondLookMaxMs":0,"damaged":{}}
+  egress log: 301 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":300}
+latency HTTP p50 486 p95 800 max 948 ms; stdio p50 486 p95 801 max 947 ms
+== C2 100k log, sorting saves x2 (2 runs)
+setup: 2 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 2 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 11.5 10.9 8.0
+run 1: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 1332 ms; egress lock taken 150, retries 3398, wait mean 325.4 ms max 773 ms, hold max 851 ms, waits over 1 s 0, busy 0, stale taken 0
+  other-work (state): 1749 done, 0 failed; state.json.lock taken 1750 max wait 46 ms hold max 186 ms busy 0; decisions.jsonl.lock taken 1749 max wait 89 ms hold max 213 ms busy 0
+  other-work (state): 1748 done, 0 failed; state.json.lock taken 1748 max wait 180 ms hold max 96 ms busy 0; decisions.jsonl.lock taken 1748 max wait 143 ms hold max 192 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":36,"gaveUp":0,"secondLookAnswered":0,"secondLookHeld":0,"secondLookMs":0,"secondLookMaxMs":0,"damaged":{}}
+  egress log: 100301 entries, verifies true
+run 2: replies {"answered":300}
+  HTTP server process: reads 150, refusals {}, max handler 1930 ms; egress lock taken 150, retries 3638, wait mean 354.0 ms max 1062 ms, hold max 958 ms, waits over 1 s 1, busy 0, stale taken 0
+  other-work (state): 1868 done, 0 failed; state.json.lock taken 1868 max wait 112 ms hold max 494 ms busy 0; decisions.jsonl.lock taken 1868 max wait 85 ms hold max 129 ms busy 0
+  other-work (state): 1884 done, 0 failed; state.json.lock taken 1884 max wait 129 ms hold max 75 ms busy 0; decisions.jsonl.lock taken 1884 max wait 84 ms hold max 525 ms busy 0
+  decision reads in the HTTP server process: {"loads":150,"retried":48,"gaveUp":3,"secondLookAnswered":3,"secondLookHeld":0,"secondLookMs":78.98687400005292,"secondLookMaxMs":38.83175000001211,"damaged":{}}
+  egress log: 100301 entries, verifies true
+TOTAL over 2 runs (600 reads): {"answered":600}
+latency HTTP p50 3171 p95 4956 max 6451 ms; stdio p50 3246 p95 5298 max 7194 ms
+== C 100k log, mixed other work x4
+setup: 1 runs x 30 rounds x (5 stdio + 5 HTTP reads at once); 1 stdio server process(es); 4 other-work processes (egress, grants, state, egress, ...), pause 0 ms; 0 busy CPU processes; egress log prefilled with 100000 entries; 10 CPUs; load 15.3 9.5 8.4
+run 1: replies {"answered":288,"error -32003: Shrugbit is busy in another of its windows, so nothing was shared. Try":12}
+  HTTP server process: reads 150, refusals {"lock-busy":6}, max handler 6346 ms; egress lock taken 144, retries 12925, wait mean 1259.2 ms max 4262 ms, hold max 1558 ms, waits over 1 s 64, busy 6, stale taken 0
+  other-work (egress): 268 done, 6 failed; egress.jsonl.lock taken 262 max wait 4596 ms hold max 1431 ms busy 6
+  other-work (grants): 14067 done, 0 failed; grants.json.lock taken 14067 max wait 80 ms hold max 5037 ms busy 0
+  other-work (state): 10521 done, 0 failed; state.json.lock taken 10521 max wait 90 ms hold max 558 ms busy 0; decisions.jsonl.lock taken 10521 max wait 84 ms hold max 166 ms busy 0
+  other-work (egress): 283 done, 5 failed; egress.jsonl.lock taken 278 max wait 4468 ms hold max 5449 ms busy 5
+  decision reads in the HTTP server process: {"loads":150,"retried":355,"gaveUp":55,"secondLookAnswered":55,"secondLookHeld":0,"secondLookMs":2638.5585010001087,"secondLookMaxMs":118.23266700000386,"damaged":{}}
+  egress log: 100829 entries, verifies true
+TOTAL over 1 runs (300 reads): {"answered":288,"error -32003: Shrugbit is busy in another of its windows, so nothing was shared. Try":12}
+latency HTTP p50 7056 p95 15238 max 18632 ms; stdio p50 8211 p95 16665 max 18632 ms
+c7145ae10e768bd1f3062892a026c629b28b0129d95f69f2187980e14734ab19  src/sentinel/state.ts
+a7021fcdd55f69f1e819c27a180709f0982f8ace898e786018b3a90fec6873f4  src/sentinel/chain.ts
+END

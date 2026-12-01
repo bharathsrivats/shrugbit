@@ -4,7 +4,9 @@
 
 <p align="center">Alpha. Mac only. No outside audit.</p>
 
-<p align="center"><a href="https://shrugbit.com">shrugbit.com</a> · <a href="https://doi.org/10.5281/zenodo.24724498">DOI 10.5281/zenodo.24724498</a> · <a href="#try-it-now-nothing-to-install">Try it</a> · <a href="#how-well-it-works-in-english">Results</a> · <a href="#limits-stated-plainly">Limits</a> · <a href="#install">Install</a> · <a href="docs/ONE-PAGER.md">One page</a> · <a href="docs/WHITEPAPER.md">White paper</a></p>
+<p align="center"><a href="https://shrugbit.com/keynote/"><b>Watch the keynote</b></a> (14 slides, arrow keys) &#183; <a href="https://shrugbit.com">shrugbit.com</a></p>
+
+<p align="center"><a href="https://shrugbit.com">shrugbit.com</a> · <a href="https://shrugbit.com/keynote/">Keynote</a> · <a href="https://doi.org/10.5281/zenodo.24724498">DOI 10.5281/zenodo.24724498</a> · <a href="#try-it-now-nothing-to-install">Try it</a> · <a href="#how-well-it-works-in-english">Results</a> · <a href="#limits-stated-plainly">Limits</a> · <a href="#install">Install</a> · <a href="docs/ONE-PAGER.md">One page</a> · <a href="docs/WHITEPAPER.md">White paper</a></p>
 
 
 **AI apps ask. Shrugbit answers or shrugs.** Every AI app wants to know you. Shrugbit keeps what they know on your own Mac and decides, sentence by sentence, what each one gets. What you opened, it answers. Everything else gets a shrug, ¯\\\_(ツ)\_/¯, and every read is written down. There is no account, no cloud service of ours and no tracking.

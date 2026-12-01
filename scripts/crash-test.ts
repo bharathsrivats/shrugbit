@@ -235,12 +235,19 @@ async function selfCheck(): Promise<void> {
     // An app's finished note gone while its connection stands: never excused by the rule that Revoke deletes it.
     const standing = (acks: string[]) => acks.filter(x => x.startsWith('slice ')).map(a => a.split(' ')[1]).filter(id => !acks.includes(`revoke ${id}`));
     const revokedOnes = (acks: string[]) => acks.filter(x => x.startsWith('slice ')).map(a => a.split(' ')[1]).filter(id => acks.includes(`revoke ${id}`));
-    await plant('an app\'s finished note lost', (root, acks) => {
-      const live = new Set(loadGrants(root).filter(g => !g.revoked).map(g => g.id));
-      const id = standing(acks).find(x => live.has(x));
-      if (!id) throw new Error('the worker left no app note on a standing connection; raise its run time');
-      fs.rmSync(path.join(root, 'slices', id), { recursive: true });
-    }, acks => new Set(standing(acks)).size >= 2);
+    // On a slow shared machine the worker can be stopped between a revoke and its report, leaving no standing note to damage: that starves the
+    // check, it does not weaken it, so a starved attempt is made again (the same damage, the same demand that it is reported), up to three times.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await plant('an app\'s finished note lost', (root, acks) => {
+          const live = new Set(loadGrants(root).filter(g => !g.revoked).map(g => g.id));
+          const id = standing(acks).find(x => live.has(x));
+          if (!id) throw new Error('the worker left no app note on a standing connection; raise its run time');
+          fs.rmSync(path.join(root, 'slices', id), { recursive: true });
+        }, acks => new Set(standing(acks)).size >= 2);
+        break;
+      } catch (e) { if (attempt >= 3 || !/raise its run time/.test((e as Error).message)) throw e; console.log(`self-check ${kind}: the worker was stopped before it left a note to damage; trying again (${attempt})`); }
+    }
     await plant('a revoked app\'s note left behind', (root, acks) => {
       const dir = path.join(root, 'slices', revokedOnes(acks)[0], 'v');
       fs.mkdirSync(dir, { recursive: true });

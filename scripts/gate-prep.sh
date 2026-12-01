@@ -24,7 +24,7 @@ cd "$ROOT" || exit 2
 tree() {
   { git rev-parse HEAD 2>/dev/null
     git status --short 2>/dev/null | grep -v 'node_modules' | awk '{print $2}' | sort | while read -r f; do
-      [ -f "$f" ] && stat -f '%N %z %m' "$f" 2>/dev/null
+      [ -f "$f" ] && { if [ "$(uname)" = Darwin ]; then stat -f '%N %z %m' "$f"; else stat -c '%n %s %Y' "$f"; fi; } 2>/dev/null
     done
   } | shasum -a 256 | cut -c1-12
 }

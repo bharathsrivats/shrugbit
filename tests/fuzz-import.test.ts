@@ -16,7 +16,8 @@ const failed = (p: Property) => summary.failures
   .filter(f => f.property === p)
   .map(f => `seed ${f.seed} case ${f.case} [${f.entry}] ${f.mutations.join(' + ') || '(no mutation)'} (${f.family}/${f.container}): ${f.error}`);
 
-describe(`import parsers under seeded fuzzing (${COUNT} inputs)`, () => {
+// The workers load TypeScript through tsx, which a Node 20 worker cannot start: these run on Node 22 and later.
+describe.skipIf(Number(process.versions.node.split('.')[0]) < 22)(`import parsers under seeded fuzzing (${COUNT} inputs)`, () => {
   beforeAll(async () => {
     // A stopped case costs its budget plus one second, so even a run full of hangs ends.
     summary = await runCampaign({ seed: SEED, count: COUNT, profile: 'quick', killMs: { normal: 3_000, heavy: 11_000 } });

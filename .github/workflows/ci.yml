@@ -21,9 +21,15 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - name: pdftotext, which the publish check reads PDFs with
+        run: if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update && sudo apt-get install -y poppler-utils; else brew install poppler; fi
       - run: npm ci
       - run: npx tsc --noEmit -p .
+      # The timing checks (tests/timing-lane.txt) need a quiet machine; a shared runner is not one. Run them alone:
+      # sh scripts/timing-lane.sh
       - run: npx vitest run
+        env:
+          SHRUGBIT_TIMING_LANE: exclude
       - name: the connection simulator, small (leaks must be 0; twins and reruns identical)
         run: npx tsx scripts/sim-apps.ts --sentences 20 --out sim.json && node -e "const r=require('./sim.json'); if (r.leaks.length||r.chestLeaks.length||r.determinism.different.length||r.noninterference.different.length) { console.error(JSON.stringify({leaks:r.leaks,chest:r.chestLeaks,det:r.determinism.different,non:r.noninterference.different})); process.exit(1) }"
       - name: the crash test checks itself (every planted kind of damage must be reported)
@@ -41,11 +47,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: pdftotext, which the publish check reads PDFs with
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm ci
       - name: time zone UTC+14
         run: TZ=Pacific/Kiritimati npx vitest run
+        env:
+          SHRUGBIT_TIMING_LANE: exclude
       - name: files in a shuffled order (seed is the run number)
         run: npx vitest run --sequence.shuffle.files --sequence.seed=${{ github.run_number }}
+        env:
+          SHRUGBIT_TIMING_LANE: exclude
       - name: tests shuffled inside every file; only steps of known journeys may break (tests/helpers/journeys.json)
         run: node scripts/order-check.mjs --seed ${{ github.run_number }}
 

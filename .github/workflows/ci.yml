@@ -58,10 +58,8 @@ jobs:
         run: npx vitest run --sequence.shuffle.files --sequence.seed=${{ github.run_number }}
         env:
           SHRUGBIT_TIMING_LANE: exclude
-      # A fixed seed keeps this run the same every time. Two groups (the Iron Chest short-code cells and the ask-oracle twins) are known to lean on
-      # test order under some seeds; try other seeds by hand: node scripts/order-check.mjs --seed 123
       - name: tests shuffled inside every file; only steps of known journeys may break (tests/helpers/journeys.json)
-        run: node scripts/order-check.mjs --seed 10
+        run: node scripts/order-check.mjs --seed ${{ github.run_number }}
         env:
           SHRUGBIT_TIMING_LANE: exclude
 

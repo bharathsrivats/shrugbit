@@ -81,7 +81,7 @@ for (;;) {
         const live = loadGrants(root).filter(g => !g.revoked && g.allowSlice);
         if (!live.length) break;
         const g = pick(live);
-        const content = `slice ${n} ${'x'.repeat(Math.floor(rnd() * 2000))}`;
+        const content = `slice ${n} ${'x'.repeat(Math.floor(rnd() * 1900))}`;
         writeSlice(g, { content }, root);
         ack(`slice ${g.id} ${sha(content)}`);
         break;

@@ -114,3 +114,7 @@ measured. Seeds 2 and 3 are in section 39 beside seed 1.
 - A new person's first questions, for a 10-conversation ChatGPT import: the Tags page asks 1 (the line an app looked for);
   the lines waiting quietly went from 6 to 3, since questions and requests typed to an AI are left out of imported
   conversations unless kept (BENCHMARKS 42.1, SECURITY 135).
+
+## 4. Measured again on 1 December 2026
+
+The same simulation on the release code, four seeds, 14 days, policy "after": the regular person is asked 36 to 39 times (24 to 30 on the Tags page), the advanced person 212 to 229 times (93 to 108 on the Tags page); no sensitive line met a batch. The 2026-10-28 figures stand (283 to 219 for the advanced person, seed 1; 212 here). Records and the caretaker stand-in measurement: [`bench/results/caretaker-proxy-2026-12-01/`](../bench/results/caretaker-proxy-2026-12-01/README.md).

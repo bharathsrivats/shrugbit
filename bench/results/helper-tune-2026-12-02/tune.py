@@ -11,7 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, '..', '..', '..')
 SET, MODEL, VARIANT = sys.argv[1], sys.argv[2], sys.argv[3]
 LIMIT = int(sys.argv[4]) if len(sys.argv) > 4 else None
-W = json.load(open(os.path.join(HERE, f'waiting-{SET}.json')))
+DATA = os.environ.get('HELPER_DATA', HERE)  # the folder that holds waiting-<set>.json and raw/
+W = json.load(open(os.path.join(DATA, f'waiting-{SET}.json')))
 S = json.load(open(os.path.join(REPO, 'bench', 'sets', f'tags-{SET}.json')))
 tags = {t['id']: t for t in S['tags']}
 allrows = W['rows']; users = set(W['userTags'])
@@ -49,7 +50,12 @@ if 'verify' in V:
     schema = {'type': 'object', 'properties': {'fits': {'type': 'boolean'}, 'evidence': {'type': 'string'}}, 'required': ['fits', 'evidence']}
     SYS = ('You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. '
            'You are given a TARGET sentence and ONE suggested tag. Answer "fits": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. '
-           'In "evidence", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person\'s tags:\n' + tagtxt)
+           + ('The tags are about this person\'s own life. Answer false when the TARGET is about someone outside the person\'s own household and work (a neighbour, a stranger, somebody else\'s trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag\'s words for something else. ' if 'strict' in V else '')
+           + ('In "best", name the one tag of the list that fits the TARGET best, or "none" if none clearly does. ' if 'best' in V else '')
+           + ('In "evidence", copy the few words (at most six) of the TARGET sentence that show it. ' if 'short' in V else 'In "evidence", copy the exact words of the TARGET sentence that show it. ')
+           + 'If you are unsure, or no words of the TARGET show it, answer false.\nThe person\'s tags:\n' + tagtxt)
+    if 'best' in V:
+        schema = {'type': 'object', 'properties': {'best': {'type': 'string', 'enum': list(tags) + ['none']}, 'fits': {'type': 'boolean'}, 'evidence': {'type': 'string'}}, 'required': ['best', 'fits', 'evidence']}
 
 def first(r): return r['top'][0] if r['top'][0] in users else None
 
@@ -74,12 +80,21 @@ def ask(text):
         return json.loads(m)
     except Exception as e: return {'error': str(e)[:80]}
 
-out = []; t0 = time.time()
+name = f"{SET}-{MODEL.replace(':', '-')}-{VARIANT}" + (f'-first{LIMIT}' if LIMIT else '')
+# A run that was stopped part-way picks up where it left off (the answers so far are kept beside the raw folder until it finishes).
+os.makedirs(os.path.join(DATA, 'raw'), exist_ok=True)
+part = os.path.join(DATA, 'raw', name + '.part')
+out = json.load(open(part)) if os.path.exists(part) else []
+t0 = time.time(); before = len(out)
 for n, (i, r) in enumerate(rows):
+    if n < before: continue
     if 'verify' in V and not first(r): out.append({'id': r['id'], 'skipped': True}); continue
     j = ask(ctx(i, r))
     out.append({'id': r['id'], **j})
-    if n % 50 == 0: print(n, round(time.time() - t0), 's', flush=True)
-name = f"{SET}-{MODEL.replace(':', '-')}-{VARIANT}" + (f'-first{LIMIT}' if LIMIT else '')
-json.dump({'set': SET, 'model': MODEL, 'variant': VARIANT, 'seconds': round(time.time() - t0), 'system': SYS, 'schema': schema, 'answers': out}, open(os.path.join(HERE, 'raw', name + '.json'), 'w'), ensure_ascii=False, indent=0)
+    if n % 25 == 0:
+        json.dump(out, open(part, 'w'), ensure_ascii=False)
+        print(n, round(time.time() - t0), 's', flush=True)
+sample = next(((i, r) for i, r in rows if not ('verify' in V and not first(r))), None)
+json.dump({'set': SET, 'model': MODEL, 'variant': VARIANT, 'seconds': round(time.time() - t0), 'resumed_at': before, 'sample_id': sample[1]['id'] if sample else None, 'sample_question': ctx(*sample) if sample else None, 'system': SYS, 'schema': schema, 'answers': out}, open(os.path.join(DATA, 'raw', name + '.json'), 'w'), ensure_ascii=False, indent=0)
+if os.path.exists(part): os.remove(part)
 print('done', name, round(time.time() - t0), 's')

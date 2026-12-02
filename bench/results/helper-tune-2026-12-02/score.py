@@ -10,7 +10,8 @@ the model copied are in the sentence; "+sure" = it said it was sure; "A & B" = b
 import json, sys, os, glob, re, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 SET = sys.argv[1] if len(sys.argv) > 1 else 'v9a'
-W = json.load(open(os.path.join(HERE, f'waiting-{SET}.json'))); users = set(W['userTags'])
+DATA = os.environ.get('HELPER_DATA', HERE)
+W = json.load(open(os.path.join(DATA, f'waiting-{SET}.json'))); users = set(W['userTags'])
 rows = [r for r in W['rows'] if r['held']]
 truth = [set(r['truth']) for r in rows]
 first = [(r['top'][0] if r['top'][0] in users else None) for r in rows]
@@ -25,7 +26,7 @@ def offers(run, rule='first'):
     for k, a in enumerate(ans[:len(rows)]):
         if a.get('skipped') or a.get('error'): out.append(None); continue
         ev_ok = (not ({'evid', 'verify'} & V)) or (len(norm(a.get('evidence'))) >= 3 and norm(a.get('evidence')) in norm(rows[k]['text']))
-        if 'verify' in V: out.append(first[k] if a.get('fits') is True and ev_ok else None); continue
+        if 'verify' in V: out.append(first[k] if a.get('fits') is True and ev_ok and ('best' not in V or a.get('best') == first[k]) else None); continue
         tags = [t for t in (a.get('tags') or []) if t in users]
         if not ev_ok or ('sure' in V and a.get('sure') is not True): tags = []
         if rule == 'first': out.append(gate(tags, first[k]))
@@ -45,7 +46,7 @@ if SET == 'v9a':
     for name, f in [('qwen3-8b|P1 as measured on 1 December', 'raw-qwen3-8b-P1.json'), ('qwen3-14b|P1 as measured on 1 December', 'raw-qwen3-14b-P1.json')]:
         raw = json.load(open(os.path.join(HERE, '..', 'caretaker-proxy-2026-12-01', f)))
         runs[name] = {'variant': 'P1', 'answers': [{'tags': x['prop'] or []} for x in raw]}
-for f in sorted(glob.glob(os.path.join(HERE, 'raw', f'{SET}-*.json'))):
+for f in sorted(glob.glob(os.path.join(DATA, 'raw', f'{SET}-*.json'))):
     r = json.load(open(f))
     if len(r['answers']) < len(rows): continue
     runs[f"{r['model'].replace(':', '-')}|{r['variant']}"] = r

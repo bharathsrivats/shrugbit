@@ -17,6 +17,14 @@
 
 **Fewer wrong guesses.** The gate holds because the sorter is cautious, so some sentences wait for your yes. An experimental helper, off by default, suggests tags only when a model on your Mac agrees with the sorter: on a fresh blind set with a 14B model it was right on 55 of 56 offered, against 83 of 124 for the sorter alone ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
 
+**To try the helper.** Install [Ollama](https://ollama.com), then download an open-weights model yourself (the larger one was the more accurate, and needs much more memory), name it and switch the helper on:
+
+```bash
+ollama pull qwen3:14b      # or qwen3:8b
+shrugbit helper model qwen3:14b
+shrugbit helper on
+```
+
 **Locked areas, if you choose.** A second switch, `shrugbit helper locked on` (off by default, for a model on your own computer), lets the helper suggest your own tags in the locked areas too: health, money, identity and beliefs. You still approve each one. On the blind set with every tag counted, the 14B helper was right on 115 of 116; the switch itself has tests but no benchmark run of its own yet. ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
 
 **The honest limit.** The helper covers only part of what waits: about half of the waiting sentences that carry an everyday tag got a suggestion; the rest wait and reach no app. A short number such as a PIN, sent through a tool, can still be told right from wrong. Alpha, Mac only, tested by the project on sample people, no outside audit. [All limits](#limits-stated-plainly).

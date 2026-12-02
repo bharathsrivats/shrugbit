@@ -1,0 +1,78 @@
+{
+ "qwen3:14b P1": [
+  {
+   "arm": "A model alone",
+   "waiting": 437,
+   "proposed": 300,
+   "right_any": 249,
+   "exact": 225,
+   "wrong": 51,
+   "missed": 7,
+   "cards": 56,
+   "taps": 107,
+   "left_waiting": 137
+  },
+  {
+   "arm": "B agrees with sorter first guess",
+   "waiting": 437,
+   "proposed": 252,
+   "right_any": 235,
+   "exact": 182,
+   "wrong": 17,
+   "missed": 44,
+   "cards": 35,
+   "taps": 52,
+   "left_waiting": 185
+  },
+  {
+   "arm": "D model tag among sorter two best",
+   "waiting": 437,
+   "proposed": 280,
+   "right_any": 260,
+   "exact": 200,
+   "wrong": 20,
+   "missed": 20,
+   "cards": 39,
+   "taps": 59,
+   "left_waiting": 157
+  }
+ ],
+ "qwen3:8b P1 (earlier)": [
+  {
+   "arm": "A model alone",
+   "waiting": 437,
+   "proposed": 393,
+   "right_any": 174,
+   "exact": 165,
+   "wrong": 219,
+   "missed": 0,
+   "cards": 75,
+   "taps": 294,
+   "left_waiting": 44
+  },
+  {
+   "arm": "B agrees with sorter first guess",
+   "waiting": 437,
+   "proposed": 291,
+   "right_any": 238,
+   "exact": 185,
+   "wrong": 53,
+   "missed": 31,
+   "cards": 41,
+   "taps": 94,
+   "left_waiting": 146
+  },
+  {
+   "arm": "D model tag among sorter two best",
+   "waiting": 437,
+   "proposed": 333,
+   "right_any": 262,
+   "exact": 201,
+   "wrong": 71,
+   "missed": 8,
+   "cards": 45,
+   "taps": 116,
+   "left_waiting": 104
+  }
+ ]
+}

@@ -9,9 +9,15 @@
 <p align="center"><a href="https://shrugbit.com">shrugbit.com</a> · <a href="https://shrugbit.com/keynote/">Keynote</a> · <a href="https://doi.org/10.5281/zenodo.24724498">DOI 10.5281/zenodo.24724498</a> · <a href="#try-it-now-nothing-to-install">Try it</a> · <a href="#how-well-it-works-in-english">Results</a> · <a href="#limits-stated-plainly">Limits</a> · <a href="#install">Install</a> · <a href="docs/ONE-PAGER.md">One page</a> · <a href="docs/WHITEPAPER.md">White paper</a></p>
 
 
-**AI apps ask. Shrugbit answers or shrugs.** Every AI app wants to know you. Shrugbit keeps what they know on your own Mac and decides, sentence by sentence, what each one gets. What you opened, it answers. Everything else gets a shrug, ¯\\\_(ツ)\_/¯, and every read is written down. There is no account, no cloud service of ours and no tracking.
+**AI apps ask. Shrugbit answers or shrugs.**
 
-Tell Shrugbit about yourself once, in your own words. The AI you already use still writes the answers, from only the slice you allowed. A few numbers from the alpha (English, sample people, one Mac, measured on the build of 26 November 2026; details and limits below): one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes came back.
+**The promise.** Shrugbit is a gate on your own Mac, between what you have written about yourself and the AI apps you use. Each app reads only the sentences in the areas you opened for it. Everything else gets a shrug, ¯\\\_(ツ)\_/¯: one plain refusal, built to be the same whether the app's guess about you was right or wrong, so a refusal teaches it nothing. What you opened, it answers, and every read is written down. There is no account, no cloud service of ours and no tracking.
+
+**One number.** On the first run of an attack set written without sight of the code, twin vaults that differ only in what the app may not see gave the same answer to 242 of 243 app-side attacks and ordinary requests; the one difference was fixed (control 177). The set and its record are kept outside this repository ([the proof table](#proof)).
+
+**The honest limit.** The gate holds because the sorter is cautious, and caution costs taps: on one sample set, 69.3% of sentences waited for your yes before any app could read them. A short number such as a PIN, sent through a tool, can still be told right from wrong. Alpha, Mac only, tested by the project on sample people, no outside audit. [All limits](#limits-stated-plainly).
+
+Tell Shrugbit about yourself once, in your own words. The AI you already use still writes the answers, from only the slice you allowed. Finding the right notes, on an earlier build (English, sample people, one Mac, the build of 26 November 2026, not measured again on the release build): one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes came back.
 
 **[Technical specification](docs/SPEC.md)**: every part, every rule and every measured figure, for people who want the engineering.
 
@@ -22,9 +28,6 @@ Tell Shrugbit about yourself once, in your own words. The AI you already use sti
 1. **Your AI sees only what you allow.** Health, money, identity and beliefs start locked. An app reads a sentence only if it may read every area the sentence touches. Sorting is statistical, so a sentence can be misfiled.
 2. **Your secrets stay on your Mac.** An Iron Chest value is never read from the Chest into an app, model or export, in recognised forms; a word an app types itself reaches only the model on this Mac ([limits](#limits-stated-plainly)).
 3. **You see each read and you can stop an app.** Reads inside what you allowed happen on their own; the access log records each read and download by a connected app and many of its refusals (some refused requests write no line). You can end a connection, or pause all apps with one button.
-
-> **Apps that ask, pay for asking** (experimental, simulated, off by default). Turned on, an AI app puts a price on each yes-or-no question, a refusal costs it the same as an answer, and you set the floor and keep the signed receipts.
-> The credits are a record on your Mac: no money moves today. [How it works, with worked runs](docs/INVERTED-ECONOMY.md)
 
 <p align="center"><img src="docs/figures/readme-flow.svg" width="760" alt="How it works: notes are sorted on your Mac, a gate applies the areas you allow, and your AI app writes its own answer"></p>
 
@@ -93,6 +96,13 @@ A replay on development data (the three v9 sets, several languages), shown besid
 </details>
 
 <p align="center"><img src="docs/figures/readme-example.svg" width="760" alt="A recorded run on a sample person: the everyday note comes back, the locked note does not"></p>
+
+## Four fair objections
+
+- **"It asks too much."** True today: sorting waits for your tap far more often than its own bar allows (the gate A1 rows under [Status](#status)). What is built against it: questions only about lines an app looked for, one tap for a batch of alike lines, and an experimental helper, off by default, that offers a tag only when a model on your Mac and the sorter agree (the measurement is under the limits below).
+- **"Five parts dilute one idea."** The idea is the gate and its matching refusal. The vault, Guard and the Iron Chest are that gate at work. Proofs and the private market are previews on stand-ins, labelled as such wherever they appear ([Five parts](#five-parts)).
+- **"It is hard to start."** It is: a Mac, Node.js, Terminal and two small local models. A menu-bar app exists but is not signed for other Macs. The pages under [Try it now](#try-it-now-nothing-to-install) need none of that.
+- **"The headline figure is from an earlier build."** Yes. The retrieval result of record (158 of 160) was measured on the build of 26 November 2026 and not again on the release build; it says so wherever it is quoted.
 
 ## Limits, stated plainly
 
@@ -190,15 +200,15 @@ More: [commands, connecting apps and server options](#install-and-server-details
 
 <p align="center"><img src="docs/figures/readme-ecosystem.svg" width="760" alt="Where Shrugbit sits among you, your apps, your tools and shops"></p>
 
-Five parts behind one gate.
+Five parts behind one gate. The idea is one: answer what the person opened, and refuse the rest the same way every time. The five parts are that gate applied to five things. Three work today. Two are scaffolding: they run end to end, but against stand-ins.
 
-| Part | What it does | Status |
-|---|---|---|
-| **The vault** | Each app reads only the areas you allow, and every read is written down | Working today (alpha) |
-| **Guard** | Holds a send to a new address and withholds secrets and closed areas in your other tools | Working today (alpha). It is not a prompt-injection stopper |
-| **The Iron Chest** | Holds the few values that must not leave, in the forms it recognises | Working today (alpha) |
-| **Proofs** | Answers a yes-or-no question without the data | Preview: simulated issuers, no outside review |
-| **The private market** | Says what you want to buy without saying who you are | Preview: simulated board and sellers, unaudited. The board sees your network address, so do not rely on the anonymity yet. |
+| Part | What it does | Status | What it needs to become real |
+|---|---|---|---|
+| **The vault** | Each app reads only the areas you allow, and every read is written down | Working today (alpha) | An outside audit, people other than the project using it, and fewer taps |
+| **Guard** | Holds a send to a new address and withholds secrets and closed areas in your other tools | Working today (alpha). It is not a prompt-injection stopper | The same, and a tested answer to instructions hidden in a tool's reply |
+| **The Iron Chest** | Holds the few values that must not leave, in the forms it recognises | Working today (alpha) | The same; the gaps for short, spoken and split values are listed in the limits |
+| **Proofs** | Answers a yes-or-no question without the data | Preview: simulated issuers, no outside review | A real issuer that signs a real credential, a shop that checks one, and a review of the cryptography, which is hand-written and unaudited |
+| **The private market** | Says what you want to buy without saying who you are | Preview: simulated board and sellers, unaudited. The board sees your network address, so do not rely on the anonymity yet. | A board run by someone else, real sellers, a network path that hides your address, and the same review. Paid questions are simulated: no money moves |
 
 Shrugbit moves information, never money: it holds no balance, takes no cut and sees no payment.
 

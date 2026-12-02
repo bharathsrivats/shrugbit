@@ -2,7 +2,11 @@
 
 **Your AI should know you. You decide how much.**
 
-Shrugbit is a vault on your Mac that decides, sentence by sentence, what each AI app may know. It can prove a fact instead of disclosing it, and it is built so that the companies that want your attention pay you for it. Those last two are experimental and simulated: no money is paid today. The AI you already use writes the answers. Alpha for the Mac, free for personal and other noncommercial use (see LICENSE); no account, no cloud service of ours, no tracking.
+**The promise.** Shrugbit is a gate on your Mac between what you have written about yourself and the AI apps you use. Each app reads only the sentences in the areas you opened for it; everything else gets one plain refusal, built to be the same whether the app's guess was right or wrong. The AI you already use writes the answers.
+
+**One number.** On the first run of an attack set written without sight of the code, twin vaults that differ only in the secret gave the same answer to 242 of 243 requests; the one difference was fixed.
+
+**The honest limit.** Sorting is cautious and asks you often, a short number such as a PIN sent through a tool can still be told right from wrong, and nobody outside the project has audited it. Proofs, the private market and paid questions are previews on stand-ins: no money is paid today. Alpha for the Mac, free for personal and other noncommercial use (see LICENSE); no account, no cloud service of ours, no tracking.
 
 ![A recorded run on a sample person: the everyday note comes back, the locked note does not](figures/readme-example.svg)
 

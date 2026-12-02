@@ -5,8 +5,10 @@
  * pre-selected; nothing else changes.
  *
  * What it guarantees:
- *  - Off by default, behind its own switch. A missing, damaged, linked or unreadable switch file is off (fail closed). While it is off
- *    no model is called, nothing is stored, and stored agreement is not read.
+ *  - Behind its own switch. With no saved choice it is on only while a supported model (qwen3:14b, else qwen3:8b) is already installed
+ *    on the model server on this computer (a server elsewhere never counts; SHRUGBIT_HELPER_DEFAULT=off turns that default off). A
+ *    saved off stays off; a damaged, linked or unreadable switch file is off (fail closed). While it is off no model is called,
+ *    nothing is stored, and stored agreement is not read. Nothing is downloaded by itself.
  *  - It only offers. Nothing here is read by the code that decides what an app receives (sentinel/analyze.ts, sentinel/policy.ts): a
  *    sentence with a stored agreement still waits, and reaches an app only through the person's own answer on the Review page. Every
  *    rule of that page (a locked or sensitive area, a note that touches one, a close call) is checked after and can only remove it.
@@ -17,7 +19,8 @@
  *    the sentence before and after in the same note, each only if it passes the same checks, and the sorter's first guess. Nothing else.
  *  - The model runs through the model server on this computer. A server elsewhere is used only under the existing rule
  *    (SHRUGBIT_REMOTE_MODEL_OK=1, never for private notes), and a model that forwards to a cloud service is never used. The model is
- *    one the person names and has already installed; Shrugbit downloads none.
+ *    one the person names or a supported one already installed; Shrugbit downloads a model only when the person says yes
+ *    (shrugbit models install), never by itself.
  *  - What is kept for an agreement: the tag, the model's name, the time, and a keyed code of the sentence's words (not the words). It
  *    stops counting when the words, the person's tags or the sorter's first guess change. No agreement, an empty or unreadable answer,
  *    a timeout: nothing is kept.
@@ -41,7 +44,7 @@ import { GRANTABLE, type Grant } from './grants.js';
 import { sortableWithContext } from './caretaker.js';
 
 /** The words next to the switch. */
-export const HELPER_LABEL = 'Helper (experimental): a language model on this computer checks the sorter\'s first guess for a sentence that waits; the guess is suggested only when the model agrees and points at the words that show it; off unless you turn it on';
+export const HELPER_LABEL = 'Helper (experimental): a language model on this computer checks the sorter\'s first guess for a sentence that waits; the guess is suggested only when the model agrees and points at the words that show it; on when a supported model is already on this computer, unless you turn it off';
 export const HELPER_NOTE = 'It only suggests. Nothing reaches an app until you approve it, and a wrong suggestion you approve without reading files that sentence under the wrong tag. The model you name reads the waiting sentences it is allowed to see; choosing it, and keeping it private, is yours to see to.';
 /** The reason shown with a suggestion that came this way. */
 export const helperReason = (tagName: string): string => `Your helper model and the sorter agree: ${tagName}.`;
@@ -60,6 +63,8 @@ const isLink = (f: string): boolean => {
 };
 /** The only content that reads as on: exactly what setHelper(true) writes. */
 const ON = /^\{"on":true,"at":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z"\}\n$/;
+/** A saved off, as setHelper(false) or a restore writes it. */
+const OFF = /^\{"on":false,"at":"[^"]{1,40}"\}\n?$/;
 
 /** Whether the setting file in this folder says on: a real file (no link) holding exactly what Shrugbit writes. Anything else, an error included, is off. */
 export function helperOnIn(dir: string): boolean {
@@ -70,9 +75,54 @@ export function helperOnIn(dir: string): boolean {
     return raw !== null && ON.test(raw);
   } catch { return false; }
 }
-/** Whether the person turned the helper on. False on any error (fail closed). */
-export function helperOn(root?: string): boolean {
-  try { return helperOnIn(homePaths(root).root); } catch { return false; }
+/** The models the helper turns itself on for when the person has not chosen, best first (2026-12-02, the owner's word). */
+export const HELPER_DEFAULT_MODELS = ['qwen3:14b', 'qwen3:8b'] as const;
+/** What the model server on this computer last said it holds, by its address. Only a local server's list is ever kept. */
+const installedHere = new Map<string, string[]>();
+let lastLook = 0;
+/** For tests: what a local server at this address holds (null forgets it). */
+export function noteInstalledModels(url: string, models: string[] | null): void {
+  if (models === null) installedHere.delete(url); else installedHere.set(url, [...models]);
+}
+/** The supported model already installed on this computer's model server, or null. Never a server elsewhere; never when turned off by SHRUGBIT_HELPER_DEFAULT=off. */
+export function helperDefaultModel(env: NodeJS.ProcessEnv = process.env): string | null {
+  try {
+    if (env.SHRUGBIT_HELPER_DEFAULT === 'off') return null;
+    const ep = endpoint(env);
+    if (!ep.local) return null;
+    const have = installedHere.get(ep.url) ?? [];
+    return HELPER_DEFAULT_MODELS.find(m => have.includes(m)) ?? null;
+  } catch { return null; }
+}
+/** Asks the model server on this computer which models it holds (a list request only; nothing is downloaded). At most once a minute unless forced. */
+export async function refreshHelperDefault(env: NodeJS.ProcessEnv = process.env, force = false): Promise<string | null> {
+  try {
+    if (env.SHRUGBIT_HELPER_DEFAULT === 'off') return null;
+    const ep = endpoint(env);
+    if (!ep.local) return null;
+    if (!force && Date.now() - lastLook < 60_000 && installedHere.has(ep.url)) return helperDefaultModel(env);
+    lastLook = Date.now();
+    const m = await discover(ep, env);
+    if (m.reachable) installedHere.set(ep.url, m.installed.filter(x => typeof x === 'string')); else installedHere.delete(ep.url);
+  } catch { /* the default stays as it was: off unless a list was seen */ }
+  return helperDefaultModel(env);
+}
+/** The saved choice: on, off, none saved, or damaged (unreadable, a link, anything Shrugbit did not write). */
+export function helperChoice(root?: string): 'on' | 'off' | 'unset' | 'damaged' {
+  try {
+    const f = at(root, SWITCH);
+    if (isLink(f) || isLink(physicalPath(f))) return 'damaged';
+    const raw = readTextIfExists(f);
+    if (raw === null) return 'unset';
+    return ON.test(raw) ? 'on' : OFF.test(raw) ? 'off' : 'damaged';
+  } catch { return 'damaged'; }
+}
+/** Whether the helper is on: the person's saved on, or no saved choice and a supported model already on this computer. False on any error. */
+export function helperOn(root?: string, env: NodeJS.ProcessEnv = process.env): boolean {
+  try {
+    const c = helperChoice(root);
+    return c === 'on' || (c === 'unset' && helperDefaultModel(env) !== null);
+  } catch { return false; }
 }
 /** Saves the person's choice. Anything not exactly true is off. */
 export function setHelper(on: boolean, root?: string): void {
@@ -88,7 +138,7 @@ export function helperModel(root?: string, env: NodeJS.ProcessEnv = process.env)
   if (fromEnv) return MODEL_NAME.test(fromEnv) ? fromEnv : null;
   try {
     const raw = readTextIfExists(at(root, MODEL));
-    if (raw === null) return null;
+    if (raw === null) return helperDefaultModel(env);
     const v = JSON.parse(raw) as { model?: unknown } | null;
     return v && typeof v.model === 'string' && MODEL_NAME.test(v.model) ? v.model : null;
   } catch { return null; }
@@ -334,9 +384,10 @@ const none = (message: string, ok = false): HelperRun => ({ ok, looked: 0, offer
 /** One pass: asks the model about waiting sentences and keeps the agreements. Never throws for a model that is away; says so. */
 export async function helperRun(root?: string, opts: HelperRunOptions = {}): Promise<HelperRun> {
   const env = opts.env ?? process.env;
-  if (!helperOn(root)) return none('The helper is switched off. Nothing was asked and nothing was stored.');
+  if (helperChoice(root) === 'unset') await refreshHelperDefault(env);
+  if (!helperOn(root, env)) return none('The helper is switched off. Nothing was asked and nothing was stored.');
   const model = helperModel(root, env);
-  if (!model) return none('No helper model is named. Name one that is already on this computer with: shrugbit helper model NAME. Shrugbit downloads no model. Nothing was asked.');
+  if (!model) return none('No helper model is named. Name one that is already on this computer with: shrugbit helper model NAME, or see shrugbit models status. Nothing is downloaded by itself. Nothing was asked.');
   const ep = opts.ep ?? endpoint(env);
   if (!ep.local && !ep.remoteAllowed) return none('The model server is not on this computer and you have not allowed it (SHRUGBIT_REMOTE_MODEL_OK=1 allows it for notes that are not private). Nothing was sent.');
   if (ep.local && cloudTag(model)) return none(cloudRefusal(model, 'the helper model'));
@@ -354,7 +405,7 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
     if (!todo.length) return none('Nothing waits that the helper may look at.', true);
     const m = await discover(ep, env);
     if (!m.reachable) return none(`${m.busy ? 'The model server did not answer in time' : 'The model server is not running'}. Nothing was asked and nothing was stored.`);
-    if (!m.installed.some(n => n === model || n === `${model}:latest`)) return none(`The model ${model} is not on this computer${ep.local ? '' : '\'s model server'}. Shrugbit downloads no model; install it yourself or name another. Nothing was asked.`);
+    if (!m.installed.some(n => n === model || n === `${model}:latest`)) return none(`The model ${model} is not on this computer${ep.local ? '' : '\'s model server'}. Nothing is downloaded by itself; install it (shrugbit models install asks first) or name another. Nothing was asked.`);
     const limit = Math.max(1, Math.min(10_000, Math.floor(Number(opts.limit)) || 25));
     const batch = todo.slice(0, limit);
     const { system, schema } = helperPrompt(root);
@@ -390,13 +441,21 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
   } finally { running.delete(home); }
 }
 
+/** Why it is on or off when the person has not chosen. */
+export function helperDefaultNote(root?: string, env: NodeJS.ProcessEnv = process.env): string {
+  const c = helperChoice(root);
+  if (c === 'damaged') return ' (its setting cannot be read, so it stays off until you choose)';
+  if (c !== 'unset') return ' (your choice)';
+  const m = helperDefaultModel(env);
+  return m ? ` (${m} is installed on this computer; turn it off with: shrugbit helper off)` : ' (no supported model is installed on this computer: shrugbit models status)';
+}
 /** Everything `shrugbit helper status` prints. */
 export function helperStatusText(root?: string, env: NodeJS.ProcessEnv = process.env): string {
   const model = helperModel(root, env);
   const c = helperCounts(root);
   return [
-    `Helper (experimental) is ${helperOn(root) ? 'on' : 'off'}.`,
-    model ? `Model: ${model} (yours to keep private; Shrugbit downloads no model).` : 'No model is named: shrugbit helper model NAME.',
+    `Helper (experimental) is ${helperOn(root, env) ? 'on' : 'off'}${helperDefaultNote(root, env)}.`,
+    model ? `Model: ${model} (yours to keep private; nothing is downloaded by itself).` : 'No model is named or installed: shrugbit models status.',
     `Stored suggestions: ${helperStored(root)}.`,
     c ? `So far the helper looked at ${c.looked} sentence${c.looked === 1 ? '' : 's'} and offered ${c.offered}, in ${c.runs} run${c.runs === 1 ? '' : 's'}.` : 'The log of its runs cannot be read just now.',
   ].join('\n');

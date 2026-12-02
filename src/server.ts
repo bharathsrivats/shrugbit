@@ -135,7 +135,7 @@ import { discover, endpoint, interactive } from './understand/ollama.js';
 import { screenSentences } from './profile/screen.js';
 import { askNotes, findPassages } from './understand/ask.js';
 import { onDeviceAnswersOn, setOnDeviceAnswers } from './connect/answers-setting.js';
-import { forgetHelper, helperAgreement, helperWide, helperCounts, helperModel, helperOn, helperReason, helperRun, helperStored, setHelper } from './connect/helper.js';
+import { forgetHelper, helperAgreement, helperChoice, helperDefaultModel, refreshHelperDefault, helperWide, helperCounts, helperModel, helperOn, helperReason, helperRun, helperStored, setHelper } from './connect/helper.js';
 import { askLinkOn, setAskLink } from './phone/ask-link.js';
 import { logPhone } from './phone/public-entry.js';
 import { agentRewardsOn, setAgentRewards } from './demand/rewards-setting.js';
@@ -737,7 +737,10 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
   };
   const reviewQueue = (limit: number) => reviewQueueFull(limit).items;
   /** The helper's switch as the Review page shows it: on or off, the model named, how many agreements are stored, and whether a pass runs now. */
-  const helperView = () => ({ on: helperOn(root), model: helperModel(root), stored: helperStored(root), running: helperBusy });
+  // With no choice saved, the helper is on while a supported model is installed on this computer: the list is asked for now and at most
+  // once a minute after (a list request only; nothing is downloaded).
+  void refreshHelperDefault().catch(() => undefined);
+  const helperView = () => { void refreshHelperDefault().catch(() => undefined); return { on: helperOn(root), choice: helperChoice(root), found: helperDefaultModel(), model: helperModel(root), stored: helperStored(root), running: helperBusy }; };
   /**
    * The helper's pass (connect/helper.ts): after a sort, and when the person asks. One at a time. What it already asked about in this
    * process is remembered here only (never written), so a sentence the model did not agree on is not asked about after every sort.

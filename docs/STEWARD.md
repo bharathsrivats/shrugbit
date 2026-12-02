@@ -119,7 +119,7 @@ shrugbit caretaker off              turn the whole feature off
 
 ## Experimental: the helper
 
-Status: **experimental, off by default.** It is in this build: the `helper` command, the switch on the Review page (with Advanced features on) and the code in `src/connect/helper.ts`, with row HELP-1 in [`SECURITY.md`](SECURITY.md). It is a different thing from the caretaker connection above: no agent connects to anything. Shrugbit itself asks a language model on your computer one narrow question about a sentence that waits, and uses the answer only as a suggestion.
+Status: **experimental; on by default only when qwen3:14b or qwen3:8b is already installed on this computer (a saved off stays off, a damaged setting is off, a model server elsewhere never counts, a restore never turns it on).** It is in this build: the `helper` command, the switch on the Review page (with Advanced features on) and the code in `src/connect/helper.ts`, with row HELP-1 in [`SECURITY.md`](SECURITY.md). It is a different thing from the caretaker connection above: no agent connects to anything. Shrugbit itself asks a language model on your computer one narrow question about a sentence that waits, and uses the answer only as a suggestion.
 
 What it does:
 
@@ -134,10 +134,10 @@ What it does:
 
 What is stored for a kept answer: the tag, the model's name, the time and a keyed code of the sentence's words, not the words. It stops counting when the words, your tags or the sorter's first guess change. Every run is written to the decisions log as counts ("the helper looked at N sentences and offered M"), shown on the Ledger page, never the words.
 
-Where the model runs: through the model server on this computer. A model that forwards to a cloud service is refused. A model server on another machine is used only under the existing rule (`SHRUGBIT_REMOTE_MODEL_OK=1`, never for a private note; [`NETWORK.md`](NETWORK.md)). Shrugbit downloads no model: you name one you have already installed. Choosing a larger model, and keeping it private and under your control, is yours to see to.
+Where the model runs: through the model server on this computer. A model that forwards to a cloud service is refused. A model server on another machine is used only under the existing rule (`SHRUGBIT_REMOTE_MODEL_OK=1`, never for a private note; [`NETWORK.md`](NETWORK.md)). Shrugbit never downloads a model by itself: it uses one you name, or qwen3:14b (else qwen3:8b) when already installed; `shrugbit models install` downloads one only after you type yes. Choosing a larger model, and keeping it private and under your control, is yours to see to.
 
 ```
-shrugbit helper on                  turn it on (off by default; a damaged switch is off)
+shrugbit helper on                  turn it on (with no choice saved: on only when qwen3:14b or qwen3:8b is installed here; a damaged switch is off)
 shrugbit helper model qwen3:14b     name a model already on this computer
 shrugbit helper run [--limit 25]    one pass over the sentences that wait
 shrugbit helper status              the switch, the model, what is stored, the counts so far

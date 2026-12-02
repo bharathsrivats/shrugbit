@@ -25,14 +25,14 @@ import { planStrictRestore } from '../src/vault/restore-strict.js';
 import { precheck } from '../src/cli-args.js';
 import {
   forgetHelper, helperAgreement, helperLockedOn, setHelperLocked, helperWide, helperCandidates, helperCounts, helperGate, helperModel, helperQuestion, helperSystem, helperVerdict, HELPER_SCHEMA, helperOn, helperPrompt, helperReason, helperRun, helperStored,
-  parseHelperReply, setHelper, setHelperModel, HELPER_LOG_TYPE,
+  parseHelperReply, setHelper, setHelperModel, HELPER_LOG_TYPE, helperChoice, helperDefaultModel, noteInstalledModels, refreshHelperDefault,
 } from '../src/connect/helper.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { runPage, stub } from './helpers/page-vm.js';
 import { keepEnv } from './helpers/env.js';
 
 const MODEL = 'helper-test:14b';
-const restoreEnv = keepEnv(['SHRUGBIT_OLLAMA_URL', 'SHRUGBIT_HELPER_MODEL', 'SHRUGBIT_REMOTE_MODEL_OK', 'SHRUGBIT_HELPER_TIMEOUT_MS']);
+const restoreEnv = keepEnv(['SHRUGBIT_HELPER_DEFAULT', 'SHRUGBIT_OLLAMA_URL', 'SHRUGBIT_HELPER_MODEL', 'SHRUGBIT_REMOTE_MODEL_OK', 'SHRUGBIT_HELPER_TIMEOUT_MS']);
 let fake: FakeOllama;
 let root = '';
 let server: http.Server;
@@ -469,9 +469,9 @@ describe('where the model runs', () => {
     expect(down.message).toMatch(/model server is not running\. Nothing was asked and nothing was stored/);
     delete process.env.SHRUGBIT_HELPER_MODEL;
     expect(helperModel(root)).toBeNull();
-    expect((await helperRun(root)).message).toMatch(/No helper model is named.*downloads no model/);
+    expect((await helperRun(root)).message).toMatch(/No helper model is named.*Nothing is downloaded by itself/);
     process.env.SHRUGBIT_HELPER_MODEL = 'not-installed:8b';
-    expect((await helperRun(root)).message).toMatch(/not-installed:8b is not on this computer.*downloads no model/);
+    expect((await helperRun(root)).message).toMatch(/not-installed:8b is not on this computer.*Nothing is downloaded by itself/);
     process.env.SHRUGBIT_HELPER_MODEL = 'qwen3:14b-cloud';
     expect((await helperRun(root)).message).toMatch(/cloud service/);
     process.env.SHRUGBIT_HELPER_MODEL = 'bad name; rm';
@@ -719,5 +719,90 @@ describe('locked areas: the second switch (2026-12-02), hostile', () => {
     expect(grid.filter(c => c.approve).flatMap(c => c.lines.map(l => l.key))).not.toContain(n.keys[0]);
     expect((await post('/api/review/decide-batch', { lines: [n.at(0)], suggested: T.debts })).json).toEqual({ filed: 0, skipped: 1 });
     expect(spanOf(n.fileId, 'WIDE-1').user).toBeNull();
+  });
+});
+
+describe('on by default when a supported model is already installed (2026-12-02)', () => {
+  beforeEach(() => { delete process.env.SHRUGBIT_HELPER_DEFAULT; delete process.env.SHRUGBIT_HELPER_MODEL; });
+  afterEach(() => { noteInstalledModels(fake.url, null); process.env.SHRUGBIT_HELPER_DEFAULT = 'off'; });
+  const sw = () => path.join(root, 'helper.json');
+  it('no saved choice: on with qwen3:14b, else qwen3:8b; off with neither, or with only another model', () => {
+    for (const [have, want] of [[['qwen3:14b', 'qwen3:8b'], 'qwen3:14b'], [['qwen3:8b'], 'qwen3:8b'], [['qwen3:4b', 'qwen3:14b-q8_0', 'llama3:8b'], null], [[], null]] as const) {
+      noteInstalledModels(fake.url, [...have]);
+      expect(helperChoice(root)).toBe('unset');
+      expect(helperOn(root), have.join()).toBe(want !== null);
+      expect(helperModel(root), have.join()).toBe(want);
+    }
+    noteInstalledModels(fake.url, null);
+    expect(helperOn(root)).toBe(false);
+  });
+  it('a saved off stays off; a damaged, linked or foreign setting is off; the locked-areas switch stays off', () => {
+    noteInstalledModels(fake.url, ['qwen3:14b']);
+    expect(helperOn(root)).toBe(true);
+    expect(helperLockedOn(root)).toBe(false);
+    expect(helperWide(root)).toBe(false);
+    setHelper(false, root);
+    expect([helperChoice(root), helperOn(root)]).toEqual(['off', false]);
+    for (const bad of ['{"on":tru', '', '{"on":true}\n', 'on', '{"on":false,"at":"x","more":1}\n']) {
+      fs.writeFileSync(sw(), bad);
+      expect([helperChoice(root), helperOn(root)], JSON.stringify(bad)).toEqual(['damaged', false]);
+    }
+    fs.rmSync(sw());
+    const elsewhere = path.join(root, 'elsewhere.json');
+    fs.writeFileSync(elsewhere, `${JSON.stringify({ on: true, at: new Date().toISOString() })}\n`);
+    fs.symlinkSync(elsewhere, sw());
+    expect([helperChoice(root), helperOn(root)]).toEqual(['damaged', false]);
+    fs.rmSync(sw());
+    fs.mkdirSync(sw());
+    expect(helperOn(root)).toBe(false);
+  });
+  it('a model server elsewhere never counts, allowed or not; SHRUGBIT_HELPER_DEFAULT=off turns the default off', () => {
+    const far = 'http://models.example.com:11434';
+    noteInstalledModels(far, ['qwen3:14b']);
+    for (const ok of [undefined, '1']) {
+      const env = { ...process.env, SHRUGBIT_OLLAMA_URL: far, ...(ok ? { SHRUGBIT_REMOTE_MODEL_OK: ok } : {}) };
+      expect(helperDefaultModel(env)).toBeNull();
+      expect(helperOn(root, env)).toBe(false);
+    }
+    noteInstalledModels(far, null);
+    noteInstalledModels(fake.url, ['qwen3:14b']);
+    expect(helperOn(root, { ...process.env, SHRUGBIT_HELPER_DEFAULT: 'off' })).toBe(false);
+  });
+  it('finding out asks only for the list: nothing is pulled, nothing is asked; a server that is down leaves it off', async () => {
+    const seen: string[] = [];
+    const httpMod = await import('node:http');
+    const srv = httpMod.createServer((req, res) => {
+      seen.push(`${req.method} ${req.url}`);
+      res.setHeader('Content-Type', 'application/json');
+      res.end(req.url === '/api/tags' ? JSON.stringify({ models: [{ name: 'qwen3:8b', model: 'qwen3:8b' }] }) : req.url === '/api/ps' ? JSON.stringify({ models: [] }) : '{}');
+    });
+    await new Promise<void>(r => srv.listen(0, '127.0.0.1', () => r()));
+    const url = `http://127.0.0.1:${(srv.address() as net.AddressInfo).port}`;
+    try {
+      const env = { ...process.env, SHRUGBIT_OLLAMA_URL: url };
+      expect(await refreshHelperDefault(env, true)).toBe('qwen3:8b');
+      expect(helperOn(root, env)).toBe(true);
+      expect(seen.filter(x => !/^GET \/api\/(tags|ps|version)$/.test(x))).toEqual([]);
+    } finally { await new Promise<void>(r => srv.close(() => r())); noteInstalledModels(url, null); }
+    const dead = { ...process.env, SHRUGBIT_OLLAMA_URL: url };
+    expect(await refreshHelperDefault(dead, true)).toBeNull();
+    expect(helperOn(root, dead)).toBe(false);
+  });
+  it('a restore never turns it on: a backup with no choice restores as a saved off', () => {
+    for (const mode of ['compared', 'none', 'locked'] as const) {
+      const p = planStrictRestore(new Map([['tags.json', Buffer.from('[]')]]), mode === 'compared' ? root : null, mode, new Date().toISOString(), false);
+      const back = Buffer.from(p.files.get('helper.json')!).toString();
+      expect(JSON.parse(back).on, mode).toBe(false);
+      fs.writeFileSync(sw(), back);
+      noteInstalledModels(fake.url, ['qwen3:14b']);
+      expect([helperChoice(root), helperOn(root)], mode).toEqual(['off', false]);
+      fs.rmSync(sw());
+    }
+  });
+  it('the Review page card says it is on because the model is installed, and its button turns it off for good', async () => {
+    noteInstalledModels(fake.url, ['qwen3:14b']);
+    expect((await post('/api/review/list', {})).json.helper).toMatchObject({ on: true, choice: 'unset', found: 'qwen3:14b', model: 'qwen3:14b' });
+    expect((await post('/api/helper/setting', { on: false })).json).toMatchObject({ on: false, choice: 'off' });
+    expect((await post('/api/review/list', {})).json.helper).toMatchObject({ on: false, choice: 'off' });
   });
 });

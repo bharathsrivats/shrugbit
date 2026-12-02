@@ -527,14 +527,14 @@ async function main() {
       // Helper (experimental, connect/helper.ts): a model on this computer suggests one of your own tags for a waiting sentence, offered
       // only when the sorter's first guess is the same tag. Nothing reaches an app without your own answer on the Review page.
       //   shrugbit helper on|off|status
-      //   shrugbit helper model NAME          a model already on this computer (Shrugbit downloads none)
+      //   shrugbit helper model NAME          a model already on this computer (nothing is downloaded by itself)
       //   shrugbit helper run [--limit N]     one pass over the sentences that wait
       //   shrugbit helper forget              delete every stored suggestion
       const hp = await import('./connect/helper.js');
       const sub = args[1];
       if (sub === 'on' || sub === 'off') { hp.setHelper(sub === 'on'); console.log(`Helper (experimental) is ${hp.helperOn() ? 'on' : 'off'}.`); if (sub === 'on') console.error(hp.HELPER_NOTE); break; }
-      if (sub === 'locked' && (args[2] === 'on' || args[2] === 'off')) { hp.setHelperLocked(args[2] === 'on'); console.log(args[2] === 'on' ? 'The helper may now suggest your own tags in locked areas too (health, money, identity, beliefs). The model on this computer reads those sentences; nothing reaches an app until you approve it.' : 'The helper stays out of locked areas.'); break; }
-      if (sub === 'status') { console.log(hp.helperStatusText()); console.log(`Locked areas: ${hp.helperLockedOn() ? 'included (your switch)' : 'left alone'}.`); break; }
+      if (sub === 'locked' && (args[2] === 'on' || args[2] === 'off')) { hp.setHelperLocked(args[2] === 'on'); console.log(args[2] === 'on' ? `The helper may now suggest your own tags in locked areas too (health, money, identity, beliefs). The model on this computer reads those sentences; nothing reaches an app until you approve it.${hp.helperOn() ? '' : ' The helper itself is off, so nothing happens until it is on.'}` : 'The helper stays out of locked areas.'); break; }
+      if (sub === 'status') { await hp.refreshHelperDefault(process.env, true); console.log(hp.helperStatusText()); console.log(`Locked areas: ${hp.helperLockedOn() ? 'included (your switch)' : 'left alone'}.`); break; }
       if (sub === 'model') { hp.setHelperModel(String(args[2] ?? '')); console.log(`Helper model: ${hp.helperModel()}.`); break; }
       if (sub === 'forget') { const n = hp.forgetHelper(); console.log(`Forgot ${n} stored suggestion${n === 1 ? '' : 's'}.`); break; }
       if (sub === 'run') {

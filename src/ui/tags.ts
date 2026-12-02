@@ -404,13 +404,16 @@ document.getElementById('strictness').addEventListener('change', async (e) => {
 // Helper (experimental): its switch, what it stored, and the one button that turns it off and deletes what it stored.
 function drawHelper(h) {
   h = h || { on: false, model: null, stored: 0 };
+  // With no choice saved it is on while a supported model is installed on this computer; the card says which reason holds.
   $('helper-onoff').textContent = h.on ? 'on' : 'off';
+  const why = h.choice === 'unset' ? (h.found ? 'On because ' + h.found + ' is installed on this computer; turning it off keeps it off. ' : 'Off: no supported model is installed on this computer (in a terminal: shrugbit models status). ') : h.choice === 'damaged' ? 'Off: its setting could not be read, so it stays off until you choose. ' : '';
+  $('helper-onoff').dataset.choice = h.choice || 'unset';
   const t = $('helper-toggle');
   t.textContent = h.on ? 'Turn off' : 'Turn on';
   t.dataset.helper = h.on ? 'off' : 'on';
   $('helper-run').hidden = !h.on || !h.model;
   $('helper-forget').hidden = !h.on && !h.stored;
-  $('helper-detail').textContent = (h.model ? 'Model: ' + h.model + '.' : 'No model is named yet. In a terminal: shrugbit helper model NAME (a model already on this computer; Shrugbit downloads none).')
+  $('helper-detail').textContent = why + (h.model ? 'Model: ' + h.model + '.' : 'No model is named or installed yet. In a terminal: shrugbit models status (a download starts only after you say yes).')
     + ' Stored suggestions: ' + (h.stored || 0) + '.' + (h.running ? ' It is looking at what waits now.' : '');
 }
 document.getElementById('helper-card').addEventListener('click', async (e) => {

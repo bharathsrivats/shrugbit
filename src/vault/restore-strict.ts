@@ -516,7 +516,10 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
   // Helper (experimental, 2026-12-02, deny). Its switch: on only when both the backup and the vault in use now have it on. The agreements
   // it stored are never brought back (they are only suggestions, and the sentences, tags and first guesses they were made for may have
   // changed since): the restored vault starts with none. The model's name, when a vault is in use now, is the one named there.
-  if (out.has('helper.json')) {
+  // With no choice saved the helper turns itself on when a supported model is installed (2026-12-02); a restore never turns it on,
+  // so a backup without a choice restores as off.
+  if (!out.has('helper.json')) out.set('helper.json', toBytes({ on: false, at }));
+  else {
     const bj = asJson(out.get('helper.json'));
     if (!cur || !helperOnIn(cur)) {
       out.set('helper.json', toBytes({ on: false, at }));

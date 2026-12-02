@@ -791,12 +791,16 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
    */
   const reviewGrid = () => {
     const { items } = reviewQueueFull(100_000);
+    const sensitiveTags = new Set(listTags(root).filter(t => t.sensitive).map(t => t.id));
     type Col = { id: string; tag: string | null; name: string; approve: boolean; private: boolean; count: number; sample: string[]; lines: Array<{ fileId: string; key: string; title: string; text: string }> };
     const cols = new Map<string, Col>();
     for (const it of items) {
       const lines = [...(it.lines ?? [{ key: it.key, text: it.text }]).map(l => ({ fileId: it.fileId, key: l.key, title: it.title, text: l.text })), ...(it.also ?? []).map(a => ({ fileId: a.fileId, key: a.key, title: a.title, text: it.text }))];
       const first = it.choices[0];
-      const [id, tag, name, approve, priv] = it.suggest ? [`s:${it.suggest.tag}`, it.suggest.tag, it.suggest.name, true, false]
+      // A suggestion joins a column to approve at once only on an everyday card: never a close call into a locked area, never a line
+      // whose note touches one, never a sensitive tag. The helper's locked-areas switch offers those on their own card only.
+      const everyday = !!it.suggest && it.kind !== 'locked' && !it.why && !it.choices.find(c => c.tag === it.suggest!.tag)?.sensitive && !sensitiveTags.has(it.suggest.tag);
+      const [id, tag, name, approve, priv] = everyday && it.suggest ? [`s:${it.suggest.tag}`, it.suggest.tag, it.suggest.name, true, false]
         // A close call into a locked area is named as one: its first choice may be an everyday tag (the sorter's next guess).
         : it.kind === 'locked' ? ['p:close-call', null, 'Close calls', false, true]
         : first?.sensitive ? [`p:${first.tag}`, first.tag, first.name, false, true]

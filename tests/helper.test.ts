@@ -709,4 +709,15 @@ describe('locked areas: the second switch (2026-12-02), hostile', () => {
     setHelperLocked(false, root);
     expect((await itemOf({ key: n.keys[0] }))?.suggest).toBeUndefined();
   });
+  it('a locked-area suggestion keeps its own card: never in the approve-at-once grid, never filed by "Approve ticked"', async () => {
+    setHelper(true, root); setHelperLocked(true, root);
+    const n = prep();
+    answerWith({ 'WIDE-1': YES });
+    await helperRun(root, {});
+    expect((await itemOf({ key: n.keys[0] }))?.suggest?.tag).toBe(T.debts);
+    const grid = (await post('/api/review/grid', {})).json.columns as Array<{ tag: string | null; approve: boolean; lines: Array<{ key: string }> }>;
+    expect(grid.filter(c => c.approve).flatMap(c => c.lines.map(l => l.key))).not.toContain(n.keys[0]);
+    expect((await post('/api/review/decide-batch', { lines: [n.at(0)], suggested: T.debts })).json).toEqual({ filed: 0, skipped: 1 });
+    expect(spanOf(n.fileId, 'WIDE-1').user).toBeNull();
+  });
 });

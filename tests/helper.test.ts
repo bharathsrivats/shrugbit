@@ -24,7 +24,7 @@ import { renderLedger } from '../src/ui/ledger.js';
 import { planStrictRestore } from '../src/vault/restore-strict.js';
 import { precheck } from '../src/cli-args.js';
 import {
-  forgetHelper, helperAgreement, helperCandidates, helperCounts, helperGate, helperModel, helperQuestion, helperSystem, helperVerdict, HELPER_SCHEMA, helperOn, helperPrompt, helperReason, helperRun, helperStored,
+  forgetHelper, helperAgreement, helperLockedOn, setHelperLocked, helperWide, helperCandidates, helperCounts, helperGate, helperModel, helperQuestion, helperSystem, helperVerdict, HELPER_SCHEMA, helperOn, helperPrompt, helperReason, helperRun, helperStored,
   parseHelperReply, setHelper, setHelperModel, HELPER_LOG_TYPE,
 } from '../src/connect/helper.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
@@ -654,5 +654,47 @@ describe('the record, forgetting, restore and the command', () => {
       expect(p.kind, bad.join(' ')).not.toBe('run');
       expect(p.code, bad.join(' ')).toBe(1);
     }
+  });
+});
+
+describe('locked areas: the second switch (2026-12-02), hostile', () => {
+  const prep = () => note(['WIDE-1 Owe the society for the seed order.'].map(text => ({ text, top: [T.debts, T.garden] })));
+  it('is off by default and a damaged file is off: a money line is never sent and nothing is offered', async () => {
+    setHelper(true, root);
+    const n = prep();
+    expect(helperLockedOn(root)).toBe(false);
+    answerWith({ 'WIDE-1': YES });
+    await helperRun(root, {});
+    expect(sent()).not.toContain('WIDE-1');
+    expect((await itemOf({ key: n.keys[0] }))?.suggest).toBeUndefined();
+    fs.writeFileSync(path.join(root, 'helper-locked.json'), '{"on":true}');
+    expect(helperLockedOn(root)).toBe(false);
+  });
+  it('needs both switches and a model on this computer', () => {
+    setHelperLocked(true, root);
+    expect(helperWide(root)).toBe(false);
+    setHelper(true, root);
+    expect(helperWide(root)).toBe(true);
+    expect(helperWide(root, undefined, { ...process.env, SHRUGBIT_OLLAMA_URL: 'http://models.example.com:11434', SHRUGBIT_REMOTE_MODEL_OK: '1' })).toBe(false);
+  });
+  it('on: offered, never delivered without the tap; a private note and a chest value are still never sent', async () => {
+    encryptVault(root, { passphrase: 'made up words for this test only', keychain: false });
+    setHelper(true, root); setHelperLocked(true, root);
+    addChestItem({ label: 'acct', kind: 'account', value: '55501234987' }, root);
+    const n = prep();
+    note([{ text: 'WIDE-PRIV Owe my cousin.', top: [T.debts] }], { share: 'private' });
+    note([{ text: 'WIDE-CHEST account 55501234987 owes.', top: [T.debts] }]);
+    answerWith({ 'WIDE-1': YES });
+    await helperRun(root, {});
+    expect(sent()).toContain('WIDE-1');
+    expect(sent()).not.toContain('WIDE-PRIV');
+    expect(sent()).not.toContain('55501234987');
+    expect((await itemOf({ key: n.keys[0] }))?.suggest?.tag).toBe(T.debts);
+    const money = createGrant({ vendor: 'Money app', kinds: ['note'], shares: ['personal'] }, root).grant;
+    updateGrantScope(money.id, compileWhitelist([T.debts], root), root);
+    const r = await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search', arguments: { query: 'WIDE-1 seed order' } } }, loadGrants(root).find(g => g.id === money.id)!, 'mcp-stdio', root);
+    expect(JSON.stringify(r)).not.toContain('Owe the society');
+    setHelperLocked(false, root);
+    expect((await itemOf({ key: n.keys[0] }))?.suggest).toBeUndefined();
   });
 });

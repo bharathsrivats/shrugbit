@@ -533,7 +533,8 @@ async function main() {
       const hp = await import('./connect/helper.js');
       const sub = args[1];
       if (sub === 'on' || sub === 'off') { hp.setHelper(sub === 'on'); console.log(`Helper (experimental) is ${hp.helperOn() ? 'on' : 'off'}.`); if (sub === 'on') console.error(hp.HELPER_NOTE); break; }
-      if (sub === 'status') { console.log(hp.helperStatusText()); break; }
+      if (sub === 'locked' && (args[2] === 'on' || args[2] === 'off')) { hp.setHelperLocked(args[2] === 'on'); console.log(args[2] === 'on' ? 'The helper may now suggest your own tags in locked areas too (health, money, identity, beliefs). The model on this computer reads those sentences; nothing reaches an app until you approve it.' : 'The helper stays out of locked areas.'); break; }
+      if (sub === 'status') { console.log(hp.helperStatusText()); console.log(`Locked areas: ${hp.helperLockedOn() ? 'included (your switch)' : 'left alone'}.`); break; }
       if (sub === 'model') { hp.setHelperModel(String(args[2] ?? '')); console.log(`Helper model: ${hp.helperModel()}.`); break; }
       if (sub === 'forget') { const n = hp.forgetHelper(); console.log(`Forgot ${n} stored suggestion${n === 1 ? '' : 's'}.`); break; }
       if (sub === 'run') {

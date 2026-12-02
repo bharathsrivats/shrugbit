@@ -130,6 +130,8 @@ What it does:
 
 **Result of record.** Measured once on a fresh blind set (2 December 2026, one made-up person), the helper with a 14B model was right on 55 of 56 suggestions it offered, against 83 of 124 for the sorter's own first guess alone; with an 8B model, 55 of 62. It offers fewer suggestions, and the rest keep waiting and reach no app. [The record](../bench/results/helper-blind-v10-2026-12-02/README.md).
 
+**Locked areas.** A second switch, `shrugbit helper locked on` (off by default, for a model on your own computer), lets the helper suggest your own tags in the locked areas too: health, money, identity and beliefs. You still approve each one. On the blind set with every tag counted, the 14B helper was right on 115 of 116; the switch itself has tests but no benchmark run of its own yet.
+
 What is stored for a kept answer: the tag, the model's name, the time and a keyed code of the sentence's words, not the words. It stops counting when the words, your tags or the sorter's first guess change. Every run is written to the decisions log as counts ("the helper looked at N sentences and offered M"), shown on the Ledger page, never the words.
 
 Where the model runs: through the model server on this computer. A model that forwards to a cloud service is refused. A model server on another machine is used only under the existing rule (`SHRUGBIT_REMOTE_MODEL_OK=1`, never for a private note; [`NETWORK.md`](NETWORK.md)). Shrugbit downloads no model: you name one you have already installed. Choosing a larger model, and keeping it private and under your control, is yours to see to.

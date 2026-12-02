@@ -135,7 +135,7 @@ import { discover, endpoint, interactive } from './understand/ollama.js';
 import { screenSentences } from './profile/screen.js';
 import { askNotes, findPassages } from './understand/ask.js';
 import { onDeviceAnswersOn, setOnDeviceAnswers } from './connect/answers-setting.js';
-import { forgetHelper, helperAgreement, helperCounts, helperModel, helperOn, helperReason, helperRun, helperStored, setHelper } from './connect/helper.js';
+import { forgetHelper, helperAgreement, helperWide, helperCounts, helperModel, helperOn, helperReason, helperRun, helperStored, setHelper } from './connect/helper.js';
 import { askLinkOn, setAskLink } from './phone/ask-link.js';
 import { logPhone } from './phone/public-entry.js';
 import { agentRewardsOn, setAgentRewards } from './demand/rewards-setting.js';
@@ -563,9 +563,13 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     // tag is still only the tag layer's own first guess, and every rule below (a sensitive tag, a close call, a locked area in or near
     // the sentence, the choices on the card) is checked after it and can only take the suggestion away.
     const agreed = helperAgreement(root);
+    const wide = helperWide(root);
     const suggestFor = (sp: SpanView, lockDoubt: boolean, context: string[], choices: Item['choices']): Suggest | undefined => {
       const first = sp.tagTop[0] ? byId.get(sp.tagTop[0]) : undefined;
       const ev = sp.tagEvidence;
+      // The person's second switch (helper-locked, 2026-12-02): an agreement for one of their own tags is offered in a locked area too.
+      // It is still only offered: nothing is delivered without their own tap.
+      if (wide && first && ev && first.custom && agreed(sp)?.tag === first.id && choices.some(c => c.tag === first.id)) return { tag: first.id, name: first.name, reason: helperReason(first.name), helper: true };
       if (!first || !ev || first.sensitive || lockDoubt || context.length) return undefined;
       // One eligibility rule for every page that offers a suggestion (pair.ts): with the second sorting model's evidence stored, both must put the same tag clearly ahead.
       const clear = suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) === first.id;

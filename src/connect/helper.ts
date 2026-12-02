@@ -126,12 +126,30 @@ export function helperVerdict(answer: HelperAnswer | null | undefined, sentence:
   return words.length >= 3 && squash(sentence).includes(words) ? sorterFirst : null;
 }
 
-/** The person's own everyday tags: the only tags the model is told about and the only ones ever offered this way. */
-export const offerable = (t: Tag): boolean => t.custom && !t.sensitive && !!t.silo && SILO_INFO[t.silo].posture !== 'locked';
+/** The second switch (2026-12-02): tags in the locked areas too. The person's own loosening, off by default, off on any error. */
+const LOCKED_SWITCH = 'helper-locked.json';
+export function helperLockedOn(root?: string): boolean {
+  try {
+    const f = at(root, LOCKED_SWITCH);
+    if (isLink(f) || isLink(physicalPath(f))) return false;
+    const raw = readTextIfExists(f);
+    return raw !== null && ON.test(raw);
+  } catch { return false; }
+}
+export function setHelperLocked(on: boolean, root?: string): void {
+  writePrivate(at(root, LOCKED_SWITCH), `${JSON.stringify({ on: on === true, at: new Date().toISOString() })}\n`);
+}
+/** Whether locked-area tags are in play now: both switches on and the model server on this computer. Anything else, no. */
+export function helperWide(root?: string, ep?: Endpoint, env: NodeJS.ProcessEnv = process.env): boolean {
+  try { return helperOn(root) && helperLockedOn(root) && (ep ?? endpoint(env)).local; } catch { return false; }
+}
+
+/** The person's own everyday tags: the only tags the model is told about and offered, unless the person turned on locked areas too. */
+export const offerable = (t: Tag, wide = false): boolean => t.custom && !!t.silo && (wide || (!t.sensitive && SILO_INFO[t.silo].posture !== 'locked'));
 
 /** The scope the helper looks inside: notes shared as public or personal, in every area that is not locked. Never a grant; it reads nothing for any app. */
-function scope(): Grant {
-  const silos = (SILOS as readonly Silo[]).filter(s => SILO_INFO[s].posture !== 'locked');
+function scope(wide = false): Grant {
+  const silos = (SILOS as readonly Silo[]).filter(s => wide || SILO_INFO[s].posture !== 'locked');
   return {
     id: 'helper', vendor: 'helper', tokenHash: '', tokenHint: '', scope: { kinds: ['note'], shares: [...GRANTABLE], silos: [...silos] }, mode: 'answers',
     terms: { noTraining: true, retentionDays: 0, noResale: true }, allowProposals: false, maxTokens: 0, created: '', expires: null, revoked: null, origin: 'manual',
@@ -149,13 +167,13 @@ function plain(text: string, root?: string): boolean {
  * Every sentence the helper may ask its model about, with exactly the context it would send. Null when the sorting decisions or the
  * closed areas cannot be read. No model is called here.
  */
-export function helperCandidates(root?: string): HelperCandidate[] | null {
-  const tags = new Map(listTags(root).filter(offerable).map(t => [t.id, t]));
+export function helperCandidates(root?: string, wide = helperWide(root)): HelperCandidate[] | null {
+  const tags = new Map(listTags(root).filter(t => offerable(t, wide)).map(t => [t.id, t]));
   if (!tags.size) return [];
-  const found = sortableWithContext(scope(), root);
+  const found = sortableWithContext(scope(wide), root);
   if (!found) return null;
   // A sentence with a locked-area tag among the tag layer's best guesses shows a sign of a private area: never asked about, never shown as context.
-  const sensitive = new Set(listTags(root).filter(t => t.sensitive).map(t => t.id));
+  const sensitive = new Set(wide ? [] : listTags(root).filter(t => t.sensitive).map(t => t.id));
   const sign = (x: SpanView) => x.tagTop.slice(0, 3).some(t => sensitive.has(t));
   const out: HelperCandidate[] = [];
   for (const { a, s, before: b0, after: a0 } of found) {
@@ -163,7 +181,7 @@ export function helperCandidates(root?: string): HelperCandidate[] | null {
     if (s.tags === null || s.tags.length !== 0 || !s.tagTop[0] || !tags.has(s.tagTop[0]) || sign(s)) continue;
     const before = b0 && !sign(b0) ? b0 : null;
     const after = a0 && !sign(a0) ? a0 : null;
-    const titleOk = !a.titleHeld && plain(a.file.title, root) && !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked');
+    const titleOk = !a.titleHeld && plain(a.file.title, root) && (wide || !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked'));
     out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)' });
   }
   return out;
@@ -189,7 +207,7 @@ export const HELPER_SCHEMA = { type: 'object', properties: { fits: { type: 'bool
 
 /** The instructions for this person's tags, and the answer form. Only the person's own everyday tags are listed; an example that holds a secret is left out. */
 export function helperPrompt(root?: string): { system: string; schema: object; ids: string[] } {
-  const tags = listTags(root).filter(offerable);
+  const tags = listTags(root).filter(t => offerable(t, helperWide(root)));
   return { system: helperSystem(tags.map(t => ({ id: t.id, name: t.name, description: t.description, examples: (t.examples ?? []).filter(e => plain(e, root)) }))), ids: tags.map(t => t.id), schema: HELPER_SCHEMA };
 }
 /** The question about one sentence: its note's title, its neighbours, and the sorter's first guess to check. */
@@ -325,7 +343,7 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
   running.add(home);
   try {
     let all: HelperCandidate[] | null;
-    try { all = helperCandidates(root); } catch { all = null; }
+    try { all = helperCandidates(root, helperWide(root, ep, env)); } catch { all = null; }
     if (!all) return none('Your sorting decisions or closed areas cannot be read, so the helper looked at nothing.');
     const version = tagsVersion(root);
     const agreed = helperAgreement(root);

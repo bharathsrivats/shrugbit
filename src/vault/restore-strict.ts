@@ -34,6 +34,7 @@ import { AGENT_REWARDS_FILE, agentRewardsOnIn } from '../demand/rewards-setting.
 import { loadRulesIn, parseRules, PRICING_FILE } from '../demand/rewards-pricing.js';
 import { askLinkOn } from '../phone/ask-link.js';
 import { MAX_KEPT, caretakerOn } from '../connect/caretaker.js';
+import { helperOnIn } from '../connect/helper.js';
 import { foldName } from './name-fold.js';
 import { mergeNotes } from './restore-notes.js';
 
@@ -510,6 +511,23 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
       if (isObj(bj) && bj.on === true) rep.tightened.push(careOff ? 'Caretaker: off. The record of its changes in the Shrugbit you use now cannot be read; turn it on again only after you have looked at what it changed.'
         : mode === 'compared' ? 'Caretaker: off, as you have it now (the backup had it on).' : 'Caretaker: off. The backup had it on, and a restore never turns it on; turn it on again if you want it.');
     }
+  }
+
+  // Helper (experimental, 2026-12-02, deny). Its switch: on only when both the backup and the vault in use now have it on. The agreements
+  // it stored are never brought back (they are only suggestions, and the sentences, tags and first guesses they were made for may have
+  // changed since): the restored vault starts with none. The model's name, when a vault is in use now, is the one named there.
+  if (out.has('helper.json')) {
+    const bj = asJson(out.get('helper.json'));
+    if (!cur || !helperOnIn(cur)) {
+      out.set('helper.json', toBytes({ on: false, at }));
+      if (isObj(bj) && bj.on === true) rep.tightened.push(mode === 'compared' ? 'Helper: off, as you have it now (the backup had it on).' : 'Helper: off. The backup had it on, and a restore never turns it on; turn it on again on the Review page if you want it.');
+    }
+  }
+  if (out.has('helper-suggestions.json')) out.set('helper-suggestions.json', toBytes({ v: 1, items: {} }));
+  if (mode !== 'none' && cur) {
+    let named: string | null = null;
+    try { named = readCur(cur, 'helper-model.json'); } catch { named = null; }
+    if (named === null) out.delete('helper-model.json'); else out.set('helper-model.json', Buffer.from(te.encode(named)));
   }
 
   // Its sorting preferences (R8J-2, 2026-11-29): the caretaker app reads them, so words the person removed since the backup must not come

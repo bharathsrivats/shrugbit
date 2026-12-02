@@ -27,6 +27,8 @@ export interface FakeOllama {
   screen?: (lines: string[]) => Array<{ n: number; label: string; quote: string }>;
   /** Answers a question about the notes (the whole prompt: excerpts, then "Question: ..."; and the instructions it was given). Default: the first sentence of the best-matching excerpt. */
   answer?: (prompt: string, system: string) => string;
+  /** Answers the helper (tags for a TARGET sentence): the reply's content, an object (sent as JSON) or a raw string. Default: no tags. */
+  helperTags?: (user: string, ids: string[]) => unknown;
   /** The runtime options of every model call, in order (CPU threads, GPU layers). */
   options: Array<Record<string, unknown>>;
   close(): Promise<void>;
@@ -128,7 +130,7 @@ function asQuote(reply: string, prompt: string, scripted: boolean): string {
 /** `opts.port`: listen there instead of a port the system picks (scripts that must keep to a set range of ports). */
 export async function startFakeOllama(models = ['mxbai-embed-large:latest', 'granite4:tiny-h'], opts: { port?: number } = {}): Promise<FakeOllama> {
   const held = new Set<ReturnType<typeof setTimeout>>();
-  const state = { received: [] as string[], fail: { embed: false, chat: false }, delay: { embed: 0 }, models, loaded: [] as string[], meta: {} as Record<string, Record<string, unknown>>, requests: [] as Array<{ url: string; model: string; body: string }>, adjudicate: undefined as FakeOllama['adjudicate'], adjudicateArea: undefined as FakeOllama['adjudicateArea'], profile: undefined as FakeOllama['profile'], screen: undefined as FakeOllama['screen'], answer: undefined as FakeOllama['answer'], options: [] as Array<Record<string, unknown>> };
+  const state = { received: [] as string[], fail: { embed: false, chat: false }, delay: { embed: 0 }, models, loaded: [] as string[], meta: {} as Record<string, Record<string, unknown>>, requests: [] as Array<{ url: string; model: string; body: string }>, adjudicate: undefined as FakeOllama['adjudicate'], adjudicateArea: undefined as FakeOllama['adjudicateArea'], helperTags: undefined as FakeOllama['helperTags'], profile: undefined as FakeOllama['profile'], screen: undefined as FakeOllama['screen'], answer: undefined as FakeOllama['answer'], options: [] as Array<Record<string, unknown>> };
   const server = http.createServer((req, res) => {
     const chunks: Buffer[] = [];
     req.on('data', c => chunks.push(c));
@@ -157,6 +159,13 @@ export async function startFakeOllama(models = ['mxbai-embed-large:latest', 'gra
         const system = (body.messages.find((m: { role: string }) => m.role === 'system')?.content ?? '') as string;
         state.received.push(last);
         state.options.push(body.options ?? {});
+        const helperEnum = body.format?.properties?.tags?.items?.enum as string[] | undefined;
+        if (helperEnum) {
+          const out = state.helperTags ? state.helperTags(last, helperEnum) : { tags: [] };
+          const reply = () => send(200, { message: { content: typeof out === 'string' ? out : JSON.stringify(out) } });
+          if (state.delay.chat) { held.add(setTimeout(reply, state.delay.chat)); return; }
+          return reply();
+        }
         const bucketEnum = body.format?.properties?.items?.items?.properties?.bucket?.enum as string[] | undefined;
         if (bucketEnum) {
           const pieces = [...last.matchAll(/^\[(\d+)\] \([^)]*\) (.*)$/gm)].map(m => ({ n: Number(m[1]), text: m[2] }));
@@ -216,6 +225,8 @@ export async function startFakeOllama(models = ['mxbai-embed-large:latest', 'gra
     set adjudicate(f) { state.adjudicate = f; },
     get adjudicateArea() { return state.adjudicateArea; },
     set adjudicateArea(f) { state.adjudicateArea = f; },
+    get helperTags() { return state.helperTags; },
+    set helperTags(f) { state.helperTags = f; },
     get profile() { return state.profile; },
     set profile(f) { state.profile = f; },
     get answer() { return state.answer; },

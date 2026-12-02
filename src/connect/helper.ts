@@ -1,0 +1,351 @@
+/**
+ * Helper (experimental, 2026-12-02): a language model on this computer reads a sentence that waits for the person's tap and names at
+ * most two of the person's own tags for it. The suggestion is kept only when it agrees with the sorter: the model's tags must include
+ * the sorter's own first guess, and that guess is what is kept. The Review page then shows the guess pre-selected; nothing else changes.
+ *
+ * What it guarantees:
+ *  - Off by default, behind its own switch. A missing, damaged, linked or unreadable switch file is off (fail closed). While it is off
+ *    no model is called, nothing is stored, and stored agreement is not read.
+ *  - It only offers. Nothing here is read by the code that decides what an app receives (sentinel/analyze.ts, sentinel/policy.ts): a
+ *    sentence with a stored agreement still waits, and reaches an app only through the person's own answer on the Review page. Every
+ *    rule of that page (a locked or sensitive area, a note that touches one, a close call) is checked after and can only remove it.
+ *  - It looks only at a sentence a caretaker could sort (caretaker.ts): never an Iron Chest value or a secret, never a private note,
+ *    never a line read as an instruction to an AI, never a locked or closed area, never a line the person already decided; and only one
+ *    whose first guess is one of the person's own everyday tags (a made tag, not in a locked area).
+ *  - The model is given the person's own everyday tags (name, description, up to four of the examples they wrote), the note's title and
+ *    the sentence before and after in the same note, each only if it passes the same checks. Nothing else.
+ *  - The model runs through the model server on this computer. A server elsewhere is used only under the existing rule
+ *    (SHRUGBIT_REMOTE_MODEL_OK=1, never for private notes), and a model that forwards to a cloud service is never used. The model is
+ *    one the person names and has already installed; Shrugbit downloads none.
+ *  - What is kept for an agreement: the tag, the model's name, the time, and a keyed code of the sentence's words (not the words). It
+ *    stops counting when the words, the person's tags or the sorter's first guess change. No agreement, an empty or unreadable answer,
+ *    a timeout: nothing is kept.
+ *  - Every run is written to the decisions log as counts (how many sentences it looked at, how many it offered), never the words.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { homePaths, writePrivate } from '../home.js';
+import { physicalPath, readTextIfExists, writeText } from '../secure/vault-fs.js';
+import { SILOS, SILO_INFO, type Silo } from '../context/silo.js';
+import { listTags, tagsVersion, type Tag } from '../context/tags.js';
+import { appendChained, readChain, withFileLock } from '../sentinel/chain.js';
+import { sentinelPaths } from '../sentinel/state.js';
+import type { SpanView } from '../sentinel/analyze.js';
+import { ruleSilos } from '../context/silo.js';
+import { chestHits } from '../chest/chest.js';
+import { secretIn } from '../profile/privacy.js';
+import { vaultCode } from '../secure/vault-secret.js';
+import { chat, cloudRefusal, cloudTag, discover, endpoint, mayProcess, serverRun, yieldToInteractive, type Endpoint } from '../understand/ollama.js';
+import { GRANTABLE, type Grant } from './grants.js';
+import { sortableWithContext } from './caretaker.js';
+
+/** The words next to the switch. */
+export const HELPER_LABEL = 'Helper (experimental): a language model on this computer suggests one of your own tags for a sentence that waits; shown only when the sorter\'s first guess is the same tag; off unless you turn it on';
+export const HELPER_NOTE = 'It only suggests. Nothing reaches an app until you approve it, and a wrong suggestion you approve without reading files that sentence under the wrong tag. The model you name reads the waiting sentences it is allowed to see; choosing it, and keeping it private, is yours to see to.';
+/** The reason shown with a suggestion that came this way. */
+export const helperReason = (tagName: string): string => `Your helper model and the sorter agree: ${tagName}.`;
+
+const SWITCH = 'helper.json';
+const MODEL = 'helper-model.json';
+const STORE = 'helper-suggestions.json';
+/** The most agreements kept; the oldest leave first. */
+export const MAX_STORED = 5000;
+export const HELPER_LOG_TYPE = 'helper';
+export const HELPER_FORGET_TYPE = 'helper-forget';
+
+const at = (root: string | undefined, f: string) => path.join(homePaths(root).root, f);
+const isLink = (f: string): boolean => {
+  try { const st = fs.lstatSync(f); return st.isSymbolicLink() || st.nlink > 1; } catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return false; throw e; }
+};
+/** The only content that reads as on: exactly what setHelper(true) writes. */
+const ON = /^\{"on":true,"at":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z"\}\n$/;
+
+/** Whether the setting file in this folder says on: a real file (no link) holding exactly what Shrugbit writes. Anything else, an error included, is off. */
+export function helperOnIn(dir: string): boolean {
+  try {
+    const f = path.join(dir, SWITCH);
+    if (isLink(f) || isLink(physicalPath(f))) return false;
+    const raw = readTextIfExists(f);
+    return raw !== null && ON.test(raw);
+  } catch { return false; }
+}
+/** Whether the person turned the helper on. False on any error (fail closed). */
+export function helperOn(root?: string): boolean {
+  try { return helperOnIn(homePaths(root).root); } catch { return false; }
+}
+/** Saves the person's choice. Anything not exactly true is off. */
+export function setHelper(on: boolean, root?: string): void {
+  writePrivate(at(root, SWITCH), `${JSON.stringify({ on: on === true, at: new Date().toISOString() })}\n`);
+}
+
+const MODEL_NAME = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}$/;
+/** The model the person named: SHRUGBIT_HELPER_MODEL, else the saved name. Null when none is named or the name cannot be read. */
+export function helperModel(root?: string, env: NodeJS.ProcessEnv = process.env): string | null {
+  const fromEnv = env.SHRUGBIT_HELPER_MODEL?.trim();
+  if (fromEnv) return MODEL_NAME.test(fromEnv) ? fromEnv : null;
+  try {
+    const raw = readTextIfExists(at(root, MODEL));
+    if (raw === null) return null;
+    const v = JSON.parse(raw) as { model?: unknown } | null;
+    return v && typeof v.model === 'string' && MODEL_NAME.test(v.model) ? v.model : null;
+  } catch { return null; }
+}
+export function setHelperModel(name: string, root?: string): void {
+  const clean = String(name ?? '').trim();
+  if (!MODEL_NAME.test(clean)) throw new Error('name a model as the model server lists it, for example qwen3:14b');
+  if (cloudTag(clean)) throw new Error(cloudRefusal(clean, 'the helper model'));
+  writeText(at(root, MODEL), `${JSON.stringify({ model: clean })}\n`);
+}
+
+/**
+ * The agreement gate, the one rule for what the helper may offer: the model named one or two tags, and the sorter's own first guess is
+ * among them. What is offered is that first guess, never the model's other tag. The measurement in docs/STEWARD.md is replayed through
+ * this function (tests/helper-replay.test.ts), so the published counts and the code cannot drift apart.
+ */
+export function helperGate(modelTags: readonly string[] | null | undefined, sorterFirst: string | null | undefined): string | null {
+  if (!modelTags || !sorterFirst) return null;
+  if (modelTags.length < 1 || modelTags.length > 2) return null;
+  return modelTags.includes(sorterFirst) ? sorterFirst : null;
+}
+
+/** The person's own everyday tags: the only tags the model is told about and the only ones ever offered this way. */
+export const offerable = (t: Tag): boolean => t.custom && !t.sensitive && !!t.silo && SILO_INFO[t.silo].posture !== 'locked';
+
+/** The scope the helper looks inside: notes shared as public or personal, in every area that is not locked. Never a grant; it reads nothing for any app. */
+function scope(): Grant {
+  const silos = (SILOS as readonly Silo[]).filter(s => SILO_INFO[s].posture !== 'locked');
+  return {
+    id: 'helper', vendor: 'helper', tokenHash: '', tokenHint: '', scope: { kinds: ['note'], shares: [...GRANTABLE], silos: [...silos] }, mode: 'answers',
+    terms: { noTraining: true, retentionDays: 0, noResale: true }, allowProposals: false, maxTokens: 0, created: '', expires: null, revoked: null, origin: 'manual',
+  };
+}
+
+export interface HelperCandidate { fileId: string; key: string; share: Grant['scope']['shares'][number]; text: string; first: string; title: string; before: string; after: string }
+
+/** May these words be shown to the model as context? Nothing that holds a secret or an Iron Chest value. Fail closed. */
+function plain(text: string, root?: string): boolean {
+  try { return !secretIn(text) && chestHits(text, root).length === 0; } catch { return false; }
+}
+
+/**
+ * Every sentence the helper may ask its model about, with exactly the context it would send. Null when the sorting decisions or the
+ * closed areas cannot be read. No model is called here.
+ */
+export function helperCandidates(root?: string): HelperCandidate[] | null {
+  const tags = new Map(listTags(root).filter(offerable).map(t => [t.id, t]));
+  if (!tags.size) return [];
+  const found = sortableWithContext(scope(), root);
+  if (!found) return null;
+  // A sentence with a locked-area tag among the tag layer's best guesses shows a sign of a private area: never asked about, never shown as context.
+  const sensitive = new Set(listTags(root).filter(t => t.sensitive).map(t => t.id));
+  const sign = (x: SpanView) => x.tagTop.slice(0, 3).some(t => sensitive.has(t));
+  const out: HelperCandidate[] = [];
+  for (const { a, s, before: b0, after: a0 } of found) {
+    // Only a sentence the tag layer has judged and is not sure of, whose first guess is one of the person's own everyday tags.
+    if (s.tags === null || s.tags.length !== 0 || !s.tagTop[0] || !tags.has(s.tagTop[0]) || sign(s)) continue;
+    const before = b0 && !sign(b0) ? b0 : null;
+    const after = a0 && !sign(a0) ? a0 : null;
+    const titleOk = !a.titleHeld && plain(a.file.title, root) && !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked');
+    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)' });
+  }
+  return out;
+}
+
+/** The instructions and the answer form, as measured (bench/results/caretaker-proxy-2026-12-01, prompt P1). */
+export function helperPrompt(root?: string): { system: string; schema: object; ids: string[] } {
+  const tags = listTags(root).filter(offerable);
+  const lines = tags.map(t => `- ${t.id}: ${t.name}. ${t.description} Examples the person wrote: ${(t.examples ?? []).filter(e => plain(e, root)).slice(0, 4).join(' | ')}`);
+  const system = 'You help one person sort the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. '
+    + 'Answer with the tags that truly apply to the TARGET sentence, at most two. If no tag clearly applies, or you are unsure, answer an empty list.\nThe person\'s tags:\n' + lines.join('\n');
+  const ids = tags.map(t => t.id);
+  return { system, ids, schema: { type: 'object', properties: { tags: { type: 'array', items: { type: 'string', enum: ids }, maxItems: 2 } }, required: ['tags'] } };
+}
+export const helperQuestion = (c: Pick<HelperCandidate, 'title' | 'before' | 'after' | 'text'>): string =>
+  `Note title: ${c.title}\nSentence before: ${c.before}\nTARGET sentence: ${c.text}\nSentence after: ${c.after}`;
+
+/** The model's answer as tags it was offered, or null when it is not the form asked for (then: no suggestion). */
+export function parseHelperReply(content: string, ids: readonly string[]): string[] | null {
+  let v: unknown;
+  try { v = JSON.parse(content); } catch { return null; }
+  const list = (v as { tags?: unknown } | null)?.tags;
+  if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(list) || !list.every(t => typeof t === 'string')) return null;
+  const known = [...new Set((list as string[]).filter(t => ids.includes(t)))];
+  return known.length > 2 ? null : known;
+}
+
+export interface HelperEvidence { tag: string; model: string; at: string; text: string; tags: string }
+interface Store { v: 1; items: Record<string, HelperEvidence> }
+
+const textCode = (root: string | undefined, text: string): string => vaultCode(root, 'helper-sentence', text).slice(0, 32);
+
+function readStore(root?: string): Store {
+  const raw = readTextIfExists(at(root, STORE));
+  if (raw === null) return { v: 1, items: {} };
+  const v = JSON.parse(raw) as Partial<Store> | null;
+  if (!v || v.v !== 1 || !v.items || typeof v.items !== 'object' || Array.isArray(v.items)) throw new Error('the helper\'s stored suggestions cannot be read');
+  return { v: 1, items: v.items };
+}
+const locked = <R>(root: string | undefined, fn: () => R): R => withFileLock(`${at(root, STORE)}.lock`, fn, 'the helper\'s suggestions are busy in another Shrugbit process; try again');
+
+function keep(root: string | undefined, key: string, e: HelperEvidence): void {
+  locked(root, () => {
+    const s = readStore(root);
+    delete s.items[key];
+    s.items[key] = e;
+    const keys = Object.keys(s.items);
+    for (const k of keys.slice(0, Math.max(0, keys.length - MAX_STORED))) delete s.items[k];
+    writeText(at(root, STORE), JSON.stringify(s));
+  });
+}
+
+/**
+ * For the Review page: the tag the helper's model and the sorter agreed on for this sentence, or null. Counts only while the helper
+ * is on and the sentence's words, the person's tags and the sorter's first guess are all what they were. Anything unreadable: null.
+ */
+export function helperAgreement(root?: string): (sp: Pick<SpanView, 'key' | 'text' | 'tagTop'>) => HelperEvidence | null {
+  let items: Record<string, HelperEvidence> = {};
+  let version = '';
+  try {
+    if (!helperOn(root)) return () => null;
+    items = readStore(root).items;
+    version = tagsVersion(root);
+  } catch { return () => null; }
+  return sp => {
+    try {
+      const e = Object.prototype.hasOwnProperty.call(items, sp.key) ? items[sp.key] : null;
+      if (!e || typeof e.tag !== 'string' || typeof e.text !== 'string' || e.tags !== version) return null;
+      if (sp.tagTop[0] !== e.tag || e.text !== textCode(root, sp.text)) return null;
+      return e;
+    } catch { return null; }
+  };
+}
+
+/** How many agreements are stored (0 when none or unreadable). */
+export function helperStored(root?: string): number {
+  try { return Object.keys(readStore(root).items).length; } catch { return 0; }
+}
+
+/** Deletes every stored agreement. Returns how many there were. The count is logged, never a sentence. */
+export function forgetHelper(root?: string, now = new Date()): number {
+  const n = locked(root, () => {
+    let had = 0;
+    try { had = Object.keys(readStore(root).items).length; } catch { had = 0; }
+    writeText(at(root, STORE), JSON.stringify({ v: 1, items: {} } satisfies Store));
+    return had;
+  });
+  appendChained(sentinelPaths(root).decisions, HELPER_FORGET_TYPE, { forgotten: n }, now);
+  return n;
+}
+
+/** The counted record, for the Ledger page: every run's counts added up. Null when the log cannot be read. */
+export function helperCounts(root?: string): { runs: number; looked: number; offered: number } | null {
+  try {
+    const out = { runs: 0, looked: 0, offered: 0 };
+    for (const e of readChain<{ looked?: unknown; offered?: unknown }>(sentinelPaths(root).decisions).entries) {
+      if (e.type !== HELPER_LOG_TYPE) continue;
+      out.runs++;
+      out.looked += Number.isFinite(Number(e.data?.looked)) ? Number(e.data.looked) : 0;
+      out.offered += Number.isFinite(Number(e.data?.offered)) ? Number(e.data.offered) : 0;
+    }
+    return out;
+  } catch { return null; }
+}
+
+export interface HelperRun {
+  /** False when nothing could be asked (off, no model, model server away or not allowed, decisions unreadable). */
+  ok: boolean;
+  /** Sentences sent to the model. */
+  looked: number;
+  /** Agreements stored. */
+  offered: number;
+  /** Calls that failed or timed out (no suggestion for them). */
+  failed: number;
+  /** Eligible sentences left for another run. */
+  left: number;
+  message: string;
+}
+export interface HelperRunOptions {
+  limit?: number;
+  ep?: Endpoint;
+  env?: NodeJS.ProcessEnv;
+  timeoutMs?: number;
+  now?: () => Date;
+  /** Sentences already asked about in this process (by key, tags, first guess and model): not asked again. The caller keeps it; nothing of it is written. */
+  asked?: Set<string>;
+  /** Step aside while a person or an app is waiting on the model. */
+  background?: boolean;
+}
+
+const running = new Set<string>();
+const none = (message: string, ok = false): HelperRun => ({ ok, looked: 0, offered: 0, failed: 0, left: 0, message });
+
+/** One pass: asks the model about waiting sentences and keeps the agreements. Never throws for a model that is away; says so. */
+export async function helperRun(root?: string, opts: HelperRunOptions = {}): Promise<HelperRun> {
+  const env = opts.env ?? process.env;
+  if (!helperOn(root)) return none('The helper is switched off. Nothing was asked and nothing was stored.');
+  const model = helperModel(root, env);
+  if (!model) return none('No helper model is named. Name one that is already on this computer with: shrugbit helper model NAME. Shrugbit downloads no model. Nothing was asked.');
+  const ep = opts.ep ?? endpoint(env);
+  if (!ep.local && !ep.remoteAllowed) return none('The model server is not on this computer and you have not allowed it (SHRUGBIT_REMOTE_MODEL_OK=1 allows it for notes that are not private). Nothing was sent.');
+  if (ep.local && cloudTag(model)) return none(cloudRefusal(model, 'the helper model'));
+  const home = homePaths(root).root;
+  if (running.has(home)) return none('The helper is already running.');
+  running.add(home);
+  try {
+    let all: HelperCandidate[] | null;
+    try { all = helperCandidates(root); } catch { all = null; }
+    if (!all) return none('Your sorting decisions or closed areas cannot be read, so the helper looked at nothing.');
+    const version = tagsVersion(root);
+    const agreed = helperAgreement(root);
+    const mark = (c: HelperCandidate) => `${c.key}\u0000${version}\u0000${c.first}\u0000${model}`;
+    const todo = all.filter(c => mayProcess(c.share, ep) && !opts.asked?.has(mark(c)) && !agreed({ key: c.key, text: c.text, tagTop: [c.first] }));
+    if (!todo.length) return none('Nothing waits that the helper may look at.', true);
+    const m = await discover(ep, env);
+    if (!m.reachable) return none(`${m.busy ? 'The model server did not answer in time' : 'The model server is not running'}. Nothing was asked and nothing was stored.`);
+    if (!m.installed.some(n => n === model || n === `${model}:latest`)) return none(`The model ${model} is not on this computer${ep.local ? '' : '\'s model server'}. Shrugbit downloads no model; install it yourself or name another. Nothing was asked.`);
+    const limit = Math.max(1, Math.min(10_000, Math.floor(Number(opts.limit)) || 25));
+    const batch = todo.slice(0, limit);
+    const { system, schema, ids } = helperPrompt(root);
+    const timeoutMs = opts.timeoutMs ?? (Number(env.SHRUGBIT_HELPER_TIMEOUT_MS) > 0 ? Number(env.SHRUGBIT_HELPER_TIMEOUT_MS) : 120_000);
+    let looked = 0, offered = 0, failed = 0, inARow = 0;
+    const kept: string[] = [];
+    for (const c of batch) {
+      if (opts.background) await yieldToInteractive();
+      // Switched off, or the tags changed, while it ran: stop; nothing more is asked or stored.
+      if (!helperOn(root) || tagsVersion(root) !== version) break;
+      looked++;
+      let answer: string[] | null = null;
+      try {
+        const r = await chat(model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion(c) }], { schema, timeoutMs, numPredict: 100, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
+        answer = parseHelperReply(r.content, ids);
+        inARow = 0;
+      } catch { failed++; inARow++; }
+      opts.asked?.add(mark(c));
+      const tag = helperGate(answer, c.first);
+      if (tag && helperOn(root)) {
+        keep(root, c.key, { tag, model, at: (opts.now?.() ?? new Date()).toISOString(), text: textCode(root, c.text), tags: version });
+        kept.push(c.key);
+        offered++;
+      }
+      // A model server that stopped answering is not asked for every remaining sentence.
+      if (inARow >= 3) break;
+    }
+    // Counts and the keys of what was stored; never a sentence, a title or a tag's words.
+    if (looked) appendChained(sentinelPaths(root).decisions, HELPER_LOG_TYPE, { model, looked, offered, failed, keys: kept }, opts.now?.() ?? new Date());
+    const left = Math.max(0, todo.length - looked);
+    const said = `The helper looked at ${looked} sentence${looked === 1 ? '' : 's'} and offered ${offered}${failed ? `; ${failed} got no answer from the model (no suggestion for ${failed === 1 ? 'it' : 'them'})` : ''}.${left ? ` ${left} more wait for another run.` : ''} Nothing reaches an app until you approve it on the Review page.`;
+    return { ok: true, looked, offered, failed, left, message: said };
+  } finally { running.delete(home); }
+}
+
+/** Everything `shrugbit helper status` prints. */
+export function helperStatusText(root?: string, env: NodeJS.ProcessEnv = process.env): string {
+  const model = helperModel(root, env);
+  const c = helperCounts(root);
+  return [
+    `Helper (experimental) is ${helperOn(root) ? 'on' : 'off'}.`,
+    model ? `Model: ${model} (yours to keep private; Shrugbit downloads no model).` : 'No model is named: shrugbit helper model NAME.',
+    `Stored suggestions: ${helperStored(root)}.`,
+    c ? `So far the helper looked at ${c.looked} sentence${c.looked === 1 ? '' : 's'} and offered ${c.offered}, in ${c.runs} run${c.runs === 1 ? '' : 's'}.` : 'The log of its runs cannot be read just now.',
+  ].join('\n');
+}

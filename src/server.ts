@@ -135,6 +135,7 @@ import { discover, endpoint, interactive } from './understand/ollama.js';
 import { screenSentences } from './profile/screen.js';
 import { askNotes, findPassages } from './understand/ask.js';
 import { onDeviceAnswersOn, setOnDeviceAnswers } from './connect/answers-setting.js';
+import { forgetHelper, helperAgreement, helperCounts, helperModel, helperOn, helperReason, helperRun, helperStored, setHelper } from './connect/helper.js';
 import { askLinkOn, setAskLink } from './phone/ask-link.js';
 import { logPhone } from './phone/public-entry.js';
 import { agentRewardsOn, setAgentRewards } from './demand/rewards-setting.js';
@@ -191,7 +192,7 @@ export const GUARD_REPROOF_ROUTES = new Set(['/api/guard/approve', '/api/guard/a
 const ENDS_ITSELF = new Set(['/api/vault/lock', '/api/panic', '/api/passkey/remove']);
 export const REPROOF_ROUTES = new Set(['/api/backup', '/api/chest/reveal', '/api/grants/create', '/api/lanes/create', '/api/wishlist/share', ...GUARD_REPROOF_ROUTES]);
 // IMP-3 (2026-11-28): every import route is the person's own (preview, sample, commit, cancel, distill too), not only the sorting ones.
-const OWNER_ONLY_ROUTES = new Set(['/api/import/preview', '/api/import/sample', '/api/import/commit', '/api/import/cancel', '/api/import/distill', '/api/import/sorted', '/api/import/confirm-area', '/api/import/confirmed', '/api/import/confirm-undo', '/api/rewards/setting', '/api/rewards/pricing', '/api/rewards/statement', '/api/rewards/ledger', '/api/answers/preview', '/api/answers/setting']);
+const OWNER_ONLY_ROUTES = new Set(['/api/import/preview', '/api/import/sample', '/api/import/commit', '/api/import/cancel', '/api/import/distill', '/api/import/sorted', '/api/import/confirm-area', '/api/import/confirmed', '/api/import/confirm-undo', '/api/rewards/setting', '/api/rewards/pricing', '/api/rewards/statement', '/api/rewards/ledger', '/api/answers/preview', '/api/answers/setting', '/api/helper/setting', '/api/helper/run', '/api/helper/forget']);
 
 const IMPORT_ONLY = new Set(['/api/import/preview', '/api/import/sample', '/api/import/commit', '/api/import/cancel', '/api/import/distill']);
 
@@ -532,7 +533,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     const wanted = new Set(loadGrants(root).filter(g => grantActive(g)).flatMap(g => g.scope.tags ?? []));
     const tagApps = wanted.size > 0;
     const confident = STRICTNESS_MARGIN[getStrictness(root)];
-    type Suggest = { tag: string; name: string; reason: string };
+    type Suggest = { tag: string; name: string; reason: string; helper?: true };
     type Item = { fileId: string; key: string; title: string; text: string; kind: 'tag' | 'area' | 'locked'; choices: Array<{ tag: string; name: string; sensitive: boolean }>; why?: string; rank: number; also?: Array<{ fileId: string; key: string; title: string }>; lines?: Array<{ key: string; text: string }>; wanted?: { count: number; apps: string[] }; suggest?: Suggest; rf?: string[] };
     const out: Item[] = [];
     // Ask on demand (review/refused.ts): a tag or area doubt is put forward as a question only when a connected app's read came back
@@ -557,18 +558,26 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
      * there "Keep private" stays the default. The suggestion only chooses which button is offered first; approving it is the person's
      * own tap through the same answer as the tag button, so nothing reaches an app that the person did not choose.
      */
+    // Helper (experimental, connect/helper.ts; 2026-12-02): with it on, a stored agreement between the person's helper model and the
+    // sorter's first guess offers that same first guess too, where the evidence alone was not clear enough. It adds nothing else: the
+    // tag is still only the tag layer's own first guess, and every rule below (a sensitive tag, a close call, a locked area in or near
+    // the sentence, the choices on the card) is checked after it and can only take the suggestion away.
+    const agreed = helperAgreement(root);
     const suggestFor = (sp: SpanView, lockDoubt: boolean, context: string[], choices: Item['choices']): Suggest | undefined => {
       const first = sp.tagTop[0] ? byId.get(sp.tagTop[0]) : undefined;
       const ev = sp.tagEvidence;
       if (!first || !ev || first.sensitive || lockDoubt || context.length) return undefined;
       // One eligibility rule for every page that offers a suggestion (pair.ts): with the second sorting model's evidence stored, both must put the same tag clearly ahead.
-      if (suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) !== first.id) return undefined;
+      const clear = suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) === first.id;
+      const helped = !clear && first.custom && agreed(sp)?.tag === first.id;
+      if (!clear && !helped) return undefined;
       if (SILO_INFO[sp.silo].posture === 'locked' || sp.detections.some(d => SILO_INFO[d.silo].posture === 'locked')) return undefined;
       if (sp.model && (SILO_INFO[sp.model.silo].posture === 'locked' || (sp.model.adj && SILO_INFO[sp.model.adj.silo].posture === 'locked'))) return undefined;
       if (!choices.some(c => c.tag === first.id)) return undefined;
       // Said from the person's own tag (its name and description) and a count, never from another sentence of their notes.
       const d = first.description.trim();
       const n = filed.get(first.id) ?? 0;
+      if (helped) return { tag: first.id, name: first.name, reason: helperReason(first.name), helper: true };
       const reason = `Best match among your tags: ${first.name}${d ? ` ("${d.length > 80 ? `${d.slice(0, 77)}...` : d}")` : ''}.${n ? ` You have filed ${n} sentence${n === 1 ? '' : 's'} under ${first.name}.` : ''}`;
       return { tag: first.id, name: first.name, reason };
     };
@@ -723,6 +732,19 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     return { items, batches, askedTotal, fallback: refused === null };
   };
   const reviewQueue = (limit: number) => reviewQueueFull(limit).items;
+  /** The helper's switch as the Review page shows it: on or off, the model named, how many agreements are stored, and whether a pass runs now. */
+  const helperView = () => ({ on: helperOn(root), model: helperModel(root), stored: helperStored(root), running: helperBusy });
+  /**
+   * The helper's pass (connect/helper.ts): after a sort, and when the person asks. One at a time. What it already asked about in this
+   * process is remembered here only (never written), so a sentence the model did not agree on is not asked about after every sort.
+   */
+  let helperBusy = false;
+  const helperAsked = new Set<string>();
+  const helperPass = async (limit: number, background: boolean) => {
+    if (helperBusy) return { ok: false, looked: 0, offered: 0, failed: 0, left: 0, message: 'The helper is already running.' };
+    helperBusy = true;
+    try { return await helperRun(root, { limit, background, asked: helperAsked }); } finally { helperBusy = false; }
+  };
   /**
    * The lines still waiting for the sorting model (walk 2026-11-27, D1): Review said "Nothing waiting. Everything is either sorted or
    * locked." while lines waited to be sorted, a different queue from "waiting for your OK". Every page and endpoint that reports the
@@ -869,6 +891,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         Object.assign(sorting, { running: false, finished: true });
         if (resortWaiting) { resortWaiting = false; startSweep({ resortAll: true }); }
         else if (sweepAgain) startSweep();
+        // Helper (experimental): with its switch on, one bounded pass over what still waits. Off: nothing is called.
+        else if (helperOn(root)) void helperPass(25, true).catch(() => undefined);
       })
       // A pass that failed (no model running) is not run again at once: it would fail the same way. The periodic check tries later.
       .catch(e => { sweepAgain = false; Object.assign(sorting, { running: false, finished: false, error: inPlainWords((e as Error).message) }); });
@@ -1853,6 +1877,21 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         setOnDeviceAnswers(body.on === true, root);
         return { on: onDeviceAnswersOn(root) };
       }
+      case '/api/helper/setting': {
+        // The helper's switch (connect/helper.ts). Anything but an exact true is off. `forget` with off also deletes what it stored.
+        setHelper(body.on === true, root);
+        if (body.on !== true && body.forget === true) forgetHelper(root);
+        return helperView();
+      }
+      case '/api/helper/run': {
+        if (!helperOn(root)) throw new HttpError(409, 'The helper is switched off.');
+        const r = await helperPass(Math.max(1, Math.min(200, Math.floor(Number(body.limit)) || 25)), false);
+        return { ...r, helper: helperView() };
+      }
+      case '/api/helper/forget': {
+        const forgotten = forgetHelper(root);
+        return { forgotten, helper: helperView() };
+      }
       case '/api/rewards/setting': {
         // Agent-priced requests (experimental, simulated; demand/rewards-setting.ts). Anything but an exact true is off.
         setAgentRewards(body.on === true, root);
@@ -2195,7 +2234,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         return { id: g.id, tags: whitelistTags(g.scope, root) };
       }
       case '/api/review/list':
-        { const { items: all, batches, askedTotal, fallback } = reviewQueueFull(1000); const unsorted = await unsortedReport(); return { unsorted, items: all.slice(0, Math.max(1, Math.min(1000, Math.floor(Number(body.limit)) || 50))), total: all.length, wantedTotal: all.filter(x => x.wanted).length, askedTotal, fallback, phones: phoneOnlyLines().map(({ fileId, key, title, text, area }) => ({ fileId, key, title, text, area, where: phoneWhere(title, text, area) })), batches }; }
+        { const { items: all, batches, askedTotal, fallback } = reviewQueueFull(1000); const unsorted = await unsortedReport(); return { unsorted, items: all.slice(0, Math.max(1, Math.min(1000, Math.floor(Number(body.limit)) || 50))), total: all.length, wantedTotal: all.filter(x => x.wanted).length, askedTotal, fallback, phones: phoneOnlyLines().map(({ fileId, key, title, text, area }) => ({ fileId, key, title, text, area, where: phoneWhere(title, text, area) })), batches, helper: helperView() }; }
       case '/api/review/grid':
         return { columns: reviewGrid().columns.map(c => (c.approve ? c : { ...c, lines: [] })), unsorted: await unsortedReport() };
       case '/api/review/decide-batch': {
@@ -3568,6 +3607,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
             chains: { decisions: { entries: dc.entries.length, ok: dc.ok, reason: dc.reason }, egress: { entries: eg.entries.length, ok: eg.ok, reason: eg.reason, held: eg.entries.filter(e => e.type === 'read-held').length }, access: accessChainStatus(root) },
             // The owner's rehearsals, labelled as theirs (owner-rehearsal.ts); a log that cannot be read shows none rather than a guess.
             rehearsals: (() => { try { return readAccess(root, 2000).filter(isRehearsal).slice(0, 12); } catch { return []; } })(),
+            helper: { on: helperOn(root), counts: helperCounts(root) },
             encrypted: vaultStatus(root).encrypted,
           }, n));
         }

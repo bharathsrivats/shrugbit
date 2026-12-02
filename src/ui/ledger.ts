@@ -29,6 +29,8 @@ export interface LedgerView {
    * vault every line and the anchor are sealed with the vault's key, so that needs the key.
    */
   encrypted?: boolean;
+  /** Helper (experimental, connect/helper.ts): its switch and the counts of its runs from the decisions log. Counts only, never a sentence. */
+  helper?: { on: boolean; counts: { runs: number; looked: number; offered: number } | null };
   /** The owner's rehearsals of a connection (connect/owner-rehearsal.ts), newest first: shown as the person's own, never as an app reading. */
   rehearsals?: AccessEntry[];
 }
@@ -192,6 +194,11 @@ ${apps || '<p class="hint">No connected apps.</p>'}
 </div>
 <div class="actions basic">${moreMenu([{ label: 'What to recall', href: '/recall' }, { label: 'Rules by app', reveal: '#ledger-rules' }, { label: 'Per app', reveal: '#ledger-apps' }, { label: 'The full table', reveal: '#ledger-table' }])}</div>
 <div class="basic">${left}</div>
+${v.helper && (v.helper.on || (v.helper.counts?.runs ?? 0) > 0) ? `<div class="card adv" id="ledger-helper">
+  <h2>Helper (experimental)</h2>
+  <p>${v.helper.counts ? `The helper looked at ${v.helper.counts.looked} sentence${v.helper.counts.looked === 1 ? '' : 's'} and offered ${v.helper.counts.offered}, in ${v.helper.counts.runs} run${v.helper.counts.runs === 1 ? '' : 's'}.` : 'The log of the helper\'s runs cannot be read just now.'} It is ${v.helper.on ? 'on' : 'off'}.</p>
+  <p class="hint">A model on this computer read those sentences. What it offered is only a suggestion on the <a href="/tags">Review</a> page: nothing reached an app without your own answer. The log keeps counts, never the words.</p>
+</div>` : ''}
 ${v.rehearsals?.length ? `<div class="card" id="ledger-rehearsals">
   <h2>Your rehearsals</h2>
   <p class="hint">You trying an app's connection on this page. Not the app reading.</p>

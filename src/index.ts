@@ -523,6 +523,26 @@ async function main() {
       if (sub === 'changes') { console.log(ct.caretakerChangesText()); break; }
       throw new Error('usage: shrugbit caretaker on|off|add|preferences|changes|undo|keep|accept|dismiss');
     }
+    case 'helper': {
+      // Helper (experimental, connect/helper.ts): a model on this computer suggests one of your own tags for a waiting sentence, offered
+      // only when the sorter's first guess is the same tag. Nothing reaches an app without your own answer on the Review page.
+      //   shrugbit helper on|off|status
+      //   shrugbit helper model NAME          a model already on this computer (Shrugbit downloads none)
+      //   shrugbit helper run [--limit N]     one pass over the sentences that wait
+      //   shrugbit helper forget              delete every stored suggestion
+      const hp = await import('./connect/helper.js');
+      const sub = args[1];
+      if (sub === 'on' || sub === 'off') { hp.setHelper(sub === 'on'); console.log(`Helper (experimental) is ${hp.helperOn() ? 'on' : 'off'}.`); if (sub === 'on') console.error(hp.HELPER_NOTE); break; }
+      if (sub === 'status') { console.log(hp.helperStatusText()); break; }
+      if (sub === 'model') { hp.setHelperModel(String(args[2] ?? '')); console.log(`Helper model: ${hp.helperModel()}.`); break; }
+      if (sub === 'forget') { const n = hp.forgetHelper(); console.log(`Forgot ${n} stored suggestion${n === 1 ? '' : 's'}.`); break; }
+      if (sub === 'run') {
+        const r = await hp.helperRun(undefined, { limit: intFlag('--limit', 25) });
+        if (r.ok) console.log(r.message); else { console.error(r.message); process.exitCode = 1; }
+        break;
+      }
+      throw new Error('usage: shrugbit helper on|off|status|model NAME|run [--limit N]|forget');
+    }
     case 'grant': {
       const sub = args[1];
       if (sub === 'add') {
@@ -999,7 +1019,7 @@ async function main() {
       console.log();
       console.log('To check this computer (Node.js, the local AI, ports, disk): shrugbit doctor');
       console.log('To check Shrugbit itself (nothing leaves, files encrypted, history intact, Iron Chest, Guard): shrugbit selftest');
-      console.log('Commands: demo | panic | resume | caretaker on|off|add|changes | doctor | selftest [--copy] [--json] | workspace list|create|forget | serve [port] [--workspace name] | phone start|allow|status|stop | open [--workspace name] [--print] | vault-init | backup [--out f] [--out-dir d --keep n] | backup verify <f> | backup-server connect|push|list|restore|forget | standby on|add|list|remove|push|pull-log|reset-log|off|destroy | standby-serve | restore <f> --to <folder> | mcp [--http] | guard --name <name> [--allow-areas health,money] [--allow-media] [--trust-destinations] [--allow-secrets-out] -- <server command> | guard allow --name <name> <address> [--domain] | guard holds | connect "Claude Desktop"|Cursor [--undo] | guard wrap --app "Claude Desktop"|Cursor [--yes] | guard unwrap --app <app> | export [--preset shareable] [--budget 4000] [--out file] | grant add|list|revoke | rewards verify <f> | status');
+      console.log('Commands: demo | panic | resume | caretaker on|off|add|changes | helper on|off|status|model|run|forget | doctor | selftest [--copy] [--json] | workspace list|create|forget | serve [port] [--workspace name] | phone start|allow|status|stop | open [--workspace name] [--print] | vault-init | backup [--out f] [--out-dir d --keep n] | backup verify <f> | backup-server connect|push|list|restore|forget | standby on|add|list|remove|push|pull-log|reset-log|off|destroy | standby-serve | restore <f> --to <folder> | mcp [--http] | guard --name <name> [--allow-areas health,money] [--allow-media] [--trust-destinations] [--allow-secrets-out] -- <server command> | guard allow --name <name> <address> [--domain] | guard holds | connect "Claude Desktop"|Cursor [--undo] | guard wrap --app "Claude Desktop"|Cursor [--yes] | guard unwrap --app <app> | export [--preset shareable] [--budget 4000] [--out file] | grant add|list|revoke | rewards verify <f> | status');
       break;
     }
   }

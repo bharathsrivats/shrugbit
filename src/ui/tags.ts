@@ -1,4 +1,5 @@
-import { moreMenu, page } from './layout.js';
+import { esc, moreMenu, page } from './layout.js';
+import { HELPER_LABEL, HELPER_NOTE } from '../connect/helper.js';
 import { GRID_CSS, GRID_JS } from './grid.js';
 
 /** The Tags page. Everything is drawn in the browser from /api/tags/list and /api/review/list. */
@@ -15,6 +16,7 @@ export function renderTags(nonce: string): string {
     { label: 'What each app may read', reveal: '#apps-card' },
     { label: 'How sure Shrugbit must be', reveal: '#strict-card' },
     { label: 'Second opinion', reveal: '#second-card' },
+    { label: 'Helper (experimental)', reveal: '#helper-card' },
   ])}</div></div>
 
 <div class="card adv" id="apps-card">
@@ -74,6 +76,17 @@ export function renderTags(nonce: string): string {
   <p class="hint">Off: 0.6% (8 sentences; 95% range 0.3 to 1.3%) reached a wrong app, 25.8% of one-tag sentences went out without a tap, 74.2% waited, and 7 of 574 sentences that carry none of the test person's tags reached an app. On one of the set's three parts (v9c) Off had 3 of 402 wrong against 1 of 402 with On.</p>
   <p class="hint">With one sorting model for every area, which is not offered: 1.5% (95% range 0.9 to 2.3%) reached a wrong app, 39.8% of one-tag sentences went out without a tap, 62.3% waited, and 29 of 574 sentences that carry none of the test person's tags reached an app.</p>
   <p class="hint" id="second-missing"></p>
+</div>
+
+<div class="card adv" id="helper-card" data-setting="helper">
+  <h2>Helper (experimental)</h2>
+  <div class="row"><span id="helper-state"><b>${esc(HELPER_LABEL)}:</b> <span id="helper-onoff">off</span></span>
+    <button type="button" id="helper-toggle" data-helper="on">Turn on</button>
+    <button type="button" id="helper-run" data-helper="run" hidden>Look at what waits now</button>
+    <button type="button" class="link" id="helper-forget" data-helper="forget" hidden>Turn off and forget helper suggestions</button></div>
+  <p class="hint" id="helper-detail"></p>
+  <p class="hint">${esc(HELPER_NOTE)}</p>
+  <p class="hint">Measured on one made-up person's test notes that had been used before (development data, not a result on your notes): of 437 sentences that waited, a 14B model checked against the sorter was offered for 252, right on 235 and wrong on 17; an 8B model for 291, right on 238 and wrong on 53. The rest kept waiting.</p>
 </div>`;
 
   const script = `
@@ -87,6 +100,7 @@ async function load() {
   wantedTotal = r.askedTotal || r.wantedTotal || 0;
   unreadable = !!r.fallback;
   lastBatches = r.batches || [];
+  drawHelper(r.helper);
   unsorted = r.unsorted || null;
   drawReview(r.items);
   await drawAreaCheck();
@@ -264,7 +278,7 @@ function drawReview(items) {
   // Every control names its line for a screen reader (UI final pass 2026-11-27, item 4): aria-describedby points at the line's text.
   const about = (it) => ' aria-describedby="' + esc(lineId(it)) + '"';
   const tagButton = (it, c) => '<button type="button" data-action="decide"' + attrs(it) + about(it) + ' data-tags="' + esc(c.tag) + '"' + (c.sensitive ? ' title="Stays private: only apps you allow this area read it"' : suggested(it) && suggested(it).tag === c.tag ? ' class="picked" title="Suggested"' : '') + '>' + esc(c.name) + (c.sensitive ? ' (private)' : '') + '</button>';
-  const suggestRow = (it) => { const s = suggested(it); return s ? '<div class="suggest-row"><span>Suggested: <b>' + esc(s.name) + '</b></span><button type="button" class="primary" data-action="decide"' + attrs(it) + ' data-tags="' + esc(s.tag) + '" aria-describedby="' + esc(lineId(it)) + ' why-' + esc(it.key) + '">Approve ' + esc(s.name) + '</button><span class="hint" id="why-' + esc(it.key) + '">' + esc(s.reason) + '</span></div>' : ''; };
+  const suggestRow = (it) => { const s = suggested(it); return s ? '<div class="suggest-row"><span>Suggested: <b>' + esc(s.name) + '</b></span><button type="button" class="primary" data-action="decide"' + attrs(it) + ' data-tags="' + esc(s.tag) + '" aria-describedby="' + esc(lineId(it)) + ' why-' + esc(it.key) + '">Approve ' + esc(s.name) + '</button><span class="hint" id="why-' + esc(it.key) + '">' + (s.helper ? '<span class="pill pill-plain" data-from-helper>Helper</span> ' : '') + esc(s.reason) + '</span></div>' : ''; };
   const keep = (it, first) => '<button type="button" class="' + (first ? 'primary' : 'link') + '" data-action="decide"' + attrs(it) + about(it) + ' data-hold="1">Keep private</button>';
   // A tick for a single line with a clear everyday suggestion only: never for a close call into a private area, never for a group of
   // lines, and never ticked by the page. "Approve N ticked" files only what the person ticked, each under its own suggestion.
@@ -385,6 +399,27 @@ document.getElementById('strictness').addEventListener('change', async (e) => {
   if (e.target.name !== 'strict') return;
   view = await api('/api/tags/strictness', { value: e.target.value });
   toast('Saved.');
+  await load();
+});
+// Helper (experimental): its switch, what it stored, and the one button that turns it off and deletes what it stored.
+function drawHelper(h) {
+  h = h || { on: false, model: null, stored: 0 };
+  $('helper-onoff').textContent = h.on ? 'on' : 'off';
+  const t = $('helper-toggle');
+  t.textContent = h.on ? 'Turn off' : 'Turn on';
+  t.dataset.helper = h.on ? 'off' : 'on';
+  $('helper-run').hidden = !h.on || !h.model;
+  $('helper-forget').hidden = !h.on && !h.stored;
+  $('helper-detail').textContent = (h.model ? 'Model: ' + h.model + '.' : 'No model is named yet. In a terminal: shrugbit helper model NAME (a model already on this computer; Shrugbit downloads none).')
+    + ' Stored suggestions: ' + (h.stored || 0) + '.' + (h.running ? ' It is looking at what waits now.' : '');
+}
+document.getElementById('helper-card').addEventListener('click', async (e) => {
+  const b = e.target && e.target.dataset && e.target.dataset.helper ? e.target : null;
+  if (!b) return;
+  const what = b.dataset.helper;
+  if (what === 'on' || what === 'off') { await api('/api/helper/setting', { on: what === 'on' }); toast(what === 'on' ? 'Helper is on. It only suggests; nothing reaches an app without your answer.' : 'Helper is off.'); }
+  else if (what === 'forget') { await api('/api/helper/setting', { on: false, forget: true }); toast('Helper is off and its suggestions are forgotten.'); }
+  else if (what === 'run') { b.disabled = true; try { const r = await api('/api/helper/run', {}); toast(r.message, !r.ok); } finally { b.disabled = false; } }
   await load();
 });
 function drawSecond() {

@@ -658,6 +658,18 @@ describe('the record, forgetting, restore and the command', () => {
 });
 
 describe('locked areas: the second switch (2026-12-02), hostile', () => {
+  it('a restore never brings the locked-areas switch back on', () => {
+    const on = '{"on":true,"at":"2026-12-02T00:00:00.000Z"}\n';
+    for (const mode of ['compared', 'none', 'locked'] as const) {
+      const p = planStrictRestore(new Map([['helper-locked.json', Buffer.from(on)]]), mode === 'compared' ? root : null, mode, new Date().toISOString(), false);
+      expect(JSON.parse(Buffer.from(p.files.get('helper-locked.json')!).toString()).on, mode).toBe(false);
+    }
+  });
+  it('turning the helper off ends it: on again starts narrow', () => {
+    setHelper(true, root); setHelperLocked(true, root); setHelper(false, root); setHelper(true, root);
+    expect(helperLockedOn(root)).toBe(false);
+    expect(helperWide(root)).toBe(false);
+  });
   const prep = () => note(['WIDE-1 Owe the society for the seed order.'].map(text => ({ text, top: [T.debts, T.garden] })));
   it('is off by default and a damaged file is off: a money line is never sent and nothing is offered', async () => {
     setHelper(true, root);

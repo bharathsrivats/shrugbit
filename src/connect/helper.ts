@@ -76,6 +76,8 @@ export function helperOn(root?: string): boolean {
 }
 /** Saves the person's choice. Anything not exactly true is off. */
 export function setHelper(on: boolean, root?: string): void {
+  // Turning the helper off ends the locked-areas switch too: turning it on again starts narrow.
+  if (on !== true && readTextIfExists(at(root, 'helper-locked.json')) !== null) writePrivate(at(root, 'helper-locked.json'), `${JSON.stringify({ on: false, at: new Date().toISOString() })}\n`);
   writePrivate(at(root, SWITCH), `${JSON.stringify({ on: on === true, at: new Date().toISOString() })}\n`);
 }
 

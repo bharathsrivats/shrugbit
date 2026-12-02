@@ -523,6 +523,8 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
       if (isObj(bj) && bj.on === true) rep.tightened.push(mode === 'compared' ? 'Helper: off, as you have it now (the backup had it on).' : 'Helper: off. The backup had it on, and a restore never turns it on; turn it on again on the Review page if you want it.');
     }
   }
+  // Its locked-areas switch (a loosening): a restore never brings it back. Off after every restore.
+  if (out.has('helper-locked.json')) { out.set('helper-locked.json', toBytes({ on: false, at })); rep.tightened.push('Helper: locked areas off. A restore never turns them on.'); }
   if (out.has('helper-suggestions.json')) out.set('helper-suggestions.json', toBytes({ v: 1, items: {} }));
   if (mode !== 'none' && cur) {
     let named: string | null = null;

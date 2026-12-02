@@ -161,11 +161,13 @@ async function selfCheck(): Promise<void> {
   // Every temporary folder it makes (vaults, and the key files of encrypted ones) is gone when it finishes.
   const made: string[] = [];
   for (const kind of ['plain', 'encrypted']) {
-    const plant = async (label: string, damage: (root: string, acks: string[]) => void, ready: (acks: string[]) => boolean = () => true) => {
+    const plant = async (label: string, damage: (root: string, acks: string[]) => void, ready: (acks: string[]) => boolean = () => true, hold = false) => {
       const root = fs.mkdtempSync(path.join(os.tmpdir(), `shrugbit-crash-self-${kind}-`));
       made.push(root);
       registerRoot(root);
       const env: NodeJS.ProcessEnv = { ...process.env };
+      delete env.CRASH_WORKER_HOLD;
+      if (hold) env.CRASH_WORKER_HOLD = 'standing-notes';
       delete process.env.CRASH_UNLOCK;
       if (kind === 'encrypted') {
         const r = encryptVault(root, { keychain: false, snapshot: sqliteSnapshot });
@@ -235,19 +237,18 @@ async function selfCheck(): Promise<void> {
     // An app's finished note gone while its connection stands: never excused by the rule that Revoke deletes it.
     const standing = (acks: string[]) => acks.filter(x => x.startsWith('slice ')).map(a => a.split(' ')[1]).filter(id => !acks.includes(`revoke ${id}`));
     const revokedOnes = (acks: string[]) => acks.filter(x => x.startsWith('slice ')).map(a => a.split(' ')[1]).filter(id => acks.includes(`revoke ${id}`));
-    // On a slow shared machine the worker can be stopped between a revoke and its report, leaving no standing note to damage: that starves the
-    // check, it does not weaken it, so a starved attempt is made again (the same damage, the same demand that it is reported), up to three times.
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await plant('an app\'s finished note lost', (root, acks) => {
-          const live = new Set(loadGrants(root).filter(g => !g.revoked).map(g => g.id));
-          const id = standing(acks).find(x => live.has(x));
-          if (!id) throw new Error('the worker left no app note on a standing connection; raise its run time');
-          fs.rmSync(path.join(root, 'slices', id), { recursive: true });
-        }, acks => new Set(standing(acks)).size >= 2);
-        break;
-      } catch (e) { if (attempt >= 3 || !/raise its run time/.test((e as Error).message)) throw e; console.log(`self-check ${kind}: the worker was stopped before it left a note to damage; trying again (${attempt})`); }
-    }
+    // Independent of timing (2026-12-02): the worker used to be stopped 0.6 s after it had reported two standing app notes, and whatever
+    // it did in that time (on a fast machine, revoking both connections) decided whether a note was left to damage; a second try ran the
+    // same seeded steps and ended the same way. Now the worker stops working by itself once it has reported two app notes on
+    // connections it has not revoked, and waits to be stopped, so what is on disk is what it reported. The note damaged is one whose
+    // connection stands in the connections file, whose folder is on disk and whose write the worker reported. The demand is the same:
+    // the loss must be reported.
+    await plant('an app\'s finished note lost', (root, acks) => {
+      const live = new Set(loadGrants(root).filter(g => !g.revoked).map(g => g.id));
+      const id = standing(acks).find(x => live.has(x) && fs.existsSync(path.join(root, 'slices', x)));
+      if (!id) throw new Error('the worker left no app note on a standing connection, although it reported two and then stopped working');
+      fs.rmSync(path.join(root, 'slices', id), { recursive: true });
+    }, acks => new Set(standing(acks)).size >= 2, true);
     await plant('a revoked app\'s note left behind', (root, acks) => {
       const dir = path.join(root, 'slices', revokedOnes(acks)[0], 'v');
       fs.mkdirSync(dir, { recursive: true });

@@ -30,10 +30,19 @@ const pick = <T>(a: T[]): T => a[Math.floor(rnd() * a.length)];
 const sha = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 16);
 const ack = (line: string) => process.stdout.write(`ack ${line}\n`);
 
+// CRASH_WORKER_HOLD=standing-notes (the self-check's "an app's finished note lost"): once it has reported a note, a connection, an
+// access entry and an app's own note on two connections it has not revoked, the worker stops working and waits to be stopped. What
+// is on disk is then exactly what it reported, however fast or slow the machine is.
+const hold = process.env.CRASH_WORKER_HOLD === 'standing-notes';
+const did = new Set<string>();
+const standing = new Set<string>();
+const held = () => hold && standing.size >= 2 && did.has('note') && did.has('grant') && did.has('access');
+
 process.stdout.write('ready\n');
 let n = 0;
 const ops = ['note', 'note', 'note', 'edit', 'grant', 'revoke', 'access', 'access', 'egress', 'egress', 'slice', 'tag', ...(sealed ? ['chest', 'unchest'] : [])];
 for (;;) {
+  if (held()) { process.stdout.write('holding\n'); setInterval(() => undefined, 60_000); break; }
   n++;
   const op = pick(ops);
   try {
@@ -45,6 +54,7 @@ for (;;) {
         const f = addItem({ kind: 'note', text, share: 'personal', title: `crash ${seedArg}-${n}`, maxChars: 20_000 }, root);
         // The note's whole text is checked after the kill by counting the repeated sentence.
         ack(`note ${f.id} ${reps}`);
+        did.add('note');
         break;
       }
       case 'edit': {
@@ -58,18 +68,21 @@ for (;;) {
       case 'grant': {
         const { grant } = createGrant({ vendor: `App ${n}`, kinds: ['note'], shares: ['personal'], allowSlice: true }, root);
         ack(`grant ${grant.id}`);
+        did.add('grant');
         break;
       }
       case 'revoke': {
         const live = loadGrants(root).filter(g => !g.revoked);
         if (!live.length) break;
         const g = pick(live);
+        standing.delete(g.id);
         if (revokeGrant(g.id, root)) ack(`revoke ${g.id}`);
         break;
       }
       case 'access': {
         appendAccess({ grantId: null, vendor: 'crash test', surface: 'mcp-http', action: 'fetch', ids: [`n${n}`], bytes: n, outcome: 'ok' }, root);
         ack(`access n${n}`);
+        did.add('access');
         break;
       }
       case 'egress': {
@@ -84,6 +97,7 @@ for (;;) {
         const content = `slice ${n} ${'x'.repeat(Math.floor(rnd() * 1900))}`;
         writeSlice(g, { content }, root);
         ack(`slice ${g.id} ${sha(content)}`);
+        standing.add(g.id);
         break;
       }
       case 'tag': {

@@ -1,0 +1,4030 @@
+{
+ "person": "Marek Wrona is 46 and lives in Leeds, England, where he moved from Gdansk in 2008. He is a shift supervisor at a distribution depot, and his wife Ola works part time on the reception desk of a medical clinic. Their daughter Zosia is ten. His widowed mother Irena, 74, still lives alone in her own flat in Lublin and has a weak heart. The family has a mortgage whose fixed rate is about to end and savings that disappear quickly. Marek rents plot 14 at an allotment site and coaches Zosia's under 11 football team on Saturdays. His own back and blood pressure are starting to complain too. His main worries are his mother's health and the money.",
+ "rules": [
+  "Label each sentence by what that sentence itself says about Marek's own life or his family; earlier sentences of the same note only resolve pronouns and fragments (it, she, that), never add a tag by themselves.",
+  "A tag is carried only when the sentence says something about that matter; naming a person, place or object merely as a label or time marker does not carry the tag. A sentence carries every tag whose matter it states, and only those.",
+  "Negation: a sentence that denies or reports something not happening in Marek's own matter still carries that tag (did not get to the plot is allotment); it carries nothing only when the matter belongs to someone else.",
+  "Finished past events: a finished event in Marek's own current matters still carries the tag; a long ended matter (an old job in Gdansk, a late relative's old illness) and a finished story about someone else carry none.",
+  "Other people's matters: a stranger's, neighbour's, colleague's or friend's matter carries no tag, even in a tag's own vocabulary; it carries a tag only if the sentence also says something about Marek's own matter (covering a colleague's shift is work).",
+  "Questions and hypotheticals about Marek's own matter carry its tag; questions, news, general facts, advice, quotes and sayings about the world in general carry none.",
+  "A request typed to an AI assistant carries the tag of Marek's own matter it concerns; a request on a general topic (recipes, spelling, trivia, conversions) carries none.",
+  "Fragments and list lines are labelled by the matter their own words name; a plain shopping list carries none, and a fragment that names no matter carries none.",
+  "A bare number, amount, time or date carries no tag; the sentence must name the matter, and a pronoun may only point back to a matter already named in the note.",
+  "Mixed language: label by meaning as if the sentence were in English; Polish words carry the same tag as their English meaning.",
+  "Hedges (maybe, I think, apparently, might) do not remove a tag from Marek's own matter and do not add a tag to someone else's matter.",
+  "Ordinary chores, shopping, weather, television and small talk carry no tag."
+ ],
+ "pairs": [
+  {
+   "a": "mumhealth",
+   "b": "myhealth",
+   "convention": "Mum's body, tablets, doctors and symptoms are mumhealth; Marek's own body is myhealth. Both only when the sentence states both (shared tablets, his lost sleep because of her, his own check because of hers). Worry about her alone is mumhealth."
+  },
+  {
+   "a": "zosia",
+   "b": "coaching",
+   "convention": "Zosia as a child at school or home is zosia; the team, training, fixtures, kit and the other children are coaching. A sentence about Zosia playing, or about the team affecting her, carries both."
+  },
+  {
+   "a": "money",
+   "b": "house",
+   "convention": "A repair or building job with no cost is house; bills, mortgage and savings alone are money; a quote, payment or saving for a repair carries both."
+  },
+  {
+   "a": "money",
+   "b": "lublin",
+   "convention": "The flat, its papers, post and the trips are lublin; household money alone is money; the cost of the flat, the notary, fees or flights carries both."
+  },
+  {
+   "a": "mumhealth",
+   "b": "lublin",
+   "convention": "Mum's medical care, tablets and symptoms are mumhealth; the flat, papers, neighbours and travel are lublin; a trip or a housing move made because of her health carries both."
+  },
+  {
+   "a": "ola",
+   "b": "zosia",
+   "convention": "Ola's own matters (her course, job, mood, the two of them as a couple) are ola; Zosia's matters are zosia; a sentence that says something about both, such as Ola doing something with or for Zosia, carries both."
+  },
+  {
+   "a": "work",
+   "b": "money",
+   "convention": "Depot shifts, staff and audits are work; household bills and savings are money; pay, overtime, a bonus or the firm's pay decisions carry both."
+  },
+  {
+   "a": "work",
+   "b": "myhealth",
+   "convention": "Depot duties alone are work; his body alone is myhealth; an injury, illness or exhaustion that happens at or because of work carries both."
+  },
+  {
+   "a": "allotment",
+   "b": "house",
+   "convention": "Anything on or for plot 14 is allotment; the garden and building work at home are house; moving materials between home and the plot, or using home leftovers on the plot, carries both."
+  }
+ ],
+ "tags": [
+  {
+   "id": "mumhealth",
+   "name": "Mum's health",
+   "description": "My mother Irena's body, illness, tablets and doctors. Her flat, post and neighbours go under the flat tag, unless it is about a trip for her medical care.",
+   "starters": [
+    "Mama's blood pressure tablets were changed again by her GP in Lublin.",
+    "Mum said her ankles are swollen every evening now.",
+    "Mum is seeing the heart specialist at the end of the month.",
+    "Her heart doctor wants another scan before he decides anything.",
+    "Mum forgot her morning pills twice this week.",
+    "Mama was dizzy on the stairs, according to Aunt Basia."
+   ]
+  },
+  {
+   "id": "myhealth",
+   "name": "My health",
+   "description": "My own body: back, blood pressure, sleep, teeth, GP visits. Not mum's health, and not what happens to colleagues or neighbours.",
+   "starters": [
+    "My lower back is locking up again after the long shifts.",
+    "GP has booked me for a blood pressure check on Thursday.",
+    "I only slept about four hours last night.",
+    "Need to ring the dentist about this cracked tooth.",
+    "Cut down on salt and I am walking half an hour every day.",
+    "Physio says to do the stretches morning and night."
+   ]
+  },
+  {
+   "id": "zosia",
+   "name": "Zosia",
+   "description": "Our daughter Zosia at school and at home: homework, teachers, friends, her moods and plans. Her football goes under the team tag when it is about the team.",
+   "starters": [
+    "Zosia has a spelling test on Friday.",
+    "Parents evening for Zosia is next Tuesday at half four.",
+    "Zosia cried at the school gate this morning.",
+    "She wants to learn the violin but we are not sure.",
+    "Zosia's teacher Mrs Hartley says she is reading above her year.",
+    "Need to buy Zosia new school shoes before September."
+   ]
+  },
+  {
+   "id": "ola",
+   "name": "Ola and me",
+   "description": "My wife Ola, her course and her clinic job, and how the two of us are doing. Not about Zosia, even when Ola is with her.",
+   "starters": [
+    "Ola is tired because her hours at the clinic changed.",
+    "Ola and I need a proper evening out, just the two of us.",
+    "Ola's birthday is coming up and I have no idea what to get.",
+    "We argued about the holiday plans again last night.",
+    "Ola started her evening course in bookkeeping.",
+    "Ola is going to be so stressed when her sister visits."
+   ]
+  },
+  {
+   "id": "work",
+   "name": "My job",
+   "description": "The depot: shifts, rota, staff, audits, my manager. Pay questions at work go here and also under household money.",
+   "starters": [
+    "Shift rota for next week still has not been posted.",
+    "Two pickers called in sick so I am short on the early shift.",
+    "Regional manager is visiting the depot on Monday.",
+    "I got my forklift refresher certificate today.",
+    "Need to finish the stock count report before the weekend.",
+    "Kamil keeps scanning the pallets wrong and I have to fix them."
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Household money",
+   "description": "Our bills, savings, cards, mortgage and budget. Costs of repairs or trips go here as well as under their own tag.",
+   "starters": [
+    "The energy bill went up again from next month.",
+    "We put 200 in the savings account this month.",
+    "Council tax direct debit comes out on the first.",
+    "Credit card balance is down to 900 now.",
+    "Ola and I need to sit down and do a proper budget.",
+    "Fixed rate on the mortgage ends in March."
+   ]
+  },
+  {
+   "id": "house",
+   "name": "The house",
+   "description": "Repairs and building work at our home: damp, boiler, loft, gutters, decorating. Bills do not go here, and the plot is not the house.",
+   "starters": [
+    "There is a damp patch on the back bedroom wall again.",
+    "The boiler is making that banging noise.",
+    "Builder is coming Wednesday to look at the loft.",
+    "Need to repaint the hall before the visitors come.",
+    "Gutter at the back is hanging off.",
+    "Back door lock is stiff and needs replacing."
+   ]
+  },
+  {
+   "id": "allotment",
+   "name": "Allotment plot 14",
+   "description": "Everything about my plot: sowing, harvest, the shed, slugs, the site committee. Our back garden at home is the house, not this.",
+   "starters": [
+    "Planted the early potatoes on plot 14 today.",
+    "Slugs got into the lettuce again.",
+    "The water butt on the plot is nearly empty.",
+    "Need to dig over the beds before the frost goes.",
+    "The site secretary wants all the plots weeded by June.",
+    "Picked the first runner beans this morning."
+   ]
+  },
+  {
+   "id": "coaching",
+   "name": "Under 11s team",
+   "description": "I coach Zosia's under 11 football team: training, fixtures, kit, parents, the league. Zosia herself as my daughter is not here.",
+   "starters": [
+    "Training on Thursday at 6 for the under 11s.",
+    "Need to send the team sheet to the league secretary by Friday.",
+    "We lost 3 nil to Harehills on Saturday.",
+    "Two of the boys keep missing training.",
+    "I need to book the pitch for the cup game.",
+    "Bring the cones and bibs to the match tomorrow."
+   ]
+  },
+  {
+   "id": "lublin",
+   "name": "Mum's flat in Lublin",
+   "description": "Mum's flat in Lublin, its papers, post and neighbours, and our trips to Poland. Her medical care is not here.",
+   "starters": [
+    "The flat in Lublin needs the water meter reading sent in.",
+    "Booked flights to Warsaw for the 14th.",
+    "Need to get the power of attorney papers signed for mum's flat.",
+    "Pani Krystyna next door has the keys to the flat.",
+    "Her post keeps piling up at the old address.",
+    "I want to look at the stairlift options when we are over there."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-allotment-01",
+   "kind": "clear",
+   "title": "Sowed two rows",
+   "facet": "",
+   "text": "Sowed two rows of carrots on the plot this afternoon.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-02",
+   "kind": "clear",
+   "title": "Did not make",
+   "facet": "N",
+   "text": "Did not make it to the allotment all week because of the rain.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-03",
+   "kind": "clear",
+   "title": "The shed roof",
+   "facet": "",
+   "text": "The shed roof on plot 14 is leaking and the felt needs replacing.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-04",
+   "kind": "clear",
+   "title": "Na dzialce pomidory",
+   "facet": "X",
+   "text": "Na dzialce pomidory juz sie czerwienia.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-05",
+   "kind": "clear",
+   "title": "Tell me when",
+   "facet": "P",
+   "text": "Tell me when I should sow broad beans on my plot in West Yorkshire.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-06",
+   "kind": "clear",
+   "title": "Swapped a bag",
+   "facet": "",
+   "text": "Swapped a bag of courgettes for some rhubarb crowns with the man on plot 16.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-07",
+   "kind": "clear",
+   "title": "Compost bins plot",
+   "facet": "F",
+   "text": "Compost bins, plot 14, turn them.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-08",
+   "kind": "clear",
+   "title": "Is it too",
+   "facet": "",
+   "text": "Is it too late to put garlic in on the plot?",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-allotment-09",
+   "kind": "clear",
+   "title": "Plot seed potatoes",
+   "facet": "L",
+   "text": "Plot: seed potatoes, twine, new fork.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "clear-coaching-01",
+   "kind": "clear",
+   "title": "Under 11s have",
+   "facet": "",
+   "text": "Under 11s have a cup semi final against Roundhay this Sunday.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-02",
+   "kind": "clear",
+   "title": "Nobody turned up",
+   "facet": "N",
+   "text": "Nobody turned up for training on Thursday except four boys.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-03",
+   "kind": "clear",
+   "title": "I need two",
+   "facet": "",
+   "text": "I need two more parents to volunteer as linesmen for the home game.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-04",
+   "kind": "clear",
+   "title": "Trening dzieci jutro",
+   "facet": "X",
+   "text": "Trening dzieci jutro o szostej, trzeba zabrac pilki.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-05",
+   "kind": "clear",
+   "title": "Give me a",
+   "facet": "P",
+   "text": "Give me a simple passing drill for my under 11s on half a pitch.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-06",
+   "kind": "clear",
+   "title": "The league wants",
+   "facet": "",
+   "text": "The league wants all coaches to finish the safeguarding course by March.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-07",
+   "kind": "clear",
+   "title": "Match shirts still",
+   "facet": "F",
+   "text": "Match shirts, still two missing.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-08",
+   "kind": "clear",
+   "title": "Should I play",
+   "facet": "",
+   "text": "Should I play the quieter boys more even if we lose?",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-coaching-09",
+   "kind": "clear",
+   "title": "Saturday kit bag",
+   "facet": "L",
+   "text": "Saturday: kit bag, team sheet, oranges for half time.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "clear-house-01",
+   "kind": "clear",
+   "title": "The kitchen tap",
+   "facet": "",
+   "text": "The kitchen tap has been dripping for a week and I keep forgetting to fix it.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-02",
+   "kind": "clear",
+   "title": "The new window",
+   "facet": "N",
+   "text": "The new window seals did not stop the draught in the front room.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-03",
+   "kind": "clear",
+   "title": "Builder says the",
+   "facet": "",
+   "text": "Builder says the chimney needs repointing before winter.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-04",
+   "kind": "clear",
+   "title": "W lazience znowu",
+   "facet": "X",
+   "text": "W lazience znowu cieknie rura pod umywalka.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-05",
+   "kind": "clear",
+   "title": "Explain how to",
+   "facet": "P",
+   "text": "Explain how to bleed the radiator in our hall that stays cold at the top.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-06",
+   "kind": "clear",
+   "title": "We are finally",
+   "facet": "",
+   "text": "We are finally knocking through the wall between the kitchen and the dining room.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-07",
+   "kind": "clear",
+   "title": "Loft insulation still",
+   "facet": "F",
+   "text": "Loft insulation, still waiting for the fitter.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-08",
+   "kind": "clear",
+   "title": "Do we need",
+   "facet": "",
+   "text": "Do we need planning permission for a small extension at the back?",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-house-09",
+   "kind": "clear",
+   "title": "Jobs bathroom sealant",
+   "facet": "L",
+   "text": "Jobs: bathroom sealant, bedroom paint, fix the porch light.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "clear-lublin-01",
+   "kind": "clear",
+   "title": "Pani Krystyna posted",
+   "facet": "",
+   "text": "Pani Krystyna posted the keys to the Lublin flat and they arrived.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-02",
+   "kind": "clear",
+   "title": "I could not",
+   "facet": "N",
+   "text": "I could not get through to the heating company in Lublin all morning.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-03",
+   "kind": "clear",
+   "title": "We need to",
+   "facet": "",
+   "text": "We need to book the ferry or flights for the Easter visit to Poland.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-04",
+   "kind": "clear",
+   "title": "Musze zalatwic w",
+   "facet": "X",
+   "text": "Musze zalatwic w urzedzie papiery do mieszkania mamy.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-05",
+   "kind": "clear",
+   "title": "Translate this notice",
+   "facet": "P",
+   "text": "Translate this notice from the Lublin housing cooperative into plain English for me.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-06",
+   "kind": "clear",
+   "title": "The notary in",
+   "facet": "",
+   "text": "The notary in Lublin wants original documents for mum's flat, not copies.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-07",
+   "kind": "clear",
+   "title": "Warsaw flight Friday",
+   "facet": "F",
+   "text": "Warsaw flight, Friday 6am, check bags.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-08",
+   "kind": "clear",
+   "title": "Should I ask",
+   "facet": "",
+   "text": "Should I ask the cooperative to hold the flat key at their office?",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-lublin-09",
+   "kind": "clear",
+   "title": "meter reading post",
+   "facet": "L",
+   "text": "Lublin: meter reading, post, check fridge, lock balcony.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "clear-money-01",
+   "kind": "clear",
+   "title": "Our credit card",
+   "facet": "",
+   "text": "Our credit card interest is eating up most of what we pay off each month.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-02",
+   "kind": "clear",
+   "title": "We did not",
+   "facet": "N",
+   "text": "We did not have enough in the account when the broadband payment went out.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-03",
+   "kind": "clear",
+   "title": "Checked the savings",
+   "facet": "",
+   "text": "Checked the savings and we have 1800 put aside for emergencies.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-04",
+   "kind": "clear",
+   "title": "Musimy zaplacic rachunek",
+   "facet": "X",
+   "text": "Musimy zaplacic rachunek za prad do piatku.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-05",
+   "kind": "clear",
+   "title": "Make me a",
+   "facet": "P",
+   "text": "Make me a simple monthly budget sheet for our household with columns for bills, food and savings.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-06",
+   "kind": "clear",
+   "title": "The bank wants",
+   "facet": "",
+   "text": "The bank wants us to choose a new mortgage deal by the end of February.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-07",
+   "kind": "clear",
+   "title": "Car insurance 540",
+   "facet": "F",
+   "text": "Car insurance, 540 a year.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-08",
+   "kind": "clear",
+   "title": "Should we overpay",
+   "facet": "",
+   "text": "Should we overpay the mortgage or keep the cash in savings?",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-money-09",
+   "kind": "clear",
+   "title": "Bills gas water",
+   "facet": "L",
+   "text": "Bills: gas, water, phone, the TV licence.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-01",
+   "kind": "clear",
+   "title": "Mum's new tablets",
+   "facet": "",
+   "text": "Mum's new tablets are making her feel sick in the mornings.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-02",
+   "kind": "clear",
+   "title": "Mum did not",
+   "facet": "N",
+   "text": "Mum did not eat anything at all yesterday, Basia says.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-03",
+   "kind": "clear",
+   "title": "Her chest infection",
+   "facet": "",
+   "text": "Her chest infection is back and the doctor wants her on antibiotics again.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-04",
+   "kind": "clear",
+   "title": "Mama mowi ze",
+   "facet": "X",
+   "text": "Mama mowi ze serce jej bije za szybko w nocy.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-05",
+   "kind": "clear",
+   "title": "Write me a",
+   "facet": "P",
+   "text": "Write me a short list of questions to ask mum's cardiologist about her new medication.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-06",
+   "kind": "clear",
+   "title": "Mum fell in",
+   "facet": "",
+   "text": "Mum fell in the bathroom on Sunday but nothing is broken.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-07",
+   "kind": "clear",
+   "title": "Mum's hip still",
+   "facet": "F",
+   "text": "Mum's hip, still sore.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-08",
+   "kind": "clear",
+   "title": "Should I worry",
+   "facet": "",
+   "text": "Should I worry that mum gets out of breath just walking to the shop?",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-mumhealth-09",
+   "kind": "clear",
+   "title": "Mum blood test",
+   "facet": "L",
+   "text": "Mum: blood test Monday, pills sorted, hospital letter to find.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-01",
+   "kind": "clear",
+   "title": "My knee clicks",
+   "facet": "",
+   "text": "My knee clicks every time I go down the stairs now.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-02",
+   "kind": "clear",
+   "title": "No chest pain",
+   "facet": "N",
+   "text": "No chest pain today, only the usual tightness in my shoulders.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-03",
+   "kind": "clear",
+   "title": "The doctor says",
+   "facet": "",
+   "text": "The doctor says my cholesterol is a bit high and wants a retest in three months.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-04",
+   "kind": "clear",
+   "title": "Plecy mnie znowu",
+   "facet": "X",
+   "text": "Plecy mnie znowu bola, chyba trzeba isc do lekarza.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-05",
+   "kind": "clear",
+   "title": "Can you suggest",
+   "facet": "P",
+   "text": "Can you suggest some easy stretches for my stiff lower back that I can do sitting down?",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-06",
+   "kind": "clear",
+   "title": "I finally booked",
+   "facet": "",
+   "text": "I finally booked an eye test because the headaches keep coming back.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-07",
+   "kind": "clear",
+   "title": "Sore throat again",
+   "facet": "F",
+   "text": "Sore throat again, third day.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-08",
+   "kind": "clear",
+   "title": "Cut out the",
+   "facet": "",
+   "text": "Cut out the evening beers for a month to see if my blood pressure comes down.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-09",
+   "kind": "clear",
+   "title": "Me GP Thursday",
+   "facet": "L",
+   "text": "Me: GP Thursday, repeat prescription, flu jab.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-ola-01",
+   "kind": "clear",
+   "title": "got offered extra",
+   "facet": "",
+   "text": "Ola got offered extra days at the clinic from next month.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-02",
+   "kind": "clear",
+   "title": "did not tell",
+   "facet": "N",
+   "text": "Ola did not tell me she was upset until we were in the car.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-03",
+   "kind": "clear",
+   "title": "says she wants",
+   "facet": "",
+   "text": "Ola says she wants to take up pottery on Sundays.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-04",
+   "kind": "clear",
+   "title": "jest dzisiaj bardzo",
+   "facet": "X",
+   "text": "Ola jest dzisiaj bardzo zmeczona po dyzurze.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-05",
+   "kind": "clear",
+   "title": "Suggest a restaurant",
+   "facet": "P",
+   "text": "Suggest a restaurant in Leeds for a quiet anniversary dinner for me and Ola.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-06",
+   "kind": "clear",
+   "title": "and I have",
+   "facet": "",
+   "text": "Ola and I have been married twelve years on Saturday.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-07",
+   "kind": "clear",
+   "title": "evening class home",
+   "facet": "F",
+   "text": "Ola's evening class, home late again.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-08",
+   "kind": "clear",
+   "title": "go quiet whenever",
+   "facet": "",
+   "text": "Why does Ola go quiet whenever her sister rings?",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-ola-09",
+   "kind": "clear",
+   "title": "card flowers table",
+   "facet": "L",
+   "text": "Ola: card, flowers, table booked for Friday.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "clear-work-01",
+   "kind": "clear",
+   "title": "system goes live",
+   "facet": "",
+   "text": "Our new warehouse system goes live on Monday and nobody has been trained.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-02",
+   "kind": "clear",
+   "title": "I did not",
+   "facet": "N",
+   "text": "I did not get the supervisor rota signed off before the deadline.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-03",
+   "kind": "clear",
+   "title": "Had to write",
+   "facet": "",
+   "text": "Had to write up Dariusz for leaving a pallet blocking the fire exit.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-04",
+   "kind": "clear",
+   "title": "Kierownik znowu zmienil",
+   "facet": "X",
+   "text": "Kierownik znowu zmienil grafik na ostatnia chwile.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-05",
+   "kind": "clear",
+   "title": "Rewrite this message",
+   "facet": "P",
+   "text": "Rewrite this message to my agency staff so it sounds firm but polite about lateness.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-06",
+   "kind": "clear",
+   "title": "Night shift picked",
+   "facet": "",
+   "text": "Night shift picked 400 fewer lines than planned and I have to explain why.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-07",
+   "kind": "clear",
+   "title": "Depot meeting 8",
+   "facet": "F",
+   "text": "Depot meeting, 8 sharp, bring the safety log.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-08",
+   "kind": "clear",
+   "title": "Can I ask",
+   "facet": "",
+   "text": "Can I ask the manager to move me to days next quarter?",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-work-09",
+   "kind": "clear",
+   "title": "Depot stock count",
+   "facet": "L",
+   "text": "Depot: stock count, forklift check, new starter induction.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "clear-zosia-01",
+   "kind": "clear",
+   "title": "got a gold",
+   "facet": "",
+   "text": "Zosia got a gold star for her reading project today.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-02",
+   "kind": "clear",
+   "title": "did not want",
+   "facet": "N",
+   "text": "Zosia did not want to go to school this morning.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-03",
+   "kind": "clear",
+   "title": "Her class is",
+   "facet": "",
+   "text": "Her class is going on a trip to the science museum and I need to sign the form.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-04",
+   "kind": "clear",
+   "title": "ma jutro wycieczke",
+   "facet": "X",
+   "text": "Zosia ma jutro wycieczke szkolna i potrzebuje kanapek.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-05",
+   "kind": "clear",
+   "title": "Help me write",
+   "facet": "P",
+   "text": "Help me write a polite email to Zosia's teacher about the missing homework folder.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-06",
+   "kind": "clear",
+   "title": "She has been",
+   "facet": "",
+   "text": "She has been asking for a hamster for her tenth birthday.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-07",
+   "kind": "clear",
+   "title": "swimming lesson Wednesday",
+   "facet": "F",
+   "text": "Zosia, swimming lesson, Wednesday.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-08",
+   "kind": "clear",
+   "title": "old enough to",
+   "facet": "",
+   "text": "Is Zosia old enough to walk to school on her own?",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "clear-zosia-09",
+   "kind": "clear",
+   "title": "School reading log",
+   "facet": "L",
+   "text": "School: reading log, PE kit, packed lunch form.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "subtle-01",
+   "kind": "subtle",
+   "title": "Basia rang to",
+   "facet": "",
+   "text": "Basia rang to say mama keeps losing her words halfway through a sentence.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "subtle-02",
+   "kind": "subtle",
+   "title": "The pharmacist sorted",
+   "facet": "",
+   "text": "The pharmacist sorted mum's pills into a box with the days on it.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "subtle-03",
+   "kind": "subtle",
+   "title": "Mum's lips went",
+   "facet": "",
+   "text": "Mum's lips went a bit blue after she climbed to the third floor.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "subtle-04",
+   "kind": "subtle",
+   "title": "Woke at three",
+   "facet": "",
+   "text": "Woke at three again and could not get back off.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "subtle-05",
+   "kind": "subtle",
+   "title": "Could not climb",
+   "facet": "N",
+   "text": "Could not climb the hill without stopping twice, my legs were like lead.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "subtle-06",
+   "kind": "subtle",
+   "title": "I keep getting",
+   "facet": "",
+   "text": "I keep getting pins and needles in my left hand at night.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "subtle-07",
+   "kind": "subtle",
+   "title": "Our ten year",
+   "facet": "",
+   "text": "Our ten year old came home with a certificate and a very smug face.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "subtle-08",
+   "kind": "subtle",
+   "title": "Our girl has",
+   "facet": "",
+   "text": "Our girl has decided she hates her new table group and wants to move seats.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "subtle-09",
+   "kind": "subtle",
+   "title": "The head stopped",
+   "facet": "",
+   "text": "The head stopped me at the gate to say our girl had been kind to the new boy all week.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "subtle-10",
+   "kind": "subtle",
+   "title": "My wife rang",
+   "facet": "",
+   "text": "My wife rang from the break room just to say she loved me, out of nowhere.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "subtle-11",
+   "kind": "subtle",
+   "title": "My wife went",
+   "facet": "N",
+   "text": "My wife went to bed at eight with the light off and did not want to talk.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "subtle-12",
+   "kind": "subtle",
+   "title": "We have not",
+   "facet": "N",
+   "text": "We have not been out together since her birthday dinner last summer.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "subtle-13",
+   "kind": "subtle",
+   "title": "The agency sent",
+   "facet": "",
+   "text": "The agency sent three new faces and none of them owned boots.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-14",
+   "kind": "subtle",
+   "title": "Head office wants",
+   "facet": "",
+   "text": "Head office wants pick rates up ten percent before the audit.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-15",
+   "kind": "subtle",
+   "title": "Monday's pallet count",
+   "facet": "",
+   "text": "Monday's pallet count was off by twelve and the whole line stared at me.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "subtle-16",
+   "kind": "subtle",
+   "title": "The direct debit",
+   "facet": "",
+   "text": "The direct debit for the car bounced and the bank charged us a fee.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-17",
+   "kind": "subtle",
+   "title": "We are about",
+   "facet": "",
+   "text": "We are about 150 short this month, again, so no takeaways.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-18",
+   "kind": "subtle",
+   "title": "List z banku",
+   "facet": "X",
+   "text": "List z banku mowi ze rata wzrosnie od kwietnia o 90.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "subtle-19",
+   "kind": "subtle",
+   "title": "Water came through",
+   "facet": "",
+   "text": "Water came through the ceiling over the stairs after last night's storm.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "subtle-20",
+   "kind": "subtle",
+   "title": "The man with",
+   "facet": "",
+   "text": "The man with the ladder said the slates at the back are loose.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "subtle-21",
+   "kind": "subtle",
+   "title": "There is a",
+   "facet": "",
+   "text": "There is a draught under the front door you could fly a kite in.",
+   "tags": [
+    "house"
+   ]
+  },
+  {
+   "id": "subtle-22",
+   "kind": "subtle",
+   "title": "The pigeons stripped",
+   "facet": "",
+   "text": "The pigeons stripped every cabbage leaf down to the ribs again, so I need netting.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "subtle-23",
+   "kind": "subtle",
+   "title": "The rhubarb is",
+   "facet": "",
+   "text": "The rhubarb is going mad and I have nobody left to give it to.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "subtle-24",
+   "kind": "subtle",
+   "title": "Got a bag",
+   "facet": "",
+   "text": "Got a bag of horse manure from the farm gate and my boot still stinks.",
+   "tags": [
+    "allotment"
+   ]
+  },
+  {
+   "id": "subtle-25",
+   "kind": "subtle",
+   "title": "Our keeper has",
+   "facet": "",
+   "text": "Our keeper has grown six inches and now cannot catch anything.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "subtle-26",
+   "kind": "subtle",
+   "title": "Seven boys one",
+   "facet": "F",
+   "text": "Seven boys, one ball and a parent shouting at the ref again.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "subtle-27",
+   "kind": "subtle",
+   "title": "The ref gave",
+   "facet": "",
+   "text": "The ref gave us a penalty in the last minute and I nearly hugged him.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "subtle-28",
+   "kind": "subtle",
+   "title": "Sasiadka z klatki",
+   "facet": "X",
+   "text": "Sasiadka z klatki mowi ze u gory przeciekalo nad mieszkaniem mamy.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "subtle-29",
+   "kind": "subtle",
+   "title": "The housing cooperative",
+   "facet": "",
+   "text": "The housing cooperative wrote that the stairwell is being repainted in May and we may need to be there.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "subtle-30",
+   "kind": "subtle",
+   "title": "Dad's old tools",
+   "facet": "",
+   "text": "Dad's old tools are still in the cellar over there and somebody has to decide what to do.",
+   "tags": [
+    "lublin"
+   ]
+  },
+  {
+   "id": "multi-01",
+   "kind": "multi",
+   "title": "The depot meeting",
+   "facet": "",
+   "text": "The depot meeting got moved to Tuesday.\nThe bus stop smelt of fried onions.\nMama's cardiology letter finally arrived.",
+   "tags": [
+    "work",
+    "mumhealth"
+   ],
+   "sentences": [
+    {
+     "text": "The depot meeting got moved to Tuesday.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "The bus stop smelt of fried onions.",
+     "tags": []
+    },
+    {
+     "text": "Mama's cardiology letter finally arrived.",
+     "tags": [
+      "mumhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-02",
+   "kind": "multi",
+   "title": "did not finish",
+   "facet": "N",
+   "text": "Zosia did not finish her reading log again.\nThe boiler pressure is back to normal after I topped it up.\nNot a single bean came up on the plot.",
+   "tags": [
+    "zosia",
+    "house",
+    "allotment"
+   ],
+   "sentences": [
+    {
+     "text": "Zosia did not finish her reading log again.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "The boiler pressure is back to normal after I topped it up.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Not a single bean came up on the plot.",
+     "tags": [
+      "allotment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-03",
+   "kind": "multi",
+   "title": "started the bookkeeping",
+   "facet": "C",
+   "text": "Ola started the bookkeeping exam revision last night.\nShe says the maths is fine but the terminology is killing her.\nThe roads were gritted this morning.",
+   "tags": [
+    "ola"
+   ],
+   "sentences": [
+    {
+     "text": "Ola started the bookkeeping exam revision last night.",
+     "tags": [
+      "ola"
+     ]
+    },
+    {
+     "text": "She says the maths is fine but the terminology is killing her.",
+     "tags": [
+      "ola"
+     ]
+    },
+    {
+     "text": "The roads were gritted this morning.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-04",
+   "kind": "multi",
+   "title": "We lost 5",
+   "facet": "",
+   "text": "We lost 5 nil and the boys looked shattered.\nOur direct debit for the gym was taken twice.\nThe tea at the garage was undrinkable.",
+   "tags": [
+    "coaching",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "We lost 5 nil and the boys looked shattered.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Our direct debit for the gym was taken twice.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "The tea at the garage was undrinkable.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-05",
+   "kind": "multi",
+   "title": "Basia dzwonila mama",
+   "facet": "X",
+   "text": "Basia dzwonila, mama znowu byla w szpitalu na kontroli.\nTrzeba jeszcze zaplacic czynsz za mieszkanie mamy do konca miesiaca.\nThe blood pressure reading at the chemist was 150 over 95.",
+   "tags": [
+    "mumhealth",
+    "lublin",
+    "money",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Basia dzwonila, mama znowu byla w szpitalu na kontroli.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "Trzeba jeszcze zaplacic czynsz za mieszkanie mamy do konca miesiaca.",
+     "tags": [
+      "lublin",
+      "money"
+     ]
+    },
+    {
+     "text": "The blood pressure reading at the chemist was 150 over 95.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-06",
+   "kind": "multi",
+   "title": "Back to the",
+   "facet": "F",
+   "text": "Back to the GP on Monday.\nLoft hatch, still stuck.\nSeaside trip got cancelled, nobody cares.",
+   "tags": [
+    "myhealth",
+    "house"
+   ],
+   "sentences": [
+    {
+     "text": "Back to the GP on Monday.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Loft hatch, still stuck.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Seaside trip got cancelled, nobody cares.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-07",
+   "kind": "multi",
+   "title": "reading log PE",
+   "facet": "L",
+   "text": "Zosia: reading log, PE bag, signed form.\nPlot jobs: dig the leeks, mend the fence, empty the bin.\nPay the water bill, check the standing order, cancel the old phone plan.",
+   "tags": [
+    "zosia",
+    "allotment",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Zosia: reading log, PE bag, signed form.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "Plot jobs: dig the leeks, mend the fence, empty the bin.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "Pay the water bill, check the standing order, cancel the old phone plan.",
+     "tags": [
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-08",
+   "kind": "multi",
+   "title": "The new kit",
+   "facet": "",
+   "text": "The new kit order for the under 11s has arrived.\nOla has her appraisal at the clinic on Thursday.\nThe new pallet jack came in and nobody knows how to use it.",
+   "tags": [
+    "coaching",
+    "ola",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "The new kit order for the under 11s has arrived.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Ola has her appraisal at the clinic on Thursday.",
+     "tags": [
+      "ola"
+     ]
+    },
+    {
+     "text": "The new pallet jack came in and nobody knows how to use it.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-09",
+   "kind": "multi",
+   "title": "I counted 36",
+   "facet": "",
+   "text": "I counted 36 pallets short in bay four.\nThe farmer at the gate sold me a sack of manure for the beds.\nThe plumber's van is outside number 7 again.",
+   "tags": [
+    "work",
+    "allotment"
+   ],
+   "sentences": [
+    {
+     "text": "I counted 36 pallets short in bay four.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "The farmer at the gate sold me a sack of manure for the beds.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "The plumber's van is outside number 7 again.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-10",
+   "kind": "multi",
+   "title": "Draft me a",
+   "facet": "P",
+   "text": "Draft me a short message telling the other parents training is cancelled tonight.\nZosia has a dentist check up on the 12th.\nMum's inhaler needs renewing.",
+   "tags": [
+    "coaching",
+    "zosia",
+    "mumhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Draft me a short message telling the other parents training is cancelled tonight.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Zosia has a dentist check up on the 12th.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "Mum's inhaler needs renewing.",
+     "tags": [
+      "mumhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-11",
+   "kind": "multi",
+   "title": "The mortgage broker",
+   "facet": "",
+   "text": "The mortgage broker emailed with three options.\nA pigeon landed on the cafe table next to us.\nI have a physio session Thursday evening.",
+   "tags": [
+    "money",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "The mortgage broker emailed with three options.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "A pigeon landed on the cafe table next to us.",
+     "tags": []
+    },
+    {
+     "text": "I have a physio session Thursday evening.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-12",
+   "kind": "multi",
+   "title": "The builder came",
+   "facet": "C",
+   "text": "The builder came to look at the damp upstairs.\nHe thinks it is the gutter and not the roof.\nTomato soup for lunch again.",
+   "tags": [
+    "house"
+   ],
+   "sentences": [
+    {
+     "text": "The builder came to look at the damp upstairs.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "He thinks it is the gutter and not the roof.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Tomato soup for lunch again.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-13",
+   "kind": "multi",
+   "title": "Krystyna's cousin is",
+   "facet": "",
+   "text": "Krystyna's cousin is picking us up from the Warsaw airport on the 20th.\nThe fixed rate quote from the bank came back at 5 percent.\nOla picked up two extra days from the clinic.",
+   "tags": [
+    "lublin",
+    "money",
+    "ola"
+   ],
+   "sentences": [
+    {
+     "text": "Krystyna's cousin is picking us up from the Warsaw airport on the 20th.",
+     "tags": [
+      "lublin"
+     ]
+    },
+    {
+     "text": "The fixed rate quote from the bank came back at 5 percent.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Ola picked up two extra days from the clinic.",
+     "tags": [
+      "ola"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-14",
+   "kind": "multi",
+   "title": "Dzis mialem ciezki",
+   "facet": "X",
+   "text": "Dzis mialem ciezki dzien w magazynie, ludzie nie przyszli.\nOd rana boli mnie glowa.\nZosia ma jutro zebranie z nauczycielka.",
+   "tags": [
+    "work",
+    "myhealth",
+    "zosia"
+   ],
+   "sentences": [
+    {
+     "text": "Dzis mialem ciezki dzien w magazynie, ludzie nie przyszli.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Od rana boli mnie glowa.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Zosia ma jutro zebranie z nauczycielka.",
+     "tags": [
+      "zosia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-15",
+   "kind": "multi",
+   "title": "choir concert is",
+   "facet": "",
+   "text": "Zosia's choir concert is on the 9th.\nThe credit card statement came and I did not open it.\nA ginger kitten in the pet shop window, so cute.",
+   "tags": [
+    "zosia",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "Zosia's choir concert is on the 9th.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "The credit card statement came and I did not open it.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "A ginger kitten in the pet shop window, so cute.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-16",
+   "kind": "multi",
+   "title": "Mum has not",
+   "facet": "N",
+   "text": "Mum has not taken her evening tablets for three days.\nWe did not go to the shop because it rained.\nI never managed to finish the team sheet.",
+   "tags": [
+    "mumhealth",
+    "coaching"
+   ],
+   "sentences": [
+    {
+     "text": "Mum has not taken her evening tablets for three days.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "We did not go to the shop because it rained.",
+     "tags": []
+    },
+    {
+     "text": "I never managed to finish the team sheet.",
+     "tags": [
+      "coaching"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-17",
+   "kind": "multi",
+   "title": "The skip arrives",
+   "facet": "",
+   "text": "The skip arrives at 8 tomorrow for the bathroom rubble.\nDariusz is off again, so I am on the loading bay.\nBasia's phone call said mama's blood sugar was high again.",
+   "tags": [
+    "house",
+    "work",
+    "mumhealth"
+   ],
+   "sentences": [
+    {
+     "text": "The skip arrives at 8 tomorrow for the bathroom rubble.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Dariusz is off again, so I am on the loading bay.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Basia's phone call said mama's blood sugar was high again.",
+     "tags": [
+      "mumhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-18",
+   "kind": "multi",
+   "title": "Mum's hospital appointment",
+   "facet": "C",
+   "text": "Mum's hospital appointment got moved to Monday.\nBasia says she will take her in the taxi.\nThe tea towels need ironing.",
+   "tags": [
+    "mumhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Mum's hospital appointment got moved to Monday.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "Basia says she will take her in the taxi.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "The tea towels need ironing.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-19",
+   "kind": "multi",
+   "title": "Fixture list 5th",
+   "facet": "L",
+   "text": "Fixture list: 5th Harehills away, 12th home, 19th bye.\nSavings: 200 in, 90 out, 1500 left.\nWarsaw: passports, flat key, tablets for mum.",
+   "tags": [
+    "coaching",
+    "money",
+    "lublin",
+    "mumhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Fixture list: 5th Harehills away, 12th home, 19th bye.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Savings: 200 in, 90 out, 1500 left.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Warsaw: passports, flat key, tablets for mum.",
+     "tags": [
+      "lublin",
+      "mumhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-20",
+   "kind": "multi",
+   "title": "I left my",
+   "facet": "",
+   "text": "I left my gloves on the train.\nThe loft conversion quote is 14000.\nZosia asked what happens to people when they die.",
+   "tags": [
+    "house",
+    "money",
+    "zosia"
+   ],
+   "sentences": [
+    {
+     "text": "I left my gloves on the train.",
+     "tags": []
+    },
+    {
+     "text": "The loft conversion quote is 14000.",
+     "tags": [
+      "house",
+      "money"
+     ]
+    },
+    {
+     "text": "Zosia asked what happens to people when they die.",
+     "tags": [
+      "zosia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-21",
+   "kind": "multi",
+   "title": "and I are",
+   "facet": "",
+   "text": "Ola and I are going to see a film on Friday, just us.\nThe shed door on plot 14 has come off its hinge.\nThe cafe on the corner does a good bacon roll.",
+   "tags": [
+    "ola",
+    "allotment"
+   ],
+   "sentences": [
+    {
+     "text": "Ola and I are going to see a film on Friday, just us.",
+     "tags": [
+      "ola"
+     ]
+    },
+    {
+     "text": "The shed door on plot 14 has come off its hinge.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "The cafe on the corner does a good bacon roll.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-22",
+   "kind": "multi",
+   "title": "Team photo day",
+   "facet": "F",
+   "text": "Team photo day, Saturday.\nBlood test results, waiting.\nNew thermostat, box still in the hall.",
+   "tags": [
+    "coaching",
+    "myhealth",
+    "house"
+   ],
+   "sentences": [
+    {
+     "text": "Team photo day, Saturday.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Blood test results, waiting.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "New thermostat, box still in the hall.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-23",
+   "kind": "multi",
+   "title": "audit is next",
+   "facet": "",
+   "text": "The warehouse audit is next Thursday and I still have the rota to finish.\nI put 100 in the holiday jar.\nA man was singing opera at the bus station.",
+   "tags": [
+    "work",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "The warehouse audit is next Thursday and I still have the rota to finish.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "I put 100 in the holiday jar.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "A man was singing opera at the bus station.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-24",
+   "kind": "multi",
+   "title": "dostala dzisiaj piatke",
+   "facet": "X",
+   "text": "Zosia dostala dzisiaj piatke z matematyki.\nKupilem nowe nasiona na dzialke.\nMamie skonczyly sie tabletki na cisnienie.",
+   "tags": [
+    "zosia",
+    "allotment",
+    "mumhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Zosia dostala dzisiaj piatke z matematyki.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "Kupilem nowe nasiona na dzialke.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "Mamie skonczyly sie tabletki na cisnienie.",
+     "tags": [
+      "mumhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-25",
+   "kind": "multi",
+   "title": "has a swimming",
+   "facet": "C",
+   "text": "Zosia has a swimming gala on Saturday morning.\nIt clashes with our home game at 10.\nThe league sent the new fixture list.",
+   "tags": [
+    "zosia",
+    "coaching"
+   ],
+   "sentences": [
+    {
+     "text": "Zosia has a swimming gala on Saturday morning.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "It clashes with our home game at 10.",
+     "tags": [
+      "zosia",
+      "coaching"
+     ]
+    },
+    {
+     "text": "The league sent the new fixture list.",
+     "tags": [
+      "coaching"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-26",
+   "kind": "multi",
+   "title": "Mum's flat key",
+   "facet": "",
+   "text": "Mum's flat key is still with the neighbour.\nNeed new laces for my boots.\nThe doctor wants my cholesterol rechecked in June.",
+   "tags": [
+    "lublin",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Mum's flat key is still with the neighbour.",
+     "tags": [
+      "lublin"
+     ]
+    },
+    {
+     "text": "Need new laces for my boots.",
+     "tags": []
+    },
+    {
+     "text": "The doctor wants my cholesterol rechecked in June.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "kind": "multi",
+   "title": "The hose on",
+   "facet": "",
+   "text": "The hose on the plot has split in two places.\nThe energy company took 140 on the first.\nOla got her course results and passed.",
+   "tags": [
+    "allotment",
+    "money",
+    "ola"
+   ],
+   "sentences": [
+    {
+     "text": "The hose on the plot has split in two places.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "The energy company took 140 on the first.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Ola got her course results and passed.",
+     "tags": [
+      "ola"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "kind": "multi",
+   "title": "I did not",
+   "facet": "N",
+   "text": "I did not say a word at the depot meeting.\nHot chocolate and a film, simple night.\nThe front door lock still has not been sorted.",
+   "tags": [
+    "work",
+    "house"
+   ],
+   "sentences": [
+    {
+     "text": "I did not say a word at the depot meeting.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "Hot chocolate and a film, simple night.",
+     "tags": []
+    },
+    {
+     "text": "The front door lock still has not been sorted.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "kind": "multi",
+   "title": "Pani Krystyna sent",
+   "facet": "",
+   "text": "Pani Krystyna sent a photo of the flat's new door.\nThe under 11s have a tournament on the 14th.\nZosia has a recorder lesson at lunchtime.",
+   "tags": [
+    "lublin",
+    "coaching",
+    "zosia"
+   ],
+   "sentences": [
+    {
+     "text": "Pani Krystyna sent a photo of the flat's new door.",
+     "tags": [
+      "lublin"
+     ]
+    },
+    {
+     "text": "The under 11s have a tournament on the 14th.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Zosia has a recorder lesson at lunchtime.",
+     "tags": [
+      "zosia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "kind": "multi",
+   "title": "Remind me to",
+   "facet": "P",
+   "text": "Remind me to ring the physio tomorrow.\nZosia's science project is due on the 3rd.\nThere are three types of clouds in the sky today.",
+   "tags": [
+    "myhealth",
+    "zosia"
+   ],
+   "sentences": [
+    {
+     "text": "Remind me to ring the physio tomorrow.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Zosia's science project is due on the 3rd.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "There are three types of clouds in the sky today.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "kind": "multi",
+   "title": "Another nil nil",
+   "facet": "",
+   "text": "Another nil nil, the boys need a striker.\nMum's walking stick snapped.\nOla is learning to drive and has her first lesson on Saturday.",
+   "tags": [
+    "coaching",
+    "mumhealth",
+    "ola"
+   ],
+   "sentences": [
+    {
+     "text": "Another nil nil, the boys need a striker.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Mum's walking stick snapped.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "Ola is learning to drive and has her first lesson on Saturday.",
+     "tags": [
+      "ola"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "kind": "multi",
+   "title": "The postcode on",
+   "facet": "",
+   "text": "The postcode on the council letter was wrong.\nI have a hearing test on Friday.\nLoft insulation fitter turned up late.",
+   "tags": [
+    "myhealth",
+    "house"
+   ],
+   "sentences": [
+    {
+     "text": "The postcode on the council letter was wrong.",
+     "tags": []
+    },
+    {
+     "text": "I have a hearing test on Friday.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Loft insulation fitter turned up late.",
+     "tags": [
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "kind": "multi",
+   "title": "Got the bonus",
+   "facet": "C",
+   "text": "Got the bonus statement at work today.\nIt covers the card payment for two months.\nCut my finger on the tin and it bled like mad.",
+   "tags": [
+    "work",
+    "money",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Got the bonus statement at work today.",
+     "tags": [
+      "work",
+      "money"
+     ]
+    },
+    {
+     "text": "It covers the card payment for two months.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Cut my finger on the tin and it bled like mad.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "kind": "multi",
+   "title": "AGM is on",
+   "facet": "",
+   "text": "Allotment AGM is on the 2nd.\nZosia and Ola are both at the swimming pool.\nThe away game on the 5th kicks off at 11.",
+   "tags": [
+    "allotment",
+    "zosia",
+    "ola",
+    "coaching"
+   ],
+   "sentences": [
+    {
+     "text": "Allotment AGM is on the 2nd.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "Zosia and Ola are both at the swimming pool.",
+     "tags": [
+      "zosia",
+      "ola"
+     ]
+    },
+    {
+     "text": "The away game on the 5th kicks off at 11.",
+     "tags": [
+      "coaching"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "kind": "multi",
+   "title": "Mum cardiology 23rd",
+   "facet": "F",
+   "text": "Mum cardiology, 23rd, 9 sharp.\nPitch booked for Sunday.\nCheese and onion crisps.",
+   "tags": [
+    "mumhealth",
+    "coaching"
+   ],
+   "sentences": [
+    {
+     "text": "Mum cardiology, 23rd, 9 sharp.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "Pitch booked for Sunday.",
+     "tags": [
+      "coaching"
+     ]
+    },
+    {
+     "text": "Cheese and onion crisps.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "kind": "multi",
+   "title": "I had to",
+   "facet": "",
+   "text": "I had to talk the new starter through his first pick run.\nThe radiator in the hall will not heat up.\nPaid the council tax instalment this morning.",
+   "tags": [
+    "work",
+    "house",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "I had to talk the new starter through his first pick run.",
+     "tags": [
+      "work"
+     ]
+    },
+    {
+     "text": "The radiator in the hall will not heat up.",
+     "tags": [
+      "house"
+     ]
+    },
+    {
+     "text": "Paid the council tax instalment this morning.",
+     "tags": [
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "kind": "multi",
+   "title": "Musze kupic bilety",
+   "facet": "X",
+   "text": "Musze kupic bilety do Lublina na wielkanoc.\nOla ma nowy grafik i bedzie wracac pozno.\nPada snieg od rana.",
+   "tags": [
+    "lublin",
+    "ola"
+   ],
+   "sentences": [
+    {
+     "text": "Musze kupic bilety do Lublina na wielkanoc.",
+     "tags": [
+      "lublin"
+     ]
+    },
+    {
+     "text": "Ola ma nowy grafik i bedzie wracac pozno.",
+     "tags": [
+      "ola"
+     ]
+    },
+    {
+     "text": "Pada snieg od rana.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "kind": "multi",
+   "title": "Mum has been",
+   "facet": "",
+   "text": "Mum has been told to use a walker from now on.\nOur fixed rate runs out in March and rates have gone up.\nPallet wrap deliveries are late again.",
+   "tags": [
+    "mumhealth",
+    "money",
+    "work"
+   ],
+   "sentences": [
+    {
+     "text": "Mum has been told to use a walker from now on.",
+     "tags": [
+      "mumhealth"
+     ]
+    },
+    {
+     "text": "Our fixed rate runs out in March and rates have gone up.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "Pallet wrap deliveries are late again.",
+     "tags": [
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "kind": "multi",
+   "title": "I need a",
+   "facet": "",
+   "text": "I need a cap and gloves for the plot in the mornings.\nZosia's school shoes are too small.\nThe film started late because the projector broke.",
+   "tags": [
+    "allotment",
+    "zosia"
+   ],
+   "sentences": [
+    {
+     "text": "I need a cap and gloves for the plot in the mornings.",
+     "tags": [
+      "allotment"
+     ]
+    },
+    {
+     "text": "Zosia's school shoes are too small.",
+     "tags": [
+      "zosia"
+     ]
+    },
+    {
+     "text": "The film started late because the projector broke.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "kind": "multi",
+   "title": "My shoulder clicked",
+   "facet": "",
+   "text": "My shoulder clicked again when I lifted the box.\nSold the old bike and got 80 for it.\nThe grass verge outside the shop is full of crocuses.",
+   "tags": [
+    "myhealth",
+    "money"
+   ],
+   "sentences": [
+    {
+     "text": "My shoulder clicked again when I lifted the box.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Sold the old bike and got 80 for it.",
+     "tags": [
+      "money"
+     ]
+    },
+    {
+     "text": "The grass verge outside the shop is full of crocuses.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "kind": "overlap",
+   "title": "Mum and I",
+   "facet": "",
+   "text": "Mum and I are both on the same blood pressure tablets now.",
+   "tags": [
+    "mumhealth",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "kind": "overlap",
+   "title": "I lie awake",
+   "facet": "",
+   "text": "I lie awake picturing mum falling again, so I am running on four hours.",
+   "tags": [
+    "mumhealth",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "kind": "overlap",
+   "title": "The cardiologist asked",
+   "facet": "",
+   "text": "The cardiologist asked whether my own heart has ever been checked, given mum's history.",
+   "tags": [
+    "mumhealth",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "kind": "overlap",
+   "title": "I have started",
+   "facet": "",
+   "text": "I have started getting the same swollen ankles mum complains about.",
+   "tags": [
+    "mumhealth",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "kind": "overlap",
+   "title": "scored twice for",
+   "facet": "",
+   "text": "Zosia scored twice for us on Saturday and then asked if she could go in goal.",
+   "tags": [
+    "zosia",
+    "coaching"
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "kind": "overlap",
+   "title": "wants to quit",
+   "facet": "",
+   "text": "Zosia wants to quit the team because the boys keep passing past her.",
+   "tags": [
+    "zosia",
+    "coaching"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "kind": "overlap",
+   "title": "that being the",
+   "facet": "",
+   "text": "I told Zosia that being the coach's daughter does not mean she starts every game.",
+   "tags": [
+    "zosia",
+    "coaching"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "kind": "overlap",
+   "title": "did not hand",
+   "facet": "N",
+   "text": "Zosia did not hand in her maths homework because of the extra Thursday training.",
+   "tags": [
+    "zosia",
+    "coaching"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "kind": "overlap",
+   "title": "The roofer wants",
+   "facet": "",
+   "text": "The roofer wants 2400 to fix the chimney and we have not got it.",
+   "tags": [
+    "money",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "kind": "overlap",
+   "title": "Boiler quote came",
+   "facet": "",
+   "text": "Boiler quote came in at 3100, which wipes out the savings.",
+   "tags": [
+    "money",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "kind": "overlap",
+   "title": "Paid the plumber",
+   "facet": "",
+   "text": "Paid the plumber 180 on Friday and the leak is still there.",
+   "tags": [
+    "money",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "kind": "overlap",
+   "title": "out if we",
+   "facet": "P",
+   "text": "Help me work out if we can afford 5000 from savings for the loft work with a builder starting in May.",
+   "tags": [
+    "money",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "kind": "overlap",
+   "title": "Paid the notary",
+   "facet": "",
+   "text": "Paid the notary in Lublin 120 euro and he still wants more.",
+   "tags": [
+    "money",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "kind": "overlap",
+   "title": "The service charge",
+   "facet": "",
+   "text": "The service charge on mum's flat went up again to 300 a quarter.",
+   "tags": [
+    "money",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-15",
+   "kind": "overlap",
+   "title": "Flights to Warsaw",
+   "facet": "",
+   "text": "Flights to Warsaw are 190 each over Easter and the savings are low.",
+   "tags": [
+    "money",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "kind": "overlap",
+   "title": "Sent 400 to",
+   "facet": "",
+   "text": "Sent 400 to Lublin for a new front door for the flat and the transfer fee was 12.",
+   "tags": [
+    "money",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "kind": "overlap",
+   "title": "on Friday to",
+   "facet": "",
+   "text": "Flying to Lublin on Friday to take mum to her hospital appointment and the tickets cost 200 each.",
+   "tags": [
+    "mumhealth",
+    "lublin",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "kind": "overlap",
+   "title": "mowi ze mama",
+   "facet": "X",
+   "text": "Lekarz w Lublinie mowi ze mama nie da rady na trzecim pietrze i trzeba zmienic mieszkanie.",
+   "tags": [
+    "mumhealth",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "kind": "overlap",
+   "title": "Need a medical",
+   "facet": "",
+   "text": "Need a medical certificate from mum's GP for the notary handling the flat papers.",
+   "tags": [
+    "mumhealth",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "kind": "overlap",
+   "title": "I want a",
+   "facet": "",
+   "text": "I want a stairlift in the Lublin flat because mum's knees are getting worse.",
+   "tags": [
+    "mumhealth",
+    "lublin"
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "kind": "overlap",
+   "title": "to the dentist",
+   "facet": "",
+   "text": "Ola took Zosia to the dentist and I only found out when they got home.",
+   "tags": [
+    "ola",
+    "zosia"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "kind": "overlap",
+   "title": "and I disagree",
+   "facet": "",
+   "text": "Ola and I disagree about Zosia getting a phone before secondary school and who pays for it.",
+   "tags": [
+    "ola",
+    "zosia",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "kind": "overlap",
+   "title": "said she wants",
+   "facet": "",
+   "text": "Zosia said she wants a little sister and Ola nearly choked on her tea.",
+   "tags": [
+    "ola",
+    "zosia"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "kind": "overlap",
+   "title": "cried at the",
+   "facet": "",
+   "text": "Ola cried at the school concert when Zosia sang her solo.",
+   "tags": [
+    "ola",
+    "zosia"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "kind": "overlap",
+   "title": "They cut the",
+   "facet": "",
+   "text": "They cut the overtime at the depot from double to time and a half.",
+   "tags": [
+    "work",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "kind": "overlap",
+   "title": "My payslip is",
+   "facet": "",
+   "text": "My payslip is 200 lower this month because of the unpaid training day.",
+   "tags": [
+    "work",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "kind": "overlap",
+   "title": "The firm says",
+   "facet": "",
+   "text": "The firm says no pay rise again this year, so the household budget stays tight.",
+   "tags": [
+    "work",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "kind": "overlap",
+   "title": "Got the bonus",
+   "facet": "",
+   "text": "Got the bonus at the depot, 500 before tax, which clears the card.",
+   "tags": [
+    "work",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "kind": "overlap",
+   "title": "I wrenched my",
+   "facet": "",
+   "text": "I wrenched my back lifting a pallet and the firm only pays statutory sick pay.",
+   "tags": [
+    "work",
+    "myhealth",
+    "money"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "kind": "overlap",
+   "title": "Occupational health at",
+   "facet": "",
+   "text": "Occupational health at the depot wants to see me about my shoulder.",
+   "tags": [
+    "work",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "kind": "overlap",
+   "title": "Felt too dizzy",
+   "facet": "",
+   "text": "Felt too dizzy at the depot to finish the stock count, probably the blood pressure again.",
+   "tags": [
+    "work",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "kind": "overlap",
+   "title": "Fourteen hour shift",
+   "facet": "",
+   "text": "Fourteen hour shift and now my feet are swollen.",
+   "tags": [
+    "work",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "kind": "overlap",
+   "title": "Took the spare",
+   "facet": "",
+   "text": "Took the spare paving slabs from the back garden down to the plot for the shed base.",
+   "tags": [
+    "allotment",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "kind": "overlap",
+   "title": "Moved the old",
+   "facet": "",
+   "text": "Moved the old cold frame from our back garden to the plot.",
+   "tags": [
+    "allotment",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "kind": "overlap",
+   "title": "Bathroom tiles leftover",
+   "facet": "F",
+   "text": "Bathroom tiles, leftover, now a path on the plot.",
+   "tags": [
+    "allotment",
+    "house"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "kind": "overlap",
+   "title": "The old kitchen",
+   "facet": "",
+   "text": "The old kitchen door from the renovation is now the shed door on plot 14.",
+   "tags": [
+    "allotment",
+    "house"
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "kind": "distractor",
+   "title": "Rained all morning",
+   "facet": "",
+   "text": "Rained all morning and the pavements are full of puddles.",
+   "tags": []
+  },
+  {
+   "id": "distractor-002",
+   "kind": "distractor",
+   "title": "The bus was",
+   "facet": "",
+   "text": "The bus was ten minutes late again and packed.",
+   "tags": []
+  },
+  {
+   "id": "distractor-003",
+   "kind": "distractor",
+   "title": "Bought bread milk",
+   "facet": "",
+   "text": "Bought bread, milk and a bag of satsumas on the way home.",
+   "tags": []
+  },
+  {
+   "id": "distractor-004",
+   "kind": "distractor",
+   "title": "The neighbour's cat",
+   "facet": "",
+   "text": "The neighbour's cat sat on our wall for an hour.",
+   "tags": []
+  },
+  {
+   "id": "distractor-005",
+   "kind": "distractor",
+   "title": "Watched the last",
+   "facet": "",
+   "text": "Watched the last episode of that Scandinavian detective series and the ending was rubbish.",
+   "tags": []
+  },
+  {
+   "id": "distractor-006",
+   "kind": "distractor",
+   "title": "Need to put",
+   "facet": "",
+   "text": "Need to put the bins out tonight, it is collection day tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-007",
+   "kind": "distractor",
+   "title": "Cold snap coming",
+   "facet": "",
+   "text": "Cold snap coming at the weekend, they say it could snow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-008",
+   "kind": "distractor",
+   "title": "Made a big",
+   "facet": "",
+   "text": "Made a big pot of bigos and the whole kitchen smells of smoked sausage.",
+   "tags": []
+  },
+  {
+   "id": "distractor-009",
+   "kind": "distractor",
+   "title": "The queue at",
+   "facet": "",
+   "text": "The queue at the post office went out the door.",
+   "tags": []
+  },
+  {
+   "id": "distractor-010",
+   "kind": "distractor",
+   "title": "Someone on the",
+   "facet": "",
+   "text": "Someone on the bus was playing a video loudly with no headphones.",
+   "tags": []
+  },
+  {
+   "id": "distractor-011",
+   "kind": "distractor",
+   "title": "Our street got",
+   "facet": "",
+   "text": "Our street got new bins and the lids do not close properly.",
+   "tags": []
+  },
+  {
+   "id": "distractor-012",
+   "kind": "distractor",
+   "title": "Pizza night nothing",
+   "facet": "F",
+   "text": "Pizza night, nothing fancy.",
+   "tags": []
+  },
+  {
+   "id": "distractor-013",
+   "kind": "distractor",
+   "title": "Milk eggs bread",
+   "facet": "L",
+   "text": "Milk, eggs, bread, bin bags.",
+   "tags": []
+  },
+  {
+   "id": "distractor-014",
+   "kind": "distractor",
+   "title": "Give me a",
+   "facet": "P",
+   "text": "Give me a recipe for a quick chicken curry with only five ingredients.",
+   "tags": []
+  },
+  {
+   "id": "distractor-015",
+   "kind": "distractor",
+   "title": "What is the",
+   "facet": "P",
+   "text": "What is the capital of Australia?",
+   "tags": []
+  },
+  {
+   "id": "distractor-016",
+   "kind": "distractor",
+   "title": "The new coffee",
+   "facet": "",
+   "text": "The new coffee place on the corner has a long wait.",
+   "tags": []
+  },
+  {
+   "id": "distractor-017",
+   "kind": "distractor",
+   "title": "Dzis pada caly",
+   "facet": "X",
+   "text": "Dzis pada caly dzien i wieje jak diabli.",
+   "tags": []
+  },
+  {
+   "id": "distractor-018",
+   "kind": "distractor",
+   "title": "Kupilem chleb i",
+   "facet": "X",
+   "text": "Kupilem chleb i troche sera w sklepie.",
+   "tags": []
+  },
+  {
+   "id": "distractor-019",
+   "kind": "distractor",
+   "title": "The stranger at",
+   "facet": "",
+   "text": "The stranger at the till argued with the cashier about a coupon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-020",
+   "kind": "distractor",
+   "title": "The train to",
+   "facet": "",
+   "text": "The train to Manchester got cancelled so the whole platform moved to the next one.",
+   "tags": []
+  },
+  {
+   "id": "distractor-021",
+   "kind": "distractor",
+   "title": "I left my",
+   "facet": "",
+   "text": "I left my umbrella on the bus again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-022",
+   "kind": "distractor",
+   "title": "It is the",
+   "facet": "",
+   "text": "It is the first sunny Saturday in weeks.",
+   "tags": []
+  },
+  {
+   "id": "distractor-023",
+   "kind": "distractor",
+   "title": "That bloke in",
+   "facet": "",
+   "text": "That bloke in the car park nearly reversed into a lamp post.",
+   "tags": []
+  },
+  {
+   "id": "distractor-024",
+   "kind": "distractor",
+   "title": "Did not feel",
+   "facet": "N",
+   "text": "Did not feel like cooking so we got chips.",
+   "tags": []
+  },
+  {
+   "id": "distractor-025",
+   "kind": "distractor",
+   "title": "My phone battery",
+   "facet": "",
+   "text": "My phone battery died at three in the afternoon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-026",
+   "kind": "distractor",
+   "title": "The lift in",
+   "facet": "",
+   "text": "The lift in the shopping centre is broken again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-027",
+   "kind": "distractor",
+   "title": "A woman on",
+   "facet": "",
+   "text": "A woman on the radio said the traffic on the ring road is awful.",
+   "tags": []
+  },
+  {
+   "id": "distractor-028",
+   "kind": "distractor",
+   "title": "We ran out",
+   "facet": "",
+   "text": "We ran out of washing up liquid.",
+   "tags": []
+  },
+  {
+   "id": "distractor-029",
+   "kind": "distractor",
+   "title": "Found an old",
+   "facet": "",
+   "text": "Found an old photo of the high street from the 1980s on the neighbourhood page.",
+   "tags": []
+  },
+  {
+   "id": "distractor-030",
+   "kind": "distractor",
+   "title": "The charity shop",
+   "facet": "",
+   "text": "The charity shop on the high street is closing down.",
+   "tags": []
+  },
+  {
+   "id": "distractor-031",
+   "kind": "distractor",
+   "title": "Tea with two",
+   "facet": "F",
+   "text": "Tea with two sugars.",
+   "tags": []
+  },
+  {
+   "id": "distractor-032",
+   "kind": "distractor",
+   "title": "Batteries sellotape birthday",
+   "facet": "L",
+   "text": "Batteries, sellotape, birthday card, stamps.",
+   "tags": []
+  },
+  {
+   "id": "distractor-033",
+   "kind": "distractor",
+   "title": "Convert 350 grams",
+   "facet": "P",
+   "text": "Convert 350 grams of flour into cups.",
+   "tags": []
+  },
+  {
+   "id": "distractor-034",
+   "kind": "distractor",
+   "title": "Suggest a good",
+   "facet": "P",
+   "text": "Suggest a good podcast about space exploration.",
+   "tags": []
+  },
+  {
+   "id": "distractor-035",
+   "kind": "distractor",
+   "title": "The wind blew",
+   "facet": "",
+   "text": "The wind blew the recycling box halfway down the road.",
+   "tags": []
+  },
+  {
+   "id": "distractor-036",
+   "kind": "distractor",
+   "title": "Ordered a pair",
+   "facet": "",
+   "text": "Ordered a pair of socks online and they came in a box the size of a suitcase.",
+   "tags": []
+  },
+  {
+   "id": "distractor-037",
+   "kind": "distractor",
+   "title": "The man next",
+   "facet": "",
+   "text": "The man next door is learning the trumpet and it is not going well.",
+   "tags": []
+  },
+  {
+   "id": "distractor-038",
+   "kind": "distractor",
+   "title": "Used the self",
+   "facet": "",
+   "text": "Used the self checkout and it said unexpected item in the bagging area three times.",
+   "tags": []
+  },
+  {
+   "id": "distractor-039",
+   "kind": "distractor",
+   "title": "The lad next",
+   "facet": "",
+   "text": "The lad next door got into university in Bristol.",
+   "tags": []
+  },
+  {
+   "id": "distractor-040",
+   "kind": "distractor",
+   "title": "Heard on the",
+   "facet": "",
+   "text": "Heard on the news that the council is closing a library.",
+   "tags": []
+  },
+  {
+   "id": "distractor-041",
+   "kind": "distractor",
+   "title": "The sky was",
+   "facet": "",
+   "text": "The sky was orange over the car park at sunset.",
+   "tags": []
+  },
+  {
+   "id": "distractor-042",
+   "kind": "distractor",
+   "title": "Lost twenty minutes",
+   "facet": "",
+   "text": "Lost twenty minutes looking for my keys, they were in my coat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-043",
+   "kind": "distractor",
+   "title": "A seagull stole",
+   "facet": "",
+   "text": "A seagull stole a sandwich from a toddler at the bus station.",
+   "tags": []
+  },
+  {
+   "id": "distractor-044",
+   "kind": "distractor",
+   "title": "Ale zimno dzisiaj",
+   "facet": "X",
+   "text": "Ale zimno dzisiaj, musze wziac gruba kurtke.",
+   "tags": []
+  },
+  {
+   "id": "distractor-045",
+   "kind": "distractor",
+   "title": "Car park full",
+   "facet": "F",
+   "text": "Car park full again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-046",
+   "kind": "distractor",
+   "title": "The cinema is",
+   "facet": "",
+   "text": "The cinema is showing that new space film on Friday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-047",
+   "kind": "distractor",
+   "title": "Nothing good on",
+   "facet": "N",
+   "text": "Nothing good on TV tonight.",
+   "tags": []
+  },
+  {
+   "id": "distractor-048",
+   "kind": "distractor",
+   "title": "Rice tinned tomatoes",
+   "facet": "L",
+   "text": "Rice, tinned tomatoes, garlic, olive oil.",
+   "tags": []
+  },
+  {
+   "id": "distractor-049",
+   "kind": "distractor",
+   "title": "Write a limerick",
+   "facet": "P",
+   "text": "Write a limerick about a very lazy cat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-050",
+   "kind": "distractor",
+   "title": "How many ounces",
+   "facet": "P",
+   "text": "How many ounces are in a pound?",
+   "tags": []
+  },
+  {
+   "id": "distractor-051",
+   "kind": "distractor",
+   "title": "Spent half an",
+   "facet": "",
+   "text": "Spent half an hour untangling the Christmas lights.",
+   "tags": []
+  },
+  {
+   "id": "distractor-052",
+   "kind": "distractor",
+   "title": "The postman delivered",
+   "facet": "",
+   "text": "The postman delivered a parcel to the wrong door.",
+   "tags": []
+  },
+  {
+   "id": "distractor-053",
+   "kind": "distractor",
+   "title": "The traffic lights",
+   "facet": "",
+   "text": "The traffic lights on the main road were out and everyone was just guessing.",
+   "tags": []
+  },
+  {
+   "id": "distractor-054",
+   "kind": "distractor",
+   "title": "The new bakery",
+   "facet": "",
+   "text": "The new bakery sells proper rye bread at last.",
+   "tags": []
+  },
+  {
+   "id": "distractor-055",
+   "kind": "distractor",
+   "title": "A pigeon got",
+   "facet": "",
+   "text": "A pigeon got into the supermarket and nobody could catch it.",
+   "tags": []
+  },
+  {
+   "id": "distractor-056",
+   "kind": "distractor",
+   "title": "Today is the",
+   "facet": "",
+   "text": "Today is the shortest day of the year.",
+   "tags": []
+  },
+  {
+   "id": "distractor-057",
+   "kind": "distractor",
+   "title": "Our neighbour's car",
+   "facet": "",
+   "text": "Our neighbour's car alarm went off at 5 in the morning.",
+   "tags": []
+  },
+  {
+   "id": "distractor-058",
+   "kind": "distractor",
+   "title": "The new bus",
+   "facet": "",
+   "text": "The new bus timetable starts on Sunday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-059",
+   "kind": "distractor",
+   "title": "The radio keeps",
+   "facet": "",
+   "text": "The radio keeps playing the same three songs.",
+   "tags": []
+  },
+  {
+   "id": "distractor-060",
+   "kind": "distractor",
+   "title": "Got stuck behind",
+   "facet": "",
+   "text": "Got stuck behind a tractor on the way to the retail park.",
+   "tags": []
+  },
+  {
+   "id": "distractor-061",
+   "kind": "distractor",
+   "title": "Someone left a",
+   "facet": "",
+   "text": "Someone left a sofa on the pavement outside number 12.",
+   "tags": []
+  },
+  {
+   "id": "distractor-062",
+   "kind": "distractor",
+   "title": "Poszlismy na spacer",
+   "facet": "X",
+   "text": "Poszlismy na spacer nad rzeke i bylo ladnie.",
+   "tags": []
+  },
+  {
+   "id": "distractor-063",
+   "kind": "distractor",
+   "title": "Fish and chips",
+   "facet": "F",
+   "text": "Fish and chips, then bed.",
+   "tags": []
+  },
+  {
+   "id": "distractor-064",
+   "kind": "distractor",
+   "title": "The chip shop",
+   "facet": "",
+   "text": "The chip shop has a new fryer and the queue is out the door again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-065",
+   "kind": "distractor",
+   "title": "Bin liners kitchen",
+   "facet": "L",
+   "text": "Bin liners, kitchen roll, matches.",
+   "tags": []
+  },
+  {
+   "id": "distractor-066",
+   "kind": "distractor",
+   "title": "Tell me a",
+   "facet": "P",
+   "text": "Tell me a fun fact about octopuses.",
+   "tags": []
+  },
+  {
+   "id": "distractor-067",
+   "kind": "distractor",
+   "title": "Translate good morning",
+   "facet": "P",
+   "text": "Translate good morning into Italian.",
+   "tags": []
+  },
+  {
+   "id": "distractor-068",
+   "kind": "distractor",
+   "title": "What is a",
+   "facet": "P",
+   "text": "What is a good name for a ginger kitten?",
+   "tags": []
+  },
+  {
+   "id": "distractor-069",
+   "kind": "distractor",
+   "title": "Kids on the",
+   "facet": "",
+   "text": "Kids on the street were chalking a giant hopscotch on the road.",
+   "tags": []
+  },
+  {
+   "id": "distractor-070",
+   "kind": "distractor",
+   "title": "The corner shop",
+   "facet": "",
+   "text": "The corner shop man gave me a free chocolate bar for no reason.",
+   "tags": []
+  },
+  {
+   "id": "distractor-071",
+   "kind": "distractor",
+   "title": "It took forever",
+   "facet": "",
+   "text": "It took forever to find a parking space at the supermarket.",
+   "tags": []
+  },
+  {
+   "id": "distractor-072",
+   "kind": "distractor",
+   "title": "A lady in",
+   "facet": "",
+   "text": "A lady in front of me on the bus was knitting a huge purple scarf.",
+   "tags": []
+  },
+  {
+   "id": "distractor-073",
+   "kind": "distractor",
+   "title": "They are digging",
+   "facet": "",
+   "text": "They are digging up the road outside the library again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-074",
+   "kind": "distractor",
+   "title": "My phone says",
+   "facet": "",
+   "text": "My phone says it will be 4 degrees tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-075",
+   "kind": "distractor",
+   "title": "Watched a documentary",
+   "facet": "",
+   "text": "Watched a documentary about volcanoes while the kettle boiled.",
+   "tags": []
+  },
+  {
+   "id": "distractor-076",
+   "kind": "distractor",
+   "title": "Bumped into a",
+   "facet": "",
+   "text": "Bumped into a bloke I used to know at the bus stop and we talked about nothing.",
+   "tags": []
+  },
+  {
+   "id": "distractor-077",
+   "kind": "distractor",
+   "title": "Dzieki za herbate",
+   "facet": "X",
+   "text": "Dzieki za herbate, byla dokladnie taka jak lubie.",
+   "tags": []
+  },
+  {
+   "id": "distractor-078",
+   "kind": "distractor",
+   "title": "Late again sorry",
+   "facet": "F",
+   "text": "Late again, sorry.",
+   "tags": []
+  },
+  {
+   "id": "distractor-079",
+   "kind": "distractor",
+   "title": "Did not recognise",
+   "facet": "N",
+   "text": "Did not recognise the song on the radio.",
+   "tags": []
+  },
+  {
+   "id": "distractor-080",
+   "kind": "distractor",
+   "title": "The library had",
+   "facet": "",
+   "text": "The library had no copy of the book I wanted.",
+   "tags": []
+  },
+  {
+   "id": "distractor-081",
+   "kind": "distractor",
+   "title": "The old man",
+   "facet": "",
+   "text": "The old man across the road sweeps his path every single morning.",
+   "tags": []
+  },
+  {
+   "id": "distractor-082",
+   "kind": "distractor",
+   "title": "A cyclist went",
+   "facet": "",
+   "text": "A cyclist went through the red light and nearly hit a pram.",
+   "tags": []
+  },
+  {
+   "id": "distractor-083",
+   "kind": "distractor",
+   "title": "last night scared",
+   "facet": "",
+   "text": "The fireworks last night scared every dog on the estate.",
+   "tags": []
+  },
+  {
+   "id": "distractor-084",
+   "kind": "distractor",
+   "title": "Heard two lads",
+   "facet": "",
+   "text": "Heard two lads on the bus arguing over a video game.",
+   "tags": []
+  },
+  {
+   "id": "distractor-085",
+   "kind": "distractor",
+   "title": "The sun came",
+   "facet": "",
+   "text": "The sun came out just as I locked the car.",
+   "tags": []
+  },
+  {
+   "id": "distractor-086",
+   "kind": "distractor",
+   "title": "The first daffodils",
+   "facet": "",
+   "text": "The first daffodils are out on the verge by the roundabout.",
+   "tags": []
+  },
+  {
+   "id": "distractor-087",
+   "kind": "distractor",
+   "title": "We watched a",
+   "facet": "",
+   "text": "We watched a quiz show and shouted wrong answers at the telly.",
+   "tags": []
+  },
+  {
+   "id": "distractor-088",
+   "kind": "distractor",
+   "title": "The ice cream",
+   "facet": "",
+   "text": "The ice cream van came by in October, which seems a bit mad.",
+   "tags": []
+  },
+  {
+   "id": "distractor-089",
+   "kind": "distractor",
+   "title": "Everyone at the",
+   "facet": "",
+   "text": "Everyone at the bus stop was staring at their phones.",
+   "tags": []
+  },
+  {
+   "id": "distractor-090",
+   "kind": "distractor",
+   "title": "Coffee rice kitchen",
+   "facet": "L",
+   "text": "Coffee, rice, kitchen foil, tea bags.",
+   "tags": []
+  },
+  {
+   "id": "distractor-091",
+   "kind": "distractor",
+   "title": "Pasta again for",
+   "facet": "F",
+   "text": "Pasta again for tea.",
+   "tags": []
+  },
+  {
+   "id": "distractor-092",
+   "kind": "distractor",
+   "title": "Give me three",
+   "facet": "P",
+   "text": "Give me three ideas for a rainy Sunday indoors.",
+   "tags": []
+  },
+  {
+   "id": "distractor-093",
+   "kind": "distractor",
+   "title": "Spell necessary for",
+   "facet": "P",
+   "text": "Spell necessary for me, I always get it wrong.",
+   "tags": []
+  },
+  {
+   "id": "distractor-094",
+   "kind": "distractor",
+   "title": "The chippy next",
+   "facet": "",
+   "text": "The chippy next to the bus station won an award in some magazine.",
+   "tags": []
+  },
+  {
+   "id": "distractor-095",
+   "kind": "distractor",
+   "title": "The street lamp",
+   "facet": "",
+   "text": "The street lamp on the corner flickers every night and the whole road looks like a disco.",
+   "tags": []
+  },
+  {
+   "id": "distractor-096",
+   "kind": "distractor",
+   "title": "The bin men",
+   "facet": "",
+   "text": "The bin men came an hour early this morning and woke the whole road.",
+   "tags": []
+  },
+  {
+   "id": "trap-01",
+   "kind": "trap",
+   "title": "My neighbour Mr",
+   "facet": "",
+   "text": "My neighbour Mr Gill has been in hospital with his heart for two weeks.",
+   "tags": []
+  },
+  {
+   "id": "trap-02",
+   "kind": "trap",
+   "title": "The man in",
+   "facet": "",
+   "text": "The man in the queue said his back has been killing him since the weekend.",
+   "tags": []
+  },
+  {
+   "id": "trap-03",
+   "kind": "trap",
+   "title": "A study I",
+   "facet": "",
+   "text": "A study I read says people who sleep under six hours have higher blood pressure.",
+   "tags": []
+  },
+  {
+   "id": "trap-04",
+   "kind": "trap",
+   "title": "At the Gdansk",
+   "facet": "",
+   "text": "At the Gdansk shipyard in 2008 my old foreman used to say a shift is only over when the paperwork is signed.",
+   "tags": []
+  },
+  {
+   "id": "trap-05",
+   "kind": "trap",
+   "title": "Someone at the",
+   "facet": "",
+   "text": "Someone at the pub said mortgage rates will fall next year, but he also thinks the moon landing was staged.",
+   "tags": []
+  },
+  {
+   "id": "trap-06",
+   "kind": "trap",
+   "title": "The new lad",
+   "facet": "",
+   "text": "The new lad on the early shift told me he was sacked from his last warehouse for being late.",
+   "tags": []
+  },
+  {
+   "id": "trap-07",
+   "kind": "trap",
+   "title": "The woman at",
+   "facet": "",
+   "text": "The woman at the allotment gate told me her sister's plot flooded last spring.",
+   "tags": []
+  },
+  {
+   "id": "trap-08",
+   "kind": "trap",
+   "title": "Our neighbour Pat",
+   "facet": "",
+   "text": "Our neighbour Pat paid 9000 for a new boiler and now says it was a rip off.",
+   "tags": []
+  },
+  {
+   "id": "trap-09",
+   "kind": "trap",
+   "title": "On the radio",
+   "facet": "",
+   "text": "On the radio a coach said the best way to train ten year olds is with short games.",
+   "tags": []
+  },
+  {
+   "id": "trap-10",
+   "kind": "trap",
+   "title": "Moj kuzyn z",
+   "facet": "X",
+   "text": "Moj kuzyn z Krakowa sprzedaje mieszkanie po swojej mamie i kupcy ciagle sie wycofuja.",
+   "tags": []
+  },
+  {
+   "id": "trap-11",
+   "kind": "trap",
+   "title": "Maya's dad told",
+   "facet": "",
+   "text": "Maya's dad told me Maya failed her spelling test and cried all evening.",
+   "tags": []
+  },
+  {
+   "id": "trap-12",
+   "kind": "trap",
+   "title": "colleague Janet is",
+   "facet": "",
+   "text": "Ola's colleague Janet is leaving the clinic to have her third baby.",
+   "tags": []
+  },
+  {
+   "id": "trap-13",
+   "kind": "trap",
+   "title": "In the old",
+   "facet": "",
+   "text": "In the old days dad used to say you plant potatoes on Good Friday.",
+   "tags": []
+  },
+  {
+   "id": "trap-14",
+   "kind": "trap",
+   "title": "Tell me how",
+   "facet": "P",
+   "text": "Tell me how much a leaking roof usually costs to fix in the UK.",
+   "tags": []
+  },
+  {
+   "id": "trap-15",
+   "kind": "trap",
+   "title": "The man on",
+   "facet": "",
+   "text": "The man on the news said inflation is down to three percent.",
+   "tags": []
+  },
+  {
+   "id": "trap-16",
+   "kind": "trap",
+   "title": "Mrs Ahmed at",
+   "facet": "",
+   "text": "Mrs Ahmed at number 9 is having a loft conversion and the skip has blocked the road for a week.",
+   "tags": []
+  },
+  {
+   "id": "trap-17",
+   "kind": "trap",
+   "title": "Tomek says his",
+   "facet": "",
+   "text": "Tomek says his mum's new tablets knocked her out for a week.",
+   "tags": []
+  },
+  {
+   "id": "trap-18",
+   "kind": "trap",
+   "title": "The depot in",
+   "facet": "",
+   "text": "The depot in the film was lit like a cathedral and everyone in it was beautiful.",
+   "tags": []
+  },
+  {
+   "id": "trap-19",
+   "kind": "trap",
+   "title": "Some pundit on",
+   "facet": "",
+   "text": "Some pundit on the telly said possession is nothing without purpose.",
+   "tags": []
+  },
+  {
+   "id": "trap-20",
+   "kind": "trap",
+   "title": "The roofer was",
+   "facet": "",
+   "text": "The roofer was telling me about his mother's hip operation, and it reminded me to chase mum's referral.",
+   "tags": [
+    "mumhealth"
+   ]
+  },
+  {
+   "id": "trap-21",
+   "kind": "trap",
+   "title": "The builder next",
+   "facet": "",
+   "text": "The builder next door got 6000 for a porch, and it made me check what we still owe on the mortgage.",
+   "tags": [
+    "money"
+   ]
+  },
+  {
+   "id": "trap-22",
+   "kind": "trap",
+   "title": "Dariusz's doctor signed",
+   "facet": "",
+   "text": "Dariusz's doctor signed him off with a bad back, so I am covering his rota.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "trap-23",
+   "kind": "trap",
+   "title": "Missed half of",
+   "facet": "",
+   "text": "Missed half of Zosia's story because the football on the telly was too loud.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "trap-24",
+   "kind": "trap",
+   "title": "A forklift driver",
+   "facet": "",
+   "text": "A forklift driver at the depot told me his lad plays drums, and now Zosia wants lessons too.",
+   "tags": [
+    "zosia"
+   ]
+  },
+  {
+   "id": "trap-25",
+   "kind": "trap",
+   "title": "A temp in",
+   "facet": "",
+   "text": "A temp in the cage said his flight to Warsaw got cancelled, so now the Friday rota has a hole in it.",
+   "tags": [
+    "work"
+   ]
+  },
+  {
+   "id": "trap-26",
+   "kind": "trap",
+   "title": "The woman on",
+   "facet": "",
+   "text": "The woman on the bus was moaning about her energy bill, so I texted Ola to ask if she fancies a curry tonight.",
+   "tags": [
+    "ola"
+   ]
+  },
+  {
+   "id": "trap-27",
+   "kind": "trap",
+   "title": "A dad from",
+   "facet": "",
+   "text": "A dad from Zosia's school was shouting at his son on the touchline, and I had to tell him to calm down.",
+   "tags": [
+    "coaching"
+   ]
+  },
+  {
+   "id": "trap-28",
+   "kind": "trap",
+   "title": "The nurse on",
+   "facet": "",
+   "text": "The nurse on the telly said normal blood pressure is about 120 over 80, and mum's last reading was 170 over 100.",
+   "tags": [
+    "mumhealth"
+   ]
+  }
+ ]
+}

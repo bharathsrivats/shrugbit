@@ -27,7 +27,7 @@ export interface FakeOllama {
   screen?: (lines: string[]) => Array<{ n: number; label: string; quote: string }>;
   /** Answers a question about the notes (the whole prompt: excerpts, then "Question: ..."; and the instructions it was given). Default: the first sentence of the best-matching excerpt. */
   answer?: (prompt: string, system: string) => string;
-  /** Answers the helper (tags for a TARGET sentence): the reply's content, an object (sent as JSON) or a raw string. Default: no tags. */
+  /** Answers the helper (does the suggested tag fit the TARGET sentence): the reply's content, an object (sent as JSON) or a raw string. Default: it does not fit. */
   helperTags?: (user: string, ids: string[]) => unknown;
   /** The runtime options of every model call, in order (CPU threads, GPU layers). */
   options: Array<Record<string, unknown>>;
@@ -159,9 +159,10 @@ export async function startFakeOllama(models = ['mxbai-embed-large:latest', 'gra
         const system = (body.messages.find((m: { role: string }) => m.role === 'system')?.content ?? '') as string;
         state.received.push(last);
         state.options.push(body.options ?? {});
-        const helperEnum = body.format?.properties?.tags?.items?.enum as string[] | undefined;
+        // The helper's question: one suggested tag to check (answer form: fits and evidence). Default: it does not fit.
+        const helperEnum = body.format?.properties?.fits && body.format?.properties?.evidence ? [] as string[] : undefined;
         if (helperEnum) {
-          const out = state.helperTags ? state.helperTags(last, helperEnum) : { tags: [] };
+          const out = state.helperTags ? state.helperTags(last, helperEnum) : { fits: false, evidence: '' };
           const reply = () => send(200, { message: { content: typeof out === 'string' ? out : JSON.stringify(out) } });
           if (state.delay.chat) { held.add(setTimeout(reply, state.delay.chat)); return; }
           return reply();

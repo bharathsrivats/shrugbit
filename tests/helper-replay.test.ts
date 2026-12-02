@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { helperGate } from '../src/connect/helper.js';
+import { helperGate, helperQuestion, helperSystem, helperVerdict, type HelperAnswer } from '../src/connect/helper.js';
 
 const DIR = path.join(__dirname, '..', 'bench', 'results', 'caretaker-proxy-2026-12-01');
 const read = <T>(f: string): T => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) as T;
@@ -53,3 +53,37 @@ describe('the helper measurement, replayed through the product\'s gate (developm
     expect(alone.offered).not.toBe(252);
   });
 });
+
+// The product's own question (one suggested tag to check) and its verdict, replayed on the stored answers of each run.
+const TUNE = path.join(__dirname, '..', 'bench', 'results', 'helper-tune-2026-12-02');
+interface Waiting { userTags: string[]; rows: Array<{ id: string; note: string; text: string; truth: string[]; held: boolean; top: string[]; title: string }> }
+interface Run { set: string; model: string; variant: string; system: string; sample_id?: string | null; sample_question?: string | null; answers: Array<Partial<HelperAnswer> & { id: string; skipped?: boolean; error?: string }> }
+const json = <T>(f: string): T => JSON.parse(fs.readFileSync(f, 'utf8')) as T;
+
+/** Offered, right, wrong and taps of one stored run under the product's verdict. */
+function replay(dir: string, set: string, runFile: string) {
+  const w = json<Waiting>(path.join(dir, `waiting-${set}.json`));
+  const run = json<Run>(path.join(dir, 'raw', runFile));
+  const rows = w.rows.filter(r => r.held);
+  expect(run.answers).toHaveLength(rows.length);
+  expect(run.answers.map(a => a.id)).toEqual(rows.map(r => r.id));
+  const users = new Set(w.userTags);
+  const offer = rows.map((r, k) => {
+    const a = run.answers[k];
+    const first = users.has(r.top[0]) ? r.top[0] : null;
+    return a.skipped || a.error || typeof a.fits !== 'boolean' || typeof a.evidence !== 'string' ? null : helperVerdict({ fits: a.fits, evidence: a.evidence }, r.text, first);
+  });
+  return { ...score(offer, rows.map(r => r.truth)), run, w };
+}
+
+describe('the product\'s question, replayed on its stored answers', () => {
+  it('development data, set v9a, an 8B model: the counts in docs/STEWARD.md', () => {
+    const { run, w, ...counts } = replay(TUNE, 'v9a', 'v9a-qwen3-8b-verify+strict+title.json');
+    expect(counts).toEqual({ offered: 224, right: 212, wrong: 12, taps: 44, waiting: 213 });
+    // The instructions the measurement used are the instructions the product sends, word for word, for the same tags.
+    const set = json<{ tags: Array<{ id: string; name: string; description: string; starters: string[] }> }>(path.join(__dirname, '..', 'bench', 'sets', 'tags-v9a.json'));
+    expect(helperSystem(set.tags.map(t => ({ id: t.id, name: t.name, description: t.description, examples: t.starters })))).toBe(run.system);
+    expect(w.rows.filter(r => r.held)).toHaveLength(437);
+  });
+});
+

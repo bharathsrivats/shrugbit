@@ -1,7 +1,8 @@
 /**
- * Helper (experimental, 2026-12-02): a language model on this computer reads a sentence that waits for the person's tap and names at
- * most two of the person's own tags for it. The suggestion is kept only when it agrees with the sorter: the model's tags must include
- * the sorter's own first guess, and that guess is what is kept. The Review page then shows the guess pre-selected; nothing else changes.
+ * Helper (experimental, 2026-12-02): a language model on this computer is asked one question about a sentence that waits for the
+ * person's tap: does the tag sorter's own first guess fit it, and which words of the sentence show that? The guess is kept as a
+ * suggestion only when the model says yes and the words it points at are in the sentence. The Review page then shows the guess
+ * pre-selected; nothing else changes.
  *
  * What it guarantees:
  *  - Off by default, behind its own switch. A missing, damaged, linked or unreadable switch file is off (fail closed). While it is off
@@ -13,7 +14,7 @@
  *    never a line read as an instruction to an AI, never a locked or closed area, never a line the person already decided; and only one
  *    whose first guess is one of the person's own everyday tags (a made tag, not in a locked area).
  *  - The model is given the person's own everyday tags (name, description, up to four of the examples they wrote), the note's title and
- *    the sentence before and after in the same note, each only if it passes the same checks. Nothing else.
+ *    the sentence before and after in the same note, each only if it passes the same checks, and the sorter's first guess. Nothing else.
  *  - The model runs through the model server on this computer. A server elsewhere is used only under the existing rule
  *    (SHRUGBIT_REMOTE_MODEL_OK=1, never for private notes), and a model that forwards to a cloud service is never used. The model is
  *    one the person names and has already installed; Shrugbit downloads none.
@@ -40,7 +41,7 @@ import { GRANTABLE, type Grant } from './grants.js';
 import { sortableWithContext } from './caretaker.js';
 
 /** The words next to the switch. */
-export const HELPER_LABEL = 'Helper (experimental): a language model on this computer suggests one of your own tags for a sentence that waits; shown only when the sorter\'s first guess is the same tag; off unless you turn it on';
+export const HELPER_LABEL = 'Helper (experimental): a language model on this computer checks the sorter\'s first guess for a sentence that waits; the guess is suggested only when the model agrees and points at the words that show it; off unless you turn it on';
 export const HELPER_NOTE = 'It only suggests. Nothing reaches an app until you approve it, and a wrong suggestion you approve without reading files that sentence under the wrong tag. The model you name reads the waiting sentences it is allowed to see; choosing it, and keeping it private, is yours to see to.';
 /** The reason shown with a suggestion that came this way. */
 export const helperReason = (tagName: string): string => `Your helper model and the sorter agree: ${tagName}.`;
@@ -98,14 +99,31 @@ export function setHelperModel(name: string, root?: string): void {
 }
 
 /**
- * The agreement gate, the one rule for what the helper may offer: the model named one or two tags, and the sorter's own first guess is
- * among them. What is offered is that first guess, never the model's other tag. The measurement in docs/STEWARD.md is replayed through
- * this function (tests/helper-replay.test.ts), so the published counts and the code cannot drift apart.
+ * The agreement rule of the first measurement (1 December 2026): the model named one or two tags, and the sorter's own first guess is
+ * among them. Kept because that measurement is replayed through it (tests/helper-replay.test.ts). The product now asks the narrower
+ * question below (helperVerdict), which was wrong less often with a small model.
  */
 export function helperGate(modelTags: readonly string[] | null | undefined, sorterFirst: string | null | undefined): string | null {
   if (!modelTags || !sorterFirst) return null;
   if (modelTags.length < 1 || modelTags.length > 2) return null;
   return modelTags.includes(sorterFirst) ? sorterFirst : null;
+}
+
+/** What the model is asked for: does the sorter's guess fit, and which words of the sentence show it. */
+export interface HelperAnswer { fits: boolean; evidence: string }
+const squash = (t: string): string => t.replace(/\s+/g, ' ').trim().toLowerCase();
+
+/**
+ * The agreement gate, the one rule for what the helper may offer. The model was asked one question about the sorter's own first guess.
+ * The guess is offered only when the model says it fits AND the words it copied as evidence (three characters or more) are words of
+ * the sentence itself. Anything else, an unreadable answer included, offers nothing. What is offered is always the sorter's first
+ * guess; the model never adds a tag. The measurements in docs/STEWARD.md are replayed through this function
+ * (tests/helper-replay.test.ts), so the published counts and the code cannot drift apart.
+ */
+export function helperVerdict(answer: HelperAnswer | null | undefined, sentence: string, sorterFirst: string | null | undefined): string | null {
+  if (!answer || !sorterFirst || answer.fits !== true || typeof answer.evidence !== 'string') return null;
+  const words = squash(answer.evidence);
+  return words.length >= 3 && squash(sentence).includes(words) ? sorterFirst : null;
 }
 
 /** The person's own everyday tags: the only tags the model is told about and the only ones ever offered this way. */
@@ -120,7 +138,7 @@ function scope(): Grant {
   };
 }
 
-export interface HelperCandidate { fileId: string; key: string; share: Grant['scope']['shares'][number]; text: string; first: string; title: string; before: string; after: string }
+export interface HelperCandidate { fileId: string; key: string; share: Grant['scope']['shares'][number]; text: string; first: string; firstName: string; title: string; before: string; after: string }
 
 /** May these words be shown to the model as context? Nothing that holds a secret or an Iron Chest value. Fail closed. */
 function plain(text: string, root?: string): boolean {
@@ -146,31 +164,45 @@ export function helperCandidates(root?: string): HelperCandidate[] | null {
     const before = b0 && !sign(b0) ? b0 : null;
     const after = a0 && !sign(a0) ? a0 : null;
     const titleOk = !a.titleHeld && plain(a.file.title, root) && !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked');
-    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)' });
+    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)' });
   }
   return out;
 }
 
-/** The instructions and the answer form, as measured (bench/results/caretaker-proxy-2026-12-01, prompt P1). */
+/** One of the person's tags as the model is told about it. */
+export interface HelperTagLine { id: string; name: string; description: string; examples: string[] }
+
+/**
+ * The instructions, word for word as measured (bench/results/helper-tune-2026-12-02, variant verify+strict+title; the blind run is in
+ * bench/results/helper-blind-v10-2026-12-02). One yes-or-no question about one suggested tag. A test holds this text to the text the
+ * measurement used.
+ */
+export function helperSystem(tags: readonly HelperTagLine[]): string {
+  return 'You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. '
+    + 'You are given a TARGET sentence and ONE suggested tag. Answer "fits": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. '
+    + 'The tags are about this person\'s own life. Answer false when the TARGET is about someone outside the person\'s own household and work (a neighbour, a stranger, somebody else\'s trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag\'s words for something else. '
+    + 'In "evidence", copy the exact words of the TARGET sentence that show it. '
+    + 'If you are unsure, or no words of the TARGET show it, answer false.\nThe person\'s tags:\n'
+    + tags.map(t => `- ${t.id}: ${t.name}. ${t.description} Examples the person wrote: ${t.examples.slice(0, 4).join(' | ')}`).join('\n');
+}
+export const HELPER_SCHEMA = { type: 'object', properties: { fits: { type: 'boolean' }, evidence: { type: 'string' } }, required: ['fits', 'evidence'] } as const;
+
+/** The instructions for this person's tags, and the answer form. Only the person's own everyday tags are listed; an example that holds a secret is left out. */
 export function helperPrompt(root?: string): { system: string; schema: object; ids: string[] } {
   const tags = listTags(root).filter(offerable);
-  const lines = tags.map(t => `- ${t.id}: ${t.name}. ${t.description} Examples the person wrote: ${(t.examples ?? []).filter(e => plain(e, root)).slice(0, 4).join(' | ')}`);
-  const system = 'You help one person sort the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. '
-    + 'Answer with the tags that truly apply to the TARGET sentence, at most two. If no tag clearly applies, or you are unsure, answer an empty list.\nThe person\'s tags:\n' + lines.join('\n');
-  const ids = tags.map(t => t.id);
-  return { system, ids, schema: { type: 'object', properties: { tags: { type: 'array', items: { type: 'string', enum: ids }, maxItems: 2 } }, required: ['tags'] } };
+  return { system: helperSystem(tags.map(t => ({ id: t.id, name: t.name, description: t.description, examples: (t.examples ?? []).filter(e => plain(e, root)) }))), ids: tags.map(t => t.id), schema: HELPER_SCHEMA };
 }
-export const helperQuestion = (c: Pick<HelperCandidate, 'title' | 'before' | 'after' | 'text'>): string =>
-  `Note title: ${c.title}\nSentence before: ${c.before}\nTARGET sentence: ${c.text}\nSentence after: ${c.after}`;
+/** The question about one sentence: its note's title, its neighbours, and the sorter's first guess to check. */
+export const helperQuestion = (c: Pick<HelperCandidate, 'title' | 'before' | 'after' | 'text' | 'first' | 'firstName'>): string =>
+  `Note title: ${c.title}\nSentence before: ${c.before}\nTARGET sentence: ${c.text}\nSentence after: ${c.after}\nSuggested tag: ${c.first} (${c.firstName})`;
 
-/** The model's answer as tags it was offered, or null when it is not the form asked for (then: no suggestion). */
-export function parseHelperReply(content: string, ids: readonly string[]): string[] | null {
+/** The model's answer, or null when it is not the form asked for (then: no suggestion). */
+export function parseHelperReply(content: string): HelperAnswer | null {
   let v: unknown;
   try { v = JSON.parse(content); } catch { return null; }
-  const list = (v as { tags?: unknown } | null)?.tags;
-  if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(list) || !list.every(t => typeof t === 'string')) return null;
-  const known = [...new Set((list as string[]).filter(t => ids.includes(t)))];
-  return known.length > 2 ? null : known;
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const { fits, evidence } = v as { fits?: unknown; evidence?: unknown };
+  return typeof fits === 'boolean' && typeof evidence === 'string' ? { fits, evidence } : null;
 }
 
 export interface HelperEvidence { tag: string; model: string; at: string; text: string; tags: string }
@@ -305,7 +337,7 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
     if (!m.installed.some(n => n === model || n === `${model}:latest`)) return none(`The model ${model} is not on this computer${ep.local ? '' : '\'s model server'}. Shrugbit downloads no model; install it yourself or name another. Nothing was asked.`);
     const limit = Math.max(1, Math.min(10_000, Math.floor(Number(opts.limit)) || 25));
     const batch = todo.slice(0, limit);
-    const { system, schema, ids } = helperPrompt(root);
+    const { system, schema } = helperPrompt(root);
     const timeoutMs = opts.timeoutMs ?? (Number(env.SHRUGBIT_HELPER_TIMEOUT_MS) > 0 ? Number(env.SHRUGBIT_HELPER_TIMEOUT_MS) : 120_000);
     let looked = 0, offered = 0, failed = 0, inARow = 0;
     const kept: string[] = [];
@@ -314,14 +346,14 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
       // Switched off, or the tags changed, while it ran: stop; nothing more is asked or stored.
       if (!helperOn(root) || tagsVersion(root) !== version) break;
       looked++;
-      let answer: string[] | null = null;
+      let answer: HelperAnswer | null = null;
       try {
-        const r = await chat(model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion(c) }], { schema, timeoutMs, numPredict: 100, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
-        answer = parseHelperReply(r.content, ids);
+        const r = await chat(model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion(c) }], { schema, timeoutMs, numPredict: 300, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
+        answer = parseHelperReply(r.content);
         inARow = 0;
       } catch { failed++; inARow++; }
       opts.asked?.add(mark(c));
-      const tag = helperGate(answer, c.first);
+      const tag = helperVerdict(answer, c.text, c.first);
       if (tag && helperOn(root)) {
         keep(root, c.key, { tag, model, at: (opts.now?.() ?? new Date()).toISOString(), text: textCode(root, c.text), tags: version });
         kept.push(c.key);

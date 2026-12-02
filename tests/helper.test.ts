@@ -24,7 +24,7 @@ import { renderLedger } from '../src/ui/ledger.js';
 import { planStrictRestore } from '../src/vault/restore-strict.js';
 import { precheck } from '../src/cli-args.js';
 import {
-  forgetHelper, helperAgreement, helperCandidates, helperCounts, helperGate, helperModel, helperOn, helperPrompt, helperReason, helperRun, helperStored,
+  forgetHelper, helperAgreement, helperCandidates, helperCounts, helperGate, helperModel, helperQuestion, helperSystem, helperVerdict, HELPER_SCHEMA, helperOn, helperPrompt, helperReason, helperRun, helperStored,
   parseHelperReply, setHelper, setHelperModel, HELPER_LOG_TYPE,
 } from '../src/connect/helper.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
@@ -89,8 +89,12 @@ function note(lines: Array<string | { text: string; area?: [string, string]; top
   if (tagged.length) recordTags(root, n.id, tagged.map(x => ({ key: x.key, tag: null, top: x.l.top ?? [T.garden, T.choir], margin: 0.01, second: 0.3 })), `sig-${n.id}`);
   return { fileId: n.id, keys: spans.map(s => s.key), at: (i: number) => ({ fileId: n.id, key: spans[i].key }) };
 }
-/** The stand-in model answers with these tags for a TARGET sentence that contains the marker; nothing for the rest. */
-const answerWith = (by: Record<string, unknown>) => { fake.helperTags = (user) => { const target = /TARGET sentence: (.*)/.exec(user)?.[1] ?? ''; const k = Object.keys(by).find(m => target.includes(m)); return k ? by[k] : { tags: [] }; }; };
+/**
+ * The stand-in model's answer for a TARGET sentence that contains a marker; "no" for the rest. YES: it fits, and the words it copies
+ * are the marker, which is in the sentence.
+ */
+const YES = Symbol('yes');
+const answerWith = (by: Record<string, unknown>) => { fake.helperTags = (user) => { const target = /TARGET sentence: (.*)/.exec(user)?.[1] ?? ''; const k = Object.keys(by).find(m => target.includes(m)); return !k ? { fits: false, evidence: '' } : by[k] === YES ? { fits: true, evidence: k } : by[k]; }; };
 
 describe('the switch', () => {
   it('is off by default, and off for a setting that is missing, damaged, not exactly what Shrugbit writes, a link or a folder', () => {
@@ -121,7 +125,7 @@ describe('the switch', () => {
 
   it('off: no model is called and nothing is stored, by the command, the page\'s route or a stored agreement left from before', async () => {
     const n = note(['HELP-OFF-1 Sowed the leeks behind the shed.']);
-    answerWith({ 'HELP-OFF-1': { tags: [T.garden] } });
+    answerWith({ 'HELP-OFF-1': YES });
     const r = await helperRun(root);
     expect(r).toMatchObject({ ok: false, looked: 0, offered: 0 });
     expect(r.message).toMatch(/switched off/);
@@ -141,7 +145,7 @@ describe('the switch', () => {
 
   it('the page\'s switch turns it on and off; "turn off and forget" deletes what was stored; the routes are the owner\'s', async () => {
     const n = note(['HELP-SW-1 The plot needs a new water butt.']);
-    answerWith({ 'HELP-SW-1': { tags: [T.garden] } });
+    answerWith({ 'HELP-SW-1': YES });
     expect((await post('/api/review/list', {})).json.helper).toMatchObject({ on: false, model: MODEL, stored: 0 });
     expect((await post('/api/helper/setting', { on: 'true' })).json.on).toBe(false);
     expect((await post('/api/helper/setting', { on: true })).json.on).toBe(true);
@@ -172,12 +176,12 @@ describe('what the model is sent', () => {
     expect(body.model).toBe(MODEL);
     expect(body.options.temperature).toBe(0);
     expect(body.stream).toBe(false);
-    expect(body.format.properties.tags.maxItems).toBe(2);
-    expect(body.format.properties.tags.items.enum.sort()).toEqual([T.garden, T.choir].sort());
-    expect(body.messages[1].content).toBe('Note title: HELP-TITLE-1 jobs\nSentence before: HELP-BEFORE-1 Bought twine and canes.\nTARGET sentence: HELP-TARGET-1 Tie in the runner beans.\nSentence after: HELP-AFTER-1 Then net the brassicas.');
+    expect(body.format).toEqual(HELPER_SCHEMA);
+    expect(body.messages[1].content).toBe(`Note title: HELP-TITLE-1 jobs\nSentence before: HELP-BEFORE-1 Bought twine and canes.\nTARGET sentence: HELP-TARGET-1 Tie in the runner beans.\nSentence after: HELP-AFTER-1 Then net the brassicas.\nSuggested tag: ${T.garden} (Allotment)`);
     const sys = body.messages[0].content as string;
     expect(sys).toContain(`- ${T.garden}: Allotment. my vegetable plot and what grows there Examples the person wrote: Sowed the broad beans in row three. | The plot needs weeding again.`);
-    expect(sys).toContain('answer an empty list');
+    expect(sys).toContain('ONE suggested tag');
+    expect(sys).toContain('answer false');
     // Not the locked-area tag, not a starter tag or what the person taught it, not another note.
     for (const no of ['Debts', 'what I owe', 'Halvard', 'Medical', 'HELP-STARTER-EX', 'HELP-OTHER']) expect(JSON.stringify(body), no).not.toContain(no);
     expect(helperPrompt(root).ids.sort()).toEqual([T.garden, T.choir].sort());
@@ -217,7 +221,7 @@ describe('what the model is sent', () => {
     expect(span('HELP-OK-1').state).toBe('shareable');
     expect(span('HELP-OK-1').tags).toEqual([]);
     // Every answer agrees, so anything that was sent would also be stored.
-    fake.helperTags = () => ({ tags: [T.garden] });
+    fake.helperTags = (user) => ({ fits: true, evidence: (/TARGET sentence: (\S+)/.exec(user)?.[1] ?? '') });
     const r = await helperRun(root, { limit: 100 });
     expect(r.ok).toBe(true);
     const all = sent();
@@ -249,7 +253,7 @@ describe('what the model is sent', () => {
     expect(helperCandidates(root)!.map(c => c.key).sort(), 'both wait while nothing is closed').toEqual([...n.keys].sort());
     closeAreas(['shopping'], 'made-up: nothing about shopping', root);
     expect(helperCandidates(root)).toEqual([]);
-    fake.helperTags = () => ({ tags: [T.garden] });
+    fake.helperTags = (user) => ({ fits: true, evidence: (/TARGET sentence: (\S+)/.exec(user)?.[1] ?? '') });
     expect(await helperRun(root)).toMatchObject({ ok: true, looked: 0, offered: 0 });
     expect(chats()).toBe(0);
   });
@@ -268,33 +272,41 @@ describe('what the model is sent', () => {
 });
 
 describe('the agreement gate', () => {
-  it('the rule itself: one or two tags that include the sorter\'s first guess give that guess; anything else gives nothing', () => {
-    expect(helperGate(['a'], 'a')).toBe('a');
+  it('the rule itself: the guess is offered only when the model says it fits and the words it copied are in the sentence', () => {
+    const S = 'Earth up the potatoes before the rain.';
+    expect(helperVerdict({ fits: true, evidence: 'the potatoes' }, S, 'a')).toBe('a');
+    expect(helperVerdict({ fits: true, evidence: '  EARTH   up the  Potatoes ' }, S, 'a'), 'spacing and capitals do not matter').toBe('a');
+    expect(helperVerdict({ fits: true, evidence: S }, S, 'a')).toBe('a');
+    expect(helperVerdict({ fits: false, evidence: 'the potatoes' }, S, 'a')).toBeNull();
+    expect(helperVerdict({ fits: true, evidence: 'the tomatoes' }, S, 'a'), 'words that are not in the sentence').toBeNull();
+    expect(helperVerdict({ fits: true, evidence: '' }, S, 'a')).toBeNull();
+    expect(helperVerdict({ fits: true, evidence: 'up' }, S, 'a'), 'fewer than three characters').toBeNull();
+    expect(helperVerdict({ fits: 'true' as never, evidence: 'the potatoes' }, S, 'a')).toBeNull();
+    expect(helperVerdict({ fits: true, evidence: 7 as never }, S, 'a')).toBeNull();
+    expect(helperVerdict(null, S, 'a')).toBeNull();
+    expect(helperVerdict({ fits: true, evidence: 'the potatoes' }, S, null)).toBeNull();
+    expect(helperVerdict({ fits: true, evidence: 'the potatoes' }, S, '')).toBeNull();
+    expect(parseHelperReply('{"fits":true,"evidence":"x y z"}')).toEqual({ fits: true, evidence: 'x y z' });
+    expect(parseHelperReply('{"fits":false,"evidence":""}')).toEqual({ fits: false, evidence: '' });
+    for (const bad of ['', 'yes', '[true]', '{"fits":"true","evidence":"a"}', '{"fits":true}', '{"evidence":"a"}', '{"fits":true,"evidence":3}', 'null', '{"fits":true,"evidence":"a"} trailing']) expect(parseHelperReply(bad), bad).toBeNull();
+    // The rule of the first measurement, kept for its replay: one or two tags that include the guess.
     expect(helperGate(['b', 'a'], 'a')).toBe('a');
     expect(helperGate(['b'], 'a')).toBeNull();
-    expect(helperGate([], 'a')).toBeNull();
-    expect(helperGate(null, 'a')).toBeNull();
-    expect(helperGate(['a'], null)).toBeNull();
-    expect(helperGate(['a'], '')).toBeNull();
     expect(helperGate(['a', 'b', 'c'], 'a')).toBeNull();
-    const ids = ['a', 'b', 'c'];
-    expect(parseHelperReply('{"tags":["a","b"]}', ids)).toEqual(['a', 'b']);
-    expect(parseHelperReply('{"tags":[]}', ids)).toEqual([]);
-    expect(parseHelperReply('{"tags":["a","zzz"]}', ids)).toEqual(['a']);
-    for (const bad of ['', 'a', '["a"]', '{"tags":"a"}', '{"tags":[1]}', '{"tags":["a","b","c"]}', '{"tag":["a"]}', 'null', '{"tags":["a"]} trailing']) expect(parseHelperReply(bad, ids), bad).toBeNull();
+    expect(helperGate([], 'a')).toBeNull();
+    expect(helperGate(['a'], null)).toBeNull();
   });
 
-  it('stores the sorter\'s guess only when the model\'s tags include it; another tag, none, a bad answer, three tags, a failed call or a timeout store nothing', async () => {
+  it('stores the sorter\'s guess only when the model says it fits and points at words of the sentence; "no", words from elsewhere, no words, a bad answer or the wrong shape store nothing', async () => {
     setHelper(true, root);
-    const bees = createTag({ name: 'Bees', description: 'the hives', silo: 'interests', examples: ['Checked the brood box.'] }, root).id;
-    const n = note(['GATE-AGREE Earth up the potatoes.', 'GATE-TWO Pick beans before choir.', 'GATE-OTHER Something about Thursday.', 'GATE-EMPTY Call about the fence.', 'GATE-BADJSON Check the gate latch.', 'GATE-THREE Tidy the shed.', 'GATE-SHAPE Sweep the path.']);
-    answerWith({ 'GATE-AGREE': { tags: [T.garden] }, 'GATE-TWO': { tags: [T.choir, T.garden] }, 'GATE-OTHER': { tags: [T.choir] }, 'GATE-EMPTY': { tags: [] }, 'GATE-BADJSON': 'Sure! The tag is allotment', 'GATE-THREE': { tags: [T.garden, T.choir, bees] }, 'GATE-SHAPE': { tags: T.garden } });
+    const n = note(['GATE-AGREE Earth up the potatoes.', 'GATE-WHOLE Pick beans before choir.', 'GATE-NO Something about Thursday.', 'GATE-ELSEWHERE Call about the fence.', 'GATE-BADJSON Check the gate latch.', 'GATE-NOWORDS Tidy the shed.', 'GATE-SHAPE Sweep the path.']);
+    answerWith({ 'GATE-AGREE': { fits: true, evidence: 'Earth up the potatoes' }, 'GATE-WHOLE': { fits: true, evidence: 'GATE-WHOLE Pick beans before choir.' }, 'GATE-NO': { fits: false, evidence: 'Thursday' }, 'GATE-ELSEWHERE': { fits: true, evidence: 'the allotment fence panels' }, 'GATE-BADJSON': 'Sure! It fits the allotment tag', 'GATE-NOWORDS': { fits: true, evidence: '' }, 'GATE-SHAPE': { fits: 'yes', evidence: 'Sweep the path' } });
     const r = await helperRun(root, { limit: 100 });
     expect(r).toMatchObject({ ok: true, looked: 7, offered: 2, failed: 0 });
     const items = JSON.parse(fs.readFileSync(path.join(root, 'helper-suggestions.json'), 'utf8')).items as Record<string, { tag: string; model: string; at: string; text: string; tags: string }>;
     expect(Object.keys(items).sort()).toEqual([n.keys[0], n.keys[1]].sort());
     for (const e of Object.values(items)) {
-      expect(e.tag, 'the guess, never the model\'s other tag').toBe(T.garden);
+      expect(e.tag, 'the sorter\'s own guess').toBe(T.garden);
       expect(e.model).toBe(MODEL);
       expect(e.at).toMatch(/^\d{4}-\d\d-\d\dT/);
       expect(e.text).toMatch(/^[0-9a-f]{32}$/);
@@ -312,7 +324,7 @@ describe('the agreement gate', () => {
   it('a model that fails or does not answer in time: no suggestion, and it stops asking after three in a row', async () => {
     setHelper(true, root);
     note(['SLOW-1 one.', 'SLOW-2 two.', 'SLOW-3 three.', 'SLOW-4 four.', 'SLOW-5 five.']);
-    fake.helperTags = () => ({ tags: [T.garden] });
+    fake.helperTags = (user) => ({ fits: true, evidence: (/TARGET sentence: (\S+)/.exec(user)?.[1] ?? '') });
     fake.delay.chat = 1500;
     const slow = await helperRun(root, { limit: 100, timeoutMs: 120 });
     expect(slow).toMatchObject({ ok: true, looked: 3, offered: 0, failed: 3 });
@@ -328,7 +340,7 @@ describe('the agreement gate', () => {
   it('a sentence the model did not agree on is not asked about again in the same process, and nothing about it is written', async () => {
     setHelper(true, root);
     note(['ASKED-1 Something vague.']);
-    answerWith({ 'ASKED-1': { tags: [T.choir] } });
+    answerWith({ 'ASKED-1': { fits: false, evidence: 'ASKED-1' } });
     const asked = new Set<string>();
     expect((await helperRun(root, { asked })).looked).toBe(1);
     expect((await helperRun(root, { asked })).looked).toBe(0);
@@ -342,7 +354,7 @@ describe('a stored agreement stops counting', () => {
   it('when the words change, when the person\'s tags change, or when the sorter\'s first guess changes', async () => {
     setHelper(true, root);
     const n = note(['VOID-1 Net the strawberries.']);
-    answerWith({ 'VOID-1': { tags: [T.garden] } });
+    answerWith({ 'VOID-1': YES });
     await helperRun(root);
     const sp = () => spanOf(n.fileId, 'VOID-1');
     expect(helperAgreement(root)(sp())?.tag).toBe(T.garden);
@@ -364,10 +376,10 @@ describe('a stored agreement stops counting', () => {
   it('an edited sentence is a new sentence: the note written again with other words has no suggestion', async () => {
     setHelper(true, root);
     const n = note(['EDIT-1 Feed the tomatoes.']);
-    answerWith({ 'EDIT-1': { tags: [T.garden] } });
+    answerWith({ 'EDIT-1': YES });
     await helperRun(root);
     expect((await itemOf(n.at(0)))!.suggest?.helper).toBe(true);
-    fake.helperTags = () => ({ tags: [] });
+    fake.helperTags = () => ({ fits: false, evidence: '' });
     const { trashItem } = await import('../src/context/vault.js');
     expect(trashItem(n.fileId, root)).toBe(true);
     const m = note(['EDIT-1 Feed the tomatoes twice a week.']);
@@ -382,7 +394,7 @@ describe('stricter only: a suggestion never delivers anything', () => {
   it('with an agreement stored, the app\'s reads still come back without the line; only the person\'s own answer releases it, and Undo takes it back', async () => {
     setHelper(true, root);
     const n = note(['STRICT-1 Thin the spinach bed on Sunday.']);
-    answerWith({ 'STRICT-1': { tags: [T.garden] } });
+    answerWith({ 'STRICT-1': YES });
     const gate = () => spanGate(loadGrants(root).find(g => g.id === app.id)!, analyzeVault(root).find(a => a.file.id === n.fileId)!.byKey.get(n.keys[0])!);
     expect(gate()).toBe('tag-unsure');
     expect((await helperRun(root)).offered).toBe(1);
@@ -411,7 +423,7 @@ describe('stricter only: a suggestion never delivers anything', () => {
   it('a stored agreement that was tampered with (another tag, a locked-area tag) offers nothing', async () => {
     setHelper(true, root);
     const n = note(['TAMPER-1 Pay back the seed money.', { text: 'TAMPER-2 What I owe the society.', top: [T.debts, T.garden] }]);
-    answerWith({ 'TAMPER-1': { tags: [T.garden] } });
+    answerWith({ 'TAMPER-1': YES });
     await helperRun(root);
     const f = path.join(root, 'helper-suggestions.json');
     const s = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -432,7 +444,7 @@ describe('where the model runs', () => {
   it('a model server on another machine is sent nothing unless the existing rule allows it', async () => {
     setHelper(true, root);
     note(['REMOTE-1 Dig over bed four.']);
-    answerWith({ 'REMOTE-1': { tags: [T.garden] } });
+    answerWith({ 'REMOTE-1': YES });
     const away = { url: fake.url, local: false, remoteAllowed: false };
     const r = await helperRun(root, { ep: away });
     expect(r.ok).toBe(false);
@@ -480,7 +492,7 @@ describe('the Review page', () => {
     setHelper(true, root);
     const n = note(['PAGE-1 Plant out the squash.']);
     const m = note(['PAGE-2 Something or other on Thursday.'], { title: 'Other list' });
-    answerWith({ 'PAGE-1': { tags: [T.garden] } });
+    answerWith({ 'PAGE-1': YES });
     const before = (await itemOf(n.at(0)))!;
     expect(before.suggest, 'the sorter alone is not clear enough').toBeUndefined();
     await helperRun(root);
@@ -503,7 +515,7 @@ describe('the Review page', () => {
     const sp = spanOf(n.id, 'CLEAR-1');
     recordModel(root, n.id, [{ key: sp.key, silo: 'interests' as never, sub: 'hobbies', flag: 'ok', margin: 0.5, alts: ['interests/hobbies'] }], { model: 'embed:test', prompt: 'embed-v1' });
     recordTags(root, n.id, [{ key: sp.key, tag: null, top: [T.garden, T.choir], margin: 0.2, second: 0.25 }], 'sig-clear');
-    answerWith({ 'CLEAR-1': { tags: [T.garden] } });
+    answerWith({ 'CLEAR-1': YES });
     await helperRun(root);
     const it = (await itemOf({ key: sp.key }))!;
     expect(it.suggest?.reason).toMatch(/^Best match among your tags: Allotment/);
@@ -517,7 +529,7 @@ describe('the Review page', () => {
     const many = note(Array.from({ length: 10 }, (_, i) => `BATCH-M${i} Sow row ${i}.`), { title: 'Ten lines' });
     // A note whose other line a rule locks (a medicine): its waiting line is asked about by the helper, and still gets no suggestion.
     const near = note([{ text: 'Taking metformin 500mg twice a day.', area: ['health', 'medication'], top: null }, 'BATCH-NEAR Water the tomatoes after breakfast.'], { title: 'Morning' });
-    answerWith({ 'BATCH-A1': { tags: [T.garden] }, 'BATCH-A2': { tags: [T.garden] }, 'BATCH-B1': { tags: [T.garden] }, 'BATCH-M': { tags: [T.garden] }, 'BATCH-NEAR': { tags: [T.garden] } });
+    answerWith({ 'BATCH-A1': YES, 'BATCH-A2': YES, 'BATCH-B1': YES, 'BATCH-M': YES, 'BATCH-NEAR': YES });
     await helperRun(root, { limit: 100 });
     const a = (await itemOf(both.at(0)))!;
     expect(a.lines).toHaveLength(2);
@@ -585,7 +597,7 @@ describe('the record, forgetting, restore and the command', () => {
   it('the Ledger page says how many sentences the helper looked at and offered, and never a word of them', async () => {
     setHelper(true, root);
     note(['LEDGER-1 Hoe between the rows.', 'LEDGER-2 Not sure about this one.']);
-    answerWith({ 'LEDGER-1': { tags: [T.garden] } });
+    answerWith({ 'LEDGER-1': YES });
     await helperRun(root);
     const page = await (await fetch(`${origin}/ledger`)).text();
     expect(page).toContain('The helper looked at 2 sentences and offered 1, in 1 run.');
@@ -599,7 +611,7 @@ describe('the record, forgetting, restore and the command', () => {
   it('forgetting deletes every stored agreement and logs only the count', async () => {
     setHelper(true, root);
     const n = note(['FORGET-1 Clear the bindweed.']);
-    answerWith({ 'FORGET-1': { tags: [T.garden] } });
+    answerWith({ 'FORGET-1': YES });
     await helperRun(root);
     expect(helperStored(root)).toBe(1);
     expect((await post('/api/helper/forget', {})).json).toMatchObject({ forgotten: 1, helper: { stored: 0, on: true } });

@@ -17,12 +17,14 @@
 
 **Fewer wrong guesses.** The gate holds because the sorter is cautious, so some sentences wait for your yes. An experimental helper, on by default only when qwen3:14b or qwen3:8b is already installed on this computer, suggests tags only when a model on your Mac agrees with the sorter: on a fresh blind set with a 14B model it was right on 55 of 56 offered, against 83 of 124 for the sorter alone ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
 
-**To try the helper.** Install [Ollama](https://ollama.com), then download an open-weights model yourself (the larger one was the more accurate, and needs much more memory), name it and switch the helper on:
+**To try the helper.** Install [Ollama](https://ollama.com) yourself; Shrugbit does not install it. Then let Shrugbit show what it uses and download only what you say yes to, or do it by hand. With qwen3:14b or qwen3:8b already installed and no choice of yours saved, the helper is on; `shrugbit helper off` keeps it off.
 
 ```bash
-ollama pull qwen3:14b      # or qwen3:8b
-shrugbit helper model qwen3:14b
-shrugbit helper on
+shrugbit models status            # Ollama found or not; each model with its size, licence and whether it is here
+shrugbit models install qwen3:14b # shows size and licence, downloads through Ollama only after you type yes
+# by hand instead:
+ollama pull qwen3:14b             # or qwen3:8b (both Apache License 2.0; models status shows the sizes)
+shrugbit helper status
 ```
 
 **Locked areas, if you choose.** A second switch, `shrugbit helper locked on` (off by default, for a model on your own computer), lets the helper suggest your own tags in the locked areas too: health, money, identity and beliefs. You still approve each one. On the blind set with every tag counted, the 14B helper was right on 115 of 116; the switch itself has tests but no benchmark run of its own yet. ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
@@ -184,6 +186,8 @@ Shrugbit needs Node.js 20.19 or newer. Install [Ollama](https://ollama.com) and 
 ollama pull embeddinggemma:300m-qat-q8_0
 ollama pull mxbai-embed-large
 ```
+
+Or `shrugbit models install`, once Shrugbit is installed: it lists each model with its size and licence (embeddinggemma: Gemma Terms of Use; mxbai-embed-large: Apache License 2.0) and downloads through Ollama only after you type yes.
 
 The second model is optional but recommended; [what it changes](#install-and-server-details).
 

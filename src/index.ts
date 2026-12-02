@@ -523,6 +523,24 @@ async function main() {
       if (sub === 'changes') { console.log(ct.caretakerChangesText()); break; }
       throw new Error('usage: shrugbit caretaker on|off|add|preferences|changes|undo|keep|accept|dismiss');
     }
+    case 'models': {
+      // Which models Shrugbit uses and which are here (understand/models.ts). install downloads through Ollama on this computer only
+      // after the person types yes at a terminal; it never installs Ollama.
+      const md = await import('./understand/models.js');
+      if (args[1] === 'install') {
+        const ask = async (q: string) => {
+          const { createInterface } = await import('node:readline/promises');
+          const rl = createInterface({ input: process.stdin, output: process.stdout });
+          try { return await rl.question(q); } finally { rl.close(); }
+        };
+        const r = await md.modelsInstall(args.slice(2).map(String), { tty: !!process.stdin.isTTY && !!process.stdout.isTTY, ask, say: l => console.log(l) });
+        (r.ok ? console.log : console.error)(r.message);
+        process.exit(r.ok ? 0 : 1);
+      }
+      if (args[1] !== undefined && args[1] !== 'status') { console.error('Usage: shrugbit models status | install [NAME...]'); process.exit(2); }
+      console.log(md.modelsStatusText(await md.modelsState()));
+      break;
+    }
     case 'helper': {
       // Helper (experimental, connect/helper.ts): a model on this computer suggests one of your own tags for a waiting sentence, offered
       // only when the sorter's first guess is the same tag. Nothing reaches an app without your own answer on the Review page.
@@ -1020,7 +1038,7 @@ async function main() {
       console.log();
       console.log('To check this computer (Node.js, the local AI, ports, disk): shrugbit doctor');
       console.log('To check Shrugbit itself (nothing leaves, files encrypted, history intact, Iron Chest, Guard): shrugbit selftest');
-      console.log('Commands: demo | panic | resume | caretaker on|off|add|changes | helper on|off|status|model|run|forget | doctor | selftest [--copy] [--json] | workspace list|create|forget | serve [port] [--workspace name] | phone start|allow|status|stop | open [--workspace name] [--print] | vault-init | backup [--out f] [--out-dir d --keep n] | backup verify <f> | backup-server connect|push|list|restore|forget | standby on|add|list|remove|push|pull-log|reset-log|off|destroy | standby-serve | restore <f> --to <folder> | mcp [--http] | guard --name <name> [--allow-areas health,money] [--allow-media] [--trust-destinations] [--allow-secrets-out] -- <server command> | guard allow --name <name> <address> [--domain] | guard holds | connect "Claude Desktop"|Cursor [--undo] | guard wrap --app "Claude Desktop"|Cursor [--yes] | guard unwrap --app <app> | export [--preset shareable] [--budget 4000] [--out file] | grant add|list|revoke | rewards verify <f> | status');
+      console.log('Commands: demo | panic | resume | caretaker on|off|add|changes | models status|install | helper on|off|status|model|run|forget | doctor | selftest [--copy] [--json] | workspace list|create|forget | serve [port] [--workspace name] | phone start|allow|status|stop | open [--workspace name] [--print] | vault-init | backup [--out f] [--out-dir d --keep n] | backup verify <f> | backup-server connect|push|list|restore|forget | standby on|add|list|remove|push|pull-log|reset-log|off|destroy | standby-serve | restore <f> --to <folder> | mcp [--http] | guard --name <name> [--allow-areas health,money] [--allow-media] [--trust-destinations] [--allow-secrets-out] -- <server command> | guard allow --name <name> <address> [--domain] | guard holds | connect "Claude Desktop"|Cursor [--undo] | guard wrap --app "Claude Desktop"|Cursor [--yes] | guard unwrap --app <app> | export [--preset shareable] [--budget 4000] [--out file] | grant add|list|revoke | rewards verify <f> | status');
       break;
     }
   }

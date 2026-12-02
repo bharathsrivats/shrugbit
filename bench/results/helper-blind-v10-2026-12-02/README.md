@@ -23,3 +23,7 @@ The result of record for the helper. The plan, the set's fingerprint and what is
 ## Reading it plainly
 
 With a 14B model the helper's suggestions were right far more often than the sorter's first guess alone, and wrong once. It also offers fewer: the other waiting sentences get no suggestion, wait quietly and reach no app. Fewer taps come partly from offering less, so compare right and wrong, not taps alone. The 8B model is faster and less accurate. One made-up person, mostly English, one run: your notes may differ. Nothing is delivered to an app without the person's own tap.
+
+## Coverage, counted after the run (from the stored answers; not part of the plan)
+
+Of the 297 waiting sentences, 80 carry no tag and should get no suggestion. 217 carry a tag; 109 carry at least one tag filed in an everyday area, the only kind the product offers. As the product behaves, the 14B helper settled 55 of those 109, the 8B 55, and both models agreeing 42. With every tag counted, the 14B helper settled 115 of 217.

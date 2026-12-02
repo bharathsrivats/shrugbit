@@ -15,7 +15,9 @@
 
 **One number.** On the first run of an attack set written without sight of the code, twin vaults that differ only in what the app may not see gave the same answer to 242 of 243 app-side attacks and ordinary requests; the one difference was fixed (control 177). The set and its record are kept outside this repository ([the proof table](#proof)).
 
-**The honest limit.** The gate holds because the sorter is cautious, and caution costs taps: on one sample set, 69.3% of sentences waited for your yes before any app could read them. A short number such as a PIN, sent through a tool, can still be told right from wrong. Alpha, Mac only, tested by the project on sample people, no outside audit. [All limits](#limits-stated-plainly).
+**Fewer wrong guesses.** The gate holds because the sorter is cautious, so some sentences wait for your yes. An experimental helper, off by default, suggests tags only when a model on your Mac agrees with the sorter: on a fresh blind set with a 14B model it was right on 55 of 56 offered, against 83 of 124 for the sorter alone ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
+
+**The honest limit.** The helper covers only part of what waits: about half of the waiting sentences that carry an everyday tag got a suggestion; the rest wait and reach no app. A short number such as a PIN, sent through a tool, can still be told right from wrong. Alpha, Mac only, tested by the project on sample people, no outside audit. [All limits](#limits-stated-plainly).
 
 Tell Shrugbit about yourself once, in your own words. The AI you already use still writes the answers, from only the slice you allowed. Finding the right notes, on an earlier build (English, sample people, one Mac, the build of 26 November 2026, not measured again on the release build): one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes came back.
 

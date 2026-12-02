@@ -228,15 +228,15 @@ When an app connected through phone access asks to see more, it can be handed a 
 
 ## 14. Experimental: the helper
 
-Off by default, and off whenever its setting cannot be read. With it on, an implementation MAY ask a language model on the person's own computer which of the person's own everyday tags apply to a sentence that waits for the person, and MAY keep the answer as a suggestion only when it includes the tag sorter's own first guess (the agreement gate); the suggestion kept is that first guess. Requirements:
+Off by default, and off whenever its setting cannot be read. This section describes what the build does; it adds no requirement to the numbered rules above. With the helper on, Shrugbit asks a language model on the person's own computer which of the person's own everyday tags apply to a sentence that waits for the person, and keeps the answer as a suggestion only when it includes the tag sorter's own first guess (the agreement gate); the suggestion kept is that first guess.
 
-- A sentence that holds an Iron Chest value or a secret, a private note, a sentence read as an instruction to an AI, a sentence in a locked or closed area, and a sentence the person already decided MUST NOT be sent to the model, as the sentence asked about or as context.
-- The model is given the person's own everyday tags, the note's title and the neighbouring sentences of the same note, and nothing else. A model that runs elsewhere is used only under the rule for remote models (section 12a), and never one that forwards to a cloud service.
-- A stored suggestion MUST NOT change what any connection receives. It only chooses which answer the review page offers first; the sentence waits until the person answers, and every rule of the review page is applied after it and can only remove it.
+- A sentence that holds an Iron Chest value or a secret, a private note, a sentence read as an instruction to an AI, a sentence in a locked or closed area, and a sentence the person already decided are not sent to the model, as the sentence asked about or as context.
+- The model is given the person's own everyday tags, the note's title and the neighbouring sentences of the same note, and nothing else. A model that runs elsewhere is used only under the rule for remote models (section 12a), and one that forwards to a cloud service is not used.
+- A stored suggestion changes nothing that any connection receives. It only chooses which answer the review page offers first; the sentence waits until the person answers, and every rule of the review page is applied after it and can only remove it.
 - A stored suggestion is void when the sentence's words, the person's tags or the sorter's first guess change. An answer that does not pass the gate, cannot be read or does not arrive in time stores nothing.
-- Each run is logged as counts, never as words.
+- Each run is logged as counts, not as words.
 
-Control HELP-1 in `docs/SECURITY.md`; decision D-HELPER-OFFERS in `docs/DECISIONS.md`; measurement (development data) in `docs/STEWARD.md`.
+Control HELP-1 in `docs/SECURITY.md`; decision D-HELPER-OFFERS in `docs/DECISIONS.md`; measurement in `docs/STEWARD.md`.
 
 ## Appendix: evidence behind this specification
 

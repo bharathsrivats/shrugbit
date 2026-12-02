@@ -4,6 +4,7 @@ What changed for a person using Shrugbit, newest first. Every line points at the
 
 ## Unreleased
 
+- The experimental helper (off by default): Measured once on a fresh blind set (2 December 2026, one made-up person), the helper with a 14B model was right on 55 of 56 suggestions it offered, against 83 of 124 for the sorter's own first guess alone; with an 8B model, 55 of 62. It offers fewer suggestions, and the rest keep waiting and reach no app. Record: `bench/results/helper-blind-v10-2026-12-02/README.md`.
 - Helper (experimental, off by default): a language model on your computer suggests one of your own tags for a sentence that waits, and the suggestion is shown only when the sorter's own first guess is the same tag. It only suggests: nothing reaches an app until you approve the card. `shrugbit helper on|off|status|model|run|forget`, and a switch on the Review page with **Turn off and forget helper suggestions**. Measured as development data: with a 14B model, taps on one test set fell from 168 to 52, with 17 of 252 suggestions wrong (control HELP-1, decision D-HELPER-OFFERS, `docs/STEWARD.md`).
 - The crash test's check of itself no longer depends on how fast the machine is: the worker stops by itself once it has reported two app notes on standing connections, and waits to be stopped (`scripts/crash-test.ts`, `scripts/crash-worker.ts`).
 

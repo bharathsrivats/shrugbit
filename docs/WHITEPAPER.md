@@ -77,6 +77,8 @@ Today, advertisers pay platforms to learn what you want. Shrugbit reverses the d
 These features are **experimental and simulated today, and no money is paid**: the market runs on a simulated board and simulated sellers and sends nothing until you switch a wish on, rewards are a working proof of concept, and priced questions are counted in simulated credits and are off until you turn them on. Separately, an asker can offer its own discount code with a proof question, with nothing to switch on; the asker honours it. Shrugbit moves information, never money: it holds no balance, takes no cut and sees no payment. The board sees your network address, so the anonymity is not yet one to rely on.
 
 
+**Fewer, better questions (experimental, off by default).** A model on your computer may suggest a tag only when it agrees with Shrugbit's own sorter, and you approve each card. Measured once on a fresh blind set (2 December 2026, one made-up person), the helper with a 14B model was right on 55 of 56 suggestions it offered, against 83 of 124 for the sorter's own first guess alone; with an 8B model, 55 of 62. It offers fewer suggestions, and the rest keep waiting and reach no app. [The record](../bench/results/helper-blind-v10-2026-12-02/README.md).
+
 ## Live, experimental and not built
 
 | Live today (alpha) | Experimental (working, clearly labelled) | Not built (ideas, no schedule) |

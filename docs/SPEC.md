@@ -238,6 +238,8 @@ Off by default, and off whenever its setting cannot be read. This section descri
 
 Control HELP-1 in `docs/SECURITY.md`; decision D-HELPER-OFFERS in `docs/DECISIONS.md`; measurement in `docs/STEWARD.md`.
 
+**Result of record.** Measured once on a fresh blind set (2 December 2026, one made-up person), the helper with a 14B model was right on 55 of 56 suggestions it offered, against 83 of 124 for the sorter's own first guess alone; with an 8B model, 55 of 62. It offers fewer suggestions, and the rest keep waiting and reach no app. Record: [`bench/results/helper-blind-v10-2026-12-02/README.md`](../bench/results/helper-blind-v10-2026-12-02/README.md).
+
 ## Appendix: evidence behind this specification
 
 Most parts of this specification are backed by the numbered controls in `docs/SECURITY.md` and tests in `tests/`; the table below lists those that also have measured runs, in `docs/BENCHMARKS-2026-09-28.md` and `bench/results/`. Release gates and their current status are in `docs/RELEASE-GATES.md`. Only first runs on sets written without sight of the code are quoted as results; a set used for tuning is a development set.

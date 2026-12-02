@@ -718,6 +718,18 @@
   ],
   "entries": [
 {
+ "id": "helper-only-offers",
+ "kind": "behaviour",
+ "match": "It never delivers anything",
+ "claim": "the helper only suggests: a stored suggestion changes nothing an app receives, and only the person's own answer releases the sentence",
+ "tests": [
+  {
+   "file": "tests/helper.test.ts",
+   "has": "stricter only: a suggestion never delivers anything"
+  }
+ ]
+},
+{
  "id": "chest-typed-word",
  "kind": "behaviour",
  "match": "from the Chest into|a guessed number your notes never say|that your notes never say is still refused",

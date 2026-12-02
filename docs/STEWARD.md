@@ -117,6 +117,42 @@ shrugbit caretaker off              turn the whole feature off
 - Write no secret into your preferences: they go to the agent as written. Typed as a command, they also stay in your Terminal history.
 - Every call is a line in the access log, under the same hourly limit as other apps. **Pause all apps and lock**, `shrugbit panic`, **Revoke** and `shrugbit caretaker off` each stop it.
 
+## Experimental: the helper
+
+Status: **experimental, off by default.** It is in this build: the `helper` command, the switch on the Review page (with Advanced features on) and the code in `src/connect/helper.ts`, with row HELP-1 in [`SECURITY.md`](SECURITY.md). It is a different thing from the caretaker connection above: no agent connects to anything. Shrugbit itself asks a language model on your computer one narrow question about a sentence that waits, and uses the answer only as a suggestion.
+
+What it does:
+
+1. It looks only at sentences a caretaker could sort: never an Iron Chest value or a secret, never a private note, never a line the filters read as an instruction to an AI, never a locked area or one you closed, never a line you already decided. Of those, only a sentence the tag sorter is unsure of and whose first guess is one of the tags you made yourself in an everyday area.
+2. It gives the model your own everyday tags (each tag's name, description and up to four of the examples you wrote), the note's title, and the sentence before and after in the same note, each only if it passes the same checks. Nothing else. The model answers with at most two of those tags, or none.
+3. **The agreement gate.** The answer is kept only when the model's tags include the sorter's own first guess, and what is kept is that guess. An answer that names another tag, no tag, more than two, or that cannot be read, and a call that fails or runs out of time, keep nothing.
+4. On the Review page the sentence then shows that tag pre-selected, marked **Helper**, with the reason "Your helper model and the sorter agree". Approving it is your own tap, the same as tapping the tag. Until then the sentence waits and no app reads it. The page's other rules are checked after and can only take the suggestion away: nothing is suggested for a locked or sensitive area, for a note that touches one, or for a close call.
+
+What is stored for a kept answer: the tag, the model's name, the time and a keyed code of the sentence's words, not the words. It stops counting when the words, your tags or the sorter's first guess change. Every run is written to the decisions log as counts ("the helper looked at N sentences and offered M"), shown on the Ledger page, never the words.
+
+Where the model runs: through the model server on this computer. A model that forwards to a cloud service is refused. A model server on another machine is used only under the existing rule (`SHRUGBIT_REMOTE_MODEL_OK=1`, never for a private note; [`NETWORK.md`](NETWORK.md)). Shrugbit downloads no model: you name one you have already installed. Choosing a larger model, and keeping it private and under your control, is yours to see to.
+
+```
+shrugbit helper on                  turn it on (off by default; a damaged switch is off)
+shrugbit helper model qwen3:14b     name a model already on this computer
+shrugbit helper run [--limit 25]    one pass over the sentences that wait
+shrugbit helper status              the switch, the model, what is stored, the counts so far
+shrugbit helper forget              delete every stored suggestion
+shrugbit helper off                 turn it off: no model is called and stored suggestions are not shown
+```
+
+With the switch on, one pass of at most 25 sentences also runs after each sort. On the Review page, **Turn off and forget helper suggestions** does both at once.
+
+**Measured, as development data.** On the 437 sentences of test set v9a that waited (a made-up person with ten tags; the set had been used before, so this is not a blind result; one run per model):
+
+| Suggestion | Offered | Right | Wrong | Taps | Still waiting |
+|---|---|---|---|---|---|
+| Today: the sorter's first guess alone | 365 | 247 | 118 | 168 | 72 |
+| qwen3:8b, checked against the sorter | 291 | 238 | 53 | 94 | 146 |
+| qwen3:14b, checked against the sorter | 252 | 235 | 17 | 52 | 185 |
+
+A tap is one approval of a card of up to eight sentences with the same tag, plus one for each wrong sentence taken out. The record, the prompt and the scripts are in [`bench/results/caretaker-proxy-2026-12-01/`](../bench/results/caretaker-proxy-2026-12-01/README.md); `tests/helper-replay.test.ts` derives these counts again from the stored model outputs with the product's own gate. Limits: one made-up person, mostly English, one run each; the 14B model needs about 10 GB of memory. A person who approves every card without reading still files the wrong ones (17 here). The product sends a neighbouring sentence only when it passes the helper's own checks, which the measurement did not need to do, so results on your notes can differ.
+
 ## Not built yet, in short
 
 - For the caretaker connection: a page for the owner's side (today only the terminal), a "mark secret" change, and a view of its changes in the browser.

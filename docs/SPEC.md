@@ -226,6 +226,18 @@ For a sentence the tag layer is unsure of, a local language model is asked which
 
 When an app connected through phone access asks to see more, it can be handed a single-use link. The link opens a Shrugbit page on the person's phone, where an enrolled Face ID passkey approves that one ask; locked areas and secrets cannot be granted this way, the grant is never longer than a Yes on the Mac would give, and the Iron Chest is never reachable through an ask. This is experimental and off by default: it is turned on only by the person at the Mac, with the proof that adding Face ID takes, and while it is off its three addresses answer 404 and the app's reply is unchanged. It has been tested with passkeys in software and has not been tried on a real phone. Control 267 in `docs/SECURITY.md` lists what each check is tested by and what is not covered.
 
+## 14. Experimental: the helper
+
+Off by default, and off whenever its setting cannot be read. With it on, an implementation MAY ask a language model on the person's own computer which of the person's own everyday tags apply to a sentence that waits for the person, and MAY keep the answer as a suggestion only when it includes the tag sorter's own first guess (the agreement gate); the suggestion kept is that first guess. Requirements:
+
+- A sentence that holds an Iron Chest value or a secret, a private note, a sentence read as an instruction to an AI, a sentence in a locked or closed area, and a sentence the person already decided MUST NOT be sent to the model, as the sentence asked about or as context.
+- The model is given the person's own everyday tags, the note's title and the neighbouring sentences of the same note, and nothing else. A model that runs elsewhere is used only under the rule for remote models (section 12a), and never one that forwards to a cloud service.
+- A stored suggestion MUST NOT change what any connection receives. It only chooses which answer the review page offers first; the sentence waits until the person answers, and every rule of the review page is applied after it and can only remove it.
+- A stored suggestion is void when the sentence's words, the person's tags or the sorter's first guess change. An answer that does not pass the gate, cannot be read or does not arrive in time stores nothing.
+- Each run is logged as counts, never as words.
+
+Control HELP-1 in `docs/SECURITY.md`; decision D-HELPER-OFFERS in `docs/DECISIONS.md`; measurement (development data) in `docs/STEWARD.md`.
+
 ## Appendix: evidence behind this specification
 
 Most parts of this specification are backed by the numbered controls in `docs/SECURITY.md` and tests in `tests/`; the table below lists those that also have measured runs, in `docs/BENCHMARKS-2026-09-28.md` and `bench/results/`. Release gates and their current status are in `docs/RELEASE-GATES.md`. Only first runs on sets written without sight of the code are quoted as results; a set used for tuning is a development set.

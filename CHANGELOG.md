@@ -2,6 +2,11 @@
 
 What changed for a person using Shrugbit, newest first. Every line points at the control in `docs/SECURITY.md` or the decision in `docs/DECISIONS.md` that holds its details and tests. Version numbers follow one rule: a release that changes the vault's files so that an older Shrugbit can no longer open them raises the middle number and says so in a line marked **Vault format** here. Version 0.1.0 is the first public release and the only number so far.
 
+## Unreleased
+
+- Helper (experimental, off by default): a language model on your computer suggests one of your own tags for a sentence that waits, and the suggestion is shown only when the sorter's own first guess is the same tag. It only suggests: nothing reaches an app until you approve the card. `shrugbit helper on|off|status|model|run|forget`, and a switch on the Review page with **Turn off and forget helper suggestions**. Measured as development data: with a 14B model, taps on one test set fell from 168 to 52, with 17 of 252 suggestions wrong (control HELP-1, decision D-HELPER-OFFERS, `docs/STEWARD.md`).
+- The crash test's check of itself no longer depends on how fast the machine is: the worker stops by itself once it has reported two app notes on standing connections, and waits to be stopped (`scripts/crash-test.ts`, `scripts/crash-worker.ts`).
+
 ## 0.1.0, first public alpha (changes since 2026-11-05)
 
 ### Reading, phone and server

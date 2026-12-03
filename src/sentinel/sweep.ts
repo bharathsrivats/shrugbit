@@ -30,6 +30,7 @@ import { loadGrants } from '../connect/grants.js';
 import { TAGGER_VERSION, TAG_THRESHOLDS, Tagger, fitRidge, tagPrefix, type TagThresholds, type TrainExample } from './tagger.js';
 import { secondEmbedder, sureTagOf, type PairRecord } from './pair.js';
 import { createHash } from 'node:crypto';
+import { pointsBack } from './follow-on.js';
 import { ensureHome } from '../home.js';
 import { onLock } from '../secure/vault-fs.js';
 
@@ -384,6 +385,18 @@ async function embedStage(root: string | undefined, ep: Endpoint, model: string,
     if (!group.length) { done += slice.length; opts.onProgress?.({ done, total: queue.length }); continue; }
     report.batches++;
     try { vs = await embed(model, group.map(g => modelText(g.a, g.s)), ep, opts.run); } catch { report.failed += group.length; continue; }
+    // Control 292b: a sentence that leans on the one before is also read with the sentences before it, on this computer only. A locked
+    // area found that way is stored beside the sentence's own filing and only ever adds (analyze.ts contextLocks): it changes no area,
+    // margin or flag of the reading without context.
+    const ctx = ep.local ? group.map(g => neighbourText(g.a, g.s)) : group.map(() => null);
+    const asked = withoutChest(ctx.flatMap((t, k) => (t ? [{ k, t }] : [])), x => x.t, 'sort', root);
+    const lock = new Map<number, string>();
+    if (asked.length) {
+      try {
+        const cv = await embed(model, asked.map(x => x.t), ep, opts.run);
+        asked.forEach((x, j) => { const b = sorter.classify(cv[j]).bucket; if (SILO_INFO[b.split('/')[0] as Silo]?.posture === 'locked') lock.set(x.k, b); });
+      } catch { /* the reading without context stands */ }
+    }
     const byFile = new Map<string, ModelItem[]>();
     group.forEach((g, k) => {
       const v = sorter.classify(vs[k]);
@@ -392,7 +405,7 @@ async function embedStage(root: string | undefined, ep: Endpoint, model: string,
       // A heading or a fragment of a few words gives the vote too little to judge ("## Notes" was quarantined);
       // the fixed rules still check them.
       const votable = g.s.unit !== 'heading' && (g.s.text.match(/[\p{L}\p{N}]+/gu) ?? []).length >= 4;
-      byFile.get(g.f.id)!.push({ key: g.s.key, silo, sub, flag: v.injection && votable && !isChatTranscript(g.f) ? 'injection' : 'ok', margin: Math.round(v.margin * 10_000) / 10_000, alts: v.alts });
+      byFile.get(g.f.id)!.push({ key: g.s.key, silo, sub, flag: v.injection && votable && !isChatTranscript(g.f) ? 'injection' : 'ok', margin: Math.round(v.margin * 10_000) / 10_000, alts: v.alts, ...(lock.has(k) ? { ctx: lock.get(k) } : {}) });
     });
     const r = recordModelMany(root, [...byFile].map(([fileId, items]) => ({ fileId, items })), { model: `embed:${model}`, prompt: EMBED_SORT_VERSION, replaceEmbed: opts.resortAll === true });
     report.sorted += [...byFile.values()].reduce((a, items) => a + items.length, 0);
@@ -401,6 +414,31 @@ async function embedStage(root: string | undefined, ep: Endpoint, model: string,
     done += slice.length;
     opts.onProgress?.({ done, total: queue.length });
   }
+}
+
+/** For the benchmark's before-and-after runs only: nothing in the product turns the reading with context off. */
+export const CONTEXT_READING = { on: true };
+
+/**
+ * The text a model reads for a sentence with a word that points back (follow-on.ts pointsBack), with at most the two pieces before it
+ * in its paragraph, marked; null when no word of it points back or it has no such piece. Never across a note, a heading, a code block, a rule or a blank
+ * line, and it stops at a piece the person kept private, a secret, a suspected instruction or a line left out as noise: nothing past it
+ * is read. The title and headings are the ones a model may see (modelPiece). Only ever sent to a model on this computer.
+ */
+export function neighbourText(a: FileAnalysis, s: SpanView): string | null {
+  if (!CONTEXT_READING.on || (s.unit !== 'sentence' && s.unit !== 'item') || s.user?.hold || s.secret || a.file.share === 'private' || !pointsBack(s.text)) return null;
+  const i = a.spans.indexOf(s);
+  const prev: string[] = [];
+  for (let j = i - 1; j >= 0 && prev.length < 2; j--) {
+    const x = a.spans[j];
+    if (x.unit !== 'sentence' && x.unit !== 'item' && x.unit !== 'row') break;
+    if (/\n[^\S\n]*\n/.test(a.file.body.slice(x.end, a.spans[j + 1].start))) break;
+    if (x.user?.hold || x.secret || x.state === 'secret' || x.state === 'quarantined' || x.state === 'dropped' || x.injection || x.junk) break;
+    prev.unshift(x.text);
+  }
+  if (!prev.length) return null;
+  const p = modelPiece(a, s);
+  return contextText(p.title, p.path, `Before: ${prev.join(' ')}\nSentence: ${p.text}`);
 }
 
 /** Below this margin, a sentence the embedding sorter filed as ordinary goes to the language model for review. */
@@ -583,6 +621,16 @@ export async function tagStage(root: string | undefined, ep: Endpoint, model: st
     let vs2: Float32Array[] | null = null;
     if (second && tagger2) { try { vs2 = await embedTagged(second, ep, texts, opts.run); } catch { vs2 = null; } }
     const failed = !!second && !vs2;
+    // A sentence that leans on the one before is read once more together with the sentences before it; the best guesses of that reading
+    // are stored for the helper's question only (state.ts ctxTop). The verdict, and so what reaches an app, comes from the sentence alone.
+    const ctxTop = new Map<number, string[]>();
+    const withCtx = withoutChest(group.flatMap((g, k) => { const t = neighbourText(g.a, g.s); return t ? [{ k, t }] : []; }), x => x.t, 'tags', root);
+    if (withCtx.length) {
+      try {
+        const cv = await embedTagged(model, ep, withCtx.map(x => x.t), opts.run);
+        withCtx.forEach((x, j) => ctxTop.set(x.k, tagger.verdict(tagger.scores(cv[j]), th).top.map(t => t.tag)));
+      } catch { /* the guesses of the sentence alone stand */ }
+    }
     group.forEach((g, k) => {
       const v = tagger.verdict(tagger.scores(vs[k]), th);
       let pair: PairRecord | undefined;
@@ -593,7 +641,7 @@ export async function tagStage(root: string | undefined, ep: Endpoint, model: st
       // `tag` is what both embedders agree on (or the first alone without a second); the delivery rule is applied again when read.
       const agreed = !second ? v.tag : pair && !('failed' in pair) && sureTagOf(pair, th) === v.tag ? v.tag : null;
       if (!byFile.has(g.f.id)) byFile.set(g.f.id, []);
-      byFile.get(g.f.id)!.push({ key: g.s.key, tag: agreed, top: v.top.map(t => t.tag), margin: v.margin, second: v.second, ...(pair ? { pair } : {}) });
+      byFile.get(g.f.id)!.push({ key: g.s.key, tag: agreed, top: v.top.map(t => t.tag), margin: v.margin, second: v.second, ...(pair ? { pair } : {}), ...(ctxTop.has(k) ? { ctxTop: ctxTop.get(k) } : {}) });
     });
     done += recordTagsMany(root, [...byFile].map(([fileId, items]) => ({ fileId, items })), failed ? `${sig}${PAIR_FAILED}` : sig);
     byFile.clear();

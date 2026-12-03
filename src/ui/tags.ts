@@ -440,7 +440,7 @@ document.getElementById('helper-rule').addEventListener('click', async (e) => {
   if (b.dataset.ruleTag) {
     const on = b.dataset.ruleOn === '1';
     // Turning it on is a loosening: the person reads what it does and says yes here, on this page.
-    if (on && !(typeof confirm === 'function' && confirm($('helper-rule-note').textContent + ' Turn it on for this tag?'))) return;
+    if (on && !(await askFirst($('helper-rule-note').textContent + ' Turn it on for this tag?', 'Turn it on'))) return;
     await api('/api/helper/rule', { tag: b.dataset.ruleTag, on });
     toast(on ? 'On for this tag. Each approval is listed here with Undo.' : 'Off for this tag. It waits for your own tap again.');
   } else if (b.dataset.ruleUndo) {

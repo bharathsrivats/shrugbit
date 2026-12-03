@@ -66,6 +66,11 @@ export interface SpanView extends Segment {
   /** The tag layer's best guesses in order, for the question "which is it?". */
   tagTop: string[];
   /**
+   * The tag layer's best guesses when this sentence, which leans on the one before, was read together with the sentences before it; null
+   * when it was not read that way. Read only by the helper to choose which tag to ask about (connect/helper.ts); never by a gate.
+   */
+  tagTopCtx: string[] | null;
+  /**
    * The tag layer's own stored evidence for tagTop[0] (how far it leads the runner-up, and the runner-up's score), or null when the
    * tag layer has none for this sentence (an answer of yours, an older record, no verdict). Read by the review page to decide whether
    * the first guess is clear enough to be offered as a suggestion; it never changes what reaches an app.
@@ -91,6 +96,14 @@ export interface SpanView extends Segment {
 
 /** What the analyzer needs to know about the tags. Absent for text analysed without a vault. */
 interface TagInfo { ids: Set<string>; byId: Map<string, Tag>; version: string; verdicts: Record<string, TagDecision>; thresholds: TagThresholds; /** The person's Second opinion setting, as the rule reads it (pair.ts). */ policy: PairPolicy }
+
+/** The guesses read with the sentences before (state.ts ctxTop), while the verdict they belong to is the current one and the person has not answered. */
+function ctxTopFor(key: string, user: UserDecision | null, info: TagInfo | undefined): string[] | null {
+  const v = info?.verdicts[key];
+  if (!info || !v?.ctxTop?.length || user?.tags?.length || user?.silo || v.sig === RESTORE_CAP_SIG) return null;
+  const top = v.ctxTop.filter(t => info.ids.has(t));
+  return top.length ? top : null;
+}
 
 function tagsFor(key: string, user: UserDecision | null, info: TagInfo | undefined): { tags: string[] | null; top: string[]; evidence?: { margin: number; second: number; pair?: PairRecord } } {
   if (!info) return { tags: null, top: [] };
@@ -465,7 +478,7 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
     if ((chestSpan[i].length || wholeNote) && overOnly(i) && verdict.why === secretWhy(CHEST_REASON)) verdict.why = OVER_WHY;
     // A heading whose own filing the person took back waits until they file it again, like a line whose tag was deleted (R5E-1).
     if (seg.unit === 'heading' && state.undone?.[key]?.includes(TAKEN_BACK) && !user?.silo && !user?.tags?.length && verdict.state === 'shareable') Object.assign(verdict, { state: 'pending', why: 'you took back where you filed this heading; it waits until you file it again' });
-    return { ...seg, key, detections: mine, injection: flags[i].injection, junk: flags[i].junk, hidden: flags[i].hidden, model, user, tags, tagTop: top, tagEvidence: evidence ?? null, ...verdict };
+    return { ...seg, key, detections: mine, injection: flags[i].injection, junk: flags[i].junk, hidden: flags[i].hidden, model, user, tags, tagTop: top, tagTopCtx: ctxTopFor(key, user, tagInfo), tagEvidence: evidence ?? null, ...verdict };
   });
   const byState = Object.fromEntries(['shareable', 'pending', 'quarantined', 'dropped', 'secret'].map(s => [s, 0])) as Record<SpanState, number>;
   const bySilo: Partial<Record<Silo, number>> = {};
@@ -477,7 +490,9 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
   }
   // Control 292: a sentence that leans on the one before ("It was a bad result.") takes its locked areas, or waits while it waits.
   // Before the headings, so a heading counts what its lines took. Recount by state and area after.
-  if (leanOnBefore(f, spans)) {
+  // Control 292b first, so a sentence that leans on this one takes the area found with context too.
+  const ctxChanged = contextLocks(spans);
+  if (leanOnBefore(f, spans) || ctxChanged) {
     for (const k of SPAN_STATES) byState[k] = 0;
     for (const k of Object.keys(bySilo) as Silo[]) delete bySilo[k];
     for (const s of spans) {
@@ -510,6 +525,33 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
 }
 
 const ALL_BUCKETS = SILOS.flatMap(x => SUBS[x].map(b => `${x}/${b}`));
+
+/**
+ * Control 292b (2026-12-03), stricter only. The sorter also read a sentence that leans on the one before together with the sentences
+ * before it, and found a locked area (state.ts `ctx`). That area is needed as well as the sentence's own areas: it never replaces one,
+ * never makes a waiting sentence shareable, and a sentence that waited only because the sorter was unsure now waits for every app.
+ * The person's own filing of the sentence (an area or tags) decides, as everywhere. Returns whether anything changed.
+ */
+function contextLocks(spans: SpanView[]): boolean {
+  let changed = false;
+  for (const s of spans) {
+    const found = s.model?.ctx;
+    if (!found?.length || !LEANS.has(s.unit) || s.user?.silo || s.user?.tags?.length || s.state === 'secret') continue;
+    const add = found.filter(b => SILO_INFO[b.split('/')[0] as Silo]?.posture === 'locked' && !s.silos.includes(b.split('/')[0] as Silo));
+    if (!add.length) continue;
+    changed = true;
+    const addSilos = [...new Set(add.map(b => b.split('/')[0] as Silo))];
+    const silos = [...s.silos, ...addSilos];
+    const upd: Partial<SpanView> = { silos, buckets: [...s.buckets, ...add.filter(b => !s.buckets.includes(b))], byModelOnly: true, areaConfirmed: false, areaUnsure: false };
+    if (SILO_INFO[s.silo].posture !== 'locked') {
+      const [top, sub] = add[0].split('/') as [Silo, string];
+      Object.assign(upd, { silo: top, sub, bucket: `${top}/${sub}`, source: 'the sentences before it' });
+    }
+    if (s.state === 'shareable') upd.why = `in ${silos.join(' and ')} because, read with the sentences before it, it is about ${addSilos.join(' and ')} (${s.why})`;
+    Object.assign(s, upd);
+  }
+  return changed;
+}
 
 /** Pieces that can lean on one another: prose sentences and list items. Headings are already read with every sentence under them. */
 const LEANS: ReadonlySet<Segment['unit']> = new Set(['sentence', 'item']);

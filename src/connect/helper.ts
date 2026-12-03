@@ -295,18 +295,21 @@ export function helperCandidates(root?: string, wide = helperWide(root)): Helper
   if (!found) return null;
   // A sentence with a locked-area tag among the tag layer's best guesses shows a sign of a private area: never asked about, never shown as context.
   const sensitive = new Set(wide ? [] : listTags(root).filter(t => t.sensitive).map(t => t.id));
-  const sign = (x: SpanView) => x.tagTop.slice(0, 3).some(t => sensitive.has(t));
+  // The guesses read with the sentences before count as well (a sentence that leans on the one before, sweep.ts neighbourText).
+  const sign = (x: SpanView) => [...x.tagTop.slice(0, 3), ...(x.tagTopCtx ?? []).slice(0, 3)].some(t => sensitive.has(t));
   const out: HelperCandidate[] = [];
   for (const { a, s, before: b0, after: a0 } of found) {
     // Only a sentence the tag layer has judged and is not sure of, whose first guess is one of the person's own everyday tags.
-    if (s.tags === null || s.tags.length !== 0 || !s.tagTop[0] || !tags.has(s.tagTop[0]) || sign(s)) continue;
+    // For a sentence that leans on the one before, the guesses asked about are those of the reading with the sentences before it.
+    const guess = helperGuesses(s, id => tags.has(id));
+    if (s.tags === null || s.tags.length !== 0 || !guess[0] || !tags.has(guess[0]) || sign(s)) continue;
     const before = b0 && !sign(b0) ? b0 : null;
     const after = a0 && !sign(a0) ? a0 : null;
     // A title that is, or is cut from, a barred line of its note is never sent (2026-12-03, audit 6); nor one read as an instruction.
     const titleOk = !a.titleHeld && plain(a.file.title, root) && (wide || !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked'))
       && !a.spans.some(x => barredSpan(a, x) && overlaps(x.text, a.file.title));
-    const second = s.tagTop.slice(1, 3).find(t => t !== s.tagTop[0] && tags.has(t)) ?? null;
-    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title.replace(/\s+/g, ' ').trim() : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)', second, secondName: second ? tags.get(second)!.name : '' });
+    const second = guess.slice(1, 3).find(t => t !== guess[0] && tags.has(t)) ?? null;
+    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: guess[0], firstName: tags.get(guess[0])!.name, title: titleOk ? a.file.title.replace(/\s+/g, ' ').trim() : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)', second, secondName: second ? tags.get(second)!.name : '' });
   }
   return out;
 }
@@ -432,15 +435,34 @@ function keep(root: string | undefined, key: string, e: HelperEvidence, still: (
  * For the Review page: the tag the helper's model and the sorter agreed on for this sentence, or null. Counts only while the helper
  * is on and the sentence's words, the person's tags and the sorter's first guess are all what they were. Anything unreadable: null.
  */
-export function helperAgreement(root?: string): (sp: Pick<SpanView, 'key' | 'text' | 'tagTop'>) => HelperEvidence | null {
+/**
+ * The guesses the helper asks about. For a sentence that was also read with the sentences before it (a word of it points back), the
+ * first guess stays the sentence's own when that is a tag the helper may offer, else the first guess of the reading with context;
+ * the second is the reading with context's first guess, then the sentence's own second. So the reading with context can add a guess
+ * and never takes the sentence's own first guess away (read together, a sentence with a topic of its own took its neighbour's:
+ * bench/results/area-overlock-2026-12-03). Any other sentence: its own guesses.
+ */
+export function helperGuesses(sp: { tagTop: string[]; tagTopCtx?: string[] | null }, offerable: (id: string) => boolean): string[] {
+  const own = sp.tagTop;
+  const ctx = sp.tagTopCtx ?? [];
+  if (!ctx.length) return own;
+  const first = own[0] && offerable(own[0]) ? own[0] : ctx[0] && offerable(ctx[0]) ? ctx[0] : own[0] ?? ctx[0];
+  return [...new Set([first, ctx[0], own[1], ctx[1], own[2], own[0]].filter((t): t is string => !!t))].slice(0, 3);
+}
+
+export function helperAgreement(root?: string): (sp: Pick<SpanView, 'key' | 'text' | 'tagTop'> & { tagTopCtx?: string[] | null }) => HelperEvidence | null {
   let items: Record<string, HelperEvidence> = {};
   let version = '';
   let wideNow = false;
+  let may: (id: string) => boolean = () => false;
   try {
     if (!helperOn(root)) return () => null;
     items = readStore(root).items;
     version = tagsVersion(root);
     wideNow = helperWide(root);
+    // The same list of tags the helper may offer as when the sentence was put forward (helperCandidates).
+    const ids = new Set(listTags(root).filter(t => offerable(t, wideNow)).map(t => t.id));
+    may = id => ids.has(id);
   } catch { return () => null; }
   return sp => {
     try {
@@ -451,8 +473,9 @@ export function helperAgreement(root?: string): (sp: Pick<SpanView, 'key' | 'tex
       if (e.text !== textCode(root, sp.text)) return null;
       // Kept before the two-topic guard existed: the guard never saw it, so it is not offered.
       if (e.single !== true) return null;
-      if (e.first === undefined) return sp.tagTop[0] === e.tag ? e : null;
-      return typeof e.first === 'string' && sp.tagTop[0] === e.first && e.tag !== e.first && sp.tagTop.slice(1, 3).includes(e.tag) ? e : null;
+      const top = helperGuesses(sp, may);
+      if (e.first === undefined) return top[0] === e.tag ? e : null;
+      return typeof e.first === 'string' && top[0] === e.first && e.tag !== e.first && top.slice(1, 3).includes(e.tag) ? e : null;
     } catch { return null; }
   };
 }

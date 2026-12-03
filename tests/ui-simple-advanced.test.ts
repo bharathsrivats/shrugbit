@@ -419,6 +419,10 @@ const CHANGED_SINCE: Array<[string, string, string]> = [
   // was untrue; the browser key's two sentences now say "the Mac it was made on", true on both (src/ui/where.ts, tests/hosted-words-2026-11-26.test.ts).
   ['/risks', "anyone with the key can read your notes in a browser on this Mac.", "anyone with the key can read your notes in a browser on the Mac it was made on."],
   ['/risks', "The key works only on this Mac, and a program running as", "The key works only on the Mac it was made on, and a program running as"],
+  // 2026-12-03 (release a6f6fa8, reviewed): the Tags page's measured line now gives the fresh simulated set's figures with the caretaker on,
+  // and points to docs/RESULTS.md for the targets, in place of the older v9-era figures (src/ui/tags.ts).
+  ['/tags', 'Measured on the newest set of notes Shrugbit had never seen (376 sentences that carry a tag), with Strict: one sorting model let 3.5% of them reach an app that lacks one of their tags, and two sorting models that must agree let 0.8% (3 sentences). With two models about 19% of one-tag sentences reached their own tag\'s app without a tap, with one about 26%; with two models you are asked about 71% of sentences, with one 61%; the rest waited or went nowhere. Gate A1 is not met (docs/RELEASE-GATES.md): the bars are 2% wrong, 40% without a tap and 25% asked. On earlier test sets Relaxed asked about fewer sentences and let 1% to 6% through to a wrong app.',
+    'Measured on a fresh set of simulated notes, with Strict and the caretaker on: 0.7% wrong deliveries; with each app holding one tag, 11.2% of sentences ask for your tap, and with two tags 21.7% (with three, 31.4%); 8.3% reach an app without a tap. The targets and limits: docs/RESULTS.md.'],
 ];
 
 describe('6. the advanced view says everything each page said before there were two views', () => {

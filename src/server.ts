@@ -579,7 +579,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       const lockedKind = !!pick && (pick.sensitive || (!!pick.silo && SILO_INFO[pick.silo].posture === 'locked'));
       if (wide && pick && lockedKind && ev && pick.custom && choices.some(c => c.tag === pick.id)) return { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true, noBulk: true };
       // A line whose guesses include a locked-area or sensitive tag shows a sign of a private area: a helper's everyday suggestion for it is never approved in bulk.
-      const signLocked = sp.tagTop.slice(0, 3).some(id => { const t = byId.get(id); return !!t && (t.sensitive || (!!t.silo && SILO_INFO[t.silo].posture === 'locked')); });
+      const signLocked = [...sp.tagTop.slice(0, 3), ...(sp.tagTopCtx ?? []).slice(0, 3)].some(id => { const t = byId.get(id); return !!t && (t.sensitive || (!!t.silo && SILO_INFO[t.silo].posture === 'locked')); });
       if (!first || !ev || first.sensitive || lockDoubt || context.length) return undefined;
       // One eligibility rule for every page that offers a suggestion (pair.ts): with the second sorting model's evidence stored, both must put the same tag clearly ahead.
       const clear = suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) === first.id;
@@ -626,7 +626,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const context = noteLocked.filter(s => s !== sp.silo || sp.areaUnsure).map(lockedTag).filter((x): x is string => !!x);
         // A private area among the sorter's guesses comes first, as a close call's "Keep private" does: a third live test
         // (2026-10-03) offered an eye prescription Work first and Medical third, and a lesson price Family first.
-        const top = guesses.slice(0, 3);
+        // For a sentence that leans on the one before, the first two guesses of the reading with the sentences before it are choices too,
+        // so a tag the helper agreed on from that reading can be offered.
+        const top = [...new Set([...guesses.slice(0, 3), ...(sp.tagTopCtx ?? []).slice(0, 2)])];
         const ordered = [...top.filter(id => byId.get(id)?.sensitive), ...top.filter(id => !byId.get(id)?.sensitive)];
         const choices = [...new Set([...context, ...ordered])].slice(0, 4).flatMap(id => (byId.get(id) ? [{ tag: id, name: byId.get(id)!.name, sensitive: !!byId.get(id)!.sensitive }] : []));
         // Said with the tag names on the buttons ("Medical", not "Health"), and which line it is.

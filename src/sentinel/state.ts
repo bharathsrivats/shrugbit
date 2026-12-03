@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { ensureHome } from '../home.js';
 import { appendLines, chestRecord, chestRecordCopy, fileInfo, markVaultHeld, readLines, readLinesInfo, readTextIfExists, vaultHeld, writeChestRecord, writeLines, writeText } from '../secure/vault-fs.js';
-import { SILO_INFO, SUBS, isSilo, isSub, siloRank, type Silo } from '../context/silo.js';
+import { SILO_INFO, SUBS, isBucket, isSilo, isSub, siloRank, type Silo } from '../context/silo.js';
 import { appendChained, appendChainedMany, withFileLock } from './chain.js';
 import type { PairRecord } from './pair.js';
 import { tagBucket, tagLookup, tagSilo, type Tag } from '../context/tags.js';
@@ -32,6 +32,12 @@ export interface ModelDecision {
   adj?: { silo: Silo; model: string; at: string };
   /** Every other bucket ("area/sub") the sorter ever filed it under: a heading over it still needs those (analyze.ts headingAreas). */
   was?: string[];
+  /**
+   * Locked buckets the sorter found when it read a sentence that leans on the one before together with the sentences before it
+   * (sweep.ts neighbourText, control 292b). Only ever added to: the analysis needs these areas as well as the sentence's own, and no
+   * later sort takes one away.
+   */
+  ctx?: string[];
 }
 /**
  * Which of the person's tags a sentence carries, from the tag layer (tagger.ts). Kept apart from the area decisions: those
@@ -45,6 +51,12 @@ export interface TagDecision {
   margin: number;
   /** The runner-up's score: with the margin, enough to decide again under other thresholds without re-embedding. */
   second?: number;
+  /**
+   * The best guesses when a sentence that leans on the one before was read together with the sentences before it (sweep.ts
+   * neighbourText). Only the helper's choice of which tag to ask about reads this; what reaches an app is decided by `top`, `margin`
+   * and `second` alone.
+   */
+  ctxTop?: string[];
   /** Which tag definitions, examples and embedder produced this; a different one means it is stale. */
   sig: string;
   at: string;
@@ -472,8 +484,10 @@ export function mergeModel(prev: ModelDecision | undefined, next: ModelDecision,
   // What it was filed under before stays on record, for the headings over it. The review's lock counts too, should it ever go.
   const locks = [prev?.adj, next.adj].flatMap(a => (a ? [`${a.silo}/${SUBS[a.silo][0]}`] : []));
   const was = [...new Set([...(prev?.was ?? []), ...(next.was ?? []), ...(prev ? [bucket(prev), bucket(next)] : []), ...locks])].filter(b => b !== bucket(merged));
-  const { was: _old, ...rest } = merged;
-  return was.length ? { ...rest, was } : rest;
+  const { was: _old, ctx: _ctx, ...rest } = merged;
+  // A lock found with the sentences before it is kept through every later merge, like the review's.
+  const ctx = [...new Set([...(prev?.ctx ?? []), ...(next.ctx ?? [])])].filter(b => SILO_INFO[b.split('/')[0] as Silo]?.posture === 'locked');
+  return { ...rest, ...(was.length ? { was } : {}), ...(ctx.length ? { ctx } : {}) };
 }
 
 /** Two records of one line from two places (a restore, a note back under another name): the stricter, `kept` on a tie, and a lock of either. */
@@ -501,7 +515,7 @@ function mergeFiling(prev: ModelDecision | undefined, next: ModelDecision, repla
   return { ...silo, flag, at: next.at, ...(margin !== undefined ? { margin } : {}), ...(reviewed ? { reviewed } : {}), ...lock };
 }
 
-export interface ModelItem { key: string; silo: Silo; sub: string; flag: ModelFlag; margin?: number; reviewed?: boolean; alts?: string[] }
+export interface ModelItem { key: string; silo: Silo; sub: string; flag: ModelFlag; margin?: number; reviewed?: boolean; alts?: string[]; /** A locked bucket found when the sentence was read with the sentences before it (control 292b). */ ctx?: string }
 
 /** Record a batch of model verdicts for one note. Returns how many changed anything. */
 export function recordModel(root: string | undefined, fileId: string, items: ModelItem[], meta: { model: string; prompt: string; replaceEmbed?: boolean }, now = new Date()): { changed: number; kept: number } {
@@ -526,10 +540,10 @@ export function recordModelMany(root: string | undefined, notes: Array<{ fileId:
     for (const it of items) {
       if (!isSilo(it.silo)) continue;
       const sub = isSub(it.silo, it.sub) ? it.sub : SUBS[it.silo][SUBS[it.silo].length - 1];
-      const d: ModelDecision = { silo: it.silo, sub, flag: it.flag, model: meta.model, prompt: meta.prompt, at: now.toISOString(), ...(it.margin !== undefined ? { margin: it.margin } : {}), ...(it.reviewed ? { reviewed: true } : {}), ...(it.alts?.length ? { alts: it.alts.slice(0, 3) } : {}) };
+      const d: ModelDecision = { silo: it.silo, sub, flag: it.flag, model: meta.model, prompt: meta.prompt, at: now.toISOString(), ...(it.margin !== undefined ? { margin: it.margin } : {}), ...(it.reviewed ? { reviewed: true } : {}), ...(it.alts?.length ? { alts: it.alts.slice(0, 3) } : {}), ...(it.ctx && isBucket(it.ctx) ? { ctx: [it.ctx] } : {}) };
       const before = start.get(it.key);
       const merged = mergeModel(before, d, meta.replaceEmbed);
-      if (before && before.silo === merged.silo && before.sub === merged.sub && before.flag === merged.flag && !!before.reviewed === !!merged.reviewed && before.margin === merged.margin && (before.was?.length ?? 0) === (merged.was?.length ?? 0)) { kept++; continue; }
+      if (before && before.silo === merged.silo && before.sub === merged.sub && before.flag === merged.flag && !!before.reviewed === !!merged.reviewed && before.margin === merged.margin && (before.was?.length ?? 0) === (merged.was?.length ?? 0) && (before.ctx?.length ?? 0) === (merged.ctx?.length ?? 0)) { kept++; continue; }
       next.model[it.key] = merged;
       changed++;
       logged.push({ key: it.key, bucket: `${merged.silo}/${merged.sub}`, flag: merged.flag });
@@ -804,7 +818,7 @@ export function applyRestoreTagRule(root: string | undefined, hold: string[], ca
   return { held, capped: caps.size };
 }
 
-export interface TagItem { key: string; tag: string | null; top: string[]; margin: number; second?: number; pair?: PairRecord }
+export interface TagItem { key: string; tag: string | null; top: string[]; margin: number; second?: number; pair?: PairRecord; ctxTop?: string[] }
 
 /** Record a batch of tag verdicts for one note. Returns how many changed anything. */
 export function recordTags(root: string | undefined, fileId: string, items: TagItem[], sig: string, now = new Date()): number {
@@ -821,8 +835,8 @@ export function recordTagsMany(root: string | undefined, notes: Array<{ fileId: 
     const logged: Array<{ key: string; tag: string | null }> = [];
     for (const it of items) {
       const before = tag[it.key];
-      if (before && before.sig === sig && before.tag === it.tag && before.margin === it.margin && before.second === it.second && JSON.stringify(before.pair) === JSON.stringify(it.pair)) continue;
-      tag[it.key] = { tag: it.tag, top: it.top.slice(0, 3), margin: it.margin, ...(it.second !== undefined ? { second: it.second } : {}), ...(it.pair ? { pair: 'failed' in it.pair ? { model: it.pair.model, failed: true as const } : { ...it.pair, top: it.pair.top.slice(0, 3) } } : {}), sig, at: now.toISOString(), ...(before?.cap ? { cap: [...before.cap] } : {}) };
+      if (before && before.sig === sig && before.tag === it.tag && before.margin === it.margin && before.second === it.second && JSON.stringify(before.pair) === JSON.stringify(it.pair) && JSON.stringify(before.ctxTop ?? []) === JSON.stringify((it.ctxTop ?? []).slice(0, 3))) continue;
+      tag[it.key] = { tag: it.tag, top: it.top.slice(0, 3), margin: it.margin, ...(it.ctxTop?.length ? { ctxTop: it.ctxTop.slice(0, 3) } : {}), ...(it.second !== undefined ? { second: it.second } : {}), ...(it.pair ? { pair: 'failed' in it.pair ? { model: it.pair.model, failed: true as const } : { ...it.pair, top: it.pair.top.slice(0, 3) } } : {}), sig, at: now.toISOString(), ...(before?.cap ? { cap: [...before.cap] } : {}) };
       logged.push({ key: it.key, tag: it.tag });
     }
     if (logged.length) entries.push({ type: 'tags', data: { file: fileId, sig, items: logged } });

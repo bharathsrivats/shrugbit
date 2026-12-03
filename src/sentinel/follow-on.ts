@@ -70,6 +70,20 @@ function readAsEnglish(text: string, w: string[]): boolean {
   return !(en === 0 && /[^\x00-\x7F]/.test(w.join('')));
 }
 
+/** The reason given for a sentence the reading cannot place: it leans by default, not because any word of it points back. */
+export const NOT_ENGLISH = 'it is not read as English, so it is taken to follow the sentence before it';
+
+/**
+ * Does a word of this sentence point back (an opener, a reference it centres on, a fragment with no topic)? False for a sentence that
+ * stands on its own and for one that leans only by default (NOT_ENGLISH). The reading with the sentences before (sweep.ts
+ * neighbourText) is for these alone: read with its neighbours, a sentence that has a topic of its own took theirs (measured on a set
+ * written in Russian, 136 tagged sentences: right first tag guess 113 alone, 86 with the sentences before).
+ */
+export function pointsBack(text: string): boolean {
+  const r = leansOnBefore(text);
+  return r !== null && r !== NOT_ENGLISH;
+}
+
 /**
  * Why this sentence leans on what came before it, or null when it stands on its own. Plain reasons, shown to the person.
  * Fails toward leaning: anything this reading cannot place counts as leaning.
@@ -77,7 +91,7 @@ function readAsEnglish(text: string, w: string[]): boolean {
 export function leansOnBefore(text: string): string | null {
   const w = words(text);
   if (!w.length) return null; // no words at all: nothing to say about anything (a row of dashes is left out elsewhere)
-  if (!readAsEnglish(text, w)) return 'it is not read as English, so it is taken to follow the sentence before it';
+  if (!readAsEnglish(text, w)) return NOT_ENGLISH;
   let i = 0;
   while (i < w.length - 1 && LEAD_INS.has(w[i])) i++;
   if (OPENERS.has(w[i])) return `it opens with "${w[i]}", which points back`;

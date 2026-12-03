@@ -842,12 +842,15 @@ describe('held: isolation between lanes', () => {
         good = loadGrants(root);
       }
     }
-    // The stored lane holds whatever areas the file claims, and a missing areas list reads no more than the ceiling.
+    // The stored lane holds whatever areas the file claims, and a missing areas list reads nothing.
+    // Changed 2026-12-03 (release a6f6fa8, src/connect/grants.ts grantSilos): a connection with no area list on disk now reads no
+    // area at all (fail closed). Before, it read every everyday area up to the lane's ceiling, so this cell expected the whole
+    // shopping lane; it now expects nothing. Stricter only: the cell above, which claims more areas than the lane, is unchanged.
     write(g => ({ ...g, scope: { ...g.scope, silos: ['identity', 'health', 'money', 'work', 'beliefs', 'shopping', 'style'] as never } }));
     expect(seen((await tool(base, laneAt('shopping'), a.token, 'get_context')).text)).toEqual(EXPECT.shopping.filter(b => !b.startsWith('interests')));
     put(good);
     write(g => { const { silos: _s, ...rest } = g.scope; return { ...g, scope: rest }; });
-    expect(seen((await tool(base, laneAt('shopping'), a.token, 'get_context')).text)).toEqual(EXPECT.shopping);
+    expect(seen((await tool(base, laneAt('shopping'), a.token, 'get_context')).text)).toEqual([]);
     put(good);
     // Whole file damaged, or holding junk: nobody reads.
     for (const junk of ['{not json', '{}', '[null]', 'null']) {

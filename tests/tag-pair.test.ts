@@ -414,13 +414,12 @@ describe('the suggestion on a waiting sentence follows one rule', () => {
 
 // ---------- what the Tags page says about the measured numbers ----------
 
-describe('the Tags page states the measured first-run numbers, not the earlier development range', () => {
+describe('the Tags page states the measured numbers of the newest fresh set', () => {
   const text = renderTags('n').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-  it('one model 3.5% and two models 0.8% on the newest fresh set, and that gate A1 is not met', () => {
-    expect(text).toContain('3.5%');
-    expect(text).toContain('0.8%');
-    expect(text).toMatch(/gate A1 is not met/i);
-    expect(text).toContain('docs/RELEASE-GATES.md');
+  it('the newest fresh set: wrong deliveries, taps by tags per app, and delivery without a tap, with the results page', () => {
+    for (const n of ['0.7%', '11.2%', '21.7%', '31.4%', '8.3%']) expect(text).toContain(n);
+    expect(text).toContain('docs/RESULTS.md');
+    expect(text).toMatch(/simulated notes/);
   });
   it('the old three-set sentence is gone', () => {
     expect(text).not.toContain('a quarter to a half');

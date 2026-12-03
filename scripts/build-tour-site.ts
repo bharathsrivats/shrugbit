@@ -1,5 +1,5 @@
 /**
- * The recorded tour (T35, 2026-11-12): site/tour/index.html, ONE static file that shows the real Shrugbit pages with made-up data,
+ * The recorded tour (T35, 2026-11-12): site/tour/index.html, ONE static file that shows the real Shrugbit pages with simulated data,
  * so a person can see what Shrugbit does without installing anything and without a server: double-click it, nothing runs, nothing
  * is sent, no port is opened by the page. It is built from the pages the product itself renders (src/ui through the demo vault of
  * src/demo/walkthrough.ts, which is made up and lives in a temporary folder removed on close), never from a screenshot or a
@@ -44,7 +44,7 @@ export function normalise(html: string): string {
     .replace(/<time\b[^>]*>[^<]*<\/time>/g, '<time>earlier</time>')
     .replace(/\b20\d\d-\d\d-\d\d\b/g, 'that day')   // the charts count back from today, so a build on another day would differ
     // The Verify page writes the age line as "born on or before 14 November 2005": the day that many years before today. Only this
-    // line is computed from the clock; the other dates in words (the demo person's birthday, a policy's start) are made-up data and stay.
+    // line is computed from the clock; the other dates in words (the demo person's birthday, a policy's start) are simulated data and stay.
     .replace(new RegExp(`\\b(born on or before) \\d{1,2} (?:${MONTH_WORDS}) \\d{4}\\b`, 'g'), '$1 that day')
     .replace(/https?:\/\/127\.0\.0\.1:\d+[^"'\s<)]*/g, '#')
     .replace(/\/[^\s<"']*shrugbit-demo-[A-Za-z0-9]+[^\s<"']*/g, 'your vault folder')
@@ -174,7 +174,7 @@ export async function buildTour(): Promise<string> {
 </head>
 <body>
 <header class="tour-bar">
-<p><b>A recording of Shrugbit v${VERSION}, with made-up data.</b> These are the real pages, saved. Nothing on this page runs, nothing is sent anywhere, and no one's notes are shown. To try it for real, run <code>shrugbit demo</code>.</p>
+<p><b>A recording of Shrugbit v${VERSION}, with simulated data.</b> These are the real pages, saved. Nothing on this page runs, nothing is sent anywhere, and no one's notes are shown. To try it for real, run <code>shrugbit demo</code>.</p>
 <nav class="tour-tabs" aria-label="Pages of the tour">${tabs}</nav>
 </header>
 <main id="main">

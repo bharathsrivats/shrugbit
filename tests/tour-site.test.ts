@@ -1,4 +1,4 @@
-// The recorded tour (T35, 2026-11-12): site/tour/index.html is ONE static file of the real pages with made-up data, built by
+// The recorded tour (T35, 2026-11-12): site/tour/index.html is ONE static file of the real pages with simulated data, built by
 // scripts/build-tour-site.ts from the demo vault. A person opens it with a double click: nothing runs, nothing is sent, and it cannot
 // show anyone's notes. These tests hold that: no script, no address, no path or port of the machine that built it, no key or token,
 // every link stays inside the page, two builds are byte for byte the same, and the file in the repository is the current build.
@@ -17,7 +17,7 @@ beforeAll(async () => { first = await buildTour(); second = await buildTour(); }
 describe('the recorded tour', () => {
   it('is one page with every tab as a section and a banner that says what it is', () => {
     for (const p of TOUR_PAGES) { expect(first).toContain(`<section id="${p.id}"`); expect(first).toContain(`href="#${p.id}"`); }
-    expect(first).toContain('with made-up data');
+    expect(first).toContain('with simulated data');
     expect(first).toContain('Nothing on this page runs, nothing is sent anywhere');
     expect(first).toContain(`Content-Security-Policy" content="default-src 'none'`);
   });

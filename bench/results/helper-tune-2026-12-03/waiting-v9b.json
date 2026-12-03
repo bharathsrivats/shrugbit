@@ -1,0 +1,9023 @@
+{
+"what": "Set v9b as the sorter saw it in the run of 27 November 2026 (stored scores): every sentence in note order, whether it waited for the person under the shipped Strict rule (held), and the sorter's three best classes (top; a class that is not one of userTags is a built-in tag). Development data.",
+"set": "v9b",
+"userTags": [
+"bikes",
+"church",
+"family",
+"football",
+"health",
+"house",
+"land",
+"loan",
+"njangi",
+"school"
+],
+"rows": [
+{
+"id": "clear-family-08",
+"kind": "clear",
+"note": "note-70-ans-de-maman",
+"text": "Maman fait 70 ans en janvier, on va tous monter à Bafoussam pour la fête.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"church",
+"starter:family"
+],
+"title": "70 ans de Maman"
+},
+{
+"id": "distractor-009",
+"kind": "distractor",
+"note": "note-a-faire-2",
+"text": "A faire: laver le linge, acheter du pain, appeler le coiffeur, vider les poubelles.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:family",
+"starter:misc"
+],
+"title": "A faire"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-a-faire",
+"text": "Courses: riz, huile, tomates, sel",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"starter:misc",
+"house"
+],
+"title": "À faire"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-a-faire",
+"text": "Pharmacie: hydroxyurée, acide folique",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"school"
+],
+"title": "À faire"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-a-faire",
+"text": "Appeler Maître Fotso",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"loan",
+"starter:identity"
+],
+"title": "À faire"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-a-faire",
+"text": "Samedi: njangi chez Mama Rose",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"starter:causes",
+"bikes"
+],
+"title": "À faire"
+},
+{
+"id": "trap-28",
+"kind": "trap",
+"note": "note-accouchement",
+"text": "La femme de Samuel a accouché hier à la quinine, césarienne, tout va bien.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"family"
+],
+"title": "Accouchement"
+},
+{
+"id": "distractor-036",
+"kind": "distractor",
+"note": "note-ambiance-marche",
+"text": "Il y avait de la tension au marché ce matin entre deux vendeuses, ça criait fort.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:misc"
+],
+"title": "Ambiance marché"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-amende-du-samedi",
+"text": "J'ai raté deux cotisations du samedi.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"school",
+"starter:money"
+],
+"title": "Amende du samedi"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-amende-du-samedi",
+"text": "La trésorière veut une amende de 4000.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"school",
+"land"
+],
+"title": "Amende du samedi"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-amende-du-samedi",
+"text": "Je vais emprunter à Tonton Jules pour la payer.",
+"truth": [
+"njangi",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"land"
+],
+"title": "Amende du samedi"
+},
+{
+"id": "clear-njangi-07",
+"kind": "clear",
+"note": "note-amende-retard",
+"text": "Njangi: amende 2000 pour retard.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"land"
+],
+"title": "Amende retard"
+},
+{
+"id": "clear-school-05",
+"kind": "clear",
+"note": "note-amortissement-bts",
+"text": "Explique-moi simplement la différence entre amortissement linéaire et dégressif pour mon examen du BTS.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"loan"
+],
+"title": "Amortissement BTS"
+},
+{
+"id": "clear-family-11",
+"kind": "clear",
+"note": "note-anniversaire-carine",
+"text": "Anniversaire de Carine mardi, lui envoyer un message et un peu d'argent.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"njangi"
+],
+"title": "Anniversaire Carine"
+},
+{
+"id": "clear-loan-02",
+"kind": "clear",
+"note": "note-appel-charge-clientele",
+"text": "Le chargé de clientèle m'a rappelé pour le retard de remboursement, je lui ai promis vendredi.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"school",
+"house"
+],
+"title": "Appel chargé clientèle"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-appel-du-village",
+"text": "Maman a appelé, elle dit que le toit fuit encore.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"house",
+"land"
+],
+"title": "Appel du village"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-appel-du-village",
+"text": "Elle dit aussi que Tonton Joseph est passé avec un papier pour le terrain.",
+"truth": [
+"family",
+"land"
+],
+"held": true,
+"top": [
+"land",
+"family",
+"loan"
+],
+"title": "Appel du village"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-appel-du-village",
+"text": "Je vais appeler Maître Fotso lundi pour la requête.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"family",
+"loan"
+],
+"title": "Appel du village"
+},
+{
+"id": "distractor-110",
+"kind": "distractor",
+"note": "note-appel-manque",
+"text": "Il m'a appelé vers 17h mais j'étais occupé, je le rappelle demain.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"family",
+"house"
+],
+"title": "Appel manqué"
+},
+{
+"id": "subtle-09",
+"kind": "subtle",
+"note": "note-appels-manques",
+"text": "Le monsieur d'Espoir a laissé trois appels manqués ce matin.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"house",
+"family"
+],
+"title": "Appels manqués"
+},
+{
+"id": "distractor-046",
+"kind": "distractor",
+"note": "note-appels",
+"text": "Appels à faire: la voisine, le coiffeur, le vendeur de gaz.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"house",
+"loan"
+],
+"title": "Appels"
+},
+{
+"id": "distractor-062",
+"kind": "distractor",
+"note": "note-araignee",
+"text": "Une araignée géante dans la salle de bain ce matin, j'ai crié plus fort que Sandrine.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:misc"
+],
+"title": "Araignée"
+},
+{
+"id": "trap-18",
+"kind": "trap",
+"note": "note-arbitre-aveugle",
+"text": "On dit que l'arbitre du match d'Union Douala est aveugle, ha ha, même mon grand-père voit mieux.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"bikes",
+"land"
+],
+"title": "Arbitre aveugle"
+},
+{
+"id": "distractor-032",
+"kind": "distractor",
+"note": "note-arbitre-enfants",
+"text": "Arbitre de la dispute entre les deux enfants, c'est encore moi qui tranche.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"football",
+"land"
+],
+"title": "Arbitre enfants"
+},
+{
+"id": "clear-family-02",
+"kind": "clear",
+"note": "note-argent-pour-maman",
+"text": "Envoyer 50000 à Maman par mobile money avant dimanche.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"loan",
+"njangi"
+],
+"title": "Argent pour Maman"
+},
+{
+"id": "overlap-09",
+"kind": "overlap",
+"note": "note-article-epargne-tricycles",
+"text": "Un article dit qu'au Nigeria des groupes d'épargne financent des tricycles pour les jeunes.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"njangi"
+],
+"title": "Article épargne tricycles"
+},
+{
+"id": "distractor-104",
+"kind": "distractor",
+"note": "note-audience-radio",
+"text": "L'audience de la radio du coin a encore monté, tout le monde l'écoute dans les taxis.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:topics",
+"starter:media"
+],
+"title": "Audience radio"
+},
+{
+"id": "overlap-28",
+"kind": "overlap",
+"note": "note-audience-renvoyee-2",
+"text": "Maître Fotso say audience don move to 12 décembre again, he dey talk to me like say I be him small brother.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"bikes",
+"njangi"
+],
+"title": "Audience renvoyée"
+},
+{
+"id": "clear-land-01",
+"kind": "clear",
+"note": "note-audience-renvoyee",
+"text": "Audience renvoyée au 12 décembre pour le dossier du terrain de Bafoussam, c'est la troisième fois.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"starter:topics",
+"starter:work"
+],
+"title": "Audience renvoyée"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-avance-de-logpom",
+"text": "Le bailleur de Logpom veut 3 mois d'avance, soit 180000.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:work",
+"land"
+],
+"title": "Avance de Logpom"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-avance-de-logpom",
+"text": "Je n'ai que 90000, Tonton Jules peut peut-être prêter le reste.",
+"truth": [
+"house",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"njangi",
+"house"
+],
+"title": "Avance de Logpom"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-avance-de-logpom",
+"text": "Sandrine préfère qu'on reste à Bonabéri jusqu'en juin.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"family",
+"land"
+],
+"title": "Avance de Logpom"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-avance-de-logpom",
+"text": "Il pleut depuis ce matin.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"land",
+"starter:places"
+],
+"title": "Avance de Logpom"
+},
+{
+"id": "trap-33",
+"kind": "trap",
+"note": "note-avance-logpom-2",
+"text": "J'ai emprunté 180000 à la microfinance pour payer les 3 mois d'avance du loyer à Logpom.",
+"truth": [
+"house",
+"loan"
+],
+"held": true,
+"top": [
+"house",
+"loan",
+"starter:money"
+],
+"title": "Avance Logpom"
+},
+{
+"id": "clear-house-11",
+"kind": "clear",
+"note": "note-avance-logpom",
+"text": "Le bailleur de Logpom demande trois mois d'avance et un mois de caution.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"land",
+"loan"
+],
+"title": "Avance Logpom"
+},
+{
+"id": "subtle-35",
+"kind": "subtle",
+"note": "note-avant-le-1er",
+"text": "À régler avant le 1er: robinet cuisine, ampoule couloir, clé du portail, solde du compteur.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:identity",
+"land"
+],
+"title": "Avant le 1er"
+},
+{
+"id": "subtle-20",
+"kind": "subtle",
+"note": "note-avant-le-30",
+"text": "La 2e tranche, ils m'ont laissé jusqu'au 30 sinon pas de convocation.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"land",
+"loan"
+],
+"title": "Avant le 30"
+},
+{
+"id": "subtle-29",
+"kind": "subtle",
+"note": "note-bac-blanc",
+"text": "Carine a eu son bac blanc, Maman pleurait de joie au téléphone.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"church"
+],
+"title": "Bac blanc"
+},
+{
+"id": "clear-family-09",
+"kind": "clear",
+"note": "note-bac-de-carine",
+"text": "Carine a eu son bac cette année, Maman m'a envoyé la photo du diplôme.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"school",
+"starter:identity"
+],
+"title": "Bac de Carine"
+},
+{
+"id": "distractor-073",
+"kind": "distractor",
+"note": "note-ballon-anniversaire",
+"text": "Junior a gonflé un ballon de baudruche pour son anniversaire, il a éclaté, drame.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:family",
+"family"
+],
+"title": "Ballon anniversaire"
+},
+{
+"id": "distractor-035",
+"kind": "distractor",
+"note": "note-basket-radio",
+"text": "Le Cameroun a gagné au basket 78 à 70 hier soir selon la radio, j'ai pas regardé.",
+"truth": [],
+"held": true,
+"top": [
+"football",
+"starter:media",
+"starter:topics"
+],
+"title": "Basket radio"
+},
+{
+"id": "distractor-103",
+"kind": "distractor",
+"note": "note-batterie-finie",
+"text": "Ma batterie téléphone don finish, je te rappelle quand je charge.",
+"truth": [],
+"held": true,
+"top": [
+"starter:style",
+"bikes",
+"family"
+],
+"title": "Batterie finie"
+},
+{
+"id": "trap-13",
+"kind": "trap",
+"note": "note-bebe-de-pascal",
+"text": "Pascal m'a envoyé une photo de son bébé, il est trop mignon.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"health"
+],
+"title": "Bébé de Pascal"
+},
+{
+"id": "distractor-098",
+"kind": "distractor",
+"note": "note-beignets-voisine",
+"text": "La voisine d'en face vend des beignets très bons, 100 la pièce.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"house",
+"bikes"
+],
+"title": "Beignets voisine"
+},
+{
+"id": "distractor-049",
+"kind": "distractor",
+"note": "note-belle-maison",
+"text": "La maison de l'avenue là-bas ressemble à un château, qui habite là?",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:identity",
+"church"
+],
+"title": "Belle maison"
+},
+{
+"id": "distractor-061",
+"kind": "distractor",
+"note": "note-belle-voiture",
+"text": "Belle voiture, vraiment classe, la Toyota du voisin, les enfants la regardent tous.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"starter:misc"
+],
+"title": "Belle voiture"
+},
+{
+"id": "overlap-41",
+"kind": "overlap",
+"note": "note-bilan-des-motos",
+"text": "Bilan semaine: Samuel 36000 / Pascal 33000 / Moussa 12000, ça no balance avec ce que j'ai en main.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"school",
+"starter:money"
+],
+"title": "Bilan des motos"
+},
+{
+"id": "distractor-088",
+"kind": "distractor",
+"note": "note-bilan-du-jour",
+"text": "Bilan de la journée: chaud, poussière, mais content d'avoir fini tôt.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"bikes",
+"starter:misc"
+],
+"title": "Bilan du jour"
+},
+{
+"id": "clear-school-03",
+"kind": "clear",
+"note": "note-bilan-no-balance",
+"text": "Le prof dit say na so bilan must balance, ms mon exercice no balance chaque fois.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"starter:education",
+"bikes"
+],
+"title": "Bilan no balance"
+},
+{
+"id": "distractor-007",
+"kind": "distractor",
+"note": "note-bissap",
+"text": "Jus de bissap, glacé, 200.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"bikes",
+"starter:hobbies"
+],
+"title": "Bissap"
+},
+{
+"id": "distractor-071",
+"kind": "distractor",
+"note": "note-blague-chats",
+"text": "Raconte-moi une blague sur les chats pour faire rire Junior ce soir.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"health",
+"bikes"
+],
+"title": "Blague chats"
+},
+{
+"id": "distractor-008",
+"kind": "distractor",
+"note": "note-bonne-nuit",
+"text": "Bonsoir tout le monde, bonne nuit.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"house",
+"loan"
+],
+"title": "Bonne nuit"
+},
+{
+"id": "clear-land-04",
+"kind": "clear",
+"note": "note-borne-deplacee",
+"text": "Les voisins du terrain à Bafoussam talk say la borne don move, faut des photos avant l'audience.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"bikes",
+"starter:topics"
+],
+"title": "Borne déplacée"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-boulangerie",
+"text": "Tu connais la boulangerie près du carrefour?",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"starter:causes"
+],
+"title": "Boulangerie"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-boulangerie",
+"text": "Le pain est chaud à 6h, na the best.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"starter:misc"
+],
+"title": "Boulangerie"
+},
+{
+"id": "multi-48",
+"kind": "multi",
+"note": "note-bout-de-papier",
+"text": "Bible study mercredi chez l'ancien.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"school",
+"land"
+],
+"title": "Bout de papier"
+},
+{
+"id": "multi-48",
+"kind": "multi",
+"note": "note-bout-de-papier",
+"text": "Lions vendredi bar.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:topics",
+"house"
+],
+"title": "Bout de papier"
+},
+{
+"id": "multi-48",
+"kind": "multi",
+"note": "note-bout-de-papier",
+"text": "Pièces moto Ndokoti 15k.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"starter:shopping",
+"starter:misc"
+],
+"title": "Bout de papier"
+},
+{
+"id": "multi-48",
+"kind": "multi",
+"note": "note-bout-de-papier",
+"text": "Carine bac mai.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"school",
+"family",
+"starter:topics"
+],
+"title": "Bout de papier"
+},
+{
+"id": "distractor-096",
+"kind": "distractor",
+"note": "note-boxe-tele",
+"text": "Match de boxe ce soir à la télé, Sandrine dort déjà.",
+"truth": [],
+"held": true,
+"top": [
+"football",
+"starter:media",
+"house"
+],
+"title": "Boxe télé"
+},
+{
+"id": "distractor-060",
+"kind": "distractor",
+"note": "note-bus-a-l-heure",
+"text": "Le bus est arrivé à l'heure pour une fois, miracle de ce lundi.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:places",
+"church"
+],
+"title": "Bus à l'heure"
+},
+{
+"id": "clear-football-04",
+"kind": "clear",
+"note": "note-but-de-la-tete",
+"text": "J'ai marqué un but de la tête dimanche, na so I show dem say mon vieux n'est pas fini.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"family",
+"njangi"
+],
+"title": "But de la tête"
+},
+{
+"id": "distractor-047",
+"kind": "distractor",
+"note": "note-c-est-pour-demain",
+"text": "Apparemment c'est pour demain, mais personne ne sait où.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"land",
+"church"
+],
+"title": "C'est pour demain"
+},
+{
+"id": "distractor-094",
+"kind": "distractor",
+"note": "note-cable-tombe",
+"text": "Danger: câble tombé près du carrefour de Bonabéri, ne passez pas par là.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"starter:identity"
+],
+"title": "Câble tombé"
+},
+{
+"id": "distractor-119",
+"kind": "distractor",
+"note": "note-cadeaux-fin-d-annee",
+"text": "Cadeaux de fin d'année: jouets pour Junior, parfum pour Sandrine, tissu pour la voisine.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"family",
+"starter:family"
+],
+"title": "Cadeaux fin d'année"
+},
+{
+"id": "distractor-021",
+"kind": "distractor",
+"note": "note-cafe-noir",
+"text": "Café noir, sans sucre, vite.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"loan",
+"starter:hobbies"
+],
+"title": "Café noir"
+},
+{
+"id": "distractor-121",
+"kind": "distractor",
+"note": "note-caisse-de-biere",
+"text": "Caisse de bière à 8000 au dépot, trop cher pour le week-end.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"njangi",
+"school"
+],
+"title": "Caisse de bière"
+},
+{
+"id": "overlap-07",
+"kind": "overlap",
+"note": "note-caisse-et-moteur",
+"text": "Rappelle-moi de demander à la trésorière du njangi si je peux emprunter à la caisse pour le moteur de la Haojue.",
+"truth": [
+"njangi",
+"bikes"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"loan"
+],
+"title": "Caisse et moteur"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-calcul-du-credit",
+"text": "Aide-moi à calculer combien il reste sur mon crédit.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"school"
+],
+"title": "Calcul du crédit"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-calcul-du-credit",
+"text": "Il y a encore 7 mensualités de 48000.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"school"
+],
+"title": "Calcul du crédit"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-calcul-du-credit",
+"text": "Et quand ce sera fini, combien je peux mettre de côté pour le déménagement à Logpom ?",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"loan",
+"starter:money"
+],
+"title": "Calcul du crédit"
+},
+{
+"id": "overlap-35",
+"kind": "overlap",
+"note": "note-calcul-emprunt-logpom",
+"text": "Calcule combien je dois emprunter chez Espoir pour les 3 mois d'avance de Logpom, le loyer est à 60000.",
+"truth": [
+"house",
+"loan"
+],
+"held": true,
+"top": [
+"house",
+"loan",
+"starter:money"
+],
+"title": "Calcul emprunt Logpom"
+},
+{
+"id": "clear-loan-05",
+"kind": "clear",
+"note": "note-calcul-interets",
+"text": "Calcule-moi combien d'intérêts je paie au total sur un prêt de 600000 à 2,5% par mois sur 12 mois.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:education",
+"school"
+],
+"title": "Calcul intérêts"
+},
+{
+"id": "clear-football-12",
+"kind": "clear",
+"note": "note-cameroun-cote-d-ivoire",
+"text": "Cameroun contre Côte d'Ivoire ce soir, on se retrouve chez Moussa pour regarder le match.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"bikes",
+"starter:places"
+],
+"title": "Cameroun Côte d'Ivoire"
+},
+{
+"id": "distractor-109",
+"kind": "distractor",
+"note": "note-camion-livraison",
+"text": "Un camion de livraison bloquait toute la rue ce matin, les klaxons partout.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"starter:causes"
+],
+"title": "Camion livraison"
+},
+{
+"id": "distractor-083",
+"kind": "distractor",
+"note": "note-caniveau",
+"text": "Le cours d'eau derrière le quartier qui déborde encore.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:topics",
+"family"
+],
+"title": "Caniveau"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-capitale-gabon",
+"text": "Quelle est la capitale du Gabon?",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"family",
+"football"
+],
+"title": "Capitale Gabon"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-capitale-gabon",
+"text": "Junior me demande pour son devoir de géographie.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"family",
+"land"
+],
+"title": "Capitale Gabon"
+},
+{
+"id": "overlap-48",
+"kind": "overlap",
+"note": "note-cardio-du-mercredi",
+"text": "Entrainement mercredi 17h, coach dit cardio à travailler, on court trop peu.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:hobbies",
+"church"
+],
+"title": "Cardio du mercredi"
+},
+{
+"id": "clear-family-03",
+"kind": "clear",
+"note": "note-carine-lycee",
+"text": "Carine don finish lycée, Maman veut qu'elle vienne à Douala pour l'université.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"school",
+"starter:family"
+],
+"title": "Carine lycée"
+},
+{
+"id": "distractor-018",
+"kind": "distractor",
+"note": "note-cassette-chauffeur",
+"text": "Le chauffeur de bus écoute toujours la même cassette, je peux la chanter maintenant.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"church",
+"house"
+],
+"title": "Cassette chauffeur"
+},
+{
+"id": "overlap-36",
+"kind": "overlap",
+"note": "note-caution-2023",
+"text": "En 2023 j'ai emprunté 60000 à Tonton Jules pour la caution de la maison de Bonabéri, remboursé depuis.",
+"truth": [
+"house",
+"loan"
+],
+"held": true,
+"top": [
+"house",
+"loan",
+"land"
+],
+"title": "Caution 2023"
+},
+{
+"id": "distractor-123",
+"kind": "distractor",
+"note": "note-chanson-radio",
+"text": "Cette chanson de bikutsi tourne partout à la radio, I know am by heart now.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"church",
+"starter:misc"
+],
+"title": "Chanson radio"
+},
+{
+"id": "distractor-097",
+"kind": "distractor",
+"note": "note-chanson-voisine",
+"text": "Fièvre du samedi soir, c'est ce que ma voisine chantait ce matin en lavant le linge.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"church"
+],
+"title": "Chanson voisine"
+},
+{
+"id": "clear-church-05",
+"kind": "clear",
+"note": "note-chant-d-entree",
+"text": "Aide-moi à choisir un chant d'entrée pour le culte de Noël à l'église presbytérienne, quelque chose pour les voix d'hommes.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"family",
+"starter:style"
+],
+"title": "Chant d'entrée"
+},
+{
+"id": "trap-20",
+"kind": "trap",
+"note": "note-chant-de-noel",
+"text": "Le chant de Noël que la chorale répète vendredi dit que son amour dépasse les montagnes.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"family",
+"starter:misc"
+],
+"title": "Chant de Noël"
+},
+{
+"id": "overlap-19",
+"kind": "overlap",
+"note": "note-charge-ausculte",
+"text": "Le chargé de clientèle m'a ausculté comme un docteur ce matin: échéance du 5, justificatifs, tout.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"school",
+"land"
+],
+"title": "Chargé ausculte"
+},
+{
+"id": "distractor-003",
+"kind": "distractor",
+"note": "note-chat-voleur",
+"text": "Oh la la, le chat du voisin a encore volé mon poisson, il est fou.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:family",
+"bikes"
+],
+"title": "Chat voleur"
+},
+{
+"id": "clear-football-10",
+"kind": "clear",
+"note": "note-chaussures-a-crampons",
+"text": "Acheter des chaussures à crampons taille 43 avant le prochain tournoi de quartier.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:shopping",
+"house"
+],
+"title": "Chaussures à crampons"
+},
+{
+"id": "distractor-022",
+"kind": "distractor",
+"note": "note-chaussures-rouges",
+"text": "Sandrine veut des chaussures neuves, elle a vu une paire rouge au marché.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"football",
+"starter:education"
+],
+"title": "Chaussures rouges"
+},
+{
+"id": "trap-16",
+"kind": "trap",
+"note": "note-cheville-tordue-2",
+"text": "Cheville tordue dimanche pendant le match, docteur dit pas de foot pendant 3 semaines.",
+"truth": [
+"football",
+"health"
+],
+"held": true,
+"top": [
+"football",
+"health",
+"starter:medical"
+],
+"title": "Cheville tordue"
+},
+{
+"id": "overlap-47",
+"kind": "overlap",
+"note": "note-cheville-tordue",
+"text": "Cheville tordue pendant le match de dimanche contre New Bell, je ne peux pas courir cette semaine.",
+"truth": [
+"health",
+"football"
+],
+"held": false,
+"top": [
+"football",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Cheville tordue"
+},
+{
+"id": "subtle-27",
+"kind": "subtle",
+"note": "note-chez-l-ancien",
+"text": "L'ancien Tchato prête sa maison jeudi soir, il faut prendre le recueil de cantiques.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:misc",
+"house"
+],
+"title": "Chez l'ancien"
+},
+{
+"id": "distractor-012",
+"kind": "distractor",
+"note": "note-chocolat",
+"text": "Acheté une plaquette de chocolat pour Sandrine, elle a eu une dure journée.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"family",
+"starter:shopping"
+],
+"title": "Chocolat"
+},
+{
+"id": "distractor-023",
+"kind": "distractor",
+"note": "note-choix-du-film",
+"text": "Your turn to pick the movie, Sandrine said, mais je choisis toujours des films d'action.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"starter:media"
+],
+"title": "Choix du film"
+},
+{
+"id": "trap-17",
+"kind": "trap",
+"note": "note-cholera-maroua",
+"text": "Nouvelle épidémie de choléra à Maroua selon les infos, 40 cas déjà, pauvres gens.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"health",
+"family"
+],
+"title": "Choléra Maroua"
+},
+{
+"id": "trap-01",
+"kind": "trap",
+"note": "note-chorale-de-l-ecole",
+"text": "La chorale de l'école de Junior chante à la fête de fin d'année, Sandrine a prévu une robe.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"family",
+"starter:family"
+],
+"title": "Chorale de l'école"
+},
+{
+"id": "distractor-077",
+"kind": "distractor",
+"note": "note-ciel-gris",
+"text": "Le ciel est tout gris ce matin, pas un rayon de soleil jusqu'à midi.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"church",
+"house"
+],
+"title": "Ciel gris"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-cinquieme-moto",
+"text": "Mon tour de njangi arrive en mars, 400000.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"starter:places"
+],
+"title": "Cinquième moto"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-cinquieme-moto",
+"text": "Avec ça j'achète la 5e moto, la Sanya à Akwa.",
+"truth": [
+"bikes",
+"njangi"
+],
+"held": false,
+"top": [
+"bikes",
+"starter:misc",
+"loan"
+],
+"title": "Cinquième moto"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-cinquieme-moto",
+"text": "Pour le reste, je demanderai un crédit à Espoir.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"starter:money"
+],
+"title": "Cinquième moto"
+},
+{
+"id": "clear-house-09",
+"kind": "clear",
+"note": "note-cite-des-palmiers",
+"text": "Visiter la maison à Cité des Palmiers demain, 2 chambres et un petit jardin.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:places",
+"land"
+],
+"title": "Cité des Palmiers"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-cle-chez-sa-mere",
+"text": "Moussa n'est pas venu ce matin.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"family",
+"bikes",
+"starter:family"
+],
+"title": "Clé chez sa mère"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-cle-chez-sa-mere",
+"text": "Il a laissé la clé chez sa mère.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"land",
+"bikes",
+"family"
+],
+"title": "Clé chez sa mère"
+},
+{
+"id": "distractor-102",
+"kind": "distractor",
+"note": "note-coiffeur-demain",
+"text": "Coupe de cheveux chez le coiffeur du quartier demain, 1500 pas plus.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"football"
+],
+"title": "Coiffeur demain"
+},
+{
+"id": "subtle-15",
+"kind": "subtle",
+"note": "note-cold-dey-catch-me",
+"text": "I dey shake for night, cold dey catch me, di body hot like fire.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:misc",
+"health",
+"njangi"
+],
+"title": "Cold dey catch me"
+},
+{
+"id": "clear-njangi-11",
+"kind": "clear",
+"note": "note-comptes-lus",
+"text": "Le secrétaire du njangi a lu les comptes devant les 16 membres, tout est en règle.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"land",
+"loan"
+],
+"title": "Comptes lus"
+},
+{
+"id": "clear-church-12",
+"kind": "clear",
+"note": "note-concert-de-paques",
+"text": "Hier au culte, le pasteur a remercié la chorale pour le concert de Pâques.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:beliefs",
+"land"
+],
+"title": "Concert de Pâques"
+},
+{
+"id": "distractor-115",
+"kind": "distractor",
+"note": "note-conversion-kilos",
+"text": "Convertis 3 kilos en livres, c'est pour une recette en anglais.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:education",
+"bikes"
+],
+"title": "Conversion kilos"
+},
+{
+"id": "distractor-015",
+"kind": "distractor",
+"note": "note-coque-telephone",
+"text": "Nouvelle coque de téléphone, bleue, 1500.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"bikes",
+"starter:identity"
+],
+"title": "Coque téléphone"
+},
+{
+"id": "clear-njangi-10",
+"kind": "clear",
+"note": "note-cotisation-en-retard",
+"text": "Cotisation de la semaine pas encore versée au njangi, j'ai dit à la trésorière que je passe dimanche.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"loan",
+"church"
+],
+"title": "Cotisation en retard"
+},
+{
+"id": "overlap-08",
+"kind": "overlap",
+"note": "note-cotisation-recette",
+"text": "Cotisation du samedi paid with Pascal him takings, 25000 net, na clear for this week.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"school"
+],
+"title": "Cotisation recette"
+},
+{
+"id": "clear-njangi-01",
+"kind": "clear",
+"note": "note-cotisation-samedi",
+"text": "Samedi j'ai versé ma cotisation de 25000 au njangi, la trésorière a coché mon nom dans le cahier.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"school",
+"church"
+],
+"title": "Cotisation samedi"
+},
+{
+"id": "clear-house-04",
+"kind": "clear",
+"note": "note-courant-coupe",
+"text": "ENEO don cut light again ce soir, le frigo va pourrir.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"bikes",
+"land"
+],
+"title": "Courant coupé"
+},
+{
+"id": "clear-school-01",
+"kind": "clear",
+"note": "note-cours-analytique",
+"text": "Cours de comptabilité analytique mardi et jeudi de 18h à 21h, le prof veut qu'on lise le chapitre 4 avant.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"house"
+],
+"title": "Cours analytique"
+},
+{
+"id": "clear-school-04",
+"kind": "clear",
+"note": "note-cours-d-eric",
+"text": "Eric don lend me him cours de fiscalité, faut photocopier avant le partiel.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"bikes",
+"land"
+],
+"title": "Cours d'Eric"
+},
+{
+"id": "distractor-112",
+"kind": "distractor",
+"note": "note-cours-du-dollar",
+"text": "Cours du dollar en baisse selon la radio, bonne nouvelle pour ceux qui importent.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"church",
+"bikes"
+],
+"title": "Cours du dollar"
+},
+{
+"id": "clear-school-06",
+"kind": "clear",
+"note": "note-cours-pas-rate",
+"text": "Je n'ai pas raté le cours d'hier, j'ai pris tous les exemples du plan comptable OHADA.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"njangi"
+],
+"title": "Cours pas raté"
+},
+{
+"id": "overlap-39",
+"kind": "overlap",
+"note": "note-cours-rate-2",
+"text": "J'ai raté le cours de comptabilité analytique mardi parce que la TVS est tombée en panne à Ndokoti.",
+"truth": [
+"school",
+"bikes"
+],
+"held": true,
+"top": [
+"school",
+"bikes",
+"starter:education"
+],
+"title": "Cours raté"
+},
+{
+"id": "trap-34",
+"kind": "trap",
+"note": "note-cours-rate-3",
+"text": "J'ai raté le cours de comptabilité mardi parce que la moto de Samuel est tombée en panne à Ndokoti.",
+"truth": [
+"school",
+"bikes"
+],
+"held": true,
+"top": [
+"school",
+"bikes",
+"starter:education"
+],
+"title": "Cours raté"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-cours-rate",
+"text": "Cours de comptabilité analytique ce soir à 18h.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"starter:education",
+"house"
+],
+"title": "Cours raté"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-cours-rate",
+"text": "Mais la TVS a calé à Ndokoti et j'ai raté la première heure.",
+"truth": [
+"school",
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"school",
+"football"
+],
+"title": "Cours raté"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-cours-rate",
+"text": "Samuel est venu me chercher avec la Haojue, au moins une moto qui marche.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"starter:hobbies"
+],
+"title": "Cours raté"
+},
+{
+"id": "distractor-117",
+"kind": "distractor",
+"note": "note-course-au-marche",
+"text": "Pris une moto pour aller au marché Sandaga, 500 la course, le gars roulait comme un fou.",
+"truth": [],
+"held": false,
+"top": [
+"bikes",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Course au marché"
+},
+{
+"id": "distractor-080",
+"kind": "distractor",
+"note": "note-courses-riz",
+"text": "Courses: riz 5kg, huile, tomates, oignons, sardines, savon, allumettes.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"bikes",
+"starter:misc"
+],
+"title": "Courses riz"
+},
+{
+"id": "trap-35",
+"kind": "trap",
+"note": "note-credit-cotisation",
+"text": "J'ai pris 25000 chez Tonton Jules pour payer la cotisation de samedi, sinon amende.",
+"truth": [
+"njangi",
+"loan"
+],
+"held": true,
+"top": [
+"njangi",
+"loan",
+"school"
+],
+"title": "Crédit cotisation"
+},
+{
+"id": "trap-12",
+"kind": "trap",
+"note": "note-credit-fini",
+"text": "J'ai fini de rembourser le crédit de la TVS en 2019, quel soulagement.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:media"
+],
+"title": "Crédit fini"
+},
+{
+"id": "distractor-041",
+"kind": "distractor",
+"note": "note-credit-telephone",
+"text": "Plus de crédit sur mon téléphone, recharger 1000 avant d'appeler Sandrine.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"family",
+"house"
+],
+"title": "Crédit téléphone"
+},
+{
+"id": "clear-health-01",
+"kind": "clear",
+"note": "note-crise-de-junior",
+"text": "Junior a fait une crise cette nuit, douleurs dans les jambes et fièvre à 38,9.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:family",
+"starter:medical"
+],
+"title": "Crise de Junior"
+},
+{
+"id": "clear-church-11",
+"kind": "clear",
+"note": "note-culte-de-l-avent",
+"text": "Le conseil de paroisse a décidé que le culte de l'Avent commence à 7h30.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:beliefs",
+"family"
+],
+"title": "Culte de l'Avent"
+},
+{
+"id": "clear-church-04",
+"kind": "clear",
+"note": "note-culte-dimanche",
+"text": "Culte dimanche 8h, we go carry the choir robes, ne pas arriver en retard.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:beliefs",
+"bikes"
+],
+"title": "Culte dimanche"
+},
+{
+"id": "overlap-13",
+"kind": "overlap",
+"note": "note-danger-de-defaut",
+"text": "Le chargé de clientèle a dit que je suis en danger de défaut si je rate encore l'échéance du 5.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"njangi"
+],
+"title": "Danger de défaut"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-danger-du-samedi",
+"text": "Le danger du samedi a été déplacé chez Mama Rose.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"land",
+"starter:family"
+],
+"title": "Danger du samedi"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-danger-du-samedi",
+"text": "On est seize et chacun donne vingt-cinq mille.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"bikes",
+"starter:misc"
+],
+"title": "Danger du samedi"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-danger-du-samedi",
+"text": "Après ça faut aller à la quinine chercher les résultats de Junior.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"football",
+"njangi"
+],
+"title": "Danger du samedi"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-danger-du-samedi",
+"text": "Ensuite acheter du poisson, le prix a encore monté.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"house",
+"bikes"
+],
+"title": "Danger du samedi"
+},
+{
+"id": "clear-njangi-03",
+"kind": "clear",
+"note": "note-danger-renvoye",
+"text": "Le danger de samedi est renvoyé à dimanche parce que la trésorière est en voyage, bring di carnet.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"starter:hobbies"
+],
+"title": "Danger renvoyé"
+},
+{
+"id": "subtle-18",
+"kind": "subtle",
+"note": "note-degressif",
+"text": "Madame Ngo dit que l'amortissement dégressif tombe sûrement.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"starter:topics",
+"loan",
+"land"
+],
+"title": "Dégressif"
+},
+{
+"id": "distractor-081",
+"kind": "distractor",
+"note": "note-demain-7h",
+"text": "Demain 7h, marché de Bonabéri, pas dormir tard.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"church",
+"starter:places"
+],
+"title": "Demain 7h"
+},
+{
+"id": "clear-house-07",
+"kind": "clear",
+"note": "note-demenagement-mars",
+"text": "Déménagement 1er mars, pick-up à réserver.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"church",
+"starter:causes"
+],
+"title": "Déménagement mars"
+},
+{
+"id": "distractor-034",
+"kind": "distractor",
+"note": "note-dessin-anime",
+"text": "Junior regarde le même dessin animé pour la dixième fois, je connais les chansons.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"health",
+"family"
+],
+"title": "Dessin animé"
+},
+{
+"id": "overlap-17",
+"kind": "overlap",
+"note": "note-dette-hopital",
+"text": "Doctor for la quinine say na 45000 I still owe dem for Junior crisis night, I never see how I go pay.",
+"truth": [
+"health",
+"loan"
+],
+"held": true,
+"top": [
+"health",
+"loan",
+"bikes"
+],
+"title": "Dette hôpital"
+},
+{
+"id": "clear-loan-06",
+"kind": "clear",
+"note": "note-dette-soldee",
+"text": "Je n'ai plus aucune dette envers Tonton Jules, j'ai fini de lui rembourser hier.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"land",
+"school"
+],
+"title": "Dette soldée"
+},
+{
+"id": "clear-loan-03",
+"kind": "clear",
+"note": "note-dette-tonton-jules",
+"text": "Je dois encore 150000 à Tonton Jules, il dit qu'il veut son argent avant Noël.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"land",
+"family"
+],
+"title": "Dette Tonton Jules"
+},
+{
+"id": "clear-loan-03",
+"kind": "clear",
+"note": "note-dette-tonton-jules",
+"text": "I no get am for now.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:family",
+"land"
+],
+"title": "Dette Tonton Jules"
+},
+{
+"id": "clear-loan-07",
+"kind": "clear",
+"note": "note-dettes-a-finir",
+"text": "Dettes à finir: Tonton Jules 150000, Microfinance Espoir 6 mensualités, crédit boutique 20000.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"loan",
+"starter:money",
+"njangi"
+],
+"title": "Dettes à finir"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-deux-demandes",
+"text": "Peux-tu résumer en trois lignes ce que dit le prof sur l'amortissement linéaire ?",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"loan"
+],
+"title": "Deux demandes"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-deux-demandes",
+"text": "Ensuite fais-moi une liste des pièces à vérifier sur une Haojue avant l'achat.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"starter:shopping",
+"njangi"
+],
+"title": "Deux demandes"
+},
+{
+"id": "subtle-14",
+"kind": "subtle",
+"note": "note-deux-litres",
+"text": "Faut boire deux litres d'eau par jour, c'est ce qu'ils répètent pour les globules.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"title": "Deux litres"
+},
+{
+"id": "clear-school-08",
+"kind": "clear",
+"note": "note-deuxieme-tranche",
+"text": "Deuxième tranche de scolarité 120000 à régler avant le 30 pour garder ma place au BTS.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"loan",
+"njangi"
+],
+"title": "Deuxième tranche"
+},
+{
+"id": "clear-school-02",
+"kind": "clear",
+"note": "note-devoir-droit",
+"text": "Devoir de droit commercial à rendre lundi matin, j'ai à peine commencé.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"land",
+"house"
+],
+"title": "Devoir droit"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-di-motor",
+"text": "Di motor wey Samuel dey drive no wan start.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"health"
+],
+"title": "Di motor"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-di-motor",
+"text": "I don tell am make e go leave am for Ndokoti.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"starter:places"
+],
+"title": "Di motor"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-di-motor",
+"text": "Choir practice go be Friday, we dey rehearse for Christmas.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"njangi",
+"starter:beliefs"
+],
+"title": "Di motor"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-di-motor",
+"text": "My mama voice sound tired for phone today.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"starter:family",
+"bikes",
+"health"
+],
+"title": "Di motor"
+},
+{
+"id": "subtle-07",
+"kind": "subtle",
+"note": "note-dieudonne-puni",
+"text": "Dem fine Dieudonné 2000 because he come when di book don close.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"land",
+"church",
+"starter:education"
+],
+"title": "Dieudonné puni"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-dimanche-complet",
+"text": "Dimanche matin, culte à 8h, le pasteur a prêché sur Job.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:misc",
+"njangi"
+],
+"title": "Dimanche complet"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-dimanche-complet",
+"text": "J'ai chanté avec la chorale, les ténors étaient justes pour une fois.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:misc",
+"starter:medical"
+],
+"title": "Dimanche complet"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-dimanche-complet",
+"text": "Après, direct au terrain de Bonabéri pour le match contre New Bell.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"land",
+"starter:misc"
+],
+"title": "Dimanche complet"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-dimanche-complet",
+"text": "On a perdu 2-1 et j'ai pris un coup sur le genou.",
+"truth": [
+"football",
+"health"
+],
+"held": false,
+"top": [
+"football",
+"starter:medical",
+"starter:misc"
+],
+"title": "Dimanche complet"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-dimanche-complet",
+"text": "Sandrine a mis de la glace à la maison.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"family",
+"starter:misc",
+"house"
+],
+"title": "Dimanche complet"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-dimanche-complet",
+"text": "Le soir j'ai dormi comme une pierre.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"church",
+"starter:medical"
+],
+"title": "Dimanche complet"
+},
+{
+"id": "clear-church-03",
+"kind": "clear",
+"note": "note-dime-du-mois",
+"text": "Dime du mois: 30000 déposés à l'église, the church secretary don give me receipt.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"njangi",
+"bikes"
+],
+"title": "Dime du mois"
+},
+{
+"id": "overlap-33",
+"kind": "overlap",
+"note": "note-dime-et-temple",
+"text": "Dîme 30000, contribution temple 10000, offrande culte 2000, tout noté chez le trésorier.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"njangi",
+"church",
+"school"
+],
+"title": "Dîme et temple"
+},
+{
+"id": "distractor-040",
+"kind": "distractor",
+"note": "note-diner-amis",
+"text": "Dîner chez des amis samedi soir, apporter une boisson et un dessert.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"church",
+"family"
+],
+"title": "Dîner amis"
+},
+{
+"id": "distractor-052",
+"kind": "distractor",
+"note": "note-diner-pret",
+"text": "Le diner est prêt, venez manger avant que ça refroidisse.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"bikes",
+"house"
+],
+"title": "Dîner prêt"
+},
+{
+"id": "clear-land-07",
+"kind": "clear",
+"note": "note-dossier-terrain",
+"text": "Dossier terrain: titre foncier, certificat de décès de papa, plan de bornage, requête du tribunal.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"starter:identity",
+"school"
+],
+"title": "Dossier terrain"
+},
+{
+"id": "distractor-063",
+"kind": "distractor",
+"note": "note-elle-a-dit-oui",
+"text": "Elle a dit oui finalement, on y va samedi vers 10h.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"football",
+"church"
+],
+"title": "Elle a dit oui"
+},
+{
+"id": "distractor-108",
+"kind": "distractor",
+"note": "note-embouteillage-pidgin",
+"text": "Wetin dey happen for road?",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"health",
+"njangi"
+],
+"title": "Embouteillage pidgin"
+},
+{
+"id": "distractor-108",
+"kind": "distractor",
+"note": "note-embouteillage-pidgin",
+"text": "Embouteillage encore, on don waste 2 hours.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"family",
+"bikes"
+],
+"title": "Embouteillage pidgin"
+},
+{
+"id": "distractor-074",
+"kind": "distractor",
+"note": "note-embouteillage-pont",
+"text": "Embouteillage monstre au pont du Wouri ce matin, 1h30 pour traverser.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:places",
+"bikes"
+],
+"title": "Embouteillage pont"
+},
+{
+"id": "clear-football-08",
+"kind": "clear",
+"note": "note-entrainement-mercredi",
+"text": "Entraînement mercredi 17h, apporter le ballon et les chasubles.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"church",
+"njangi"
+],
+"title": "Entraînement mercredi"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-eric-vient",
+"text": "Eric a dit qu'il passera samedi.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"church",
+"school"
+],
+"title": "Eric vient"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-eric-vient",
+"text": "Il apporte ses cours de fiscalité et on travaillera ensemble.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:topics",
+"land"
+],
+"title": "Eric vient"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-eric-vient",
+"text": "Après ça, on ira regarder le match d'Union chez lui.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:family",
+"school"
+],
+"title": "Eric vient"
+},
+{
+"id": "overlap-02",
+"kind": "overlap",
+"note": "note-espoir-short",
+"text": "Moussa no pay takings since Monday so the Espoir money for the 5 go dey short, wahala.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"football",
+"starter:money",
+"bikes"
+],
+"title": "Espoir short"
+},
+{
+"id": "distractor-031",
+"kind": "distractor",
+"note": "note-etoiles",
+"text": "Ciel dégagé ce soir, on voit toutes les étoiles depuis la cour.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:topics",
+"starter:places"
+],
+"title": "Étoiles"
+},
+{
+"id": "clear-church-08",
+"kind": "clear",
+"note": "note-etude-biblique",
+"text": "Étude biblique mercredi chez l'ancien, apporter le recueil de cantiques.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:education",
+"school"
+],
+"title": "Étude biblique"
+},
+{
+"id": "overlap-42",
+"kind": "overlap",
+"note": "note-etudiant-moto-taxi",
+"text": "Un étudiant de Kumba finance son BTS avec sa moto-taxi, c'était dans le journal, belle histoire.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"school",
+"starter:places"
+],
+"title": "Étudiant moto-taxi"
+},
+{
+"id": "clear-health-05",
+"kind": "clear",
+"note": "note-eviter-les-crises",
+"text": "Écris-moi une liste de choses à faire pour éviter les crises de drépanocytose chez un enfant de 7 ans, hydratation et froid.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"family",
+"house"
+],
+"title": "Éviter les crises"
+},
+{
+"id": "clear-school-07",
+"kind": "clear",
+"note": "note-examen-juillet",
+"text": "Examen BTS juillet, réviser OHADA.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"starter:style"
+],
+"title": "Examen juillet"
+},
+{
+"id": "overlap-40",
+"kind": "overlap",
+"note": "note-exercice-taxi",
+"text": "Exercice du prof pour lundi: calculer la rentabilité d'un taxi à partir des recettes journalières, pas encore commencé.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"house",
+"bikes"
+],
+"title": "Exercice taxi"
+},
+{
+"id": "clear-land-12",
+"kind": "clear",
+"note": "note-expert-du-tribunal",
+"text": "Le tribunal a nommé un expert pour mesurer le terrain, passage prévu en février.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"starter:work"
+],
+"title": "Expert du tribunal"
+},
+{
+"id": "clear-house-10",
+"kind": "clear",
+"note": "note-facture-d-eau",
+"text": "Facture d'eau Camwater de ce mois: 7500, le compteur est dans la cour.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"loan",
+"starter:identity"
+],
+"title": "Facture d'eau"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-facture-de-la-transfusion",
+"text": "La clinique a gardé la carte de Junior en attendant que je solde.",
+"truth": [
+"health",
+"loan"
+],
+"held": false,
+"top": [
+"health",
+"loan",
+"land"
+],
+"title": "Facture de la transfusion"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-facture-de-la-transfusion",
+"text": "Il reste 35000 sur la facture de la transfusion.",
+"truth": [
+"health",
+"loan"
+],
+"held": false,
+"top": [
+"health",
+"school",
+"njangi"
+],
+"title": "Facture de la transfusion"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-facture-de-la-transfusion",
+"text": "Dimanche il fera beau, on ira à la plage de Limbé.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"bikes",
+"church"
+],
+"title": "Facture de la transfusion"
+},
+{
+"id": "overlap-23",
+"kind": "overlap",
+"note": "note-fievre-a-la-maison",
+"text": "Toute la famille à la maison a de la fièvre, Junior et Sandrine sont chez le docteur ce matin.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"family",
+"starter:family"
+],
+"title": "Fièvre à la maison"
+},
+{
+"id": "distractor-087",
+"kind": "distractor",
+"note": "note-file-banque",
+"text": "File d'attente d'une heure à la banque pour retirer 20000, j'ai failli partir.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"loan",
+"starter:money"
+],
+"title": "File banque"
+},
+{
+"id": "distractor-024",
+"kind": "distractor",
+"note": "note-film-moyen",
+"text": "L'intérêt du film moyen, trop long, je me suis endormi à la moitié.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"loan",
+"starter:style"
+],
+"title": "Film moyen"
+},
+{
+"id": "distractor-068",
+"kind": "distractor",
+"note": "note-film-nigerian",
+"text": "Ce film nigérian est trop long, e no end at all, mais Sandrine aime.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"family",
+"njangi"
+],
+"title": "Film nigérian"
+},
+{
+"id": "trap-21",
+"kind": "trap",
+"note": "note-film-pasteur",
+"text": "Dans le film nigérian, le héros prie le pasteur de sauver sa maison, trop dramatique.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"church",
+"family"
+],
+"title": "Film pasteur"
+},
+{
+"id": "overlap-11",
+"kind": "overlap",
+"note": "note-fine-du-danger",
+"text": "I borrow 30000 from Tonton Jules to pay the danger fine, so now I dey owe two people.",
+"truth": [
+"njangi",
+"loan"
+],
+"held": true,
+"top": [
+"njangi",
+"loan",
+"starter:money"
+],
+"title": "Fine du danger"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-fini-en-2019",
+"text": "En 2019 j'ai fini de rembourser le crédit de la première moto.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"starter:money"
+],
+"title": "Fini en 2019"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-fini-en-2019",
+"text": "Depuis, plus aucun retard avec Espoir.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"land",
+"house"
+],
+"title": "Fini en 2019"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-fini-en-2019",
+"text": "Mon père disait toujours que la dette est une chaîne.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"school",
+"starter:money"
+],
+"title": "Fini en 2019"
+},
+{
+"id": "clear-njangi-08",
+"kind": "clear",
+"note": "note-fond-de-caisse",
+"text": "Le fond de caisse du njangi a été compté, il y a 1.250.000 dans la boite, la trésorière a signé.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"land",
+"loan"
+],
+"title": "Fond de caisse"
+},
+{
+"id": "distractor-025",
+"kind": "distractor",
+"note": "note-fou-rire-journee",
+"text": "Ça m'a fait rire toute la journée, je ne m'en remets pas.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"church",
+"bikes"
+],
+"title": "Fou rire journée"
+},
+{
+"id": "distractor-069",
+"kind": "distractor",
+"note": "note-fou-rire",
+"text": "Crise de fou rire avec Sandrine devant la télé hier soir, on pleurait presque.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"house"
+],
+"title": "Fou rire"
+},
+{
+"id": "multi-46",
+"kind": "multi",
+"note": "note-frais-du-bts",
+"text": "Les frais de la 2e tranche, 120000, sont à payer avant le 30.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"loan",
+"njangi"
+],
+"title": "Frais du BTS"
+},
+{
+"id": "multi-46",
+"kind": "multi",
+"note": "note-frais-du-bts",
+"text": "Je vais demander à Espoir une avance pour les couvrir.",
+"truth": [
+"school",
+"loan"
+],
+"held": true,
+"top": [
+"school",
+"loan",
+"starter:money"
+],
+"title": "Frais du BTS"
+},
+{
+"id": "distractor-124",
+"kind": "distractor",
+"note": "note-frigo-plein",
+"text": "Pas de courses aujourd'hui, le frigo tiendra jusqu'à demain.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"starter:misc"
+],
+"title": "Frigo plein"
+},
+{
+"id": "distractor-006",
+"kind": "distractor",
+"note": "note-fruits",
+"text": "Fruits: mangues, papayes, ananas, bananes douces.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"starter:values"
+],
+"title": "Fruits"
+},
+{
+"id": "multi-50",
+"kind": "multi",
+"note": "note-fuite-de-la-cuisine",
+"text": "Il a plu toute la nuit.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:shopping",
+"family"
+],
+"title": "Fuite de la cuisine"
+},
+{
+"id": "multi-50",
+"kind": "multi",
+"note": "note-fuite-de-la-cuisine",
+"text": "Le toit de la cuisine fuit à côté du frigo.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:shopping"
+],
+"title": "Fuite de la cuisine"
+},
+{
+"id": "multi-50",
+"kind": "multi",
+"note": "note-fuite-de-la-cuisine",
+"text": "J'ai mis un seau et je me suis recouché.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"starter:misc",
+"school"
+],
+"title": "Fuite de la cuisine"
+},
+{
+"id": "multi-50",
+"kind": "multi",
+"note": "note-fuite-de-la-cuisine",
+"text": "Ce matin Pascal a ramené 5500 comme d'habitude.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"starter:money",
+"house"
+],
+"title": "Fuite de la cuisine"
+},
+{
+"id": "distractor-118",
+"kind": "distractor",
+"note": "note-gateau-voisine",
+"text": "Gâteau d'anniversaire de la voisine, vendredi, 16h.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"church",
+"starter:causes"
+],
+"title": "Gâteau voisine"
+},
+{
+"id": "overlap-50",
+"kind": "overlap",
+"note": "note-genou-et-union",
+"text": "Union Douala a perdu 2-1 hier soir, l'arbitre était vendu.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"bikes",
+"land"
+],
+"title": "Genou et Union"
+},
+{
+"id": "overlap-50",
+"kind": "overlap",
+"note": "note-genou-et-union",
+"text": "Dimanche mon genou m'a lâché en deuxième mi-temps, docteur dit pas de foot pendant 3 semaines.",
+"truth": [
+"health",
+"football"
+],
+"held": true,
+"top": [
+"football",
+"health",
+"starter:medical"
+],
+"title": "Genou et Union"
+},
+{
+"id": "overlap-50",
+"kind": "overlap",
+"note": "note-genou-et-union",
+"text": "Je dis à l'équipe que je ne viens plus.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:beliefs",
+"house"
+],
+"title": "Genou et Union"
+},
+{
+"id": "multi-49",
+"kind": "multi",
+"note": "note-geometre-samedi-2",
+"text": "Le géomètre vient samedi.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"church",
+"starter:topics"
+],
+"title": "Géomètre samedi"
+},
+{
+"id": "multi-49",
+"kind": "multi",
+"note": "note-geometre-samedi-2",
+"text": "Prévoir de l'argent pour sa journée.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"church"
+],
+"title": "Géomètre samedi"
+},
+{
+"id": "multi-49",
+"kind": "multi",
+"note": "note-geometre-samedi-2",
+"text": "Les voisins seront là aussi, apparemment.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"starter:topics"
+],
+"title": "Géomètre samedi"
+},
+{
+"id": "multi-49",
+"kind": "multi",
+"note": "note-geometre-samedi-2",
+"text": "Dimanche on a match, il faudra que je rentre à temps.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"starter:places"
+],
+"title": "Géomètre samedi"
+},
+{
+"id": "trap-24",
+"kind": "trap",
+"note": "note-geometre-samedi-3",
+"text": "Faut voir, je crois que le géomètre vient samedi pour la borne.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"church"
+],
+"title": "Géomètre samedi"
+},
+{
+"id": "clear-land-03",
+"kind": "clear",
+"note": "note-geometre-samedi",
+"text": "Le géomètre dit say il vient borner le terrain samedi, faut envoyer l'argent pour son transport.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"house",
+"bikes"
+],
+"title": "Géomètre samedi"
+},
+{
+"id": "distractor-070",
+"kind": "distractor",
+"note": "note-groupe-bar",
+"text": "The generator noise from the bar dey too much, impossible de dormir avant minuit.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"njangi"
+],
+"title": "Groupe bar"
+},
+{
+"id": "clear-school-10",
+"kind": "clear",
+"note": "note-groupe-de-revision",
+"text": "Groupe de révision samedi matin chez Eric pour les écritures de clôture.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"church",
+"starter:work"
+],
+"title": "Groupe de révision"
+},
+{
+"id": "clear-bikes-12",
+"kind": "clear",
+"note": "note-haojue-occasion-akwa",
+"text": "Prix d'une Haojue d'occasion à Akwa: 380000 avec carte grise.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"house"
+],
+"title": "Haojue occasion Akwa"
+},
+{
+"id": "clear-bikes-12",
+"kind": "clear",
+"note": "note-haojue-occasion-akwa",
+"text": "Voir si le vendeur baisse.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"bikes",
+"loan"
+],
+"title": "Haojue occasion Akwa"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-hero-et-caisse",
+"text": "Le soudeur a pris 12000 cash pour la Hero.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"loan"
+],
+"title": "Hero et caisse"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-hero-et-caisse",
+"text": "Pour le moteur de la Haojue je vais emprunter 100000 à la caisse du njangi.",
+"truth": [
+"bikes",
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"loan"
+],
+"title": "Hero et caisse"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-hero-et-caisse",
+"text": "Le tour de Mama Rose est ce mois, c'est elle qui prend.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"family",
+"starter:family"
+],
+"title": "Hero et caisse"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-how-far",
+"text": "How far?",
+"truth": [],
+"held": true,
+"top": [
+"land",
+"starter:places",
+"starter:values"
+],
+"title": "How far"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-how-far",
+"text": "Ça va ou quoi, depuis hier je t'ai pas vu au quartier.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"house"
+],
+"title": "How far"
+},
+{
+"id": "overlap-18",
+"kind": "overlap",
+"note": "note-interet-hydroxyuree",
+"text": "Le docteur dit que l'intérêt de l'hydroxyurée c'est de réduire les crises de Junior, 18000 la boite payée cash.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:media",
+"loan"
+],
+"title": "Intérêt hydroxyurée"
+},
+{
+"id": "distractor-089",
+"kind": "distractor",
+"note": "note-jeu-de-dames",
+"text": "Junior m'a battu trois fois aux dames, il se prend pour un champion.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"health",
+"starter:hobbies"
+],
+"title": "Jeu de dames"
+},
+{
+"id": "distractor-078",
+"kind": "distractor",
+"note": "note-jeux-enfants",
+"text": "Donne-moi cinq idées de jeux pour occuper des enfants de 7 ans un dimanche pluvieux.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"house",
+"starter:hobbies"
+],
+"title": "Jeux enfants"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-journee-longue",
+"text": "Journée longue.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"njangi",
+"starter:media"
+],
+"title": "Journée longue"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-journee-longue",
+"text": "Cours de comptabilité jusqu'à 21h, on a fait les amortissements.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"njangi",
+"house"
+],
+"title": "Journée longue"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-journee-longue",
+"text": "En sortant, Pascal m'a appelé: la chaine de la Haojue a encore cassé.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"starter:hobbies"
+],
+"title": "Journée longue"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-journee-longue",
+"text": "J'ai dit de la laisser à Ndokoti, je passe demain.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"starter:places",
+"bikes",
+"family"
+],
+"title": "Journée longue"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-journee-longue",
+"text": "Rentré à 22h30, Sandrine avait gardé le dîner.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"house",
+"church"
+],
+"title": "Journée longue"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-journee-longue",
+"text": "Junior dormait déjà, sa toux est passée.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:family",
+"family"
+],
+"title": "Journée longue"
+},
+{
+"id": "distractor-005",
+"kind": "distractor",
+"note": "note-journee-tranquille",
+"text": "Rien de spécial aujourd'hui, journée tranquille, pas de pluie non plus.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:misc",
+"church"
+],
+"title": "Journée tranquille"
+},
+{
+"id": "distractor-014",
+"kind": "distractor",
+"note": "note-journee-vide",
+"text": "Hier je n'ai rien fait du tout, j'ai juste regardé la pluie par la fenêtre.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"family",
+"house"
+],
+"title": "Journée vide"
+},
+{
+"id": "subtle-22",
+"kind": "subtle",
+"note": "note-juge-absent",
+"text": "Renvoyé encore, le juge était absent, on reprend le 12 décembre.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"loan",
+"starter:identity"
+],
+"title": "Juge absent"
+},
+{
+"id": "subtle-10",
+"kind": "subtle",
+"note": "note-jules-attend",
+"text": "Jules attend toujours son argent, je lui ai promis fin du mois.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"njangi",
+"bikes"
+],
+"title": "Jules attend"
+},
+{
+"id": "overlap-38",
+"kind": "overlap",
+"note": "note-jules-veut-ses-sous",
+"text": "Tonton Jules a déménagé à Akwa mais il veut toujours ses 150000 avant la fin du mois.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"njangi",
+"bikes"
+],
+"title": "Jules veut ses sous"
+},
+{
+"id": "distractor-020",
+"kind": "distractor",
+"note": "note-jus-mangue",
+"text": "Jus de mangue ce matin, il était vraiment très frais et pas cher.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"house",
+"health"
+],
+"title": "Jus mangue"
+},
+{
+"id": "subtle-28",
+"kind": "subtle",
+"note": "note-la-aigu",
+"text": "Ténor: il manque un la aigu sur le Gloire à Dieu.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"starter:hobbies"
+],
+"title": "La aigu"
+},
+{
+"id": "subtle-11",
+"kind": "subtle",
+"note": "note-le-5-du-mois",
+"text": "Chaque 5 du mois mon téléphone bipe avant même que je me réveille: 48k partis.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"family",
+"njangi"
+],
+"title": "Le 5 du mois"
+},
+{
+"id": "subtle-01",
+"kind": "subtle",
+"note": "note-le-jaune",
+"text": "Pascal a ramené le jaune sans rétroviseur, il jure que c'est un camion.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"house",
+"land"
+],
+"title": "Le jaune"
+},
+{
+"id": "subtle-21",
+"kind": "subtle",
+"note": "note-le-ruban",
+"text": "Le monsieur en costume a mesuré avec le ruban pendant que Tonton regardait de loin.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"njangi",
+"church"
+],
+"title": "Le ruban"
+},
+{
+"id": "subtle-25",
+"kind": "subtle",
+"note": "note-les-basses",
+"text": "Les basses sont tjrs en retard, on a repris le même passage six fois.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"health"
+],
+"title": "Les basses"
+},
+{
+"id": "subtle-31",
+"kind": "subtle",
+"note": "note-les-toles",
+"text": "Un monsieur prend 80k pour les tôles du toit de Maman, à confirmer.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"house",
+"bikes"
+],
+"title": "Les tôles"
+},
+{
+"id": "subtle-06",
+"kind": "subtle",
+"note": "note-ligne-rouge",
+"text": "Le cahier a une ligne rouge à côté de mon nom, la trésorière l'a bien vu.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"starter:identity",
+"school",
+"njangi"
+],
+"title": "Ligne rouge"
+},
+{
+"id": "clear-football-03",
+"kind": "clear",
+"note": "note-lions-vendredi",
+"text": "Lions Indomptables play Friday, we go watch for the bar avec les gars.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"starter:places",
+"church"
+],
+"title": "Lions vendredi"
+},
+{
+"id": "trap-27",
+"kind": "trap",
+"note": "note-liste-semaine",
+"text": "Cette semaine: cotisation 25k, plaquettes TVS, riz, savon",
+"truth": [
+"njangi",
+"bikes"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"starter:shopping"
+],
+"title": "Liste semaine"
+},
+{
+"id": "trap-05",
+"kind": "trap",
+"note": "note-loto-yaounde",
+"text": "A la radio: un chauffeur de moto-taxi de Yaoundé a gagné au loto, toute la ville en parle.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"family",
+"njangi"
+],
+"title": "Loto Yaoundé"
+},
+{
+"id": "overlap-37",
+"kind": "overlap",
+"note": "note-loyer-augmente",
+"text": "Le bailleur dit que l'intérêt du quartier a monté et il augmente le loyer de 10000 sans prévenir.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"land",
+"loan"
+],
+"title": "Loyer augmenté"
+},
+{
+"id": "clear-house-01",
+"kind": "clear",
+"note": "note-loyer-du-5",
+"text": "Loyer de Bonabéri 60000, le bailleur passe le 5 pour l'encaisser.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"loan",
+"land"
+],
+"title": "Loyer du 5"
+},
+{
+"id": "clear-house-06",
+"kind": "clear",
+"note": "note-loyer-stable",
+"text": "Le bailleur n'a pas augmenté le loyer cette année, c'est déjà ça.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:topics",
+"loan"
+],
+"title": "Loyer stable"
+},
+{
+"id": "clear-house-03",
+"kind": "clear",
+"note": "note-maison-logpom",
+"text": "Maison à Logpom: deux chambres, salon, dem talk 55000 par mois, visite samedi 10h.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"land",
+"starter:identity"
+],
+"title": "Maison Logpom"
+},
+{
+"id": "clear-health-11",
+"kind": "clear",
+"note": "note-mal-au-dos",
+"text": "J'ai mal au dos et la tension monte encore, je dois prendre rendez-vous à la clinique.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"house"
+],
+"title": "Mal au dos"
+},
+{
+"id": "clear-njangi-04",
+"kind": "clear",
+"note": "note-mama-rose",
+"text": "Mama Rose don collect her turn today, all 16 of us don pay.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"starter:family",
+"starter:beliefs"
+],
+"title": "Mama Rose"
+},
+{
+"id": "clear-njangi-04",
+"kind": "clear",
+"note": "note-mama-rose",
+"text": "Mon tour reste en mars.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"family",
+"njangi",
+"land"
+],
+"title": "Mama Rose"
+},
+{
+"id": "multi-44",
+"kind": "multi",
+"note": "note-maman-70-ans",
+"text": "Maman a 70 ans en janvier, on monte tous au village.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"starter:family",
+"church"
+],
+"title": "Maman 70 ans"
+},
+{
+"id": "multi-44",
+"kind": "multi",
+"note": "note-maman-70-ans",
+"text": "Il faudra louer un minibus, 120000 pour tout le monde.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"house",
+"starter:places"
+],
+"title": "Maman 70 ans"
+},
+{
+"id": "multi-44",
+"kind": "multi",
+"note": "note-maman-70-ans",
+"text": "Je mettrai de côté sur les recettes des motos.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"family",
+"starter:misc"
+],
+"title": "Maman 70 ans"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-maman-a-l-hopital",
+"text": "Maman est à l'hôpital de Bafoussam, le palu a tourné mal.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"family",
+"health",
+"bikes"
+],
+"title": "Maman à l'hôpital"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-maman-a-l-hopital",
+"text": "J'ai emprunté 80000 à Tonton Jules pour les frais.",
+"truth": [
+"health",
+"loan",
+"family"
+],
+"held": true,
+"top": [
+"loan",
+"health",
+"school"
+],
+"title": "Maman à l'hôpital"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-maman-a-l-hopital",
+"text": "Carine est montée du lycée pour rester avec elle cette semaine.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"health"
+],
+"title": "Maman à l'hôpital"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-maman-call-me",
+"text": "Maman call me from village, she say di roof don leak again.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:misc",
+"starter:family"
+],
+"title": "Maman call me"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-maman-call-me",
+"text": "I go send her 50k before Sunday.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"njangi",
+"starter:family"
+],
+"title": "Maman call me"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-maman-call-me",
+"text": "Pastor say make we pray for di rain too.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:family",
+"starter:misc"
+],
+"title": "Maman call me"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-maman-call-me",
+"text": "Water no dey for house since morning.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"starter:family",
+"health"
+],
+"title": "Maman call me"
+},
+{
+"id": "distractor-001",
+"kind": "distractor",
+"note": "note-mangues-mures",
+"text": "Les mangues sont mûres, tout le quartier sent le sucre.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"family",
+"house"
+],
+"title": "Mangues mûres"
+},
+{
+"id": "distractor-075",
+"kind": "distractor",
+"note": "note-marche-de-nuit",
+"text": "Il paraît que le marché de nuit ouvre de nouveau jeudi, à voir.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:places",
+"starter:causes"
+],
+"title": "Marché de nuit"
+},
+{
+"id": "distractor-029",
+"kind": "distractor",
+"note": "note-marche-samedi",
+"text": "Marché samedi: plantain, ndolé, poisson, piment, gingembre.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"family",
+"starter:shopping"
+],
+"title": "Marché samedi"
+},
+{
+"id": "clear-family-12",
+"kind": "clear",
+"note": "note-mariage-cousine",
+"text": "Maman dit que la cousine Jeanne se marie en avril au village, il faut prévoir le voyage.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"starter:beliefs"
+],
+"title": "Mariage cousine"
+},
+{
+"id": "trap-11",
+"kind": "trap",
+"note": "note-mariage-edea",
+"text": "Moussa m'a dit que sa petite soeur se marie à Edea samedi, il m'a invité.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"starter:beliefs",
+"bikes"
+],
+"title": "Mariage Edea"
+},
+{
+"id": "clear-football-06",
+"kind": "clear",
+"note": "note-match-annule",
+"text": "On n'a pas joué dimanche, le terrain était inondé après la pluie.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"starter:work"
+],
+"title": "Match annulé"
+},
+{
+"id": "clear-football-01",
+"kind": "clear",
+"note": "note-match-new-bell",
+"text": "Match dimanche contre New Bell, 15h au terrain de Bonabéri.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"church",
+"starter:hobbies"
+],
+"title": "Match New Bell"
+},
+{
+"id": "subtle-38",
+"kind": "subtle",
+"note": "note-match-nul",
+"text": "Union a encore fait match nul à domicile, mon voisin ne me parle plus.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"starter:beliefs"
+],
+"title": "Match nul"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-mediation-du-pasteur",
+"text": "Tonton Joseph a encore dit au marché que le terrain est à lui.",
+"truth": [
+"land",
+"family"
+],
+"held": true,
+"top": [
+"land",
+"loan",
+"church"
+],
+"title": "Mediation du pasteur"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-mediation-du-pasteur",
+"text": "Le pasteur Ngu veut nous réunir dimanche pour la médiation sur le terrain.",
+"truth": [
+"church",
+"land"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"football"
+],
+"title": "Mediation du pasteur"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-mediation-du-pasteur",
+"text": "Maman a signé un papier en 2003 sans rien dire à personne.",
+"truth": [
+"family",
+"land"
+],
+"held": true,
+"top": [
+"land",
+"family",
+"church"
+],
+"title": "Mediation du pasteur"
+},
+{
+"id": "distractor-059",
+"kind": "distractor",
+"note": "note-melodie-tete",
+"text": "Cette mélodie me trotte dans la tête depuis ce matin, impossible de la chasser.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"starter:media",
+"starter:misc"
+],
+"title": "Mélodie tête"
+},
+{
+"id": "overlap-01",
+"kind": "overlap",
+"note": "note-mensualite-tvs",
+"text": "La mensualité du crédit de la TVS tombe le 5 et Moussa n'a toujours rien versé cette semaine.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"starter:money"
+],
+"title": "Mensualité TVS"
+},
+{
+"id": "clear-family-05",
+"kind": "clear",
+"note": "note-message-70-ans",
+"text": "Écris un message chaleureux en français pour souhaiter les 70 ans de Maman Thérèse en janvier.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"church",
+"starter:style"
+],
+"title": "Message 70 ans"
+},
+{
+"id": "clear-land-05",
+"kind": "clear",
+"note": "note-message-a-l-avocat",
+"text": "Rédige un message poli pour demander à Maître Fotso où en est la procédure pour le titre foncier de Bafoussam.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"family",
+"land",
+"starter:style"
+],
+"title": "Message à l'avocat"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-message-au-bailleur",
+"text": "Peux-tu m'écrire un message poli pour le bailleur ?",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:style"
+],
+"title": "Message au bailleur"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-message-au-bailleur",
+"text": "Dis-lui que je paie le loyer de Bonabéri le 10 au lieu du 5.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:identity"
+],
+"title": "Message au bailleur"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-message-au-bailleur",
+"text": "Et rappelle-moi de verser la cotisation du samedi.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"house",
+"family",
+"loan"
+],
+"title": "Message au bailleur"
+},
+{
+"id": "trap-22",
+"kind": "trap",
+"note": "note-message-bailleur",
+"text": "Écris-moi un message poli pour demander au bailleur de réparer le robinet de la cuisine.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:style"
+],
+"title": "Message bailleur"
+},
+{
+"id": "distractor-058",
+"kind": "distractor",
+"note": "note-meteo-demain",
+"text": "Dis-moi s'il va pleuvoir à Douala demain après-midi, je dois étendre le linge.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"house",
+"bikes"
+],
+"title": "Météo demain"
+},
+{
+"id": "distractor-065",
+"kind": "distractor",
+"note": "note-moins-cher",
+"text": "Bon, c'était moins cher que prévu, 3500 au lieu de 5000.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"loan",
+"njangi"
+],
+"title": "Moins cher"
+},
+{
+"id": "multi-47",
+"kind": "multi",
+"note": "note-mois-dur",
+"text": "Le mois est dur: la Haojue est en panne, la cotisation du samedi arrive et Espoir prélève le 5.",
+"truth": [
+"bikes",
+"njangi",
+"loan"
+],
+"held": true,
+"top": [
+"njangi",
+"loan",
+"bikes"
+],
+"title": "Mois dur"
+},
+{
+"id": "multi-47",
+"kind": "multi",
+"note": "note-mois-dur",
+"text": "Je n'ai dormi que quatre heures.",
+"truth": [],
+"held": false,
+"top": [
+"starter:medical",
+"starter:misc",
+"health"
+],
+"title": "Mois dur"
+},
+{
+"id": "multi-47",
+"kind": "multi",
+"note": "note-mois-dur",
+"text": "Demain je vois Pascal à 7h.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"church",
+"bikes",
+"family"
+],
+"title": "Mois dur"
+},
+{
+"id": "distractor-091",
+"kind": "distractor",
+"note": "note-mon-but",
+"text": "Mon but cette semaine: dormir 7h minimum et finir le roman.",
+"truth": [],
+"held": true,
+"top": [
+"njangi",
+"loan",
+"starter:misc"
+],
+"title": "Mon but"
+},
+{
+"id": "clear-njangi-06",
+"kind": "clear",
+"note": "note-mon-tour-pas-venu",
+"text": "Je n'ai pas encore reçu mon tour au njangi, il reste cinq personnes avant moi.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"loan"
+],
+"title": "Mon tour pas venu"
+},
+{
+"id": "distractor-045",
+"kind": "distractor",
+"note": "note-monde-marche",
+"text": "Jamais vu autant de monde au marché un lundi, c'était fou.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:misc",
+"starter:causes"
+],
+"title": "Monde marché"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-moteur-mort",
+"text": "Le moteur de la Haojue est mort, le mécano veut 90000.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"land"
+],
+"title": "Moteur mort"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-moteur-mort",
+"text": "J'ai emprunté dans la caisse du njangi pour payer.",
+"truth": [
+"bikes",
+"njangi"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"loan"
+],
+"title": "Moteur mort"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-moteur-mort",
+"text": "La trésorière a noté dans le cahier.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"bikes",
+"land",
+"njangi"
+],
+"title": "Moteur mort"
+},
+{
+"id": "clear-bikes-01",
+"kind": "clear",
+"note": "note-moto-2-bruit",
+"text": "Moto 2 la Sanya a fait un bruit bizarre au démarrage, Samuel dit que c'est le kick.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"starter:medical",
+"house"
+],
+"title": "Moto 2 bruit"
+},
+{
+"id": "clear-bikes-01",
+"kind": "clear",
+"note": "note-moto-2-bruit",
+"text": "Je passe chez le mécanicien de Bonabéri demain matin.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"house",
+"school"
+],
+"title": "Moto 2 bruit"
+},
+{
+"id": "clear-bikes-09",
+"kind": "clear",
+"note": "note-moto-4-sortie",
+"text": "Moto 4 est enfin sortie du garage, la vidange et les freins ont coûté 22000.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"starter:work",
+"starter:medical"
+],
+"title": "Moto 4 sortie"
+},
+{
+"id": "clear-bikes-11",
+"kind": "clear",
+"note": "note-moto-chez-la-copine",
+"text": "Moussa a laissé la moto chez sa copine, j'ai dû aller la chercher avec Samuel à 22h.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"family",
+"starter:values"
+],
+"title": "Moto chez la copine"
+},
+{
+"id": "clear-bikes-04",
+"kind": "clear",
+"note": "note-moto-ne-demarre-pas",
+"text": "Samuel come tell me say di moto no wan start since yesterday.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"house",
+"starter:medical"
+],
+"title": "Moto ne démarre pas"
+},
+{
+"id": "clear-bikes-04",
+"kind": "clear",
+"note": "note-moto-ne-demarre-pas",
+"text": "Bougie ou carburateur, faut voir avec le mécano.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"house",
+"starter:education"
+],
+"title": "Moto ne démarre pas"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-moussa-et-espoir-2",
+"text": "Moussa n'a rien versé depuis lundi.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"family"
+],
+"title": "Moussa et Espoir"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-moussa-et-espoir-2",
+"text": "Du coup l'échéance Espoir du 5 va sortir de ma poche.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"land"
+],
+"title": "Moussa et Espoir"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-moussa-et-espoir",
+"text": "Moussa n'a rien versé hier encore.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"land"
+],
+"title": "Moussa et Espoir"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-moussa-et-espoir",
+"text": "Le chargé de clientèle appelle demain pour le retard.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"family"
+],
+"title": "Moussa et Espoir"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-moussa-et-espoir",
+"text": "Si Moussa ne paie pas, je ne pourrai pas faire l'échéance.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"family"
+],
+"title": "Moussa et Espoir"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-moussa-parti",
+"text": "Moussa est parti avec la TVS depuis ce matin.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"football",
+"bikes",
+"starter:work"
+],
+"title": "Moussa parti"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-moussa-parti",
+"text": "Il a encore rien versé.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"football",
+"land"
+],
+"title": "Moussa parti"
+},
+{
+"id": "clear-land-10",
+"kind": "clear",
+"note": "note-mutation-du-titre",
+"text": "Le titre foncier est au nom de papa, il faut le certificat de décès pour la mutation.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"house",
+"starter:identity"
+],
+"title": "Mutation du titre"
+},
+{
+"id": "distractor-084",
+"kind": "distractor",
+"note": "note-ndole-ce-soir",
+"text": "I dey hungry, make we chop ndolé for house tonight.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"health"
+],
+"title": "Ndolé ce soir"
+},
+{
+"id": "trap-15",
+"kind": "trap",
+"note": "note-ndole-junior",
+"text": "Sandrine a fait le ndolé, Junior a tout mangé et en a redemandé.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"njangi"
+],
+"title": "Ndolé Junior"
+},
+{
+"id": "subtle-08",
+"kind": "subtle",
+"note": "note-neuvieme",
+"text": "Seize personnes, seize samedis, et moi je suis le neuvième.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"starter:media",
+"school"
+],
+"title": "Neuvième"
+},
+{
+"id": "overlap-31",
+"kind": "overlap",
+"note": "note-njangi-de-la-chorale",
+"text": "Le njangi de la chorale se réunit après le culte dimanche, chaque choriste donne 5000 pour les tenues.",
+"truth": [
+"church",
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"church",
+"bikes"
+],
+"title": "Njangi de la chorale"
+},
+{
+"id": "overlap-34",
+"kind": "overlap",
+"note": "note-njangi-samedi",
+"text": "Njangi samedi: 25000 versé, la trésorière a prié avant de compter la caisse, amen.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"loan",
+"bikes"
+],
+"title": "Njangi samedi"
+},
+{
+"id": "clear-family-07",
+"kind": "clear",
+"note": "note-noel-au-village",
+"text": "Noël au village: pagnes pour Maman et Carine, riz, huile, savon, billets de bus.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:shopping",
+"church"
+],
+"title": "Noël au village"
+},
+{
+"id": "clear-school-09",
+"kind": "clear",
+"note": "note-note-de-14",
+"text": "Note de 14 en droit des sociétés, la meilleure de ma classe du soir.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"land"
+],
+"title": "Note de 14"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-notes-de-fiscalite",
+"text": "Eric a gardé mes notes de fiscalité.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"starter:identity",
+"house"
+],
+"title": "Notes de fiscalité"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-notes-de-fiscalite",
+"text": "Il me les rend mardi.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:money",
+"starter:topics"
+],
+"title": "Notes de fiscalité"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-notes-rapides",
+"text": "Tôles Maman 80k.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:topics",
+"njangi"
+],
+"title": "Notes rapides"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-notes-rapides",
+"text": "Plaquettes TVS.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"starter:media",
+"starter:topics",
+"bikes"
+],
+"title": "Notes rapides"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-notes-rapides",
+"text": "Frais 2e tranche.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"starter:topics",
+"loan",
+"school"
+],
+"title": "Notes rapides"
+},
+{
+"id": "clear-loan-11",
+"kind": "clear",
+"note": "note-nouveau-credit-refuse",
+"text": "Mon dossier de nouveau crédit est refusé, l'agence dit que mon endettement est trop haut.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:topics"
+],
+"title": "Nouveau crédit refusé"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-nouveau-numero",
+"text": "Olivier a changé de numéro.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"loan",
+"starter:media"
+],
+"title": "Nouveau numéro"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-nouveau-numero",
+"text": "Personne au village ne sait où il dort.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:media",
+"land"
+],
+"title": "Nouveau numéro"
+},
+{
+"id": "clear-football-11",
+"kind": "clear",
+"note": "note-nouveaux-maillots",
+"text": "Chacun doit 3000 au capitaine pour les nouveaux maillots de l'équipe.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"njangi",
+"starter:work"
+],
+"title": "Nouveaux maillots"
+},
+{
+"id": "clear-njangi-09",
+"kind": "clear",
+"note": "note-nouvelle-regle-absence",
+"text": "Nouvelle règle au danger: toute absence au meeting coûte 3000 d'amende.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"starter:values",
+"church"
+],
+"title": "Nouvelle règle absence"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-nouvelles-du-village",
+"text": "Junior a repris l'école ce matin, plus de fièvre.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"family",
+"health",
+"starter:topics"
+],
+"title": "Nouvelles du village"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-nouvelles-du-village",
+"text": "Maman m'a dit au téléphone que Carine est sous perfusion au centre de santé de Bafoussam.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"family",
+"health",
+"starter:topics"
+],
+"title": "Nouvelles du village"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-nouvelles-du-village",
+"text": "Je lui ai promis de monter au village en janvier pour ses 70 ans.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"church",
+"starter:topics"
+],
+"title": "Nouvelles du village"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-nuit-a-laquintinie",
+"text": "Junior a eu une crise cette nuit, fièvre et douleurs aux jambes.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:family",
+"starter:medical"
+],
+"title": "Nuit à Laquintinie"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-nuit-a-laquintinie",
+"text": "On est allés à Laquintinie, 60000 pour la transfusion, j'ai pris ça à crédit chez eux.",
+"truth": [
+"health",
+"loan"
+],
+"held": true,
+"top": [
+"health",
+"njangi",
+"starter:medical"
+],
+"title": "Nuit à Laquintinie"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-nuit-a-laquintinie",
+"text": "Il dort maintenant.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"health"
+],
+"title": "Nuit à Laquintinie"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-nuit-de-fievre",
+"text": "Junior a eu la fièvre toute la nuit.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:family",
+"family"
+],
+"title": "Nuit de fièvre"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-nuit-de-fievre",
+"text": "On l'a emmené à la quinine à 6h.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"family"
+],
+"title": "Nuit de fièvre"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-nuit-de-fievre",
+"text": "J'ai appelé Pascal pour qu'il prenne la TVS ce matin.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"health",
+"family",
+"starter:family"
+],
+"title": "Nuit de fièvre"
+},
+{
+"id": "distractor-056",
+"kind": "distractor",
+"note": "note-nyama",
+"text": "Dis nyama na wonderful, Sandrine a bien cuisiné ce soir.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"njangi"
+],
+"title": "Nyama"
+},
+{
+"id": "subtle-04",
+"kind": "subtle",
+"note": "note-odeur-de-brule",
+"text": "Rappelle-moi lundi de demander à Samuel pourquoi le jaune sent le brûlé.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"church",
+"house",
+"starter:misc"
+],
+"title": "Odeur de brûlé"
+},
+{
+"id": "distractor-085",
+"kind": "distractor",
+"note": "note-oiseaux-du-matin",
+"text": "Les oiseaux chantent dès 5h, impossible de dormir.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"church",
+"starter:misc"
+],
+"title": "Oiseaux du matin"
+},
+{
+"id": "clear-family-10",
+"kind": "clear",
+"note": "note-olivier-a-douala",
+"text": "Olivier est passé à Douala ce week-end, on a mangé du poisson braisé ensemble.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:places",
+"football"
+],
+"title": "Olivier à Douala"
+},
+{
+"id": "clear-family-04",
+"kind": "clear",
+"note": "note-olivier-silence",
+"text": "Olivier no dey answer messages depuis deux semaines, je vais appeler Maman pour savoir.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"starter:style",
+"starter:family"
+],
+"title": "Olivier silence"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-olivier-typhoide",
+"text": "Olivier a la typhoïde, il est à l'hôpital de Bafoussam depuis lundi.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"health",
+"family",
+"bikes"
+],
+"title": "Olivier typhoïde"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-olivier-typhoide",
+"text": "J'ai envoyé 30000 pour les médicaments.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"family",
+"health",
+"starter:medical"
+],
+"title": "Olivier typhoïde"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-olivier-typhoide",
+"text": "Bon, au moins Junior va mieux ce matin.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"football",
+"starter:medical"
+],
+"title": "Olivier typhoïde"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-oncle-et-certificat",
+"text": "Mon oncle Joseph est allé voir le chef du quartier à Bafoussam avec un faux papier.",
+"truth": [
+"land",
+"family"
+],
+"held": true,
+"top": [
+"land",
+"family",
+"starter:identity"
+],
+"title": "Oncle et certificat"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-oncle-et-certificat",
+"text": "Maître Fotso a demandé la copie du certificat de décès de papa.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"starter:identity",
+"school"
+],
+"title": "Oncle et certificat"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-oncle-et-certificat",
+"text": "Carine m'a envoyé un message vocal, elle arrive à Douala mardi.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:identity",
+"land"
+],
+"title": "Oncle et certificat"
+},
+{
+"id": "distractor-053",
+"kind": "distractor",
+"note": "note-orage-passe",
+"text": "La semaine dernière on a vu un orage terrible, mais cette fois pas une goutte.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"church",
+"starter:topics"
+],
+"title": "Orage passé"
+},
+{
+"id": "distractor-054",
+"kind": "distractor",
+"note": "note-orage-vient",
+"text": "Il fait lourd ce soir, on sent que l'orage va tomber avant minuit.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"church",
+"starter:places"
+],
+"title": "Orage vient"
+},
+{
+"id": "clear-njangi-12",
+"kind": "clear",
+"note": "note-ordre-des-tours",
+"text": "On a tiré l'ordre des tours du njangi pour l'année, je prends en mars et Sandrine me rappelle déjà la date.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"family",
+"starter:beliefs"
+],
+"title": "Ordre des tours"
+},
+{
+"id": "clear-health-03",
+"kind": "clear",
+"note": "note-palu-encore",
+"text": "I dey feel body pain and headache since morning, maybe palu again, faut faire le test.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"njangi"
+],
+"title": "Palu encore"
+},
+{
+"id": "trap-31",
+"kind": "trap",
+"note": "note-papier-de-maman-2",
+"text": "Maman a signé un papier chez le notaire sans nous prévenir.",
+"truth": [
+"family",
+"land"
+],
+"held": true,
+"top": [
+"land",
+"family",
+"starter:identity"
+],
+"title": "Papier de Maman"
+},
+{
+"id": "trap-31",
+"kind": "trap",
+"note": "note-papier-de-maman-2",
+"text": "Tonton Joseph dit que c'est la preuve qu'il a raison.",
+"truth": [
+"family",
+"land"
+],
+"held": true,
+"top": [
+"land",
+"church",
+"family"
+],
+"title": "Papier de Maman"
+},
+{
+"id": "overlap-26",
+"kind": "overlap",
+"note": "note-papier-de-maman",
+"text": "Tonton Joseph a fait signer un papier à Maman pour le terrain, elle ne savait pas ce qu'elle signait.",
+"truth": [
+"family",
+"land"
+],
+"held": true,
+"top": [
+"land",
+"family",
+"football"
+],
+"title": "Papier de Maman"
+},
+{
+"id": "subtle-23",
+"kind": "subtle",
+"note": "note-papier-jaune",
+"text": "Le papier jaune que papa gardait dans sa Bible, Maître Fotso dit que c'est la pièce la plus importante.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"bikes"
+],
+"title": "Papier jaune"
+},
+{
+"id": "subtle-05",
+"kind": "subtle",
+"note": "note-paquet-de-mama-rose",
+"text": "Mama Rose a ramassé tout le paquet samedi, j'attends mon tour en mars.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"family",
+"starter:shopping"
+],
+"title": "Paquet de Mama Rose"
+},
+{
+"id": "distractor-067",
+"kind": "distractor",
+"note": "note-parapluie",
+"text": "Make you no forget the umbrella, il va pleuvoir cet après-midi.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"house",
+"bikes"
+],
+"title": "Parapluie"
+},
+{
+"id": "clear-family-06",
+"kind": "clear",
+"note": "note-pas-appele-maman",
+"text": "Je n'ai pas appelé Maman cette semaine, il faut que je rattrape avant dimanche.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"church"
+],
+"title": "Pas appelé Maman"
+},
+{
+"id": "trap-06",
+"kind": "trap",
+"note": "note-pas-de-crise-2",
+"text": "Junior n'a pas eu de crise ce mois-ci, merci Seigneur.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"church",
+"health",
+"loan"
+],
+"title": "Pas de crise"
+},
+{
+"id": "clear-health-06",
+"kind": "clear",
+"note": "note-pas-de-crise",
+"text": "Junior n'a pas eu de crise depuis trois semaines, pas d'hôpital ce mois-ci.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:family",
+"family"
+],
+"title": "Pas de crise"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-pas-de-match",
+"text": "Pas de match dimanche, le terrain est fermé pour réparations.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"starter:family"
+],
+"title": "Pas de match"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-pas-de-match",
+"text": "Tant mieux, ma cheville tirée au dernier match avait besoin de repos.",
+"truth": [
+"health",
+"football"
+],
+"held": false,
+"top": [
+"football",
+"starter:medical",
+"starter:misc"
+],
+"title": "Pas de match"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-pas-de-match",
+"text": "Je vais regarder Union à la télé chez Eric.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:media",
+"house"
+],
+"title": "Pas de match"
+},
+{
+"id": "distractor-042",
+"kind": "distractor",
+"note": "note-pas-de-pain",
+"text": "Pas de pain chez la dame du coin ce matin, j'ai pris des beignets haricots.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"family",
+"bikes"
+],
+"title": "Pas de pain"
+},
+{
+"id": "distractor-055",
+"kind": "distractor",
+"note": "note-pas-de-reseau",
+"text": "Pas de réseau toute la journée, impossible d'appeler qui que ce soit.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"house",
+"loan"
+],
+"title": "Pas de réseau"
+},
+{
+"id": "clear-bikes-10",
+"kind": "clear",
+"note": "note-pascal-en-retard",
+"text": "Pascal est en retard de deux jours sur la recette, je vais passer le voir au carrefour ce soir.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"church",
+"loan"
+],
+"title": "Pascal en retard"
+},
+{
+"id": "multi-42",
+"kind": "multi",
+"note": "note-pascal-et-les-pieces",
+"text": "L'année passée Pascal a vendu les pièces de la Haojue sans me prévenir.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"land",
+"njangi"
+],
+"title": "Pascal et les pièces"
+},
+{
+"id": "multi-42",
+"kind": "multi",
+"note": "note-pascal-et-les-pieces",
+"text": "Depuis, plus de retard sur les recettes.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"church"
+],
+"title": "Pascal et les pièces"
+},
+{
+"id": "multi-42",
+"kind": "multi",
+"note": "note-pascal-et-les-pieces",
+"text": "Hier soir il a même ramené un pneu neuf.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"house",
+"starter:family"
+],
+"title": "Pascal et les pièces"
+},
+{
+"id": "multi-42",
+"kind": "multi",
+"note": "note-pascal-et-les-pieces",
+"text": "Le pain était encore chaud ce matin.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"family",
+"starter:misc"
+],
+"title": "Pascal et les pièces"
+},
+{
+"id": "overlap-43",
+"kind": "overlap",
+"note": "note-pasteur-et-joseph",
+"text": "Le pasteur va rencontrer Tonton Joseph samedi pour essayer de calmer l'affaire du terrain à Bafoussam.",
+"truth": [
+"church",
+"land"
+],
+"held": true,
+"top": [
+"land",
+"bikes",
+"church"
+],
+"title": "Pasteur et Joseph"
+},
+{
+"id": "overlap-12",
+"kind": "overlap",
+"note": "note-payout-pour-solde",
+"text": "J'ai utilisé mon payout du njangi de février pour solder les 7 mensualités qui restaient sur le prêt.",
+"truth": [
+"njangi",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"njangi",
+"starter:money"
+],
+"title": "Payout pour solde"
+},
+{
+"id": "clear-house-12",
+"kind": "clear",
+"note": "note-peinture-du-salon",
+"text": "Peinture du salon avant de quitter Bonabéri, le bailleur veut la maison propre.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"land",
+"school"
+],
+"title": "Peinture du salon"
+},
+{
+"id": "clear-loan-09",
+"kind": "clear",
+"note": "note-penalite-de-retard",
+"text": "Le contrat de prêt dit que le retard donne 5% de pénalité, j'ai relu les clauses hier soir.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"house",
+"school"
+],
+"title": "Pénalité de retard"
+},
+{
+"id": "subtle-40",
+"kind": "subtle",
+"note": "note-penalty-rate",
+"text": "Penalty raté par le capitaine, retour en silence.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"starter:values"
+],
+"title": "Penalty raté"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-pense-bete",
+"text": "Moto 2 : pneu arrière.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"starter:hobbies",
+"school"
+],
+"title": "Pense-bête"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-pense-bete",
+"text": "Plombier jeudi.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"church",
+"school"
+],
+"title": "Pense-bête"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-pense-bete",
+"text": "RDV la quinine 8h.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:medical",
+"starter:places"
+],
+"title": "Pense-bête"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-pense-bete",
+"text": "Répétition chorale ven.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:media",
+"starter:misc"
+],
+"title": "Pense-bête"
+},
+{
+"id": "distractor-095",
+"kind": "distractor",
+"note": "note-permis-neveu",
+"text": "Examen de conduite du neveu de Mama Rose, il a raté la marche arrière, la honte.",
+"truth": [],
+"held": true,
+"top": [
+"land",
+"school",
+"bikes"
+],
+"title": "Permis neveu"
+},
+{
+"id": "distractor-039",
+"kind": "distractor",
+"note": "note-petit-poeme",
+"text": "Écris un petit poème pour l'anniversaire de la voisine, quatre lignes, gentil.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:misc"
+],
+"title": "Petit poème"
+},
+{
+"id": "distractor-016",
+"kind": "distractor",
+"note": "note-petit-sermon",
+"text": "Il m'a fait un sermon de 10 minutes parce que j'ai oublié le pain, haha.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"starter:misc",
+"bikes"
+],
+"title": "Petit sermon"
+},
+{
+"id": "subtle-32",
+"kind": "subtle",
+"note": "note-petite-soeur",
+"text": "Écris-moi un message court pour souhaiter bon anniversaire à ma petite soeur.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"starter:style",
+"house"
+],
+"title": "Petite soeur"
+},
+{
+"id": "trap-23",
+"kind": "trap",
+"note": "note-peut-etre-demain",
+"text": "Peut-être demain, faut voir, je te dis.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"family"
+],
+"title": "Peut-être demain"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-peut-etre-mars",
+"text": "Peut-être que je déménage en mars, faut voir avec le bailleur.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:places",
+"land"
+],
+"title": "Peut-être mars"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-peut-etre-mars",
+"text": "Je crois que Moussa va quitter la TVS fin du mois.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"football",
+"bikes",
+"starter:work"
+],
+"title": "Peut-être mars"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-peut-etre-mars",
+"text": "Peut-être que je ferai un tour à Akwa samedi.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"starter:places",
+"njangi"
+],
+"title": "Peut-être mars"
+},
+{
+"id": "distractor-076",
+"kind": "distractor",
+"note": "note-phare-voisin",
+"text": "Le phare de la voiture du voisin éclaire jusque dans notre chambre toute la nuit.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"land"
+],
+"title": "Phare voisin"
+},
+{
+"id": "clear-health-07",
+"kind": "clear",
+"note": "note-pharmacie",
+"text": "Pharmacie: acide folique, hydroxyurée, paracétamol, sérum de réhydratation.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"school"
+],
+"title": "Pharmacie"
+},
+{
+"id": "subtle-17",
+"kind": "subtle",
+"note": "note-photo-du-tableau",
+"text": "Eric m'a envoyé la photo du tableau, le bilan d'ouverture ne s'équilibre pas.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"njangi",
+"family"
+],
+"title": "Photo du tableau"
+},
+{
+"id": "subtle-34",
+"kind": "subtle",
+"note": "note-pick-up-du-1er",
+"text": "Un pick-up à 10k pour le 1er, les cartons sont déjà dans la chambre.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"bikes",
+"starter:shopping"
+],
+"title": "Pick-up du 1er"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-pick-up-reserve",
+"text": "On quitte Bonabéri pour Logpom.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"bikes",
+"starter:places"
+],
+"title": "Pick-up réservé"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-pick-up-reserve",
+"text": "Le pick-up est réservé pour le 1er.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"bikes",
+"land"
+],
+"title": "Pick-up réservé"
+},
+{
+"id": "clear-bikes-07",
+"kind": "clear",
+"note": "note-pieces-ndokoti",
+"text": "Pièces à acheter à Ndokoti: plaquettes TVS, chaine Haojue, 2 rétros, huile 10W40.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"starter:shopping",
+"starter:places"
+],
+"title": "Pièces Ndokoti"
+},
+{
+"id": "subtle-24",
+"kind": "subtle",
+"note": "note-pierre-deplacee",
+"text": "La borne en pierre est deux mètres plus loin que sur le plan, les voisins confirment.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"njangi"
+],
+"title": "Pierre déplacée"
+},
+{
+"id": "distractor-030",
+"kind": "distractor",
+"note": "note-pirogue-dimanche",
+"text": "Tour de la ville en pirogue prévu dimanche, Junior est tout excité.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"family",
+"starter:hobbies"
+],
+"title": "Pirogue dimanche"
+},
+{
+"id": "subtle-03",
+"kind": "subtle",
+"note": "note-piston-fini",
+"text": "Le mécano de Ndokoti dit que le piston est fini, 35k avec la main d'oeuvre.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"land",
+"loan"
+],
+"title": "Piston fini"
+},
+{
+"id": "distractor-051",
+"kind": "distractor",
+"note": "note-plage-limbe",
+"text": "Maillot de bain pour la plage de Limbé, Sandrine veut une taille de plus.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"family",
+"bikes"
+],
+"title": "Plage Limbé"
+},
+{
+"id": "clear-land-08",
+"kind": "clear",
+"note": "note-plan-de-bornage",
+"text": "Le juge a demandé le plan de bornage au prochain passage, il faut que le géomètre le signe.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"starter:identity"
+],
+"title": "Plan de bornage"
+},
+{
+"id": "subtle-37",
+"kind": "subtle",
+"note": "note-plongeon",
+"text": "Le gardien de New Bell a plongé du mauvais côté trois fois, on a ri toute la route.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:topics",
+"house"
+],
+"title": "Plongeon"
+},
+{
+"id": "overlap-27",
+"kind": "overlap",
+"note": "note-plot-na-for-him",
+"text": "Carine tell me say Tonton Joseph don come the house for village talk say the plot na for him, Maman dey cry.",
+"truth": [
+"family",
+"land"
+],
+"held": true,
+"top": [
+"family",
+"land",
+"njangi"
+],
+"title": "Plot na for him"
+},
+{
+"id": "distractor-028",
+"kind": "distractor",
+"note": "note-pluie-matin",
+"text": "Il pleut depuis 5h, les rues de Bonabéri sont pleines d'eau jusqu'aux genoux.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:places",
+"church"
+],
+"title": "Pluie matin"
+},
+{
+"id": "distractor-100",
+"kind": "distractor",
+"note": "note-pluie-pidgin",
+"text": "Dis rain no go stop today, even my shoes don wet finish.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"house",
+"starter:misc"
+],
+"title": "Pluie pidgin"
+},
+{
+"id": "distractor-017",
+"kind": "distractor",
+"note": "note-plus-de-sel",
+"text": "Plus de sel dans la cuisine, passer chez la dame du coin ce soir.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:misc",
+"health"
+],
+"title": "Plus de sel"
+},
+{
+"id": "distractor-033",
+"kind": "distractor",
+"note": "note-plus-de-tomates",
+"text": "Arrivé en retard au marché, plus de tomates, Sandrine va crier.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"land",
+"starter:shopping"
+],
+"title": "Plus de tomates"
+},
+{
+"id": "clear-bikes-03",
+"kind": "clear",
+"note": "note-pneu-de-pascal",
+"text": "Pascal a crevé deux fois ce matin, il veut que je paye le pneu neuf.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"house",
+"loan"
+],
+"title": "Pneu de Pascal"
+},
+{
+"id": "clear-bikes-03",
+"kind": "clear",
+"note": "note-pneu-de-pascal",
+"text": "Ms le pneu c'est lui qui roule sur les trous, I no go pay all.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"house",
+"loan"
+],
+"title": "Pneu de Pascal"
+},
+{
+"id": "distractor-004",
+"kind": "distractor",
+"note": "note-poisson-frais",
+"text": "Poisson frais à 2500 le kilo au marché de Bonabéri, le maquereau a baissé.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"health",
+"bikes"
+],
+"title": "Poisson frais"
+},
+{
+"id": "clear-bikes-08",
+"kind": "clear",
+"note": "note-policier-deido",
+"text": "Le policier au rond-point Deido a pris 5000 à Moussa pour rien, il dit que le casque manquait.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"football"
+],
+"title": "Policier Deido"
+},
+{
+"id": "clear-bikes-08",
+"kind": "clear",
+"note": "note-policier-deido",
+"text": "Faut que je lui donne un casque neuf.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"starter:values",
+"football"
+],
+"title": "Policier Deido"
+},
+{
+"id": "distractor-064",
+"kind": "distractor",
+"note": "note-politesse",
+"text": "Devoir de politesse: saluer les voisins avant d'entrer chez eux, c'est comme ça.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"family",
+"starter:style"
+],
+"title": "Politesse"
+},
+{
+"id": "subtle-36",
+"kind": "subtle",
+"note": "note-portail-vert",
+"text": "Le monsieur du portail vert n'est pas venu ce mois-ci, donc pas de nouvelle augmentation.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"land",
+"loan"
+],
+"title": "Portail vert"
+},
+{
+"id": "trap-29",
+"kind": "trap",
+"note": "note-pot-de-mama-rose",
+"text": "C'est Mama Rose qui prend le pot samedi, elle va payer les frais d'école de ses enfants avec.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"family",
+"starter:family",
+"njangi"
+],
+"title": "Pot de Mama Rose"
+},
+{
+"id": "clear-church-02",
+"kind": "clear",
+"note": "note-preche-sur-job",
+"text": "Le pasteur a prêché sur Job dimanche, le passage sur la patience m'a touché.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:media",
+"house"
+],
+"title": "Prêche sur Job"
+},
+{
+"id": "clear-loan-01",
+"kind": "clear",
+"note": "note-prelevement-espoir",
+"text": "Microfinance Espoir a prélevé 48000 ce matin, il me reste 6 mensualités.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"loan",
+"starter:money",
+"house"
+],
+"title": "Prélèvement Espoir"
+},
+{
+"id": "overlap-16",
+"kind": "overlap",
+"note": "note-pret-analyses-junior",
+"text": "Emprunté 90000 à Tonton Jules pour les analyses et l'hydroxyurée de Junior, à rendre fin du mois.",
+"truth": [
+"health",
+"loan"
+],
+"held": true,
+"top": [
+"health",
+"loan",
+"school"
+],
+"title": "Prêt analyses Junior"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-pret-de-la-tvs",
+"text": "Le prêt de la TVS finit en mars.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:topics",
+"bikes"
+],
+"title": "Prêt de la TVS"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-pret-de-la-tvs",
+"text": "Après ça je pourrai demander pour la 5e moto.",
+"truth": [
+"bikes",
+"loan"
+],
+"held": true,
+"top": [
+"bikes",
+"loan",
+"school"
+],
+"title": "Prêt de la TVS"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-pret-de-la-tvs",
+"text": "Pascal, lui, a promis de payer 7000 par jour jusque là.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"starter:topics",
+"loan"
+],
+"title": "Prêt de la TVS"
+},
+{
+"id": "trap-08",
+"kind": "trap",
+"note": "note-priere-audience",
+"text": "Le pasteur a prié hier pour l'audience du terrain contre Tonton Joseph.",
+"truth": [
+"church",
+"land",
+"family"
+],
+"held": true,
+"top": [
+"land",
+"church",
+"bikes"
+],
+"title": "Prière audience"
+},
+{
+"id": "overlap-44",
+"kind": "overlap",
+"note": "note-priere-avant-audience",
+"text": "Écris-moi une prière courte à lire avant l'audience du 12 décembre pour que le tribunal soit juste avec le terrain de papa.",
+"truth": [
+"church",
+"land"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"house"
+],
+"title": "Prière avant audience"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-priere-pour-l-audience",
+"text": "J'ai prié ce matin pour l'audience de jeudi à Bafoussam.",
+"truth": [
+"land",
+"church"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"njangi"
+],
+"title": "Prière pour l'audience"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-priere-pour-l-audience",
+"text": "Maître Fotso dit que le juge sera plus clément si le certificat de décès est joint.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"church",
+"school"
+],
+"title": "Prière pour l'audience"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-priere-pour-l-audience",
+"text": "Le pasteur m'a donné un verset pour tenir, Psaume 27.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"land",
+"starter:education"
+],
+"title": "Prière pour l'audience"
+},
+{
+"id": "distractor-044",
+"kind": "distractor",
+"note": "note-prix-du-gaz",
+"text": "La bouteille de gaz est à 6500 maintenant partout, crise de gaz paraît-il.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:topics",
+"bikes"
+],
+"title": "Prix du gaz"
+},
+{
+"id": "distractor-101",
+"kind": "distractor",
+"note": "note-prix-poisson",
+"text": "Le poisson na 2500 now, ça a augmenté depuis dimanche.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"house",
+"health"
+],
+"title": "Prix poisson"
+},
+{
+"id": "trap-09",
+"kind": "trap",
+"note": "note-prix-trop-cher",
+"text": "On m'a dit 85000 pour ça, trop cher.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"starter:values"
+],
+"title": "Prix trop cher"
+},
+{
+"id": "clear-football-05",
+"kind": "clear",
+"note": "note-programme-endurance",
+"text": "Propose un programme d'entraînement de deux séances par semaine pour améliorer mon endurance sur le terrain le dimanche.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:hobbies",
+"starter:education"
+],
+"title": "Programme endurance"
+},
+{
+"id": "overlap-14",
+"kind": "overlap",
+"note": "note-proverbe",
+"text": "Vieux proverbe: payer une cotisation avec l'argent emprunté, c'est boire l'eau du puits en creusant le puits.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"njangi",
+"church"
+],
+"title": "Proverbe"
+},
+{
+"id": "clear-land-09",
+"kind": "clear",
+"note": "note-provision-avocat",
+"text": "Frais d'avocat pour le procès du terrain: Maître Fotso demande 200000 de provision.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"school",
+"house"
+],
+"title": "Provision avocat"
+},
+{
+"id": "trap-19",
+"kind": "trap",
+"note": "note-question-forum",
+"text": "Un étudiant de Lyon que je ne connais pas me demande sur un forum comment calculer un amortissement linéaire, aide-moi à répondre.",
+"truth": [],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"house"
+],
+"title": "Question forum"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-question-pluie",
+"text": "Peux-tu m'expliquer comment se forme la pluie?",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:education",
+"family"
+],
+"title": "Question pluie"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-question-pluie",
+"text": "Junior pose trop de questions en ce moment.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"land",
+"starter:style"
+],
+"title": "Question pluie"
+},
+{
+"id": "clear-house-05",
+"kind": "clear",
+"note": "note-questions-au-bailleur",
+"text": "Fais-moi une liste de questions à poser au propriétaire avant de signer le bail pour la maison de Logpom.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:identity",
+"starter:work"
+],
+"title": "Questions au bailleur"
+},
+{
+"id": "overlap-04",
+"kind": "overlap",
+"note": "note-radio-moto-taxi",
+"text": "A la radio: un chauffeur de moto-taxi à Garoua s'est endetté pour sa moto et on la lui a saisie, quelle histoire.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"starter:media",
+"family"
+],
+"title": "Radio moto-taxi"
+},
+{
+"id": "distractor-111",
+"kind": "distractor",
+"note": "note-rangement-jouets",
+"text": "Je compte jusqu'à dix, Junior doit ranger ses jouets sinon pas de dessin animé.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"health",
+"starter:shopping"
+],
+"title": "Rangement jouets"
+},
+{
+"id": "distractor-114",
+"kind": "distractor",
+"note": "note-rappel-coiffeur",
+"text": "Rappel: appeler le coiffeur avant midi.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"starter:family",
+"house"
+],
+"title": "Rappel coiffeur"
+},
+{
+"id": "clear-njangi-05",
+"kind": "clear",
+"note": "note-rappel-cotisation",
+"text": "Rappelle-moi chaque vendredi soir de préparer les 25000 pour le njangi du samedi.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"church",
+"loan"
+],
+"title": "Rappel cotisation"
+},
+{
+"id": "multi-43",
+"kind": "multi",
+"note": "note-rappel-d-espoir",
+"text": "Le monsieur d'Espoir a rappelé ce matin.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"church",
+"starter:topics"
+],
+"title": "Rappel d'Espoir"
+},
+{
+"id": "multi-43",
+"kind": "multi",
+"note": "note-rappel-d-espoir",
+"text": "J'ai dit la semaine prochaine, après la recette de Samuel.",
+"truth": [
+"loan",
+"bikes"
+],
+"held": true,
+"top": [
+"church",
+"bikes",
+"house"
+],
+"title": "Rappel d'Espoir"
+},
+{
+"id": "multi-43",
+"kind": "multi",
+"note": "note-rappel-d-espoir",
+"text": "Il a dit ok mais sans sourire.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"starter:values",
+"family",
+"church"
+],
+"title": "Rappel d'Espoir"
+},
+{
+"id": "overlap-32",
+"kind": "overlap",
+"note": "note-rappel-danger-eglise",
+"text": "Fais-moi un rappel pour la réunion du danger des hommes de l'église après la retraite à Kribi, apporter le cahier.",
+"truth": [
+"church",
+"njangi"
+],
+"held": true,
+"top": [
+"church",
+"family",
+"njangi"
+],
+"title": "Rappel danger église"
+},
+{
+"id": "clear-health-12",
+"kind": "clear",
+"note": "note-rappel-vaccin",
+"text": "Rappel du vaccin pneumocoque de Junior à l'hôpital Laquintinie lundi.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"church",
+"starter:identity"
+],
+"title": "Rappel vaccin"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-rappels",
+"text": "Rédige-moi un rappel pour dire à Samuel de verser les 6000 avant 20h.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"church",
+"loan",
+"starter:style"
+],
+"title": "Rappels"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-rappels",
+"text": "Ensuite note que le prélèvement d'Espoir passe lundi.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"starter:topics",
+"starter:identity",
+"loan"
+],
+"title": "Rappels"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-rappels",
+"text": "Et donne-moi une idée de menu pour dimanche midi.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"house",
+"bikes"
+],
+"title": "Rappels"
+},
+{
+"id": "clear-school-12",
+"kind": "clear",
+"note": "note-rapport-de-stage",
+"text": "Je dois rendre mon rapport de stage de BTS avant la fin du mois, j'ai encore le plan à écrire.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:style",
+"starter:work"
+],
+"title": "Rapport de stage"
+},
+{
+"id": "trap-26",
+"kind": "trap",
+"note": "note-rdv-hemato",
+"text": "RDV hémato jeudi 8h",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"land",
+"starter:medical"
+],
+"title": "Rdv hémato"
+},
+{
+"id": "clear-health-02",
+"kind": "clear",
+"note": "note-rdv-hematologue",
+"text": "RDV hématologue pour Junior jeudi à 8h, apporter le carnet de santé et les derniers résultats.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"house",
+"starter:medical"
+],
+"title": "RDV hématologue"
+},
+{
+"id": "trap-10",
+"kind": "trap",
+"note": "note-rdv-quinine",
+"text": "RDV a la quinine pour Junior mardi 8h, I dey pray make e no get crise.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"family",
+"bikes"
+],
+"title": "Rdv quinine"
+},
+{
+"id": "clear-loan-12",
+"kind": "clear",
+"note": "note-rdv-reechelonnement",
+"text": "Le chargé de prêt vient lundi à 10h pour le rendez-vous sur le rééchelonnement.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"house",
+"school"
+],
+"title": "RDV rééchelonnement"
+},
+{
+"id": "clear-land-11",
+"kind": "clear",
+"note": "note-recepisse-conservation",
+"text": "La conservation foncière de Bafoussam nous a donné un récépissé pour la demande de copie du titre.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"starter:identity",
+"loan"
+],
+"title": "Récépissé conservation"
+},
+{
+"id": "distractor-086",
+"kind": "distractor",
+"note": "note-recette-gateau",
+"text": "Recette du gâteau de ma voisine: farine, oeufs, banane très mure, beurre.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Recette gâteau"
+},
+{
+"id": "distractor-050",
+"kind": "distractor",
+"note": "note-recette-poulet",
+"text": "Donne-moi une recette simple de poulet DG pour quatre personnes avec ce qu'on a au frigo.",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"house",
+"starter:misc"
+],
+"title": "Recette poulet"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-recettes-en-exercice",
+"text": "Je vais utiliser la feuille de recettes des motos comme exercice de comptabilité.",
+"truth": [
+"school",
+"bikes"
+],
+"held": true,
+"top": [
+"school",
+"bikes",
+"njangi"
+],
+"title": "Recettes en exercice"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-recettes-en-exercice",
+"text": "Prof Ngo a déjà dit oui pour le cas pratique.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"land"
+],
+"title": "Recettes en exercice"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-recettes-en-exercice",
+"text": "Il faudra que Pascal me donne les chiffres de janvier.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"school",
+"njangi"
+],
+"title": "Recettes en exercice"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-recettes-en-exercice",
+"text": "On mange quoi ce soir ?",
+"truth": [],
+"held": true,
+"top": [
+"bikes",
+"house",
+"starter:misc"
+],
+"title": "Recettes en exercice"
+},
+{
+"id": "clear-bikes-02",
+"kind": "clear",
+"note": "note-recettes-semaine",
+"text": "Recette de la semaine: Pascal 38000, Samuel 41500, Moussa 29000.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"family"
+],
+"title": "Recettes semaine"
+},
+{
+"id": "clear-bikes-02",
+"kind": "clear",
+"note": "note-recettes-semaine",
+"text": "Moussa baisse encore.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"football",
+"land"
+],
+"title": "Recettes semaine"
+},
+{
+"id": "clear-loan-08",
+"kind": "clear",
+"note": "note-regle-remboursement",
+"text": "Rembourser le crédit en entier avant de demander un nouveau prêt, c'est la règle que je me donne.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"loan",
+"starter:values",
+"starter:money"
+],
+"title": "Règle remboursement"
+},
+{
+"id": "distractor-002",
+"kind": "distractor",
+"note": "note-remind-barber",
+"text": "Remind me to call the barber at 10am, I need a haircut before Saturday.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:family",
+"church"
+],
+"title": "Remind barber"
+},
+{
+"id": "distractor-107",
+"kind": "distractor",
+"note": "note-rendez-vous-car",
+"text": "Rendez-vous devant l'église catholique de Bonabéri pour prendre le car à 6h, ne pas oublier ma veste.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"house",
+"bikes"
+],
+"title": "Rendez-vous car"
+},
+{
+"id": "overlap-46",
+"kind": "overlap",
+"note": "note-repere-du-geometre",
+"text": "L'ancienne église de Bafoussam sert de repère au géomètre pour borner le terrain samedi.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"church",
+"family"
+],
+"title": "Repère du géomètre"
+},
+{
+"id": "clear-church-01",
+"kind": "clear",
+"note": "note-repetition-chorale",
+"text": "Répétition de chorale vendredi 19h, on prépare le chant de Noël, tenors devant.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:hobbies",
+"land"
+],
+"title": "Répétition chorale"
+},
+{
+"id": "clear-church-06",
+"kind": "clear",
+"note": "note-repetitions-assidues",
+"text": "Je n'ai manqué aucune répétition de chorale ce trimestre.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"school",
+"starter:misc"
+],
+"title": "Répétitions assidues"
+},
+{
+"id": "clear-land-02",
+"kind": "clear",
+"note": "note-requete-maitre-fotso",
+"text": "Maître Fotso va déposer la requête au tribunal de première instance cette semaine.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"starter:topics",
+"bikes"
+],
+"title": "Requête Maître Fotso"
+},
+{
+"id": "clear-health-10",
+"kind": "clear",
+"note": "note-resultat-sang",
+"text": "Résultat de la numération sanguine de Junior: hémoglobine 7,8, le médecin veut le revoir.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"loan",
+"land"
+],
+"title": "Résultat sang"
+},
+{
+"id": "distractor-090",
+"kind": "distractor",
+"note": "note-retour-coiffeur",
+"text": "Retour du coiffeur, trop court, dommage.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"football",
+"loan"
+],
+"title": "Retour coiffeur"
+},
+{
+"id": "clear-church-07",
+"kind": "clear",
+"note": "note-retraite-kribi",
+"text": "Retraite des hommes Kribi, inscription dimanche.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"football",
+"starter:beliefs"
+],
+"title": "Retraite Kribi"
+},
+{
+"id": "trap-04",
+"kind": "trap",
+"note": "note-reunion-ce-soir",
+"text": "Ce soir reunion du danger chez Mama Rose, apporter 25k.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"loan",
+"family"
+],
+"title": "Réunion ce soir"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-reve-elephant",
+"text": "Salut, bien dormi?",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"starter:misc",
+"starter:places"
+],
+"title": "Rêve éléphant"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-reve-elephant",
+"text": "Moi j'ai fait un rêve bizarre avec un éléphant.",
+"truth": [],
+"held": true,
+"top": [
+"school",
+"church",
+"starter:misc"
+],
+"title": "Rêve éléphant"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-rien-paye",
+"text": "Je n'ai pas payé le dime ce mois-ci.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"school"
+],
+"title": "Rien payé"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-rien-paye",
+"text": "Aucun bruit de Moussa depuis hier, ni argent ni moto.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"family",
+"land"
+],
+"title": "Rien payé"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-rien-paye",
+"text": "Le prélèvement d'Espoir n'est pas passé non plus, tant mieux.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"land",
+"school"
+],
+"title": "Rien payé"
+},
+{
+"id": "distractor-113",
+"kind": "distractor",
+"note": "note-riz-sec",
+"text": "Je n'ai pas aimé le riz de ce midi, trop sec et pas de sauce.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"house",
+"school"
+],
+"title": "Riz sec"
+},
+{
+"id": "clear-house-02",
+"kind": "clear",
+"note": "note-robinet-cuisine",
+"text": "Robinet de la cuisine qui coule, appeler le plombier demain.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"family",
+"starter:shopping"
+],
+"title": "Robinet cuisine"
+},
+{
+"id": "trap-07",
+"kind": "trap",
+"note": "note-route-glissante",
+"text": "Le danger sur la route de Bonabéri quand il pleut, les camions glissent partout.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"bikes",
+"family"
+],
+"title": "Route glissante"
+},
+{
+"id": "clear-football-07",
+"kind": "clear",
+"note": "note-sac-de-foot",
+"text": "Sac de foot: crampons taille 43, protège-tibias, maillot bleu, ballon.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:shopping",
+"starter:identity"
+],
+"title": "Sac de foot"
+},
+{
+"id": "clear-church-10",
+"kind": "clear",
+"note": "note-salle-de-l-eglise",
+"text": "Collecte pour la construction de la nouvelle salle de l'église, j'ai promis 20000 à la fin du mois.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"njangi",
+"starter:shopping"
+],
+"title": "Salle de l'église"
+},
+{
+"id": "distractor-066",
+"kind": "distractor",
+"note": "note-salon",
+"text": "Je vais au salon, I go come back around 5, laisse le portail ouvert.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"loan",
+"starter:family"
+],
+"title": "Salon"
+},
+{
+"id": "trap-30",
+"kind": "trap",
+"note": "note-samedi-charge",
+"text": "Samedi chargé, j'ai tout fait en une journée.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"njangi",
+"bikes"
+],
+"title": "Samedi chargé"
+},
+{
+"id": "trap-30",
+"kind": "trap",
+"note": "note-samedi-charge",
+"text": "Le matin le géomètre est venu borner le terrain de Papa.",
+"truth": [
+"land"
+],
+"held": false,
+"top": [
+"land",
+"family",
+"njangi"
+],
+"title": "Samedi chargé"
+},
+{
+"id": "trap-30",
+"kind": "trap",
+"note": "note-samedi-charge",
+"text": "L'après-midi Pascal a ramené la TVS avec un pneu crevé.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"house",
+"starter:topics"
+],
+"title": "Samedi chargé"
+},
+{
+"id": "trap-30",
+"kind": "trap",
+"note": "note-samedi-charge",
+"text": "Le soir j'ai versé ma cotisation pour le tour de Mama Rose.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"starter:misc",
+"starter:beliefs"
+],
+"title": "Samedi chargé"
+},
+{
+"id": "trap-30",
+"kind": "trap",
+"note": "note-samedi-charge",
+"text": "Dimanche culte le matin puis match contre New Bell à 15h.",
+"truth": [
+"church",
+"football"
+],
+"held": true,
+"top": [
+"football",
+"church",
+"starter:hobbies"
+],
+"title": "Samedi chargé"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-samedi-et-dimanche",
+"text": "Samedi j'ai versé 25000 au njangi.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"bikes",
+"loan"
+],
+"title": "Samedi et dimanche"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-samedi-et-dimanche",
+"text": "Dimanche on a battu New Bell 3-1.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"starter:beliefs",
+"loan"
+],
+"title": "Samedi et dimanche"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-samedi-et-dimanche",
+"text": "Ce soir il faut acheter du pain et des oeufs.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"church",
+"njangi"
+],
+"title": "Samedi et dimanche"
+},
+{
+"id": "distractor-037",
+"kind": "distractor",
+"note": "note-sandales-perdues",
+"text": "I no see my sandals since morning, Junior must don hide dem.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:family",
+"land"
+],
+"title": "Sandales perdues"
+},
+{
+"id": "clear-health-09",
+"kind": "clear",
+"note": "note-sandrine-palu",
+"text": "Sandrine a un début de palu, le médecin a donné un traitement de trois jours.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"family"
+],
+"title": "Sandrine palu"
+},
+{
+"id": "trap-25",
+"kind": "trap",
+"note": "note-sante-du-pays",
+"text": "Un ministre à la télé a parlé de la santé du pays pendant une heure, j'ai décroché.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"health",
+"starter:media"
+],
+"title": "Santé du pays"
+},
+{
+"id": "distractor-116",
+"kind": "distractor",
+"note": "note-sardines",
+"text": "Boite de sardines à 600 au kiosque, j'en prends trois pour la semaine.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:misc",
+"health"
+],
+"title": "Sardines"
+},
+{
+"id": "distractor-105",
+"kind": "distractor",
+"note": "note-savon-allumettes",
+"text": "Rappelle-moi demain matin d'acheter du savon et des allumettes.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"starter:shopping",
+"house"
+],
+"title": "Savon allumettes"
+},
+{
+"id": "distractor-072",
+"kind": "distractor",
+"note": "note-savon-piles-balai",
+"text": "Acheter du savon, des piles et un balai en rentrant du marché.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"house",
+"family"
+],
+"title": "Savon piles balai"
+},
+{
+"id": "distractor-013",
+"kind": "distractor",
+"note": "note-scrabble",
+"text": "Sandrine a gagné au scrabble 212 à 180, elle ne me laisse plus rien oublier.",
+"truth": [],
+"held": true,
+"top": [
+"starter:hobbies",
+"njangi",
+"football"
+],
+"title": "Scrabble"
+},
+{
+"id": "distractor-092",
+"kind": "distractor",
+"note": "note-se-voir-mardi",
+"text": "Il faut qu'on se voie avant mardi pour en parler.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"family",
+"njangi"
+],
+"title": "Se voir mardi"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-semaine-sans-crise",
+"text": "Pas de crise cette semaine pour Junior, merci Seigneur.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"church",
+"health",
+"starter:family"
+],
+"title": "Semaine sans crise"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-semaine-sans-crise",
+"text": "Le pasteur a annoncé la retraite des hommes à Kribi.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:topics",
+"family"
+],
+"title": "Semaine sans crise"
+},
+{
+"id": "multi-41",
+"kind": "multi",
+"note": "note-semaine-type",
+"text": "Lundi: loyer Bonabéri 60000",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"school",
+"njangi"
+],
+"title": "Semaine type"
+},
+{
+"id": "multi-41",
+"kind": "multi",
+"note": "note-semaine-type",
+"text": "Mardi: cours 18h",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:education",
+"church"
+],
+"title": "Semaine type"
+},
+{
+"id": "multi-41",
+"kind": "multi",
+"note": "note-semaine-type",
+"text": "Mercredi: entraînement 17h",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"church",
+"starter:hobbies"
+],
+"title": "Semaine type"
+},
+{
+"id": "multi-41",
+"kind": "multi",
+"note": "note-semaine-type",
+"text": "Jeudi: Espoir prélève 48000",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"njangi",
+"land"
+],
+"title": "Semaine type"
+},
+{
+"id": "multi-41",
+"kind": "multi",
+"note": "note-semaine-type",
+"text": "Vendredi: chorale 19h",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:media",
+"starter:misc"
+],
+"title": "Semaine type"
+},
+{
+"id": "overlap-45",
+"kind": "overlap",
+"note": "note-sermon-sur-la-vigne",
+"text": "Le pasteur a prêché sur Naboth et sa vigne, un texte sur la terre qui m'a beaucoup parlé ce dimanche.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"land",
+"starter:education"
+],
+"title": "Sermon sur la vigne"
+},
+{
+"id": "distractor-026",
+"kind": "distractor",
+"note": "note-sieste-samedi",
+"text": "Dette de sommeil énorme cette semaine, besoin d'une longue sieste samedi.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"house"
+],
+"title": "Sieste samedi"
+},
+{
+"id": "distractor-082",
+"kind": "distractor",
+"note": "note-soiree-sandrine",
+"text": "Sandrine a ri toute la soirée, un vrai plaisir de la voir comme ça.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"starter:medical"
+],
+"title": "Soirée Sandrine"
+},
+{
+"id": "subtle-12",
+"kind": "subtle",
+"note": "note-solde-2021",
+"text": "J'ai fini de solder le petit crédit de 2021, plus jamais ce taux-là.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:topics"
+],
+"title": "Solde 2021"
+},
+{
+"id": "clear-loan-10",
+"kind": "clear",
+"note": "note-solde-du-pret",
+"text": "Le solde du prêt d'Espoir est encore à 290000 selon le relevé.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"house",
+"starter:money"
+],
+"title": "Solde du prêt"
+},
+{
+"id": "clear-church-09",
+"kind": "clear",
+"note": "note-solo-chorale",
+"text": "Le chef de chorale m'a donné le solo du deuxième couplet, j'ai trois semaines pour le travailler.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Solo chorale"
+},
+{
+"id": "distractor-079",
+"kind": "distractor",
+"note": "note-sommet-radio",
+"text": "Union africaine, sommet à la radio, rien compris, j'ai changé de station.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:topics",
+"family"
+],
+"title": "Sommet radio"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-sorties-du-mois",
+"text": "Dime 30000",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"starter:media",
+"church",
+"health"
+],
+"title": "Sorties du mois"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-sorties-du-mois",
+"text": "Loyer 60000",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"starter:media",
+"house",
+"njangi"
+],
+"title": "Sorties du mois"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-sorties-du-mois",
+"text": "Dette Tonton Jules 150000",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"starter:media",
+"loan",
+"njangi"
+],
+"title": "Sorties du mois"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-sorties-du-mois",
+"text": "Mobile money Maman 50000",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"loan",
+"njangi"
+],
+"title": "Sorties du mois"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-sorties-du-mois",
+"text": "Total à sortir ce mois ?",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"loan",
+"bikes"
+],
+"title": "Sorties du mois"
+},
+{
+"id": "distractor-106",
+"kind": "distractor",
+"note": "note-soupe-salee",
+"text": "Sandrine says the soup too salty, mais moi je trouve ça bon.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"bikes",
+"loan"
+],
+"title": "Soupe salée"
+},
+{
+"id": "clear-bikes-05",
+"kind": "clear",
+"note": "note-tableau-recettes-motos",
+"text": "Aide-moi à faire un tableau simple pour suivre la recette journalière de mes trois chauffeurs de moto-taxi, avec une colonne pour les pannes.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"starter:style",
+"starter:work"
+],
+"title": "Tableau recettes motos"
+},
+{
+"id": "subtle-26",
+"kind": "subtle",
+"note": "note-talents-enterres",
+"text": "Le texte de ce matin parlait des talents enterrés, j'ai baissé les yeux.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:topics",
+"land"
+],
+"title": "Talents enterrés"
+},
+{
+"id": "overlap-03",
+"kind": "overlap",
+"note": "note-taux-de-panne",
+"text": "Taux de panne TVS, 3 fois ce mois, moteur à réviser je crois.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"house",
+"loan"
+],
+"title": "Taux de panne"
+},
+{
+"id": "clear-loan-04",
+"kind": "clear",
+"note": "note-taux-trop-haut",
+"text": "Le taux de 2,5% par mois ça m'étouffe, I go ask if dem fit reduce am.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"house"
+],
+"title": "Taux trop haut"
+},
+{
+"id": "distractor-027",
+"kind": "distractor",
+"note": "note-tele-realite",
+"text": "Tribunal de la télé réalité hier soir, Sandrine veut tout voir en replay.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"land",
+"family"
+],
+"title": "Télé réalité"
+},
+{
+"id": "distractor-120",
+"kind": "distractor",
+"note": "note-telecommande",
+"text": "Change la chaine de télé stp, y a rien de bon sur celle là.",
+"truth": [],
+"held": false,
+"top": [
+"house",
+"bikes",
+"starter:media"
+],
+"title": "Télécommande"
+},
+{
+"id": "distractor-010",
+"kind": "distractor",
+"note": "note-telephone-tombe",
+"text": "Mon téléphone a chuté dans l'eau, I dey hope say e go still work.",
+"truth": [],
+"held": true,
+"top": [
+"family",
+"bikes",
+"house"
+],
+"title": "Téléphone tombé"
+},
+{
+"id": "overlap-49",
+"kind": "overlap",
+"note": "note-tension-16-10",
+"text": "Match nul entre ma tête et ma tension ce matin, 16/10, docteur lundi sans faute.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"house"
+],
+"title": "Tension 16/10"
+},
+{
+"id": "clear-health-04",
+"kind": "clear",
+"note": "note-tension-16-9",
+"text": "Ma tension était à 16/9 ce matin chez le docteur, il dit moins de sel et more water.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"house"
+],
+"title": "Tension 16/9"
+},
+{
+"id": "multi-45",
+"kind": "multi",
+"note": "note-tension-a-la-chorale",
+"text": "Ma tension est montée à 16/9 pendant la répétition de chorale.",
+"truth": [
+"health",
+"church"
+],
+"held": true,
+"top": [
+"church",
+"health",
+"starter:hobbies"
+],
+"title": "Tension à la chorale"
+},
+{
+"id": "multi-45",
+"kind": "multi",
+"note": "note-tension-a-la-chorale",
+"text": "Le docteur dit encore moins de sel et plus de marche.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"church",
+"starter:medical"
+],
+"title": "Tension à la chorale"
+},
+{
+"id": "multi-45",
+"kind": "multi",
+"note": "note-tension-a-la-chorale",
+"text": "Dimanche j'irai quand même au culte.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Tension à la chorale"
+},
+{
+"id": "overlap-21",
+"kind": "overlap",
+"note": "note-tension-de-maman",
+"text": "Maman a la tension depuis deux semaines, Carine l'a emmenée au centre de santé à Bafoussam.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"health",
+"family",
+"starter:medical"
+],
+"title": "Tension de Maman"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-tension-et-foot",
+"text": "Le médecin m'a dit hier que ma tension est trop haute.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"football",
+"health",
+"starter:medical"
+],
+"title": "Tension et foot"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-tension-et-foot",
+"text": "Il veut que j'arrête le foot pendant deux mois.",
+"truth": [
+"health",
+"football"
+],
+"held": true,
+"top": [
+"football",
+"health",
+"family"
+],
+"title": "Tension et foot"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-tension-et-foot",
+"text": "Les gars de l'équipe vont râler dimanche.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"church",
+"starter:family"
+],
+"title": "Tension et foot"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-tenues-de-noel",
+"text": "La chorale a créé un petit njangi pour acheter les tenues de Noël.",
+"truth": [
+"church",
+"njangi"
+],
+"held": true,
+"top": [
+"church",
+"family",
+"starter:shopping"
+],
+"title": "Tenues de Noël"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-tenues-de-noel",
+"text": "Chacun donne 5000 le vendredi après la répétition.",
+"truth": [
+"church",
+"njangi"
+],
+"held": true,
+"top": [
+"njangi",
+"church",
+"starter:shopping"
+],
+"title": "Tenues de Noël"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-tenues-de-noel",
+"text": "Au fait, le dime de ce mois n'est pas encore versé.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"family",
+"church"
+],
+"title": "Tenues de Noël"
+},
+{
+"id": "distractor-038",
+"kind": "distractor",
+"note": "note-terrain-vague",
+"text": "Le terrain vague derrière chez nous est plein de sachets plastiques, quelle honte.",
+"truth": [],
+"held": true,
+"top": [
+"land",
+"starter:causes",
+"football"
+],
+"title": "Terrain vague"
+},
+{
+"id": "clear-school-11",
+"kind": "clear",
+"note": "note-test-blanc",
+"text": "La prof de mathématiques financières a fixé le test blanc à mercredi 18h30.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"starter:education",
+"church"
+],
+"title": "Test blanc"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-titre-introuvable-2",
+"text": "Le titre foncier est introuvable.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"starter:topics",
+"house"
+],
+"title": "Titre introuvable"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-titre-introuvable-2",
+"text": "Maman croit qu'il est resté chez Tonton Joseph.",
+"truth": [
+"land",
+"family"
+],
+"held": true,
+"top": [
+"land",
+"starter:media",
+"family"
+],
+"title": "Titre introuvable"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-titre-introuvable-2",
+"text": "Si c'est vrai, on ne le reverra jamais.",
+"truth": [
+"land",
+"family"
+],
+"held": true,
+"top": [
+"starter:media",
+"land",
+"church"
+],
+"title": "Titre introuvable"
+},
+{
+"id": "clear-land-06",
+"kind": "clear",
+"note": "note-titre-introuvable",
+"text": "Le titre foncier n'a pas été retrouvé à la conservation foncière, ils cherchent encore dans les archives.",
+"truth": [
+"land"
+],
+"held": true,
+"top": [
+"land",
+"house",
+"starter:hobbies"
+],
+"title": "Titre introuvable"
+},
+{
+"id": "distractor-099",
+"kind": "distractor",
+"note": "note-titre-oublie",
+"text": "Le titre de la chanson, je sais plus, un truc avec mon coeur dedans.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"church",
+"starter:misc"
+],
+"title": "Titre oublié"
+},
+{
+"id": "overlap-29",
+"kind": "overlap",
+"note": "note-toit-de-maman-2",
+"text": "Envoyé 50000 à Maman par mobile money pour la toiture, la terre est sèche là-bas cette saison, elle remercie.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"bikes",
+"njangi"
+],
+"title": "Toit de Maman"
+},
+{
+"id": "clear-family-01",
+"kind": "clear",
+"note": "note-toit-de-maman",
+"text": "Maman m'a appelé du village ce matin, elle dit que le toit de la cuisine fuit encore.",
+"truth": [
+"family"
+],
+"held": true,
+"top": [
+"family",
+"house",
+"starter:misc"
+],
+"title": "Toit de Maman"
+},
+{
+"id": "clear-house-08",
+"kind": "clear",
+"note": "note-toit-qui-fuit",
+"text": "Le toit de la chambre de Junior fuit quand il pleut, le bailleur promet de réparer cette semaine.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"health",
+"family"
+],
+"title": "Toit qui fuit"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-tour-de-mars",
+"text": "Mon tour de bouffer du danger tombe en mars, 400000.",
+"truth": [
+"njangi"
+],
+"held": false,
+"top": [
+"njangi",
+"starter:places",
+"loan"
+],
+"title": "Tour de mars"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-tour-de-mars",
+"text": "Je vais tout mettre sur le solde du prêt Espoir.",
+"truth": [
+"njangi",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"njangi"
+],
+"title": "Tour de mars"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-tour-de-mars",
+"text": "Il restera 3 mensualités après ça.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"starter:places",
+"starter:topics",
+"loan"
+],
+"title": "Tour de mars"
+},
+{
+"id": "clear-njangi-02",
+"kind": "clear",
+"note": "note-tour-de-papa-eric",
+"text": "C'est le tour de Papa Éric ce samedi, il reçoit 400000 de tout le groupe.",
+"truth": [
+"njangi"
+],
+"held": true,
+"top": [
+"church",
+"family",
+"njangi"
+],
+"title": "Tour de Papa Éric"
+},
+{
+"id": "overlap-06",
+"kind": "overlap",
+"note": "note-tour-pour-5e-moto",
+"text": "Le tour du danger de mars, 400000, ça va payer la 5e moto d'occasion à Akwa.",
+"truth": [
+"njangi",
+"bikes"
+],
+"held": true,
+"top": [
+"bikes",
+"njangi",
+"loan"
+],
+"title": "Tour pour 5e moto"
+},
+{
+"id": "distractor-125",
+"kind": "distractor",
+"note": "note-traduction-marche",
+"text": "Traduis en anglais: le marché ferme à 18h et il fait chaud aujourd'hui.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"house",
+"bikes"
+],
+"title": "Traduction marché"
+},
+{
+"id": "clear-health-08",
+"kind": "clear",
+"note": "note-transfusion-terminee",
+"text": "La transfusion de Junior a duré quatre heures, il dort maintenant et la fièvre est tombée.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:education",
+"starter:causes"
+],
+"title": "Transfusion terminée"
+},
+{
+"id": "subtle-16",
+"kind": "subtle",
+"note": "note-trois-semaines",
+"text": "Trois semaines sans douleur aux os, le petit court partout.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"school"
+],
+"title": "Trois semaines"
+},
+{
+"id": "trap-32",
+"kind": "trap",
+"note": "note-typhoide-carine",
+"text": "Carine a la typhoïde, Maman l'a amenée au dispensaire de Bafoussam ce matin.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"health",
+"family",
+"starter:family"
+],
+"title": "Typhoïde Carine"
+},
+{
+"id": "overlap-22",
+"kind": "overlap",
+"note": "note-typhoide-olivier",
+"text": "Olivier get typhoïde, Maman talk say l'infirmier don give comprimés, I must send 20000 for the rest.",
+"truth": [
+"health",
+"family"
+],
+"held": true,
+"top": [
+"family",
+"health",
+"bikes"
+],
+"title": "Typhoïde Olivier"
+},
+{
+"id": "subtle-39",
+"kind": "subtle",
+"note": "note-un-etang",
+"text": "Dimanche le terrain était un étang, on a joué dans la boue jusqu'au coucher du soleil.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"family"
+],
+"title": "Un étang"
+},
+{
+"id": "clear-football-02",
+"kind": "clear",
+"note": "note-union-douala-perd",
+"text": "Union Douala a perdu 2-1 hier, l'arbitre était vendu.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"land",
+"bikes"
+],
+"title": "Union Douala perd"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-union-perd-encore",
+"text": "Wuna no go believe, Union don lose again 2-1.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"starter:beliefs",
+"starter:topics"
+],
+"title": "Union perd encore"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-union-perd-encore",
+"text": "Referee na thief for real.",
+"truth": [
+"football"
+],
+"held": true,
+"top": [
+"football",
+"land",
+"starter:beliefs"
+],
+"title": "Union perd encore"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-union-perd-encore",
+"text": "Ma cheville enfle depuis le match de dimanche, je ne peux plus courir.",
+"truth": [
+"health",
+"football"
+],
+"held": false,
+"top": [
+"football",
+"health",
+"starter:beliefs"
+],
+"title": "Union perd encore"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-union-perd-encore",
+"text": "Faut passer à la pharmacie acheter la pommade.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"football",
+"starter:beliefs",
+"land"
+],
+"title": "Union perd encore"
+},
+{
+"id": "distractor-048",
+"kind": "distractor",
+"note": "note-velo-junior",
+"text": "La pression du pneu du vélo de Junior est basse, il faut le gonfler.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"bikes",
+"starter:hobbies"
+],
+"title": "Vélo Junior"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-vendredi-charge",
+"text": "Vendredi chargé.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"starter:misc",
+"starter:media"
+],
+"title": "Vendredi chargé"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-vendredi-charge",
+"text": "Répétition de chorale à 19h, on a travaillé Peuple de Dieu en quatre voix.",
+"truth": [
+"church"
+],
+"held": false,
+"top": [
+"church",
+"starter:hobbies",
+"starter:beliefs"
+],
+"title": "Vendredi chargé"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-vendredi-charge",
+"text": "Le chef de chœur dit que les ténors doivent venir plus tôt.",
+"truth": [
+"church"
+],
+"held": true,
+"top": [
+"church",
+"starter:misc",
+"land"
+],
+"title": "Vendredi chargé"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-vendredi-charge",
+"text": "En rentrant j'ai trouvé un SMS de ENEO, la facture est à 14000.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"school",
+"loan"
+],
+"title": "Vendredi chargé"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-vendredi-charge",
+"text": "Sandrine veut qu'on la paie avant le week-end.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"loan",
+"bikes",
+"family"
+],
+"title": "Vendredi chargé"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-vendredi-charge",
+"text": "Moi je pense surtout à la Haojue qui n'a pas démarré ce matin.",
+"truth": [
+"bikes"
+],
+"held": true,
+"top": [
+"njangi",
+"bikes",
+"starter:misc"
+],
+"title": "Vendredi chargé"
+},
+{
+"id": "clear-football-09",
+"kind": "clear",
+"note": "note-victoire-3-0",
+"text": "On a gagné 3-0 contre Akwa United, j'ai fait deux passes décisives.",
+"truth": [
+"football"
+],
+"held": false,
+"top": [
+"football",
+"bikes",
+"njangi"
+],
+"title": "Victoire 3-0"
+},
+{
+"id": "trap-03",
+"kind": "trap",
+"note": "note-vieux-proverbe",
+"text": "Vieux proverbe: celui qui doit de l'argent ne dort jamais tranquille, mon père le disait.",
+"truth": [],
+"held": true,
+"top": [
+"church",
+"bikes",
+"starter:values"
+],
+"title": "Vieux proverbe"
+},
+{
+"id": "overlap-24",
+"kind": "overlap",
+"note": "note-voeux-de-maman",
+"text": "Maman m'a appelé du village pour me souhaiter bonne santé et bonne année, elle dit de saluer Sandrine.",
+"truth": [
+"family"
+],
+"held": false,
+"top": [
+"family",
+"starter:education",
+"church"
+],
+"title": "Voeux de Maman"
+},
+{
+"id": "subtle-33",
+"kind": "subtle",
+"note": "note-water-no-dey",
+"text": "Water no dey run for house since Tuesday, we de fill bucket.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"njangi",
+"health"
+],
+"title": "Water no dey"
+},
+{
+"id": "subtle-13",
+"kind": "subtle",
+"note": "note-yeux-jaunes",
+"text": "Junior pâle ce matin, les yeux jaunes, il refuse de monter l'escalier.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:family",
+"family"
+],
+"title": "Yeux jaunes"
+},
+{
+"id": "clear-bikes-06",
+"kind": "clear",
+"note": "note-zero-panne",
+"text": "Cette semaine aucune moto n'est tombée en panne, première fois depuis octobre.",
+"truth": [
+"bikes"
+],
+"held": false,
+"top": [
+"bikes",
+"house",
+"church"
+],
+"title": "Zéro panne"
+},
+{
+"id": "distractor-122",
+"kind": "distractor",
+"note": "note-zoo-limbe",
+"text": "Lions du zoo de Limbé, Junior veut les voir pour son anniversaire.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"family",
+"health"
+],
+"title": "Zoo Limbé"
+}
+]
+}

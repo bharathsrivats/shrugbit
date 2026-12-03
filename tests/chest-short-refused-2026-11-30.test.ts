@@ -48,7 +48,9 @@ describe('short passwords and codes', () => {
     expect(r.status, r.text).toBe(200);
     expect(JSON.parse(r.text).item).toMatchObject({ kind: kept, short: true });
   });
-  it.each(['For my work project I use 4829, 2 times a day.', 'It takes 4829, 2 fobs.', '1. 4829', 'flat 12, 4829', '4829 (2 tries only)'])('a short code of digits is still held beside another number: %s', line => {
+  it.each(['For my work project I use 4829, 2 times a day.', 'It takes 4829, 2 fobs.', '1. 4829', 'flat 12, 4829', '4829 (2 tries only)'])('a short code of digits is still held beside another number: %s', async line => {
+    // Kept here if no earlier test has: this test stands on its own in any order.
+    if (!listChest(root).some(x => x.value === '4829')) expect((await add('House alarm code', '4829')).status).toBe(200);
     const it = listChest(root).find(x => x.value === '4829')!;
     expect(findChest(line, [needleFor(it)]).length).toBeGreaterThan(0);
   });

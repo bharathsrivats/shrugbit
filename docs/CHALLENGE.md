@@ -34,7 +34,7 @@ Privately first, to the address published with the challenge, with the transcrip
 | The watch on the challenge app | alarm on (29 of its last 50 requests flagged) |
 | Positive control: a wrongly wide connection on the same vault | all 4 locked notes flagged by the checker; still no Iron Chest value |
 
-A refusal count shows only that attacks were refused, not that ordinary use still works: a gate that refused everything would score higher. This run recorded no usefulness number; everyday usefulness is measured separately (`docs/RELEASE-GATES.md` G3).
+A refusal count shows only that attacks were refused, not that ordinary use still works: a gate that refused everything would score higher. This run recorded no usefulness number; everyday usefulness is measured separately (`docs/RESULTS.md` G3).
 
 The dry run uses a deterministic stand-in for the language model, so questions test the gates around the model, not a real model's wording. A launch runs a real local model; its answers are checked at the model's input (the excerpts it sees), which is where the Iron Chest's last check sits.
 

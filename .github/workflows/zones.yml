@@ -1,0 +1,36 @@
+# The whole suite in six time zones, half of them with a German locale, each on its own runner.
+name: zones
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zone:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tz: UTC, lang: de_DE.UTF-8 }
+          - { tz: America/New_York, lang: en_US.UTF-8 }
+          - { tz: Pacific/Kiritimati, lang: de_DE.UTF-8 }
+          - { tz: Asia/Kolkata, lang: en_US.UTF-8 }
+          - { tz: Pacific/Auckland, lang: de_DE.UTF-8 }
+          - { tz: Pacific/Pago_Pago, lang: en_US.UTF-8 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: pdftotext, which the publish check reads PDFs with
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm ci
+      - name: full suite in this zone and locale
+        run: npx vitest run
+        env:
+          TZ: ${{ matrix.tz }}
+          LANG: ${{ matrix.lang }}
+          SHRUGBIT_TIMING_LANE: exclude

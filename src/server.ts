@@ -75,7 +75,7 @@ import { learnedGate } from './profile/loosen-learned.js';
 import { activity, addWish, boardContactAllowed, deleteWish, interest, listWishes, matches, previewWish, publish, setWishShare, type WishInput } from './demand/holder.js';
 import { autoClaim, autoClaimOn, claimReward, demandSentSince, fetchOffers, revealCode, rewardsView, setAutoClaim } from './demand/holder.js';
 import { TAG_THRESHOLDS } from './sentinel/tagger.js';
-import { STRICTNESS_MARGIN, compileWhitelist, createTag, deleteTag, getSecondOpinion, getStrictness, listTags, setSecondOpinion, setStrictness, tagsOfBucket, teachTag, whitelistTags, type Strictness } from './context/tags.js';
+import { chooseTagArea, STRICTNESS_MARGIN, compileWhitelist, createTag, deleteTag, getSecondOpinion, getStrictness, listTags, setSecondOpinion, setStrictness, tagsOfBucket, teachTag, whitelistTags, type Strictness } from './context/tags.js';
 import { retrieve, DEFAULT_FLOOR } from './understand/retrieve.js';
 import type { SpanView } from './sentinel/analyze.js';
 import type { ContextFile } from './context/doc.js';
@@ -135,6 +135,8 @@ import { discover, endpoint, interactive } from './understand/ollama.js';
 import { screenSentences } from './profile/screen.js';
 import { askNotes, findPassages } from './understand/ask.js';
 import { onDeviceAnswersOn, setOnDeviceAnswers } from './connect/answers-setting.js';
+import { RULE_DEFAULT_BOUND, approveByHelperRule, endHelperRule, grantHelperRule, helperRuleLive, helperRuleView, noteHelperCards, ruleLevel, undoHelperRule, type RuleCandidate } from './connect/helper-rule.js';
+import { forgetHelper, helperAgreement, helperChoice, helperDefaultModel, refreshHelperDefault, helperWide, helperCounts, helperModel, helperOn, helperReason, helperRun, helperStored, setHelper } from './connect/helper.js';
 import { askLinkOn, setAskLink } from './phone/ask-link.js';
 import { logPhone } from './phone/public-entry.js';
 import { agentRewardsOn, setAgentRewards } from './demand/rewards-setting.js';
@@ -191,7 +193,7 @@ export const GUARD_REPROOF_ROUTES = new Set(['/api/guard/approve', '/api/guard/a
 const ENDS_ITSELF = new Set(['/api/vault/lock', '/api/panic', '/api/passkey/remove']);
 export const REPROOF_ROUTES = new Set(['/api/backup', '/api/chest/reveal', '/api/grants/create', '/api/lanes/create', '/api/wishlist/share', ...GUARD_REPROOF_ROUTES]);
 // IMP-3 (2026-11-28): every import route is the person's own (preview, sample, commit, cancel, distill too), not only the sorting ones.
-const OWNER_ONLY_ROUTES = new Set(['/api/import/preview', '/api/import/sample', '/api/import/commit', '/api/import/cancel', '/api/import/distill', '/api/import/sorted', '/api/import/confirm-area', '/api/import/confirmed', '/api/import/confirm-undo', '/api/rewards/setting', '/api/rewards/pricing', '/api/rewards/statement', '/api/rewards/ledger', '/api/answers/preview', '/api/answers/setting']);
+const OWNER_ONLY_ROUTES = new Set(['/api/import/preview', '/api/import/sample', '/api/import/commit', '/api/import/cancel', '/api/import/distill', '/api/import/sorted', '/api/import/confirm-area', '/api/import/confirmed', '/api/import/confirm-undo', '/api/rewards/setting', '/api/rewards/pricing', '/api/rewards/statement', '/api/rewards/ledger', '/api/answers/preview', '/api/answers/setting', '/api/helper/setting', '/api/helper/run', '/api/helper/forget', '/api/helper/rule', '/api/helper/rule-undo']);
 
 const IMPORT_ONLY = new Set(['/api/import/preview', '/api/import/sample', '/api/import/commit', '/api/import/cancel', '/api/import/distill']);
 
@@ -532,7 +534,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     const wanted = new Set(loadGrants(root).filter(g => grantActive(g)).flatMap(g => g.scope.tags ?? []));
     const tagApps = wanted.size > 0;
     const confident = STRICTNESS_MARGIN[getStrictness(root)];
-    type Suggest = { tag: string; name: string; reason: string };
+    // noBulk: offered on its own card only, never in a column approved at once and never with a tick box (2026-12-03, audit findings 4 and 11).
+    type Suggest = { tag: string; name: string; reason: string; helper?: true; noBulk?: true };
     type Item = { fileId: string; key: string; title: string; text: string; kind: 'tag' | 'area' | 'locked'; choices: Array<{ tag: string; name: string; sensitive: boolean }>; why?: string; rank: number; also?: Array<{ fileId: string; key: string; title: string }>; lines?: Array<{ key: string; text: string }>; wanted?: { count: number; apps: string[] }; suggest?: Suggest; rf?: string[] };
     const out: Item[] = [];
     // Ask on demand (review/refused.ts): a tag or area doubt is put forward as a question only when a connected app's read came back
@@ -557,14 +560,34 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
      * there "Keep private" stays the default. The suggestion only chooses which button is offered first; approving it is the person's
      * own tap through the same answer as the tag button, so nothing reaches an app that the person did not choose.
      */
+    // Helper (experimental, connect/helper.ts; 2026-12-02): with it on, a stored agreement between the person's helper model and the
+    // sorter's first guess offers that same first guess too, where the evidence alone was not clear enough. It adds nothing else: the
+    // tag is still only the tag layer's own first guess, and every rule below (a sensitive tag, a close call, a locked area in or near
+    // the sentence, the choices on the card) is checked after it and can only take the suggestion away.
+    const agreed = helperAgreement(root);
+    const wide = helperWide(root);
     const suggestFor = (sp: SpanView, lockDoubt: boolean, context: string[], choices: Item['choices']): Suggest | undefined => {
       const first = sp.tagTop[0] ? byId.get(sp.tagTop[0]) : undefined;
       const ev = sp.tagEvidence;
+      // The person's second switch (helper-locked, 2026-12-02): an agreement for one of their own tags is offered in a locked area too.
+      // It is still only offered: nothing is delivered without their own tap. It loosens only for a tag filed in a locked area (or a
+      // sensitive one); an everyday tag keeps every rule below, so a line in or near a locked area keeps "Keep private" as its default
+      // (audit A5, 2 December).
+      // The helper's agreement: the sorter's first guess, or (3 December) its second guess when the first was turned down.
+      const ag = agreed(sp);
+      const pick = ag ? byId.get(ag.tag) : undefined;
+      const lockedKind = !!pick && (pick.sensitive || (!!pick.silo && SILO_INFO[pick.silo].posture === 'locked'));
+      if (wide && pick && lockedKind && ev && pick.custom && choices.some(c => c.tag === pick.id)) return { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true, noBulk: true };
+      // A line whose guesses include a locked-area or sensitive tag shows a sign of a private area: a helper's everyday suggestion for it is never approved in bulk.
+      const signLocked = sp.tagTop.slice(0, 3).some(id => { const t = byId.get(id); return !!t && (t.sensitive || (!!t.silo && SILO_INFO[t.silo].posture === 'locked')); });
       if (!first || !ev || first.sensitive || lockDoubt || context.length) return undefined;
       // One eligibility rule for every page that offers a suggestion (pair.ts): with the second sorting model's evidence stored, both must put the same tag clearly ahead.
-      if (suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) !== first.id) return undefined;
+      const clear = suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) === first.id;
+      const helped = !clear && !!pick && pick.custom && !pick.sensitive;
+      if (!clear && !helped) return undefined;
       if (SILO_INFO[sp.silo].posture === 'locked' || sp.detections.some(d => SILO_INFO[d.silo].posture === 'locked')) return undefined;
       if (sp.model && (SILO_INFO[sp.model.silo].posture === 'locked' || (sp.model.adj && SILO_INFO[sp.model.adj.silo].posture === 'locked'))) return undefined;
+      if (helped && pick) return choices.some(c => c.tag === pick.id) ? { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true, ...(signLocked ? { noBulk: true as const } : {}) } : undefined;
       if (!choices.some(c => c.tag === first.id)) return undefined;
       // Said from the person's own tag (its name and description) and a count, never from another sentence of their notes.
       const d = first.description.trim();
@@ -723,6 +746,89 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     return { items, batches, askedTotal, fallback: refused === null };
   };
   const reviewQueue = (limit: number) => reviewQueueFull(limit).items;
+  /** The helper's switch as the Review page shows it: on or off, the model named, how many agreements are stored, and whether a pass runs now. */
+  // With no choice saved, the helper is on while a supported model is installed on this computer: the list is asked for now and at most
+  // once a minute after (a list request only; nothing is downloaded).
+  void refreshHelperDefault().catch(() => undefined);
+  const helperView = () => { void refreshHelperDefault().catch(() => undefined); return { on: helperOn(root), choice: helperChoice(root), found: helperDefaultModel(), model: helperModel(root), stored: helperStored(root), running: helperBusy, rule: ruleView() }; };
+  /** The standing rules for the person's own page, with the words of each sentence a rule approved (never a secret's). */
+  const ruleView = () => {
+    const v = helperRuleView(root);
+    if (!v.recent.length) return v;
+    const texts = new Map<string, string>();
+    try { for (const a of analyzeVault(root)) for (const sp of a.spans) texts.set(`${a.file.id}|${sp.key}`, sp.secret || sp.state === 'secret' ? '' : sp.text.slice(0, 200)); } catch { /* listed without their words */ }
+    return { ...v, recent: v.recent.map(r => ({ ...r, text: texts.get(`${r.fileId}|${r.key}`) ?? '' })) };
+  };
+  /**
+   * The helper's pass (connect/helper.ts): after a sort, and when the person asks. One at a time. What it already asked about in this
+   * process is remembered here only (never written), so a sentence the model did not agree on is not asked about after every sort.
+   */
+  let helperBusy = false;
+  const helperAsked = new Set<string>();
+  const helperPass = async (limit: number, background: boolean) => {
+    if (helperBusy) return { ok: false, looked: 0, offered: 0, failed: 0, left: 0, message: 'The helper is already running.' };
+    helperBusy = true;
+    // A vault closed after the pass began (its time ran out, the computer slept, the panic code) stops it before the next question.
+    const closedAt = guardClosed;
+    try {
+      const r = await helperRun(root, { limit, background, asked: helperAsked, allowed: () => guardClosed === closedAt });
+      // The standing rules the person granted (connect/helper-rule.ts), if any: only after a pass, only while the vault is still open.
+      if (r.ok && guardClosed === closedAt) { try { if (approveByRule() > 0) startSweep(); } catch { /* nothing approved; the suggestions wait for the person's tap */ } }
+      return r;
+    } finally { helperBusy = false; }
+  };
+  /**
+   * What the standing rules may approve: exactly the suggestions the Review page holds on a one-tap card at this moment (the helper's
+   * own, never one marked for its own card), read from the page's own queue so every rule of that page has been applied. The rule
+   * itself (helper-rule.ts) then checks the grant, its dates, the tag, the guard's mark and that the agreement came after the grant.
+   */
+  /** How sure a stored agreement is (helper-rule.ts ruleLevel), from the sorter's stored evidence and the neighbouring sentences of the note. */
+  const cardLevel = (a: ReturnType<typeof analyzeFile>, sp: SpanView, e: { tag: string; first?: string; single?: true }): number => {
+    const body = a.spans.filter(x => x.unit !== 'heading');
+    const i = body.findIndex(x => x.key === sp.key);
+    const near = i < 0 ? [] : [body[i - 1], body[i + 1]].filter((x): x is SpanView => !!x);
+    return ruleLevel({ single: e.single === true, second: e.first !== undefined, runnerUp: sp.tagEvidence ? sp.tagEvidence.second : null, neighbourAgrees: near.some(x => x.tagTop[0] === e.tag) });
+  };
+  /**
+   * The person's own answers to helper cards, as labelled cards for the rule's calibration: read BEFORE the answer is saved (the
+   * agreement stops counting once the line is answered), counted after. `tags` is what they chose (null: kept private or an area).
+   */
+  const helperCardsOf = (lines: Array<{ fileId: string; key: string }>, tags: string[] | null): Array<{ level: number; right: boolean }> => {
+    try {
+      if (!helperOn(root)) return [];
+      const agreed = helperAgreement(root);
+      const files = new Map(listContext(root).map(f => [f.id, f]));
+      const out: Array<{ level: number; right: boolean }> = [];
+      for (const l of lines) {
+        const f = files.get(l.fileId);
+        const a = f ? analyzeFile(f, root) : null;
+        const sp = a?.byKey.get(l.key);
+        const e = sp && !sp.user ? agreed(sp) : null;
+        if (a && sp && e) out.push({ level: cardLevel(a, sp, e), right: !!tags && tags.length === 1 && tags[0] === e.tag });
+      }
+      return out;
+    } catch { return []; }
+  };
+  const approveByRule = (): number => {
+    const live = helperRuleLive(root);
+    if (!listTags(root).some(t => live(t.id))) return 0;
+    const agreed = helperAgreement(root);
+    const byFile = new Map<string, ReturnType<typeof analyzeFile>>();
+    const files = new Map(listContext(root).map(f => [f.id, f]));
+    const candidates: RuleCandidate[] = [];
+    for (const it of reviewQueueFull(100_000).items) {
+      if (it.kind !== 'tag' || !it.suggest?.helper || it.suggest.noBulk || !live(it.suggest.tag)) continue;
+      const f = files.get(it.fileId);
+      if (!f) continue;
+      if (!byFile.has(f.id)) byFile.set(f.id, analyzeFile(f, root));
+      for (const key of [it.key, ...(it.lines ?? []).map(l => l.key)]) {
+        const sp = byFile.get(f.id)!.byKey.get(key);
+        const e = sp ? agreed(sp) : null;
+        if (sp && e && e.tag === it.suggest.tag) candidates.push({ fileId: f.id, key, tag: e.tag, agreedAt: e.at, single: e.single === true, level: cardLevel(byFile.get(f.id)!, sp, e) });
+      }
+    }
+    return approveByHelperRule(root, candidates).length;
+  };
   /**
    * The lines still waiting for the sorting model (walk 2026-11-27, D1): Review said "Nothing waiting. Everything is either sorted or
    * locked." while lines waited to be sorted, a different queue from "waiting for your OK". Every page and endpoint that reports the
@@ -765,12 +871,16 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
    */
   const reviewGrid = () => {
     const { items } = reviewQueueFull(100_000);
+    const sensitiveTags = new Set(listTags(root).filter(t => t.sensitive).map(t => t.id));
     type Col = { id: string; tag: string | null; name: string; approve: boolean; private: boolean; count: number; sample: string[]; lines: Array<{ fileId: string; key: string; title: string; text: string }> };
     const cols = new Map<string, Col>();
     for (const it of items) {
       const lines = [...(it.lines ?? [{ key: it.key, text: it.text }]).map(l => ({ fileId: it.fileId, key: l.key, title: it.title, text: l.text })), ...(it.also ?? []).map(a => ({ fileId: a.fileId, key: a.key, title: a.title, text: it.text }))];
       const first = it.choices[0];
-      const [id, tag, name, approve, priv] = it.suggest ? [`s:${it.suggest.tag}`, it.suggest.tag, it.suggest.name, true, false]
+      // A suggestion joins a column to approve at once only on an everyday card: never a close call into a locked area, never a line
+      // whose note touches one, never a sensitive tag. The helper's locked-areas switch offers those on their own card only.
+      const everyday = !!it.suggest && !it.suggest.noBulk && it.kind !== 'locked' && !it.why && !it.choices.find(c => c.tag === it.suggest!.tag)?.sensitive && !sensitiveTags.has(it.suggest.tag);
+      const [id, tag, name, approve, priv] = everyday && it.suggest ? [`s:${it.suggest.tag}`, it.suggest.tag, it.suggest.name, true, false]
         // A close call into a locked area is named as one: its first choice may be an everyday tag (the sorter's next guess).
         : it.kind === 'locked' ? ['p:close-call', null, 'Close calls', false, true]
         : first?.sensitive ? [`p:${first.tag}`, first.tag, first.name, false, true]
@@ -869,6 +979,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         Object.assign(sorting, { running: false, finished: true });
         if (resortWaiting) { resortWaiting = false; startSweep({ resortAll: true }); }
         else if (sweepAgain) startSweep();
+        // Helper (experimental): with its switch on, one bounded pass over what still waits. Off: nothing is called.
+        else if (helperOn(root)) void helperPass(25, true).catch(() => undefined);
       })
       // A pass that failed (no model running) is not run again at once: it would fail the same way. The periodic check tries later.
       .catch(e => { sweepAgain = false; Object.assign(sorting, { running: false, finished: false, error: inPlainWords((e as Error).message) }); });
@@ -1853,6 +1965,34 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         setOnDeviceAnswers(body.on === true, root);
         return { on: onDeviceAnswersOn(root) };
       }
+      case '/api/helper/setting': {
+        // The helper's switch (connect/helper.ts). Anything but an exact true is off. `forget` with off also deletes what it stored.
+        setHelper(body.on === true, root);
+        if (body.on !== true && body.forget === true) forgetHelper(root);
+        return helperView();
+      }
+      case '/api/helper/run': {
+        if (!helperOn(root)) throw new HttpError(409, 'The helper is switched off.');
+        const r = await helperPass(Math.max(1, Math.min(200, Math.floor(Number(body.limit)) || 25)), false);
+        return { ...r, helper: helperView() };
+      }
+      case '/api/helper/rule': {
+        // A standing rule for one everyday tag (connect/helper-rule.ts). Owner only (OWNER_ONLY_ROUTES). Anything but an exact true ends it.
+        const tag = str(body.tag, 'tag', 60);
+        // The bound the person chose, as a share (0.01 = at most 1 wrong in 100); the default when none is sent.
+        if (body.on === true) safe(() => grantHelperRule(tag, root, new Date(), process.env, body.bound === undefined ? RULE_DEFAULT_BOUND : Number(body.bound))); else endHelperRule(tag, root);
+        return helperView();
+      }
+      case '/api/helper/rule-undo': {
+        // One tap takes back what a standing rule approved: the sentence waits again and the rule never approves it again.
+        if (!undoHelperRule(str(body.fileId, 'note', 200), str(body.key, 'sentence', 80), root)) throw new HttpError(404, 'Nothing to take back: that sentence was not approved by a standing rule, or it was already taken back.');
+        startSweep();
+        return helperView();
+      }
+      case '/api/helper/forget': {
+        const forgotten = forgetHelper(root);
+        return { forgotten, helper: helperView() };
+      }
       case '/api/rewards/setting': {
         // Agent-priced requests (experimental, simulated; demand/rewards-setting.ts). Anything but an exact true is off.
         setAgentRewards(body.on === true, root);
@@ -2146,11 +2286,11 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const confirmed = (Array.isArray(body.confirmed) ? body.confirmed : []).slice(0, 30).map((c: unknown) => { const o = obj(c); return { fileId: str(o.fileId, 'note', 200), key: str(o.key, 'sentence', 80) }; });
         const files = new Map(listContext(root).map(f => [f.id, f]));
         const spans = confirmed.map((c: { fileId: string; key: string }) => { const f = files.get(c.fileId); return f ? { f, s: analyzeFile(f, root).byKey.get(c.key) } : null; }).filter((x: unknown): x is { f: ContextFile; s: SpanView } => !!x && !!(x as { s?: SpanView }).s);
-        // File the tag under the area most of your examples are in, so it keeps that area's protection.
-        const votes = new Map<Silo, number>();
-        for (const x of spans) if (x.s.silo !== 'other') votes.set(x.s.silo, (votes.get(x.s.silo) ?? 0) + 1);
-        const chosen = typeof body.silo === 'string' && isSilo(body.silo) ? body.silo : ([...votes.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'other');
         const typed = (Array.isArray(body.examples) ? body.examples : []).filter((e: unknown): e is string => typeof e === 'string').slice(0, 20);
+        // The area you picked; else the one the tag's own name, description and examples say (context/tags.ts, chooseTagArea): a
+        // protected subject is locked in its area, an everyday one is not locked by a stray guess of the area sorter, unsure is locked.
+        const chosen = typeof body.silo === 'string' && isSilo(body.silo) ? body.silo
+          : chooseTagArea({ name: typeof body.name === 'string' ? body.name : '', description: typeof body.description === 'string' ? body.description : '', examples: [...spans.map(x => x.s.text), ...typed], exampleAreas: spans.map(x => x.s.silo), lockedSign: t => ruleSilos(t).silos }).silo;
         // A tick never moves a line the person keeps private, or one locked in a protected area, into the tag (decision D24).
         const allowed = spans.filter(x => tagTickBlock(x.s, chosen) === null);
         const tag = safe(() => createTag({ name: str(body.name, 'name', 40), description: str(body.description ?? '', 'description', 200), silo: chosen, examples: [...allowed.map(x => x.s.text), ...typed] }, root));
@@ -2195,7 +2335,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         return { id: g.id, tags: whitelistTags(g.scope, root) };
       }
       case '/api/review/list':
-        { const { items: all, batches, askedTotal, fallback } = reviewQueueFull(1000); const unsorted = await unsortedReport(); return { unsorted, items: all.slice(0, Math.max(1, Math.min(1000, Math.floor(Number(body.limit)) || 50))), total: all.length, wantedTotal: all.filter(x => x.wanted).length, askedTotal, fallback, phones: phoneOnlyLines().map(({ fileId, key, title, text, area }) => ({ fileId, key, title, text, area, where: phoneWhere(title, text, area) })), batches }; }
+        { const { items: all, batches, askedTotal, fallback } = reviewQueueFull(1000); const unsorted = await unsortedReport(); return { unsorted, items: all.slice(0, Math.max(1, Math.min(1000, Math.floor(Number(body.limit)) || 50))), total: all.length, wantedTotal: all.filter(x => x.wanted).length, askedTotal, fallback, phones: phoneOnlyLines().map(({ fileId, key, title, text, area }) => ({ fileId, key, title, text, area, where: phoneWhere(title, text, area) })), batches, helper: helperView() }; }
       case '/api/review/grid':
         return { columns: reviewGrid().columns.map(c => (c.approve ? c : { ...c, lines: [] })), unsorted: await unsortedReport() };
       case '/api/review/decide-batch': {
@@ -2214,7 +2354,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           const col = reviewGrid().columns.find(c => c.approve && c.tag === tag);
           const ok = new Set((col?.lines ?? []).map(l => `${l.fileId}|${l.key}`));
           const take = asked.filter((a: { fileId: string; key: string }) => ok.has(`${a.fileId}|${a.key}`));
+          const cards = helperCardsOf(take, [tag]);
           if (take.length) safe(() => recordUserMany(root, take.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d: { tags: [tag] } }))));
+          noteHelperCards(root, cards);
           startSweep();
           return { filed: take.length, skipped: asked.length - take.length };
         }
@@ -2228,7 +2370,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           if (!chosen.length || chosen.length > 3 || chosen.some((t: string) => !known.has(t))) throw new HttpError(400, 'unknown tag');
           d = { tags: chosen };
         }
+        const cards = helperCardsOf(asked, d && Array.isArray(d.tags) ? d.tags : null);
         safe(() => recordUserMany(root, asked.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d }))));
+        noteHelperCards(root, cards);
         startSweep();
         return { filed: asked.length, left: reviewQueue(1000).length };
       }
@@ -2265,6 +2409,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         // The copies of this line in other notes that its question stood for (and said so): the same answer for each.
         const copies = queue.find(x => x.fileId === fileId && x.key === key)?.also ?? [];
         const all = (d: Parameters<typeof recordUser>[3]) => [...keys.map(k => ({ fileId, key: k, d })), ...copies.map(c => ({ fileId: c.fileId, key: c.key, d }))];
+        // The lines that carry a helper card now, with what the person is about to choose: labelled cards for the standing rule's calibration.
+        const cards = helperCardsOf(all({}).map(x => ({ fileId: x.fileId, key: x.key })), body.hold !== true && Array.isArray(body.tags) ? body.tags.filter((t: unknown): t is string => typeof t === 'string') : null);
         if (body.hold === true) recordUserMany(root, all({ hold: true }));
         else if (Array.isArray(body.tags)) {
           // Your answer: the tags this sentence carries. It decides the sentence's area too, and teaches the tag layer.
@@ -2280,6 +2426,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           const [silo, sub] = bucket.split('/') as [Silo, string];
           safe(() => recordUserMany(root, all({ silo, sub })));
         }
+        noteHelperCards(root, cards);
         startSweep();
         return { left: reviewQueue(1000).length };
       }
@@ -3568,6 +3715,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
             chains: { decisions: { entries: dc.entries.length, ok: dc.ok, reason: dc.reason }, egress: { entries: eg.entries.length, ok: eg.ok, reason: eg.reason, held: eg.entries.filter(e => e.type === 'read-held').length }, access: accessChainStatus(root) },
             // The owner's rehearsals, labelled as theirs (owner-rehearsal.ts); a log that cannot be read shows none rather than a guess.
             rehearsals: (() => { try { return readAccess(root, 2000).filter(isRehearsal).slice(0, 12); } catch { return []; } })(),
+            helper: { on: helperOn(root), counts: helperCounts(root) },
             encrypted: vaultStatus(root).encrypted,
           }, n));
         }

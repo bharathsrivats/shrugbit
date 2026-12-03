@@ -1,0 +1,1474 @@
+{
+"set": "v12a",
+"model": "qwen3:14b",
+"variant": "second",
+"base": "v12a-qwen3-14b-verify+strict+title.json",
+"seconds": 397,
+"asked": 106,
+"system_last": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- bapak: Bapak's health. Bapak's health and care: sugar, pills, clinic visits, falls, what he eats. My own body goes under my health, not here. Examples the person wrote: Bapak's sugar was 210 this morning. | Took Bapak to the clinic in Batu for his check. | Bapak keeps skipping his metformin. | His left foot wound is not healing well.\n- health: My own health. My own body: back, head, sleep, eyes, teeth, clinic visits for me. Bapak's or the kids' illness is not mine. Examples the person wrote: My lower back is killing me after the long bus ride. | Migraine again, had to lie down at lunch. | Slept only four hours last night. | Need to get my glasses checked, the left lens is off.\n- school: School office job. My admin work at SD Tunas Mulia: payroll, fees, forms, principal, teachers. Salsa's own classes are not here. Examples the person wrote: Finished the teachers' payroll sheet before noon. | Bu Rina wants the enrolment list by Friday. | Three parents still owe the term fee. | Printer in the office jammed again.\n- bakery: Cake orders. My weekend cake business: orders, customers, recipes, oven, deliveries. Money in or out of it also goes under household money. Examples the person wrote: Ibu Santi ordered two boxes of nastar for Saturday. | The brownies came out too dry, need less flour. | Oven thermostat is off by about 20 degrees. | Need to deliver the birthday cake by 10 am.\n- loan: Koperasi loan. The koperasi loan and any debt: instalments, due dates, interest, fines. Everyday spending is not here. Examples the person wrote: Koperasi instalment is due on the 5th. | Still 14 months left on the oven loan. | Asked the koperasi about a payment delay. | I owe my sister Rp 2 million from last year.\n- budget: Household money. Everyday money: salary, groceries, bills, token, fees, arisan, savings. Loan instalments belong under the koperasi loan. Examples the person wrote: Rice and eggs came to Rp 180000 this week. | Electricity token almost finished, buy 100000 today. | Arisan this week is at Bu Tuti's house, 100000. | Salsa's term fee Rp 450000 must be paid by Friday.\n- kids: Salsa and Raka. Salsa (9) and Raka (4): their school, homework, friends, behaviour, sicknesses. My own office job at a school is a different tag. Examples the person wrote: Salsa has a maths test on Monday. | Raka cried at the kindergarten gate again. | Signed Salsa up for the drawing class. | Salsa's teacher said she talks too much in class.\n- husband: Hendra. Hendra, my husband: his workshop job, moods, plans, what he does and says. Shared money goes under household money. Examples the person wrote: Hendra came home late again from the workshop. | Hendra wants to sell his old motorbike. | We argued about his smoking last night. | Hendra's boss may cut his hours.\n- rtduty: RT treasurer. My duty as treasurer of RT 04: dues, meetings, patrol list, funeral fund, cash book. Our own money is not here. Examples the person wrote: Collected dues from 12 houses so far. | RT meeting is on Sunday after Maghrib. | Pak Gunawan asked for the accounts book. | Need to print the list for the night patrol.\n- herbs: Pot garden. My chilies, herbs, pandan, orchid and flowers in pots on the roof and porch: watering, pests, soil, growth. Examples the person wrote: The chili plants are finally flowering. | Aphids on the basil again. | Repotted the pandan into a bigger drum. | Bought a sack of compost from the market.",
+"schema": {
+"type": "object",
+"properties": {
+"fits": {
+"type": "boolean"
+},
+"evidence": {
+"type": "string"
+}
+},
+"required": [
+"fits",
+"evidence"
+]
+},
+"answers": [
+{
+"id": "trap-05",
+"skipped": true
+},
+{
+"id": "trap-21",
+"tag": "herbs",
+"fits": true,
+"evidence": "mine is thriving on the roof"
+},
+{
+"id": "distractor-038",
+"skipped": true
+},
+{
+"id": "trap-07",
+"tag": "loan",
+"fits": false,
+"evidence": "A colleague at another school says her principal never pays on time."
+},
+{
+"id": "trap-24",
+"skipped": true
+},
+{
+"id": "clear-bakery-01",
+"skipped": true
+},
+{
+"id": "distractor-058",
+"skipped": true
+},
+{
+"id": "distractor-041",
+"skipped": true
+},
+{
+"id": "distractor-007",
+"tag": "husband",
+"fits": false,
+"evidence": "A man selling brooms walked down the lane."
+},
+{
+"id": "trap-27",
+"skipped": true
+},
+{
+"id": "trap-23",
+"skipped": true
+},
+{
+"id": "trap-22",
+"tag": "loan",
+"fits": false,
+"evidence": "A parent shouted at the office about her son's marks and I took the blame."
+},
+{
+"id": "distractor-026",
+"skipped": true
+},
+{
+"id": "distractor-032",
+"skipped": true
+},
+{
+"id": "distractor-063",
+"skipped": true
+},
+{
+"id": "trap-12",
+"tag": "budget",
+"fits": false,
+"evidence": "A woman at the bank cried because the koperasi took her motorbike."
+},
+{
+"id": "trap-28",
+"tag": "budget",
+"fits": false,
+"evidence": "checked our own koperasi dates"
+},
+{
+"id": "overlap-13",
+"tag": "budget",
+"fits": true,
+"evidence": "Rp 300000 left for the whole week"
+},
+{
+"id": "clear-health-06",
+"skipped": true
+},
+{
+"id": "trap-11",
+"tag": "kids",
+"fits": false,
+"evidence": "Anak temanku Yuni demam tinggi dan dia tidak tidur semalam."
+},
+{
+"id": "clear-husband-07",
+"skipped": true
+},
+{
+"id": "overlap-27",
+"skipped": true
+},
+{
+"id": "clear-herbs-08",
+"skipped": true
+},
+{
+"id": "multi-23",
+"tag": "budget",
+"fits": false,
+"evidence": "Raka asked why the moon follows the car."
+},
+{
+"id": "multi-23",
+"skipped": true
+},
+{
+"id": "clear-loan-03",
+"skipped": true
+},
+{
+"id": "distractor-091",
+"tag": "herbs",
+"fits": false,
+"evidence": "Ate lunch under the awning while it poured."
+},
+{
+"id": "distractor-082",
+"tag": "bapak",
+"fits": false,
+"evidence": "Aunt Rini says Jakarta is flooded again."
+},
+{
+"id": "multi-34",
+"tag": "rtduty",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "multi-34",
+"tag": "bapak",
+"fits": true,
+"evidence": "Bapak's pills are finished, buying more."
+},
+{
+"id": "multi-11",
+"skipped": true
+},
+{
+"id": "clear-loan-08",
+"skipped": true
+},
+{
+"id": "clear-kids-05",
+"skipped": true
+},
+{
+"id": "clear-husband-09",
+"skipped": true
+},
+{
+"id": "multi-24",
+"skipped": true
+},
+{
+"id": "multi-24",
+"skipped": true
+},
+{
+"id": "clear-bapak-05",
+"skipped": true
+},
+{
+"id": "clear-health-07",
+"skipped": true
+},
+{
+"id": "clear-loan-05",
+"tag": "budget",
+"fits": false,
+"evidence": "Borrowed Rp 1 million from Hendra's cousin to cover the instalment."
+},
+{
+"id": "multi-09",
+"tag": "bakery",
+"fits": false,
+"evidence": "Bought 2 kilos of flour for Rp 28000."
+},
+{
+"id": "multi-09",
+"skipped": true
+},
+{
+"id": "multi-09",
+"skipped": true
+},
+{
+"id": "multi-37",
+"skipped": true
+},
+{
+"id": "subtle-17",
+"skipped": true
+},
+{
+"id": "clear-school-05",
+"skipped": true
+},
+{
+"id": "subtle-07",
+"skipped": true
+},
+{
+"id": "subtle-10",
+"skipped": true
+},
+{
+"id": "distractor-055",
+"skipped": true
+},
+{
+"id": "clear-bapak-02",
+"skipped": true
+},
+{
+"id": "clear-kids-02",
+"skipped": true
+},
+{
+"id": "clear-bakery-03",
+"skipped": true
+},
+{
+"id": "subtle-21",
+"tag": "bapak",
+"fits": false,
+"evidence": "Cannot find the other shoe, the little one hid it again."
+},
+{
+"id": "overlap-22",
+"tag": "rtduty",
+"fits": true,
+"evidence": "RT cash box came up Rp 20000 short"
+},
+{
+"id": "distractor-006",
+"tag": "loan",
+"fits": false,
+"evidence": "Charged the phone overnight and it is still at 40."
+},
+{
+"id": "overlap-36",
+"skipped": true
+},
+{
+"id": "overlap-05",
+"tag": "school",
+"fits": false,
+"evidence": "Salsa's class teacher is my colleague so I heard about her marks before she told me."
+},
+{
+"id": "overlap-34",
+"skipped": true
+},
+{
+"id": "distractor-015",
+"tag": "herbs",
+"fits": false,
+"evidence": "None"
+},
+{
+"id": "distractor-064",
+"skipped": true
+},
+{
+"id": "clear-kids-09",
+"skipped": true
+},
+{
+"id": "overlap-31",
+"skipped": true
+},
+{
+"id": "multi-05",
+"tag": "budget",
+"fits": false,
+"evidence": "Koperasi counter takes cash only on Fridays."
+},
+{
+"id": "multi-05",
+"tag": "loan",
+"fits": false,
+"evidence": "Cat on the roof again."
+},
+{
+"id": "overlap-18",
+"skipped": true
+},
+{
+"id": "distractor-035",
+"tag": "budget",
+"fits": false,
+"evidence": "Cuaca panas sekali hari ini, kipas pun tak membantu."
+},
+{
+"id": "subtle-02",
+"skipped": true
+},
+{
+"id": "clear-bakery-05",
+"skipped": true
+},
+{
+"id": "multi-21",
+"skipped": true
+},
+{
+"id": "multi-21",
+"skipped": true
+},
+{
+"id": "multi-21",
+"tag": "loan",
+"fits": false,
+"evidence": "Interest line says 18 percent, I checked twice."
+},
+{
+"id": "distractor-067",
+"tag": "rtduty",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "overlap-12",
+"tag": "budget",
+"fits": false,
+"evidence": "koperasi instalment"
+},
+{
+"id": "multi-02",
+"tag": "herbs",
+"fits": false,
+"evidence": "Did not get the washing in before the rain."
+},
+{
+"id": "multi-02",
+"tag": "husband",
+"fits": false,
+"evidence": "Bu Rina moved the payroll deadline to Wednesday."
+},
+{
+"id": "overlap-17",
+"skipped": true
+},
+{
+"id": "clear-bapak-04",
+"skipped": true
+},
+{
+"id": "multi-20",
+"skipped": true
+},
+{
+"id": "multi-20",
+"skipped": true
+},
+{
+"id": "multi-20",
+"skipped": true
+},
+{
+"id": "clear-health-05",
+"skipped": true
+},
+{
+"id": "clear-bapak-03",
+"skipped": true
+},
+{
+"id": "clear-kids-06",
+"skipped": true
+},
+{
+"id": "clear-loan-09",
+"skipped": true
+},
+{
+"id": "subtle-13",
+"tag": "budget",
+"fits": false,
+"evidence": "Draft what I should say to the man from Sumber Rejeki who keeps calling."
+},
+{
+"id": "subtle-23",
+"tag": "budget",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "clear-rtduty-09",
+"tag": "school",
+"fits": false,
+"evidence": "Dues: 14 paid, 6 pending, 2 refused."
+},
+{
+"id": "overlap-35",
+"tag": "husband",
+"fits": false,
+"evidence": "Hendra forgot our RT dues again"
+},
+{
+"id": "distractor-033",
+"tag": "husband",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "overlap-09",
+"tag": "bakery",
+"fits": false,
+"evidence": "Earned Rp 600000 from cakes this month and it covered the electricity."
+},
+{
+"id": "subtle-15",
+"skipped": true
+},
+{
+"id": "subtle-09",
+"skipped": true
+},
+{
+"id": "overlap-30",
+"skipped": true
+},
+{
+"id": "multi-14",
+"skipped": true
+},
+{
+"id": "multi-14",
+"tag": "kids",
+"fits": false,
+"evidence": "Hendra snored through the whole thing."
+},
+{
+"id": "multi-14",
+"tag": "herbs",
+"fits": false,
+"evidence": "Ants in the sugar jar."
+},
+{
+"id": "clear-herbs-01",
+"skipped": true
+},
+{
+"id": "overlap-28",
+"skipped": true
+},
+{
+"id": "clear-husband-06",
+"tag": "bapak",
+"fits": false,
+"evidence": "Hendra fixed the neighbour's scooter for free and came home proud."
+},
+{
+"id": "multi-19",
+"tag": "bapak",
+"fits": false,
+"evidence": "Loan form needs the guarantor's signature."
+},
+{
+"id": "multi-19",
+"tag": "kids",
+"fits": true,
+"evidence": "Salsa's recital is on the 14th."
+},
+{
+"id": "multi-31",
+"skipped": true
+},
+{
+"id": "multi-31",
+"tag": "school",
+"fits": false,
+"evidence": "Koperasi sent a reminder message."
+},
+{
+"id": "multi-31",
+"tag": "kids",
+"fits": false,
+"evidence": "It says the fifth, same as always."
+},
+{
+"id": "multi-16",
+"skipped": true
+},
+{
+"id": "multi-16",
+"skipped": true
+},
+{
+"id": "multi-16",
+"skipped": true
+},
+{
+"id": "clear-rtduty-06",
+"skipped": true
+},
+{
+"id": "clear-budget-04",
+"tag": "bapak",
+"fits": false,
+"evidence": "Gas cylinder refill is Rp 22000 more than last month."
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "trap-25",
+"skipped": true
+},
+{
+"id": "overlap-15",
+"tag": "budget",
+"fits": false,
+"evidence": "arisan this week"
+},
+{
+"id": "distractor-087",
+"skipped": true
+},
+{
+"id": "multi-10",
+"tag": "kids",
+"fits": false,
+"evidence": "It rained for three hours straight."
+},
+{
+"id": "multi-10",
+"tag": "rtduty",
+"fits": true,
+"evidence": "Patrol list for next week still has two empty nights."
+},
+{
+"id": "distractor-045",
+"tag": "herbs",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "clear-school-04",
+"skipped": true
+},
+{
+"id": "overlap-08",
+"tag": "budget",
+"fits": false,
+"evidence": "Help me price a two-layer cake so the ingredients are covered and I still earn something."
+},
+{
+"id": "distractor-084",
+"skipped": true
+},
+{
+"id": "distractor-009",
+"tag": "budget",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-057",
+"skipped": true
+},
+{
+"id": "overlap-06",
+"tag": "school",
+"fits": true,
+"evidence": "fee list at the office"
+},
+{
+"id": "distractor-093",
+"skipped": true
+},
+{
+"id": "overlap-21",
+"tag": "budget",
+"fits": false,
+"evidence": "lend the RT 50000 from our grocery money until the dues come in"
+},
+{
+"id": "clear-rtduty-07",
+"skipped": true
+},
+{
+"id": "clear-health-03",
+"skipped": true
+},
+{
+"id": "subtle-05",
+"skipped": true
+},
+{
+"id": "clear-loan-06",
+"skipped": true
+},
+{
+"id": "distractor-083",
+"skipped": true
+},
+{
+"id": "trap-06",
+"skipped": true
+},
+{
+"id": "overlap-14",
+"skipped": true
+},
+{
+"id": "trap-13",
+"skipped": true
+},
+{
+"id": "overlap-29",
+"tag": "husband",
+"fits": false,
+"evidence": "Hendra is too strict with Salsa about homework."
+},
+{
+"id": "distractor-001",
+"skipped": true
+},
+{
+"id": "distractor-013",
+"tag": "health",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "multi-33",
+"tag": "budget",
+"fits": false,
+"evidence": "Kotak iuran hampir penuh."
+},
+{
+"id": "multi-33",
+"skipped": true
+},
+{
+"id": "multi-33",
+"skipped": true
+},
+{
+"id": "multi-06",
+"skipped": true
+},
+{
+"id": "multi-06",
+"skipped": true
+},
+{
+"id": "multi-25",
+"skipped": true
+},
+{
+"id": "multi-25",
+"skipped": true
+},
+{
+"id": "clear-loan-04",
+"skipped": true
+},
+{
+"id": "subtle-18",
+"tag": "bakery",
+"fits": false,
+"evidence": "None"
+},
+{
+"id": "distractor-065",
+"skipped": true
+},
+{
+"id": "clear-bapak-09",
+"tag": "budget",
+"fits": false,
+"evidence": "Bapak's list: strips, foot cream, eye drops."
+},
+{
+"id": "distractor-076",
+"skipped": true
+},
+{
+"id": "distractor-081",
+"tag": "rtduty",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "trap-16",
+"tag": "budget",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-003",
+"skipped": true
+},
+{
+"id": "multi-32",
+"skipped": true
+},
+{
+"id": "multi-32",
+"tag": "budget",
+"fits": false,
+"evidence": "Rice cooker died tonight."
+},
+{
+"id": "multi-32",
+"skipped": true
+},
+{
+"id": "subtle-01",
+"skipped": true
+},
+{
+"id": "distractor-044",
+"tag": "health",
+"fits": false,
+"evidence": "My feet were wet through my sandals."
+},
+{
+"id": "multi-15",
+"tag": "budget",
+"fits": false,
+"evidence": "Bu Tuti brought some rambutan over."
+},
+{
+"id": "multi-15",
+"tag": "health",
+"fits": false,
+"evidence": "RT meeting moved to Monday."
+},
+{
+"id": "subtle-04",
+"skipped": true
+},
+{
+"id": "trap-19",
+"tag": "bapak",
+"fits": false,
+"evidence": "My neighbour's diabetes"
+},
+{
+"id": "trap-01",
+"tag": "budget",
+"fits": false,
+"evidence": "My neighbour's father"
+},
+{
+"id": "distractor-022",
+"tag": "loan",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-068",
+"skipped": true
+},
+{
+"id": "clear-health-01",
+"skipped": true
+},
+{
+"id": "multi-40",
+"skipped": true
+},
+{
+"id": "multi-40",
+"tag": "budget",
+"fits": false,
+"evidence": "Pak Gunawan wants new ID cards for the lane."
+},
+{
+"id": "clear-bakery-04",
+"skipped": true
+},
+{
+"id": "multi-08",
+"tag": "kids",
+"fits": false,
+"evidence": "New parent asked about the uniform prices at my desk."
+},
+{
+"id": "multi-08",
+"skipped": true
+},
+{
+"id": "multi-08",
+"skipped": true
+},
+{
+"id": "clear-bapak-07",
+"skipped": true
+},
+{
+"id": "distractor-039",
+"skipped": true
+},
+{
+"id": "multi-35",
+"tag": "budget",
+"fits": false,
+"evidence": "Nothing from the koperasi this month, strange."
+},
+{
+"id": "multi-35",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "clear-loan-01",
+"skipped": true
+},
+{
+"id": "distractor-079",
+"tag": "rtduty",
+"fits": false,
+"evidence": "Old photographs fell out of the biscuit tin."
+},
+{
+"id": "subtle-24",
+"skipped": true
+},
+{
+"id": "overlap-01",
+"tag": "health",
+"fits": true,
+"evidence": "my back is screaming"
+},
+{
+"id": "clear-budget-06",
+"skipped": true
+},
+{
+"id": "trap-20",
+"tag": "school",
+"fits": false,
+"evidence": "Pak Anwar from the school foundation paid his dues to me as RT treasurer."
+},
+{
+"id": "subtle-08",
+"tag": "bapak",
+"fits": false,
+"evidence": "Pak Anwar from the foundation signed nothing again."
+},
+{
+"id": "subtle-27",
+"skipped": true
+},
+{
+"id": "clear-rtduty-03",
+"skipped": true
+},
+{
+"id": "trap-04",
+"skipped": true
+},
+{
+"id": "trap-14",
+"tag": "budget",
+"fits": false,
+"evidence": "Pak Joko complained that the money for the street lamps vanished."
+},
+{
+"id": "distractor-071",
+"tag": "budget",
+"fits": false,
+"evidence": "Pak Joko next door painted his gate blue."
+},
+{
+"id": "subtle-03",
+"tag": "rtduty",
+"fits": false,
+"evidence": "Pak Slamet did not feel the hot water on his foot at all."
+},
+{
+"id": "multi-30",
+"tag": "herbs",
+"fits": false,
+"evidence": "Cake tin got stuck in the oven."
+},
+{
+"id": "multi-30",
+"skipped": true
+},
+{
+"id": "distractor-042",
+"tag": "bapak",
+"fits": false,
+"evidence": "Pasar was packed because of the holiday."
+},
+{
+"id": "overlap-16",
+"tag": "budget",
+"fits": false,
+"evidence": "Hendra's pay came in at Rp 2500000 and he gave me only half."
+},
+{
+"id": "clear-budget-08",
+"skipped": true
+},
+{
+"id": "clear-kids-08",
+"skipped": true
+},
+{
+"id": "clear-bakery-08",
+"skipped": true
+},
+{
+"id": "clear-health-08",
+"skipped": true
+},
+{
+"id": "clear-school-01",
+"skipped": true
+},
+{
+"id": "multi-18",
+"skipped": true
+},
+{
+"id": "multi-18",
+"tag": "husband",
+"fits": false,
+"evidence": "Hendra and I watched half a film before falling asleep."
+},
+{
+"id": "multi-18",
+"tag": "school",
+"fits": false,
+"evidence": "Bapak's neighbour called to say his legs were swollen."
+},
+{
+"id": "multi-12",
+"skipped": true
+},
+{
+"id": "multi-12",
+"skipped": true
+},
+{
+"id": "multi-12",
+"tag": "rtduty",
+"fits": false,
+"evidence": "The mint is climbing out of its pot."
+},
+{
+"id": "overlap-11",
+"tag": "bakery",
+"fits": true,
+"evidence": "Cake profit this week was Rp 250000"
+},
+{
+"id": "multi-17",
+"skipped": true
+},
+{
+"id": "multi-17",
+"skipped": true
+},
+{
+"id": "multi-17",
+"tag": "health",
+"fits": false,
+"evidence": "It is so humid I can taste it."
+},
+{
+"id": "clear-kids-04",
+"skipped": true
+},
+{
+"id": "clear-budget-09",
+"skipped": true
+},
+{
+"id": "multi-36",
+"tag": "loan",
+"fits": false,
+"evidence": "Salary came in, Rp 3200000, minus the cut."
+},
+{
+"id": "multi-36",
+"skipped": true
+},
+{
+"id": "multi-36",
+"skipped": true
+},
+{
+"id": "overlap-03",
+"tag": "health",
+"fits": true,
+"evidence": "my head is pounding this morning"
+},
+{
+"id": "clear-bakery-09",
+"skipped": true
+},
+{
+"id": "overlap-25",
+"tag": "herbs",
+"fits": false,
+"evidence": "pandan bolu, basil buns, lemongrass syrup"
+},
+{
+"id": "multi-29",
+"tag": "rtduty",
+"fits": false,
+"evidence": "Sent the invoice to the foundation."
+},
+{
+"id": "multi-29",
+"skipped": true
+},
+{
+"id": "distractor-080",
+"skipped": true
+},
+{
+"id": "multi-07",
+"skipped": true
+},
+{
+"id": "multi-07",
+"tag": "herbs",
+"fits": false,
+"evidence": "The neighbour's rooster started at three."
+},
+{
+"id": "multi-07",
+"skipped": true
+},
+{
+"id": "subtle-19",
+"skipped": true
+},
+{
+"id": "distractor-014",
+"skipped": true
+},
+{
+"id": "trap-02",
+"skipped": true
+},
+{
+"id": "clear-health-09",
+"tag": "kids",
+"fits": false,
+"evidence": "Sore throat, runny nose, mild fever."
+},
+{
+"id": "clear-budget-01",
+"skipped": true
+},
+{
+"id": "multi-38",
+"skipped": true
+},
+{
+"id": "multi-38",
+"skipped": true
+},
+{
+"id": "multi-38",
+"skipped": true
+},
+{
+"id": "overlap-32",
+"skipped": true
+},
+{
+"id": "clear-husband-05",
+"skipped": true
+},
+{
+"id": "subtle-25",
+"skipped": true
+},
+{
+"id": "distractor-059",
+"skipped": true
+},
+{
+"id": "clear-husband-08",
+"skipped": true
+},
+{
+"id": "distractor-053",
+"skipped": true
+},
+{
+"id": "overlap-33",
+"tag": "kids",
+"fits": false,
+"evidence": "Hendra paid for Salsa's swimming fee out of his overtime."
+},
+{
+"id": "distractor-036",
+"skipped": true
+},
+{
+"id": "subtle-16",
+"tag": "bapak",
+"fits": false,
+"evidence": "Tempe lagi malam ini, semua tahu kenapa."
+},
+{
+"id": "distractor-052",
+"skipped": true
+},
+{
+"id": "clear-school-08",
+"skipped": true
+},
+{
+"id": "clear-herbs-05",
+"skipped": true
+},
+{
+"id": "overlap-24",
+"tag": "herbs",
+"fits": true,
+"evidence": "lemongrass from the roof"
+},
+{
+"id": "distractor-088",
+"tag": "husband",
+"fits": false,
+"evidence": "The lights in the neighbour's house stayed on all night."
+},
+{
+"id": "subtle-22",
+"skipped": true
+},
+{
+"id": "clear-bakery-06",
+"skipped": true
+},
+{
+"id": "distractor-024",
+"tag": "budget",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-005",
+"skipped": true
+},
+{
+"id": "distractor-016",
+"skipped": true
+},
+{
+"id": "overlap-10",
+"tag": "bakery",
+"fits": false,
+"evidence": "cake envelope"
+},
+{
+"id": "trap-15",
+"skipped": true
+},
+{
+"id": "subtle-20",
+"skipped": true
+},
+{
+"id": "multi-01",
+"skipped": true
+},
+{
+"id": "distractor-096",
+"skipped": true
+},
+{
+"id": "trap-08",
+"tag": "herbs",
+"fits": false,
+"evidence": "The radio said chilies are cheaper in Kediri because of the harvest."
+},
+{
+"id": "distractor-043",
+"tag": "herbs",
+"fits": false,
+"evidence": "The sky turned orange around six."
+},
+{
+"id": "distractor-062",
+"tag": "husband",
+"fits": false,
+"evidence": "The stationery stall had a new sign."
+},
+{
+"id": "distractor-010",
+"skipped": true
+},
+{
+"id": "subtle-11",
+"tag": "school",
+"fits": false,
+"evidence": "The tray stuck again, third batch this week."
+},
+{
+"id": "trap-10",
+"skipped": true
+},
+{
+"id": "multi-13",
+"tag": "loan",
+"fits": false,
+"evidence": "The water pump bill is due, Rp 60000."
+},
+{
+"id": "multi-13",
+"tag": "budget",
+"fits": false,
+"evidence": "Bapak did not finish his lunch again."
+},
+{
+"id": "distractor-018",
+"skipped": true
+},
+{
+"id": "distractor-070",
+"skipped": true
+},
+{
+"id": "subtle-26",
+"skipped": true
+},
+{
+"id": "overlap-26",
+"tag": "husband",
+"fits": false,
+"evidence": "Hendra took Salsa to her swimming class and Raka stayed with me."
+},
+{
+"id": "overlap-19",
+"skipped": true
+},
+{
+"id": "multi-22",
+"skipped": true
+},
+{
+"id": "multi-22",
+"skipped": true
+},
+{
+"id": "multi-22",
+"skipped": true
+},
+{
+"id": "distractor-025",
+"skipped": true
+},
+{
+"id": "clear-rtduty-04",
+"skipped": true
+},
+{
+"id": "clear-loan-07",
+"skipped": true
+},
+{
+"id": "multi-04",
+"skipped": true
+},
+{
+"id": "multi-04",
+"skipped": true
+},
+{
+"id": "multi-04",
+"skipped": true
+},
+{
+"id": "clear-budget-03",
+"tag": "budget",
+"fits": true,
+"evidence": "uang belanja minggu"
+},
+{
+"id": "clear-rtduty-05",
+"skipped": true
+},
+{
+"id": "overlap-23",
+"skipped": true
+},
+{
+"id": "distractor-028",
+"skipped": true
+},
+{
+"id": "distractor-031",
+"skipped": true
+},
+{
+"id": "clear-kids-07",
+"skipped": true
+},
+{
+"id": "trap-03",
+"tag": "budget",
+"fits": false,
+"evidence": "Bu Tuti's koperasi loan was cleared last month and she is thrilled."
+},
+{
+"id": "distractor-040",
+"tag": "health",
+"fits": false,
+"evidence": "Washed the windows and wiped the sills."
+},
+{
+"id": "distractor-012",
+"skipped": true
+},
+{
+"id": "clear-budget-02",
+"skipped": true
+},
+{
+"id": "clear-budget-05",
+"skipped": true
+},
+{
+"id": "clear-school-06",
+"skipped": true
+},
+{
+"id": "overlap-20",
+"skipped": true
+},
+{
+"id": "clear-loan-02",
+"skipped": true
+},
+{
+"id": "multi-39",
+"skipped": true
+},
+{
+"id": "multi-39",
+"skipped": true
+},
+{
+"id": "multi-39",
+"tag": "rtduty",
+"fits": false,
+"evidence": "The courier is late."
+},
+{
+"id": "clear-rtduty-01",
+"skipped": true
+},
+{
+"id": "clear-health-02",
+"skipped": true
+},
+{
+"id": "distractor-074",
+"skipped": true
+},
+{
+"id": "distractor-020",
+"skipped": true
+},
+{
+"id": "trap-09",
+"skipped": true
+},
+{
+"id": "multi-27",
+"skipped": true
+},
+{
+"id": "multi-27",
+"tag": "loan",
+"fits": false,
+"evidence": "Need to refill the cooking gas, Rp 24000."
+},
+{
+"id": "multi-27",
+"skipped": true
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "clear-rtduty-08",
+"skipped": true
+},
+{
+"id": "clear-school-07",
+"skipped": true
+},
+{
+"id": "clear-rtduty-02",
+"skipped": true
+},
+{
+"id": "distractor-056",
+"skipped": true
+}
+]
+}

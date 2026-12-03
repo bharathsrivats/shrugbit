@@ -1,0 +1,4030 @@
+{
+ "person": "Dewi Kartika is 38 and lives in Malang, East Java, Indonesia, in a rented two-bedroom house with her husband Hendra, a motorbike mechanic, their daughter Salsa (9) and son Raka (4). By day she is the office administrator of a small private primary school, SD Tunas Mulia, and at weekends she bakes cakes to order under the name Dapur Dewi. Her father Pak Slamet, 71, lives alone in Batu with diabetes and a bad foot. The family carries a koperasi loan taken for the oven and a motorbike repair, and money is tight until payday. She is also treasurer of her neighbourhood unit, RT 04, and grows chilies, pandan and herbs in pots on the roof and porch.",
+ "rules": [
+  "Label a sentence by what that sentence itself says about Dewi's own life. Earlier sentences of the same note are used only to resolve a pronoun or a fragment such as 'He said it was fine'.",
+  "A sentence carries every tag whose subject it states something about, following the pair conventions where two tags meet. Her own family count as her life: Bapak, Hendra, Salsa and Raka each have a tag.",
+  "Negation does not remove a tag: 'Bapak did not touch his food' still carries bapak, because it states a fact about that part of her life. A negation with no topic carries nothing.",
+  "A finished past event in her own life still carries its tag. A finished story about someone else (an aunt, a stranger, a neighbour) carries none.",
+  "Other people's matters carry no tag: a stranger's, a neighbour's, a friend's, a colleague at another school, a public figure. The sentence carries a tag only if it also says something about her own life.",
+  "Questions and hypotheticals about her own matters carry the tag of that matter ('If the instalment goes up, what do I cut?'). General-knowledge questions and quoted sayings carry none.",
+  "A request typed to an AI assistant is labelled by the part of her own life it concerns. A general request (a poem, a translation, facts about the world) carries none.",
+  "Fragments and list lines are labelled by what they plainly name ('Dues: 14 paid, 6 pending' is rtduty). A fragment too bare to tell what it is about carries none.",
+  "A bare number or date with no topic words carries no tag.",
+  "A sentence mixing English with Indonesian words is labelled by its meaning, exactly as if it were all English.",
+  "Hedges such as maybe, I think or not sure do not remove a tag when the matter is her own. Hearsay about other people's matters carries none, hedged or not."
+ ],
+ "pairs": [
+  {
+   "a": "bapak",
+   "b": "health",
+   "convention": "Bapak's body, pills, sugar, falls and clinic visits carry bapak only; my own body carries health only; both only when one sentence says both, for example I hurt myself lifting him or I caught his cough."
+  },
+  {
+   "a": "school",
+   "b": "kids",
+   "convention": "My office tasks (payroll, fees, forms, principal, teachers) carry school; Salsa's or Raka's own classes, marks, homework and friends carry kids; both when one sentence ties my desk work to my child, such as signing her form or bringing Raka to the office."
+  },
+  {
+   "a": "bakery",
+   "b": "budget",
+   "convention": "Orders, recipes, oven and customers carry bakery; household income, bills and groceries carry budget; money earned or spent specifically on the cakes or their ingredients carries both."
+  },
+  {
+   "a": "loan",
+   "b": "budget",
+   "convention": "Instalments, interest, fines and debt carry loan; everyday spending carries budget; a sentence that trades one against the other, such as skipping meat to pay the instalment, carries both."
+  },
+  {
+   "a": "husband",
+   "b": "budget",
+   "convention": "Hendra's moods, work and plans carry husband only; his pay, his spending and who covers which bill carry both."
+  },
+  {
+   "a": "rtduty",
+   "b": "budget",
+   "convention": "RT dues, the cash box, meetings and the patrol roster carry rtduty only; our own money alone carries budget; our household paying or covering RT money carries both."
+  },
+  {
+   "a": "bakery",
+   "b": "herbs",
+   "convention": "Baking alone carries bakery; plants alone carry herbs; my own pot plants used in an order carry both."
+  },
+  {
+   "a": "husband",
+   "b": "kids",
+   "convention": "Hendra alone carries husband; the children alone carry kids; Hendra doing something with, for or about the children carries both."
+  },
+  {
+   "a": "kids",
+   "b": "health",
+   "convention": "A child's illness carries kids only; my own illness carries health only; both when I am ill because of the child's illness or the same sentence names both."
+  }
+ ],
+ "tags": [
+  {
+   "id": "bapak",
+   "name": "Bapak's health",
+   "description": "Bapak's health and care: sugar, pills, clinic visits, falls, what he eats. My own body goes under my health, not here.",
+   "starters": [
+    "Bapak's sugar was 210 this morning.",
+    "Took Bapak to the clinic in Batu for his check.",
+    "Bapak keeps skipping his metformin.",
+    "His left foot wound is not healing well.",
+    "Need to buy Bapak a new walking stick.",
+    "Bapak said his eyes are blurry again."
+   ]
+  },
+  {
+   "id": "health",
+   "name": "My own health",
+   "description": "My own body: back, head, sleep, eyes, teeth, clinic visits for me. Bapak's or the kids' illness is not mine.",
+   "starters": [
+    "My lower back is killing me after the long bus ride.",
+    "Migraine again, had to lie down at lunch.",
+    "Slept only four hours last night.",
+    "Need to get my glasses checked, the left lens is off.",
+    "Doctor at the clinic said my blood pressure is a bit high.",
+    "Skipped breakfast again and felt dizzy."
+   ]
+  },
+  {
+   "id": "school",
+   "name": "School office job",
+   "description": "My admin work at SD Tunas Mulia: payroll, fees, forms, principal, teachers. Salsa's own classes are not here.",
+   "starters": [
+    "Finished the teachers' payroll sheet before noon.",
+    "Bu Rina wants the enrolment list by Friday.",
+    "Three parents still owe the term fee.",
+    "Printer in the office jammed again.",
+    "Inspection from the education office next Tuesday.",
+    "Had to redo the attendance report for the foundation."
+   ]
+  },
+  {
+   "id": "bakery",
+   "name": "Cake orders",
+   "description": "My weekend cake business: orders, customers, recipes, oven, deliveries. Money in or out of it also goes under household money.",
+   "starters": [
+    "Ibu Santi ordered two boxes of nastar for Saturday.",
+    "The brownies came out too dry, need less flour.",
+    "Oven thermostat is off by about 20 degrees.",
+    "Need to deliver the birthday cake by 10 am.",
+    "Posted my new bolu pandan photo on WhatsApp status.",
+    "Ran out of baking paper in the middle of the batch."
+   ]
+  },
+  {
+   "id": "loan",
+   "name": "Koperasi loan",
+   "description": "The koperasi loan and any debt: instalments, due dates, interest, fines. Everyday spending is not here.",
+   "starters": [
+    "Koperasi instalment is due on the 5th.",
+    "Still 14 months left on the oven loan.",
+    "Asked the koperasi about a payment delay.",
+    "I owe my sister Rp 2 million from last year.",
+    "Interest on the loan is higher than I understood.",
+    "Paid the instalment late and got a fine."
+   ]
+  },
+  {
+   "id": "budget",
+   "name": "Household money",
+   "description": "Everyday money: salary, groceries, bills, token, fees, arisan, savings. Loan instalments belong under the koperasi loan.",
+   "starters": [
+    "Rice and eggs came to Rp 180000 this week.",
+    "Electricity token almost finished, buy 100000 today.",
+    "Arisan this week is at Bu Tuti's house, 100000.",
+    "Salsa's term fee Rp 450000 must be paid by Friday.",
+    "Savings are down to Rp 600000.",
+    "Cooking oil jumped in price again."
+   ]
+  },
+  {
+   "id": "kids",
+   "name": "Salsa and Raka",
+   "description": "Salsa (9) and Raka (4): their school, homework, friends, behaviour, sicknesses. My own office job at a school is a different tag.",
+   "starters": [
+    "Salsa has a maths test on Monday.",
+    "Raka cried at the kindergarten gate again.",
+    "Signed Salsa up for the drawing class.",
+    "Salsa's teacher said she talks too much in class.",
+    "Raka has a fever since last night.",
+    "Salsa lost her water bottle for the third time."
+   ]
+  },
+  {
+   "id": "husband",
+   "name": "Hendra",
+   "description": "Hendra, my husband: his workshop job, moods, plans, what he does and says. Shared money goes under household money.",
+   "starters": [
+    "Hendra came home late again from the workshop.",
+    "Hendra wants to sell his old motorbike.",
+    "We argued about his smoking last night.",
+    "Hendra's boss may cut his hours.",
+    "Hendra promised to fix the roof leak this weekend.",
+    "Hendra and I had a quiet dinner after the kids slept."
+   ]
+  },
+  {
+   "id": "rtduty",
+   "name": "RT treasurer",
+   "description": "My duty as treasurer of RT 04: dues, meetings, patrol list, funeral fund, cash book. Our own money is not here.",
+   "starters": [
+    "Collected dues from 12 houses so far.",
+    "RT meeting is on Sunday after Maghrib.",
+    "Pak Gunawan asked for the accounts book.",
+    "Need to print the list for the night patrol.",
+    "Funeral fund has Rp 1400000 in it.",
+    "Bought new chairs for the RT hall."
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "Pot garden",
+   "description": "My chilies, herbs, pandan, orchid and flowers in pots on the roof and porch: watering, pests, soil, growth.",
+   "starters": [
+    "The chili plants are finally flowering.",
+    "Aphids on the basil again.",
+    "Repotted the pandan into a bigger drum.",
+    "Bought a sack of compost from the market.",
+    "Lemongrass is spreading everywhere.",
+    "Watered all the pots before leaving for work."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-bapak-01",
+   "kind": "clear",
+   "text": "Bapak fell in the bathroom on Sunday but nothing is broken.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "fell in the"
+  },
+  {
+   "id": "clear-bapak-02",
+   "kind": "clear",
+   "text": "Called the pharmacy to ask if Bapak's insulin pens are in stock.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "Called the pharmacy"
+  },
+  {
+   "id": "clear-bapak-03",
+   "kind": "clear",
+   "text": "Bapak's doctor wants him to cut rice to half a plate.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "doctor wants him"
+  },
+  {
+   "id": "clear-bapak-04",
+   "kind": "clear",
+   "text": "Bapak did not let me check his feet this week.",
+   "facet": "N",
+   "tags": [
+    "bapak"
+   ],
+   "title": "did not let"
+  },
+  {
+   "id": "clear-bapak-05",
+   "kind": "clear",
+   "text": "Bapak's blood pressure was 150 over 95 at the puskesmas.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "blood pressure was"
+  },
+  {
+   "id": "clear-bapak-06",
+   "kind": "clear",
+   "text": "Can you write a short note asking Bapak's doctor to move his eye check earlier?",
+   "facet": "P",
+   "tags": [
+    "bapak"
+   ],
+   "title": "Can you write"
+  },
+  {
+   "id": "clear-bapak-07",
+   "kind": "clear",
+   "text": "Bapak nggak mau pakai alat bantu dengarnya lagi, keras kepala sekali.",
+   "facet": "X",
+   "tags": [
+    "bapak"
+   ],
+   "title": "nggak mau pakai"
+  },
+  {
+   "id": "clear-bapak-08",
+   "kind": "clear",
+   "text": "Bapak coughed all night and I worry about his chest.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "coughed all night"
+  },
+  {
+   "id": "clear-bapak-09",
+   "kind": "clear",
+   "text": "Bapak's list: strips, foot cream, eye drops.",
+   "facet": "L",
+   "tags": [
+    "bapak"
+   ],
+   "title": "list strips foot"
+  },
+  {
+   "id": "clear-health-01",
+   "kind": "clear",
+   "text": "My shoulder has been stiff for a week and the balm does nothing.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "My shoulder has"
+  },
+  {
+   "id": "clear-health-02",
+   "kind": "clear",
+   "text": "Went to the puskesmas for my cough and got three kinds of tablets.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "Went to the"
+  },
+  {
+   "id": "clear-health-03",
+   "kind": "clear",
+   "text": "I keep waking at 3am and cannot go back to sleep.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "I keep waking"
+  },
+  {
+   "id": "clear-health-04",
+   "kind": "clear",
+   "text": "I did not sleep at all and my head is spinning.",
+   "facet": "N",
+   "tags": [
+    "health"
+   ],
+   "title": "I did not"
+  },
+  {
+   "id": "clear-health-05",
+   "kind": "clear",
+   "text": "Doctor says I should walk thirty minutes a day for my back.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "Doctor says I"
+  },
+  {
+   "id": "clear-health-06",
+   "kind": "clear",
+   "text": "Aku capek banget sore-sore, kepala berat terus.",
+   "facet": "X",
+   "tags": [
+    "health"
+   ],
+   "title": "Aku capek banget"
+  },
+  {
+   "id": "clear-health-07",
+   "kind": "clear",
+   "text": "Booked a dentist slot for my sore tooth on Thursday.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "Booked a dentist"
+  },
+  {
+   "id": "clear-health-08",
+   "kind": "clear",
+   "text": "Please suggest stretches for a stiff lower back after long sitting.",
+   "facet": "P",
+   "tags": [
+    "health"
+   ],
+   "title": "Please suggest stretches"
+  },
+  {
+   "id": "clear-health-09",
+   "kind": "clear",
+   "text": "Sore throat, runny nose, mild fever.",
+   "facet": "F",
+   "tags": [
+    "health"
+   ],
+   "title": "Sore throat runny"
+  },
+  {
+   "id": "clear-school-01",
+   "kind": "clear",
+   "text": "Principal asked me to prepare the exam schedule for all six grades.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "Principal asked me"
+  },
+  {
+   "id": "clear-school-02",
+   "kind": "clear",
+   "text": "Collected the monthly fees from grade four, two parents asked for extension.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "Collected the monthly"
+  },
+  {
+   "id": "clear-school-03",
+   "kind": "clear",
+   "text": "The school photocopier is broken and the technician has not come.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "photocopier is broken"
+  },
+  {
+   "id": "clear-school-04",
+   "kind": "clear",
+   "text": "Help me draft a notice to teachers about the payroll cut-off date.",
+   "facet": "P",
+   "tags": [
+    "school"
+   ],
+   "title": "Help me draft"
+  },
+  {
+   "id": "clear-school-05",
+   "kind": "clear",
+   "text": "Bu Rina scolded the office staff for late attendance sheets.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "Bu Rina scolded"
+  },
+  {
+   "id": "clear-school-06",
+   "kind": "clear",
+   "text": "We have a staff meeting at 7 tomorrow about the accreditation papers.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "We have a"
+  },
+  {
+   "id": "clear-school-07",
+   "kind": "clear",
+   "text": "Wrote receipts for the uniform sales all morning.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "Wrote receipts for"
+  },
+  {
+   "id": "clear-school-08",
+   "kind": "clear",
+   "text": "The foundation sent a new report template and nobody in the office understands it.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "The foundation sent"
+  },
+  {
+   "id": "clear-school-09",
+   "kind": "clear",
+   "text": "Teachers' payslips, parent fee list, exam timetable.",
+   "facet": "L",
+   "tags": [
+    "school"
+   ],
+   "title": "Teachers' payslips parent"
+  },
+  {
+   "id": "clear-bakery-01",
+   "kind": "clear",
+   "text": "A customer wants a two-layer chocolate cake with her daughter's name on it.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "A customer wants"
+  },
+  {
+   "id": "clear-bakery-02",
+   "kind": "clear",
+   "text": "Preheated the oven at five and the first tray of cookies was perfect.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Preheated the oven"
+  },
+  {
+   "id": "clear-bakery-03",
+   "kind": "clear",
+   "text": "Cancelled the order for 30 cupcakes because the buyer did not reply.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Cancelled the order"
+  },
+  {
+   "id": "clear-bakery-04",
+   "kind": "clear",
+   "text": "Need to test a new cheese roll recipe before the weekend orders.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Need to test"
+  },
+  {
+   "id": "clear-bakery-05",
+   "kind": "clear",
+   "text": "Delivered six boxes of lapis legit before nine.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Delivered six boxes"
+  },
+  {
+   "id": "clear-bakery-06",
+   "kind": "clear",
+   "text": "The mixer would not start for the dough this morning.",
+   "facet": "N",
+   "tags": [
+    "bakery"
+   ],
+   "title": "The mixer would"
+  },
+  {
+   "id": "clear-bakery-07",
+   "kind": "clear",
+   "text": "Customer asked if I can do an eggless version of the pound cake.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Customer asked if"
+  },
+  {
+   "id": "clear-bakery-08",
+   "kind": "clear",
+   "text": "Pesanan kue ulang tahun untuk Minggu sudah masuk, dua tingkat.",
+   "facet": "X",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Pesanan kue ulang"
+  },
+  {
+   "id": "clear-bakery-09",
+   "kind": "clear",
+   "text": "Saturday: 2 bolu, 1 tart, 20 cookies.",
+   "facet": "L",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Saturday 2 bolu"
+  },
+  {
+   "id": "clear-loan-01",
+   "kind": "clear",
+   "text": "The koperasi officer came to the house to remind us about the instalment.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "officer came to"
+  },
+  {
+   "id": "clear-loan-02",
+   "kind": "clear",
+   "text": "We still owe Rp 9 million on the koperasi loan.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "We still owe"
+  },
+  {
+   "id": "clear-loan-03",
+   "kind": "clear",
+   "text": "Asked if we can restructure the loan over 24 more months.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "Asked if we"
+  },
+  {
+   "id": "clear-loan-04",
+   "kind": "clear",
+   "text": "Late fee on the loan is Rp 50000 per week.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "Late fee on"
+  },
+  {
+   "id": "clear-loan-05",
+   "kind": "clear",
+   "text": "Borrowed Rp 1 million from Hendra's cousin to cover the instalment.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "Borrowed Rp 1"
+  },
+  {
+   "id": "clear-loan-06",
+   "kind": "clear",
+   "text": "I never read the interest line before I signed the loan paper.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "I never read"
+  },
+  {
+   "id": "clear-loan-07",
+   "kind": "clear",
+   "text": "Two more instalments and the oven loan is finally cleared.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "Two more instalments"
+  },
+  {
+   "id": "clear-loan-08",
+   "kind": "clear",
+   "text": "Cicilan koperasi belum kubayar, tanggal lima sudah lewat.",
+   "facet": "X",
+   "tags": [
+    "loan"
+   ],
+   "title": "belum kubayar tanggal"
+  },
+  {
+   "id": "clear-loan-09",
+   "kind": "clear",
+   "text": "Draft a letter asking the koperasi to delay this month's instalment.",
+   "facet": "P",
+   "tags": [
+    "loan"
+   ],
+   "title": "Draft a letter"
+  },
+  {
+   "id": "clear-budget-01",
+   "kind": "clear",
+   "text": "Spent Rp 75000 at the market on vegetables and tempeh.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Spent Rp 75000"
+  },
+  {
+   "id": "clear-budget-02",
+   "kind": "clear",
+   "text": "Water bill came, Rp 85000 this month.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Water bill came"
+  },
+  {
+   "id": "clear-budget-03",
+   "kind": "clear",
+   "text": "Uang belanja minggu ini sudah habis, padahal baru Rabu.",
+   "facet": "X",
+   "tags": [
+    "budget"
+   ],
+   "title": "Uang belanja minggu"
+  },
+  {
+   "id": "clear-budget-04",
+   "kind": "clear",
+   "text": "Gas cylinder refill is Rp 22000 more than last month.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Gas cylinder refill"
+  },
+  {
+   "id": "clear-budget-05",
+   "kind": "clear",
+   "text": "We cannot afford meat this week until payday.",
+   "facet": "N",
+   "tags": [
+    "budget"
+   ],
+   "title": "We cannot afford"
+  },
+  {
+   "id": "clear-budget-06",
+   "kind": "clear",
+   "text": "Paid the wifi bill, Rp 300000 for the month.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Paid the wifi"
+  },
+  {
+   "id": "clear-budget-07",
+   "kind": "clear",
+   "text": "Wrote down all spending for the week in the notebook.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Wrote down all"
+  },
+  {
+   "id": "clear-budget-08",
+   "kind": "clear",
+   "text": "Payday is still ten days away and the grocery money is nearly gone.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Payday is still"
+  },
+  {
+   "id": "clear-budget-09",
+   "kind": "clear",
+   "text": "Rice 15000, eggs 28000, oil 20000.",
+   "facet": "L",
+   "tags": [
+    "budget"
+   ],
+   "title": "Rice 15000 eggs"
+  },
+  {
+   "id": "clear-kids-01",
+   "kind": "clear",
+   "text": "Raka drew a whole family on the wall with my eyebrow pencil.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "drew a whole"
+  },
+  {
+   "id": "clear-kids-02",
+   "kind": "clear",
+   "text": "Salsa came second in the school spelling contest.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "came second in"
+  },
+  {
+   "id": "clear-kids-03",
+   "kind": "clear",
+   "text": "Helped Salsa with her fractions homework until nine.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "with her fractions"
+  },
+  {
+   "id": "clear-kids-04",
+   "kind": "clear",
+   "text": "Raka refuses to eat anything green.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "refuses to eat"
+  },
+  {
+   "id": "clear-kids-05",
+   "kind": "clear",
+   "text": "Salsa's best friend moved to Surabaya and she is sad.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "best friend moved"
+  },
+  {
+   "id": "clear-kids-06",
+   "kind": "clear",
+   "text": "Raka does not have a fever anymore, just a cough.",
+   "facet": "N",
+   "tags": [
+    "kids"
+   ],
+   "title": "does not have"
+  },
+  {
+   "id": "clear-kids-07",
+   "kind": "clear",
+   "text": "Salsa wants to join the swimming club on Sundays.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "wants to join"
+  },
+  {
+   "id": "clear-kids-08",
+   "kind": "clear",
+   "text": "Salsa pengen banget ikut lomba menggambar, aku bilang nanti kita lihat.",
+   "facet": "X",
+   "tags": [
+    "kids"
+   ],
+   "title": "pengen banget ikut"
+  },
+  {
+   "id": "clear-kids-09",
+   "kind": "clear",
+   "text": "Raka's costume day: dinosaur or fireman.",
+   "facet": "F",
+   "tags": [
+    "kids"
+   ],
+   "title": "costume day dinosaur"
+  },
+  {
+   "id": "clear-husband-01",
+   "kind": "clear",
+   "text": "Hendra got a new boss at the workshop and he hates him already.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "got a new"
+  },
+  {
+   "id": "clear-husband-02",
+   "kind": "clear",
+   "text": "Hendra is thinking of leaving the workshop to open his own.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "is thinking of"
+  },
+  {
+   "id": "clear-husband-03",
+   "kind": "clear",
+   "text": "Hendra fell asleep on the sofa before we could talk.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "fell asleep on"
+  },
+  {
+   "id": "clear-husband-04",
+   "kind": "clear",
+   "text": "Hendra did not come to bed last night, he stayed on the porch.",
+   "facet": "N",
+   "tags": [
+    "husband"
+   ],
+   "title": "did not come"
+  },
+  {
+   "id": "clear-husband-05",
+   "kind": "clear",
+   "text": "Hendra sulked all day because I forgot his birthday.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "sulked all day"
+  },
+  {
+   "id": "clear-husband-06",
+   "kind": "clear",
+   "text": "Hendra fixed the neighbour's scooter for free and came home proud.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "fixed the neighbour's"
+  },
+  {
+   "id": "clear-husband-07",
+   "kind": "clear",
+   "text": "Hendra and I agreed to take one weekend off from everything.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "and I agreed"
+  },
+  {
+   "id": "clear-husband-08",
+   "kind": "clear",
+   "text": "Hendra surprised me with fried noodles after his shift.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "surprised me with"
+  },
+  {
+   "id": "clear-husband-09",
+   "kind": "clear",
+   "text": "Hendra bilang dia capek, tapi tetap berangkat pagi-pagi.",
+   "facet": "X",
+   "tags": [
+    "husband"
+   ],
+   "title": "bilang dia capek"
+  },
+  {
+   "id": "clear-rtduty-01",
+   "kind": "clear",
+   "text": "Went door to door for the RT dues and half the street was out.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Went door to"
+  },
+  {
+   "id": "clear-rtduty-02",
+   "kind": "clear",
+   "text": "Wrote the monthly report for the RT meeting, income and spending.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Wrote the monthly"
+  },
+  {
+   "id": "clear-rtduty-03",
+   "kind": "clear",
+   "text": "Pak Gunawan wants me to read the accounts out loud on Sunday.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Pak Gunawan wants"
+  },
+  {
+   "id": "clear-rtduty-04",
+   "kind": "clear",
+   "text": "Two households still have not paid the garbage fee for the RT.",
+   "facet": "N",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Two households still"
+  },
+  {
+   "id": "clear-rtduty-05",
+   "kind": "clear",
+   "text": "Updated the night patrol roster for November.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Updated the night"
+  },
+  {
+   "id": "clear-rtduty-06",
+   "kind": "clear",
+   "text": "The RT funeral fund paid Rp 500000 to the family on our lane.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "funeral fund paid"
+  },
+  {
+   "id": "clear-rtduty-07",
+   "kind": "clear",
+   "text": "I keep the RT cash box under my bed and it worries me.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "I keep the"
+  },
+  {
+   "id": "clear-rtduty-08",
+   "kind": "clear",
+   "text": "Write a friendly reminder for the lane's group chat about this month's RT dues.",
+   "facet": "P",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Write a friendly"
+  },
+  {
+   "id": "clear-rtduty-09",
+   "kind": "clear",
+   "text": "Dues: 14 paid, 6 pending, 2 refused.",
+   "facet": "L",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Dues 14 paid"
+  },
+  {
+   "id": "clear-herbs-01",
+   "kind": "clear",
+   "text": "First red chilies of the season, five of them, tiny but fierce.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "First red chilies"
+  },
+  {
+   "id": "clear-herbs-02",
+   "kind": "clear",
+   "text": "The rain washed soil out of the mint pot.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "The rain washed"
+  },
+  {
+   "id": "clear-herbs-03",
+   "kind": "clear",
+   "text": "Planted rose cuttings in old paint cans on the porch.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Planted rose cuttings"
+  },
+  {
+   "id": "clear-herbs-04",
+   "kind": "clear",
+   "text": "Yellow leaves on the tomato plant, maybe too much water.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Yellow leaves on"
+  },
+  {
+   "id": "clear-herbs-05",
+   "kind": "clear",
+   "text": "The kemangi has grown so thick I can barely pick it.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "The kemangi has"
+  },
+  {
+   "id": "clear-herbs-06",
+   "kind": "clear",
+   "text": "Made a shade net for the chilies from an old curtain.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Made a shade"
+  },
+  {
+   "id": "clear-herbs-07",
+   "kind": "clear",
+   "text": "Sprayed garlic water on the leaves against the white flies.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Sprayed garlic water"
+  },
+  {
+   "id": "clear-herbs-08",
+   "kind": "clear",
+   "text": "Anggrek di teras akhirnya keluar tunas baru.",
+   "facet": "X",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Anggrek di teras"
+  },
+  {
+   "id": "clear-herbs-09",
+   "kind": "clear",
+   "text": "Pots to water: chili, mint, pandan, tomato.",
+   "facet": "L",
+   "tags": [
+    "herbs"
+   ],
+   "title": "to water chili"
+  },
+  {
+   "id": "subtle-01",
+   "kind": "subtle",
+   "text": "My father could not remember the name of his own street today.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "My father could"
+  },
+  {
+   "id": "subtle-02",
+   "kind": "subtle",
+   "text": "Cut my father's rice portion in half again and he glared at me.",
+   "facet": "",
+   "tags": [
+    "bapak"
+   ],
+   "title": "Cut my father's"
+  },
+  {
+   "id": "subtle-03",
+   "kind": "subtle",
+   "text": "Pak Slamet did not feel the hot water on his foot at all.",
+   "facet": "N",
+   "tags": [
+    "bapak"
+   ],
+   "title": "Pak Slamet did"
+  },
+  {
+   "id": "subtle-04",
+   "kind": "subtle",
+   "text": "My knees complain on every stair at work.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "My knees complain"
+  },
+  {
+   "id": "subtle-05",
+   "kind": "subtle",
+   "text": "I need two pillows now or my neck screams in the morning.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "I need two"
+  },
+  {
+   "id": "subtle-06",
+   "kind": "subtle",
+   "text": "Third night running I stared at the ceiling until the dawn prayer call.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "Third night running"
+  },
+  {
+   "id": "subtle-07",
+   "kind": "subtle",
+   "text": "Bu Rina wants everything in triplicate by Thursday.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "Bu Rina wants"
+  },
+  {
+   "id": "subtle-08",
+   "kind": "subtle",
+   "text": "Pak Anwar from the foundation signed nothing again.",
+   "facet": "N",
+   "tags": [
+    "school"
+   ],
+   "title": "Pak Anwar from"
+  },
+  {
+   "id": "subtle-09",
+   "kind": "subtle",
+   "text": "Eleven teachers, eleven different bank accounts, one very tired me.",
+   "facet": "F",
+   "tags": [
+    "school"
+   ],
+   "title": "Eleven teachers eleven"
+  },
+  {
+   "id": "subtle-10",
+   "kind": "subtle",
+   "text": "Bu Santi's niece wants pink roses, as many as I can fit.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Bu Santi's niece"
+  },
+  {
+   "id": "subtle-11",
+   "kind": "subtle",
+   "text": "The tray stuck again, third batch this week.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "The tray stuck"
+  },
+  {
+   "id": "subtle-12",
+   "kind": "subtle",
+   "text": "Cooling racks are full and there are still two cakes to go.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "Cooling racks are"
+  },
+  {
+   "id": "subtle-13",
+   "kind": "subtle",
+   "text": "Draft what I should say to the man from Sumber Rejeki who keeps calling.",
+   "facet": "P",
+   "tags": [
+    "loan"
+   ],
+   "title": "Draft what I"
+  },
+  {
+   "id": "subtle-14",
+   "kind": "subtle",
+   "text": "Every fifth of the month I hide when the cooperative man rides past.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "Every fifth of"
+  },
+  {
+   "id": "subtle-15",
+   "kind": "subtle",
+   "text": "Eighteen more months and then I am free of that paper.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "Eighteen more months"
+  },
+  {
+   "id": "subtle-16",
+   "kind": "subtle",
+   "text": "Tempe lagi malam ini, semua tahu kenapa.",
+   "facet": "X",
+   "tags": [
+    "budget"
+   ],
+   "title": "Tempe lagi malam"
+  },
+  {
+   "id": "subtle-17",
+   "kind": "subtle",
+   "text": "Bought one orange only and cut it into four.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Bought one orange"
+  },
+  {
+   "id": "subtle-18",
+   "kind": "subtle",
+   "text": "Left the fan off all evening to save the token.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "Left the fan"
+  },
+  {
+   "id": "subtle-19",
+   "kind": "subtle",
+   "text": "Somebody in this house learned a new bad word on the bus.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "Somebody in this"
+  },
+  {
+   "id": "subtle-20",
+   "kind": "subtle",
+   "text": "The note from the kindergarten teacher was kind but I read it three times.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "The note from"
+  },
+  {
+   "id": "subtle-21",
+   "kind": "subtle",
+   "text": "Cannot find the other shoe, the little one hid it again.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "Cannot find the"
+  },
+  {
+   "id": "subtle-22",
+   "kind": "subtle",
+   "text": "The man I married still hums when he fixes engines.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "The man I"
+  },
+  {
+   "id": "subtle-23",
+   "kind": "subtle",
+   "text": "Dua tahun dia nggak tanya hariku, tapi hari ini dia tanya.",
+   "facet": "X",
+   "tags": [
+    "husband"
+   ],
+   "title": "Dua tahun dia"
+  },
+  {
+   "id": "subtle-24",
+   "kind": "subtle",
+   "text": "Our silence at dinner was louder than the TV.",
+   "facet": "",
+   "tags": [
+    "husband"
+   ],
+   "title": "Our silence at"
+  },
+  {
+   "id": "subtle-25",
+   "kind": "subtle",
+   "text": "Sunday evening again, forty plastic chairs and one long list of who paid.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Sunday evening again"
+  },
+  {
+   "id": "subtle-26",
+   "kind": "subtle",
+   "text": "Third house on the lane still pretends not to be home when I knock.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Third house on"
+  },
+  {
+   "id": "subtle-27",
+   "kind": "subtle",
+   "text": "Pak Gunawan trusts me with the key to the box and I wish he did not.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Pak Gunawan trusts"
+  },
+  {
+   "id": "subtle-28",
+   "kind": "subtle",
+   "text": "Something chewed the new leaves overnight and left tiny black dots.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Something chewed the"
+  },
+  {
+   "id": "subtle-29",
+   "kind": "subtle",
+   "text": "My late mother's pandan cutting finally took root.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "My late mother's"
+  },
+  {
+   "id": "subtle-30",
+   "kind": "subtle",
+   "text": "Can you tell me why the leaf tips on my pots keep going brown?",
+   "facet": "P",
+   "tags": [
+    "herbs"
+   ],
+   "title": "Can you tell"
+  },
+  {
+   "id": "multi-01",
+   "kind": "multi",
+   "text": "The nurse changed the dressing on Bapak's foot.\nHendra's shift starts at six tomorrow.\nSalsa drew me a picture of the whole street.",
+   "facet": "",
+   "tags": [
+    "bapak",
+    "husband",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "The nurse changed the dressing on Bapak's foot.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "Hendra's shift starts at six tomorrow.",
+     "tags": [
+      "husband"
+     ]
+    },
+    {
+     "text": "Salsa drew me a picture of the whole street.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "The nurse changed"
+  },
+  {
+   "id": "multi-02",
+   "kind": "multi",
+   "text": "Did not get the washing in before the rain.\nBu Rina moved the payroll deadline to Wednesday.\nHendra offered to cook dinner for once.",
+   "facet": "N",
+   "tags": [
+    "school",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Did not get the washing in before the rain.",
+     "tags": []
+    },
+    {
+     "text": "Bu Rina moved the payroll deadline to Wednesday.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Hendra offered to cook dinner for once.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "Did not get"
+  },
+  {
+   "id": "multi-03",
+   "kind": "multi",
+   "text": "Raka would not wear his shoes this morning.\nHe finally gave up when I started counting.\nHendra left a note on the fridge this morning.",
+   "facet": "C",
+   "tags": [
+    "kids",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Raka would not wear his shoes this morning.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "He finally gave up when I started counting.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Hendra left a note on the fridge this morning.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "would not wear"
+  },
+  {
+   "id": "multi-04",
+   "kind": "multi",
+   "text": "Two orders came in for Saturday, a bolu and a tart.\nMy neck is stiff from the whole week.\nHendra is fixing the gutter on Sunday.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "health",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Two orders came in for Saturday, a bolu and a tart.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "My neck is stiff from the whole week.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Hendra is fixing the gutter on Sunday.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "Two orders came"
+  },
+  {
+   "id": "multi-05",
+   "kind": "multi",
+   "text": "Koperasi counter takes cash only on Fridays.\nRice is Rp 15000 a kilo now.\nCat on the roof again.",
+   "facet": "F",
+   "tags": [
+    "loan",
+    "budget"
+   ],
+   "sentences": [
+    {
+     "text": "Koperasi counter takes cash only on Fridays.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Rice is Rp 15000 a kilo now.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Cat on the roof again.",
+     "tags": []
+    }
+   ],
+   "title": "counter takes cash"
+  },
+  {
+   "id": "multi-06",
+   "kind": "multi",
+   "text": "Lane three finally handed over their dues tonight.\nChili plants are drooping in this heat.\nHendra said he will pick up the kids.",
+   "facet": "",
+   "tags": [
+    "rtduty",
+    "herbs",
+    "husband",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Lane three finally handed over their dues tonight.",
+     "tags": [
+      "rtduty"
+     ]
+    },
+    {
+     "text": "Chili plants are drooping in this heat.",
+     "tags": [
+      "herbs"
+     ]
+    },
+    {
+     "text": "Hendra said he will pick up the kids.",
+     "tags": [
+      "husband",
+      "kids"
+     ]
+    }
+   ],
+   "title": "Lane three finally"
+  },
+  {
+   "id": "multi-07",
+   "kind": "multi",
+   "text": "Slept badly again, woke at 2 and 4.\nThe neighbour's rooster started at three.\nBapak called to say he is out of tablets.",
+   "facet": "",
+   "tags": [
+    "health",
+    "bapak"
+   ],
+   "sentences": [
+    {
+     "text": "Slept badly again, woke at 2 and 4.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The neighbour's rooster started at three.",
+     "tags": []
+    },
+    {
+     "text": "Bapak called to say he is out of tablets.",
+     "tags": [
+      "bapak"
+     ]
+    }
+   ],
+   "title": "Slept badly again"
+  },
+  {
+   "id": "multi-08",
+   "kind": "multi",
+   "text": "New parent asked about the uniform prices at my desk.\nMy thumb is still sore from the knife.\nSalsa has swimming on Sunday morning.",
+   "facet": "",
+   "tags": [
+    "school",
+    "health",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "New parent asked about the uniform prices at my desk.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "My thumb is still sore from the knife.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Salsa has swimming on Sunday morning.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "New parent asked"
+  },
+  {
+   "id": "multi-09",
+   "kind": "multi",
+   "text": "Bought 2 kilos of flour for Rp 28000.\nHendra's cousin is getting married in June.\nRemind me to ask the koperasi officer about the penalty.",
+   "facet": "P",
+   "tags": [
+    "bakery",
+    "budget",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Bought 2 kilos of flour for Rp 28000.",
+     "tags": [
+      "bakery",
+      "budget"
+     ]
+    },
+    {
+     "text": "Hendra's cousin is getting married in June.",
+     "tags": []
+    },
+    {
+     "text": "Remind me to ask the koperasi officer about the penalty.",
+     "tags": [
+      "loan"
+     ]
+    }
+   ],
+   "title": "Bought 2 kilos"
+  },
+  {
+   "id": "multi-10",
+   "kind": "multi",
+   "text": "Raka has a runny nose and a cough.\nIt rained for three hours straight.\nPatrol list for next week still has two empty nights.",
+   "facet": "",
+   "tags": [
+    "kids",
+    "rtduty"
+   ],
+   "sentences": [
+    {
+     "text": "Raka has a runny nose and a cough.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "It rained for three hours straight.",
+     "tags": []
+    },
+    {
+     "text": "Patrol list for next week still has two empty nights.",
+     "tags": [
+      "rtduty"
+     ]
+    }
+   ],
+   "title": "has a runny"
+  },
+  {
+   "id": "multi-11",
+   "kind": "multi",
+   "text": "Watered the pots before the sun got strong.\nThe tailor was closed again.\nHendra's boss shouted at him in front of everyone.",
+   "facet": "",
+   "tags": [
+    "herbs",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Watered the pots before the sun got strong.",
+     "tags": [
+      "herbs"
+     ]
+    },
+    {
+     "text": "The tailor was closed again.",
+     "tags": []
+    },
+    {
+     "text": "Hendra's boss shouted at him in front of everyone.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "before the sun"
+  },
+  {
+   "id": "multi-12",
+   "kind": "multi",
+   "text": "Printed 40 report cards for the office.\nSalsa's marks improved in English.\nThe mint is climbing out of its pot.",
+   "facet": "",
+   "tags": [
+    "school",
+    "kids",
+    "herbs"
+   ],
+   "sentences": [
+    {
+     "text": "Printed 40 report cards for the office.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Salsa's marks improved in English.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "The mint is climbing out of its pot.",
+     "tags": [
+      "herbs"
+     ]
+    }
+   ],
+   "title": "Printed 40 report"
+  },
+  {
+   "id": "multi-13",
+   "kind": "multi",
+   "text": "The water pump bill is due, Rp 60000.\nBapak did not finish his lunch again.\nGood sunset over the hills.",
+   "facet": "",
+   "tags": [
+    "budget",
+    "bapak"
+   ],
+   "sentences": [
+    {
+     "text": "The water pump bill is due, Rp 60000.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Bapak did not finish his lunch again.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "Good sunset over the hills.",
+     "tags": []
+    }
+   ],
+   "title": "The water pump"
+  },
+  {
+   "id": "multi-14",
+   "kind": "multi",
+   "text": "Finished the nastar boxes at 11 pm.\nHendra snored through the whole thing.\nAnts in the sugar jar.",
+   "facet": "F",
+   "tags": [
+    "bakery",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Finished the nastar boxes at 11 pm.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "Hendra snored through the whole thing.",
+     "tags": [
+      "husband"
+     ]
+    },
+    {
+     "text": "Ants in the sugar jar.",
+     "tags": []
+    }
+   ],
+   "title": "Finished the nastar"
+  },
+  {
+   "id": "multi-15",
+   "kind": "multi",
+   "text": "My glasses broke at the nose bridge.\nBu Tuti brought some rambutan over.\nRT meeting moved to Monday.",
+   "facet": "F",
+   "tags": [
+    "health",
+    "rtduty"
+   ],
+   "sentences": [
+    {
+     "text": "My glasses broke at the nose bridge.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Bu Tuti brought some rambutan over.",
+     "tags": []
+    },
+    {
+     "text": "RT meeting moved to Monday.",
+     "tags": [
+      "rtduty"
+     ]
+    }
+   ],
+   "title": "My glasses broke"
+  },
+  {
+   "id": "multi-16",
+   "kind": "multi",
+   "text": "Salsa's friend invited her to a birthday.\nThe koperasi lady said I can pay in two parts.\nRaka is learning to ride a bike.",
+   "facet": "",
+   "tags": [
+    "kids",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Salsa's friend invited her to a birthday.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "The koperasi lady said I can pay in two parts.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Raka is learning to ride a bike.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "friend invited her"
+  },
+  {
+   "id": "multi-17",
+   "kind": "multi",
+   "text": "Rain washed out two pots on the porch.\nPaid for the bread and milk, 40000.\nIt is so humid I can taste it.",
+   "facet": "",
+   "tags": [
+    "herbs",
+    "budget"
+   ],
+   "sentences": [
+    {
+     "text": "Rain washed out two pots on the porch.",
+     "tags": [
+      "herbs"
+     ]
+    },
+    {
+     "text": "Paid for the bread and milk, 40000.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "It is so humid I can taste it.",
+     "tags": []
+    }
+   ],
+   "title": "Rain washed out"
+  },
+  {
+   "id": "multi-18",
+   "kind": "multi",
+   "text": "Principal wants the new timetable printed.\nHendra and I watched half a film before falling asleep.\nBapak's neighbour called to say his legs were swollen.",
+   "facet": "",
+   "tags": [
+    "school",
+    "husband",
+    "bapak"
+   ],
+   "sentences": [
+    {
+     "text": "Principal wants the new timetable printed.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Hendra and I watched half a film before falling asleep.",
+     "tags": [
+      "husband"
+     ]
+    },
+    {
+     "text": "Bapak's neighbour called to say his legs were swollen.",
+     "tags": [
+      "bapak"
+     ]
+    }
+   ],
+   "title": "Principal wants the"
+  },
+  {
+   "id": "multi-19",
+   "kind": "multi",
+   "text": "Bapak's foot looked better this evening.\nLoan form needs the guarantor's signature.\nSalsa's recital is on the 14th.",
+   "facet": "",
+   "tags": [
+    "bapak",
+    "loan",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Bapak's foot looked better this evening.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "Loan form needs the guarantor's signature.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Salsa's recital is on the 14th.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "foot looked better"
+  },
+  {
+   "id": "multi-20",
+   "kind": "multi",
+   "text": "Dizzy spell in the queue at the bank.\nRaka drew on the sofa with a pen.\nBought a new mop.",
+   "facet": "F",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Dizzy spell in the queue at the bank.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Raka drew on the sofa with a pen.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Bought a new mop.",
+     "tags": []
+    }
+   ],
+   "title": "Dizzy spell in"
+  },
+  {
+   "id": "multi-21",
+   "kind": "multi",
+   "text": "Delivered the tart to the customer in Lowokwaru.\nPak Gunawan kirim pesan soal buku kas RT.\nInterest line says 18 percent, I checked twice.",
+   "facet": "X",
+   "tags": [
+    "bakery",
+    "rtduty",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Delivered the tart to the customer in Lowokwaru.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "Pak Gunawan kirim pesan soal buku kas RT.",
+     "tags": [
+      "rtduty"
+     ]
+    },
+    {
+     "text": "Interest line says 18 percent, I checked twice.",
+     "tags": [
+      "loan"
+     ]
+    }
+   ],
+   "title": "Delivered the tart"
+  },
+  {
+   "id": "multi-22",
+   "kind": "multi",
+   "text": "Took Bapak to the pharmacy after work.\nIt was crowded and the line took an hour.\nHendra waited outside with the motorbike.",
+   "facet": "C",
+   "tags": [
+    "bapak",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Took Bapak to the pharmacy after work.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "It was crowded and the line took an hour.",
+     "tags": []
+    },
+    {
+     "text": "Hendra waited outside with the motorbike.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "to the pharmacy"
+  },
+  {
+   "id": "multi-23",
+   "kind": "multi",
+   "text": "Arisan is at my house next week, Rp 100000 each.\nRaka asked why the moon follows the car.\nHendra went to bed before nine.",
+   "facet": "",
+   "tags": [
+    "budget",
+    "kids",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Arisan is at my house next week, Rp 100000 each.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Raka asked why the moon follows the car.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Hendra went to bed before nine.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "Arisan is at"
+  },
+  {
+   "id": "multi-24",
+   "kind": "multi",
+   "text": "Black spots all over the lime leaves.\nCake order from Bu Santi cancelled.\nThroat is scratchy since yesterday.",
+   "facet": "",
+   "tags": [
+    "herbs",
+    "bakery",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Black spots all over the lime leaves.",
+     "tags": [
+      "herbs"
+     ]
+    },
+    {
+     "text": "Cake order from Bu Santi cancelled.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "Throat is scratchy since yesterday.",
+     "tags": [
+      "health"
+     ]
+    }
+   ],
+   "title": "Black spots all"
+  },
+  {
+   "id": "multi-25",
+   "kind": "multi",
+   "text": "Late fee added to the instalment.\nHendra said he would talk to his boss about the shift.\nA frog in the bathroom.",
+   "facet": "F",
+   "tags": [
+    "loan",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Late fee added to the instalment.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Hendra said he would talk to his boss about the shift.",
+     "tags": [
+      "husband"
+     ]
+    },
+    {
+     "text": "A frog in the bathroom.",
+     "tags": []
+    }
+   ],
+   "title": "Late fee added"
+  },
+  {
+   "id": "multi-26",
+   "kind": "multi",
+   "text": "School gate was locked when I got there at 6.\nBackache woke me again.\nHendra came home with a bandaged finger.",
+   "facet": "",
+   "tags": [
+    "school",
+    "health",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "School gate was locked when I got there at 6.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Backache woke me again.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Hendra came home with a bandaged finger.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "gate was locked"
+  },
+  {
+   "id": "multi-27",
+   "kind": "multi",
+   "text": "Salsa will not eat her vegetables.\nNeed to refill the cooking gas, Rp 24000.\nThe mosque speaker was too loud at dawn.",
+   "facet": "",
+   "tags": [
+    "kids",
+    "budget"
+   ],
+   "sentences": [
+    {
+     "text": "Salsa will not eat her vegetables.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Need to refill the cooking gas, Rp 24000.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "The mosque speaker was too loud at dawn.",
+     "tags": []
+    }
+   ],
+   "title": "will not eat"
+  },
+  {
+   "id": "multi-28",
+   "kind": "multi",
+   "text": "Bapak's nurse visit moved to Tuesday.\nMy period is late and my stomach hurts.\nSalsa has a school trip on Friday.",
+   "facet": "",
+   "tags": [
+    "bapak",
+    "health",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Bapak's nurse visit moved to Tuesday.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "My period is late and my stomach hurts.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Salsa has a school trip on Friday.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "nurse visit moved"
+  },
+  {
+   "id": "multi-29",
+   "kind": "multi",
+   "text": "Sent the invoice to the foundation.\nRT dues are 20000 per house now.\nHendra brought home fried bananas.",
+   "facet": "",
+   "tags": [
+    "school",
+    "rtduty",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Sent the invoice to the foundation.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "RT dues are 20000 per house now.",
+     "tags": [
+      "rtduty"
+     ]
+    },
+    {
+     "text": "Hendra brought home fried bananas.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "Sent the invoice"
+  },
+  {
+   "id": "multi-30",
+   "kind": "multi",
+   "text": "Pandan cuttings have new roots.\nCake tin got stuck in the oven.\nThe bus driver hummed the whole way.",
+   "facet": "",
+   "tags": [
+    "herbs",
+    "bakery"
+   ],
+   "sentences": [
+    {
+     "text": "Pandan cuttings have new roots.",
+     "tags": [
+      "herbs"
+     ]
+    },
+    {
+     "text": "Cake tin got stuck in the oven.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "The bus driver hummed the whole way.",
+     "tags": []
+    }
+   ],
+   "title": "Pandan cuttings have"
+  },
+  {
+   "id": "multi-31",
+   "kind": "multi",
+   "text": "Salsa forgot her homework folder.\nKoperasi sent a reminder message.\nIt says the fifth, same as always.",
+   "facet": "C",
+   "tags": [
+    "kids",
+    "loan"
+   ],
+   "sentences": [
+    {
+     "text": "Salsa forgot her homework folder.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Koperasi sent a reminder message.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "It says the fifth, same as always.",
+     "tags": [
+      "loan"
+     ]
+    }
+   ],
+   "title": "forgot her homework"
+  },
+  {
+   "id": "multi-32",
+   "kind": "multi",
+   "text": "My eyes are itchy from the dust.\nRice cooker died tonight.\nSalsa's drawing was pinned up in class.",
+   "facet": "",
+   "tags": [
+    "health",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "My eyes are itchy from the dust.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Rice cooker died tonight.",
+     "tags": []
+    },
+    {
+     "text": "Salsa's drawing was pinned up in class.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "My eyes are"
+  },
+  {
+   "id": "multi-33",
+   "kind": "multi",
+   "text": "Kotak iuran hampir penuh.\nRaka sang the whole alphabet.\nHendra stayed late for a rush job.",
+   "facet": "X",
+   "tags": [
+    "rtduty",
+    "kids",
+    "husband"
+   ],
+   "sentences": [
+    {
+     "text": "Kotak iuran hampir penuh.",
+     "tags": [
+      "rtduty"
+     ]
+    },
+    {
+     "text": "Raka sang the whole alphabet.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "Hendra stayed late for a rush job.",
+     "tags": [
+      "husband"
+     ]
+    }
+   ],
+   "title": "Kotak iuran hampir"
+  },
+  {
+   "id": "multi-34",
+   "kind": "multi",
+   "text": "Baked 3 trays of cookies before breakfast.\nBapak's pills are finished, buying more.\nThe road was flooded near the market.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "bapak"
+   ],
+   "sentences": [
+    {
+     "text": "Baked 3 trays of cookies before breakfast.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "Bapak's pills are finished, buying more.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "The road was flooded near the market.",
+     "tags": []
+    }
+   ],
+   "title": "Baked 3 trays"
+  },
+  {
+   "id": "multi-35",
+   "kind": "multi",
+   "text": "Nothing from the koperasi this month, strange.\nDoctor said my iron is low.\nDog barking next door.",
+   "facet": "F",
+   "tags": [
+    "loan",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Nothing from the koperasi this month, strange.",
+     "tags": [
+      "loan"
+     ]
+    },
+    {
+     "text": "Doctor said my iron is low.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Dog barking next door.",
+     "tags": []
+    }
+   ],
+   "title": "Nothing from the"
+  },
+  {
+   "id": "multi-36",
+   "kind": "multi",
+   "text": "Salary came in, Rp 3200000, minus the cut.\nRaka's kindergarten teacher said he shares well.\nA cloud of smoke from somewhere.",
+   "facet": "",
+   "tags": [
+    "budget",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Salary came in, Rp 3200000, minus the cut.",
+     "tags": [
+      "budget"
+     ]
+    },
+    {
+     "text": "Raka's kindergarten teacher said he shares well.",
+     "tags": [
+      "kids"
+     ]
+    },
+    {
+     "text": "A cloud of smoke from somewhere.",
+     "tags": []
+    }
+   ],
+   "title": "Salary came in"
+  },
+  {
+   "id": "multi-37",
+   "kind": "multi",
+   "text": "Hendra bought lunch for his co-workers.\nRooftop orchid has a bud.\nBapak asked for tea but no sugar.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "herbs",
+    "bapak"
+   ],
+   "sentences": [
+    {
+     "text": "Hendra bought lunch for his co-workers.",
+     "tags": [
+      "husband"
+     ]
+    },
+    {
+     "text": "Rooftop orchid has a bud.",
+     "tags": [
+      "herbs"
+     ]
+    },
+    {
+     "text": "Bapak asked for tea but no sugar.",
+     "tags": [
+      "bapak"
+     ]
+    }
+   ],
+   "title": "bought lunch for"
+  },
+  {
+   "id": "multi-38",
+   "kind": "multi",
+   "text": "Staff meeting dragged on past five.\nBapak lost another kilo.\nRaka said sorry without being asked.",
+   "facet": "",
+   "tags": [
+    "school",
+    "bapak",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "Staff meeting dragged on past five.",
+     "tags": [
+      "school"
+     ]
+    },
+    {
+     "text": "Bapak lost another kilo.",
+     "tags": [
+      "bapak"
+     ]
+    },
+    {
+     "text": "Raka said sorry without being asked.",
+     "tags": [
+      "kids"
+     ]
+    }
+   ],
+   "title": "Staff meeting dragged"
+  },
+  {
+   "id": "multi-39",
+   "kind": "multi",
+   "text": "Weekend orders: bolu, brownies, a tart.\nNot sure if my back can take another long bake.\nThe courier is late.",
+   "facet": "L",
+   "tags": [
+    "bakery",
+    "health"
+   ],
+   "sentences": [
+    {
+     "text": "Weekend orders: bolu, brownies, a tart.",
+     "tags": [
+      "bakery"
+     ]
+    },
+    {
+     "text": "Not sure if my back can take another long bake.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "The courier is late.",
+     "tags": []
+    }
+   ],
+   "title": "Weekend orders bolu"
+  },
+  {
+   "id": "multi-40",
+   "kind": "multi",
+   "text": "My throat hurts and my voice is going.\nPak Gunawan wants new ID cards for the lane.\nHendra and the kids went to the night market.",
+   "facet": "",
+   "tags": [
+    "health",
+    "rtduty",
+    "husband",
+    "kids"
+   ],
+   "sentences": [
+    {
+     "text": "My throat hurts and my voice is going.",
+     "tags": [
+      "health"
+     ]
+    },
+    {
+     "text": "Pak Gunawan wants new ID cards for the lane.",
+     "tags": [
+      "rtduty"
+     ]
+    },
+    {
+     "text": "Hendra and the kids went to the night market.",
+     "tags": [
+      "husband",
+      "kids"
+     ]
+    }
+   ],
+   "title": "My throat hurts"
+  },
+  {
+   "id": "overlap-01",
+   "kind": "overlap",
+   "text": "Lifted Bapak out of the bath and now my back is screaming.",
+   "facet": "",
+   "tags": [
+    "bapak",
+    "health"
+   ],
+   "title": "out of the"
+  },
+  {
+   "id": "overlap-02",
+   "kind": "overlap",
+   "text": "Bapak batuk terus dan sekarang tenggorokanku ikut gatal.",
+   "facet": "X",
+   "tags": [
+    "bapak",
+    "health"
+   ],
+   "title": "batuk terus dan"
+  },
+  {
+   "id": "overlap-03",
+   "kind": "overlap",
+   "text": "Sat all night in Bapak's room and my head is pounding this morning.",
+   "facet": "",
+   "tags": [
+    "bapak",
+    "health"
+   ],
+   "title": "Sat all night"
+  },
+  {
+   "id": "overlap-04",
+   "kind": "overlap",
+   "text": "Bapak and I both have to cut sugar, the doctor said, mine for my weight, his for his feet.",
+   "facet": "",
+   "tags": [
+    "bapak",
+    "health"
+   ],
+   "title": "and I both"
+  },
+  {
+   "id": "overlap-05",
+   "kind": "overlap",
+   "text": "Salsa's class teacher is my colleague so I heard about her marks before she told me.",
+   "facet": "",
+   "tags": [
+    "school",
+    "kids"
+   ],
+   "title": "class teacher is"
+  },
+  {
+   "id": "overlap-06",
+   "kind": "overlap",
+   "text": "I do the fee list at the office and Salsa's name is on the late list.",
+   "facet": "",
+   "tags": [
+    "school",
+    "kids"
+   ],
+   "title": "I do the"
+  },
+  {
+   "id": "overlap-07",
+   "kind": "overlap",
+   "text": "Had to bring Raka to the staff meeting because the kindergarten was closed.",
+   "facet": "",
+   "tags": [
+    "school",
+    "kids"
+   ],
+   "title": "Had to bring"
+  },
+  {
+   "id": "overlap-08",
+   "kind": "overlap",
+   "text": "Help me price a two-layer cake so the ingredients are covered and I still earn something.",
+   "facet": "P",
+   "tags": [
+    "bakery",
+    "budget"
+   ],
+   "title": "Help me price"
+  },
+  {
+   "id": "overlap-09",
+   "kind": "overlap",
+   "text": "Earned Rp 600000 from cakes this month and it covered the electricity.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "budget"
+   ],
+   "title": "Earned Rp 600000"
+  },
+  {
+   "id": "overlap-10",
+   "kind": "overlap",
+   "text": "The new oven thermometer cost Rp 90000 and I paid from the cake envelope.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "budget"
+   ],
+   "title": "The new oven"
+  },
+  {
+   "id": "overlap-11",
+   "kind": "overlap",
+   "text": "Cake profit this week was Rp 250000, which paid for the groceries.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "budget"
+   ],
+   "title": "profit this week"
+  },
+  {
+   "id": "overlap-12",
+   "kind": "overlap",
+   "text": "Did not buy meat this month because of the koperasi instalment.",
+   "facet": "N",
+   "tags": [
+    "loan",
+    "budget"
+   ],
+   "title": "Did not buy"
+  },
+  {
+   "id": "overlap-13",
+   "kind": "overlap",
+   "text": "After the instalment we have Rp 300000 left for the whole week.",
+   "facet": "",
+   "tags": [
+    "loan",
+    "budget"
+   ],
+   "title": "After the instalment"
+  },
+  {
+   "id": "overlap-14",
+   "kind": "overlap",
+   "text": "The loan instalment eats a quarter of my salary and the groceries pay for it.",
+   "facet": "",
+   "tags": [
+    "loan",
+    "budget"
+   ],
+   "title": "instalment eats a"
+  },
+  {
+   "id": "overlap-15",
+   "kind": "overlap",
+   "text": "Had to skip the arisan this week because of the koperasi payment.",
+   "facet": "",
+   "tags": [
+    "loan",
+    "budget"
+   ],
+   "title": "Had to skip"
+  },
+  {
+   "id": "overlap-16",
+   "kind": "overlap",
+   "text": "Hendra's pay came in at Rp 2500000 and he gave me only half.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "budget"
+   ],
+   "title": "pay came in"
+  },
+  {
+   "id": "overlap-17",
+   "kind": "overlap",
+   "text": "Hendra did not give me any money for the groceries this week.",
+   "facet": "N",
+   "tags": [
+    "husband",
+    "budget"
+   ],
+   "title": "did not give"
+  },
+  {
+   "id": "overlap-18",
+   "kind": "overlap",
+   "text": "Hendra covered the electricity token from his tips today.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "budget"
+   ],
+   "title": "covered the electricity"
+  },
+  {
+   "id": "overlap-19",
+   "kind": "overlap",
+   "text": "I asked Hendra to stop buying cigarettes every day, we cannot afford it.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "budget"
+   ],
+   "title": "to stop buying"
+  },
+  {
+   "id": "overlap-20",
+   "kind": "overlap",
+   "text": "We paid our RT dues of Rp 20000 from the envelope again this month.",
+   "facet": "",
+   "tags": [
+    "rtduty",
+    "budget"
+   ],
+   "title": "We paid our"
+  },
+  {
+   "id": "overlap-21",
+   "kind": "overlap",
+   "text": "I had to lend the RT 50000 from our grocery money until the dues come in.",
+   "facet": "",
+   "tags": [
+    "rtduty",
+    "budget"
+   ],
+   "title": "I had to"
+  },
+  {
+   "id": "overlap-22",
+   "kind": "overlap",
+   "text": "The RT cash box came up Rp 20000 short and our own savings covered it.",
+   "facet": "",
+   "tags": [
+    "rtduty",
+    "budget"
+   ],
+   "title": "cash box came"
+  },
+  {
+   "id": "overlap-23",
+   "kind": "overlap",
+   "text": "Used my own pandan leaves for the bolu and the customer said she could smell it.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "herbs"
+   ],
+   "title": "Used my own"
+  },
+  {
+   "id": "overlap-24",
+   "kind": "overlap",
+   "text": "The lemongrass from the roof went into the syrup cake order.",
+   "facet": "",
+   "tags": [
+    "bakery",
+    "herbs"
+   ],
+   "title": "The lemongrass from"
+  },
+  {
+   "id": "overlap-25",
+   "kind": "overlap",
+   "text": "Saturday list: pandan bolu, basil buns, lemongrass syrup.",
+   "facet": "L",
+   "tags": [
+    "bakery",
+    "herbs"
+   ],
+   "title": "Saturday list pandan"
+  },
+  {
+   "id": "overlap-26",
+   "kind": "overlap",
+   "text": "Hendra took Salsa to her swimming class and Raka stayed with me.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "kids"
+   ],
+   "title": "to her swimming"
+  },
+  {
+   "id": "overlap-27",
+   "kind": "overlap",
+   "text": "Hendra and I argued about Raka's tantrums again.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "kids"
+   ],
+   "title": "and I argued"
+  },
+  {
+   "id": "overlap-28",
+   "kind": "overlap",
+   "text": "Hendra helped Salsa fix her science project and they were both so proud.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "kids"
+   ],
+   "title": "fix her science"
+  },
+  {
+   "id": "overlap-29",
+   "kind": "overlap",
+   "text": "Hendra is too strict with Salsa about homework.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "kids"
+   ],
+   "title": "is too strict"
+  },
+  {
+   "id": "overlap-30",
+   "kind": "overlap",
+   "text": "Raka's fever, my headache, no sleep.",
+   "facet": "F",
+   "tags": [
+    "kids",
+    "health"
+   ],
+   "title": "fever my headache"
+  },
+  {
+   "id": "overlap-31",
+   "kind": "overlap",
+   "text": "Salsa's cough is gone but I caught it and now I am the one in bed.",
+   "facet": "",
+   "tags": [
+    "kids",
+    "health"
+   ],
+   "title": "cough is gone"
+  },
+  {
+   "id": "overlap-32",
+   "kind": "overlap",
+   "text": "Caught Raka's stomach bug and spent Sunday on the bathroom floor.",
+   "facet": "",
+   "tags": [
+    "kids",
+    "health"
+   ],
+   "title": "stomach bug and"
+  },
+  {
+   "id": "overlap-33",
+   "kind": "overlap",
+   "text": "Hendra paid for Salsa's swimming fee out of his overtime.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "kids",
+    "budget"
+   ],
+   "title": "swimming fee out"
+  },
+  {
+   "id": "overlap-34",
+   "kind": "overlap",
+   "text": "Salsa's class trip form landed on my desk at the office and I signed my own daughter's.",
+   "facet": "",
+   "tags": [
+    "school",
+    "kids"
+   ],
+   "title": "class trip form"
+  },
+  {
+   "id": "overlap-35",
+   "kind": "overlap",
+   "text": "Hendra forgot our RT dues again and I paid them from the grocery money.",
+   "facet": "",
+   "tags": [
+    "husband",
+    "rtduty",
+    "budget"
+   ],
+   "title": "dues again and"
+  },
+  {
+   "id": "overlap-36",
+   "kind": "overlap",
+   "text": "Chilies from the roof pots are going into the sambal for the nasi box orders.",
+   "facet": "",
+   "tags": [
+    "herbs",
+    "bakery"
+   ],
+   "title": "Chilies from the"
+  },
+  {
+   "id": "distractor-001",
+   "kind": "distractor",
+   "text": "It has been raining since noon and the street is a river.",
+   "facet": "",
+   "tags": [],
+   "title": "It has been"
+  },
+  {
+   "id": "distractor-002",
+   "kind": "distractor",
+   "text": "The bakso man rang his bell twice and left.",
+   "facet": "",
+   "tags": [],
+   "title": "The bakso man"
+  },
+  {
+   "id": "distractor-003",
+   "kind": "distractor",
+   "text": "Mopped the front room and the back.",
+   "facet": "",
+   "tags": [],
+   "title": "Mopped the front"
+  },
+  {
+   "id": "distractor-004",
+   "kind": "distractor",
+   "text": "Tomorrow looks sunny according to the phone.",
+   "facet": "",
+   "tags": [],
+   "title": "Tomorrow looks sunny"
+  },
+  {
+   "id": "distractor-005",
+   "kind": "distractor",
+   "text": "The neighbour's cat sleeps on my motorbike seat.",
+   "facet": "",
+   "tags": [],
+   "title": "The neighbour's cat"
+  },
+  {
+   "id": "distractor-006",
+   "kind": "distractor",
+   "text": "Charged the phone overnight and it is still at 40.",
+   "facet": "",
+   "tags": [],
+   "title": "Charged the phone"
+  },
+  {
+   "id": "distractor-007",
+   "kind": "distractor",
+   "text": "A man selling brooms walked down the lane.",
+   "facet": "",
+   "tags": [],
+   "title": "A man selling"
+  },
+  {
+   "id": "distractor-008",
+   "kind": "distractor",
+   "text": "Chores: sweep, mop, laundry.",
+   "facet": "L",
+   "tags": [],
+   "title": "Chores sweep mop"
+  },
+  {
+   "id": "distractor-009",
+   "kind": "distractor",
+   "text": "Hujan deras sekali dari tadi.",
+   "facet": "X",
+   "tags": [],
+   "title": "Hujan deras sekali"
+  },
+  {
+   "id": "distractor-010",
+   "kind": "distractor",
+   "text": "The traffic light at the junction is broken again.",
+   "facet": "",
+   "tags": [],
+   "title": "The traffic light"
+  },
+  {
+   "id": "distractor-011",
+   "kind": "distractor",
+   "text": "Write a short poem about monsoon rain.",
+   "facet": "P",
+   "tags": [],
+   "title": "Write a short"
+  },
+  {
+   "id": "distractor-012",
+   "kind": "distractor",
+   "text": "Watched half a drama on TV and fell asleep.",
+   "facet": "",
+   "tags": [],
+   "title": "Watched half a"
+  },
+  {
+   "id": "distractor-013",
+   "kind": "distractor",
+   "text": "It never stopped raining all afternoon.",
+   "facet": "N",
+   "tags": [],
+   "title": "It never stopped"
+  },
+  {
+   "id": "distractor-014",
+   "kind": "distractor",
+   "text": "Somebody left a plastic bag hanging on our gate.",
+   "facet": "",
+   "tags": [],
+   "title": "Somebody left a"
+  },
+  {
+   "id": "distractor-015",
+   "kind": "distractor",
+   "text": "Cloudy again.",
+   "facet": "F",
+   "tags": [],
+   "title": "Cloudy again"
+  },
+  {
+   "id": "distractor-016",
+   "kind": "distractor",
+   "text": "The new cafe on the corner plays loud music.",
+   "facet": "",
+   "tags": [],
+   "title": "The new cafe"
+  },
+  {
+   "id": "distractor-017",
+   "kind": "distractor",
+   "text": "Ironed the shirts in front of the TV.",
+   "facet": "",
+   "tags": [],
+   "title": "Ironed the shirts"
+  },
+  {
+   "id": "distractor-018",
+   "kind": "distractor",
+   "text": "There was a long queue at the post office.",
+   "facet": "",
+   "tags": [],
+   "title": "There was a"
+  },
+  {
+   "id": "distractor-019",
+   "kind": "distractor",
+   "text": "Two boys were flying a kite on the empty lot.",
+   "facet": "",
+   "tags": [],
+   "title": "Two boys were"
+  },
+  {
+   "id": "distractor-020",
+   "kind": "distractor",
+   "text": "What time does the sun set in Malang in December?",
+   "facet": "P",
+   "tags": [],
+   "title": "What time does"
+  },
+  {
+   "id": "distractor-021",
+   "kind": "distractor",
+   "text": "I do not like the smell of durian.",
+   "facet": "N",
+   "tags": [],
+   "title": "I do not"
+  },
+  {
+   "id": "distractor-022",
+   "kind": "distractor",
+   "text": "My phone screen has a new crack.",
+   "facet": "",
+   "tags": [],
+   "title": "My phone screen"
+  },
+  {
+   "id": "distractor-023",
+   "kind": "distractor",
+   "text": "The bus conductor knew every passenger by name.",
+   "facet": "",
+   "tags": [],
+   "title": "The bus conductor"
+  },
+  {
+   "id": "distractor-024",
+   "kind": "distractor",
+   "text": "The mosque loudspeaker crackled during the call to prayer.",
+   "facet": "",
+   "tags": [],
+   "title": "The mosque loudspeaker"
+  },
+  {
+   "id": "distractor-025",
+   "kind": "distractor",
+   "text": "Tomorrow is Thursday already.",
+   "facet": "",
+   "tags": [],
+   "title": "Tomorrow is Thursday"
+  },
+  {
+   "id": "distractor-026",
+   "kind": "distractor",
+   "text": "A parrot in the next lane repeats everything it hears.",
+   "facet": "",
+   "tags": [],
+   "title": "A parrot in"
+  },
+  {
+   "id": "distractor-027",
+   "kind": "distractor",
+   "text": "Folded the towels and put them away.",
+   "facet": "",
+   "tags": [],
+   "title": "Folded the towels"
+  },
+  {
+   "id": "distractor-028",
+   "kind": "distractor",
+   "text": "Waiting for the green light, then a truck splashed me.",
+   "facet": "",
+   "tags": [],
+   "title": "Waiting for the"
+  },
+  {
+   "id": "distractor-029",
+   "kind": "distractor",
+   "text": "The street food stall near the station is closed for the week.",
+   "facet": "",
+   "tags": [],
+   "title": "The street food"
+  },
+  {
+   "id": "distractor-030",
+   "kind": "distractor",
+   "text": "Bright moon tonight.",
+   "facet": "F",
+   "tags": [],
+   "title": "Bright moon tonight"
+  },
+  {
+   "id": "distractor-031",
+   "kind": "distractor",
+   "text": "Walked home the long way because of the flooding.",
+   "facet": "",
+   "tags": [],
+   "title": "Walked home the"
+  },
+  {
+   "id": "distractor-032",
+   "kind": "distractor",
+   "text": "A stranger on the bus gave me his seat.",
+   "facet": "",
+   "tags": [],
+   "title": "A stranger on"
+  },
+  {
+   "id": "distractor-033",
+   "kind": "distractor",
+   "text": "Dust everywhere after the roadworks.",
+   "facet": "",
+   "tags": [],
+   "title": "Dust everywhere after"
+  },
+  {
+   "id": "distractor-034",
+   "kind": "distractor",
+   "text": "Listened to old dangdut songs while washing up.",
+   "facet": "",
+   "tags": [],
+   "title": "Listened to old"
+  },
+  {
+   "id": "distractor-035",
+   "kind": "distractor",
+   "text": "Cuaca panas sekali hari ini, kipas pun tak membantu.",
+   "facet": "X",
+   "tags": [],
+   "title": "Cuaca panas sekali"
+  },
+  {
+   "id": "distractor-036",
+   "kind": "distractor",
+   "text": "Tell me three fun facts about volcanoes.",
+   "facet": "P",
+   "tags": [],
+   "title": "Tell me three"
+  },
+  {
+   "id": "distractor-037",
+   "kind": "distractor",
+   "text": "The tall man in the queue kept sighing.",
+   "facet": "",
+   "tags": [],
+   "title": "The tall man"
+  },
+  {
+   "id": "distractor-038",
+   "kind": "distractor",
+   "text": "A bat flew through the open window.",
+   "facet": "",
+   "tags": [],
+   "title": "A bat flew"
+  },
+  {
+   "id": "distractor-039",
+   "kind": "distractor",
+   "text": "No wind at all tonight.",
+   "facet": "N",
+   "tags": [],
+   "title": "No wind at"
+  },
+  {
+   "id": "distractor-040",
+   "kind": "distractor",
+   "text": "Washed the windows and wiped the sills.",
+   "facet": "",
+   "tags": [],
+   "title": "Washed the windows"
+  },
+  {
+   "id": "distractor-041",
+   "kind": "distractor",
+   "text": "A lizard ran across the ceiling during dinner.",
+   "facet": "",
+   "tags": [],
+   "title": "A lizard ran"
+  },
+  {
+   "id": "distractor-042",
+   "kind": "distractor",
+   "text": "Pasar was packed because of the holiday.",
+   "facet": "X",
+   "tags": [],
+   "title": "Pasar was packed"
+  },
+  {
+   "id": "distractor-043",
+   "kind": "distractor",
+   "text": "The sky turned orange around six.",
+   "facet": "",
+   "tags": [],
+   "title": "The sky turned"
+  },
+  {
+   "id": "distractor-044",
+   "kind": "distractor",
+   "text": "My feet were wet through my sandals.",
+   "facet": "",
+   "tags": [],
+   "title": "My feet were"
+  },
+  {
+   "id": "distractor-045",
+   "kind": "distractor",
+   "text": "Heard thunder far away but no rain.",
+   "facet": "",
+   "tags": [],
+   "title": "Heard thunder far"
+  },
+  {
+   "id": "distractor-046",
+   "kind": "distractor",
+   "text": "Aunt Rini phoned from Jakarta to say hello.",
+   "facet": "",
+   "tags": [],
+   "title": "Aunt Rini phoned"
+  },
+  {
+   "id": "distractor-047",
+   "kind": "distractor",
+   "text": "A truck blocked the lane for an hour.",
+   "facet": "",
+   "tags": [],
+   "title": "A truck blocked"
+  },
+  {
+   "id": "distractor-048",
+   "kind": "distractor",
+   "text": "The radio played the same song three times.",
+   "facet": "",
+   "tags": [],
+   "title": "The radio played"
+  },
+  {
+   "id": "distractor-049",
+   "kind": "distractor",
+   "text": "Please translate good morning into Japanese.",
+   "facet": "P",
+   "tags": [],
+   "title": "Please translate good"
+  },
+  {
+   "id": "distractor-050",
+   "kind": "distractor",
+   "text": "Slippers by the door, bag on the chair.",
+   "facet": "F",
+   "tags": [],
+   "title": "Slippers by the"
+  },
+  {
+   "id": "distractor-051",
+   "kind": "distractor",
+   "text": "A tourist asked me for directions to the square.",
+   "facet": "",
+   "tags": [],
+   "title": "A tourist asked"
+  },
+  {
+   "id": "distractor-052",
+   "kind": "distractor",
+   "text": "The coffee at the stall was weak today.",
+   "facet": "",
+   "tags": [],
+   "title": "The coffee at"
+  },
+  {
+   "id": "distractor-053",
+   "kind": "distractor",
+   "text": "Swept the porch and the yard.",
+   "facet": "",
+   "tags": [],
+   "title": "Swept the porch"
+  },
+  {
+   "id": "distractor-054",
+   "kind": "distractor",
+   "text": "It is Friday, so the mosque was full.",
+   "facet": "",
+   "tags": [],
+   "title": "It is Friday"
+  },
+  {
+   "id": "distractor-055",
+   "kind": "distractor",
+   "text": "Bus number 12 skipped my stop.",
+   "facet": "",
+   "tags": [],
+   "title": "Bus number 12"
+  },
+  {
+   "id": "distractor-056",
+   "kind": "distractor",
+   "text": "Yesterday's fog came down to the rooftops.",
+   "facet": "",
+   "tags": [],
+   "title": "Yesterday's fog came"
+  },
+  {
+   "id": "distractor-057",
+   "kind": "distractor",
+   "text": "I could not find my umbrella anywhere.",
+   "facet": "N",
+   "tags": [],
+   "title": "I could not"
+  },
+  {
+   "id": "distractor-058",
+   "kind": "distractor",
+   "text": "A group of boys laughed at the bus stop.",
+   "facet": "",
+   "tags": [],
+   "title": "A group of"
+  },
+  {
+   "id": "distractor-059",
+   "kind": "distractor",
+   "text": "Sunday is a day of rest, they say.",
+   "facet": "",
+   "tags": [],
+   "title": "Sunday is a"
+  },
+  {
+   "id": "distractor-060",
+   "kind": "distractor",
+   "text": "Someone sang in the shower next door.",
+   "facet": "",
+   "tags": [],
+   "title": "Someone sang in"
+  },
+  {
+   "id": "distractor-061",
+   "kind": "distractor",
+   "text": "Draw me a little map of the old town.",
+   "facet": "P",
+   "tags": [],
+   "title": "Draw me a"
+  },
+  {
+   "id": "distractor-062",
+   "kind": "distractor",
+   "text": "The stationery stall had a new sign.",
+   "facet": "",
+   "tags": [],
+   "title": "The stationery stall"
+  },
+  {
+   "id": "distractor-063",
+   "kind": "distractor",
+   "text": "A tailor on our road mends zips quickly.",
+   "facet": "",
+   "tags": [],
+   "title": "A tailor on"
+  },
+  {
+   "id": "distractor-064",
+   "kind": "distractor",
+   "text": "Cold rice, warm tea, quiet evening.",
+   "facet": "F",
+   "tags": [],
+   "title": "Cold rice warm"
+  },
+  {
+   "id": "distractor-065",
+   "kind": "distractor",
+   "text": "Lights out across the district for two hours.",
+   "facet": "",
+   "tags": [],
+   "title": "Lights out across"
+  },
+  {
+   "id": "distractor-066",
+   "kind": "distractor",
+   "text": "Bakso, es teh, and a long chat with the vendor.",
+   "facet": "X",
+   "tags": [],
+   "title": "Bakso es teh"
+  },
+  {
+   "id": "distractor-067",
+   "kind": "distractor",
+   "text": "Delivery boy got lost and called twice.",
+   "facet": "",
+   "tags": [],
+   "title": "Delivery boy got"
+  },
+  {
+   "id": "distractor-068",
+   "kind": "distractor",
+   "text": "My sandals squeak on wet tiles.",
+   "facet": "",
+   "tags": [],
+   "title": "My sandals squeak"
+  },
+  {
+   "id": "distractor-069",
+   "kind": "distractor",
+   "text": "Time passes strangely during the rainy season.",
+   "facet": "",
+   "tags": [],
+   "title": "Time passes strangely"
+  },
+  {
+   "id": "distractor-070",
+   "kind": "distractor",
+   "text": "There was no sign of the postman.",
+   "facet": "N",
+   "tags": [],
+   "title": "There was no"
+  },
+  {
+   "id": "distractor-071",
+   "kind": "distractor",
+   "text": "Pak Joko next door painted his gate blue.",
+   "facet": "",
+   "tags": [],
+   "title": "Pak Joko next"
+  },
+  {
+   "id": "distractor-072",
+   "kind": "distractor",
+   "text": "I watched the clouds roll over the hills.",
+   "facet": "",
+   "tags": [],
+   "title": "I watched the"
+  },
+  {
+   "id": "distractor-073",
+   "kind": "distractor",
+   "text": "Bring the laundry in before it pours.",
+   "facet": "",
+   "tags": [],
+   "title": "Bring the laundry"
+  },
+  {
+   "id": "distractor-074",
+   "kind": "distractor",
+   "text": "What does a pangolin eat?",
+   "facet": "P",
+   "tags": [],
+   "title": "What does a"
+  },
+  {
+   "id": "distractor-075",
+   "kind": "distractor",
+   "text": "Is it true that bats are blind?",
+   "facet": "",
+   "tags": [],
+   "title": "Is it true"
+  },
+  {
+   "id": "distractor-076",
+   "kind": "distractor",
+   "text": "Long hot shower, then straight to bed.",
+   "facet": "",
+   "tags": [],
+   "title": "Long hot shower"
+  },
+  {
+   "id": "distractor-077",
+   "kind": "distractor",
+   "text": "The shopkeeper next to the station talks to his radio.",
+   "facet": "",
+   "tags": [],
+   "title": "The shopkeeper next"
+  },
+  {
+   "id": "distractor-078",
+   "kind": "distractor",
+   "text": "Tomorrow I might wear the green scarf.",
+   "facet": "",
+   "tags": [],
+   "title": "Tomorrow I might"
+  },
+  {
+   "id": "distractor-079",
+   "kind": "distractor",
+   "text": "Old photographs fell out of the biscuit tin.",
+   "facet": "",
+   "tags": [],
+   "title": "Old photographs fell"
+  },
+  {
+   "id": "distractor-080",
+   "kind": "distractor",
+   "text": "Sirens went past around midnight.",
+   "facet": "",
+   "tags": [],
+   "title": "Sirens went past"
+  },
+  {
+   "id": "distractor-081",
+   "kind": "distractor",
+   "text": "Loud thunder shook the windows.",
+   "facet": "",
+   "tags": [],
+   "title": "Loud thunder shook"
+  },
+  {
+   "id": "distractor-082",
+   "kind": "distractor",
+   "text": "Aunt Rini says Jakarta is flooded again.",
+   "facet": "",
+   "tags": [],
+   "title": "Aunt Rini says"
+  },
+  {
+   "id": "distractor-083",
+   "kind": "distractor",
+   "text": "I wonder if the rain will stop by morning.",
+   "facet": "",
+   "tags": [],
+   "title": "I wonder if"
+  },
+  {
+   "id": "distractor-084",
+   "kind": "distractor",
+   "text": "Hot tea on a wet day is the best.",
+   "facet": "",
+   "tags": [],
+   "title": "Hot tea on"
+  },
+  {
+   "id": "distractor-085",
+   "kind": "distractor",
+   "text": "The ice seller pushes his cart past at two every day.",
+   "facet": "",
+   "tags": [],
+   "title": "The ice seller"
+  },
+  {
+   "id": "distractor-086",
+   "kind": "distractor",
+   "text": "A song from my youth came on the bus radio.",
+   "facet": "",
+   "tags": [],
+   "title": "A song from"
+  },
+  {
+   "id": "distractor-087",
+   "kind": "distractor",
+   "text": "Hari Minggu ini mau jalan-jalan ke alun-alun mungkin.",
+   "facet": "X",
+   "tags": [],
+   "title": "Hari Minggu ini"
+  },
+  {
+   "id": "distractor-088",
+   "kind": "distractor",
+   "text": "The lights in the neighbour's house stayed on all night.",
+   "facet": "",
+   "tags": [],
+   "title": "The lights in"
+  },
+  {
+   "id": "distractor-089",
+   "kind": "distractor",
+   "text": "There are fifteen steps from the gate to the door.",
+   "facet": "",
+   "tags": [],
+   "title": "There are fifteen"
+  },
+  {
+   "id": "distractor-090",
+   "kind": "distractor",
+   "text": "Newspaper boy was soaked from head to toe.",
+   "facet": "",
+   "tags": [],
+   "title": "Newspaper boy was"
+  },
+  {
+   "id": "distractor-091",
+   "kind": "distractor",
+   "text": "Ate lunch under the awning while it poured.",
+   "facet": "",
+   "tags": [],
+   "title": "Ate lunch under"
+  },
+  {
+   "id": "distractor-092",
+   "kind": "distractor",
+   "text": "A kingfisher sat on the wire for ten minutes.",
+   "facet": "",
+   "tags": [],
+   "title": "A kingfisher sat"
+  },
+  {
+   "id": "distractor-093",
+   "kind": "distractor",
+   "text": "I forgot what I came into the room for.",
+   "facet": "",
+   "tags": [],
+   "title": "I forgot what"
+  },
+  {
+   "id": "distractor-094",
+   "kind": "distractor",
+   "text": "My handwriting is a mess when I am in a hurry.",
+   "facet": "",
+   "tags": [],
+   "title": "My handwriting is"
+  },
+  {
+   "id": "distractor-095",
+   "kind": "distractor",
+   "text": "Somebody's wedding music went on until midnight.",
+   "facet": "",
+   "tags": [],
+   "title": "Somebody's wedding music"
+  },
+  {
+   "id": "distractor-096",
+   "kind": "distractor",
+   "text": "The old man at the stall told the same joke twice.",
+   "facet": "",
+   "tags": [],
+   "title": "The old man"
+  },
+  {
+   "id": "trap-01",
+   "kind": "trap",
+   "text": "My neighbour's father collapsed from his sugar and they rushed him to Malang.",
+   "facet": "",
+   "tags": [],
+   "title": "My neighbour's father"
+  },
+  {
+   "id": "trap-02",
+   "kind": "trap",
+   "text": "Somebody on TV said diabetics should never skip their insulin.",
+   "facet": "",
+   "tags": [],
+   "title": "Somebody on TV"
+  },
+  {
+   "id": "trap-03",
+   "kind": "trap",
+   "text": "Bu Tuti's koperasi loan was cleared last month and she is thrilled.",
+   "facet": "",
+   "tags": [],
+   "title": "was cleared last"
+  },
+  {
+   "id": "trap-04",
+   "kind": "trap",
+   "text": "Pak Haji's wife makes the best nastar in the whole district, people say.",
+   "facet": "",
+   "tags": [],
+   "title": "Pak Haji's wife"
+  },
+  {
+   "id": "trap-05",
+   "kind": "trap",
+   "text": "Heard that RT 09 lost its dues when the treasurer ran off.",
+   "facet": "",
+   "tags": [],
+   "title": "09 lost its"
+  },
+  {
+   "id": "trap-06",
+   "kind": "trap",
+   "text": "In the drought of 1998 my aunt's chili plants all died.",
+   "facet": "",
+   "tags": [],
+   "title": "In the drought"
+  },
+  {
+   "id": "trap-07",
+   "kind": "trap",
+   "text": "A colleague at another school says her principal never pays on time.",
+   "facet": "",
+   "tags": [],
+   "title": "A colleague at"
+  },
+  {
+   "id": "trap-08",
+   "kind": "trap",
+   "text": "The radio said chilies are cheaper in Kediri because of the harvest.",
+   "facet": "",
+   "tags": [],
+   "title": "The radio said"
+  },
+  {
+   "id": "trap-09",
+   "kind": "trap",
+   "text": "Hendra Wijaya, the footballer, two goals Sunday.",
+   "facet": "F",
+   "tags": [],
+   "title": "Wijaya the footballer"
+  },
+  {
+   "id": "trap-10",
+   "kind": "trap",
+   "text": "The video said back pain affects most adults at some point.",
+   "facet": "",
+   "tags": [],
+   "title": "The video said"
+  },
+  {
+   "id": "trap-11",
+   "kind": "trap",
+   "text": "Anak temanku Yuni demam tinggi dan dia tidak tidur semalam.",
+   "facet": "X",
+   "tags": [],
+   "title": "Anak temanku Yuni"
+  },
+  {
+   "id": "trap-12",
+   "kind": "trap",
+   "text": "A woman at the bank cried because the koperasi took her motorbike.",
+   "facet": "",
+   "tags": [],
+   "title": "A woman at"
+  },
+  {
+   "id": "trap-13",
+   "kind": "trap",
+   "text": "Is it true a good cake needs eggs at room temperature?",
+   "facet": "P",
+   "tags": [],
+   "title": "Is it true"
+  },
+  {
+   "id": "trap-14",
+   "kind": "trap",
+   "text": "Pak Joko complained that the money for the street lamps vanished.",
+   "facet": "",
+   "tags": [],
+   "title": "Pak Joko complained"
+  },
+  {
+   "id": "trap-15",
+   "kind": "trap",
+   "text": "The news said electricity prices will not go down before January.",
+   "facet": "N",
+   "tags": [],
+   "title": "The news said"
+  },
+  {
+   "id": "trap-16",
+   "kind": "trap",
+   "text": "Mbak Wati says her husband never helps with the dishes.",
+   "facet": "",
+   "tags": [],
+   "title": "Mbak Wati says"
+  },
+  {
+   "id": "trap-17",
+   "kind": "trap",
+   "text": "The mug said a mother's work is never done.",
+   "facet": "",
+   "tags": [],
+   "title": "The mug said"
+  },
+  {
+   "id": "trap-18",
+   "kind": "trap",
+   "text": "My mother used to say her teacher once hit a boy with a ruler.",
+   "facet": "",
+   "tags": [],
+   "title": "My mother used"
+  },
+  {
+   "id": "trap-19",
+   "kind": "trap",
+   "text": "My neighbour's diabetes scared me so I booked a sugar test for myself.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "My neighbour's diabetes"
+  },
+  {
+   "id": "trap-20",
+   "kind": "trap",
+   "text": "Pak Anwar from the school foundation paid his dues to me as RT treasurer.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "Pak Anwar from"
+  },
+  {
+   "id": "trap-21",
+   "kind": "trap",
+   "text": "A baker on TV said fresh pandan beats the bottled kind and mine is thriving on the roof.",
+   "facet": "",
+   "tags": [
+    "herbs"
+   ],
+   "title": "A baker on"
+  },
+  {
+   "id": "trap-22",
+   "kind": "trap",
+   "text": "A parent shouted at the office about her son's marks and I took the blame.",
+   "facet": "",
+   "tags": [
+    "school"
+   ],
+   "title": "A parent shouted"
+  },
+  {
+   "id": "trap-23",
+   "kind": "trap",
+   "text": "A neighbour asked why the garbage fee went up and I opened the RT cash book.",
+   "facet": "",
+   "tags": [
+    "rtduty"
+   ],
+   "title": "A neighbour asked"
+  },
+  {
+   "id": "trap-24",
+   "kind": "trap",
+   "text": "A customer said her husband loved my brownies and wants a whole tray.",
+   "facet": "",
+   "tags": [
+    "bakery"
+   ],
+   "title": "A customer said"
+  },
+  {
+   "id": "trap-25",
+   "kind": "trap",
+   "text": "Googled how to treat a fever, then gave Raka the right dose.",
+   "facet": "",
+   "tags": [
+    "kids"
+   ],
+   "title": "Googled how to"
+  },
+  {
+   "id": "trap-26",
+   "kind": "trap",
+   "text": "A video about debt made me redo our grocery list for the week.",
+   "facet": "",
+   "tags": [
+    "budget"
+   ],
+   "title": "A video about"
+  },
+  {
+   "id": "trap-27",
+   "kind": "trap",
+   "text": "A mother in the video said never let a child skip breakfast, and I skipped mine today.",
+   "facet": "",
+   "tags": [
+    "health"
+   ],
+   "title": "A mother in"
+  },
+  {
+   "id": "trap-28",
+   "kind": "trap",
+   "text": "After hearing what happened to Bu Tuti I checked our own koperasi dates.",
+   "facet": "",
+   "tags": [
+    "loan"
+   ],
+   "title": "After hearing what"
+  }
+ ]
+}

@@ -1,0 +1,6201 @@
+{
+"what": "Set v11 as the sorter saw it (stored scores of one run, model embeddinggemma:300m-qat-q8_0): every sentence in note order, whether it waited for the person under the shipped Strict rule (held), and the sorter's three best classes (top; a class that is not one of userTags is a built-in tag).",
+"set": "v11",
+"userTags": [
+"body",
+"club",
+"grant",
+"lab",
+"mateo",
+"money",
+"mum",
+"sleepout",
+"swim",
+"visa"
+],
+"rows": [
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-admin",
+"text": "My own passport renewal form is half filled.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:work"
+],
+"title": "Admin"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-admin",
+"text": "Grant's tax bill as a side contractor is due.",
+"truth": [
+"grant",
+"money"
+],
+"held": true,
+"top": [
+"grant",
+"starter:work",
+"sleepout"
+],
+"title": "Admin"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-admin",
+"text": "The kids next door were selling lemonade.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"mateo",
+"starter:work"
+],
+"title": "Admin"
+},
+{
+"id": "trap-17",
+"kind": "trap",
+"note": "note-advert",
+"text": "That loud ad for knee braces reminded me mine needs a new one.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:shopping",
+"swim"
+],
+"title": "Advert"
+},
+{
+"id": "overlap-18",
+"kind": "overlap",
+"note": "note-after-dip",
+"text": "Cold water made my knee feel brilliant for the whole afternoon.",
+"truth": [
+"swim",
+"body"
+],
+"held": true,
+"top": [
+"swim",
+"body",
+"starter:medical"
+],
+"title": "After dip"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-after-tea",
+"text": "Grant rang from a job in Fairlie.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mum",
+"starter:misc"
+],
+"title": "After tea"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-after-tea",
+"text": "He will not be home till late.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"starter:misc",
+"grant",
+"mateo"
+],
+"title": "After tea"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-after-tea",
+"text": "Bins go out tonight.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"grant",
+"mum"
+],
+"title": "After tea"
+},
+{
+"id": "clear-club-05",
+"kind": "clear",
+"note": "note-agm",
+"text": "Club AGM, accounts to print.",
+"truth": [
+"club"
+],
+"held": false,
+"top": [
+"club",
+"visa",
+"lab"
+],
+"title": "AGM"
+},
+{
+"id": "overlap-34",
+"kind": "overlap",
+"note": "note-all-of-it",
+"text": "To bring mami here we have to show immigration more income than we earn right now.",
+"truth": [
+"mum",
+"visa",
+"money"
+],
+"held": true,
+"top": [
+"visa",
+"starter:topics",
+"mum"
+],
+"title": "All of it"
+},
+{
+"id": "distractor-084",
+"kind": "distractor",
+"note": "note-ants",
+"text": "Ants marching along the windowsill.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"sleepout",
+"starter:causes"
+],
+"title": "Ants"
+},
+{
+"id": "clear-visa-04",
+"kind": "clear",
+"note": "note-apostille",
+"text": "The apostille has not arrived from Argentina yet.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:places"
+],
+"title": "Apostille"
+},
+{
+"id": "clear-grant-06",
+"kind": "clear",
+"note": "note-ask-him",
+"text": "- remind Grant to ring his dad about the trailer.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mum",
+"starter:style"
+],
+"title": "Ask him"
+},
+{
+"id": "clear-lab-02",
+"kind": "clear",
+"note": "note-auditor",
+"text": "The auditor is coming to the plant lab on the 9th.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:work",
+"club"
+],
+"title": "Auditor"
+},
+{
+"id": "overlap-01",
+"kind": "overlap",
+"note": "note-awake",
+"text": "I lay awake worrying about mum falling and now my own heart is racing.",
+"truth": [
+"mum",
+"body"
+],
+"held": true,
+"top": [
+"starter:medical",
+"body",
+"mum"
+],
+"title": "Awake"
+},
+{
+"id": "overlap-13",
+"kind": "overlap",
+"note": "note-ay-desastre",
+"text": "Accidentally put the club cuotas into our savings, que desastre.",
+"truth": [
+"money",
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:money",
+"money"
+],
+"title": "Ay desastre"
+},
+{
+"id": "distractor-066",
+"kind": "distractor",
+"note": "note-ay-no",
+"text": "Ay no, I burnt the onions otra vez.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"starter:misc",
+"starter:values"
+],
+"title": "Ay no"
+},
+{
+"id": "distractor-062",
+"kind": "distractor",
+"note": "note-bakery",
+"text": "Bakery ran out of cheese rolls by ten.",
+"truth": [],
+"held": true,
+"top": [
+"lab",
+"body",
+"starter:shopping"
+],
+"title": "Bakery"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-bank",
+"text": "Bank called about the fixed rate.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"mum"
+],
+"title": "Bank"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-bank",
+"text": "They need an answer by the 3rd.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"visa",
+"starter:money"
+],
+"title": "Bank"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-bank",
+"text": "Swim got cancelled for the red flag at the bay.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"money",
+"club"
+],
+"title": "Bank"
+},
+{
+"id": "overlap-35",
+"kind": "overlap",
+"note": "note-bathroom-choice",
+"text": "Paying extra for the wider bathroom now is worth it if mum ends up in a chair.",
+"truth": [
+"sleepout",
+"mum",
+"money"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"mum"
+],
+"title": "Bathroom choice"
+},
+{
+"id": "distractor-020",
+"kind": "distractor",
+"note": "note-battery",
+"text": "Remote batteries are dying again.",
+"truth": [],
+"held": true,
+"top": [
+"starter:style",
+"money",
+"lab"
+],
+"title": "Battery"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-bay",
+"text": "Las chicas want to swim at dawn el domingo.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"starter:places",
+"club"
+],
+"title": "Bay"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-bay",
+"text": "Grant said he would drive me and wait with the heater on.",
+"truth": [
+"grant",
+"swim"
+],
+"held": true,
+"top": [
+"grant",
+"swim",
+"mateo"
+],
+"title": "Bay"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-bay",
+"text": "Need to defrost the mince.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"money",
+"sleepout"
+],
+"title": "Bay"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-beans-week",
+"text": "It will be lentils till payday if the car needs anything else.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:misc",
+"money",
+"starter:money"
+],
+"title": "Beans week"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-bench-stool",
+"text": "Standing at the bench for a whole shift has set my knee off.",
+"truth": [
+"body",
+"lab"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"lab",
+"club"
+],
+"title": "Bench stool"
+},
+{
+"id": "clear-mum-08",
+"kind": "clear",
+"note": "note-better-day",
+"text": "Mum was bright and funny today, telling me about dad's old bicycle.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:medical",
+"starter:family"
+],
+"title": "Better day"
+},
+{
+"id": "distractor-002",
+"kind": "distractor",
+"note": "note-bins",
+"text": "Recycling truck skipped our side of the street.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:identity",
+"money"
+],
+"title": "Bins"
+},
+{
+"id": "distractor-064",
+"kind": "distractor",
+"note": "note-birdhouses",
+"text": "Someone at the market was selling birdhouses.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:shopping",
+"mum"
+],
+"title": "Birdhouses"
+},
+{
+"id": "distractor-055",
+"kind": "distractor",
+"note": "note-birds",
+"text": "Seagulls ripped open a rubbish bag on the corner.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:causes",
+"mum"
+],
+"title": "Birds"
+},
+{
+"id": "clear-grant-03",
+"kind": "clear",
+"note": "note-birthday-ideas",
+"text": "Give me some birthday present ideas for my partner who loves old engines.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"starter:shopping",
+"starter:hobbies"
+],
+"title": "Birthday ideas"
+},
+{
+"id": "distractor-075",
+"kind": "distractor",
+"note": "note-blanket",
+"text": "Washed the big wool blanket and it takes days.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"mum",
+"swim"
+],
+"title": "Blanket"
+},
+{
+"id": "clear-body-01",
+"kind": "clear",
+"note": "note-blood-test",
+"text": "Got my TSH blood test done before breakfast.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"lab"
+],
+"title": "Blood test"
+},
+{
+"id": "subtle-10",
+"kind": "subtle",
+"note": "note-boots-at-door",
+"text": "He came in smelling of coolant and fell asleep on the couch before eight.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:family",
+"grant"
+],
+"title": "Boots at door"
+},
+{
+"id": "clear-mateo-02",
+"kind": "clear",
+"note": "note-boots",
+"text": "He has outgrown his hockey boots already.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:shopping",
+"swim"
+],
+"title": "Boots"
+},
+{
+"id": "clear-money-01",
+"kind": "clear",
+"note": "note-broker",
+"text": "Mortgage broker offered a two year rate we need to decide on.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"sleepout",
+"starter:topics"
+],
+"title": "Broker"
+},
+{
+"id": "clear-money-03",
+"kind": "clear",
+"note": "note-budget",
+"text": "Make me a simple fortnightly budget with our loan payments first.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"sleepout"
+],
+"title": "Budget"
+},
+{
+"id": "distractor-094",
+"kind": "distractor",
+"note": "note-bus-stranger",
+"text": "An old man on the bench was feeding sparrows.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"swim",
+"starter:identity"
+],
+"title": "Bus stranger"
+},
+{
+"id": "subtle-04",
+"kind": "subtle",
+"note": "note-buttons",
+"text": "The waistband is tight again and I have barely been eating.",
+"truth": [
+"body"
+],
+"held": false,
+"top": [
+"starter:medical",
+"starter:shopping",
+"grant"
+],
+"title": "Buttons"
+},
+{
+"id": "distractor-018",
+"kind": "distractor",
+"note": "note-cafe",
+"text": "The new cafe does a decent cheese scone.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:causes",
+"starter:shopping"
+],
+"title": "Cafe"
+},
+{
+"id": "clear-grant-01",
+"kind": "clear",
+"note": "note-callout",
+"text": "Grant got called to a broken chiller in Temuka at midnight.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mum",
+"starter:topics"
+],
+"title": "Callout"
+},
+{
+"id": "distractor-049",
+"kind": "distractor",
+"note": "note-candles",
+"text": "Blew the dust off the old candles.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"mum",
+"sleepout"
+],
+"title": "Candles"
+},
+{
+"id": "clear-money-08",
+"kind": "clear",
+"note": "note-card",
+"text": "Paid off the credit card in full for once.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"body"
+],
+"title": "Card"
+},
+{
+"id": "overlap-07",
+"kind": "overlap",
+"note": "note-carer-pay",
+"text": "Susana needs 400 more a month to keep staying nights with mum.",
+"truth": [
+"mum",
+"money"
+],
+"held": true,
+"top": [
+"mum",
+"visa",
+"starter:money"
+],
+"title": "Carer pay"
+},
+{
+"id": "clear-mum-03",
+"kind": "clear",
+"note": "note-carer-wording",
+"text": "Help me write a kind message to my mother's new carer about her tablets.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"starter:style",
+"mum",
+"starter:work"
+],
+"title": "Carer wording"
+},
+{
+"id": "distractor-044",
+"kind": "distractor",
+"note": "note-cat",
+"text": "The cat brought in a leaf and looked very proud.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"swim"
+],
+"title": "Cat"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-catchup",
+"text": "Summarise what I should tell the carer about mum's new tablets.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:style",
+"starter:family"
+],
+"title": "Catchup"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-catchup",
+"text": "Find a time for the committee to meet in the second week.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:family",
+"starter:work"
+],
+"title": "Catchup"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-catchup",
+"text": "Also tell me how to get wax off a tablecloth.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"mum",
+"starter:misc"
+],
+"title": "Catchup"
+},
+{
+"id": "distractor-068",
+"kind": "distractor",
+"note": "note-celebrity",
+"text": "That actor from the soap got married on a yacht.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"grant",
+"swim"
+],
+"title": "Celebrity"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-certified-copies",
+"text": "Mateo's Argentine passport application needs the same certified copies as my renewal.",
+"truth": [
+"visa",
+"mateo"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"mateo"
+],
+"title": "Certified copies"
+},
+{
+"id": "distractor-072",
+"kind": "distractor",
+"note": "note-charger",
+"text": "Found the old charger behind the sofa.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"sleepout",
+"starter:identity"
+],
+"title": "Charger"
+},
+{
+"id": "distractor-004",
+"kind": "distractor",
+"note": "note-chat",
+"text": "The lady at the dairy loves her new haircut.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"starter:misc",
+"starter:topics"
+],
+"title": "Chat"
+},
+{
+"id": "overlap-03",
+"kind": "overlap",
+"note": "note-chest-film",
+"text": "Nilda has to get a chest x ray in Mendoza before the visa medical can be signed off.",
+"truth": [
+"mum",
+"visa"
+],
+"held": true,
+"top": [
+"mum",
+"visa",
+"club"
+],
+"title": "Chest film"
+},
+{
+"id": "distractor-086",
+"kind": "distractor",
+"note": "note-chimney",
+"text": "Chimney sweep flyer on the door.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"starter:identity",
+"mum"
+],
+"title": "Chimney"
+},
+{
+"id": "distractor-017",
+"kind": "distractor",
+"note": "note-chores",
+"text": "- clean the oven sometime.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"mum",
+"sleepout"
+],
+"title": "Chores"
+},
+{
+"id": "overlap-27",
+"kind": "overlap",
+"note": "note-clashing-rosters",
+"text": "My nights and Grant's callouts mean we have not eaten together in nine days.",
+"truth": [
+"lab",
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mateo",
+"club"
+],
+"title": "Clashing rosters"
+},
+{
+"id": "distractor-070",
+"kind": "distractor",
+"note": "note-clocks",
+"text": "Clocks go forward Sunday.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"swim",
+"money"
+],
+"title": "Clocks"
+},
+{
+"id": "subtle-06",
+"kind": "subtle",
+"note": "note-cold-hands",
+"text": "Even with two cardigans on I cannot get warm lately.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"swim",
+"body",
+"starter:medical"
+],
+"title": "Cold hands"
+},
+{
+"id": "clear-swim-01",
+"kind": "clear",
+"note": "note-cold-one",
+"text": "The swell at the bay was lumpy but we still got in.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"starter:hobbies",
+"starter:beliefs"
+],
+"title": "Cold one"
+},
+{
+"id": "overlap-24",
+"kind": "overlap",
+"note": "note-cold-war",
+"text": "Mateo will not apologise to Grant and I am stuck in the middle.",
+"truth": [
+"mateo",
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mateo",
+"starter:media"
+],
+"title": "Cold war"
+},
+{
+"id": "distractor-083",
+"kind": "distractor",
+"note": "note-compliment",
+"text": "A stranger said she liked my yellow scarf.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"starter:misc",
+"swim"
+],
+"title": "Compliment"
+},
+{
+"id": "distractor-015",
+"kind": "distractor",
+"note": "note-convert",
+"text": "How many grams is two cups of flour?",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"lab"
+],
+"title": "Convert"
+},
+{
+"id": "overlap-11",
+"kind": "overlap",
+"note": "note-cost-sheet",
+"text": "Add the gib and paint for the new room to our spending sheet and show what is left.",
+"truth": [
+"money",
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:style",
+"starter:money"
+],
+"title": "Cost sheet"
+},
+{
+"id": "clear-sleepout-03",
+"kind": "clear",
+"note": "note-council-letter",
+"text": "Explain this council request about fire rating for our garage conversion.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:identity",
+"visa"
+],
+"title": "Council letter"
+},
+{
+"id": "trap-20",
+"kind": "trap",
+"note": "note-cousin-story",
+"text": "My cousin's divorce talk made me finally check our own savings balance.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:family"
+],
+"title": "Cousin story"
+},
+{
+"id": "clear-visa-03",
+"kind": "clear",
+"note": "note-cover-letter",
+"text": "Draft a cover letter to immigration explaining the missing marriage record.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:misc"
+],
+"title": "Cover letter"
+},
+{
+"id": "trap-10",
+"kind": "trap",
+"note": "note-crime-show",
+"text": "On that crime show the lab results come back in ten minutes flat.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:hobbies",
+"lab"
+],
+"title": "Crime show"
+},
+{
+"id": "distractor-091",
+"kind": "distractor",
+"note": "note-cupboard",
+"text": "- throw out expired sauces.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:values",
+"sleepout"
+],
+"title": "Cupboard"
+},
+{
+"id": "subtle-09",
+"kind": "subtle",
+"note": "note-curfew-chat",
+"text": "How do I talk to a 15 year old about coming home so late without a fight?",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"mum",
+"money"
+],
+"title": "Curfew chat"
+},
+{
+"id": "overlap-33",
+"kind": "overlap",
+"note": "note-dancing",
+"text": "Mateo agreed to run the music at the club children's party.",
+"truth": [
+"club",
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"club",
+"starter:hobbies"
+],
+"title": "Dancing"
+},
+{
+"id": "subtle-11",
+"kind": "subtle",
+"note": "note-date",
+"text": "Us, Friday, that Thai place.",
+"truth": [
+"grant"
+],
+"held": false,
+"top": [
+"starter:places",
+"starter:family",
+"starter:misc"
+],
+"title": "Date"
+},
+{
+"id": "distractor-076",
+"kind": "distractor",
+"note": "note-dessert",
+"text": "We are not buying more ice cream this week.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"starter:values"
+],
+"title": "Dessert"
+},
+{
+"id": "subtle-08",
+"kind": "subtle",
+"note": "note-dinner-plate",
+"text": "My boy did not touch the stew and took his phone upstairs.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"mum",
+"starter:hobbies"
+],
+"title": "Dinner plate"
+},
+{
+"id": "clear-swim-05",
+"kind": "clear",
+"note": "note-dip",
+"text": "Monday evening dip, new spot.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:money",
+"starter:topics"
+],
+"title": "Dip"
+},
+{
+"id": "clear-visa-06",
+"kind": "clear",
+"note": "note-documents",
+"text": "- scan mum's old ID card both sides.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"body"
+],
+"title": "Documents"
+},
+{
+"id": "distractor-014",
+"kind": "distractor",
+"note": "note-dog",
+"text": "A stray dog followed me past the park.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:identity",
+"body"
+],
+"title": "Dog"
+},
+{
+"id": "distractor-036",
+"kind": "distractor",
+"note": "note-domingo",
+"text": "Hoy hay frozen milanesas from the supermarket for a lazy dinner.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"mum",
+"club"
+],
+"title": "Domingo"
+},
+{
+"id": "clear-sleepout-09",
+"kind": "clear",
+"note": "note-drain",
+"text": "Digger found an old drain right where the shower waste should go.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"body",
+"starter:identity"
+],
+"title": "Drain"
+},
+{
+"id": "overlap-26",
+"kind": "overlap",
+"note": "note-dry-robe",
+"text": "Grant gave me a proper changing robe for the beach swims, such a sweetheart.",
+"truth": [
+"swim",
+"grant"
+],
+"held": true,
+"top": [
+"swim",
+"grant",
+"starter:shopping"
+],
+"title": "Dry robe"
+},
+{
+"id": "clear-lab-09",
+"kind": "clear",
+"note": "note-dryer",
+"text": "Dryer two was down so we spent the shift retesting old lots.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"sleepout",
+"starter:work"
+],
+"title": "Dryer"
+},
+{
+"id": "overlap-19",
+"kind": "overlap",
+"note": "note-ear",
+"text": "Doctor says no sea swimming until the ear infection clears.",
+"truth": [
+"swim",
+"body"
+],
+"held": true,
+"top": [
+"swim",
+"body",
+"starter:medical"
+],
+"title": "Ear"
+},
+{
+"id": "clear-swim-07",
+"kind": "clear",
+"note": "note-el-agua",
+"text": "El agua was helada but I stayed in fifteen minutes.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:places",
+"mum"
+],
+"title": "El agua"
+},
+{
+"id": "clear-sleepout-07",
+"kind": "clear",
+"note": "note-el-cuartito",
+"text": "El cuartito finally has walls and it looks like a real bedroom.",
+"truth": [
+"sleepout"
+],
+"held": false,
+"top": [
+"sleepout",
+"club",
+"mum"
+],
+"title": "El cuartito"
+},
+{
+"id": "clear-lab-07",
+"kind": "clear",
+"note": "note-el-jefe",
+"text": "El jefe moved my shift without even asking.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:work",
+"starter:beliefs"
+],
+"title": "El jefe"
+},
+{
+"id": "distractor-021",
+"kind": "distractor",
+"note": "note-el-pan",
+"text": "El pan from the supermarket is like rubber.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"club",
+"starter:shopping"
+],
+"title": "El pan"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-el-sello",
+"text": "Need el sello from the consulate before anything else moves.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:places"
+],
+"title": "El sello"
+},
+{
+"id": "clear-sleepout-04",
+"kind": "clear",
+"note": "note-electrician",
+"text": "Sparky did not show up to run the cable to the new room.",
+"truth": [
+"sleepout"
+],
+"held": false,
+"top": [
+"sleepout",
+"money",
+"starter:beliefs"
+],
+"title": "Electrician"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-ella-sola",
+"text": "Cannot stop picturing ella sola in that big house when it gets dark over there.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"starter:media",
+"mum",
+"club"
+],
+"title": "Ella sola"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-end-of-week",
+"text": "Skipped the swim to catch up on sleep after nights.",
+"truth": [
+"swim",
+"body",
+"lab"
+],
+"held": true,
+"top": [
+"swim",
+"starter:medical",
+"starter:misc"
+],
+"title": "End of week"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-end-of-week",
+"text": "Ximena wants receipts for the raffle prizes.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:family",
+"mum"
+],
+"title": "End of week"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-end-of-week",
+"text": "Garage roof flashing is on order for the new room.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"swim",
+"starter:family"
+],
+"title": "End of week"
+},
+{
+"id": "distractor-029",
+"kind": "distractor",
+"note": "note-errands",
+"text": "- drop the old curtains at the op shop.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"mum"
+],
+"title": "Errands"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-evening",
+"text": "Mateo needs a mouthguard before the game.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"club",
+"swim"
+],
+"title": "Evening"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-evening",
+"text": "I iced my knee through the whole news.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:topics",
+"swim"
+],
+"title": "Evening"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-evening",
+"text": "Council emailed about the drain plan for the back room.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:topics",
+"club"
+],
+"title": "Evening"
+},
+{
+"id": "clear-club-06",
+"kind": "clear",
+"note": "note-event",
+"text": "- confirm hall key for the children's day party.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"starter:identity",
+"club",
+"starter:causes"
+],
+"title": "Event"
+},
+{
+"id": "clear-body-08",
+"kind": "clear",
+"note": "note-eyes",
+"text": "Optician reckons I need proper reading glasses this year.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:shopping",
+"starter:medical"
+],
+"title": "Eyes"
+},
+{
+"id": "overlap-29",
+"kind": "overlap",
+"note": "note-fee",
+"text": "The residence fee for the parent visa is going to eat most of our savings.",
+"truth": [
+"visa",
+"money"
+],
+"held": true,
+"top": [
+"visa",
+"starter:money",
+"money"
+],
+"title": "Fee"
+},
+{
+"id": "distractor-077",
+"kind": "distractor",
+"note": "note-fence-cat",
+"text": "Two cats yowling on the roof at dawn.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"sleepout",
+"starter:causes"
+],
+"title": "Fence cat"
+},
+{
+"id": "clear-visa-08",
+"kind": "clear",
+"note": "note-filing-box",
+"text": "My citizenship certificate turned up in the filing box.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"body"
+],
+"title": "Filing box"
+},
+{
+"id": "trap-15",
+"kind": "trap",
+"note": "note-film",
+"text": "The husband in that film forgot the anniversary and got what he deserved.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"grant",
+"starter:hobbies"
+],
+"title": "Film"
+},
+{
+"id": "subtle-28",
+"kind": "subtle",
+"note": "note-fingerprints",
+"text": "Fingerprints have to go off again because the last set expired.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"starter:identity",
+"visa",
+"starter:style"
+],
+"title": "Fingerprints"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-fireworks",
+"text": "Fireworks kept the whole street up.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"money",
+"swim"
+],
+"title": "Fireworks"
+},
+{
+"id": "clear-sleepout-05",
+"kind": "clear",
+"note": "note-flooring",
+"text": "Sleepout floor, vinyl plank or carpet.",
+"truth": [
+"sleepout"
+],
+"held": false,
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:style"
+],
+"title": "Flooring"
+},
+{
+"id": "distractor-034",
+"kind": "distractor",
+"note": "note-foil",
+"text": "Cling film and foil.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"lab",
+"starter:style"
+],
+"title": "Foil"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-forms",
+"text": "The medical for mum's visa has not been booked.",
+"truth": [
+"visa",
+"mum"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"body"
+],
+"title": "Forms"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-forms",
+"text": "I did not sleep before night shift.",
+"truth": [
+"body",
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"body",
+"starter:misc"
+],
+"title": "Forms"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-forms",
+"text": "Mateo's school photo looks like a mugshot.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:identity",
+"visa"
+],
+"title": "Forms"
+},
+{
+"id": "subtle-15",
+"kind": "subtle",
+"note": "note-four-in-a-row",
+"text": "Last of the twelve hour stretch tonight, then two whole days of nothing.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:medical",
+"starter:misc"
+],
+"title": "Four in a row"
+},
+{
+"id": "distractor-053",
+"kind": "distractor",
+"note": "note-freezer",
+"text": "Defrosted the wrong container and it was soup.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"money",
+"starter:values"
+],
+"title": "Freezer"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-friday",
+"text": "Passed the proficiency sample with a perfect score.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"starter:education",
+"visa",
+"lab"
+],
+"title": "Friday"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-friday",
+"text": "Mateo's mate slept on our couch again.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:family",
+"grant"
+],
+"title": "Friday"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-friday",
+"text": "Booked myself a mammogram.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:family"
+],
+"title": "Friday"
+},
+{
+"id": "distractor-025",
+"kind": "distractor",
+"note": "note-fridge",
+"text": "Something in the fridge smells like old cabbage.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"lab",
+"starter:misc"
+],
+"title": "Fridge"
+},
+{
+"id": "trap-26",
+"kind": "trap",
+"note": "note-friend-of-friend",
+"text": "Someone's auntie waited eight years for residency in Australia.",
+"truth": [],
+"held": true,
+"top": [
+"visa",
+"starter:places",
+"mum"
+],
+"title": "Friend of friend"
+},
+{
+"id": "overlap-12",
+"kind": "overlap",
+"note": "note-fronted-it",
+"text": "I paid the hall bond from our joint account and the club still owes me.",
+"truth": [
+"money",
+"club"
+],
+"held": true,
+"top": [
+"club",
+"money",
+"starter:identity"
+],
+"title": "Fronted it"
+},
+{
+"id": "distractor-080",
+"kind": "distractor",
+"note": "note-frost",
+"text": "Thick frost on the grass today.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:causes",
+"money"
+],
+"title": "Frost"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-fundraiser-dip",
+"text": "The swim women are doing a sponsored plunge to raise money for the Latin club.",
+"truth": [
+"swim",
+"club"
+],
+"held": true,
+"top": [
+"swim",
+"club",
+"starter:hobbies"
+],
+"title": "Fundraiser dip"
+},
+{
+"id": "overlap-23",
+"kind": "overlap",
+"note": "note-garage-talk",
+"text": "Grant and Mateo spent the evening taking an engine apart together.",
+"truth": [
+"mateo",
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"sleepout",
+"mateo"
+],
+"title": "Garage talk"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-garage",
+"text": "Builder is not coming this week.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:family",
+"money"
+],
+"title": "Garage"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-garage",
+"text": "We have not booked anything for our anniversary.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:family",
+"grant"
+],
+"title": "Garage"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-garage",
+"text": "Susana has not sent this week's update on mum.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"mum",
+"starter:identity",
+"starter:family"
+],
+"title": "Garage"
+},
+{
+"id": "distractor-012",
+"kind": "distractor",
+"note": "note-garden",
+"text": "Snails have eaten half the lettuce.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:causes",
+"starter:values"
+],
+"title": "Garden"
+},
+{
+"id": "clear-swim-06",
+"kind": "clear",
+"note": "note-gear",
+"text": "- new swim cap, bright one.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:shopping",
+"starter:medical"
+],
+"title": "Gear"
+},
+{
+"id": "trap-08",
+"kind": "trap",
+"note": "note-general-water",
+"text": "Do octopuses feel the cold in winter water?",
+"truth": [],
+"held": false,
+"top": [
+"swim",
+"starter:places",
+"starter:education"
+],
+"title": "General water"
+},
+{
+"id": "distractor-088",
+"kind": "distractor",
+"note": "note-glass",
+"text": "Dropped a glass and found bits for ages.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"mum",
+"starter:misc"
+],
+"title": "Glass"
+},
+{
+"id": "trap-28",
+"kind": "trap",
+"note": "note-golf-gossip",
+"text": "The golf club down the road is not paying its caterers apparently.",
+"truth": [],
+"held": true,
+"top": [
+"club",
+"starter:topics",
+"starter:hobbies"
+],
+"title": "Golf gossip"
+},
+{
+"id": "trap-25",
+"kind": "trap",
+"note": "note-gossip-afloat",
+"text": "We bobbed at the buoy for ages while Robyn told us about a stranger's wedding disaster.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:topics",
+"starter:media"
+],
+"title": "Gossip afloat"
+},
+{
+"id": "distractor-045",
+"kind": "distractor",
+"note": "note-gutters",
+"text": "Gutters full of leaves.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"swim",
+"money"
+],
+"title": "Gutters"
+},
+{
+"id": "distractor-061",
+"kind": "distractor",
+"note": "note-hail",
+"text": "Little hailstones bounced off the deck.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"sleepout",
+"starter:family"
+],
+"title": "Hail"
+},
+{
+"id": "distractor-035",
+"kind": "distractor",
+"note": "note-hair",
+"text": "The barber on the corner has closed down.",
+"truth": [],
+"held": true,
+"top": [
+"body",
+"sleepout",
+"grant"
+],
+"title": "Hair"
+},
+{
+"id": "distractor-069",
+"kind": "distractor",
+"note": "note-haircut-stranger",
+"text": "A man at the lights was singing opera in his van.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"starter:causes"
+],
+"title": "Haircut stranger"
+},
+{
+"id": "subtle-13",
+"kind": "subtle",
+"note": "note-hairnet",
+"text": "Wore the hairnet home again without noticing.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"body",
+"starter:beliefs",
+"starter:medical"
+],
+"title": "Hairnet"
+},
+{
+"id": "clear-lab-04",
+"kind": "clear",
+"note": "note-handover",
+"text": "Night crew did not log the fat results again.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:work",
+"starter:medical"
+],
+"title": "Handover"
+},
+{
+"id": "clear-sleepout-06",
+"kind": "clear",
+"note": "note-hardware-run",
+"text": "- 2 tubes sealant and gib screws for the back room.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"lab",
+"starter:identity"
+],
+"title": "Hardware run"
+},
+{
+"id": "distractor-054",
+"kind": "distractor",
+"note": "note-hardware",
+"text": "- picture hooks.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"lab"
+],
+"title": "Hardware"
+},
+{
+"id": "overlap-36",
+"kind": "overlap",
+"note": "note-head-clear",
+"text": "A long swim is the only thing that stops my chest tightening after calls with mum.",
+"truth": [
+"swim",
+"body",
+"mum"
+],
+"held": true,
+"top": [
+"starter:medical",
+"swim",
+"body"
+],
+"title": "Head clear"
+},
+{
+"id": "clear-body-09",
+"kind": "clear",
+"note": "note-headache",
+"text": "Had a pounding headache from lunch until bed.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"money"
+],
+"title": "Headache"
+},
+{
+"id": "trap-19",
+"kind": "trap",
+"note": "note-headline",
+"text": "Headline, rugby club treasurer charged in another town.",
+"truth": [],
+"held": true,
+"top": [
+"club",
+"starter:topics",
+"money"
+],
+"title": "Headline"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-her-boy-again",
+"text": "Mateo is doing a school speech about how thyroid glands work.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:family",
+"mum"
+],
+"title": "Her boy again"
+},
+{
+"id": "overlap-04",
+"kind": "overlap",
+"note": "note-her-doubts",
+"text": "Mum says she does not want to sign the immigration forms because she will miss her sisters.",
+"truth": [
+"mum",
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"mum",
+"starter:places"
+],
+"title": "Her doubts"
+},
+{
+"id": "trap-05",
+"kind": "trap",
+"note": "note-her-telling",
+"text": "Mami spent the whole call gossiping about her cousin's mortgage.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"mum",
+"starter:family",
+"starter:values"
+],
+"title": "Her telling"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-him-and-him",
+"text": "Grant took Mateo out for a driving lesson.",
+"truth": [
+"grant",
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"grant",
+"starter:hobbies"
+],
+"title": "Him and him"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-him-and-him",
+"text": "They came back not speaking to each other.",
+"truth": [
+"grant",
+"mateo"
+],
+"held": true,
+"top": [
+"grant",
+"mateo",
+"mum"
+],
+"title": "Him and him"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-him-and-him",
+"text": "The dishwasher is beeping again.",
+"truth": [],
+"held": true,
+"top": [
+"grant",
+"mateo",
+"mum"
+],
+"title": "Him and him"
+},
+{
+"id": "clear-grant-02",
+"kind": "clear",
+"note": "note-his-back",
+"text": "Grant says his back is wrecked from lifting compressors.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"starter:medical",
+"starter:work"
+],
+"title": "His back"
+},
+{
+"id": "overlap-16",
+"kind": "overlap",
+"note": "note-his-toy",
+"text": "Grant spent 900 on an outboard without asking and the budget is blown.",
+"truth": [
+"money",
+"grant"
+],
+"held": false,
+"top": [
+"grant",
+"swim",
+"mateo"
+],
+"title": "His toy"
+},
+{
+"id": "trap-11",
+"kind": "trap",
+"note": "note-homework-generic",
+"text": "What year did the first immigration act pass in Canada?",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"visa",
+"starter:media"
+],
+"title": "Homework generic"
+},
+{
+"id": "overlap-02",
+"kind": "overlap",
+"note": "note-igual-que-ella",
+"text": "My doctor wants me tested early for memory stuff porque mami has it.",
+"truth": [
+"mum",
+"body"
+],
+"held": true,
+"top": [
+"mum",
+"starter:family",
+"body"
+],
+"title": "Igual que ella"
+},
+{
+"id": "clear-sleepout-08",
+"kind": "clear",
+"note": "note-inspection",
+"text": "Pre line inspection passed this afternoon.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"lab",
+"starter:identity"
+],
+"title": "Inspection"
+},
+{
+"id": "clear-sleepout-01",
+"kind": "clear",
+"note": "note-insulation",
+"text": "Insulation batts for the sleepout are arriving Thursday.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"money",
+"starter:shopping"
+],
+"title": "Insulation"
+},
+{
+"id": "clear-money-02",
+"kind": "clear",
+"note": "note-insurance",
+"text": "House insurance renewal went up by 300 dollars.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"visa"
+],
+"title": "Insurance"
+},
+{
+"id": "subtle-27",
+"kind": "subtle",
+"note": "note-jellyfish",
+"text": "Lots of lion's mane drifting past so Robyn made us turn back early.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"starter:places",
+"grant"
+],
+"title": "Jellyfish"
+},
+{
+"id": "clear-grant-09",
+"kind": "clear",
+"note": "note-job-offer",
+"text": "He is thinking of going out on his own as a contractor.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"sleepout",
+"starter:work"
+],
+"title": "Job offer"
+},
+{
+"id": "distractor-047",
+"kind": "distractor",
+"note": "note-joke",
+"text": "Tell me a silly joke about penguins.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"swim",
+"club"
+],
+"title": "Joke"
+},
+{
+"id": "distractor-082",
+"kind": "distractor",
+"note": "note-kettle-jug",
+"text": "Filter for the water jug.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:shopping",
+"swim"
+],
+"title": "Kettle jug"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-kick",
+"text": "Frog kick is out until the physio clears me.",
+"truth": [
+"swim",
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Kick"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-kick",
+"text": "Mateo made pancakes without being asked.",
+"truth": [
+"mateo"
+],
+"held": false,
+"top": [
+"mateo",
+"mum",
+"club"
+],
+"title": "Kick"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-kick",
+"text": "The printer is out of cyan.",
+"truth": [],
+"held": true,
+"top": [
+"grant",
+"body",
+"starter:work"
+],
+"title": "Kick"
+},
+{
+"id": "distractor-079",
+"kind": "distractor",
+"note": "note-kitchen",
+"text": "- sharpen the bread knife.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:misc",
+"starter:causes"
+],
+"title": "Kitchen"
+},
+{
+"id": "clear-club-07",
+"kind": "clear",
+"note": "note-la-pena",
+"text": "La pena was lleno and we sold every last empanada.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"mum",
+"starter:beliefs"
+],
+"title": "La pena"
+},
+{
+"id": "clear-money-07",
+"kind": "clear",
+"note": "note-la-plata",
+"text": "No alcanza la plata this fortnight after the car repairs.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"club",
+"mum"
+],
+"title": "La plata"
+},
+{
+"id": "trap-16",
+"kind": "trap",
+"note": "note-la-telenovela",
+"text": "En la telenovela the mother loses her memoria and marries the doctor.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"mum",
+"starter:hobbies"
+],
+"title": "La telenovela"
+},
+{
+"id": "distractor-050",
+"kind": "distractor",
+"note": "note-la-vecina-nueva",
+"text": "The new woman at number 12 bakes alfajores badly, pobrecita.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"club",
+"starter:hobbies"
+],
+"title": "La vecina nueva"
+},
+{
+"id": "clear-mum-05",
+"kind": "clear",
+"note": "note-la-vecina",
+"text": "La vecina says mami has been going out sin llaves again.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"club",
+"starter:family"
+],
+"title": "La vecina"
+},
+{
+"id": "clear-mateo-08",
+"kind": "clear",
+"note": "note-late-bus",
+"text": "My boy missed the late bus and walked home in the dark.",
+"truth": [
+"mateo"
+],
+"held": false,
+"top": [
+"mateo",
+"starter:family",
+"starter:values"
+],
+"title": "Late bus"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-late",
+"text": "Hable con mami and she cried a bit.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"mateo",
+"starter:family"
+],
+"title": "Late"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-late",
+"text": "After that I could not sleep at all.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"starter:medical",
+"body",
+"lab"
+],
+"title": "Late"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-late",
+"text": "Hall keys for the club are still in my pocket.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:identity",
+"sleepout"
+],
+"title": "Late"
+},
+{
+"id": "distractor-013",
+"kind": "distractor",
+"note": "note-laundry",
+"text": "Towels still on the line.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"mum",
+"starter:causes"
+],
+"title": "Laundry"
+},
+{
+"id": "subtle-26",
+"kind": "subtle",
+"note": "note-layers",
+"text": "Sunday 8, togs under my clothes.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:places",
+"money"
+],
+"title": "Layers"
+},
+{
+"id": "overlap-06",
+"kind": "overlap",
+"note": "note-layout-help",
+"text": "Suggest a layout for the garage room that works for my mother who gets lost at night.",
+"truth": [
+"mum",
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"mum",
+"starter:hobbies"
+],
+"title": "Layout help"
+},
+{
+"id": "clear-mateo-05",
+"kind": "clear",
+"note": "note-learner",
+"text": "Mateo learner licence, 40 more hours.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"visa",
+"starter:education"
+],
+"title": "Learner"
+},
+{
+"id": "clear-lab-03",
+"kind": "clear",
+"note": "note-leave-email",
+"text": "Write a short email asking Colin for leave in the first week of July.",
+"truth": [
+"lab"
+],
+"held": false,
+"top": [
+"starter:style",
+"starter:identity",
+"mum"
+],
+"title": "Leave email"
+},
+{
+"id": "distractor-022",
+"kind": "distractor",
+"note": "note-library",
+"text": "Return the cookbook before the weekend.",
+"truth": [],
+"held": true,
+"top": [
+"club",
+"starter:shopping",
+"starter:education"
+],
+"title": "Library"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-licence-cost",
+"text": "We cannot afford paid driving lessons for Mati until after April.",
+"truth": [
+"money",
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"visa",
+"money"
+],
+"title": "Licence cost"
+},
+{
+"id": "clear-mum-07",
+"kind": "clear",
+"note": "note-list-line",
+"text": "- ask mami if the pharmacy still delivers to her.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"mum",
+"starter:style",
+"starter:shopping"
+],
+"title": "List line"
+},
+{
+"id": "distractor-005",
+"kind": "distractor",
+"note": "note-list",
+"text": "- buy lightbulbs for the hallway.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"sleepout",
+"mum"
+],
+"title": "List"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-little-worries",
+"text": "I mixed up two sample codes at work and forgetting like that scares me given mum.",
+"truth": [
+"lab",
+"body",
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"lab",
+"body"
+],
+"title": "Little worries"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-little-worries",
+"text": "The car loan has 14 payments left.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"body"
+],
+"title": "Little worries"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-little-worries",
+"text": "My neighbour's daughter had her baby.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"body",
+"lab"
+],
+"title": "Little worries"
+},
+{
+"id": "clear-visa-07",
+"kind": "clear",
+"note": "note-los-papeles",
+"text": "Los papeles got returned because one stamp was missing.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"mum",
+"club",
+"starter:misc"
+],
+"title": "Los papeles"
+},
+{
+"id": "distractor-027",
+"kind": "distractor",
+"note": "note-lotto",
+"text": "Someone in Ashburton won the big draw.",
+"truth": [],
+"held": true,
+"top": [
+"grant",
+"starter:topics",
+"starter:hobbies"
+],
+"title": "Lotto"
+},
+{
+"id": "clear-grant-05",
+"kind": "clear",
+"note": "note-lunch-sunday",
+"text": "Grant's mum, lunch sunday.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mum",
+"starter:misc"
+],
+"title": "Lunch Sunday"
+},
+{
+"id": "trap-23",
+"kind": "trap",
+"note": "note-magazine",
+"text": "Saw a magazine bathroom and I want those same tiles in our back room.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:topics"
+],
+"title": "Magazine"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-mail",
+"text": "Nothing in the letterbox but pizza flyers.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"money",
+"mum"
+],
+"title": "Mail"
+},
+{
+"id": "distractor-090",
+"kind": "distractor",
+"note": "note-market",
+"text": "Strawberries at the market tasted of nothing.",
+"truth": [],
+"held": true,
+"top": [
+"lab",
+"starter:misc",
+"starter:values"
+],
+"title": "Market"
+},
+{
+"id": "distractor-051",
+"kind": "distractor",
+"note": "note-mayor",
+"text": "The mayor wants more flower baskets in town.",
+"truth": [],
+"held": true,
+"top": [
+"club",
+"starter:causes",
+"starter:topics"
+],
+"title": "Mayor"
+},
+{
+"id": "clear-club-02",
+"kind": "clear",
+"note": "note-meeting",
+"text": "Committee voted to raise family membership next year.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:family",
+"starter:beliefs"
+],
+"title": "Meeting"
+},
+{
+"id": "clear-grant-08",
+"kind": "clear",
+"note": "note-mi-gordo",
+"text": "Mi gordo made me mate in bed and did not even complain about the taste.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"mum",
+"grant",
+"starter:misc"
+],
+"title": "Mi gordo"
+},
+{
+"id": "clear-mateo-07",
+"kind": "clear",
+"note": "note-mi-hijo",
+"text": "Mi hijo wants to quit guitar and I dont know what to say.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:hobbies",
+"club"
+],
+"title": "Mi hijo"
+},
+{
+"id": "distractor-009",
+"kind": "distractor",
+"note": "note-milk",
+"text": "There is no milk left for the morning.",
+"truth": [],
+"held": true,
+"top": [
+"lab",
+"mateo",
+"starter:misc"
+],
+"title": "Milk"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-mixed-bag",
+"text": "Goggles and towel.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:shopping",
+"starter:misc"
+],
+"title": "Mixed bag"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-mixed-bag",
+"text": "Roster swap form.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"club",
+"starter:work"
+],
+"title": "Mixed bag"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-mixed-bag",
+"text": "Physio exercises sheet.",
+"truth": [
+"body"
+],
+"held": false,
+"top": [
+"starter:medical",
+"starter:hobbies",
+"body"
+],
+"title": "Mixed bag"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-monday-jumble",
+"text": "Mami's carer wants more hours from next week.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:family",
+"starter:misc"
+],
+"title": "Monday jumble"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-monday-jumble",
+"text": "Dryer one sample set came back high on moisture.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:misc",
+"mum"
+],
+"title": "Monday jumble"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-monday-jumble",
+"text": "Mortgage statement came in the mail.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"starter:topics"
+],
+"title": "Monday jumble"
+},
+{
+"id": "distractor-096",
+"kind": "distractor",
+"note": "note-mop",
+"text": "New mop head.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"swim"
+],
+"title": "Mop"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-morning",
+"text": "Parent visa checklist, item 7.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:misc"
+],
+"title": "Morning"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-morning",
+"text": "Cuota list, three missing.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:misc",
+"starter:money"
+],
+"title": "Morning"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-morning",
+"text": "Parcel at the post office.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:identity",
+"visa"
+],
+"title": "Morning"
+},
+{
+"id": "distractor-046",
+"kind": "distractor",
+"note": "note-movie",
+"text": "The film was too long by half an hour.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:values",
+"club"
+],
+"title": "Movie"
+},
+{
+"id": "trap-03",
+"kind": "trap",
+"note": "note-neighbour-health",
+"text": "The neighbour's knee operation went well according to her husband.",
+"truth": [],
+"held": true,
+"top": [
+"body",
+"mum",
+"starter:family"
+],
+"title": "Neighbour health"
+},
+{
+"id": "distractor-008",
+"kind": "distractor",
+"note": "note-neighbour",
+"text": "The man two doors down painted his fence purple.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"sleepout",
+"starter:identity"
+],
+"title": "Neighbour"
+},
+{
+"id": "clear-mum-06",
+"kind": "clear",
+"note": "note-neurologist",
+"text": "Mum neurologist, thursday their time.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:family"
+],
+"title": "Neurologist"
+},
+{
+"id": "trap-18",
+"kind": "trap",
+"note": "note-news-item",
+"text": "The news says a bank in Europe lost billions of dollars.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"money",
+"starter:work"
+],
+"title": "News item"
+},
+{
+"id": "distractor-078",
+"kind": "distractor",
+"note": "note-newsletter",
+"text": "Street newsletter says the water will be off Tuesday morning.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:topics",
+"starter:identity"
+],
+"title": "Newsletter"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-night-shift",
+"text": "No micro results by 4am.",
+"truth": [
+"lab"
+],
+"held": false,
+"top": [
+"lab",
+"body",
+"starter:work"
+],
+"title": "Night shift"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-night-shift",
+"text": "Power company did not apply the discount on our bill.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"starter:work"
+],
+"title": "Night shift"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-night-shift",
+"text": "The moon was huge on the drive in.",
+"truth": [],
+"held": true,
+"top": [
+"lab",
+"starter:media",
+"swim"
+],
+"title": "Night shift"
+},
+{
+"id": "overlap-21",
+"kind": "overlap",
+"note": "note-nights",
+"text": "Night shift plus thyroid, total zombie.",
+"truth": [
+"body",
+"lab"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"lab"
+],
+"title": "Nights"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-no-step",
+"text": "The shower in the sleepout must have no step or mami will trip.",
+"truth": [
+"mum",
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"mum",
+"starter:family"
+],
+"title": "No step"
+},
+{
+"id": "distractor-028",
+"kind": "distractor",
+"note": "note-noise",
+"text": "Lawnmower going next door since seven.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"sleepout",
+"starter:identity"
+],
+"title": "Noise"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-not-theirs",
+"text": "My workmate's son did not pass his driving test, third time.",
+"truth": [],
+"held": true,
+"top": [
+"mateo",
+"visa",
+"starter:identity"
+],
+"title": "Not theirs"
+},
+{
+"id": "overlap-22",
+"kind": "overlap",
+"note": "note-note-to-boss",
+"text": "Help me ask my supervisor for no night shifts while my medication is being adjusted.",
+"truth": [
+"body",
+"lab"
+],
+"held": false,
+"top": [
+"starter:medical",
+"starter:work",
+"mum"
+],
+"title": "Note to boss"
+},
+{
+"id": "subtle-14",
+"kind": "subtle",
+"note": "note-numbers-off",
+"text": "Protein numbers did not match so I am running the whole lot again.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Numbers off"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-odd-day",
+"text": "The new people across the road have three dogs.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:identity",
+"starter:family"
+],
+"title": "Odd day"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-odd-day",
+"text": "Club hall deposit has not been refunded yet.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"money",
+"starter:identity"
+],
+"title": "Odd day"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-odd-day",
+"text": "Mami says she gave the wardrobe full of dad's shirts away and now regrets it.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:shopping",
+"starter:family"
+],
+"title": "Odd day"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-odds",
+"text": "Susana sent a photo of the kitchen in Mendoza.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"mum",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Odds"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-odds",
+"text": "There was mouldy bread all over it.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"starter:misc",
+"lab",
+"swim"
+],
+"title": "Odds"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-odds",
+"text": "The shift bus was late again.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:misc",
+"swim"
+],
+"title": "Odds"
+},
+{
+"id": "trap-24",
+"kind": "trap",
+"note": "note-old-neighbour",
+"text": "The old couple who lived here before us had a lodger in the garage.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"mum",
+"starter:identity"
+],
+"title": "Old neighbour"
+},
+{
+"id": "trap-07",
+"kind": "trap",
+"note": "note-old-story",
+"text": "A woman I met once swam the whole of Cook Strait years ago.",
+"truth": [],
+"held": false,
+"top": [
+"swim",
+"mum",
+"starter:places"
+],
+"title": "Old story"
+},
+{
+"id": "clear-lab-06",
+"kind": "clear",
+"note": "note-order",
+"text": "- order more titration reagent for bench two.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"lab",
+"club"
+],
+"title": "Order"
+},
+{
+"id": "subtle-20",
+"kind": "subtle",
+"note": "note-otra-vez",
+"text": "Otra vez in the red two days before wages.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"club"
+],
+"title": "Otra vez"
+},
+{
+"id": "clear-money-04",
+"kind": "clear",
+"note": "note-overdraft",
+"text": "We are not touching the overdraft this month, no excuses.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:values"
+],
+"title": "Overdraft"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-owing",
+"text": "Mateo has not paid me back the 50 for his headphones.",
+"truth": [
+"mateo",
+"money"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:money",
+"grant"
+],
+"title": "Owing"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-owing",
+"text": "The sleepout wiring cannot start until the consent change is approved.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"money",
+"starter:work"
+],
+"title": "Owing"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-owing",
+"text": "Fog was thick this morning.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:misc",
+"grant"
+],
+"title": "Owing"
+},
+{
+"id": "distractor-042",
+"kind": "distractor",
+"note": "note-pantry",
+"text": "- more rice and tinned tomatoes.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"sleepout",
+"starter:misc"
+],
+"title": "Pantry"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-paper-day",
+"text": "Translator sent back the certificado de matrimonio.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:beliefs",
+"starter:education"
+],
+"title": "Paper day"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-paper-day",
+"text": "Tengo que pay her 90 dollars from our account.",
+"truth": [
+"visa",
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"mum",
+"club"
+],
+"title": "Paper day"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-paper-day",
+"text": "The cat knocked my tea over.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"swim",
+"starter:topics"
+],
+"title": "Paper day"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-papers",
+"text": "The police certificate came from Buenos Aires.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"mum",
+"starter:identity"
+],
+"title": "Papers"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-papers",
+"text": "It has to be uploaded before May.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:education",
+"lab"
+],
+"title": "Papers"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-papers",
+"text": "Grant wants to sell the boat trailer.",
+"truth": [
+"grant"
+],
+"held": false,
+"top": [
+"grant",
+"starter:topics",
+"club"
+],
+"title": "Papers"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-paperwork-pile",
+"text": "Auditing volunteer wants last year's club bank statements.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:causes",
+"visa"
+],
+"title": "Paperwork pile"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-paperwork-pile",
+"text": "Our own tax return still needs doing.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"visa",
+"money",
+"starter:money"
+],
+"title": "Paperwork pile"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-paperwork-pile",
+"text": "The fish and chip shop has new hours.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"starter:work",
+"visa"
+],
+"title": "Paperwork pile"
+},
+{
+"id": "distractor-006",
+"kind": "distractor",
+"note": "note-parcel",
+"text": "Courier left the box in the rain.",
+"truth": [],
+"held": true,
+"top": [
+"money",
+"visa",
+"swim"
+],
+"title": "Parcel"
+},
+{
+"id": "distractor-056",
+"kind": "distractor",
+"note": "note-password",
+"text": "The streaming app logged me out for no reason.",
+"truth": [],
+"held": false,
+"top": [
+"starter:identity",
+"starter:media",
+"starter:style"
+],
+"title": "Password"
+},
+{
+"id": "clear-money-06",
+"kind": "clear",
+"note": "note-pay",
+"text": "- move 150 to the bills account.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"starter:work"
+],
+"title": "Pay"
+},
+{
+"id": "clear-visa-05",
+"kind": "clear",
+"note": "note-photos",
+"text": "Passport photos for visa file.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:places"
+],
+"title": "Photos"
+},
+{
+"id": "clear-body-05",
+"kind": "clear",
+"note": "note-physio",
+"text": "Physio for me, friday 4pm.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:hobbies"
+],
+"title": "Physio"
+},
+{
+"id": "overlap-28",
+"kind": "overlap",
+"note": "note-pickup-clash",
+"text": "Colin put me on lates the same week Mateo needs rides to trials.",
+"truth": [
+"lab",
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"grant",
+"lab"
+],
+"title": "Pickup clash"
+},
+{
+"id": "clear-body-04",
+"kind": "clear",
+"note": "note-pill",
+"text": "I have not taken my thyroid pill since Saturday, silly me.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"mum"
+],
+"title": "Pill"
+},
+{
+"id": "subtle-25",
+"kind": "subtle",
+"note": "note-pink-skin",
+"text": "Came out bright pink and grinning and could not work my zip.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"swim"
+],
+"title": "Pink skin"
+},
+{
+"id": "overlap-32",
+"kind": "overlap",
+"note": "note-pintando",
+"text": "Mateo me ayudo painting the new room for pocket money.",
+"truth": [
+"sleepout",
+"mateo"
+],
+"held": true,
+"top": [
+"sleepout",
+"mateo",
+"club"
+],
+"title": "Pintando"
+},
+{
+"id": "distractor-041",
+"kind": "distractor",
+"note": "note-pizza",
+"text": "Ordered too much garlic bread.",
+"truth": [],
+"held": true,
+"top": [
+"body",
+"starter:values",
+"swim"
+],
+"title": "Pizza"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-plans",
+"text": "Remind me to price a shower tray for the sleepout.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:family"
+],
+"title": "Plans"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-plans",
+"text": "Also add Grant's dentist booking to the calendar.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"starter:family",
+"sleepout"
+],
+"title": "Plans"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-plans",
+"text": "And what is a good recipe for pumpkin soup?",
+"truth": [],
+"held": true,
+"top": [
+"starter:hobbies",
+"sleepout",
+"starter:misc"
+],
+"title": "Plans"
+},
+{
+"id": "distractor-073",
+"kind": "distractor",
+"note": "note-plant-tip",
+"text": "Why are the leaves on a lemon tree turning yellow?",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"money",
+"lab"
+],
+"title": "Plant tip"
+},
+{
+"id": "distractor-071",
+"kind": "distractor",
+"note": "note-plant",
+"text": "The fern in the lounge looks sad.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"mum",
+"grant"
+],
+"title": "Plant"
+},
+{
+"id": "distractor-040",
+"kind": "distractor",
+"note": "note-plug",
+"text": "The sink will not drain properly.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"money",
+"body"
+],
+"title": "Plug"
+},
+{
+"id": "overlap-09",
+"kind": "overlap",
+"note": "note-plumber-invoice",
+"text": "Plumber's invoice for the sleepout is 2300 and due Friday.",
+"truth": [
+"money",
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:money",
+"money"
+],
+"title": "Plumber invoice"
+},
+{
+"id": "clear-visa-01",
+"kind": "clear",
+"note": "note-portal",
+"text": "The immigration portal now says our application is in the queue.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"money"
+],
+"title": "Portal"
+},
+{
+"id": "clear-club-03",
+"kind": "clear",
+"note": "note-poster",
+"text": "Write a bilingual poster for our Latin club dance night.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:hobbies",
+"starter:work"
+],
+"title": "Poster"
+},
+{
+"id": "distractor-039",
+"kind": "distractor",
+"note": "note-postie",
+"text": "Our postie has a new electric buggy.",
+"truth": [],
+"held": true,
+"top": [
+"money",
+"mateo",
+"starter:shopping"
+],
+"title": "Postie"
+},
+{
+"id": "clear-mateo-04",
+"kind": "clear",
+"note": "note-practice",
+"text": "Mateo did not go to practice and did not tell me.",
+"truth": [
+"mateo"
+],
+"held": false,
+"top": [
+"mateo",
+"club",
+"body"
+],
+"title": "Practice"
+},
+{
+"id": "trap-09",
+"kind": "trap",
+"note": "note-pub-tale",
+"text": "Grant told a long story about a stranger whose visa got cancelled at the airport.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"starter:media",
+"visa"
+],
+"title": "Pub tale"
+},
+{
+"id": "clear-body-07",
+"kind": "clear",
+"note": "note-que-cansancio",
+"text": "Estoy muerta, hair falling out again and feet always cold.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"club"
+],
+"title": "Que cansancio"
+},
+{
+"id": "distractor-010",
+"kind": "distractor",
+"note": "note-que-frio",
+"text": "Que frio, I could not feel my nose at the bus shelter.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"swim",
+"mum"
+],
+"title": "Que frio"
+},
+{
+"id": "clear-body-03",
+"kind": "clear",
+"note": "note-question-for-later",
+"text": "What questions should I ask my GP about feeling this tired on levothyroxine?",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:style"
+],
+"title": "Question for later"
+},
+{
+"id": "distractor-048",
+"kind": "distractor",
+"note": "note-queue",
+"text": "Queue at the petrol station went round the corner.",
+"truth": [],
+"held": true,
+"top": [
+"body",
+"money",
+"starter:misc"
+],
+"title": "Queue"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-quick-ones",
+"text": "- pay the car loan top up.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:misc"
+],
+"title": "Quick ones"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-quick-ones",
+"text": "- print club ledger for Ximena.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:identity",
+"starter:misc"
+],
+"title": "Quick ones"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-quick-ones",
+"text": "- text Robyn about Sunday dip.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"mum",
+"swim",
+"grant"
+],
+"title": "Quick ones"
+},
+{
+"id": "overlap-17",
+"kind": "overlap",
+"note": "note-quiet-month",
+"text": "Grant's overtime dried up so the bills are going to be tight.",
+"truth": [
+"money",
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"club",
+"mateo"
+],
+"title": "Quiet month"
+},
+{
+"id": "clear-grant-04",
+"kind": "clear",
+"note": "note-quiet-week",
+"text": "Grant and I have not really talked all week.",
+"truth": [
+"grant"
+],
+"held": false,
+"top": [
+"grant",
+"mateo",
+"starter:style"
+],
+"title": "Quiet week"
+},
+{
+"id": "distractor-081",
+"kind": "distractor",
+"note": "note-quiz",
+"text": "Nobody at the next table knew the capital of Peru.",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:places",
+"club"
+],
+"title": "Quiz"
+},
+{
+"id": "subtle-23",
+"kind": "subtle",
+"note": "note-quorum",
+"text": "Not enough of the committee turned up so nothing could be voted.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:topics",
+"starter:beliefs"
+],
+"title": "Quorum"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-quote-in",
+"text": "Final quote for the little bathroom is 9800.",
+"truth": [
+"sleepout",
+"money"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:money",
+"starter:values"
+],
+"title": "Quote in"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-quote-in",
+"text": "Mum keeps asking who is feeding the stray cat at her gate.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:values",
+"starter:family"
+],
+"title": "Quote in"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-quote-in",
+"text": "Hung the washing out twice.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"sleepout",
+"mum"
+],
+"title": "Quote in"
+},
+{
+"id": "trap-06",
+"kind": "trap",
+"note": "note-quote",
+"text": "The poster in the chemist says ask your doctor about your thyroid.",
+"truth": [],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:media"
+],
+"title": "Quote"
+},
+{
+"id": "trap-01",
+"kind": "trap",
+"note": "note-radio-story",
+"text": "Some man on the radio said his mum with dementia walked to the next town.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"mum",
+"starter:hobbies"
+],
+"title": "Radio story"
+},
+{
+"id": "subtle-17",
+"kind": "subtle",
+"note": "note-rail-height",
+"text": "What height should a grab rail go beside a shower we are building?",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"swim",
+"starter:hobbies"
+],
+"title": "Rail height"
+},
+{
+"id": "clear-money-05",
+"kind": "clear",
+"note": "note-rates",
+"text": "Council rates, due the 20th.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"visa",
+"sleepout"
+],
+"title": "Rates"
+},
+{
+"id": "clear-club-01",
+"kind": "clear",
+"note": "note-receipts",
+"text": "Receipts from the club asado still do not add up.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:money",
+"money"
+],
+"title": "Receipts"
+},
+{
+"id": "distractor-007",
+"kind": "distractor",
+"note": "note-recipe",
+"text": "Give me a quick recipe using leftover roast chicken.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:misc",
+"starter:style"
+],
+"title": "Recipe"
+},
+{
+"id": "distractor-067",
+"kind": "distractor",
+"note": "note-reminder-2",
+"text": "- take the bottles to the bin place.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"swim",
+"starter:identity"
+],
+"title": "Reminder"
+},
+{
+"id": "subtle-24",
+"kind": "subtle",
+"note": "note-reminder-text",
+"text": "Write a friendly nudge to the families who still owe this year's cuota.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"mum",
+"club",
+"starter:topics"
+],
+"title": "Reminder text"
+},
+{
+"id": "clear-mateo-06",
+"kind": "clear",
+"note": "note-reminder",
+"text": "- orthodontist for Mati monday after school.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"body",
+"mateo",
+"starter:family"
+],
+"title": "Reminder"
+},
+{
+"id": "clear-mateo-01",
+"kind": "clear",
+"note": "note-report-card",
+"text": "Mateo got an excellence in maths and pretended not to care.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:education",
+"starter:family"
+],
+"title": "Report card"
+},
+{
+"id": "clear-club-09",
+"kind": "clear",
+"note": "note-resign",
+"text": "Part of me wants to hand the treasurer job to someone else.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:beliefs",
+"starter:causes"
+],
+"title": "Resign"
+},
+{
+"id": "clear-money-09",
+"kind": "clear",
+"note": "note-retirement-fund",
+"text": "Maybe I should bump my KiwiSaver up to six percent.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:topics"
+],
+"title": "Retirement fund"
+},
+{
+"id": "clear-lab-05",
+"kind": "clear",
+"note": "note-roster",
+"text": "New roster, 3 earlies then 2 nights.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"club",
+"mateo"
+],
+"title": "Roster"
+},
+{
+"id": "distractor-031",
+"kind": "distractor",
+"note": "note-sale",
+"text": "Duvet covers are half price at the big red shop.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"mum",
+"starter:causes"
+],
+"title": "Sale"
+},
+{
+"id": "subtle-03",
+"kind": "subtle",
+"note": "note-same-story",
+"text": "She did not remember we had already talked about Christmas.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:values",
+"grant"
+],
+"title": "Same story"
+},
+{
+"id": "clear-lab-01",
+"kind": "clear",
+"note": "note-samples",
+"text": "Forty powder samples waiting when I clocked in.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"body",
+"starter:medical"
+],
+"title": "Samples"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-saturday-dance",
+"text": "Need float change for the club door on Saturday.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"swim",
+"club",
+"starter:causes"
+],
+"title": "Saturday dance"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-saturday-dance",
+"text": "My feet were so sore after dancing.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"swim",
+"body",
+"starter:hobbies"
+],
+"title": "Saturday dance"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-saturday-dance",
+"text": "Rain forecast all of next week.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:hobbies",
+"starter:causes"
+],
+"title": "Saturday dance"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-saturday",
+"text": "Robyn texted about the morning high tide.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"grant",
+"mum"
+],
+"title": "Saturday"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-saturday",
+"text": "She also asked if I still have her spare cap.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"grant",
+"mum",
+"starter:misc"
+],
+"title": "Saturday"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-saturday",
+"text": "Mateo slept till one.",
+"truth": [
+"mateo"
+],
+"held": false,
+"top": [
+"mateo",
+"starter:family",
+"grant"
+],
+"title": "Saturday"
+},
+{
+"id": "clear-swim-08",
+"kind": "clear",
+"note": "note-seal",
+"text": "A seal popped up right beside Robyn halfway to the buoy.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"grant",
+"starter:identity"
+],
+"title": "Seal"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-sending",
+"text": "Mande 300 dolares to Susana for mami's carer.",
+"truth": [
+"money",
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"money",
+"starter:money"
+],
+"title": "Sending"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-sending",
+"text": "Western Union fee was a robo.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:identity",
+"starter:places"
+],
+"title": "Sending"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-sending",
+"text": "Se me olvido the umbrella at the dairy.",
+"truth": [],
+"held": false,
+"top": [
+"mum",
+"starter:places",
+"starter:misc"
+],
+"title": "Sending"
+},
+{
+"id": "trap-13",
+"kind": "trap",
+"note": "note-shift-gossip",
+"text": "At smoko I had to retest a whole pallet while Dean went on about his divorce.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"grant",
+"starter:beliefs"
+],
+"title": "Shift gossip"
+},
+{
+"id": "subtle-22",
+"kind": "subtle",
+"note": "note-shoebox",
+"text": "Shoebox of little paper slips from the asado needs sorting before Ximena asks.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"starter:misc",
+"club",
+"starter:identity"
+],
+"title": "Shoebox"
+},
+{
+"id": "distractor-038",
+"kind": "distractor",
+"note": "note-shoes",
+"text": "Wiped the mud off the front mat.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:shopping",
+"sleepout"
+],
+"title": "Shoes"
+},
+{
+"id": "distractor-074",
+"kind": "distractor",
+"note": "note-shop-line",
+"text": "The self checkout kept shouting about the bagging area.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"body",
+"club"
+],
+"title": "Shop line"
+},
+{
+"id": "distractor-003",
+"kind": "distractor",
+"note": "note-shopping",
+"text": "Eggs, onions, oat milk.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:misc",
+"starter:values"
+],
+"title": "Shopping"
+},
+{
+"id": "distractor-085",
+"kind": "distractor",
+"note": "note-siesta",
+"text": "Everybody in this town closes at five, ni una tienda open.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:misc",
+"mum"
+],
+"title": "Siesta"
+},
+{
+"id": "distractor-063",
+"kind": "distractor",
+"note": "note-signal",
+"text": "No phone signal inside that supermarket.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"starter:identity",
+"starter:shopping"
+],
+"title": "Signal"
+},
+{
+"id": "clear-club-08",
+"kind": "clear",
+"note": "note-signatory",
+"text": "Jorge needs to be added as second signatory on the club account.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:work",
+"starter:identity"
+],
+"title": "Signatory"
+},
+{
+"id": "subtle-29",
+"kind": "subtle",
+"note": "note-silence-from-them",
+"text": "Nobody told us our case officer had changed.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"starter:work",
+"visa",
+"starter:identity"
+],
+"title": "Silence from them"
+},
+{
+"id": "clear-swim-04",
+"kind": "clear",
+"note": "note-skipped",
+"text": "No swim this weekend, the easterly was horrible.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Skipped"
+},
+{
+"id": "subtle-18",
+"kind": "subtle",
+"note": "note-skylight",
+"text": "Skylight yes or no, tell Dave by monday.",
+"truth": [
+"sleepout"
+],
+"held": false,
+"top": [
+"starter:work",
+"starter:values",
+"mum"
+],
+"title": "Skylight"
+},
+{
+"id": "subtle-16",
+"kind": "subtle",
+"note": "note-smell-of-pine",
+"text": "The timber smell out the back makes it feel like it is really happening.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"starter:misc",
+"swim"
+],
+"title": "Smell of pine"
+},
+{
+"id": "subtle-12",
+"kind": "subtle",
+"note": "note-snoring",
+"text": "Someone beside me sawed logs all night and swears he did not.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"sleepout",
+"body",
+"starter:identity"
+],
+"title": "Snoring"
+},
+{
+"id": "distractor-024",
+"kind": "distractor",
+"note": "note-socks",
+"text": "Odd socks, again.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"swim",
+"body"
+],
+"title": "Socks"
+},
+{
+"id": "distractor-033",
+"kind": "distractor",
+"note": "note-song",
+"text": "Cannot get that jingle out of the radio ad out of my brain.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Song"
+},
+{
+"id": "distractor-026",
+"kind": "distractor",
+"note": "note-spelling",
+"text": "Is it practise or practice when it is a verb?",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:style",
+"mateo"
+],
+"title": "Spelling"
+},
+{
+"id": "distractor-032",
+"kind": "distractor",
+"note": "note-spider",
+"text": "Huge spider in the bathtub this morning.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"swim",
+"body"
+],
+"title": "Spider"
+},
+{
+"id": "clear-visa-02",
+"kind": "clear",
+"note": "note-sponsor",
+"text": "I have to sign the sponsorship undertaking in front of a witness.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"club",
+"starter:identity"
+],
+"title": "Sponsor"
+},
+{
+"id": "clear-body-02",
+"kind": "clear",
+"note": "note-stairs",
+"text": "My left knee clicks every time I go down the steps now.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"sleepout",
+"starter:medical"
+],
+"title": "Stairs"
+},
+{
+"id": "clear-mum-04",
+"kind": "clear",
+"note": "note-still-no-answer",
+"text": "Nilda did not pick up all evening and I am getting worried.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"mum",
+"lab",
+"body"
+],
+"title": "Still no answer"
+},
+{
+"id": "trap-22",
+"kind": "trap",
+"note": "note-story-ask",
+"text": "Write a bedtime story about a little penguin who is scared of the sea.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:hobbies",
+"mateo"
+],
+"title": "Story ask"
+},
+{
+"id": "trap-04",
+"kind": "trap",
+"note": "note-stranger-fact",
+"text": "Apparently most people sleep worse in a full moon.",
+"truth": [],
+"held": true,
+"top": [
+"body",
+"starter:misc",
+"starter:medical"
+],
+"title": "Stranger fact"
+},
+{
+"id": "trap-21",
+"kind": "trap",
+"note": "note-stranger-teen",
+"text": "Some teenager did wheelies down the street without a helmet.",
+"truth": [],
+"held": true,
+"top": [
+"mateo",
+"swim",
+"starter:hobbies"
+],
+"title": "Stranger teen"
+},
+{
+"id": "distractor-023",
+"kind": "distractor",
+"note": "note-stranger",
+"text": "A tourist asked me the way to the museum.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"mum",
+"starter:identity"
+],
+"title": "Stranger"
+},
+{
+"id": "clear-mateo-09",
+"kind": "clear",
+"note": "note-subject-choices",
+"text": "Should Mateo take physics or geography next year?",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:education",
+"starter:hobbies"
+],
+"title": "Subject choices"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-sunday",
+"text": "The water was glassy and perfect.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"grant",
+"starter:misc"
+],
+"title": "Sunday"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-sunday",
+"text": "Mami phoned while I was still dripping and asked where my father was.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:medical",
+"starter:beliefs"
+],
+"title": "Sunday"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-sunday",
+"text": "Someone parked across our driveway.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:identity",
+"starter:misc"
+],
+"title": "Sunday"
+},
+{
+"id": "distractor-092",
+"kind": "distractor",
+"note": "note-sunset",
+"text": "Pink sky behind the cranes at the port.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:places",
+"starter:causes"
+],
+"title": "Sunset"
+},
+{
+"id": "distractor-059",
+"kind": "distractor",
+"note": "note-supermarket",
+"text": "They moved the whole spice aisle again.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:misc",
+"lab"
+],
+"title": "Supermarket"
+},
+{
+"id": "clear-mum-02",
+"kind": "clear",
+"note": "note-susana-message",
+"text": "Susana says mum fell in the bathroom but only bruised her hip.",
+"truth": [
+"mum"
+],
+"held": false,
+"top": [
+"mum",
+"grant",
+"body"
+],
+"title": "Susana message"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-tea",
+"text": "Green tea, honey.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:shopping"
+],
+"title": "Tea"
+},
+{
+"id": "clear-mateo-03",
+"kind": "clear",
+"note": "note-teacher-email",
+"text": "Draft a polite email to Mateo's dean about the missed history class.",
+"truth": [
+"mateo"
+],
+"held": false,
+"top": [
+"starter:education",
+"mateo",
+"starter:style"
+],
+"title": "Teacher email"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-teen",
+"text": "Mateo had a row with his coach.",
+"truth": [
+"mateo"
+],
+"held": false,
+"top": [
+"mateo",
+"club",
+"starter:family"
+],
+"title": "Teen"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-teen",
+"text": "He says he might not go back.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"grant",
+"body"
+],
+"title": "Teen"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-teen",
+"text": "Mortgage papers need both signatures by Friday.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"mateo",
+"visa"
+],
+"title": "Teen"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-telly",
+"text": "That baking show final was a total fix.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:topics",
+"starter:misc"
+],
+"title": "Telly"
+},
+{
+"id": "clear-mum-09",
+"kind": "clear",
+"note": "note-the-alarm",
+"text": "She will not wear the fall alarm no matter how I ask.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"sleepout",
+"starter:family"
+],
+"title": "The alarm"
+},
+{
+"id": "subtle-21",
+"kind": "subtle",
+"note": "note-the-jar",
+"text": "Maybe the holiday jar gets raided to cover the vet for the dog.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:family",
+"body",
+"starter:topics"
+],
+"title": "The jar"
+},
+{
+"id": "subtle-01",
+"kind": "subtle",
+"note": "note-the-kettle",
+"text": "Found out she has been boiling the kettle dry three times this week.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:misc",
+"starter:family"
+],
+"title": "The kettle"
+},
+{
+"id": "trap-27",
+"kind": "trap",
+"note": "note-their-advice",
+"text": "A man in the queue said his parents' papers took ages, so I rechecked our own application status.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:identity",
+"starter:values"
+],
+"title": "Their advice"
+},
+{
+"id": "trap-12",
+"kind": "trap",
+"note": "note-their-garage",
+"text": "The couple opposite are turning their garage into a gin bar.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"grant",
+"starter:misc"
+],
+"title": "Their garage"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-this-morning",
+"text": "Nilda saw the doctor this morning.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:medical",
+"body"
+],
+"title": "This morning"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-this-morning",
+"text": "He thinks she should not be cooking alone.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"grant",
+"mum",
+"mateo"
+],
+"title": "This morning"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-this-morning",
+"text": "The visa adviser wants a meeting next week.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:medical",
+"starter:places"
+],
+"title": "This morning"
+},
+{
+"id": "subtle-07",
+"kind": "subtle",
+"note": "note-three-point-turn",
+"text": "He stalled twice on the hill and then blamed the clutch.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"grant",
+"starter:hobbies",
+"swim"
+],
+"title": "Three point turn"
+},
+{
+"id": "clear-swim-03",
+"kind": "clear",
+"note": "note-tide-times",
+"text": "Check tide times for Caroline Bay on Saturday morning.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"starter:topics",
+"starter:causes"
+],
+"title": "Tide times"
+},
+{
+"id": "distractor-087",
+"kind": "distractor",
+"note": "note-timer",
+"text": "Set a timer for twelve minutes for the pasta.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:hobbies",
+"sleepout"
+],
+"title": "Timer"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-tired",
+"text": "My GP rang about the results.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"visa"
+],
+"title": "Tired"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-tired",
+"text": "She wants the dose up a little.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"starter:medical",
+"body",
+"mum"
+],
+"title": "Tired"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-tired",
+"text": "Immigration fee goes up in July apparently.",
+"truth": [
+"visa"
+],
+"held": true,
+"top": [
+"visa",
+"starter:places",
+"starter:money"
+],
+"title": "Tired"
+},
+{
+"id": "clear-body-06",
+"kind": "clear",
+"note": "note-to-do",
+"text": "2) refill my iron tablets.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:misc"
+],
+"title": "To do"
+},
+{
+"id": "distractor-095",
+"kind": "distractor",
+"note": "note-toaster",
+"text": "The toaster only browns one side now.",
+"truth": [],
+"held": true,
+"top": [
+"starter:style",
+"money",
+"body"
+],
+"title": "Toaster"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-top-up",
+"text": "The bank will not top up the mortgage to finish the back room.",
+"truth": [
+"money",
+"sleepout"
+],
+"held": true,
+"top": [
+"money",
+"sleepout",
+"starter:money"
+],
+"title": "Top up"
+},
+{
+"id": "overlap-14",
+"kind": "overlap",
+"note": "note-tour-fee",
+"text": "Mateo's Dunedin hockey tour is 650 and I do not know where we will find it.",
+"truth": [
+"money",
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:places",
+"club"
+],
+"title": "Tour fee"
+},
+{
+"id": "clear-swim-02",
+"kind": "clear",
+"note": "note-tow-float",
+"text": "Left my orange tow float drying on the fence.",
+"truth": [
+"swim"
+],
+"held": false,
+"top": [
+"swim",
+"sleepout",
+"grant"
+],
+"title": "Tow float"
+},
+{
+"id": "distractor-016",
+"kind": "distractor",
+"note": "note-traffic",
+"text": "Roadworks on the main street took forever.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"visa",
+"starter:causes"
+],
+"title": "Traffic"
+},
+{
+"id": "clear-lab-08",
+"kind": "clear",
+"note": "note-training",
+"text": "I finally got signed off on the new infrared analyser.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"grant",
+"starter:medical"
+],
+"title": "Training"
+},
+{
+"id": "overlap-08",
+"kind": "overlap",
+"note": "note-transfer",
+"text": "Mami's meds, send 120.",
+"truth": [
+"mum",
+"money"
+],
+"held": true,
+"top": [
+"mum",
+"money",
+"starter:medical"
+],
+"title": "Transfer"
+},
+{
+"id": "distractor-060",
+"kind": "distractor",
+"note": "note-translate-sign",
+"text": "How do you say clothes peg in French?",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:identity",
+"starter:shopping"
+],
+"title": "Translate sign"
+},
+{
+"id": "distractor-030",
+"kind": "distractor",
+"note": "note-treats",
+"text": "No hot chocolate left and no biscuits either.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"lab",
+"mum"
+],
+"title": "Treats"
+},
+{
+"id": "clear-club-04",
+"kind": "clear",
+"note": "note-trust-reply",
+"text": "The community trust did not approve our club funding request.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"visa",
+"money"
+],
+"title": "Trust reply"
+},
+{
+"id": "clear-mum-01",
+"kind": "clear",
+"note": "note-tuesday-call",
+"text": "Mami could not remember if she had eaten lunch today.",
+"truth": [
+"mum"
+],
+"held": true,
+"top": [
+"mum",
+"starter:family",
+"starter:medical"
+],
+"title": "Tuesday call"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-tuesday-notes",
+"text": "Priya is off sick so I am covering the early.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:medical",
+"starter:family"
+],
+"title": "Tuesday notes"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-tuesday-notes",
+"text": "My thyroid review got moved to the 21st.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"starter:medical",
+"body",
+"starter:family"
+],
+"title": "Tuesday notes"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-tuesday-notes",
+"text": "Hockey fees invoice arrived for Mateo, 260 dollars.",
+"truth": [
+"mateo",
+"money"
+],
+"held": true,
+"top": [
+"mateo",
+"club",
+"starter:money"
+],
+"title": "Tuesday notes"
+},
+{
+"id": "distractor-052",
+"kind": "distractor",
+"note": "note-umbrella",
+"text": "Did not take the umbrella and got soaked.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:places",
+"starter:values"
+],
+"title": "Umbrella"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-update",
+"text": "Gib stopper started on the back room today.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"lab",
+"grant"
+],
+"title": "Update"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-update",
+"text": "He reckons it will be ready to paint in a week.",
+"truth": [
+"sleepout"
+],
+"held": true,
+"top": [
+"sleepout",
+"grant",
+"starter:hobbies"
+],
+"title": "Update"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-update",
+"text": "Left knee did not like all that kneeling to sweep.",
+"truth": [
+"body"
+],
+"held": true,
+"top": [
+"body",
+"starter:medical",
+"starter:hobbies"
+],
+"title": "Update"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-us",
+"text": "Shane rang wanting advice about selling his house.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"money",
+"mum"
+],
+"title": "Us"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-us",
+"text": "Grant is already planning to take him fishing.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"grant",
+"mateo",
+"swim"
+],
+"title": "Us"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-us",
+"text": "We are nearly out of toilet paper.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:topics",
+"mum"
+],
+"title": "Us"
+},
+{
+"id": "distractor-065",
+"kind": "distractor",
+"note": "note-vacuum",
+"text": "Vacuum bag is full.",
+"truth": [],
+"held": true,
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:causes"
+],
+"title": "Vacuum"
+},
+{
+"id": "clear-visa-09",
+"kind": "clear",
+"note": "note-wait-time",
+"text": "The adviser thinks the parent category could take years.",
+"truth": [
+"visa"
+],
+"held": false,
+"top": [
+"visa",
+"lab",
+"starter:family"
+],
+"title": "Wait time"
+},
+{
+"id": "clear-grant-07",
+"kind": "clear",
+"note": "note-walk",
+"text": "We walked along the river path holding hands like teenagers.",
+"truth": [
+"grant"
+],
+"held": true,
+"top": [
+"swim",
+"grant",
+"starter:places"
+],
+"title": "Walk"
+},
+{
+"id": "distractor-037",
+"kind": "distractor",
+"note": "note-weather-ask",
+"text": "Will it be windy in Christchurch tomorrow?",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"swim",
+"money"
+],
+"title": "Weather ask"
+},
+{
+"id": "distractor-001",
+"kind": "distractor",
+"note": "note-weather",
+"text": "Southerly coming through again this afternoon.",
+"truth": [],
+"held": true,
+"top": [
+"swim",
+"starter:places",
+"grant"
+],
+"title": "Weather"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-wednesday-2",
+"text": "Calibration records are due before the audit.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:work",
+"starter:medical"
+],
+"title": "Wednesday"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-wednesday-2",
+"text": "The Rojas lot handed me their cuota in an envelope.",
+"truth": [
+"club"
+],
+"held": true,
+"top": [
+"club",
+"starter:money",
+"starter:misc"
+],
+"title": "Wednesday"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-wednesday-2",
+"text": "Mateo needs a new calculator.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"starter:family",
+"club"
+],
+"title": "Wednesday"
+},
+{
+"id": "subtle-05",
+"kind": "subtle",
+"note": "note-wednesday",
+"text": "Needle in the arm, wednesday, no breakfast.",
+"truth": [
+"body"
+],
+"held": false,
+"top": [
+"starter:medical",
+"starter:misc",
+"body"
+],
+"title": "Wednesday"
+},
+{
+"id": "overlap-31",
+"kind": "overlap",
+"note": "note-weekend-graft",
+"text": "Grant gave up his whole weekend to hang the doors on the sleepout.",
+"truth": [
+"sleepout",
+"grant"
+],
+"held": true,
+"top": [
+"sleepout",
+"grant",
+"mateo"
+],
+"title": "Weekend graft"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-weekend",
+"text": "- Mateo to Oamaru game, leave 7.",
+"truth": [
+"mateo"
+],
+"held": true,
+"top": [
+"mateo",
+"grant",
+"club"
+],
+"title": "Weekend"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-weekend",
+"text": "- Grant's ute for warrant.",
+"truth": [
+"grant"
+],
+"held": false,
+"top": [
+"grant",
+"starter:misc",
+"sleepout"
+],
+"title": "Weekend"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-weekend",
+"text": "- return jacket to the shop.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"swim",
+"starter:misc"
+],
+"title": "Weekend"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-well-done",
+"text": "Colin praised my write up of the contamination scare.",
+"truth": [
+"lab"
+],
+"held": true,
+"top": [
+"lab",
+"starter:topics",
+"body"
+],
+"title": "Well done"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-well-done",
+"text": "Grant opened a beer to celebrate with me.",
+"truth": [
+"grant"
+],
+"held": false,
+"top": [
+"grant",
+"sleepout",
+"swim"
+],
+"title": "Well done"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-well-done",
+"text": "I should descale the jug.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"swim",
+"lab"
+],
+"title": "Well done"
+},
+{
+"id": "distractor-089",
+"kind": "distractor",
+"note": "note-wifi-chat",
+"text": "The shop girl could not find the batteries I wanted.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"starter:shopping",
+"starter:style"
+],
+"title": "Wifi chat"
+},
+{
+"id": "distractor-058",
+"kind": "distractor",
+"note": "note-window-cleaner",
+"text": "Window cleaner knocked right at teatime.",
+"truth": [],
+"held": true,
+"top": [
+"mum",
+"starter:misc",
+"sleepout"
+],
+"title": "Window cleaner"
+},
+{
+"id": "clear-sleepout-02",
+"kind": "clear",
+"note": "note-window",
+"text": "The new window frame in the garage room is slightly crooked.",
+"truth": [
+"sleepout"
+],
+"held": false,
+"top": [
+"sleepout",
+"money",
+"body"
+],
+"title": "Window"
+},
+{
+"id": "clear-swim-09",
+"kind": "clear",
+"note": "note-winter-goal",
+"text": "I want to get through this whole winter without the wetsuit.",
+"truth": [
+"swim"
+],
+"held": true,
+"top": [
+"swim",
+"starter:shopping",
+"starter:values"
+],
+"title": "Winter goal"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-wrapping",
+"text": "Wrapping paper and tape.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"sleepout",
+"starter:misc"
+],
+"title": "Wrapping"
+}
+]
+}

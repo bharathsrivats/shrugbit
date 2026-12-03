@@ -1,0 +1,6191 @@
+{
+"what": "Set v12a as the sorter saw it (stored scores of one run, model embeddinggemma:300m-qat-q8_0): every sentence in note order, whether it waited for the person under the shipped Strict rule (held), and the sorter's three best classes (top; a class that is not one of userTags is a built-in tag).",
+"set": "v12a",
+"userTags": [
+"bakery",
+"bapak",
+"budget",
+"health",
+"herbs",
+"husband",
+"kids",
+"loan",
+"rtduty",
+"school"
+],
+"rows": [
+{
+"id": "trap-05",
+"kind": "trap",
+"note": "note-09-lost-its",
+"text": "Heard that RT 09 lost its dues when the treasurer ran off.",
+"truth": [],
+"held": true,
+"top": [
+"rtduty",
+"starter:beliefs",
+"starter:causes"
+],
+"title": "09 lost its"
+},
+{
+"id": "trap-21",
+"kind": "trap",
+"note": "note-a-baker-on",
+"text": "A baker on TV said fresh pandan beats the bottled kind and mine is thriving on the roof.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"bakery",
+"herbs",
+"starter:media"
+],
+"title": "A baker on"
+},
+{
+"id": "distractor-038",
+"kind": "distractor",
+"note": "note-a-bat-flew",
+"text": "A bat flew through the open window.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"rtduty",
+"health"
+],
+"title": "A bat flew"
+},
+{
+"id": "trap-07",
+"kind": "trap",
+"note": "note-a-colleague-at",
+"text": "A colleague at another school says her principal never pays on time.",
+"truth": [],
+"held": true,
+"top": [
+"school",
+"starter:work",
+"loan"
+],
+"title": "A colleague at"
+},
+{
+"id": "trap-24",
+"kind": "trap",
+"note": "note-a-customer-said",
+"text": "A customer said her husband loved my brownies and wants a whole tray.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:work",
+"starter:misc"
+],
+"title": "A customer said"
+},
+{
+"id": "clear-bakery-01",
+"kind": "clear",
+"note": "note-a-customer-wants",
+"text": "A customer wants a two-layer chocolate cake with her daughter's name on it.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:work",
+"starter:family"
+],
+"title": "A customer wants"
+},
+{
+"id": "distractor-058",
+"kind": "distractor",
+"note": "note-a-group-of",
+"text": "A group of boys laughed at the bus stop.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"kids",
+"starter:misc"
+],
+"title": "A group of"
+},
+{
+"id": "distractor-092",
+"kind": "distractor",
+"note": "note-a-kingfisher-sat",
+"text": "A kingfisher sat on the wire for ten minutes.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"husband"
+],
+"title": "A kingfisher sat"
+},
+{
+"id": "distractor-041",
+"kind": "distractor",
+"note": "note-a-lizard-ran",
+"text": "A lizard ran across the ceiling during dinner.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"rtduty",
+"kids"
+],
+"title": "A lizard ran"
+},
+{
+"id": "distractor-007",
+"kind": "distractor",
+"note": "note-a-man-selling",
+"text": "A man selling brooms walked down the lane.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"starter:misc",
+"husband"
+],
+"title": "A man selling"
+},
+{
+"id": "trap-27",
+"kind": "trap",
+"note": "note-a-mother-in",
+"text": "A mother in the video said never let a child skip breakfast, and I skipped mine today.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:values",
+"starter:media"
+],
+"title": "A mother in"
+},
+{
+"id": "trap-23",
+"kind": "trap",
+"note": "note-a-neighbour-asked",
+"text": "A neighbour asked why the garbage fee went up and I opened the RT cash book.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:causes",
+"starter:money"
+],
+"title": "A neighbour asked"
+},
+{
+"id": "trap-22",
+"kind": "trap",
+"note": "note-a-parent-shouted",
+"text": "A parent shouted at the office about her son's marks and I took the blame.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:values",
+"loan"
+],
+"title": "A parent shouted"
+},
+{
+"id": "distractor-026",
+"kind": "distractor",
+"note": "note-a-parrot-in",
+"text": "A parrot in the next lane repeats everything it hears.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"kids",
+"starter:media"
+],
+"title": "A parrot in"
+},
+{
+"id": "distractor-086",
+"kind": "distractor",
+"note": "note-a-song-from",
+"text": "A song from my youth came on the bus radio.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"health",
+"starter:misc"
+],
+"title": "A song from"
+},
+{
+"id": "distractor-032",
+"kind": "distractor",
+"note": "note-a-stranger-on",
+"text": "A stranger on the bus gave me his seat.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"starter:places"
+],
+"title": "A stranger on"
+},
+{
+"id": "distractor-063",
+"kind": "distractor",
+"note": "note-a-tailor-on",
+"text": "A tailor on our road mends zips quickly.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"husband",
+"starter:misc"
+],
+"title": "A tailor on"
+},
+{
+"id": "distractor-051",
+"kind": "distractor",
+"note": "note-a-tourist-asked",
+"text": "A tourist asked me for directions to the square.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:identity",
+"starter:style"
+],
+"title": "A tourist asked"
+},
+{
+"id": "distractor-047",
+"kind": "distractor",
+"note": "note-a-truck-blocked",
+"text": "A truck blocked the lane for an hour.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:topics",
+"starter:causes"
+],
+"title": "A truck blocked"
+},
+{
+"id": "trap-26",
+"kind": "trap",
+"note": "note-a-video-about",
+"text": "A video about debt made me redo our grocery list for the week.",
+"truth": [
+"budget"
+],
+"held": false,
+"top": [
+"starter:media",
+"starter:money",
+"loan"
+],
+"title": "A video about"
+},
+{
+"id": "trap-12",
+"kind": "trap",
+"note": "note-a-woman-at",
+"text": "A woman at the bank cried because the koperasi took her motorbike.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"budget",
+"husband"
+],
+"title": "A woman at"
+},
+{
+"id": "trap-28",
+"kind": "trap",
+"note": "note-after-hearing-what",
+"text": "After hearing what happened to Bu Tuti I checked our own koperasi dates.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"rtduty"
+],
+"title": "After hearing what"
+},
+{
+"id": "overlap-13",
+"kind": "overlap",
+"note": "note-after-the-instalment",
+"text": "After the instalment we have Rp 300000 left for the whole week.",
+"truth": [
+"loan",
+"budget"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"starter:money"
+],
+"title": "After the instalment"
+},
+{
+"id": "clear-health-06",
+"kind": "clear",
+"note": "note-aku-capek-banget",
+"text": "Aku capek banget sore-sore, kepala berat terus.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"bapak",
+"starter:misc"
+],
+"title": "Aku capek banget"
+},
+{
+"id": "trap-11",
+"kind": "trap",
+"note": "note-anak-temanku-yuni",
+"text": "Anak temanku Yuni demam tinggi dan dia tidak tidur semalam.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"kids",
+"starter:family"
+],
+"title": "Anak temanku Yuni"
+},
+{
+"id": "clear-husband-07",
+"kind": "clear",
+"note": "note-and-i-agreed",
+"text": "Hendra and I agreed to take one weekend off from everything.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:hobbies",
+"health"
+],
+"title": "and I agreed"
+},
+{
+"id": "overlap-27",
+"kind": "overlap",
+"note": "note-and-i-argued",
+"text": "Hendra and I argued about Raka's tantrums again.",
+"truth": [
+"husband",
+"kids"
+],
+"held": true,
+"top": [
+"husband",
+"kids",
+"starter:family"
+],
+"title": "and I argued"
+},
+{
+"id": "overlap-04",
+"kind": "overlap",
+"note": "note-and-i-both",
+"text": "Bapak and I both have to cut sugar, the doctor said, mine for my weight, his for his feet.",
+"truth": [
+"bapak",
+"health"
+],
+"held": false,
+"top": [
+"bapak",
+"starter:misc",
+"budget"
+],
+"title": "and I both"
+},
+{
+"id": "clear-herbs-08",
+"kind": "clear",
+"note": "note-anggrek-di-teras",
+"text": "Anggrek di teras akhirnya keluar tunas baru.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"herbs",
+"bapak",
+"starter:media"
+],
+"title": "Anggrek di teras"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-arisan-is-at",
+"text": "Arisan is at my house next week, Rp 100000 each.",
+"truth": [
+"budget"
+],
+"held": false,
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"title": "Arisan is at"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-arisan-is-at",
+"text": "Raka asked why the moon follows the car.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"budget",
+"starter:media"
+],
+"title": "Arisan is at"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-arisan-is-at",
+"text": "Hendra went to bed before nine.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"budget",
+"starter:media"
+],
+"title": "Arisan is at"
+},
+{
+"id": "clear-loan-03",
+"kind": "clear",
+"note": "note-asked-if-we",
+"text": "Asked if we can restructure the loan over 24 more months.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:work"
+],
+"title": "Asked if we"
+},
+{
+"id": "distractor-091",
+"kind": "distractor",
+"note": "note-ate-lunch-under",
+"text": "Ate lunch under the awning while it poured.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"herbs"
+],
+"title": "Ate lunch under"
+},
+{
+"id": "distractor-046",
+"kind": "distractor",
+"note": "note-aunt-rini-phoned",
+"text": "Aunt Rini phoned from Jakarta to say hello.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:identity",
+"budget"
+],
+"title": "Aunt Rini phoned"
+},
+{
+"id": "distractor-082",
+"kind": "distractor",
+"note": "note-aunt-rini-says",
+"text": "Aunt Rini says Jakarta is flooded again.",
+"truth": [],
+"held": true,
+"top": [
+"budget",
+"starter:topics",
+"bapak"
+],
+"title": "Aunt Rini says"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-baked-3-trays",
+"text": "Baked 3 trays of cookies before breakfast.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:misc",
+"rtduty"
+],
+"title": "Baked 3 trays"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-baked-3-trays",
+"text": "Bapak's pills are finished, buying more.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bakery",
+"bapak",
+"starter:medical"
+],
+"title": "Baked 3 trays"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-baked-3-trays",
+"text": "The road was flooded near the market.",
+"truth": [],
+"held": false,
+"top": [
+"bakery",
+"herbs",
+"starter:values"
+],
+"title": "Baked 3 trays"
+},
+{
+"id": "distractor-066",
+"kind": "distractor",
+"note": "note-bakso-es-teh",
+"text": "Bakso, es teh, and a long chat with the vendor.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"bakery"
+],
+"title": "Bakso es teh"
+},
+{
+"id": "overlap-02",
+"kind": "overlap",
+"note": "note-batuk-terus-dan",
+"text": "Bapak batuk terus dan sekarang tenggorokanku ikut gatal.",
+"truth": [
+"bapak",
+"health"
+],
+"held": false,
+"top": [
+"bapak",
+"starter:medical",
+"budget"
+],
+"title": "batuk terus dan"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-before-the-sun",
+"text": "Watered the pots before the sun got strong.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"health",
+"loan"
+],
+"title": "before the sun"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-before-the-sun",
+"text": "The tailor was closed again.",
+"truth": [],
+"held": true,
+"top": [
+"husband",
+"starter:shopping",
+"starter:misc"
+],
+"title": "before the sun"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-before-the-sun",
+"text": "Hendra's boss shouted at him in front of everyone.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"starter:work",
+"starter:media"
+],
+"title": "before the sun"
+},
+{
+"id": "clear-loan-08",
+"kind": "clear",
+"note": "note-belum-kubayar-tanggal",
+"text": "Cicilan koperasi belum kubayar, tanggal lima sudah lewat.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"bapak",
+"budget"
+],
+"title": "belum kubayar tanggal"
+},
+{
+"id": "clear-kids-05",
+"kind": "clear",
+"note": "note-best-friend-moved",
+"text": "Salsa's best friend moved to Surabaya and she is sad.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:places",
+"budget"
+],
+"title": "best friend moved"
+},
+{
+"id": "clear-husband-09",
+"kind": "clear",
+"note": "note-bilang-dia-capek",
+"text": "Hendra bilang dia capek, tapi tetap berangkat pagi-pagi.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"bapak",
+"starter:misc"
+],
+"title": "bilang dia capek"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-black-spots-all",
+"text": "Black spots all over the lime leaves.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"starter:style",
+"bakery"
+],
+"title": "Black spots all"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-black-spots-all",
+"text": "Cake order from Bu Santi cancelled.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:shopping",
+"starter:causes"
+],
+"title": "Black spots all"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-black-spots-all",
+"text": "Throat is scratchy since yesterday.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"title": "Black spots all"
+},
+{
+"id": "clear-bapak-05",
+"kind": "clear",
+"note": "note-blood-pressure-was",
+"text": "Bapak's blood pressure was 150 over 95 at the puskesmas.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"health",
+"starter:education"
+],
+"title": "blood pressure was"
+},
+{
+"id": "clear-health-07",
+"kind": "clear",
+"note": "note-booked-a-dentist",
+"text": "Booked a dentist slot for my sore tooth on Thursday.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"starter:family"
+],
+"title": "Booked a dentist"
+},
+{
+"id": "clear-loan-05",
+"kind": "clear",
+"note": "note-borrowed-rp-1",
+"text": "Borrowed Rp 1 million from Hendra's cousin to cover the instalment.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"husband"
+],
+"title": "Borrowed Rp 1"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-bought-2-kilos",
+"text": "Bought 2 kilos of flour for Rp 28000.",
+"truth": [
+"bakery",
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bakery",
+"starter:shopping"
+],
+"title": "Bought 2 kilos"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-bought-2-kilos",
+"text": "Hendra's cousin is getting married in June.",
+"truth": [],
+"held": true,
+"top": [
+"husband",
+"starter:shopping",
+"starter:family"
+],
+"title": "Bought 2 kilos"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-bought-2-kilos",
+"text": "Remind me to ask the koperasi officer about the penalty.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"starter:shopping"
+],
+"title": "Bought 2 kilos"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-bought-lunch-for",
+"text": "Hendra bought lunch for his co-workers.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"starter:work",
+"starter:family"
+],
+"title": "bought lunch for"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-bought-lunch-for",
+"text": "Rooftop orchid has a bud.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"starter:shopping",
+"starter:misc"
+],
+"title": "bought lunch for"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-bought-lunch-for",
+"text": "Bapak asked for tea but no sugar.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:misc",
+"loan"
+],
+"title": "bought lunch for"
+},
+{
+"id": "subtle-17",
+"kind": "subtle",
+"note": "note-bought-one-orange",
+"text": "Bought one orange only and cut it into four.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"starter:misc",
+"bakery",
+"starter:shopping"
+],
+"title": "Bought one orange"
+},
+{
+"id": "distractor-030",
+"kind": "distractor",
+"note": "note-bright-moon-tonight",
+"text": "Bright moon tonight.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:places",
+"health"
+],
+"title": "Bright moon tonight"
+},
+{
+"id": "distractor-073",
+"kind": "distractor",
+"note": "note-bring-the-laundry",
+"text": "Bring the laundry in before it pours.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:shopping",
+"starter:misc"
+],
+"title": "Bring the laundry"
+},
+{
+"id": "clear-school-05",
+"kind": "clear",
+"note": "note-bu-rina-scolded",
+"text": "Bu Rina scolded the office staff for late attendance sheets.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:work",
+"starter:topics"
+],
+"title": "Bu Rina scolded"
+},
+{
+"id": "subtle-07",
+"kind": "subtle",
+"note": "note-bu-rina-wants",
+"text": "Bu Rina wants everything in triplicate by Thursday.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:family",
+"budget"
+],
+"title": "Bu Rina wants"
+},
+{
+"id": "subtle-10",
+"kind": "subtle",
+"note": "note-bu-santi-s-niece",
+"text": "Bu Santi's niece wants pink roses, as many as I can fit.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"herbs",
+"starter:family",
+"starter:shopping"
+],
+"title": "Bu Santi's niece"
+},
+{
+"id": "distractor-055",
+"kind": "distractor",
+"note": "note-bus-number-12",
+"text": "Bus number 12 skipped my stop.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"health",
+"starter:places"
+],
+"title": "Bus number 12"
+},
+{
+"id": "clear-bapak-02",
+"kind": "clear",
+"note": "note-called-the-pharmacy",
+"text": "Called the pharmacy to ask if Bapak's insulin pens are in stock.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:medical",
+"budget"
+],
+"title": "Called the pharmacy"
+},
+{
+"id": "clear-kids-02",
+"kind": "clear",
+"note": "note-came-second-in",
+"text": "Salsa came second in the school spelling contest.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"school",
+"starter:hobbies"
+],
+"title": "came second in"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-can-you-tell",
+"text": "Can you tell me why the leaf tips on my pots keep going brown?",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"bapak",
+"starter:misc"
+],
+"title": "Can you tell"
+},
+{
+"id": "clear-bapak-06",
+"kind": "clear",
+"note": "note-can-you-write",
+"text": "Can you write a short note asking Bapak's doctor to move his eye check earlier?",
+"truth": [
+"bapak"
+],
+"held": false,
+"top": [
+"bapak",
+"starter:style",
+"loan"
+],
+"title": "Can you write"
+},
+{
+"id": "clear-bakery-03",
+"kind": "clear",
+"note": "note-cancelled-the-order",
+"text": "Cancelled the order for 30 cupcakes because the buyer did not reply.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:shopping",
+"starter:values"
+],
+"title": "Cancelled the order"
+},
+{
+"id": "subtle-21",
+"kind": "subtle",
+"note": "note-cannot-find-the",
+"text": "Cannot find the other shoe, the little one hid it again.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:shopping",
+"bapak"
+],
+"title": "Cannot find the"
+},
+{
+"id": "overlap-22",
+"kind": "overlap",
+"note": "note-cash-box-came",
+"text": "The RT cash box came up Rp 20000 short and our own savings covered it.",
+"truth": [
+"rtduty",
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"rtduty",
+"loan"
+],
+"title": "cash box came"
+},
+{
+"id": "distractor-006",
+"kind": "distractor",
+"note": "note-charged-the-phone",
+"text": "Charged the phone overnight and it is still at 40.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:style",
+"loan"
+],
+"title": "Charged the phone"
+},
+{
+"id": "overlap-36",
+"kind": "overlap",
+"note": "note-chilies-from-the",
+"text": "Chilies from the roof pots are going into the sambal for the nasi box orders.",
+"truth": [
+"herbs",
+"bakery"
+],
+"held": true,
+"top": [
+"herbs",
+"starter:misc",
+"bakery"
+],
+"title": "Chilies from the"
+},
+{
+"id": "distractor-008",
+"kind": "distractor",
+"note": "note-chores-sweep-mop",
+"text": "Chores: sweep, mop, laundry.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:family",
+"starter:misc"
+],
+"title": "Chores sweep mop"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-class-teacher-is",
+"text": "Salsa's class teacher is my colleague so I heard about her marks before she told me.",
+"truth": [
+"school",
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"school",
+"starter:education"
+],
+"title": "class teacher is"
+},
+{
+"id": "overlap-34",
+"kind": "overlap",
+"note": "note-class-trip-form",
+"text": "Salsa's class trip form landed on my desk at the office and I signed my own daughter's.",
+"truth": [
+"school",
+"kids"
+],
+"held": true,
+"top": [
+"school",
+"kids",
+"starter:identity"
+],
+"title": "class trip form"
+},
+{
+"id": "distractor-015",
+"kind": "distractor",
+"note": "note-cloudy-again",
+"text": "Cloudy again.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:places",
+"herbs"
+],
+"title": "Cloudy again"
+},
+{
+"id": "distractor-064",
+"kind": "distractor",
+"note": "note-cold-rice-warm",
+"text": "Cold rice, warm tea, quiet evening.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"budget",
+"starter:media"
+],
+"title": "Cold rice warm"
+},
+{
+"id": "clear-school-02",
+"kind": "clear",
+"note": "note-collected-the-monthly",
+"text": "Collected the monthly fees from grade four, two parents asked for extension.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"rtduty",
+"loan"
+],
+"title": "Collected the monthly"
+},
+{
+"id": "subtle-12",
+"kind": "subtle",
+"note": "note-cooling-racks-are",
+"text": "Cooling racks are full and there are still two cakes to go.",
+"truth": [
+"bakery"
+],
+"held": false,
+"top": [
+"bakery",
+"starter:work",
+"rtduty"
+],
+"title": "Cooling racks are"
+},
+{
+"id": "clear-kids-09",
+"kind": "clear",
+"note": "note-costume-day-dinosaur",
+"text": "Raka's costume day: dinosaur or fireman.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:shopping"
+],
+"title": "costume day dinosaur"
+},
+{
+"id": "overlap-31",
+"kind": "overlap",
+"note": "note-cough-is-gone",
+"text": "Salsa's cough is gone but I caught it and now I am the one in bed.",
+"truth": [
+"kids",
+"health"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:medical"
+],
+"title": "cough is gone"
+},
+{
+"id": "clear-bapak-08",
+"kind": "clear",
+"note": "note-coughed-all-night",
+"text": "Bapak coughed all night and I worry about his chest.",
+"truth": [
+"bapak"
+],
+"held": false,
+"top": [
+"bapak",
+"health",
+"starter:medical"
+],
+"title": "coughed all night"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-counter-takes-cash",
+"text": "Koperasi counter takes cash only on Fridays.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"title": "counter takes cash"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-counter-takes-cash",
+"text": "Rice is Rp 15000 a kilo now.",
+"truth": [
+"budget"
+],
+"held": false,
+"top": [
+"budget",
+"loan",
+"rtduty"
+],
+"title": "counter takes cash"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-counter-takes-cash",
+"text": "Cat on the roof again.",
+"truth": [],
+"held": true,
+"top": [
+"rtduty",
+"starter:money",
+"loan"
+],
+"title": "counter takes cash"
+},
+{
+"id": "overlap-18",
+"kind": "overlap",
+"note": "note-covered-the-electricity",
+"text": "Hendra covered the electricity token from his tips today.",
+"truth": [
+"husband",
+"budget"
+],
+"held": true,
+"top": [
+"husband",
+"budget",
+"starter:work"
+],
+"title": "covered the electricity"
+},
+{
+"id": "distractor-035",
+"kind": "distractor",
+"note": "note-cuaca-panas-sekali",
+"text": "Cuaca panas sekali hari ini, kipas pun tak membantu.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"starter:places",
+"budget"
+],
+"title": "Cuaca panas sekali"
+},
+{
+"id": "clear-bakery-07",
+"kind": "clear",
+"note": "note-customer-asked-if",
+"text": "Customer asked if I can do an eggless version of the pound cake.",
+"truth": [
+"bakery"
+],
+"held": false,
+"top": [
+"bakery",
+"starter:work",
+"starter:beliefs"
+],
+"title": "Customer asked if"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-cut-my-father-s",
+"text": "Cut my father's rice portion in half again and he glared at me.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"starter:values",
+"bapak",
+"bakery"
+],
+"title": "Cut my father's"
+},
+{
+"id": "clear-bakery-05",
+"kind": "clear",
+"note": "note-delivered-six-boxes",
+"text": "Delivered six boxes of lapis legit before nine.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:identity",
+"starter:shopping"
+],
+"title": "Delivered six boxes"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-delivered-the-tart",
+"text": "Delivered the tart to the customer in Lowokwaru.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:work",
+"budget"
+],
+"title": "Delivered the tart"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-delivered-the-tart",
+"text": "Pak Gunawan kirim pesan soal buku kas RT.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"bapak",
+"bakery"
+],
+"title": "Delivered the tart"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-delivered-the-tart",
+"text": "Interest line says 18 percent, I checked twice.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"bakery",
+"loan",
+"starter:money"
+],
+"title": "Delivered the tart"
+},
+{
+"id": "distractor-067",
+"kind": "distractor",
+"note": "note-delivery-boy-got",
+"text": "Delivery boy got lost and called twice.",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"starter:identity",
+"rtduty"
+],
+"title": "Delivery boy got"
+},
+{
+"id": "overlap-12",
+"kind": "overlap",
+"note": "note-did-not-buy",
+"text": "Did not buy meat this month because of the koperasi instalment.",
+"truth": [
+"loan",
+"budget"
+],
+"held": true,
+"top": [
+"loan",
+"starter:values",
+"budget"
+],
+"title": "Did not buy"
+},
+{
+"id": "clear-husband-04",
+"kind": "clear",
+"note": "note-did-not-come",
+"text": "Hendra did not come to bed last night, he stayed on the porch.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"starter:family",
+"starter:identity"
+],
+"title": "did not come"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-did-not-get",
+"text": "Did not get the washing in before the rain.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"starter:values",
+"herbs"
+],
+"title": "Did not get"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-did-not-get",
+"text": "Bu Rina moved the payroll deadline to Wednesday.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:money",
+"husband"
+],
+"title": "Did not get"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-did-not-get",
+"text": "Hendra offered to cook dinner for once.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"starter:values",
+"starter:family"
+],
+"title": "Did not get"
+},
+{
+"id": "overlap-17",
+"kind": "overlap",
+"note": "note-did-not-give",
+"text": "Hendra did not give me any money for the groceries this week.",
+"truth": [
+"husband",
+"budget"
+],
+"held": true,
+"top": [
+"husband",
+"starter:money",
+"loan"
+],
+"title": "did not give"
+},
+{
+"id": "clear-bapak-04",
+"kind": "clear",
+"note": "note-did-not-let",
+"text": "Bapak did not let me check his feet this week.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:education",
+"starter:style"
+],
+"title": "did not let"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-dizzy-spell-in",
+"text": "Dizzy spell in the queue at the bank.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:hobbies"
+],
+"title": "Dizzy spell in"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-dizzy-spell-in",
+"text": "Raka drew on the sofa with a pen.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:hobbies",
+"rtduty"
+],
+"title": "Dizzy spell in"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-dizzy-spell-in",
+"text": "Bought a new mop.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:shopping",
+"starter:medical"
+],
+"title": "Dizzy spell in"
+},
+{
+"id": "clear-health-05",
+"kind": "clear",
+"note": "note-doctor-says-i",
+"text": "Doctor says I should walk thirty minutes a day for my back.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"bapak",
+"starter:medical"
+],
+"title": "Doctor says I"
+},
+{
+"id": "clear-bapak-03",
+"kind": "clear",
+"note": "note-doctor-wants-him",
+"text": "Bapak's doctor wants him to cut rice to half a plate.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"bakery"
+],
+"title": "doctor wants him"
+},
+{
+"id": "clear-kids-06",
+"kind": "clear",
+"note": "note-does-not-have",
+"text": "Raka does not have a fever anymore, just a cough.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:medical",
+"starter:family"
+],
+"title": "does not have"
+},
+{
+"id": "clear-loan-09",
+"kind": "clear",
+"note": "note-draft-a-letter",
+"text": "Draft a letter asking the koperasi to delay this month's instalment.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"starter:style"
+],
+"title": "Draft a letter"
+},
+{
+"id": "subtle-13",
+"kind": "subtle",
+"note": "note-draft-what-i",
+"text": "Draft what I should say to the man from Sumber Rejeki who keeps calling.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"starter:work"
+],
+"title": "Draft what I"
+},
+{
+"id": "distractor-061",
+"kind": "distractor",
+"note": "note-draw-me-a",
+"text": "Draw me a little map of the old town.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Draw me a"
+},
+{
+"id": "clear-kids-01",
+"kind": "clear",
+"note": "note-drew-a-whole",
+"text": "Raka drew a whole family on the wall with my eyebrow pencil.",
+"truth": [
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"bakery",
+"husband"
+],
+"title": "drew a whole"
+},
+{
+"id": "subtle-23",
+"kind": "subtle",
+"note": "note-dua-tahun-dia",
+"text": "Dua tahun dia nggak tanya hariku, tapi hari ini dia tanya.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:misc",
+"budget"
+],
+"title": "Dua tahun dia"
+},
+{
+"id": "clear-rtduty-09",
+"kind": "clear",
+"note": "note-dues-14-paid",
+"text": "Dues: 14 paid, 6 pending, 2 refused.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"school"
+],
+"title": "Dues 14 paid"
+},
+{
+"id": "overlap-35",
+"kind": "overlap",
+"note": "note-dues-again-and",
+"text": "Hendra forgot our RT dues again and I paid them from the grocery money.",
+"truth": [
+"husband",
+"rtduty",
+"budget"
+],
+"held": true,
+"top": [
+"rtduty",
+"husband",
+"school"
+],
+"title": "dues again and"
+},
+{
+"id": "distractor-033",
+"kind": "distractor",
+"note": "note-dust-everywhere-after",
+"text": "Dust everywhere after the roadworks.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"husband",
+"starter:causes"
+],
+"title": "Dust everywhere after"
+},
+{
+"id": "overlap-09",
+"kind": "overlap",
+"note": "note-earned-rp-600000",
+"text": "Earned Rp 600000 from cakes this month and it covered the electricity.",
+"truth": [
+"bakery",
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bakery",
+"loan"
+],
+"title": "Earned Rp 600000"
+},
+{
+"id": "subtle-15",
+"kind": "subtle",
+"note": "note-eighteen-more-months",
+"text": "Eighteen more months and then I am free of that paper.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"school",
+"starter:topics",
+"starter:medical"
+],
+"title": "Eighteen more months"
+},
+{
+"id": "subtle-09",
+"kind": "subtle",
+"note": "note-eleven-teachers-eleven",
+"text": "Eleven teachers, eleven different bank accounts, one very tired me.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:misc",
+"starter:money"
+],
+"title": "Eleven teachers eleven"
+},
+{
+"id": "subtle-14",
+"kind": "subtle",
+"note": "note-every-fifth-of",
+"text": "Every fifth of the month I hide when the cooperative man rides past.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"husband"
+],
+"title": "Every fifth of"
+},
+{
+"id": "clear-husband-03",
+"kind": "clear",
+"note": "note-fell-asleep-on",
+"text": "Hendra fell asleep on the sofa before we could talk.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"health",
+"starter:family"
+],
+"title": "fell asleep on"
+},
+{
+"id": "clear-bapak-01",
+"kind": "clear",
+"note": "note-fell-in-the",
+"text": "Bapak fell in the bathroom on Sunday but nothing is broken.",
+"truth": [
+"bapak"
+],
+"held": false,
+"top": [
+"bapak",
+"starter:family",
+"rtduty"
+],
+"title": "fell in the"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-fever-my-headache",
+"text": "Raka's fever, my headache, no sleep.",
+"truth": [
+"kids",
+"health"
+],
+"held": true,
+"top": [
+"kids",
+"health",
+"starter:medical"
+],
+"title": "fever my headache"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-finished-the-nastar",
+"text": "Finished the nastar boxes at 11 pm.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"rtduty",
+"herbs"
+],
+"title": "Finished the nastar"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-finished-the-nastar",
+"text": "Hendra snored through the whole thing.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"kids",
+"starter:hobbies"
+],
+"title": "Finished the nastar"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-finished-the-nastar",
+"text": "Ants in the sugar jar.",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"starter:hobbies",
+"herbs"
+],
+"title": "Finished the nastar"
+},
+{
+"id": "clear-herbs-01",
+"kind": "clear",
+"note": "note-first-red-chilies",
+"text": "First red chilies of the season, five of them, tiny but fierce.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"herbs",
+"starter:hobbies",
+"kids"
+],
+"title": "First red chilies"
+},
+{
+"id": "overlap-28",
+"kind": "overlap",
+"note": "note-fix-her-science",
+"text": "Hendra helped Salsa fix her science project and they were both so proud.",
+"truth": [
+"husband",
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"husband",
+"starter:causes"
+],
+"title": "fix her science"
+},
+{
+"id": "clear-husband-06",
+"kind": "clear",
+"note": "note-fixed-the-neighbour-s",
+"text": "Hendra fixed the neighbour's scooter for free and came home proud.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:causes",
+"bapak"
+],
+"title": "fixed the neighbour's"
+},
+{
+"id": "distractor-027",
+"kind": "distractor",
+"note": "note-folded-the-towels",
+"text": "Folded the towels and put them away.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"husband"
+],
+"title": "Folded the towels"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-foot-looked-better",
+"text": "Bapak's foot looked better this evening.",
+"truth": [
+"bapak"
+],
+"held": false,
+"top": [
+"bapak",
+"starter:medical",
+"starter:shopping"
+],
+"title": "foot looked better"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-foot-looked-better",
+"text": "Loan form needs the guarantor's signature.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"bapak",
+"starter:identity"
+],
+"title": "foot looked better"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-foot-looked-better",
+"text": "Salsa's recital is on the 14th.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"bapak",
+"kids",
+"starter:medical"
+],
+"title": "foot looked better"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-forgot-her-homework",
+"text": "Salsa forgot her homework folder.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"school",
+"starter:style"
+],
+"title": "forgot her homework"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-forgot-her-homework",
+"text": "Koperasi sent a reminder message.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"school",
+"starter:education"
+],
+"title": "forgot her homework"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-forgot-her-homework",
+"text": "It says the fifth, same as always.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"school",
+"kids",
+"starter:family"
+],
+"title": "forgot her homework"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-friend-invited-her",
+"text": "Salsa's friend invited her to a birthday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"bakery"
+],
+"title": "friend invited her"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-friend-invited-her",
+"text": "The koperasi lady said I can pay in two parts.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"starter:family"
+],
+"title": "friend invited her"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-friend-invited-her",
+"text": "Raka is learning to ride a bike.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:hobbies"
+],
+"title": "friend invited her"
+},
+{
+"id": "clear-rtduty-06",
+"kind": "clear",
+"note": "note-funeral-fund-paid",
+"text": "The RT funeral fund paid Rp 500000 to the family on our lane.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"budget",
+"bapak"
+],
+"title": "funeral fund paid"
+},
+{
+"id": "clear-budget-04",
+"kind": "clear",
+"note": "note-gas-cylinder-refill",
+"text": "Gas cylinder refill is Rp 22000 more than last month.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bapak",
+"starter:topics"
+],
+"title": "Gas cylinder refill"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-gate-was-locked",
+"text": "School gate was locked when I got there at 6.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:identity",
+"kids"
+],
+"title": "gate was locked"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-gate-was-locked",
+"text": "Backache woke me again.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:identity",
+"loan"
+],
+"title": "gate was locked"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-gate-was-locked",
+"text": "Hendra came home with a bandaged finger.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:identity",
+"kids"
+],
+"title": "gate was locked"
+},
+{
+"id": "trap-25",
+"kind": "trap",
+"note": "note-googled-how-to",
+"text": "Googled how to treat a fever, then gave Raka the right dose.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:medical",
+"starter:style"
+],
+"title": "Googled how to"
+},
+{
+"id": "clear-husband-01",
+"kind": "clear",
+"note": "note-got-a-new",
+"text": "Hendra got a new boss at the workshop and he hates him already.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"kids",
+"starter:hobbies"
+],
+"title": "got a new"
+},
+{
+"id": "overlap-07",
+"kind": "overlap",
+"note": "note-had-to-bring",
+"text": "Had to bring Raka to the staff meeting because the kindergarten was closed.",
+"truth": [
+"school",
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"school",
+"starter:family"
+],
+"title": "Had to bring"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-had-to-skip",
+"text": "Had to skip the arisan this week because of the koperasi payment.",
+"truth": [
+"loan",
+"budget"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"starter:beliefs"
+],
+"title": "Had to skip"
+},
+{
+"id": "distractor-087",
+"kind": "distractor",
+"note": "note-hari-minggu-ini",
+"text": "Hari Minggu ini mau jalan-jalan ke alun-alun mungkin.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"starter:misc",
+"starter:places"
+],
+"title": "Hari Minggu ini"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-has-a-runny",
+"text": "Raka has a runny nose and a cough.",
+"truth": [
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"starter:family",
+"bapak"
+],
+"title": "has a runny"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-has-a-runny",
+"text": "It rained for three hours straight.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"kids",
+"starter:family"
+],
+"title": "has a runny"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-has-a-runny",
+"text": "Patrol list for next week still has two empty nights.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"kids",
+"rtduty",
+"school"
+],
+"title": "has a runny"
+},
+{
+"id": "distractor-045",
+"kind": "distractor",
+"note": "note-heard-thunder-far",
+"text": "Heard thunder far away but no rain.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"herbs",
+"starter:places"
+],
+"title": "Heard thunder far"
+},
+{
+"id": "clear-school-04",
+"kind": "clear",
+"note": "note-help-me-draft",
+"text": "Help me draft a notice to teachers about the payroll cut-off date.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:work",
+"starter:style"
+],
+"title": "Help me draft"
+},
+{
+"id": "overlap-08",
+"kind": "overlap",
+"note": "note-help-me-price",
+"text": "Help me price a two-layer cake so the ingredients are covered and I still earn something.",
+"truth": [
+"bakery",
+"budget"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:hobbies",
+"budget"
+],
+"title": "Help me price"
+},
+{
+"id": "distractor-084",
+"kind": "distractor",
+"note": "note-hot-tea-on",
+"text": "Hot tea on a wet day is the best.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"herbs",
+"starter:places"
+],
+"title": "Hot tea on"
+},
+{
+"id": "distractor-009",
+"kind": "distractor",
+"note": "note-hujan-deras-sekali",
+"text": "Hujan deras sekali dari tadi.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"herbs"
+],
+"title": "Hujan deras sekali"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-i-could-not",
+"text": "I could not find my umbrella anywhere.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:places",
+"starter:style"
+],
+"title": "I could not"
+},
+{
+"id": "clear-health-04",
+"kind": "clear",
+"note": "note-i-did-not",
+"text": "I did not sleep at all and my head is spinning.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:medical",
+"starter:education"
+],
+"title": "I did not"
+},
+{
+"id": "distractor-021",
+"kind": "distractor",
+"note": "note-i-do-not",
+"text": "I do not like the smell of durian.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:misc",
+"herbs"
+],
+"title": "I do not"
+},
+{
+"id": "overlap-06",
+"kind": "overlap",
+"note": "note-i-do-the",
+"text": "I do the fee list at the office and Salsa's name is on the late list.",
+"truth": [
+"school",
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"school",
+"starter:misc"
+],
+"title": "I do the"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-i-forgot-what",
+"text": "I forgot what I came into the room for.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"title": "I forgot what"
+},
+{
+"id": "overlap-21",
+"kind": "overlap",
+"note": "note-i-had-to",
+"text": "I had to lend the RT 50000 from our grocery money until the dues come in.",
+"truth": [
+"rtduty",
+"budget"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:money",
+"budget"
+],
+"title": "I had to"
+},
+{
+"id": "clear-rtduty-07",
+"kind": "clear",
+"note": "note-i-keep-the",
+"text": "I keep the RT cash box under my bed and it worries me.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:money",
+"starter:misc"
+],
+"title": "I keep the"
+},
+{
+"id": "clear-health-03",
+"kind": "clear",
+"note": "note-i-keep-waking",
+"text": "I keep waking at 3am and cannot go back to sleep.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:identity"
+],
+"title": "I keep waking"
+},
+{
+"id": "subtle-05",
+"kind": "subtle",
+"note": "note-i-need-two",
+"text": "I need two pillows now or my neck screams in the morning.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:shopping",
+"starter:misc"
+],
+"title": "I need two"
+},
+{
+"id": "clear-loan-06",
+"kind": "clear",
+"note": "note-i-never-read",
+"text": "I never read the interest line before I signed the loan paper.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:values"
+],
+"title": "I never read"
+},
+{
+"id": "distractor-072",
+"kind": "distractor",
+"note": "note-i-watched-the",
+"text": "I watched the clouds roll over the hills.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:media",
+"health"
+],
+"title": "I watched the"
+},
+{
+"id": "distractor-083",
+"kind": "distractor",
+"note": "note-i-wonder-if",
+"text": "I wonder if the rain will stop by morning.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"herbs",
+"health"
+],
+"title": "I wonder if"
+},
+{
+"id": "trap-06",
+"kind": "trap",
+"note": "note-in-the-drought",
+"text": "In the drought of 1998 my aunt's chili plants all died.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"starter:misc",
+"starter:places"
+],
+"title": "In the drought"
+},
+{
+"id": "overlap-14",
+"kind": "overlap",
+"note": "note-instalment-eats-a",
+"text": "The loan instalment eats a quarter of my salary and the groceries pay for it.",
+"truth": [
+"loan",
+"budget"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"health"
+],
+"title": "instalment eats a"
+},
+{
+"id": "distractor-017",
+"kind": "distractor",
+"note": "note-ironed-the-shirts",
+"text": "Ironed the shirts in front of the TV.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:family",
+"starter:misc"
+],
+"title": "Ironed the shirts"
+},
+{
+"id": "trap-13",
+"kind": "trap",
+"note": "note-is-it-true-2",
+"text": "Is it true a good cake needs eggs at room temperature?",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Is it true"
+},
+{
+"id": "distractor-075",
+"kind": "distractor",
+"note": "note-is-it-true",
+"text": "Is it true that bats are blind?",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:misc",
+"health"
+],
+"title": "Is it true"
+},
+{
+"id": "clear-husband-02",
+"kind": "clear",
+"note": "note-is-thinking-of",
+"text": "Hendra is thinking of leaving the workshop to open his own.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"starter:education",
+"starter:style"
+],
+"title": "is thinking of"
+},
+{
+"id": "overlap-29",
+"kind": "overlap",
+"note": "note-is-too-strict",
+"text": "Hendra is too strict with Salsa about homework.",
+"truth": [
+"husband",
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"husband",
+"starter:education"
+],
+"title": "is too strict"
+},
+{
+"id": "distractor-001",
+"kind": "distractor",
+"note": "note-it-has-been",
+"text": "It has been raining since noon and the street is a river.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"herbs",
+"starter:places"
+],
+"title": "It has been"
+},
+{
+"id": "distractor-054",
+"kind": "distractor",
+"note": "note-it-is-friday",
+"text": "It is Friday, so the mosque was full.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:beliefs",
+"rtduty"
+],
+"title": "It is Friday"
+},
+{
+"id": "distractor-013",
+"kind": "distractor",
+"note": "note-it-never-stopped",
+"text": "It never stopped raining all afternoon.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"health",
+"starter:places"
+],
+"title": "It never stopped"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-kotak-iuran-hampir",
+"text": "Kotak iuran hampir penuh.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"rtduty"
+],
+"title": "Kotak iuran hampir"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-kotak-iuran-hampir",
+"text": "Raka sang the whole alphabet.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"starter:misc",
+"bapak",
+"budget"
+],
+"title": "Kotak iuran hampir"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-kotak-iuran-hampir",
+"text": "Hendra stayed late for a rush job.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"bapak",
+"starter:topics"
+],
+"title": "Kotak iuran hampir"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-lane-three-finally",
+"text": "Lane three finally handed over their dues tonight.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"husband",
+"starter:topics",
+"starter:hobbies"
+],
+"title": "Lane three finally"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-lane-three-finally",
+"text": "Chili plants are drooping in this heat.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"herbs",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Lane three finally"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-lane-three-finally",
+"text": "Hendra said he will pick up the kids.",
+"truth": [
+"husband",
+"kids"
+],
+"held": false,
+"top": [
+"husband",
+"starter:topics",
+"starter:work"
+],
+"title": "Lane three finally"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-late-fee-added",
+"text": "Late fee added to the instalment.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"loan",
+"starter:money",
+"starter:values"
+],
+"title": "Late fee added"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-late-fee-added",
+"text": "Hendra said he would talk to his boss about the shift.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:work",
+"starter:topics"
+],
+"title": "Late fee added"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-late-fee-added",
+"text": "A frog in the bathroom.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"school",
+"loan"
+],
+"title": "Late fee added"
+},
+{
+"id": "clear-loan-04",
+"kind": "clear",
+"note": "note-late-fee-on",
+"text": "Late fee on the loan is Rp 50000 per week.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"title": "Late fee on"
+},
+{
+"id": "subtle-18",
+"kind": "subtle",
+"note": "note-left-the-fan",
+"text": "Left the fan off all evening to save the token.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bakery",
+"rtduty"
+],
+"title": "Left the fan"
+},
+{
+"id": "distractor-065",
+"kind": "distractor",
+"note": "note-lights-out-across",
+"text": "Lights out across the district for two hours.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"rtduty",
+"budget"
+],
+"title": "Lights out across"
+},
+{
+"id": "clear-bapak-09",
+"kind": "clear",
+"note": "note-list-strips-foot",
+"text": "Bapak's list: strips, foot cream, eye drops.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:shopping",
+"budget"
+],
+"title": "list strips foot"
+},
+{
+"id": "distractor-034",
+"kind": "distractor",
+"note": "note-listened-to-old",
+"text": "Listened to old dangdut songs while washing up.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"bapak"
+],
+"title": "Listened to old"
+},
+{
+"id": "distractor-076",
+"kind": "distractor",
+"note": "note-long-hot-shower",
+"text": "Long hot shower, then straight to bed.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"starter:medical"
+],
+"title": "Long hot shower"
+},
+{
+"id": "distractor-081",
+"kind": "distractor",
+"note": "note-loud-thunder-shook",
+"text": "Loud thunder shook the windows.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:identity",
+"rtduty"
+],
+"title": "Loud thunder shook"
+},
+{
+"id": "clear-herbs-06",
+"kind": "clear",
+"note": "note-made-a-shade",
+"text": "Made a shade net for the chilies from an old curtain.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"starter:hobbies",
+"starter:shopping"
+],
+"title": "Made a shade"
+},
+{
+"id": "trap-16",
+"kind": "trap",
+"note": "note-mbak-wati-says",
+"text": "Mbak Wati says her husband never helps with the dishes.",
+"truth": [],
+"held": true,
+"top": [
+"husband",
+"budget",
+"kids"
+],
+"title": "Mbak Wati says"
+},
+{
+"id": "distractor-003",
+"kind": "distractor",
+"note": "note-mopped-the-front",
+"text": "Mopped the front room and the back.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"starter:misc",
+"starter:identity"
+],
+"title": "Mopped the front"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-my-eyes-are",
+"text": "My eyes are itchy from the dust.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"bapak"
+],
+"title": "My eyes are"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-my-eyes-are",
+"text": "Rice cooker died tonight.",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"budget",
+"herbs"
+],
+"title": "My eyes are"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-my-eyes-are",
+"text": "Salsa's drawing was pinned up in class.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"school",
+"health"
+],
+"title": "My eyes are"
+},
+{
+"id": "subtle-01",
+"kind": "subtle",
+"note": "note-my-father-could",
+"text": "My father could not remember the name of his own street today.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:identity",
+"starter:education"
+],
+"title": "My father could"
+},
+{
+"id": "distractor-044",
+"kind": "distractor",
+"note": "note-my-feet-were",
+"text": "My feet were wet through my sandals.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"health",
+"starter:misc"
+],
+"title": "My feet were"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-my-glasses-broke",
+"text": "My glasses broke at the nose bridge.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:shopping",
+"bapak"
+],
+"title": "My glasses broke"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-my-glasses-broke",
+"text": "Bu Tuti brought some rambutan over.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"budget",
+"bapak"
+],
+"title": "My glasses broke"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-my-glasses-broke",
+"text": "RT meeting moved to Monday.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"health",
+"starter:work"
+],
+"title": "My glasses broke"
+},
+{
+"id": "distractor-094",
+"kind": "distractor",
+"note": "note-my-handwriting-is",
+"text": "My handwriting is a mess when I am in a hurry.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:misc",
+"school"
+],
+"title": "My handwriting is"
+},
+{
+"id": "subtle-04",
+"kind": "subtle",
+"note": "note-my-knees-complain",
+"text": "My knees complain on every stair at work.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:shopping",
+"bapak"
+],
+"title": "My knees complain"
+},
+{
+"id": "subtle-29",
+"kind": "subtle",
+"note": "note-my-late-mother-s",
+"text": "My late mother's pandan cutting finally took root.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"bakery",
+"starter:beliefs"
+],
+"title": "My late mother's"
+},
+{
+"id": "trap-18",
+"kind": "trap",
+"note": "note-my-mother-used",
+"text": "My mother used to say her teacher once hit a boy with a ruler.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:education",
+"school"
+],
+"title": "My mother used"
+},
+{
+"id": "trap-19",
+"kind": "trap",
+"note": "note-my-neighbour-s-diabetes",
+"text": "My neighbour's diabetes scared me so I booked a sugar test for myself.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"bapak",
+"starter:causes"
+],
+"title": "My neighbour's diabetes"
+},
+{
+"id": "trap-01",
+"kind": "trap",
+"note": "note-my-neighbour-s-father",
+"text": "My neighbour's father collapsed from his sugar and they rushed him to Malang.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"rtduty"
+],
+"title": "My neighbour's father"
+},
+{
+"id": "distractor-022",
+"kind": "distractor",
+"note": "note-my-phone-screen",
+"text": "My phone screen has a new crack.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:identity",
+"loan"
+],
+"title": "My phone screen"
+},
+{
+"id": "distractor-068",
+"kind": "distractor",
+"note": "note-my-sandals-squeak",
+"text": "My sandals squeak on wet tiles.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"bapak",
+"herbs"
+],
+"title": "My sandals squeak"
+},
+{
+"id": "clear-health-01",
+"kind": "clear",
+"note": "note-my-shoulder-has",
+"text": "My shoulder has been stiff for a week and the balm does nothing.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"title": "My shoulder has"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-my-throat-hurts",
+"text": "My throat hurts and my voice is going.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"title": "My throat hurts"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-my-throat-hurts",
+"text": "Pak Gunawan wants new ID cards for the lane.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:identity",
+"budget"
+],
+"title": "My throat hurts"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-my-throat-hurts",
+"text": "Hendra and the kids went to the night market.",
+"truth": [
+"husband",
+"kids"
+],
+"held": false,
+"top": [
+"husband",
+"kids",
+"health"
+],
+"title": "My throat hurts"
+},
+{
+"id": "clear-bakery-04",
+"kind": "clear",
+"note": "note-need-to-test",
+"text": "Need to test a new cheese roll recipe before the weekend orders.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Need to test"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-new-parent-asked",
+"text": "New parent asked about the uniform prices at my desk.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"kids",
+"starter:shopping"
+],
+"title": "New parent asked"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-new-parent-asked",
+"text": "My thumb is still sore from the knife.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:family",
+"health",
+"bapak"
+],
+"title": "New parent asked"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-new-parent-asked",
+"text": "Salsa has swimming on Sunday morning.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:hobbies"
+],
+"title": "New parent asked"
+},
+{
+"id": "distractor-090",
+"kind": "distractor",
+"note": "note-newspaper-boy-was",
+"text": "Newspaper boy was soaked from head to toe.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:topics",
+"school"
+],
+"title": "Newspaper boy was"
+},
+{
+"id": "clear-bapak-07",
+"kind": "clear",
+"note": "note-nggak-mau-pakai",
+"text": "Bapak nggak mau pakai alat bantu dengarnya lagi, keras kepala sekali.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:media",
+"starter:style"
+],
+"title": "nggak mau pakai"
+},
+{
+"id": "distractor-039",
+"kind": "distractor",
+"note": "note-no-wind-at",
+"text": "No wind at all tonight.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"husband",
+"herbs"
+],
+"title": "No wind at"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-nothing-from-the",
+"text": "Nothing from the koperasi this month, strange.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"rtduty"
+],
+"title": "Nothing from the"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-nothing-from-the",
+"text": "Doctor said my iron is low.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"title": "Nothing from the"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-nothing-from-the",
+"text": "Dog barking next door.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:identity",
+"health"
+],
+"title": "Nothing from the"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-nurse-visit-moved",
+"text": "Bapak's nurse visit moved to Tuesday.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:family",
+"health"
+],
+"title": "nurse visit moved"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-nurse-visit-moved",
+"text": "My period is late and my stomach hurts.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:family"
+],
+"title": "nurse visit moved"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-nurse-visit-moved",
+"text": "Salsa has a school trip on Friday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"health"
+],
+"title": "nurse visit moved"
+},
+{
+"id": "clear-loan-01",
+"kind": "clear",
+"note": "note-officer-came-to",
+"text": "The koperasi officer came to the house to remind us about the instalment.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:identity",
+"budget"
+],
+"title": "officer came to"
+},
+{
+"id": "distractor-079",
+"kind": "distractor",
+"note": "note-old-photographs-fell",
+"text": "Old photographs fell out of the biscuit tin.",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"rtduty",
+"starter:family"
+],
+"title": "Old photographs fell"
+},
+{
+"id": "subtle-24",
+"kind": "subtle",
+"note": "note-our-silence-at",
+"text": "Our silence at dinner was louder than the TV.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"starter:media",
+"husband",
+"starter:family"
+],
+"title": "Our silence at"
+},
+{
+"id": "overlap-01",
+"kind": "overlap",
+"note": "note-out-of-the",
+"text": "Lifted Bapak out of the bath and now my back is screaming.",
+"truth": [
+"bapak",
+"health"
+],
+"held": true,
+"top": [
+"bapak",
+"health",
+"loan"
+],
+"title": "out of the"
+},
+{
+"id": "clear-budget-06",
+"kind": "clear",
+"note": "note-paid-the-wifi",
+"text": "Paid the wifi bill, Rp 300000 for the month.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"title": "Paid the wifi"
+},
+{
+"id": "trap-20",
+"kind": "trap",
+"note": "note-pak-anwar-from-2",
+"text": "Pak Anwar from the school foundation paid his dues to me as RT treasurer.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"school",
+"bapak"
+],
+"title": "Pak Anwar from"
+},
+{
+"id": "subtle-08",
+"kind": "subtle",
+"note": "note-pak-anwar-from",
+"text": "Pak Anwar from the foundation signed nothing again.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"rtduty",
+"bapak",
+"starter:topics"
+],
+"title": "Pak Anwar from"
+},
+{
+"id": "subtle-27",
+"kind": "subtle",
+"note": "note-pak-gunawan-trusts",
+"text": "Pak Gunawan trusts me with the key to the box and I wish he did not.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"starter:values",
+"bapak",
+"rtduty"
+],
+"title": "Pak Gunawan trusts"
+},
+{
+"id": "clear-rtduty-03",
+"kind": "clear",
+"note": "note-pak-gunawan-wants",
+"text": "Pak Gunawan wants me to read the accounts out loud on Sunday.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"bapak",
+"starter:work"
+],
+"title": "Pak Gunawan wants"
+},
+{
+"id": "trap-04",
+"kind": "trap",
+"note": "note-pak-haji-s-wife",
+"text": "Pak Haji's wife makes the best nastar in the whole district, people say.",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"starter:misc",
+"starter:topics"
+],
+"title": "Pak Haji's wife"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-pak-joko-complained",
+"text": "Pak Joko complained that the money for the street lamps vanished.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"loan"
+],
+"title": "Pak Joko complained"
+},
+{
+"id": "distractor-071",
+"kind": "distractor",
+"note": "note-pak-joko-next",
+"text": "Pak Joko next door painted his gate blue.",
+"truth": [],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"loan"
+],
+"title": "Pak Joko next"
+},
+{
+"id": "subtle-03",
+"kind": "subtle",
+"note": "note-pak-slamet-did",
+"text": "Pak Slamet did not feel the hot water on his foot at all.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"rtduty",
+"budget"
+],
+"title": "Pak Slamet did"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-pandan-cuttings-have",
+"text": "Pandan cuttings have new roots.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"bakery",
+"starter:topics"
+],
+"title": "Pandan cuttings have"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-pandan-cuttings-have",
+"text": "Cake tin got stuck in the oven.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"herbs",
+"starter:misc"
+],
+"title": "Pandan cuttings have"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-pandan-cuttings-have",
+"text": "The bus driver hummed the whole way.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"herbs",
+"bakery"
+],
+"title": "Pandan cuttings have"
+},
+{
+"id": "distractor-042",
+"kind": "distractor",
+"note": "note-pasar-was-packed",
+"text": "Pasar was packed because of the holiday.",
+"truth": [],
+"held": true,
+"top": [
+"budget",
+"bapak",
+"starter:places"
+],
+"title": "Pasar was packed"
+},
+{
+"id": "overlap-16",
+"kind": "overlap",
+"note": "note-pay-came-in",
+"text": "Hendra's pay came in at Rp 2500000 and he gave me only half.",
+"truth": [
+"husband",
+"budget"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"husband"
+],
+"title": "pay came in"
+},
+{
+"id": "clear-budget-08",
+"kind": "clear",
+"note": "note-payday-is-still",
+"text": "Payday is still ten days away and the grocery money is nearly gone.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"starter:money",
+"loan",
+"budget"
+],
+"title": "Payday is still"
+},
+{
+"id": "clear-kids-08",
+"kind": "clear",
+"note": "note-pengen-banget-ikut",
+"text": "Salsa pengen banget ikut lomba menggambar, aku bilang nanti kita lihat.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"budget",
+"bapak"
+],
+"title": "pengen banget ikut"
+},
+{
+"id": "clear-bakery-08",
+"kind": "clear",
+"note": "note-pesanan-kue-ulang",
+"text": "Pesanan kue ulang tahun untuk Minggu sudah masuk, dua tingkat.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"bapak",
+"starter:shopping"
+],
+"title": "Pesanan kue ulang"
+},
+{
+"id": "clear-school-03",
+"kind": "clear",
+"note": "note-photocopier-is-broken",
+"text": "The school photocopier is broken and the technician has not come.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"starter:identity",
+"loan"
+],
+"title": "photocopier is broken"
+},
+{
+"id": "clear-herbs-03",
+"kind": "clear",
+"note": "note-planted-rose-cuttings",
+"text": "Planted rose cuttings in old paint cans on the porch.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"starter:identity",
+"starter:misc"
+],
+"title": "Planted rose cuttings"
+},
+{
+"id": "clear-health-08",
+"kind": "clear",
+"note": "note-please-suggest-stretches",
+"text": "Please suggest stretches for a stiff lower back after long sitting.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Please suggest stretches"
+},
+{
+"id": "distractor-049",
+"kind": "distractor",
+"note": "note-please-translate-good",
+"text": "Please translate good morning into Japanese.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:education",
+"health"
+],
+"title": "Please translate good"
+},
+{
+"id": "clear-bakery-02",
+"kind": "clear",
+"note": "note-preheated-the-oven",
+"text": "Preheated the oven at five and the first tray of cookies was perfect.",
+"truth": [
+"bakery"
+],
+"held": false,
+"top": [
+"bakery",
+"starter:misc",
+"starter:medical"
+],
+"title": "Preheated the oven"
+},
+{
+"id": "clear-school-01",
+"kind": "clear",
+"note": "note-principal-asked-me",
+"text": "Principal asked me to prepare the exam schedule for all six grades.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"starter:work",
+"starter:education"
+],
+"title": "Principal asked me"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-principal-wants-the",
+"text": "Principal wants the new timetable printed.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"rtduty",
+"starter:work"
+],
+"title": "Principal wants the"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-principal-wants-the",
+"text": "Hendra and I watched half a film before falling asleep.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"school",
+"husband",
+"health"
+],
+"title": "Principal wants the"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-principal-wants-the",
+"text": "Bapak's neighbour called to say his legs were swollen.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"school",
+"starter:family"
+],
+"title": "Principal wants the"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-printed-40-report",
+"text": "Printed 40 report cards for the office.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"rtduty",
+"starter:work"
+],
+"title": "Printed 40 report"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-printed-40-report",
+"text": "Salsa's marks improved in English.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:education",
+"school"
+],
+"title": "Printed 40 report"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-printed-40-report",
+"text": "The mint is climbing out of its pot.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"budget",
+"rtduty",
+"starter:topics"
+],
+"title": "Printed 40 report"
+},
+{
+"id": "overlap-11",
+"kind": "overlap",
+"note": "note-profit-this-week",
+"text": "Cake profit this week was Rp 250000, which paid for the groceries.",
+"truth": [
+"bakery",
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bakery",
+"bapak"
+],
+"title": "profit this week"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-rain-washed-out",
+"text": "Rain washed out two pots on the porch.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"herbs",
+"starter:shopping",
+"rtduty"
+],
+"title": "Rain washed out"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-rain-washed-out",
+"text": "Paid for the bread and milk, 40000.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"starter:money",
+"budget",
+"starter:values"
+],
+"title": "Rain washed out"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-rain-washed-out",
+"text": "It is so humid I can taste it.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"starter:places",
+"health"
+],
+"title": "Rain washed out"
+},
+{
+"id": "clear-kids-04",
+"kind": "clear",
+"note": "note-refuses-to-eat",
+"text": "Raka refuses to eat anything green.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"herbs",
+"bapak"
+],
+"title": "refuses to eat"
+},
+{
+"id": "clear-budget-09",
+"kind": "clear",
+"note": "note-rice-15000-eggs",
+"text": "Rice 15000, eggs 28000, oil 20000.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bakery",
+"starter:hobbies"
+],
+"title": "Rice 15000 eggs"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-salary-came-in",
+"text": "Salary came in, Rp 3200000, minus the cut.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"starter:money",
+"loan"
+],
+"title": "Salary came in"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-salary-came-in",
+"text": "Raka's kindergarten teacher said he shares well.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"husband",
+"starter:money"
+],
+"title": "Salary came in"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-salary-came-in",
+"text": "A cloud of smoke from somewhere.",
+"truth": [],
+"held": true,
+"top": [
+"starter:money",
+"husband",
+"health"
+],
+"title": "Salary came in"
+},
+{
+"id": "overlap-03",
+"kind": "overlap",
+"note": "note-sat-all-night",
+"text": "Sat all night in Bapak's room and my head is pounding this morning.",
+"truth": [
+"bapak",
+"health"
+],
+"held": true,
+"top": [
+"bapak",
+"health",
+"loan"
+],
+"title": "Sat all night"
+},
+{
+"id": "clear-bakery-09",
+"kind": "clear",
+"note": "note-saturday-2-bolu",
+"text": "Saturday: 2 bolu, 1 tart, 20 cookies.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:misc",
+"starter:medical"
+],
+"title": "Saturday 2 bolu"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-saturday-list-pandan",
+"text": "Saturday list: pandan bolu, basil buns, lemongrass syrup.",
+"truth": [
+"bakery",
+"herbs"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:misc",
+"herbs"
+],
+"title": "Saturday list pandan"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-sent-the-invoice",
+"text": "Sent the invoice to the foundation.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"rtduty",
+"loan"
+],
+"title": "Sent the invoice"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-sent-the-invoice",
+"text": "RT dues are 20000 per house now.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"budget",
+"loan"
+],
+"title": "Sent the invoice"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-sent-the-invoice",
+"text": "Hendra brought home fried bananas.",
+"truth": [
+"husband"
+],
+"held": false,
+"top": [
+"husband",
+"loan",
+"starter:identity"
+],
+"title": "Sent the invoice"
+},
+{
+"id": "distractor-080",
+"kind": "distractor",
+"note": "note-sirens-went-past",
+"text": "Sirens went past around midnight.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"health",
+"rtduty"
+],
+"title": "Sirens went past"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-slept-badly-again",
+"text": "Slept badly again, woke at 2 and 4.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"kids"
+],
+"title": "Slept badly again"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-slept-badly-again",
+"text": "The neighbour's rooster started at three.",
+"truth": [],
+"held": true,
+"top": [
+"kids",
+"herbs",
+"husband"
+],
+"title": "Slept badly again"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-slept-badly-again",
+"text": "Bapak called to say he is out of tablets.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"loan",
+"budget"
+],
+"title": "Slept badly again"
+},
+{
+"id": "distractor-050",
+"kind": "distractor",
+"note": "note-slippers-by-the",
+"text": "Slippers by the door, bag on the chair.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:shopping",
+"starter:family"
+],
+"title": "Slippers by the"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-somebody-in-this",
+"text": "Somebody in this house learned a new bad word on the bus.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"starter:media",
+"kids",
+"starter:family"
+],
+"title": "Somebody in this"
+},
+{
+"id": "distractor-014",
+"kind": "distractor",
+"note": "note-somebody-left-a",
+"text": "Somebody left a plastic bag hanging on our gate.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"herbs",
+"rtduty"
+],
+"title": "Somebody left a"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-somebody-on-tv",
+"text": "Somebody on TV said diabetics should never skip their insulin.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"bapak",
+"health"
+],
+"title": "Somebody on TV"
+},
+{
+"id": "distractor-095",
+"kind": "distractor",
+"note": "note-somebody-s-wedding-music",
+"text": "Somebody's wedding music went on until midnight.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Somebody's wedding music"
+},
+{
+"id": "distractor-060",
+"kind": "distractor",
+"note": "note-someone-sang-in",
+"text": "Someone sang in the shower next door.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"starter:identity"
+],
+"title": "Someone sang in"
+},
+{
+"id": "subtle-28",
+"kind": "subtle",
+"note": "note-something-chewed-the",
+"text": "Something chewed the new leaves overnight and left tiny black dots.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"kids",
+"starter:identity"
+],
+"title": "Something chewed the"
+},
+{
+"id": "clear-health-09",
+"kind": "clear",
+"note": "note-sore-throat-runny",
+"text": "Sore throat, runny nose, mild fever.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"kids"
+],
+"title": "Sore throat runny"
+},
+{
+"id": "clear-budget-01",
+"kind": "clear",
+"note": "note-spent-rp-75000",
+"text": "Spent Rp 75000 at the market on vegetables and tempeh.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"starter:shopping",
+"bapak"
+],
+"title": "Spent Rp 75000"
+},
+{
+"id": "clear-herbs-07",
+"kind": "clear",
+"note": "note-sprayed-garlic-water",
+"text": "Sprayed garlic water on the leaves against the white flies.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"budget",
+"starter:causes"
+],
+"title": "Sprayed garlic water"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-staff-meeting-dragged",
+"text": "Staff meeting dragged on past five.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"starter:work",
+"school",
+"starter:style"
+],
+"title": "Staff meeting dragged"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-staff-meeting-dragged",
+"text": "Bapak lost another kilo.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"starter:work",
+"budget"
+],
+"title": "Staff meeting dragged"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-staff-meeting-dragged",
+"text": "Raka said sorry without being asked.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:work",
+"loan"
+],
+"title": "Staff meeting dragged"
+},
+{
+"id": "overlap-32",
+"kind": "overlap",
+"note": "note-stomach-bug-and",
+"text": "Caught Raka's stomach bug and spent Sunday on the bathroom floor.",
+"truth": [
+"kids",
+"health"
+],
+"held": true,
+"top": [
+"kids",
+"health",
+"starter:medical"
+],
+"title": "stomach bug and"
+},
+{
+"id": "clear-husband-05",
+"kind": "clear",
+"note": "note-sulked-all-day",
+"text": "Hendra sulked all day because I forgot his birthday.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"kids",
+"starter:family"
+],
+"title": "sulked all day"
+},
+{
+"id": "subtle-25",
+"kind": "subtle",
+"note": "note-sunday-evening-again",
+"text": "Sunday evening again, forty plastic chairs and one long list of who paid.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:misc",
+"starter:family"
+],
+"title": "Sunday evening again"
+},
+{
+"id": "distractor-059",
+"kind": "distractor",
+"note": "note-sunday-is-a",
+"text": "Sunday is a day of rest, they say.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"health",
+"starter:hobbies"
+],
+"title": "Sunday is a"
+},
+{
+"id": "clear-husband-08",
+"kind": "clear",
+"note": "note-surprised-me-with",
+"text": "Hendra surprised me with fried noodles after his shift.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"bakery",
+"starter:misc"
+],
+"title": "surprised me with"
+},
+{
+"id": "distractor-053",
+"kind": "distractor",
+"note": "note-swept-the-porch",
+"text": "Swept the porch and the yard.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"starter:causes",
+"starter:family"
+],
+"title": "Swept the porch"
+},
+{
+"id": "overlap-33",
+"kind": "overlap",
+"note": "note-swimming-fee-out",
+"text": "Hendra paid for Salsa's swimming fee out of his overtime.",
+"truth": [
+"husband",
+"kids",
+"budget"
+],
+"held": true,
+"top": [
+"husband",
+"kids",
+"starter:work"
+],
+"title": "swimming fee out"
+},
+{
+"id": "clear-school-09",
+"kind": "clear",
+"note": "note-teachers-payslips-parent",
+"text": "Teachers' payslips, parent fee list, exam timetable.",
+"truth": [
+"school"
+],
+"held": false,
+"top": [
+"school",
+"starter:style",
+"starter:identity"
+],
+"title": "Teachers' payslips parent"
+},
+{
+"id": "distractor-036",
+"kind": "distractor",
+"note": "note-tell-me-three",
+"text": "Tell me three fun facts about volcanoes.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"herbs",
+"starter:topics"
+],
+"title": "Tell me three"
+},
+{
+"id": "subtle-16",
+"kind": "subtle",
+"note": "note-tempe-lagi-malam",
+"text": "Tempe lagi malam ini, semua tahu kenapa.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bapak",
+"starter:misc"
+],
+"title": "Tempe lagi malam"
+},
+{
+"id": "distractor-002",
+"kind": "distractor",
+"note": "note-the-bakso-man",
+"text": "The bakso man rang his bell twice and left.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:education"
+],
+"title": "The bakso man"
+},
+{
+"id": "distractor-023",
+"kind": "distractor",
+"note": "note-the-bus-conductor",
+"text": "The bus conductor knew every passenger by name.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:education"
+],
+"title": "The bus conductor"
+},
+{
+"id": "distractor-052",
+"kind": "distractor",
+"note": "note-the-coffee-at",
+"text": "The coffee at the stall was weak today.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"loan",
+"husband"
+],
+"title": "The coffee at"
+},
+{
+"id": "clear-school-08",
+"kind": "clear",
+"note": "note-the-foundation-sent",
+"text": "The foundation sent a new report template and nobody in the office understands it.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"starter:work",
+"school",
+"rtduty"
+],
+"title": "The foundation sent"
+},
+{
+"id": "distractor-085",
+"kind": "distractor",
+"note": "note-the-ice-seller",
+"text": "The ice seller pushes his cart past at two every day.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:values"
+],
+"title": "The ice seller"
+},
+{
+"id": "clear-herbs-05",
+"kind": "clear",
+"note": "note-the-kemangi-has",
+"text": "The kemangi has grown so thick I can barely pick it.",
+"truth": [
+"herbs"
+],
+"held": true,
+"top": [
+"herbs",
+"bapak",
+"bakery"
+],
+"title": "The kemangi has"
+},
+{
+"id": "overlap-24",
+"kind": "overlap",
+"note": "note-the-lemongrass-from",
+"text": "The lemongrass from the roof went into the syrup cake order.",
+"truth": [
+"bakery",
+"herbs"
+],
+"held": true,
+"top": [
+"bakery",
+"herbs",
+"starter:misc"
+],
+"title": "The lemongrass from"
+},
+{
+"id": "distractor-088",
+"kind": "distractor",
+"note": "note-the-lights-in",
+"text": "The lights in the neighbour's house stayed on all night.",
+"truth": [],
+"held": true,
+"top": [
+"rtduty",
+"husband",
+"starter:identity"
+],
+"title": "The lights in"
+},
+{
+"id": "subtle-22",
+"kind": "subtle",
+"note": "note-the-man-i",
+"text": "The man I married still hums when he fixes engines.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:values",
+"starter:misc"
+],
+"title": "The man I"
+},
+{
+"id": "clear-bakery-06",
+"kind": "clear",
+"note": "note-the-mixer-would",
+"text": "The mixer would not start for the dough this morning.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:style",
+"starter:education"
+],
+"title": "The mixer would"
+},
+{
+"id": "distractor-024",
+"kind": "distractor",
+"note": "note-the-mosque-loudspeaker",
+"text": "The mosque loudspeaker crackled during the call to prayer.",
+"truth": [],
+"held": true,
+"top": [
+"rtduty",
+"starter:beliefs",
+"budget"
+],
+"title": "The mosque loudspeaker"
+},
+{
+"id": "trap-17",
+"kind": "trap",
+"note": "note-the-mug-said",
+"text": "The mug said a mother's work is never done.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"husband"
+],
+"title": "The mug said"
+},
+{
+"id": "distractor-005",
+"kind": "distractor",
+"note": "note-the-neighbour-s-cat",
+"text": "The neighbour's cat sleeps on my motorbike seat.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"husband",
+"kids"
+],
+"title": "The neighbour's cat"
+},
+{
+"id": "distractor-016",
+"kind": "distractor",
+"note": "note-the-new-cafe",
+"text": "The new cafe on the corner plays loud music.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"health",
+"starter:values"
+],
+"title": "The new cafe"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-the-new-oven",
+"text": "The new oven thermometer cost Rp 90000 and I paid from the cake envelope.",
+"truth": [
+"bakery",
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"bakery",
+"loan"
+],
+"title": "The new oven"
+},
+{
+"id": "trap-15",
+"kind": "trap",
+"note": "note-the-news-said",
+"text": "The news said electricity prices will not go down before January.",
+"truth": [],
+"held": true,
+"top": [
+"budget",
+"starter:topics",
+"starter:work"
+],
+"title": "The news said"
+},
+{
+"id": "subtle-20",
+"kind": "subtle",
+"note": "note-the-note-from",
+"text": "The note from the kindergarten teacher was kind but I read it three times.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"school",
+"starter:misc",
+"starter:family"
+],
+"title": "The note from"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-the-nurse-changed",
+"text": "The nurse changed the dressing on Bapak's foot.",
+"truth": [
+"bapak"
+],
+"held": false,
+"top": [
+"bapak",
+"starter:work",
+"starter:education"
+],
+"title": "The nurse changed"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-the-nurse-changed",
+"text": "Hendra's shift starts at six tomorrow.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:family",
+"starter:work"
+],
+"title": "The nurse changed"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-the-nurse-changed",
+"text": "Salsa drew me a picture of the whole street.",
+"truth": [
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"health",
+"starter:medical"
+],
+"title": "The nurse changed"
+},
+{
+"id": "distractor-096",
+"kind": "distractor",
+"note": "note-the-old-man",
+"text": "The old man at the stall told the same joke twice.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"bapak",
+"starter:family"
+],
+"title": "The old man"
+},
+{
+"id": "distractor-048",
+"kind": "distractor",
+"note": "note-the-radio-played",
+"text": "The radio played the same song three times.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"school"
+],
+"title": "The radio played"
+},
+{
+"id": "trap-08",
+"kind": "trap",
+"note": "note-the-radio-said",
+"text": "The radio said chilies are cheaper in Kediri because of the harvest.",
+"truth": [],
+"held": true,
+"top": [
+"budget",
+"herbs",
+"bapak"
+],
+"title": "The radio said"
+},
+{
+"id": "clear-herbs-02",
+"kind": "clear",
+"note": "note-the-rain-washed",
+"text": "The rain washed soil out of the mint pot.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"starter:misc",
+"starter:topics"
+],
+"title": "The rain washed"
+},
+{
+"id": "distractor-077",
+"kind": "distractor",
+"note": "note-the-shopkeeper-next",
+"text": "The shopkeeper next to the station talks to his radio.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"husband"
+],
+"title": "The shopkeeper next"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-the-sky-turned",
+"text": "The sky turned orange around six.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"herbs",
+"starter:places"
+],
+"title": "The sky turned"
+},
+{
+"id": "distractor-062",
+"kind": "distractor",
+"note": "note-the-stationery-stall",
+"text": "The stationery stall had a new sign.",
+"truth": [],
+"held": true,
+"top": [
+"school",
+"starter:misc",
+"husband"
+],
+"title": "The stationery stall"
+},
+{
+"id": "distractor-029",
+"kind": "distractor",
+"note": "note-the-street-food",
+"text": "The street food stall near the station is closed for the week.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:misc",
+"husband"
+],
+"title": "The street food"
+},
+{
+"id": "distractor-037",
+"kind": "distractor",
+"note": "note-the-tall-man",
+"text": "The tall man in the queue kept sighing.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"health"
+],
+"title": "The tall man"
+},
+{
+"id": "distractor-010",
+"kind": "distractor",
+"note": "note-the-traffic-light",
+"text": "The traffic light at the junction is broken again.",
+"truth": [],
+"held": true,
+"top": [
+"husband",
+"starter:misc",
+"starter:places"
+],
+"title": "The traffic light"
+},
+{
+"id": "subtle-11",
+"kind": "subtle",
+"note": "note-the-tray-stuck",
+"text": "The tray stuck again, third batch this week.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"school",
+"starter:misc"
+],
+"title": "The tray stuck"
+},
+{
+"id": "trap-10",
+"kind": "trap",
+"note": "note-the-video-said",
+"text": "The video said back pain affects most adults at some point.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:education",
+"starter:media"
+],
+"title": "The video said"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-the-water-pump",
+"text": "The water pump bill is due, Rp 60000.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"title": "The water pump"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-the-water-pump",
+"text": "Bapak did not finish his lunch again.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"school"
+],
+"title": "The water pump"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-the-water-pump",
+"text": "Good sunset over the hills.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:places",
+"herbs"
+],
+"title": "The water pump"
+},
+{
+"id": "distractor-089",
+"kind": "distractor",
+"note": "note-there-are-fifteen",
+"text": "There are fifteen steps from the gate to the door.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:education",
+"rtduty"
+],
+"title": "There are fifteen"
+},
+{
+"id": "distractor-018",
+"kind": "distractor",
+"note": "note-there-was-a",
+"text": "There was a long queue at the post office.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"school",
+"starter:family"
+],
+"title": "There was a"
+},
+{
+"id": "distractor-070",
+"kind": "distractor",
+"note": "note-there-was-no",
+"text": "There was no sign of the postman.",
+"truth": [],
+"held": true,
+"top": [
+"husband",
+"starter:identity",
+"starter:misc"
+],
+"title": "There was no"
+},
+{
+"id": "subtle-26",
+"kind": "subtle",
+"note": "note-third-house-on",
+"text": "Third house on the lane still pretends not to be home when I knock.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"starter:identity",
+"herbs",
+"rtduty"
+],
+"title": "Third house on"
+},
+{
+"id": "subtle-06",
+"kind": "subtle",
+"note": "note-third-night-running",
+"text": "Third night running I stared at the ceiling until the dawn prayer call.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:medical",
+"health"
+],
+"title": "Third night running"
+},
+{
+"id": "distractor-069",
+"kind": "distractor",
+"note": "note-time-passes-strangely",
+"text": "Time passes strangely during the rainy season.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Time passes strangely"
+},
+{
+"id": "overlap-26",
+"kind": "overlap",
+"note": "note-to-her-swimming",
+"text": "Hendra took Salsa to her swimming class and Raka stayed with me.",
+"truth": [
+"husband",
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"husband",
+"starter:family"
+],
+"title": "to her swimming"
+},
+{
+"id": "overlap-19",
+"kind": "overlap",
+"note": "note-to-stop-buying",
+"text": "I asked Hendra to stop buying cigarettes every day, we cannot afford it.",
+"truth": [
+"husband",
+"budget"
+],
+"held": true,
+"top": [
+"husband",
+"loan",
+"starter:shopping"
+],
+"title": "to stop buying"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-to-the-pharmacy",
+"text": "Took Bapak to the pharmacy after work.",
+"truth": [
+"bapak"
+],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"starter:medical"
+],
+"title": "to the pharmacy"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-to-the-pharmacy",
+"text": "It was crowded and the line took an hour.",
+"truth": [],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"starter:identity"
+],
+"title": "to the pharmacy"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-to-the-pharmacy",
+"text": "Hendra waited outside with the motorbike.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:medical",
+"starter:identity"
+],
+"title": "to the pharmacy"
+},
+{
+"id": "clear-herbs-09",
+"kind": "clear",
+"note": "note-to-water-chili",
+"text": "Pots to water: chili, mint, pandan, tomato.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"starter:misc",
+"kids"
+],
+"title": "to water chili"
+},
+{
+"id": "distractor-078",
+"kind": "distractor",
+"note": "note-tomorrow-i-might",
+"text": "Tomorrow I might wear the green scarf.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:style",
+"starter:family"
+],
+"title": "Tomorrow I might"
+},
+{
+"id": "distractor-025",
+"kind": "distractor",
+"note": "note-tomorrow-is-thursday",
+"text": "Tomorrow is Thursday already.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"school",
+"health"
+],
+"title": "Tomorrow is Thursday"
+},
+{
+"id": "distractor-004",
+"kind": "distractor",
+"note": "note-tomorrow-looks-sunny",
+"text": "Tomorrow looks sunny according to the phone.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:places",
+"starter:misc"
+],
+"title": "Tomorrow looks sunny"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-two-boys-were",
+"text": "Two boys were flying a kite on the empty lot.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:education",
+"starter:hobbies"
+],
+"title": "Two boys were"
+},
+{
+"id": "clear-rtduty-04",
+"kind": "clear",
+"note": "note-two-households-still",
+"text": "Two households still have not paid the garbage fee for the RT.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"starter:causes",
+"rtduty",
+"school"
+],
+"title": "Two households still"
+},
+{
+"id": "clear-loan-07",
+"kind": "clear",
+"note": "note-two-more-instalments",
+"text": "Two more instalments and the oven loan is finally cleared.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:shopping"
+],
+"title": "Two more instalments"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-two-orders-came",
+"text": "Two orders came in for Saturday, a bolu and a tart.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:shopping",
+"rtduty"
+],
+"title": "Two orders came"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-two-orders-came",
+"text": "My neck is stiff from the whole week.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:shopping",
+"bakery"
+],
+"title": "Two orders came"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-two-orders-came",
+"text": "Hendra is fixing the gutter on Sunday.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"herbs",
+"starter:shopping"
+],
+"title": "Two orders came"
+},
+{
+"id": "clear-budget-03",
+"kind": "clear",
+"note": "note-uang-belanja-minggu",
+"text": "Uang belanja minggu ini sudah habis, padahal baru Rabu.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"bapak",
+"budget",
+"loan"
+],
+"title": "Uang belanja minggu"
+},
+{
+"id": "clear-rtduty-05",
+"kind": "clear",
+"note": "note-updated-the-night",
+"text": "Updated the night patrol roster for November.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:identity",
+"starter:causes"
+],
+"title": "Updated the night"
+},
+{
+"id": "overlap-23",
+"kind": "overlap",
+"note": "note-used-my-own",
+"text": "Used my own pandan leaves for the bolu and the customer said she could smell it.",
+"truth": [
+"bakery",
+"herbs"
+],
+"held": true,
+"top": [
+"bakery",
+"herbs",
+"starter:work"
+],
+"title": "Used my own"
+},
+{
+"id": "distractor-028",
+"kind": "distractor",
+"note": "note-waiting-for-the",
+"text": "Waiting for the green light, then a truck splashed me.",
+"truth": [],
+"held": true,
+"top": [
+"starter:values",
+"health",
+"starter:misc"
+],
+"title": "Waiting for the"
+},
+{
+"id": "distractor-031",
+"kind": "distractor",
+"note": "note-walked-home-the",
+"text": "Walked home the long way because of the flooding.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"bapak",
+"herbs"
+],
+"title": "Walked home the"
+},
+{
+"id": "clear-kids-07",
+"kind": "clear",
+"note": "note-wants-to-join",
+"text": "Salsa wants to join the swimming club on Sundays.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:hobbies",
+"starter:family"
+],
+"title": "wants to join"
+},
+{
+"id": "trap-03",
+"kind": "trap",
+"note": "note-was-cleared-last",
+"text": "Bu Tuti's koperasi loan was cleared last month and she is thrilled.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"title": "was cleared last"
+},
+{
+"id": "distractor-040",
+"kind": "distractor",
+"note": "note-washed-the-windows",
+"text": "Washed the windows and wiped the sills.",
+"truth": [],
+"held": true,
+"top": [
+"herbs",
+"health",
+"starter:misc"
+],
+"title": "Washed the windows"
+},
+{
+"id": "distractor-012",
+"kind": "distractor",
+"note": "note-watched-half-a",
+"text": "Watched half a drama on TV and fell asleep.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"health",
+"starter:misc"
+],
+"title": "Watched half a"
+},
+{
+"id": "clear-budget-02",
+"kind": "clear",
+"note": "note-water-bill-came",
+"text": "Water bill came, Rp 85000 this month.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"title": "Water bill came"
+},
+{
+"id": "clear-budget-05",
+"kind": "clear",
+"note": "note-we-cannot-afford",
+"text": "We cannot afford meat this week until payday.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"starter:values",
+"budget",
+"starter:family"
+],
+"title": "We cannot afford"
+},
+{
+"id": "clear-school-06",
+"kind": "clear",
+"note": "note-we-have-a",
+"text": "We have a staff meeting at 7 tomorrow about the accreditation papers.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"starter:work",
+"school",
+"starter:family"
+],
+"title": "We have a"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-we-paid-our",
+"text": "We paid our RT dues of Rp 20000 from the envelope again this month.",
+"truth": [
+"rtduty",
+"budget"
+],
+"held": true,
+"top": [
+"rtduty",
+"budget",
+"loan"
+],
+"title": "We paid our"
+},
+{
+"id": "clear-loan-02",
+"kind": "clear",
+"note": "note-we-still-owe",
+"text": "We still owe Rp 9 million on the koperasi loan.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"title": "We still owe"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-weekend-orders-bolu",
+"text": "Weekend orders: bolu, brownies, a tart.",
+"truth": [
+"bakery"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:shopping",
+"starter:misc"
+],
+"title": "Weekend orders bolu"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-weekend-orders-bolu",
+"text": "Not sure if my back can take another long bake.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"bakery",
+"starter:misc",
+"starter:shopping"
+],
+"title": "Weekend orders bolu"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-weekend-orders-bolu",
+"text": "The courier is late.",
+"truth": [],
+"held": true,
+"top": [
+"bakery",
+"starter:shopping",
+"rtduty"
+],
+"title": "Weekend orders bolu"
+},
+{
+"id": "clear-rtduty-01",
+"kind": "clear",
+"note": "note-went-door-to",
+"text": "Went door to door for the RT dues and half the street was out.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:beliefs",
+"starter:identity"
+],
+"title": "Went door to"
+},
+{
+"id": "clear-health-02",
+"kind": "clear",
+"note": "note-went-to-the",
+"text": "Went to the puskesmas for my cough and got three kinds of tablets.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"bapak"
+],
+"title": "Went to the"
+},
+{
+"id": "distractor-074",
+"kind": "distractor",
+"note": "note-what-does-a",
+"text": "What does a pangolin eat?",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"herbs",
+"starter:misc"
+],
+"title": "What does a"
+},
+{
+"id": "distractor-020",
+"kind": "distractor",
+"note": "note-what-time-does",
+"text": "What time does the sun set in Malang in December?",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"budget",
+"bapak"
+],
+"title": "What time does"
+},
+{
+"id": "trap-09",
+"kind": "trap",
+"note": "note-wijaya-the-footballer",
+"text": "Hendra Wijaya, the footballer, two goals Sunday.",
+"truth": [],
+"held": true,
+"top": [
+"husband",
+"starter:topics",
+"starter:work"
+],
+"title": "Wijaya the footballer"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-will-not-eat",
+"text": "Salsa will not eat her vegetables.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"herbs",
+"starter:values"
+],
+"title": "will not eat"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-will-not-eat",
+"text": "Need to refill the cooking gas, Rp 24000.",
+"truth": [
+"budget"
+],
+"held": true,
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"title": "will not eat"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-will-not-eat",
+"text": "The mosque speaker was too loud at dawn.",
+"truth": [],
+"held": true,
+"top": [
+"starter:values",
+"rtduty",
+"starter:beliefs"
+],
+"title": "will not eat"
+},
+{
+"id": "clear-kids-03",
+"kind": "clear",
+"note": "note-with-her-fractions",
+"text": "Helped Salsa with her fractions homework until nine.",
+"truth": [
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"starter:family",
+"school"
+],
+"title": "with her fractions"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-would-not-wear",
+"text": "Raka would not wear his shoes this morning.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"bapak",
+"starter:shopping"
+],
+"title": "would not wear"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-would-not-wear",
+"text": "He finally gave up when I started counting.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"husband",
+"starter:values"
+],
+"title": "would not wear"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-would-not-wear",
+"text": "Hendra left a note on the fridge this morning.",
+"truth": [
+"husband"
+],
+"held": true,
+"top": [
+"husband",
+"starter:shopping",
+"starter:values"
+],
+"title": "would not wear"
+},
+{
+"id": "clear-rtduty-08",
+"kind": "clear",
+"note": "note-write-a-friendly",
+"text": "Write a friendly reminder for the lane's group chat about this month's RT dues.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:style",
+"starter:hobbies"
+],
+"title": "Write a friendly"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-write-a-short",
+"text": "Write a short poem about monsoon rain.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Write a short"
+},
+{
+"id": "clear-budget-07",
+"kind": "clear",
+"note": "note-wrote-down-all",
+"text": "Wrote down all spending for the week in the notebook.",
+"truth": [
+"budget"
+],
+"held": false,
+"top": [
+"starter:money",
+"starter:misc",
+"starter:medical"
+],
+"title": "Wrote down all"
+},
+{
+"id": "clear-school-07",
+"kind": "clear",
+"note": "note-wrote-receipts-for",
+"text": "Wrote receipts for the uniform sales all morning.",
+"truth": [
+"school"
+],
+"held": true,
+"top": [
+"school",
+"rtduty",
+"starter:shopping"
+],
+"title": "Wrote receipts for"
+},
+{
+"id": "clear-rtduty-02",
+"kind": "clear",
+"note": "note-wrote-the-monthly",
+"text": "Wrote the monthly report for the RT meeting, income and spending.",
+"truth": [
+"rtduty"
+],
+"held": true,
+"top": [
+"rtduty",
+"starter:work",
+"starter:medical"
+],
+"title": "Wrote the monthly"
+},
+{
+"id": "clear-herbs-04",
+"kind": "clear",
+"note": "note-yellow-leaves-on",
+"text": "Yellow leaves on the tomato plant, maybe too much water.",
+"truth": [
+"herbs"
+],
+"held": false,
+"top": [
+"herbs",
+"kids",
+"starter:hobbies"
+],
+"title": "Yellow leaves on"
+},
+{
+"id": "distractor-056",
+"kind": "distractor",
+"note": "note-yesterday-s-fog-came",
+"text": "Yesterday's fog came down to the rooftops.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"husband",
+"herbs"
+],
+"title": "Yesterday's fog came"
+}
+]
+}

@@ -17,6 +17,7 @@
  * last two minutes; on this computer, an alive process whose lock is being touched is believed even when its port is
  * busy. A lock written before this (no instance) is judged as it always was.
  */
+import { localFetch } from './net/local-fetch.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -58,7 +59,7 @@ async function answersAsShrugbit(port: number): Promise<boolean> {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 1500);
   try {
-    const r = await fetch(`http://127.0.0.1:${port}/`, { signal: ctl.signal, redirect: 'manual' });
+    const r = await localFetch(`http://127.0.0.1:${port}/`, { signal: ctl.signal, redirect: 'manual' });
     const text = await r.text();
     return /Shrugbit/.test(text) || String(r.headers.get('location') ?? '').includes('/login');
   } catch { return false; } finally { clearTimeout(t); }

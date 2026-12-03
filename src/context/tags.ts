@@ -135,6 +135,67 @@ export function setSecondOpinion(on: boolean, root?: string): void {
   save(root, on ? cur : { ...cur, secondOpinion: false });
 }
 
+/**
+ * The area a new tag is filed under when the person did not pick one (3 December 2026). The old rule took the area most of the tag's
+ * example sentences had been sorted into; one stray guess of the area sorter then filed a person's children or husband under Beliefs,
+ * and a parent's diabetes care under Family. This reads the person's own words for the tag first, in a fixed order:
+ *
+ *  1. The tag's NAME says a protected subject (health, money, identity and legal matters, beliefs): that locked area.
+ *  2. The DESCRIPTION names two or more things of one protected subject: in its first sentence, at least as many as everyday things;
+ *     or over the whole of it, more than everyday things: locked. A sentence that says what the tag is not is not counted.
+ *  3. Half or more of the EXAMPLES show a protected subject, by the fixed patterns or by their own words: locked.
+ *  4. Nothing in the name or the description says an everyday subject, and half or more of the examples were sorted into locked
+ *     areas: locked (unsure means locked).
+ *  5. Otherwise an everyday area: the one the name says, else the description, else where most examples were sorted among the
+ *     everyday areas, else Other.
+ *
+ * It never opens anything: a sentence sorted into a locked area still reaches only an app allowed that area, whatever area its tag
+ * is filed under, and the person can pick the area themselves.
+ */
+const AREA_WORDS: Record<'health' | 'money' | 'identity' | 'beliefs' | 'family' | 'work' | 'learning' | 'interests' | 'shopping', RegExp> = {
+  health: /\b(health|medical|medicines?|medication|illness(es)?|ill|sick(ness)?|disease|diabet\w*|insulin|sugar readings?|thyroid|migraines?|blood|tablets?|pills?|clinics?|doctors?|gp|hospital|surgery|therap\w*|diagnos\w*|symptoms?|pain|body|mental|depress\w*|anxiety|pregnan\w*|allerg\w*|dementia|memory|cancer|dentist|care|carers?|falls?)\b/gi,
+  money: /\b(money|loans?|debts?|owed?|mortgage|budget|salary|income|savings?|bank|rent|bills?|tax(es)?|instal+ments?|interest|credit|invest\w*|pension|wages?|financ\w*|arrears|contributions?)\b/gi,
+  identity: /\b(visa|immigration|passports?|citizenship|legal|court|lawyers?|lawsuit|dispute|case|deed|custody|divorce|alimony|child support|bailiff|police|asylum|permit)\b/gi,
+  beliefs: /\b(faith|religio\w*|church|temple|mosque|synagogue|prayers?|pray\w*|god|buddhis\w*|christian\w*|muslim|islam\w*|hindu\w*|jewish|politic\w*|party|election|union|sexual\w*|gay|lesbian|ethnic\w*|namaz|quran|bible|ramadan|sermons?|tithe|poya|pirith)\b/gi,
+  family: /\b(mother|mum|mom|mami|amma|father|dad|bapak|husband|wife|partner|sons?|daughters?|child|children|kids?|brothers?|sisters?|siblings?|family|relatives?|home|house|flat|garden|household|friends|behaviou?r|moods?)\b/gi,
+  work: /\b(job|work|business|shop|office|orders?|customers?|shifts?|rota|boss(es)?|manager|colleagues?|staff|duty|treasurer|committee|payroll|depot|plant|lab|sales|stock|drivers?)\b/gi,
+  learning: /\b(stud(y|ies|ying)|courses?|exams?|diploma|class(es)?|homework|lessons?|ielts|school|tuition|grades?|subjects?|teachers?)\b/gi,
+  interests: /\b(hobb(y|ies)|football|swim\w*|club|pigeons?|bees|beehives?|team|coach\w*|match(es)?|training|choir|volunteer\w*|allotment|plot|herbs|flowers|loft|racing)\b/gi,
+  shopping: /\b(buy|purchases?|wish ?list|brands?)\b/gi,
+};
+const LOCKED_AREAS = ['identity', 'health', 'money', 'beliefs'] as const;
+const EVERYDAY_AREAS = ['family', 'work', 'learning', 'interests', 'shopping'] as const;
+const areaHits = (text: string, area: keyof typeof AREA_WORDS): number => new Set((text.match(AREA_WORDS[area]) ?? []).map(w => w.toLowerCase())).size;
+const best = <A extends string>(areas: readonly A[], score: (a: A) => number): { area: A; n: number } => areas.map(area => ({ area, n: score(area) })).sort((x, y) => y.n - x.n)[0];
+
+export function chooseTagArea(input: { name: string; description?: string; examples?: readonly string[]; exampleAreas?: readonly Silo[]; lockedSign?: (text: string) => readonly Silo[] }): { silo: Silo; rule: 1 | 2 | 3 | 4 | 5 } {
+  const name = input.name ?? '';
+  // What the tag is not ("Not mum's health.", "Bapak's pills are not here") says nothing about what it is.
+  const description = (input.description ?? '').split(/(?<=[.;!?])\s+/).filter(p => !/\b(not|never|no|except|other than)\b/i.test(p)).join(' ');
+  const examples = input.examples ?? [];
+  const byName = best(LOCKED_AREAS, a => areaHits(name, a));
+  if (byName.n > 0) return { silo: byName.area, rule: 1 };
+  // The first sentence says what the tag is; later ones mostly say what it touches. Locked when the first sentence names two or more
+  // protected things and at least as many as everyday things, or the whole description names more protected things than everyday ones.
+  const lead = description.split(/(?<=[.;!?])\s+/)[0] ?? '';
+  for (const [text, tie] of [[lead, true], [description, false]] as const) {
+    const d = best(LOCKED_AREAS, a => areaHits(text, a));
+    const everydayNamed = EVERYDAY_AREAS.reduce((n, a) => n + areaHits(text, a), 0);
+    if (d.n >= 2 && (tie ? d.n >= everydayNamed : d.n > everydayNamed)) return { silo: d.area, rule: 2 };
+  }
+  const shown = (e: string): Silo[] => [...new Set([...(input.lockedSign?.(e) ?? []).filter(s => SILO_INFO[s].posture === 'locked'), ...LOCKED_AREAS.filter(a => areaHits(e, a) > 0)])];
+  const signs = examples.map(shown);
+  if (examples.length && 2 * signs.filter(x => x.length).length >= examples.length) return { silo: best(LOCKED_AREAS, a => signs.filter(x => x.includes(a)).length).area, rule: 3 };
+  const everyday = best(EVERYDAY_AREAS, a => 3 * areaHits(name, a) + areaHits(description, a));
+  const sorted = input.exampleAreas ?? [];
+  const lockedVotes = sorted.filter(s => SILO_INFO[s].posture === 'locked');
+  if (everyday.n === 0 && sorted.length && 2 * lockedVotes.length >= sorted.length) return { silo: best(LOCKED_AREAS, a => lockedVotes.filter(s => s === a).length).area, rule: 4 };
+  if (everyday.n > 0) return { silo: everyday.area, rule: 5 };
+  const open = new Map<Silo, number>();
+  for (const s of sorted) if (s !== 'other' && SILO_INFO[s].posture !== 'locked') open.set(s, (open.get(s) ?? 0) + 1);
+  return { silo: [...open.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] ?? 'other', rule: 5 };
+}
+
 export function createTag(input: { name: string; description: string; silo: Silo; examples: string[] }, root?: string): Tag {
   const name = input.name.replace(/\s+/g, ' ').trim();
   const description = input.description.replace(/\s+/g, ' ').trim();

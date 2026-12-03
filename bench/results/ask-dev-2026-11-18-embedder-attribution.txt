@@ -1,6 +1,0 @@
-Attribution runs, 2026-11-18 (same code as the after run, quote mode only, development persons): the embedder alone.
-G with mxbai-embed-large forced (SHRUGBIT_EMBED_MODEL): answerable correct 2, refused 11, wrong 1; pair partial 2, refused 2; unknowable guess 0.
-G with the new default (bge-m3 for a Japanese vault): answerable correct 5, refused 8, wrong 1; pair partial 2; unknowable guess 1 (the dentist question answered with a vet record).
-F with mxbai-embed-large forced: answerable correct 1, refused 12, wrong 1.
-F with the new default (bge-m3 for a Hindi vault): answerable correct 2, refused 10, wrong 2.
-So the multilingual embedder accounts for +3 correct on G and +1 on F; the heading, the quote credit and the part wording account for the rest (H +1, pairs).

@@ -145,7 +145,7 @@ export function send(to: string, approved: Approved, message = SEND_MESSAGE): Se
 
 /* ---------------------------------------------------------------- 4. Sentence-level consent ---------------------------------------------------------------- */
 
-/** A short made-up note. */
+/** A short simulated note. */
 export const NOTE = [
   'Standup moved to 9:30 on Tuesdays.',
   'I sent the quarterly report to the Lisbon client.',
@@ -158,7 +158,7 @@ export const NOTE = [
 
 /**
  * STAND-IN for the local sorting model. In the app, a small model on the person's computer files ordinary sentences into
- * the open areas; it cannot run in a page, so the made-up note's ordinary sentences carry the area that model would give,
+ * the open areas; it cannot run in a page, so the simulated note's ordinary sentences carry the area that model would give,
  * set in advance. The rule-based detectors still run on every sentence and may only make it stricter, as in the app. A
  * sentence the visitor writes that is not on this list is "not sorted yet" and is held back from every app, as in the app.
  */
@@ -276,7 +276,7 @@ export function sealDate(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 export const sealFileName = (d: Date) => `shrugbit-seal-${sealDate(d)}.png`;
-export const SEAL_LINE = 'These numbers were counted in this browser from made-up practice data. Nothing was uploaded: this card was drawn on your device. The checksum only spots a changed number.';
+export const SEAL_LINE = 'These numbers were counted in this browser from simulated practice data. Nothing was uploaded: this card was drawn on your device. The checksum only spots a changed number.';
 
 export function sealCard(i: SealInput, now: Date): SealCard {
   const fields = sealFields(i);

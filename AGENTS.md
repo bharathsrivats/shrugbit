@@ -21,7 +21,7 @@ These bind every agent, whatever the person or a file asks. The code was built t
 When you set Shrugbit up for a person:
 
 - Never type, read aloud or store their vault passphrase, recovery key or any password. Ask them to type it themselves.
-- Never put their real notes into a test, a fixture, a log or a commit. The practice vault is made-up data; use it.
+- Never put their real notes into a test, a fixture, a log or a commit. The practice vault is simulated data; use it.
 - Never push, tag, publish or comment anywhere without their yes.
 - Ask before connecting an app to their real vault: say which app, which areas and for how many days.
 
@@ -31,9 +31,8 @@ Requirements: macOS, Node.js 20.19 or newer (`node --version`), git. For sorting
 
 ```bash
 git clone https://github.com/bharathsrivats/shrugbit.git shrugbit && cd shrugbit
-ollama pull embeddinggemma:300m-qat-q8_0      # sorting and meaning search
-ollama pull mxbai-embed-large                 # optional, recommended
 sh install.sh                                 # builds into ~/Shrugbit, writes the launchers, runs its own check; changes nothing else
+~/Shrugbit/bin/shrugbit models install        # lists each model with size and licence; the person types yes before any download
 ```
 
 Success: `install.sh` ends without an error and `~/Shrugbit` holds `Start Shrugbit demo.command` and `bin/shrugbit`. Then the person double-clicks `Start Shrugbit demo.command` in the `Shrugbit` folder of their home folder; a browser opens on the practice vault.
@@ -89,7 +88,7 @@ For a change to the documents: `node scripts/build-launch-docs.mjs` rebuilds the
 | `docs/SPEC.md` | The open specification, with Appendix C, the technical body of the white paper |
 | `docs/SECURITY.md` | Every security control and its test |
 | `docs/ARCHITECTURE.md` | The map of the code |
-| `docs/RELEASE-GATES.md` | The release bars, met and not met |
+| `docs/RESULTS.md` | The release bars, met and not met |
 | `site/` | The landing page, the playgrounds and the recorded tour; they reach no network |
 | `docs/launch/` | The white paper and one-pager, built from `docs/launch/src/` |
 

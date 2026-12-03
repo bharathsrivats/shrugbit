@@ -7,7 +7,7 @@
  * 3. The chokepoint: registerRoot is the only way a vault enters this process, and it leaves presence before reading vault.json;
  *    every entry point that touches a vault reaches it through registerRoot (homePaths, ensureHome) only.
  */
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,7 +22,13 @@ const run = (mode: string, root: string) => {
   return { out: line ? JSON.parse(line.slice(7)) : null, err: r.stderr };
 };
 const cleanup: string[] = [];
-afterEach(() => { for (const d of cleanup.splice(0)) fs.rmSync(d, { recursive: true, force: true }); });
+const children: ReturnType<typeof spawn>[] = [];
+// A failed assertion must not leave a child writing into the folder being removed.
+afterEach(async () => {
+  for (const c of children.splice(0)) if (c.exitCode === null && c.signalCode === null) { const gone = new Promise(r => c.once('exit', r)); c.kill('SIGKILL'); await gone; }
+  vi.restoreAllMocks();
+  for (const d of cleanup.splice(0)) fs.rmSync(d, { recursive: true, force: true });
+});
 const meta = (root: string) => JSON.parse(fs.readFileSync(path.join(root, 'vault.json'), 'utf8'));
 
 describe('presence: a switch runs only when no other Shrugbit process has the vault open', () => {
@@ -33,6 +39,7 @@ describe('presence: a switch runs only when no other Shrugbit process has the va
     const before = fs.readFileSync(path.join(root, 'vault.json'));
     // Window B: opens the vault and saves Iron Chest values back to back.
     const b = spawn(process.execPath, ['--import', 'tsx', HELPER, 'hold', root], { cwd: REPO, env: { ...process.env, HOLD_MS: '6000' } });
+    children.push(b);
     let bOut = '';
     b.stdout.on('data', d => { bOut += String(d); });
     const bDone = new Promise<void>(r => b.on('exit', () => r()));
@@ -59,6 +66,33 @@ describe('presence: a switch runs only when no other Shrugbit process has the va
     expect(c.out.afterUnlock.snap.chest).toBe(true);
     expect(c.out.afterRetry.encrypted, JSON.stringify(c.out.afterRetry.retry)).toBe(false);
     expect(fs.readdirSync(path.join(root, 'presence.lock'))).toEqual([]);
+  }, 180_000);
+
+  it('1b: another window saving between the two reads of an unlock never reads as a damaged vault; an older record still does', () => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-pres1b-')); cleanup.push(base);
+    const root = path.join(base, 'v'); fs.mkdirSync(root);
+    expect(run('seed', root).out, 'seed').not.toBeNull();
+    const older = fs.readFileSync(path.join(root, 'vault.json'));
+    const copy = path.join(root, 'sentinel', 'vault-meta.json');
+    // The forced timing: vault.json has been read, the sealed copy has not; right there another process saves a chest value.
+    const real = fs.readFileSync;
+    let writes = 0; let every = false;
+    vi.spyOn(fs, 'readFileSync').mockImplementation(((p: fs.PathOrFileDescriptor, o?: never) => {
+      if (String(p) === copy && (every ? writes < 4 : writes === 0)) { writes++; process.env.ADD_N = String(700000 + writes); const r = run('add-one', root); expect(r.out, r.err.slice(-400)).not.toBeNull(); }
+      return real(p, o);
+    }) as typeof fs.readFileSync);
+    expect(vfs.unlock(root, 'correct horse battery staple')).toBe(true);
+    expect(writes).toBe(1);
+    // Several saves in a row, each landing in the same gap.
+    vfs.lock(root); writes = 0; every = true;
+    expect(vfs.unlock(root, 'correct horse battery staple')).toBe(true);
+    expect(writes).toBe(4);
+    vi.restoreAllMocks();
+    // Unchanged: a record put back from before those saves stays still between the reads, and is refused.
+    vfs.lock(root);
+    fs.writeFileSync(path.join(root, 'vault.json'), older);
+    expect(() => vfs.unlock(root, 'correct horse battery staple')).toThrow(/older copy/);
+    expect(vfs.isUnlocked(root)).toBe(false);
   }, 180_000);
 
   it('2: forged and stale presence entries never block the owner', async () => {

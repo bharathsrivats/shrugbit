@@ -22,7 +22,7 @@
  */
 import path from 'node:path';
 import fs from 'node:fs';
-import { SILOS, LOCKED_SILOS, isSilo, type Silo } from '../context/silo.js';
+import { SILOS, isSilo, type Silo } from '../context/silo.js';
 import { listNames, readLines, readTextIfExists, vaultStatus } from '../secure/vault-fs.js';
 import { revokedHere } from '../connect/revoked-tokens.js';
 import { loadState, type SentinelState } from '../sentinel/state.js';
@@ -34,6 +34,7 @@ import { AGENT_REWARDS_FILE, agentRewardsOnIn } from '../demand/rewards-setting.
 import { loadRulesIn, parseRules, PRICING_FILE } from '../demand/rewards-pricing.js';
 import { askLinkOn } from '../phone/ask-link.js';
 import { MAX_KEPT, caretakerOn } from '../connect/caretaker.js';
+import { helperOnIn } from '../connect/helper.js';
 import { foldName } from './name-fold.js';
 import { mergeNotes } from './restore-notes.js';
 
@@ -87,7 +88,8 @@ function readCurJson(current: string, rel: string): { ok: true; value: unknown }
 type G = Record<string, unknown> & { id?: unknown; vendor?: unknown; tokenHash?: unknown; revoked?: unknown; paused?: unknown };
 const name = (g: G) => (typeof g.vendor === 'string' && g.vendor ? g.vendor : String(g.id ?? 'an app'));
 const inter = <T>(a: T[] | undefined, b: T[] | undefined): T[] | undefined => (a === undefined ? b : b === undefined ? a : a.filter(x => b.includes(x)));
-const effectiveSilos = (x: unknown): Silo[] => (Array.isArray(x) ? x.filter(isSilo) : SILOS.filter(s => !LOCKED_SILOS.includes(s)));
+// A connection with no area list reads none (grants.ts grantSilos, 2026-12-03), so the narrower of two keeps none.
+const effectiveSilos = (x: unknown): Silo[] => (Array.isArray(x) ? x.filter(isSilo) : []);
 const time = (x: unknown): number | null => (x === null || x === undefined ? null : typeof x === 'string' && Number.isFinite(Date.parse(x)) ? Date.parse(x) : NaN);
 
 /** The narrower of two settings of one connection that is in both vaults. Returns what got narrower, in words. */
@@ -510,6 +512,30 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
       if (isObj(bj) && bj.on === true) rep.tightened.push(careOff ? 'Caretaker: off. The record of its changes in the Shrugbit you use now cannot be read; turn it on again only after you have looked at what it changed.'
         : mode === 'compared' ? 'Caretaker: off, as you have it now (the backup had it on).' : 'Caretaker: off. The backup had it on, and a restore never turns it on; turn it on again if you want it.');
     }
+  }
+
+  // Helper (experimental, 2026-12-02, deny). Its switch: on only when both the backup and the vault in use now have it on. The agreements
+  // it stored are never brought back (they are only suggestions, and the sentences, tags and first guesses they were made for may have
+  // changed since): the restored vault starts with none. The model's name, when a vault is in use now, is the one named there.
+  // With no choice saved the helper turns itself on when a supported model is installed (2026-12-02); a restore never turns it on,
+  // so a backup without a choice restores as off.
+  if (!out.has('helper.json')) out.set('helper.json', toBytes({ on: false, at }));
+  else {
+    const bj = asJson(out.get('helper.json'));
+    if (!cur || !helperOnIn(cur)) {
+      out.set('helper.json', toBytes({ on: false, at }));
+      if (isObj(bj) && bj.on === true) rep.tightened.push(mode === 'compared' ? 'Helper: off, as you have it now (the backup had it on).' : 'Helper: off. The backup had it on, and a restore never turns it on; turn it on again on the Review page if you want it.');
+    }
+  }
+  // Its locked-areas switch (a loosening): a restore never brings it back. Off after every restore.
+  if (out.has('helper-locked.json')) { out.set('helper-locked.json', toBytes({ on: false, at })); rep.tightened.push('Helper: locked areas off. A restore never turns them on.'); }
+  if (out.has('helper-suggestions.json')) out.set('helper-suggestions.json', toBytes({ v: 1, items: {} }));
+  // Its standing rules (connect/helper-rule.ts; a loosening the person grants per tag): a restore never brings one back, nor the list of what a rule approved.
+  if (out.has('helper-rule.json')) { out.set('helper-rule.json', toBytes({ v: 1, grants: {}, recent: [], never: [] })); rep.tightened.push('Helper: standing rules off. A restore never turns one on.'); }
+  if (mode !== 'none' && cur) {
+    let named: string | null = null;
+    try { named = readCur(cur, 'helper-model.json'); } catch { named = null; }
+    if (named === null) out.delete('helper-model.json'); else out.set('helper-model.json', Buffer.from(te.encode(named)));
   }
 
   // Its sorting preferences (R8J-2, 2026-11-29): the caretaker app reads them, so words the person removed since the backup must not come

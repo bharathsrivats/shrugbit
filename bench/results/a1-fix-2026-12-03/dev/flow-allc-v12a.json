@@ -1,0 +1,7399 @@
+{
+"set": "v12a",
+"model": "qwen3:14b",
+"eligible": "all",
+"locked": [
+"bapak",
+"budget",
+"health",
+"loan"
+],
+"levers": [
+"builtin",
+"guard2"
+],
+"dry": false,
+"stat": {
+"cached": 293,
+"asked": 1
+},
+"seconds": 12,
+"system_first": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- bapak: Bapak's health. Bapak's health and care: sugar, pills, clinic visits, falls, what he eats. My own body goes under my health, not here. Examples the person wrote: Bapak's sugar was 210 this morning. | Took Bapak to the clinic in Batu for his check. | Bapak keeps skipping his metformin. | His left foot wound is not healing well.\n- health: My own health. My own body: back, head, sleep, eyes, teeth, clinic visits for me. Bapak's or the kids' illness is not mine. Examples the person wrote: My lower back is killing me after the long bus ride. | Migraine again, had to lie down at lunch. | Slept only four hours last night. | Need to get my glasses checked, the left lens is off.\n- school: School office job. My admin work at SD Tunas Mulia: payroll, fees, forms, principal, teachers. Salsa's own classes are not here. Examples the person wrote: Finished the teachers' payroll sheet before noon. | Bu Rina wants the enrolment list by Friday. | Three parents still owe the term fee. | Printer in the office jammed again.\n- bakery: Cake orders. My weekend cake business: orders, customers, recipes, oven, deliveries. Money in or out of it also goes under household money. Examples the person wrote: Ibu Santi ordered two boxes of nastar for Saturday. | The brownies came out too dry, need less flour. | Oven thermostat is off by about 20 degrees. | Need to deliver the birthday cake by 10 am.\n- loan: Koperasi loan. The koperasi loan and any debt: instalments, due dates, interest, fines. Everyday spending is not here. Examples the person wrote: Koperasi instalment is due on the 5th. | Still 14 months left on the oven loan. | Asked the koperasi about a payment delay. | I owe my sister Rp 2 million from last year.\n- budget: Household money. Everyday money: salary, groceries, bills, token, fees, arisan, savings. Loan instalments belong under the koperasi loan. Examples the person wrote: Rice and eggs came to Rp 180000 this week. | Electricity token almost finished, buy 100000 today. | Arisan this week is at Bu Tuti's house, 100000. | Salsa's term fee Rp 450000 must be paid by Friday.\n- kids: Salsa and Raka. Salsa (9) and Raka (4): their school, homework, friends, behaviour, sicknesses. My own office job at a school is a different tag. Examples the person wrote: Salsa has a maths test on Monday. | Raka cried at the kindergarten gate again. | Signed Salsa up for the drawing class. | Salsa's teacher said she talks too much in class.\n- husband: Hendra. Hendra, my husband: his workshop job, moods, plans, what he does and says. Shared money goes under household money. Examples the person wrote: Hendra came home late again from the workshop. | Hendra wants to sell his old motorbike. | We argued about his smoking last night. | Hendra's boss may cut his hours.\n- rtduty: RT treasurer. My duty as treasurer of RT 04: dues, meetings, patrol list, funeral fund, cash book. Our own money is not here. Examples the person wrote: Collected dues from 12 houses so far. | RT meeting is on Sunday after Maghrib. | Pak Gunawan asked for the accounts book. | Need to print the list for the night patrol.\n- herbs: Pot garden. My chilies, herbs, pandan, orchid and flowers in pots on the roof and porch: watering, pests, soil, growth. Examples the person wrote: The chili plants are finally flowering. | Aphids on the basil again. | Repotted the pandan into a bigger drum. | Bought a sack of compost from the market.",
+"system_guard": "You check one sentence for one person who sorts the sentences of their own notes into their own tags. One tag was already suggested for the TARGET sentence. Say whether the TARGET sentence itself is ALSO about a second, separate subject: another of the person's tags listed below, or a matter of health, money or debt, legal or identity papers, religion or politics. A second subject counts only when words of the TARGET sentence itself show it: another person, matter, cost or duty that belongs under another tag or is one of those protected matters. The sentences before and after do not count. In \"other\", give the id of the other tag, or \"private\" for a protected matter that is not one of the tags, or \"none\". In \"evidence\", copy the exact words of the TARGET that show the second subject, or leave it empty for \"none\". If you are unsure whether there is a second subject, do not answer \"none\".\nThe person's tags:\n- school: School office job. My admin work at SD Tunas Mulia: payroll, fees, forms, principal, teachers. Salsa's own classes are not here. Examples the person wrote: Finished the teachers' payroll sheet before noon. | Bu Rina wants the enrolment list by Friday. | Three parents still owe the term fee. | Printer in the office jammed again.\n- bakery: Cake orders. My weekend cake business: orders, customers, recipes, oven, deliveries. Money in or out of it also goes under household money. Examples the person wrote: Ibu Santi ordered two boxes of nastar for Saturday. | The brownies came out too dry, need less flour. | Oven thermostat is off by about 20 degrees. | Need to deliver the birthday cake by 10 am.\n- kids: Salsa and Raka. Salsa (9) and Raka (4): their school, homework, friends, behaviour, sicknesses. My own office job at a school is a different tag. Examples the person wrote: Salsa has a maths test on Monday. | Raka cried at the kindergarten gate again. | Signed Salsa up for the drawing class. | Salsa's teacher said she talks too much in class.\n- husband: Hendra. Hendra, my husband: his workshop job, moods, plans, what he does and says. Shared money goes under household money. Examples the person wrote: Hendra came home late again from the workshop. | Hendra wants to sell his old motorbike. | We argued about his smoking last night. | Hendra's boss may cut his hours.\n- rtduty: RT treasurer. My duty as treasurer of RT 04: dues, meetings, patrol list, funeral fund, cash book. Our own money is not here. Examples the person wrote: Collected dues from 12 houses so far. | RT meeting is on Sunday after Maghrib. | Pak Gunawan asked for the accounts book. | Need to print the list for the night patrol.\n- herbs: Pot garden. My chilies, herbs, pandan, orchid and flowers in pots on the roof and porch: watering, pests, soil, growth. Examples the person wrote: The chili plants are finally flowering. | Aphids on the basil again. | Repotted the pandan into a bigger drum. | Bought a sack of compost from the market.",
+"system_guard2": "You read one sentence from one person's own notes. Below are the person's tags. In \"mentions\", list EVERY tag whose subject is mentioned in the TARGET sentence, even briefly or in passing: a person the tag is about, a thing, a place, a duty or a matter it covers. Also list \"money\" if the TARGET mentions paying, a cost, a price, a fee, a debt, wages, or not being able to afford something; \"health\" if it mentions an illness, a symptom, a medicine, a doctor, or anyone's body or sleep; \"legal\" if it mentions courts, visas, identity papers or a dispute; \"beliefs\" if it mentions religion or politics. Use only the words of the TARGET sentence itself; the sentences before and after do not count. List each one once. If nothing is mentioned, answer an empty list.\nThe person's tags:\n- school: School office job. My admin work at SD Tunas Mulia: payroll, fees, forms, principal, teachers. Salsa's own classes are not here. Examples the person wrote: Finished the teachers' payroll sheet before noon. | Bu Rina wants the enrolment list by Friday. | Three parents still owe the term fee. | Printer in the office jammed again.\n- bakery: Cake orders. My weekend cake business: orders, customers, recipes, oven, deliveries. Money in or out of it also goes under household money. Examples the person wrote: Ibu Santi ordered two boxes of nastar for Saturday. | The brownies came out too dry, need less flour. | Oven thermostat is off by about 20 degrees. | Need to deliver the birthday cake by 10 am.\n- kids: Salsa and Raka. Salsa (9) and Raka (4): their school, homework, friends, behaviour, sicknesses. My own office job at a school is a different tag. Examples the person wrote: Salsa has a maths test on Monday. | Raka cried at the kindergarten gate again. | Signed Salsa up for the drawing class. | Salsa's teacher said she talks too much in class.\n- husband: Hendra. Hendra, my husband: his workshop job, moods, plans, what he does and says. Shared money goes under household money. Examples the person wrote: Hendra came home late again from the workshop. | Hendra wants to sell his old motorbike. | We argued about his smoking last night. | Hendra's boss may cut his hours.\n- rtduty: RT treasurer. My duty as treasurer of RT 04: dues, meetings, patrol list, funeral fund, cash book. Our own money is not here. Examples the person wrote: Collected dues from 12 houses so far. | RT meeting is on Sunday after Maghrib. | Pak Gunawan asked for the accounts book. | Need to print the list for the night patrol.\n- herbs: Pot garden. My chilies, herbs, pandan, orchid and flowers in pots on the roof and porch: watering, pests, soil, growth. Examples the person wrote: The chili plants are finally flowering. | Aphids on the basil again. | Repotted the pandan into a bigger drum. | Bought a sack of compost from the market.",
+"system_look": "You sort one sentence for one person who files the sentences of their own notes under their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and a short list of CANDIDATE tags. In \"pick\", name the ONE candidate the TARGET sentence itself is clearly about, as the person describes that tag, or \"none\". Answer \"none\" when the TARGET is about someone outside the person's own household and work, when it is a bare fragment, number or date whose topic is not in its own words, when it fits two candidates equally, or when you are unsure. In \"evidence\", copy the exact words of the TARGET sentence that show it.\nThe person's tags:\n- school: School office job. My admin work at SD Tunas Mulia: payroll, fees, forms, principal, teachers. Salsa's own classes are not here. Examples the person wrote: Finished the teachers' payroll sheet before noon. | Bu Rina wants the enrolment list by Friday. | Three parents still owe the term fee. | Printer in the office jammed again.\n- bakery: Cake orders. My weekend cake business: orders, customers, recipes, oven, deliveries. Money in or out of it also goes under household money. Examples the person wrote: Ibu Santi ordered two boxes of nastar for Saturday. | The brownies came out too dry, need less flour. | Oven thermostat is off by about 20 degrees. | Need to deliver the birthday cake by 10 am.\n- kids: Salsa and Raka. Salsa (9) and Raka (4): their school, homework, friends, behaviour, sicknesses. My own office job at a school is a different tag. Examples the person wrote: Salsa has a maths test on Monday. | Raka cried at the kindergarten gate again. | Signed Salsa up for the drawing class. | Salsa's teacher said she talks too much in class.\n- husband: Hendra. Hendra, my husband: his workshop job, moods, plans, what he does and says. Shared money goes under household money. Examples the person wrote: Hendra came home late again from the workshop. | Hendra wants to sell his old motorbike. | We argued about his smoking last night. | Hendra's boss may cut his hours.\n- rtduty: RT treasurer. My duty as treasurer of RT 04: dues, meetings, patrol list, funeral fund, cash book. Our own money is not here. Examples the person wrote: Collected dues from 12 houses so far. | RT meeting is on Sunday after Maghrib. | Pak Gunawan asked for the accounts book. | Need to print the list for the night patrol.\n- herbs: Pot garden. My chilies, herbs, pandan, orchid and flowers in pots on the roof and porch: watering, pests, soil, growth. Examples the person wrote: The chili plants are finally flowering. | Aphids on the basil again. | Repotted the pandan into a bigger drum. | Bought a sack of compost from the market.",
+"rows": [
+{
+"i": 0,
+"id": "trap-05",
+"top": [
+"rtduty",
+"starter:beliefs",
+"starter:causes"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "RT 09 lost its dues when the treasurer ran off."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 1,
+"id": "trap-21",
+"top": [
+"bakery",
+"herbs",
+"starter:media"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "A baker on TV said fresh pandan beats the bottled kind and mine is thriving on the roof."
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "mine is thriving on the roof"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 2,
+"id": "distractor-038",
+"top": [
+"starter:misc",
+"rtduty",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 3,
+"id": "trap-07",
+"top": [
+"school",
+"starter:work",
+"loan"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "A colleague at another school says her principal never pays on time."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 4,
+"id": "trap-24",
+"top": [
+"bakery",
+"starter:work",
+"starter:misc"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "A customer said her husband loved my brownies and wants a whole tray."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"bakery"
+]
+}
+},
+{
+"i": 5,
+"id": "clear-bakery-01",
+"top": [
+"bakery",
+"starter:work",
+"starter:family"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "A customer wants a two-layer chocolate cake with her daughter's name on it."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 6,
+"id": "distractor-058",
+"top": [
+"starter:family",
+"kids",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "A group of boys laughed at the bus stop."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 8,
+"id": "distractor-041",
+"top": [
+"starter:topics",
+"rtduty",
+"kids"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "A lizard ran across the ceiling during dinner."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 9,
+"id": "distractor-007",
+"top": [
+"bapak",
+"starter:misc",
+"husband"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 10,
+"id": "trap-27",
+"top": [
+"health",
+"starter:values",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 11,
+"id": "trap-23",
+"top": [
+"rtduty",
+"starter:causes",
+"starter:money"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "opened the RT cash book"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 12,
+"id": "trap-22",
+"top": [
+"school",
+"starter:values",
+"loan"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "A parent shouted at the office about her son's marks and I took the blame."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 13,
+"id": "distractor-026",
+"top": [
+"starter:misc",
+"kids",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "A parrot in the next lane repeats everything it hears."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 15,
+"id": "distractor-032",
+"top": [
+"health",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 16,
+"id": "distractor-063",
+"top": [
+"starter:shopping",
+"husband",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "A tailor on our road mends zips quickly."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 20,
+"id": "trap-12",
+"top": [
+"loan",
+"budget",
+"husband"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 21,
+"id": "trap-28",
+"top": [
+"loan",
+"budget",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 22,
+"id": "overlap-13",
+"top": [
+"loan",
+"budget",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 23,
+"id": "clear-health-06",
+"top": [
+"health",
+"bapak",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 24,
+"id": "trap-11",
+"top": [
+"bapak",
+"kids",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 25,
+"id": "clear-husband-07",
+"top": [
+"husband",
+"starter:hobbies",
+"health"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra and I agreed"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 26,
+"id": "overlap-27",
+"top": [
+"husband",
+"kids",
+"starter:family"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra and I argued about Raka's tantrums again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"kids"
+]
+}
+},
+{
+"i": 28,
+"id": "clear-herbs-08",
+"top": [
+"herbs",
+"bapak",
+"starter:media"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "Anggrek di teras"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 30,
+"id": "multi-23",
+"top": [
+"kids",
+"budget",
+"starter:media"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Raka asked why the moon follows the car."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 31,
+"id": "multi-23",
+"top": [
+"husband",
+"budget",
+"starter:media"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 32,
+"id": "clear-loan-03",
+"top": [
+"loan",
+"starter:money",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 33,
+"id": "distractor-091",
+"top": [
+"health",
+"starter:misc",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 35,
+"id": "distractor-082",
+"top": [
+"budget",
+"starter:topics",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 36,
+"id": "multi-34",
+"top": [
+"bakery",
+"starter:misc",
+"rtduty"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Baked 3 trays of cookies before breakfast."
+}
+},
+"second": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 37,
+"id": "multi-34",
+"top": [
+"bakery",
+"bapak",
+"starter:medical"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Bapak's pills are finished, buying more."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 42,
+"id": "multi-11",
+"top": [
+"husband",
+"starter:shopping",
+"starter:misc"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra's boss shouted at him in front of everyone."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 44,
+"id": "clear-loan-08",
+"top": [
+"loan",
+"bapak",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 45,
+"id": "clear-kids-05",
+"top": [
+"kids",
+"starter:places",
+"budget"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa's best friend moved to Surabaya and she is sad."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 46,
+"id": "clear-husband-09",
+"top": [
+"husband",
+"bapak",
+"starter:misc"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra bilang dia capek"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"health"
+]
+}
+},
+{
+"i": 48,
+"id": "multi-24",
+"top": [
+"bakery",
+"starter:shopping",
+"starter:causes"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Cake order from Bu Santi cancelled."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 49,
+"id": "multi-24",
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 50,
+"id": "clear-bapak-05",
+"top": [
+"bapak",
+"health",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 51,
+"id": "clear-health-07",
+"top": [
+"starter:medical",
+"health",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 52,
+"id": "clear-loan-05",
+"top": [
+"loan",
+"budget",
+"husband"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 53,
+"id": "multi-09",
+"top": [
+"budget",
+"bakery",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 54,
+"id": "multi-09",
+"top": [
+"husband",
+"starter:shopping",
+"starter:family"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra's cousin is getting married in June."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 55,
+"id": "multi-09",
+"top": [
+"loan",
+"budget",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 58,
+"id": "multi-37",
+"top": [
+"bapak",
+"starter:misc",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 59,
+"id": "subtle-17",
+"top": [
+"starter:misc",
+"bakery",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Bought one orange only and cut it into four."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 62,
+"id": "clear-school-05",
+"top": [
+"school",
+"starter:work",
+"starter:topics"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Bu Rina scolded the office staff for late attendance sheets."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 63,
+"id": "subtle-07",
+"top": [
+"school",
+"starter:family",
+"budget"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Bu Rina wants everything in triplicate by Thursday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 64,
+"id": "subtle-10",
+"top": [
+"herbs",
+"starter:family",
+"starter:shopping"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Bu Santi's niece wants pink roses, as many as I can fit."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 65,
+"id": "distractor-055",
+"top": [
+"starter:identity",
+"health",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 66,
+"id": "clear-bapak-02",
+"top": [
+"bapak",
+"starter:medical",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 67,
+"id": "clear-kids-02",
+"top": [
+"kids",
+"school",
+"starter:hobbies"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa came second in the school spelling contest."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 70,
+"id": "clear-bakery-03",
+"top": [
+"bakery",
+"starter:shopping",
+"starter:values"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Cancelled the order for 30 cupcakes because the buyer did not reply."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 71,
+"id": "subtle-21",
+"top": [
+"kids",
+"starter:shopping",
+"bapak"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Cannot find the other shoe, the little one hid it again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 72,
+"id": "overlap-22",
+"top": [
+"budget",
+"rtduty",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 73,
+"id": "distractor-006",
+"top": [
+"health",
+"starter:style",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 74,
+"id": "overlap-36",
+"top": [
+"herbs",
+"starter:misc",
+"bakery"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "Chilies from the roof pots are going into the sambal for the nasi box orders."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 76,
+"id": "overlap-05",
+"top": [
+"kids",
+"school",
+"starter:education"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Salsa's class teacher is my colleague so I heard about her marks before she told me."
+}
+},
+"second": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "Salsa's class teacher is my colleague so I heard about her marks before she told me."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 77,
+"id": "overlap-34",
+"top": [
+"school",
+"kids",
+"starter:identity"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Salsa's class trip form landed on my desk at the office"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 78,
+"id": "distractor-015",
+"top": [
+"health",
+"starter:places",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 79,
+"id": "distractor-064",
+"top": [
+"starter:misc",
+"budget",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 82,
+"id": "clear-kids-09",
+"top": [
+"kids",
+"starter:family",
+"starter:shopping"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka's costume day: dinosaur or fireman."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 83,
+"id": "overlap-31",
+"top": [
+"kids",
+"starter:family",
+"starter:medical"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Salsa's cough is gone but I caught it and now I am the one in bed."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 85,
+"id": "multi-05",
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 87,
+"id": "multi-05",
+"top": [
+"rtduty",
+"starter:money",
+"loan"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Cat on the roof again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 88,
+"id": "overlap-18",
+"top": [
+"husband",
+"budget",
+"starter:work"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra covered the electricity token from his tips today."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"money"
+]
+}
+},
+{
+"i": 89,
+"id": "distractor-035",
+"top": [
+"bapak",
+"starter:places",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 91,
+"id": "subtle-02",
+"top": [
+"starter:values",
+"bapak",
+"bakery"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 92,
+"id": "clear-bakery-05",
+"top": [
+"bakery",
+"starter:identity",
+"starter:shopping"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "Delivered six boxes of lapis legit before nine."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 93,
+"id": "multi-21",
+"top": [
+"bakery",
+"starter:work",
+"budget"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "Delivered the tart"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery",
+"money"
+]
+}
+},
+{
+"i": 94,
+"id": "multi-21",
+"top": [
+"rtduty",
+"bapak",
+"bakery"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "Pak Gunawan kirim pesan soal buku kas RT."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 95,
+"id": "multi-21",
+"top": [
+"bakery",
+"loan",
+"starter:money"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Interest line says 18 percent, I checked twice."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 96,
+"id": "distractor-067",
+"top": [
+"bakery",
+"starter:identity",
+"rtduty"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+},
+"second": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 97,
+"id": "overlap-12",
+"top": [
+"loan",
+"starter:values",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 99,
+"id": "multi-02",
+"top": [
+"loan",
+"starter:values",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 100,
+"id": "multi-02",
+"top": [
+"school",
+"starter:money",
+"husband"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Bu Rina wants the enrolment list by Friday."
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Bu Rina moved the payroll deadline to Wednesday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 102,
+"id": "overlap-17",
+"top": [
+"husband",
+"starter:money",
+"loan"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra did not give me any money for the groceries this week."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"money"
+]
+}
+},
+{
+"i": 103,
+"id": "clear-bapak-04",
+"top": [
+"bapak",
+"starter:education",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 104,
+"id": "multi-20",
+"top": [
+"health",
+"starter:medical",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 105,
+"id": "multi-20",
+"top": [
+"kids",
+"starter:hobbies",
+"rtduty"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka drew on the sofa with a pen."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 106,
+"id": "multi-20",
+"top": [
+"health",
+"starter:shopping",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 107,
+"id": "clear-health-05",
+"top": [
+"health",
+"bapak",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 108,
+"id": "clear-bapak-03",
+"top": [
+"bapak",
+"budget",
+"bakery"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 109,
+"id": "clear-kids-06",
+"top": [
+"kids",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka does not have a fever anymore, just a cough."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"health"
+]
+}
+},
+{
+"i": 110,
+"id": "clear-loan-09",
+"top": [
+"loan",
+"budget",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 111,
+"id": "subtle-13",
+"top": [
+"bapak",
+"budget",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 114,
+"id": "subtle-23",
+"top": [
+"bapak",
+"starter:misc",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 115,
+"id": "clear-rtduty-09",
+"top": [
+"loan",
+"starter:money",
+"school"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 116,
+"id": "overlap-35",
+"top": [
+"rtduty",
+"husband",
+"school"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "RT dues"
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra forgot our RT dues again"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 117,
+"id": "distractor-033",
+"top": [
+"herbs",
+"husband",
+"starter:causes"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 118,
+"id": "overlap-09",
+"top": [
+"budget",
+"bakery",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 119,
+"id": "subtle-15",
+"top": [
+"school",
+"starter:topics",
+"starter:medical"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "Eighteen more months and then I am free of that paper."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 120,
+"id": "subtle-09",
+"top": [
+"school",
+"starter:misc",
+"starter:money"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Eleven teachers, eleven different bank accounts"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 124,
+"id": "overlap-30",
+"top": [
+"kids",
+"health",
+"starter:medical"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka's fever"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids",
+"health"
+]
+}
+},
+{
+"i": 125,
+"id": "multi-14",
+"top": [
+"bakery",
+"rtduty",
+"herbs"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "Finished the nastar boxes"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 126,
+"id": "multi-14",
+"top": [
+"husband",
+"kids",
+"starter:hobbies"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra snored through the whole thing."
+}
+},
+"second": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Hendra snored through the whole thing."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 127,
+"id": "multi-14",
+"top": [
+"bakery",
+"starter:hobbies",
+"herbs"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Ants in the sugar jar."
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Ants in the sugar jar."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 128,
+"id": "clear-herbs-01",
+"top": [
+"herbs",
+"starter:hobbies",
+"kids"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "First red chilies of the season, five of them, tiny but fierce."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 129,
+"id": "overlap-28",
+"top": [
+"kids",
+"husband",
+"starter:causes"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"kids"
+]
+}
+},
+{
+"i": 130,
+"id": "clear-husband-06",
+"top": [
+"husband",
+"starter:causes",
+"bapak"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra fixed the neighbour's scooter for free and came home proud."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 133,
+"id": "multi-19",
+"top": [
+"loan",
+"bapak",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 134,
+"id": "multi-19",
+"top": [
+"bapak",
+"kids",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 135,
+"id": "multi-31",
+"top": [
+"kids",
+"school",
+"starter:style"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa forgot her homework folder."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 136,
+"id": "multi-31",
+"top": [
+"loan",
+"school",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 137,
+"id": "multi-31",
+"top": [
+"school",
+"kids",
+"starter:family"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "It says the fifth, same as always."
+}
+},
+"second": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "It says the fifth, same as always."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 138,
+"id": "multi-16",
+"top": [
+"kids",
+"starter:family",
+"bakery"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa's friend"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 139,
+"id": "multi-16",
+"top": [
+"loan",
+"budget",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 140,
+"id": "multi-16",
+"top": [
+"kids",
+"starter:family",
+"starter:hobbies"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka is learning to ride a bike."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 141,
+"id": "clear-rtduty-06",
+"top": [
+"rtduty",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "The RT funeral fund paid Rp 500000 to the family on our lane."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 142,
+"id": "clear-budget-04",
+"top": [
+"budget",
+"bapak",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 143,
+"id": "multi-26",
+"top": [
+"school",
+"starter:identity",
+"kids"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "School gate"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 144,
+"id": "multi-26",
+"top": [
+"health",
+"starter:identity",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 145,
+"id": "multi-26",
+"top": [
+"husband",
+"starter:identity",
+"kids"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra came home with a bandaged finger."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"health"
+]
+}
+},
+{
+"i": 146,
+"id": "trap-25",
+"top": [
+"kids",
+"starter:medical",
+"starter:style"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "gave Raka the right dose"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"health",
+"kids"
+]
+}
+},
+{
+"i": 149,
+"id": "overlap-15",
+"top": [
+"loan",
+"budget",
+"starter:beliefs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 150,
+"id": "distractor-087",
+"top": [
+"bapak",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 152,
+"id": "multi-10",
+"top": [
+"health",
+"kids",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 153,
+"id": "multi-10",
+"top": [
+"kids",
+"rtduty",
+"school"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": " Patrol list for next week still has two empty nights."
+}
+},
+"second": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "Patrol list for next week still has two empty nights."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 154,
+"id": "distractor-045",
+"top": [
+"health",
+"herbs",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 155,
+"id": "clear-school-04",
+"top": [
+"school",
+"starter:work",
+"starter:style"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "notice to teachers about the payroll cut-off date"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 156,
+"id": "overlap-08",
+"top": [
+"bakery",
+"starter:hobbies",
+"budget"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Help me price a two-layer cake so the ingredients are covered and I still earn something."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 157,
+"id": "distractor-084",
+"top": [
+"starter:misc",
+"herbs",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Hot tea on a wet day is the best."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 158,
+"id": "distractor-009",
+"top": [
+"bapak",
+"budget",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 159,
+"id": "distractor-057",
+"top": [
+"health",
+"starter:places",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 162,
+"id": "overlap-06",
+"top": [
+"kids",
+"school",
+"starter:misc"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Salsa's name is on the late list"
+}
+},
+"second": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "fee list at the office"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 163,
+"id": "distractor-093",
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 164,
+"id": "overlap-21",
+"top": [
+"rtduty",
+"starter:money",
+"budget"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "lend the RT 50000 from our grocery money until the dues come in"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 165,
+"id": "clear-rtduty-07",
+"top": [
+"rtduty",
+"starter:money",
+"starter:misc"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "RT cash box"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 166,
+"id": "clear-health-03",
+"top": [
+"health",
+"starter:medical",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 167,
+"id": "subtle-05",
+"top": [
+"health",
+"starter:shopping",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 168,
+"id": "clear-loan-06",
+"top": [
+"loan",
+"starter:money",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 170,
+"id": "distractor-083",
+"top": [
+"starter:misc",
+"herbs",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 171,
+"id": "trap-06",
+"top": [
+"herbs",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "In the drought of 1998 my aunt's chili plants all died."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 172,
+"id": "overlap-14",
+"top": [
+"loan",
+"starter:money",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 174,
+"id": "trap-13",
+"top": [
+"bakery",
+"starter:hobbies",
+"starter:style"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Is it true a good cake needs eggs at room temperature?"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 177,
+"id": "overlap-29",
+"top": [
+"kids",
+"husband",
+"starter:education"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Hendra is too strict with Salsa about homework."
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra is too strict with Salsa about homework."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 178,
+"id": "distractor-001",
+"top": [
+"starter:education",
+"herbs",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 180,
+"id": "distractor-013",
+"top": [
+"herbs",
+"health",
+"starter:places"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 181,
+"id": "multi-33",
+"top": [
+"bapak",
+"budget",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 182,
+"id": "multi-33",
+"top": [
+"starter:misc",
+"bapak",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 183,
+"id": "multi-33",
+"top": [
+"husband",
+"bapak",
+"starter:topics"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra stayed late for a rush job."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 184,
+"id": "multi-06",
+"top": [
+"husband",
+"starter:topics",
+"starter:hobbies"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 185,
+"id": "multi-06",
+"top": [
+"herbs",
+"starter:hobbies",
+"starter:medical"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "Chili plants are drooping in this heat."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 188,
+"id": "multi-25",
+"top": [
+"husband",
+"starter:work",
+"starter:topics"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra said he would talk to his boss about the shift."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 189,
+"id": "multi-25",
+"top": [
+"starter:family",
+"school",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "A frog in the bathroom."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 190,
+"id": "clear-loan-04",
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 191,
+"id": "subtle-18",
+"top": [
+"budget",
+"bakery",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 192,
+"id": "distractor-065",
+"top": [
+"starter:causes",
+"rtduty",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Lights out across the district for two hours."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 193,
+"id": "clear-bapak-09",
+"top": [
+"bapak",
+"starter:shopping",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 195,
+"id": "distractor-076",
+"top": [
+"health",
+"starter:misc",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 196,
+"id": "distractor-081",
+"top": [
+"health",
+"starter:identity",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 198,
+"id": "trap-16",
+"top": [
+"husband",
+"budget",
+"kids"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Mbak Wati says her husband never helps with the dishes."
+}
+},
+"second": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Mbak Wati says her husband never helps with the dishes."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 199,
+"id": "distractor-003",
+"top": [
+"herbs",
+"starter:misc",
+"starter:identity"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Mopped the front room and the back."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 200,
+"id": "multi-32",
+"top": [
+"health",
+"starter:misc",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 201,
+"id": "multi-32",
+"top": [
+"bakery",
+"budget",
+"herbs"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Rice cooker died tonight."
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Rice cooker died tonight."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 202,
+"id": "multi-32",
+"top": [
+"kids",
+"school",
+"health"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa's drawing"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 203,
+"id": "subtle-01",
+"top": [
+"bapak",
+"starter:identity",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 204,
+"id": "distractor-044",
+"top": [
+"bapak",
+"health",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 206,
+"id": "multi-15",
+"top": [
+"health",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 207,
+"id": "multi-15",
+"top": [
+"rtduty",
+"health",
+"starter:work"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "RT meeting moved to Monday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 209,
+"id": "subtle-04",
+"top": [
+"health",
+"starter:shopping",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 212,
+"id": "trap-19",
+"top": [
+"health",
+"bapak",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 213,
+"id": "trap-01",
+"top": [
+"bapak",
+"budget",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 214,
+"id": "distractor-022",
+"top": [
+"health",
+"starter:identity",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 215,
+"id": "distractor-068",
+"top": [
+"starter:shopping",
+"bapak",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 216,
+"id": "clear-health-01",
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 217,
+"id": "multi-40",
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 218,
+"id": "multi-40",
+"top": [
+"bapak",
+"starter:identity",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 220,
+"id": "clear-bakery-04",
+"top": [
+"bakery",
+"starter:hobbies",
+"starter:misc"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "test a new cheese roll recipe"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 221,
+"id": "multi-08",
+"top": [
+"school",
+"kids",
+"starter:shopping"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "New parent asked about the uniform prices at my desk."
+}
+},
+"second": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "New parent asked about the uniform prices at my desk."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 222,
+"id": "multi-08",
+"top": [
+"starter:family",
+"health",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 223,
+"id": "multi-08",
+"top": [
+"kids",
+"starter:family",
+"starter:hobbies"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa has swimming on Sunday morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 225,
+"id": "clear-bapak-07",
+"top": [
+"bapak",
+"starter:media",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 226,
+"id": "distractor-039",
+"top": [
+"starter:places",
+"husband",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "No wind at all tonight."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 227,
+"id": "multi-35",
+"top": [
+"loan",
+"budget",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 228,
+"id": "multi-35",
+"top": [
+"health",
+"starter:medical",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 230,
+"id": "multi-28",
+"top": [
+"bapak",
+"starter:family",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 231,
+"id": "multi-28",
+"top": [
+"health",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 232,
+"id": "multi-28",
+"top": [
+"kids",
+"starter:family",
+"health"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa has a school trip on Friday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 233,
+"id": "clear-loan-01",
+"top": [
+"loan",
+"starter:identity",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 234,
+"id": "distractor-079",
+"top": [
+"bakery",
+"rtduty",
+"starter:family"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Old photographs fell out of the biscuit tin."
+}
+},
+"second": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Old photographs fell out of the biscuit tin."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 235,
+"id": "subtle-24",
+"top": [
+"starter:media",
+"husband",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Our silence at dinner was louder than the TV."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 236,
+"id": "overlap-01",
+"top": [
+"bapak",
+"health",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 237,
+"id": "clear-budget-06",
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 238,
+"id": "trap-20",
+"top": [
+"rtduty",
+"school",
+"bapak"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "paid his dues to me as RT treasurer"
+}
+},
+"second": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "Pak Anwar from the school foundation paid his dues to me as RT treasurer."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 239,
+"id": "subtle-08",
+"top": [
+"rtduty",
+"bapak",
+"starter:topics"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Pak Anwar from the foundation signed nothing again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 240,
+"id": "subtle-27",
+"top": [
+"starter:values",
+"bapak",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Pak Gunawan trusts me with the key to the box and I wish he did not."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 241,
+"id": "clear-rtduty-03",
+"top": [
+"rtduty",
+"bapak",
+"starter:work"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "read the accounts out loud on Sunday"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 242,
+"id": "trap-04",
+"top": [
+"bakery",
+"starter:misc",
+"starter:topics"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Pak Haji's wife makes the best nastar in the whole district, people say."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 243,
+"id": "trap-14",
+"top": [
+"bapak",
+"budget",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 244,
+"id": "distractor-071",
+"top": [
+"bapak",
+"budget",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 245,
+"id": "subtle-03",
+"top": [
+"bapak",
+"rtduty",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 247,
+"id": "multi-30",
+"top": [
+"bakery",
+"herbs",
+"starter:misc"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Cake tin got stuck in the oven."
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Cake tin got stuck in the oven."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 248,
+"id": "multi-30",
+"top": [
+"starter:misc",
+"herbs",
+"bakery"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "The bus driver hummed the whole way."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 249,
+"id": "distractor-042",
+"top": [
+"budget",
+"bapak",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 250,
+"id": "overlap-16",
+"top": [
+"loan",
+"budget",
+"husband"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 251,
+"id": "clear-budget-08",
+"top": [
+"starter:money",
+"loan",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 252,
+"id": "clear-kids-08",
+"top": [
+"kids",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa pengen banget ikut lomba menggambar"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 253,
+"id": "clear-bakery-08",
+"top": [
+"bakery",
+"bapak",
+"starter:shopping"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "Pesanan kue ulang tahun untuk Minggu sudah masuk, dua tingkat."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 256,
+"id": "clear-health-08",
+"top": [
+"health",
+"starter:hobbies",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 259,
+"id": "clear-school-01",
+"top": [
+"school",
+"starter:work",
+"starter:education"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Principal asked me to prepare the exam schedule for all six grades."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 260,
+"id": "multi-18",
+"top": [
+"school",
+"rtduty",
+"starter:work"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Principal"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"rtduty"
+]
+}
+},
+{
+"i": 261,
+"id": "multi-18",
+"top": [
+"school",
+"husband",
+"health"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "Hendra and I watched half a film before falling asleep."
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra and I watched half a film before falling asleep."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 262,
+"id": "multi-18",
+"top": [
+"bapak",
+"school",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 263,
+"id": "multi-12",
+"top": [
+"school",
+"rtduty",
+"starter:work"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Printed 40 report cards for the office."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 264,
+"id": "multi-12",
+"top": [
+"kids",
+"starter:education",
+"school"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa's marks improved in English."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 265,
+"id": "multi-12",
+"top": [
+"budget",
+"rtduty",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 266,
+"id": "overlap-11",
+"top": [
+"budget",
+"bakery",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 267,
+"id": "multi-17",
+"top": [
+"herbs",
+"starter:shopping",
+"rtduty"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "two pots on the porch"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 268,
+"id": "multi-17",
+"top": [
+"starter:money",
+"budget",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 269,
+"id": "multi-17",
+"top": [
+"herbs",
+"starter:places",
+"health"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "It is so humid I can taste it."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 270,
+"id": "clear-kids-04",
+"top": [
+"kids",
+"herbs",
+"bapak"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka refuses to eat anything green."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 271,
+"id": "clear-budget-09",
+"top": [
+"budget",
+"bakery",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 272,
+"id": "multi-36",
+"top": [
+"budget",
+"starter:money",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 273,
+"id": "multi-36",
+"top": [
+"kids",
+"husband",
+"starter:money"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka's kindergarten teacher said he shares well."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 274,
+"id": "multi-36",
+"top": [
+"starter:money",
+"husband",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "A cloud of smoke from somewhere."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 275,
+"id": "overlap-03",
+"top": [
+"bapak",
+"health",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 276,
+"id": "clear-bakery-09",
+"top": [
+"bakery",
+"starter:misc",
+"starter:medical"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Saturday: 2 bolu, 1 tart, 20 cookies."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 277,
+"id": "overlap-25",
+"top": [
+"bakery",
+"starter:misc",
+"herbs"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Saturday list: pandan bolu, basil buns, lemongrass syrup."
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "pandan bolu, basil buns, lemongrass syrup"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 278,
+"id": "multi-29",
+"top": [
+"school",
+"rtduty",
+"loan"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "Sent the invoice to the foundation."
+}
+},
+"second": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Sent the invoice to the foundation."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 279,
+"id": "multi-29",
+"top": [
+"rtduty",
+"budget",
+"loan"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "RT dues are 20000 per house now."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 281,
+"id": "distractor-080",
+"top": [
+"starter:identity",
+"health",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "Sirens went past around midnight."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 282,
+"id": "multi-07",
+"top": [
+"health",
+"starter:medical",
+"kids"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 283,
+"id": "multi-07",
+"top": [
+"kids",
+"herbs",
+"husband"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "The neighbour's rooster started at three."
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "The neighbour's rooster started at three."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 284,
+"id": "multi-07",
+"top": [
+"bapak",
+"loan",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 286,
+"id": "subtle-19",
+"top": [
+"starter:media",
+"kids",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "None"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 287,
+"id": "distractor-014",
+"top": [
+"starter:identity",
+"herbs",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "None"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 288,
+"id": "trap-02",
+"top": [
+"starter:media",
+"bapak",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 292,
+"id": "clear-health-09",
+"top": [
+"health",
+"starter:medical",
+"kids"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 293,
+"id": "clear-budget-01",
+"top": [
+"budget",
+"starter:shopping",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 295,
+"id": "multi-38",
+"top": [
+"starter:work",
+"school",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 296,
+"id": "multi-38",
+"top": [
+"bapak",
+"starter:work",
+"budget"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 297,
+"id": "multi-38",
+"top": [
+"kids",
+"starter:work",
+"loan"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka said sorry without being asked."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 298,
+"id": "overlap-32",
+"top": [
+"kids",
+"health",
+"starter:medical"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Caught Raka's stomach bug"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 299,
+"id": "clear-husband-05",
+"top": [
+"husband",
+"kids",
+"starter:family"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra sulked all day"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 300,
+"id": "subtle-25",
+"top": [
+"rtduty",
+"starter:misc",
+"starter:family"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "Sunday evening again, forty plastic chairs and one long list of who paid."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 301,
+"id": "distractor-059",
+"top": [
+"starter:misc",
+"health",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 302,
+"id": "clear-husband-08",
+"top": [
+"husband",
+"bakery",
+"starter:misc"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra surprised me with fried noodles after his shift."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"money"
+]
+}
+},
+{
+"i": 303,
+"id": "distractor-053",
+"top": [
+"herbs",
+"starter:causes",
+"starter:family"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Swept the porch and the yard."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 304,
+"id": "overlap-33",
+"top": [
+"husband",
+"kids",
+"starter:work"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra paid for Salsa's swimming fee out of his overtime."
+}
+},
+"second": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Hendra paid for Salsa's swimming fee out of his overtime."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 306,
+"id": "distractor-036",
+"top": [
+"starter:education",
+"herbs",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Tell me three fun facts about volcanoes."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 307,
+"id": "subtle-16",
+"top": [
+"budget",
+"bapak",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 310,
+"id": "distractor-052",
+"top": [
+"starter:misc",
+"loan",
+"husband"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "The coffee at the stall was weak today."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 311,
+"id": "clear-school-08",
+"top": [
+"starter:work",
+"school",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "The foundation sent a new report template and nobody in the office understands it."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 313,
+"id": "clear-herbs-05",
+"top": [
+"herbs",
+"bapak",
+"bakery"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "The kemangi has grown so thick I can barely pick it."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 314,
+"id": "overlap-24",
+"top": [
+"bakery",
+"herbs",
+"starter:misc"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "lemongrass"
+}
+},
+"second": {
+"tag": "herbs",
+"a": {
+"fits": true,
+"evidence": "lemongrass from the roof"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"herbs",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 315,
+"id": "distractor-088",
+"top": [
+"rtduty",
+"husband",
+"starter:identity"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "The lights in the neighbour's house stayed on all night."
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "The lights in the neighbour's house stayed on all night."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 316,
+"id": "subtle-22",
+"top": [
+"husband",
+"starter:values",
+"starter:misc"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "The man I married"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 317,
+"id": "clear-bakery-06",
+"top": [
+"bakery",
+"starter:style",
+"starter:education"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "The mixer would not start for the dough this morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 318,
+"id": "distractor-024",
+"top": [
+"rtduty",
+"starter:beliefs",
+"budget"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 320,
+"id": "distractor-005",
+"top": [
+"starter:misc",
+"husband",
+"kids"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "The neighbour's cat sleeps on my motorbike seat."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 321,
+"id": "distractor-016",
+"top": [
+"starter:misc",
+"health",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 322,
+"id": "overlap-10",
+"top": [
+"budget",
+"bakery",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 323,
+"id": "trap-15",
+"top": [
+"budget",
+"starter:topics",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 324,
+"id": "subtle-20",
+"top": [
+"school",
+"starter:misc",
+"starter:family"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "The note from the kindergarten teacher was kind but I read it three times."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 326,
+"id": "multi-01",
+"top": [
+"husband",
+"starter:family",
+"starter:work"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra's shift starts at six tomorrow."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 328,
+"id": "distractor-096",
+"top": [
+"starter:misc",
+"bapak",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 330,
+"id": "trap-08",
+"top": [
+"budget",
+"herbs",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 333,
+"id": "distractor-043",
+"top": [
+"health",
+"herbs",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 334,
+"id": "distractor-062",
+"top": [
+"school",
+"starter:misc",
+"husband"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "The stationery stall had a new sign."
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "The stationery stall had a new sign."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 337,
+"id": "distractor-010",
+"top": [
+"husband",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "The traffic light at the junction is broken again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 338,
+"id": "subtle-11",
+"top": [
+"bakery",
+"school",
+"starter:misc"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "The tray stuck again, third batch this week."
+}
+},
+"second": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "The tray stuck again, third batch this week."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 339,
+"id": "trap-10",
+"top": [
+"health",
+"starter:education",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 340,
+"id": "multi-13",
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 341,
+"id": "multi-13",
+"top": [
+"bapak",
+"budget",
+"school"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 344,
+"id": "distractor-018",
+"top": [
+"starter:misc",
+"school",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "There was a long queue at the post office."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 345,
+"id": "distractor-070",
+"top": [
+"husband",
+"starter:identity",
+"starter:misc"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "There was no sign of the postman."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 346,
+"id": "subtle-26",
+"top": [
+"starter:identity",
+"herbs",
+"rtduty"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "None"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 349,
+"id": "overlap-26",
+"top": [
+"kids",
+"husband",
+"starter:family"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa ... swimming class and Raka"
+}
+},
+"second": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra took Salsa to her swimming class and Raka stayed with me."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 350,
+"id": "overlap-19",
+"top": [
+"husband",
+"loan",
+"starter:shopping"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband",
+"money"
+]
+}
+},
+{
+"i": 351,
+"id": "multi-22",
+"top": [
+"bapak",
+"budget",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 352,
+"id": "multi-22",
+"top": [
+"starter:medical",
+"health",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 353,
+"id": "multi-22",
+"top": [
+"husband",
+"starter:medical",
+"starter:identity"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra waited outside with the motorbike."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 356,
+"id": "distractor-025",
+"top": [
+"starter:misc",
+"school",
+"health"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "school",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 359,
+"id": "clear-rtduty-04",
+"top": [
+"starter:causes",
+"rtduty",
+"school"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "garbage fee for the RT"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"builtin"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 360,
+"id": "clear-loan-07",
+"top": [
+"loan",
+"starter:money",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 361,
+"id": "multi-04",
+"top": [
+"bakery",
+"starter:shopping",
+"rtduty"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "Two orders came in for Saturday, a bolu and a tart."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 362,
+"id": "multi-04",
+"top": [
+"health",
+"starter:shopping",
+"bakery"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 363,
+"id": "multi-04",
+"top": [
+"husband",
+"herbs",
+"starter:shopping"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra is fixing the gutter on Sunday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 364,
+"id": "clear-budget-03",
+"top": [
+"bapak",
+"budget",
+"loan"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 365,
+"id": "clear-rtduty-05",
+"top": [
+"rtduty",
+"starter:identity",
+"starter:causes"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "Updated the night patrol roster for November."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 366,
+"id": "overlap-23",
+"top": [
+"bakery",
+"herbs",
+"starter:work"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "pandan leaves for the bolu"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"herbs"
+]
+}
+},
+{
+"i": 367,
+"id": "distractor-028",
+"top": [
+"starter:values",
+"health",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 368,
+"id": "distractor-031",
+"top": [
+"starter:places",
+"bapak",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "Walked home the long way because of the flooding."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 369,
+"id": "clear-kids-07",
+"top": [
+"kids",
+"starter:hobbies",
+"starter:family"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa wants to join the swimming club on Sundays."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 370,
+"id": "trap-03",
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 371,
+"id": "distractor-040",
+"top": [
+"herbs",
+"health",
+"starter:misc"
+],
+"sign": false,
+"first": "herbs",
+"asks": {
+"first": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 372,
+"id": "distractor-012",
+"top": [
+"starter:media",
+"health",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 373,
+"id": "clear-budget-02",
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 374,
+"id": "clear-budget-05",
+"top": [
+"starter:values",
+"budget",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 375,
+"id": "clear-school-06",
+"top": [
+"starter:work",
+"school",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "staff meeting...accreditation papers"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 376,
+"id": "overlap-20",
+"top": [
+"rtduty",
+"budget",
+"loan"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "RT dues"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 377,
+"id": "clear-loan-02",
+"top": [
+"loan",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 378,
+"id": "multi-39",
+"top": [
+"bakery",
+"starter:shopping",
+"starter:misc"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": true,
+"evidence": "Weekend orders: bolu, brownies, a tart."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"bakery",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"bakery"
+]
+}
+},
+{
+"i": 379,
+"id": "multi-39",
+"top": [
+"bakery",
+"starter:misc",
+"starter:shopping"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "Not sure if my back can take another long bake."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 380,
+"id": "multi-39",
+"top": [
+"bakery",
+"starter:shopping",
+"rtduty"
+],
+"sign": false,
+"first": "bakery",
+"asks": {
+"first": {
+"tag": "bakery",
+"a": {
+"fits": false,
+"evidence": "The courier is late."
+}
+},
+"second": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "The courier is late."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 381,
+"id": "clear-rtduty-01",
+"top": [
+"rtduty",
+"starter:beliefs",
+"starter:identity"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "Went door to door for the RT dues"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 382,
+"id": "clear-health-02",
+"top": [
+"starter:medical",
+"health",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 383,
+"id": "distractor-074",
+"top": [
+"starter:education",
+"herbs",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "herbs",
+"a": {
+"fits": false,
+"evidence": "What does a pangolin eat?"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 384,
+"id": "distractor-020",
+"top": [
+"starter:places",
+"budget",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 385,
+"id": "trap-09",
+"top": [
+"husband",
+"starter:topics",
+"starter:work"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "Hendra"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 386,
+"id": "multi-27",
+"top": [
+"kids",
+"herbs",
+"starter:values"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Salsa will not eat her vegetables."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school",
+"kids"
+]
+}
+},
+{
+"i": 387,
+"id": "multi-27",
+"top": [
+"budget",
+"loan",
+"bapak"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 388,
+"id": "multi-27",
+"top": [
+"starter:values",
+"rtduty",
+"starter:beliefs"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "rtduty",
+"a": {
+"fits": false,
+"evidence": "The mosque speaker was too loud at dawn."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 390,
+"id": "multi-03",
+"top": [
+"kids",
+"bapak",
+"starter:shopping"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Raka would not wear his shoes this morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 391,
+"id": "multi-03",
+"top": [
+"starter:shopping",
+"husband",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "He finally gave up when I started counting."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 392,
+"id": "multi-03",
+"top": [
+"husband",
+"starter:shopping",
+"starter:values"
+],
+"sign": false,
+"first": "husband",
+"asks": {
+"first": {
+"tag": "husband",
+"a": {
+"fits": true,
+"evidence": "Hendra"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"husband",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"husband"
+]
+}
+},
+{
+"i": 393,
+"id": "clear-rtduty-08",
+"top": [
+"rtduty",
+"starter:style",
+"starter:hobbies"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "reminder for the lane's group chat about this month's RT dues"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 396,
+"id": "clear-school-07",
+"top": [
+"school",
+"rtduty",
+"starter:shopping"
+],
+"sign": false,
+"first": "school",
+"asks": {
+"first": {
+"tag": "school",
+"a": {
+"fits": true,
+"evidence": "Wrote receipts for the uniform sales"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"school",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"school"
+]
+}
+},
+{
+"i": 397,
+"id": "clear-rtduty-02",
+"top": [
+"rtduty",
+"starter:work",
+"starter:medical"
+],
+"sign": false,
+"first": "rtduty",
+"asks": {
+"first": {
+"tag": "rtduty",
+"a": {
+"fits": true,
+"evidence": "Wrote the monthly report for the RT meeting, income and spending."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rtduty",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rtduty"
+]
+}
+},
+{
+"i": 399,
+"id": "distractor-056",
+"top": [
+"starter:places",
+"husband",
+"herbs"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "husband",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+}
+]
+}

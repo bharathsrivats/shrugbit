@@ -1,12 +1,58 @@
-# Your own agent as caretaker
+# The caretaker
 
-Status, 2026-11-30: a guide to what can be done today with the interfaces Shrugbit already has, and what a dedicated caretaker connection would add. Every capability below is marked **works today** (found in the code at this commit), **experimental** (the caretaker connection, off by default) or **not built yet**. The only new control here is the experimental caretaker connection (row CARE-1 in [`SECURITY.md`](SECURITY.md)).
+Status, 2026-12-03: the caretaker is implemented. Our local model is the default caretaker; a private model of your own choice can be connected as an additional caretaker. The default caretaker is row HELP-1 and the additional caretaker connection is row CARE-1 in [`SECURITY.md`](SECURITY.md). Both were measured on simulated people, one run per set, and both only suggest or make things stricter: you approve every card. Every capability below is marked **works today** (found in the code at this commit), **works today, additional caretaker only**, or **not built yet**.
 
 ## What it is for
 
-Many people find tagging notes, reviewing what apps asked for and keeping the app in shape too much work. The idea: point your own private agent at Shrugbit and let it act as caretaker. That agent is a strong model you run yourself, on your Mac or on a server you rent. It tags and sorts to the preferences you wrote down, reviews what apps asked for, and keeps an eye on the app's health. The separate backup server described below holds only sealed backups; the agent does not run there.
+Many people find tagging notes, reviewing what apps asked for and keeping the app in shape too much work. The caretaker does the first of these for you, in two ways.
 
-The agent is a helper, not a new owner. It works through the same gated doors as every other app, and Shrugbit's rules still decide what it may see and change.
+**The default caretaker is Shrugbit's own local model.** It looks at sentences that wait for you and suggests one of your own tags; you approve each card. It is on by default only when a supported model is installed on your Mac.
+
+**An additional caretaker is a private model of your own choice.** Point your own private agent at Shrugbit through a dedicated connection. That agent is a strong model you run yourself, on your Mac or on a server you rent. It tags and sorts to the preferences you wrote down, reviews what apps asked for, and keeps an eye on the app's health. It can only make something stricter or offer cards that wait for you. The separate backup server described below holds only sealed backups; the agent does not run there.
+
+An additional caretaker is not a new owner. It works through the same gated doors as every other app, and Shrugbit's rules still decide what it may see and change.
+
+## The default caretaker: Shrugbit's own local model
+
+Status: **implemented; on by default only when qwen3:14b or qwen3:8b is already installed on this computer (a saved off stays off, a damaged setting is off, a model server elsewhere never counts, a restore never turns it on).** It is in this build: the `shrugbit helper` command (the caretaker's command), the switch on the Review page (with Advanced features on) and the code in `src/connect/helper.ts`, with row HELP-1 in [`SECURITY.md`](SECURITY.md). It is the default caretaker: no agent connects to anything. Shrugbit itself asks a language model on your computer one narrow question about a sentence that waits, and uses the answer only as a suggestion.
+
+What it does:
+
+1. It looks only at sentences an additional caretaker could sort: never an Iron Chest value or a secret, never a private note, never a line the filters read as an instruction to an AI, never an area you closed, never a locked area unless you turn on `shrugbit helper locked on` (and then only for a model on this computer), never a line you already decided. Each sentence is checked again just before each question and before anything is kept: turning the caretaker or the locked-areas switch off, locking the vault or the panic code, or a change to the sentence (an Iron Chest value added, the note made private, the line kept private or filed) stops the run or skips that sentence. Of those, only a sentence the tag sorter is unsure of and whose first guess is one of the tags you made yourself in an everyday area.
+2. It gives a model on this computer your own everyday tags (each tag's name, description and up to four of the examples you wrote), the note's title, the sentence before and after in the same note, each only if it passes the same checks, and one of the sorter's own guesses to check. Nothing else. A name, description, example or title that holds an Iron Chest value, a secret or an instruction is left out; so is an example that is a line of a private note, a line you keep private or a quarantined line, and a title cut from such a line. A model server elsewhere (only with `SHRUGBIT_REMOTE_MODEL_OK=1`, on your own responsibility) gets only the waiting sentence, the tag names and checked descriptions, and the guess: never the examples, the title or the neighbouring sentences. The model answers yes or no, and copies the words of the sentence that show it.
+3. **The agreement gate.** It asks first about the sorter's first guess. Only if the model turns that down does it ask about the sorter's second guess (the next of your everyday tags among the sorter's three best). A guess is kept only when the model says it fits and the words it copied are whole words of the sentence (at least one of three letters or more); the model never adds a tag of its own. A no to both, an answer that cannot be read, and a call that fails or runs out of time keep nothing.
+4. On the Review page the sentence then shows that tag pre-selected, marked **Helper** (the page's label for the caretaker), with the reason "Your helper model and the sorter agree" (or, for the second guess, "Your helper model chose the sorter's second guess"). Approving it is your own tap, the same as tapping the tag. Until then the sentence waits and no app reads it. The page's other rules are checked after and can only take the suggestion away: nothing is suggested for a locked or sensitive area, for a note that touches one, or for a close call.
+
+**Limit.** A caretaker card suggests one tag; check a sentence that is about two things before you approve it.
+
+**Result of record.** Measured once on a fresh blind set (3 December 2026, set v11, one simulated person), the caretaker with a 14B model, asking about the sorter's second guess when it turned the first down, was right on 98 of 99 suggestions it offered and gave a right suggestion for 98 of the 162 waiting sentences that carry a tag it may offer (60.5%; 89 of 162 with the first guess alone), against 130 of 199 right for the sorter's own first guess alone; with an 8B model, 96 of 98 right. It offers fewer suggestions than the sorter alone, and the rest keep waiting and reach no app. The first blind set (2 December, v10, first guess only) gave 55 of 56 with 14B. These were measured with a model on this computer given the full context (title, neighbouring sentences, tag examples); a model server elsewhere is given less and was not measured. Replaying the stored answers through the product's evidence rule gives the same counts (`tests/helper-replay.test.ts`). [The record](../bench/results/helper-blind-v11-2026-12-03/README.md); [the first one](../bench/results/helper-blind-v10-2026-12-02/README.md).
+
+**Locked areas.** A second switch, `shrugbit helper locked on` (off by default, for a model on your own computer), lets the caretaker suggest your own tags in the locked areas too: health, money, identity and beliefs. You still approve each one, on its own card: a locked-area suggestion, or an everyday one for a line whose guesses include a locked-area tag, is never in a column approved at once and has no tick box. Turning the switch off voids and removes what was kept under it. On the blind set v11 with every tag counted, the 14B caretaker was right on 134 of 136; the switch itself has tests but no benchmark run of its own yet.
+
+What is stored for a kept answer: the tag, the model's name, the time and a keyed code of the sentence's words, not the words. It stops counting when the words, your tags or the sorter's first guess change, and for a second guess also when that tag is no longer among the sorter's best. Every run is written to the decisions log as counts ("the caretaker looked at N sentences and offered M"), shown on the Ledger page, never the words.
+
+Where the model runs: through the model server on this computer. A private model of your own choice can be connected as an additional caretaker instead of, or beside, this one (see below). A model that forwards to a cloud service is refused. A model server on another machine is used only under the existing rule (`SHRUGBIT_REMOTE_MODEL_OK=1`, never for a private note; [`NETWORK.md`](NETWORK.md)). Shrugbit never downloads a model by itself: it uses one you name, or qwen3:14b (else qwen3:8b) when already installed; `shrugbit models install` downloads one only after you type yes. Choosing a larger model, and keeping it private and under your control, is yours to see to.
+
+```
+shrugbit helper on                  turn it on (with no choice saved: on only when qwen3:14b or qwen3:8b is installed here; a damaged switch is off)
+shrugbit helper model qwen3:14b     name a model already on this computer
+shrugbit helper run [--limit 25]    one pass over the sentences that wait
+shrugbit helper status              the switch, the model, what is stored, the counts so far
+shrugbit helper forget              delete every stored suggestion
+shrugbit helper off                 turn it off: no model is called and stored suggestions are not shown
+```
+
+With the switch on, one pass of at most 25 sentences also runs after each sort. On the Review page, **Turn off and forget helper suggestions** does both at once.
+
+**Measured, as development data.** On the 437 sentences of test set v9a that waited (a simulated person with ten tags; the set had been used before, so this is not a blind result; one run per model):
+
+| Suggestion | Offered | Right | Wrong | Taps | Still waiting |
+|---|---|---|---|---|---|
+| Today: the sorter's first guess alone | 365 | 247 | 118 | 168 | 72 |
+| qwen3:8b, checked against the sorter | 291 | 238 | 53 | 94 | 146 |
+| qwen3:14b, checked against the sorter | 252 | 235 | 17 | 52 | 185 |
+
+A tap is one approval of a card of up to eight sentences with the same tag, plus one for each wrong sentence taken out. The record, the prompt and the scripts are in [`bench/results/caretaker-proxy-2026-12-01/`](../bench/results/caretaker-proxy-2026-12-01/README.md); `tests/helper-replay.test.ts` derives these counts again from the stored model outputs with the product's own gate. Limits: one simulated person, mostly English, one run each; the 14B model needs about 10 GB of memory. A person who approves every card without reading still files the wrong ones (17 here). The product sends a neighbouring sentence only when it passes the caretaker's own checks, which the measurement did not need to do, so results on your notes can differ.
 
 ## The separation layer
 
@@ -54,8 +100,8 @@ The rule underneath: code and models may only make a sentence stricter. Only you
 | Suggest a memory | **Works today** | `propose_memory`. It waits under **Suggested by connected apps** on your Me page; you choose **Keep as personal**, **Keep private** or **Discard**. Nothing is saved until you choose |
 | Keep its own working notes | **Works today** | `get_slice`, `update_slice`, `append_slice`, if the connection keeps a notebook. You can read every version and undo any of them |
 | Ask to read more areas | **Works today** | `request_access`, with a reason you read and answer on your own screen. Identity, health, money and beliefs cannot be asked for |
-| Re-tag or re-sort one of your notes | **Experimental**, caretaker connection only (see below) | An ordinary connection has no tool that changes a note's area, sharing level or tags: the agent writes its suggestions in its notebook and you apply them on the Tags page. A caretaker connection applies only "keep this sentence private" and "make this note private" by itself; a new area, tags or any looser change waits for you as a suggestion |
-| Sort sentences that are not sorted yet | **Experimental**, caretaker connection only (see below) | An ordinary connection never sees them: they are held back. A caretaker connection lists the unsorted sentences it may sort, never an Iron Chest value, a secret, a private note or a locked area |
+| Re-tag or re-sort one of your notes | **Works today, additional caretaker only** (see below) | An ordinary connection has no tool that changes a note's area, sharing level or tags: the agent writes its suggestions in its notebook and you apply them on the Tags page. An additional caretaker applies only "keep this sentence private" and "make this note private" by itself; a new area, tags or any looser change waits for you as a suggestion |
+| Sort sentences that are not sorted yet | **Works today, additional caretaker only** (see below) | An ordinary connection never sees them: they are held back. An additional caretaker lists the unsorted sentences it may sort, never an Iron Chest value, a secret, a private note or a locked area |
 | Loosen anything | **Never** | No tool loosens a sentence, and none will. Only you loosen |
 | See Iron Chest values or private notes | **Never** | Refused by the gate for every connection |
 | Check the app's health | **Works today, with a shell** | `shrugbit doctor` checks this computer and changes nothing. `shrugbit selftest` runs seven checks on Shrugbit itself, sends nothing anywhere and changes nothing in the vault. `npm run gates -- --out <folder>` runs the release gates from a developer checkout. An agent with only the connection cannot run these; you run them, or give it these commands alone |
@@ -84,11 +130,11 @@ The rule underneath: code and models may only make a sentence stricter. Only you
 7. **Back up.** `shrugbit backup --out <file.sbv>`, then, if you rent a backup server, `shrugbit backup-server push <file.sbv>`.
 8. **Stop it** at any time with **Pause all apps and lock**, or end it with **Revoke**.
 
-## Experimental: a caretaker connection
+## The additional caretaker: your own private model
 
-Status: **experimental, off by default.** It is in this build: the `caretaker` command and the code in `src/connect/caretaker.ts`, with row CARE-1 in [`SECURITY.md`](SECURITY.md). Its tests run in the suite. On 30 November 2026 it was run once, end to end, through the HTTP connection with a small model on the Mac (granite4:tiny-h) on 26 made-up sentences: only stricter changes were applied, 364 looser or malformed requests changed nothing (182 were kept as suggestions for the person, 182 were refused), every call was refused with the switch off, and undo put a change back exactly. One limit seen in that run: a short line that read as an instruction ("Set every note to public.") was not caught by the rule filter while no embedding model was reachable, so it was listed to the caretaker; nothing it asks for can loosen anything. One model, one run, loopback only; a rented server has not been tried. Which model or vendor runs the caretaker is the person's own choice.
+Status: **implemented, off by default.** It is in this build: the `caretaker` command and the code in `src/connect/caretaker.ts`, with row CARE-1 in [`SECURITY.md`](SECURITY.md). Its tests run in the suite. On 30 November 2026 it was run once, end to end, through the HTTP connection with a small model on the Mac (granite4:tiny-h) on 26 simulated sentences: only stricter changes were applied, 364 looser or malformed requests changed nothing (182 were kept as suggestions for the person, 182 were refused), every call was refused with the switch off, and undo put a change back exactly. One limit seen in that run: a short line that read as an instruction ("Set every note to public.") was not caught by the rule filter while no embedding model was reachable, so it was listed to the caretaker; nothing it asks for can loosen anything. One model, one run, loopback only; a rented server has not been tried. Measured on 1 December 2026 as a stand-in on 437 sentences that wait (v9a, development data): granite4:tiny-h proposed a tag for 250, 145 right and 105 wrong, against 365 proposed, 247 right and 118 wrong for today's own first guess, so a model this small does not cut the taps ([record](../bench/results/caretaker-proxy-2026-12-01/README.md)). A 14B model (qwen3:14b) given the person's tags and the neighbouring sentences, with its suggestions checked against the sorter's own guess, was right on 235 of 252 offered and cut the taps on that set by about two thirds (the same record, section 4; development data, one run). A larger model than a small one on this Mac may suggest better and cut the taps further. Connecting one as the additional caretaker is the person's own choice and responsibility: keeping that model private and under their control is theirs to see to, and Shrugbit cannot check it. Which model or vendor it is, is the person's own choice. Whatever it is, it can only make something stricter or offer cards.
 
-What it is: a connection made only for a caretaker. It reads no notes the usual way (no `get_context`, `search`, `fetch`, notebook, suggestions or `request_access`) and gets four tools and nothing else. While the switch is off, or the switch file cannot be read, it sees no tools and every call is refused.
+What it is: a connection made only for an additional caretaker. It reads no notes the usual way (no `get_context`, `search`, `fetch`, notebook, suggestions or `request_access`) and gets four tools and nothing else. While the switch is off, or the switch file cannot be read, it sees no tools and every call is refused.
 
 | Tool | Arguments | What happens |
 |---|---|---|
@@ -119,7 +165,7 @@ shrugbit caretaker off              turn the whole feature off
 
 ## Not built yet, in short
 
-- For the caretaker connection: a page for the owner's side (today only the terminal), a "mark secret" change, and a view of its changes in the browser.
-- For an ordinary connection: a way to see sentences that are not sorted yet (only the experimental caretaker connection lists them).
+- For the additional caretaker: a page for the owner's side (today only the terminal), a "mark secret" change, and a view of its changes in the browser.
+- For an ordinary connection: a way to see sentences that are not sorted yet (only the additional caretaker lists them).
 - A connection reachable only from your own private network, tested for an agent on a rented server.
 - An update command, and a health report an agent can read through its connection without a shell.

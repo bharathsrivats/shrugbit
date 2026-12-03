@@ -32,7 +32,7 @@ describe('the proof page', () => {
   it('shows every NOT MET claim, with the same markup and in the same list as the met ones', () => {
     const notMet = articles.filter(a => a.includes('class="status notmet">NOT MET<'));
     expect(notMet.length).toBeGreaterThanOrEqual(10);
-    for (const id of ['gateA1', 'tags.first-run.v3', 'tags.first-run.v8.two-embedders', 'tags.first-run.v9.pooled', 'g4.profile-compiler.first-runs', 'g4.profile-compiler.v6-first-run']) {
+    for (const id of ['tags.first-run.v3', 'tags.first-run.v8.two-embedders', 'tags.first-run.v9.pooled', 'g4.profile-compiler.first-runs', 'g4.profile-compiler.v6-first-run']) {
       expect(notMet.some(a => a.includes(`<h3>${id}</h3>`)), id).toBe(true);
     }
     // A label that says NOT MET in the registry is never shown as met or only measured.
@@ -44,11 +44,14 @@ describe('the proof page', () => {
     expect(html).not.toMatch(/\.claim\.notmet\s*\{[^}]*(padding|font-size|margin|max-height|height)/);
   });
 
-  it('calls gate A1 NOT MET, and every first run on the tag layer NOT MET', () => {
-    expect(reg.gateA1.status).toBe('NOT MET');
-    expect(html).toContain('Gate A1 as a whole is NOT MET.');
-    expect(html).not.toMatch(/Gate A1 as a whole is MET/);
+  it('states gate A1 as the registry does, and every first run v3 to v9 on the tag layer NOT MET', () => {
+    expect(reg.gateA1.status).toBe('MET');
+    expect(html).toContain(`Gate A1 as a whole is MET for ${reg.gateA1.scope}.`);
+    expect(html).not.toMatch(/Gate A1 as a whole is NOT MET/);
     for (const a of articles.filter(x => /<h3>tags\.first-run\./.test(x))) expect(a).toContain('class="status notmet">NOT MET<');
+    // the claims of record are drawn as met; three tags, over the taps bar, is drawn as not met
+    for (const id of reg.gateA1.record) expect(articles.some(a => a.includes(`<h3>${id}</h3>`) && a.includes('class="status met">MET<')), id).toBe(true);
+    expect(articles.some(a => a.includes('<h3>tags.a1.v12c.notaps.k3</h3>') && a.includes('class="status notmet">NOT MET<'))).toBe(true);
   });
 
   it('counts add up: entries = met + not met + measured', () => {

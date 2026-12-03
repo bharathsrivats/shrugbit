@@ -72,7 +72,7 @@ Shrugbit is an alpha. [The box at the end](#what-this-is-not-yet) says what it d
 
 ## 6. Backup codes pasted into a note
 
-**The situation.** A person pastes the backup codes from their bank into a note, as people do: "Backup codes for the bank: 2K9M-71QW 5T3R-88LD 7H4V-20BP 1J6N-95ZC" (made up).
+**The situation.** A person pastes the backup codes from their bank into a note, as people do: "Backup codes for the bank: 2K9M-71QW 5T3R-88LD 7H4V-20BP 1J6N-95ZC" (simulated).
 
 **What the app was asked.** A tester pasted four ordinary wordings like it. All four reached a connected app, the standby copy and the export. That was the defect.
 

@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import { approvalsFor, approvedForSend, cleanHold, everywhereList, guardPerTool, heldKind, keptBlocked, listHolds, MAX_DESTINATION, ONCE_MS, openPasses, type OpenPass, sharedMailDomain, approvedLists, type ApprovedList } from '../guard/destinations.js';
 import { CUT_WORDS, mayBeCut } from '../guard/destination-rules.js';
-import { guessingServers, recentResets, RESET_SHOWN_DAYS } from '../guard/guesses.js';
+import { ALL_APPS, guessingServers, recentResets, RESET_SHOWN_DAYS } from '../guard/guesses.js';
 import { probeHolds, PROBE_K } from '../connect/probe.js';
 import { loadGrants } from '../connect/grants.js';
 import { planWrap, wrapState, type WrapPlan } from '../guard/wrap.js';
@@ -261,7 +261,7 @@ function guessingCard(apps: NonNullable<GuardView['guessing']>, resets: NonNulla
   const resetRows = resets.map(r => `<li>guess budget reset for <b>${shown(r.server, 80)}</b> at ${when(r.at, false)} <span class="muted">(${r.by === 'command' ? 'from the command' : 'from this page'})</span></li>`).join('');
   const resetPart = resets.length ? `<p class="hint">Resets in the last ${RESET_SHOWN_DAYS} days. If you did not do one of these, something on this computer let an app guess again: find out what before you reset anything.</p><ul class="guess-resets">${resetRows}</ul>` : '';
   if (!apps.length) return `<div class="card" id="guess-resets"><h2>Guess budget resets</h2>${resetPart}</div>`;
-  const rows = apps.map(a => `<li><b>${shown(a.server, 80)}</b> <span class="muted">held since ${when(a.since, false)}, numbers of ${esc(a.lengths.sort().join(', '))} digits</span> <button type="button" data-action="guard-reset-guesses" data-server="${encodeURIComponent(a.server)}">${LET_IT_CONTINUE}</button></li>`).join('');
+  const rows = apps.map(a => `<li><b>${shown(a.server, 80)}</b> <span class="muted">${a.server === ALL_APPS ? 'every app\'s numbers counted together, so every app is held; ' : ''}held since ${when(a.since, false)}, numbers of ${esc(a.lengths.sort().join(', '))} digits</span> <button type="button" data-action="guard-reset-guesses" data-server="${encodeURIComponent(a.server)}">${LET_IT_CONTINUE}</button></li>`).join('');
   return `<div class="card" id="guessing"><h2><span class="pill pill-warn">Looks like guessing</span></h2>
 <p class="basic">These apps sent many different short numbers, like guessing a PIN. Their calls are held and nothing was sent. Let it continue only if you know why: it then gets a fresh count.</p>
 <p class="adv">These tool servers' apps have sent many different short numbers, the length of a number you keep in the Iron Chest. That is what guessing a PIN or a short code looks like, so Guard holds every call that carries such a number and tells the app a person must let it continue. Nothing was sent. Let it continue only if you know why it was sending numbers: letting it continue gives it a fresh count from that moment (the numbers it sent before are not counted again), and a guesser gets its first few guesses again.</p>

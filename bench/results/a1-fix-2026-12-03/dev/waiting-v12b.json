@@ -1,0 +1,6178 @@
+{
+"what": "Set v12b as the sorter saw it (stored scores of one run, model embeddinggemma:300m-qat-q8_0): every sentence in note order, whether it waited for the person under the shipped Strict rule (held), and the sorter's three best classes (top; a class that is not one of userTags is a built-in tag).",
+"set": "v12b",
+"userTags": [
+"committee",
+"health",
+"home",
+"khaled",
+"kids",
+"loan",
+"mother",
+"pigeons",
+"rana",
+"shop"
+],
+"rows": [
+{
+"id": "distractor-024",
+"kind": "distractor",
+"note": "note-a-boy-on",
+"text": "A boy on a scooter almost hit a lamp post.",
+"truth": [],
+"held": true,
+"top": [
+"kids",
+"pigeons",
+"starter:hobbies"
+],
+"title": "A boy on"
+},
+{
+"id": "distractor-077",
+"kind": "distractor",
+"note": "note-a-cat-sat",
+"text": "A cat sat on the hood of my car.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:misc",
+"kids"
+],
+"title": "A cat sat"
+},
+{
+"id": "distractor-040",
+"kind": "distractor",
+"note": "note-a-friend-from",
+"text": "A friend from school added me on facebook.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"health",
+"starter:family"
+],
+"title": "A friend from"
+},
+{
+"id": "overlap-32",
+"kind": "overlap",
+"note": "note-a-good-sales",
+"text": "A good sales week meant we finally paid the water tanker.",
+"truth": [
+"shop",
+"home"
+],
+"held": true,
+"top": [
+"loan",
+"home",
+"shop"
+],
+"title": "A good sales"
+},
+{
+"id": "clear-pigeons-04",
+"kind": "clear",
+"note": "note-a-hawk-circled",
+"text": "A hawk circled the loft this evening.",
+"truth": [
+"pigeons"
+],
+"held": false,
+"top": [
+"pigeons",
+"starter:identity",
+"committee"
+],
+"title": "A hawk circled"
+},
+{
+"id": "distractor-063",
+"kind": "distractor",
+"note": "note-a-lady-at",
+"text": "A lady at the bus stop gave me a mint.",
+"truth": [],
+"held": true,
+"top": [
+"mother",
+"starter:misc",
+"health"
+],
+"title": "A lady at"
+},
+{
+"id": "trap-13",
+"kind": "trap",
+"note": "note-a-man-at-2",
+"text": "A man at the mosque said his back is finished from carrying cement.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"starter:work"
+],
+"title": "A man at"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-a-man-at",
+"text": "A man at the mosque told me his son just got engaged.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:family"
+],
+"title": "A man at"
+},
+{
+"id": "distractor-084",
+"kind": "distractor",
+"note": "note-a-man-was",
+"text": "A man was selling pens at the traffic light.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"starter:misc",
+"starter:education"
+],
+"title": "A man was"
+},
+{
+"id": "distractor-070",
+"kind": "distractor",
+"note": "note-a-neighbour-told",
+"text": "A neighbour told me his washing machine broke.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"committee",
+"loan"
+],
+"title": "A neighbour told"
+},
+{
+"id": "distractor-003",
+"kind": "distractor",
+"note": "note-a-stranger-on",
+"text": "A stranger on the bus was talking loudly on the phone.",
+"truth": [],
+"held": true,
+"top": [
+"kids",
+"starter:media",
+"starter:misc"
+],
+"title": "A stranger on"
+},
+{
+"id": "distractor-039",
+"kind": "distractor",
+"note": "note-a-tourist-asked",
+"text": "A tourist asked me for directions to the citadel.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"khaled",
+"rana"
+],
+"title": "A tourist asked"
+},
+{
+"id": "distractor-082",
+"kind": "distractor",
+"note": "note-a-truck-lost",
+"text": "A truck lost its load of watermelons on the highway.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"kids",
+"starter:work"
+],
+"title": "A truck lost"
+},
+{
+"id": "distractor-030",
+"kind": "distractor",
+"note": "note-a-woman-downstairs",
+"text": "A woman downstairs was singing while hanging laundry.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"mother",
+"starter:media"
+],
+"title": "A woman downstairs"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-abu-hamdi-s-truck",
+"text": "Abu Hamdi's truck is late every Monday and the shelves go bare.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"kids"
+],
+"title": "Abu Hamdi's truck"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-abu-hamdi-wants",
+"text": "Abu Hamdi wants cash for the breakers while the bank wants its payment too.",
+"truth": [
+"shop",
+"loan"
+],
+"held": true,
+"top": [
+"khaled",
+"committee",
+"loan"
+],
+"title": "Abu Hamdi wants"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-abu-mahmoud-next",
+"text": "Abu Mahmoud next door got his bank loan approved yesterday.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"loan",
+"kids"
+],
+"title": "Abu Mahmoud next"
+},
+{
+"id": "subtle-04",
+"kind": "subtle",
+"note": "note-abu-nabil-asked",
+"text": "Abu Nabil asked again whether I am keeping up with my payments.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"khaled",
+"loan",
+"starter:money"
+],
+"title": "Abu Nabil asked"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-after-fajr",
+"text": "Walked 30 minutes after fajr and felt better.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"khaled",
+"starter:medical"
+],
+"title": "After fajr"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-after-fajr",
+"text": "Two pigeons are sitting on eggs.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"starter:misc",
+"khaled"
+],
+"title": "After fajr"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-after-fajr",
+"text": "Rana wants to repaint the sewing corner.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"khaled",
+"shop"
+],
+"title": "After fajr"
+},
+{
+"id": "overlap-16",
+"kind": "overlap",
+"note": "note-after-the-instalment",
+"text": "After the instalment there is almost nothing left for groceries.",
+"truth": [
+"home",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"home"
+],
+"title": "After the instalment"
+},
+{
+"id": "overlap-29",
+"kind": "overlap",
+"note": "note-akhadt-40-from",
+"text": "Akhadt 40 from the till for the house groceries.",
+"truth": [
+"shop",
+"home"
+],
+"held": true,
+"top": [
+"home",
+"starter:shopping",
+"khaled"
+],
+"title": "Akhadt 40 from"
+},
+{
+"id": "distractor-008",
+"kind": "distractor",
+"note": "note-alwehdat-won-two",
+"text": "Al-Wehdat won two nil.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"starter:media"
+],
+"title": "AlWehdat won two"
+},
+{
+"id": "distractor-027",
+"kind": "distractor",
+"note": "note-ate-falafel-for",
+"text": "Ate falafel for lunch at the stand near the roundabout.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:causes",
+"home"
+],
+"title": "Ate falafel for"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-august-hope",
+"text": "Khaled promised to visit in August.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:medical",
+"starter:topics"
+],
+"title": "August hope"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-august-hope",
+"text": "The bank asked for a copy of my ID.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"starter:identity",
+"loan",
+"starter:money"
+],
+"title": "August hope"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-august-hope",
+"text": "Rana ordered a roll of black silk.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"starter:shopping",
+"starter:work"
+],
+"title": "August hope"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-bank-errand",
+"text": "Went to the branch to ask about a grace period.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"title": "Bank errand"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-bank-errand",
+"text": "The line at the bakery was huge.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"starter:causes",
+"starter:shopping"
+],
+"title": "Bank errand"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-bank-errand",
+"text": "Rana says her machine is making a strange noise.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"loan",
+"starter:media"
+],
+"title": "Bank errand"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-bent-for-keys",
+"text": "My back seized up when I bent for my keys.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"committee",
+"starter:medical"
+],
+"title": "Bent for keys"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-bent-for-keys",
+"text": "The bank sent the new payment schedule.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"committee",
+"starter:identity"
+],
+"title": "Bent for keys"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-bent-for-keys",
+"text": "Omar says he wants to be a pilot.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"starter:work"
+],
+"title": "Bent for keys"
+},
+{
+"id": "clear-health-02",
+"kind": "clear",
+"note": "note-blood-pressure-at",
+"text": "Blood pressure at the pharmacy was 145 over 92 for me.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"title": "Blood pressure at"
+},
+{
+"id": "clear-loan-09",
+"kind": "clear",
+"note": "note-borrowed-300-from",
+"text": "Borrowed 300 from cousin Waleed and I must return it by Ramadan.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"khaled",
+"starter:money"
+],
+"title": "Borrowed 300 from"
+},
+{
+"id": "clear-pigeons-02",
+"kind": "clear",
+"note": "note-bought-a-25",
+"text": "Bought a 25 kilo sack of wheat and vetch for the birds.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"home",
+"starter:shopping"
+],
+"title": "Bought a 25"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-brand-change",
+"text": "Mum's tablets are a different brand now.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:shopping",
+"kids"
+],
+"title": "Brand change"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-brand-change",
+"text": "They are cheaper but she says they taste bad.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:shopping",
+"health"
+],
+"title": "Brand change"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-brand-change",
+"text": "The bus was late.",
+"truth": [],
+"held": true,
+"top": [
+"kids",
+"starter:work",
+"starter:shopping"
+],
+"title": "Brand change"
+},
+{
+"id": "clear-loan-03",
+"kind": "clear",
+"note": "note-called-the-bank",
+"text": "Called the bank officer about moving the due date.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"title": "Called the bank"
+},
+{
+"id": "distractor-055",
+"kind": "distractor",
+"note": "note-changed-the-batteries",
+"text": "Changed the batteries in the wall clock.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"committee",
+"pigeons"
+],
+"title": "Changed the batteries"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-check-up",
+"text": "Mum has to fast for her blood test.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"health",
+"starter:values"
+],
+"title": "Check-up"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-check-up",
+"text": "I should do mine too.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"loan",
+"mother"
+],
+"title": "Check-up"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-check-up",
+"text": "The film starts at nine.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"health",
+"mother"
+],
+"title": "Check-up"
+},
+{
+"id": "distractor-053",
+"kind": "distractor",
+"note": "note-cleaned-the-windows",
+"text": "Cleaned the windows with vinegar.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"shop",
+"health"
+],
+"title": "Cleaned the windows"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-clearing-it",
+"text": "Told Abu Nabil I will clear the loan by spring.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"khaled",
+"starter:money"
+],
+"title": "Clearing it"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-clearing-it",
+"text": "The electric heater in the cafe was off.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"health",
+"starter:misc"
+],
+"title": "Clearing it"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-clearing-it",
+"text": "A pigeon with a green ring landed on our roof.",
+"truth": [
+"pigeons"
+],
+"held": false,
+"top": [
+"pigeons",
+"starter:identity",
+"committee"
+],
+"title": "Clearing it"
+},
+{
+"id": "subtle-13",
+"kind": "subtle",
+"note": "note-climbing-to-the",
+"text": "Climbing to the roof leaves me out of breath now.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"committee",
+"mother"
+],
+"title": "Climbing to the"
+},
+{
+"id": "distractor-014",
+"kind": "distractor",
+"note": "note-cold-morning-wore",
+"text": "Cold morning, wore the old jacket.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"home",
+"starter:shopping"
+],
+"title": "Cold morning wore"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-cold-week",
+"text": "Fed the birds and cleaned their water.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"home",
+"starter:causes"
+],
+"title": "Cold week"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-cold-week",
+"text": "It is so cold this week.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"home",
+"starter:places"
+],
+"title": "Cold week"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-cold-week",
+"text": "Electricity was 52 this month, up from last.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"starter:topics"
+],
+"title": "Cold week"
+},
+{
+"id": "clear-committee-01",
+"kind": "clear",
+"note": "note-collected-90-from",
+"text": "Collected 90 from five flats for the lift fund.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"home",
+"loan"
+],
+"title": "Collected 90 from"
+},
+{
+"id": "clear-shop-06",
+"kind": "clear",
+"note": "note-counted-the-till",
+"text": "Counted the till tonight and it matches the book.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"committee",
+"home",
+"loan"
+],
+"title": "Counted the till"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-cousin-news",
+"text": "Khaled's visa came through for Doha.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:places",
+"starter:family"
+],
+"title": "Cousin news"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-cousin-news",
+"text": "My cousin Ayman got engaged.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"shop"
+],
+"title": "Cousin news"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-cousin-news",
+"text": "The rent is due on the 1st.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"starter:family",
+"loan",
+"rana"
+],
+"title": "Cousin news"
+},
+{
+"id": "clear-health-05",
+"kind": "clear",
+"note": "note-day-four-without",
+"text": "Day four without a cigarette.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"shop"
+],
+"title": "Day four without"
+},
+{
+"id": "distractor-052",
+"kind": "distractor",
+"note": "note-defrosted-the-freezer",
+"text": "Defrosted the freezer.",
+"truth": [],
+"held": true,
+"top": [
+"home",
+"committee",
+"starter:topics"
+],
+"title": "Defrosted the freezer"
+},
+{
+"id": "clear-shop-09",
+"kind": "clear",
+"note": "note-delivery-from-the",
+"text": "Delivery from the wholesaler, two boxes short.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"shop",
+"loan"
+],
+"title": "Delivery from the"
+},
+{
+"id": "clear-health-04",
+"kind": "clear",
+"note": "note-dentist-says-i",
+"text": "Dentist says I need a filling on the left side.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:money"
+],
+"title": "Dentist says I"
+},
+{
+"id": "trap-15",
+"kind": "trap",
+"note": "note-diabetes-affects-millions",
+"text": "Diabetes affects millions of people in the Gulf, the radio said.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"starter:topics"
+],
+"title": "Diabetes affects millions"
+},
+{
+"id": "overlap-14",
+"kind": "overlap",
+"note": "note-did-not-make",
+"text": "Did not make enough in sales to cover the bank payment.",
+"truth": [
+"shop",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"shop",
+"starter:money"
+],
+"title": "Did not make"
+},
+{
+"id": "distractor-044",
+"kind": "distractor",
+"note": "note-did-not-see",
+"text": "Did not see a single taxi on the ring road.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:identity",
+"health"
+],
+"title": "Did not see"
+},
+{
+"id": "distractor-056",
+"kind": "distractor",
+"note": "note-dinner-was-lentil",
+"text": "Dinner was lentil soup and bread.",
+"truth": [],
+"held": true,
+"top": [
+"home",
+"starter:misc",
+"starter:medical"
+],
+"title": "Dinner was lentil"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-dispatch",
+"text": "Yalla, the shipment from Amman arrives tomorrow.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"rana"
+],
+"title": "Dispatch"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-dispatch",
+"text": "Rana made ma3moul for the visitors.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"khaled",
+"starter:topics"
+],
+"title": "Dispatch"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-dispatch",
+"text": "The bus stop has a new shelter.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:topics",
+"kids"
+],
+"title": "Dispatch"
+},
+{
+"id": "trap-03",
+"kind": "trap",
+"note": "note-do-clinics-in",
+"text": "Do clinics in Amman charge more than clinics in Zarqa?",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"mother",
+"shop"
+],
+"title": "Do clinics in"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-doctor-day",
+"text": "Saw Dr Haddad about my blood pressure.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"mother"
+],
+"title": "Doctor day"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-doctor-day",
+"text": "Layan's friends are coming over on Saturday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"mother"
+],
+"title": "Doctor day"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-doctor-day",
+"text": "Rain again.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"title": "Doctor day"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-documents",
+"text": "Need the guarantor form signed by Abu Nabil.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"khaled",
+"starter:identity"
+],
+"title": "Documents"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-documents",
+"text": "Omar has a recital on Monday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"rana"
+],
+"title": "Documents"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-documents",
+"text": "The post office queue was endless.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"committee",
+"loan"
+],
+"title": "Documents"
+},
+{
+"id": "clear-khaled-09",
+"kind": "clear",
+"note": "note-draft-a-birthday",
+"text": "Draft a birthday message for my brother Khaled in Dubai.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:style",
+"starter:family"
+],
+"title": "Draft a birthday"
+},
+{
+"id": "clear-loan-07",
+"kind": "clear",
+"note": "note-draft-a-polite",
+"text": "Draft a polite email to the bank asking to reduce my monthly instalment.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:style",
+"starter:values"
+],
+"title": "Draft a polite"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-dubai-voice-note",
+"text": "Khaled sent a long voice note about Dubai traffic.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:style",
+"starter:places"
+],
+"title": "Dubai voice note"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-dubai-voice-note",
+"text": "Hajja Fatima asked for her glasses.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"starter:misc"
+],
+"title": "Dubai voice note"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-dubai-voice-note",
+"text": "Collected the building fee from flat 4 and flat 5.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"khaled",
+"committee",
+"starter:places"
+],
+"title": "Dubai voice note"
+},
+{
+"id": "distractor-005",
+"kind": "distractor",
+"note": "note-dust-blowing-in",
+"text": "Dust blowing in from the desert all afternoon.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"shop",
+"starter:causes"
+],
+"title": "Dust blowing in"
+},
+{
+"id": "clear-home-07",
+"kind": "clear",
+"note": "note-eggs-rice-oil",
+"text": "Eggs, rice, oil, tea, sugar.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"starter:misc",
+"home",
+"starter:hobbies"
+],
+"title": "Eggs rice oil"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-eid-prep",
+"text": "Rana is sewing Eid outfits for her clients.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"khaled",
+"shop"
+],
+"title": "Eid prep"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-eid-prep",
+"text": "The bakery near us is closed for Eid.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:shopping"
+],
+"title": "Eid prep"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-eid-prep",
+"text": "Khaled will land at 6am on the 14th.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"shop",
+"starter:topics"
+],
+"title": "Eid prep"
+},
+{
+"id": "clear-home-02",
+"kind": "clear",
+"note": "note-electricity-bill-came",
+"text": "Electricity bill came to 46 this month.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"shop",
+"starter:money"
+],
+"title": "Electricity bill came"
+},
+{
+"id": "clear-rana-05",
+"kind": "clear",
+"note": "note-evening-2",
+"text": "Rana wants to visit her sister Dalal in Madaba on Friday.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"khaled",
+"starter:family"
+],
+"title": "Evening"
+},
+{
+"id": "clear-khaled-04",
+"kind": "clear",
+"note": "note-evening-3",
+"text": "Khaled's daughter Lina turned 5, sent her a message.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"kids",
+"rana"
+],
+"title": "Evening"
+},
+{
+"id": "subtle-29",
+"kind": "subtle",
+"note": "note-evening-4",
+"text": "My only brother has been in the Gulf for nine years.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"shop",
+"starter:beliefs"
+],
+"title": "Evening"
+},
+{
+"id": "overlap-12",
+"kind": "overlap",
+"note": "note-evening-5",
+"text": "Can the shop sales cover the bank payment next month?",
+"truth": [
+"shop",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"shop",
+"starter:money"
+],
+"title": "Evening"
+},
+{
+"id": "overlap-34",
+"kind": "overlap",
+"note": "note-evening-6",
+"text": "Layan named the new squeaker Baklawa.",
+"truth": [
+"pigeons",
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"pigeons",
+"rana"
+],
+"title": "Evening"
+},
+{
+"id": "trap-20",
+"kind": "trap",
+"note": "note-evening-7",
+"text": "Mum always told me to see a doctor about this back pain, and she is right.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"title": "Evening"
+},
+{
+"id": "clear-kids-01",
+"kind": "clear",
+"note": "note-evening",
+"text": "Layan has a maths test on Wednesday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:education"
+],
+"title": "Evening"
+},
+{
+"id": "distractor-091",
+"kind": "distractor",
+"note": "note-explain-how-a",
+"text": "Explain how a fridge works in simple words.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"shop",
+"starter:style"
+],
+"title": "Explain how a"
+},
+{
+"id": "clear-mother-09",
+"kind": "clear",
+"note": "note-eye-clinic-for",
+"text": "Eye clinic for mum on Tuesday.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"health",
+"starter:causes"
+],
+"title": "Eye clinic for"
+},
+{
+"id": "distractor-058",
+"kind": "distractor",
+"note": "note-fajr-was-cold",
+"text": "Fajr was cold, the mosque floor felt like ice.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"starter:misc"
+],
+"title": "Fajr was cold"
+},
+{
+"id": "distractor-095",
+"kind": "distractor",
+"note": "note-films-to-watch",
+"text": "Films to watch: Wadjda, Capernaum, Theeb.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:places",
+"starter:causes"
+],
+"title": "Films to watch"
+},
+{
+"id": "distractor-046",
+"kind": "distractor",
+"note": "note-fixed-the-hinge",
+"text": "Fixed the hinge on the kitchen cabinet.",
+"truth": [],
+"held": true,
+"top": [
+"committee",
+"shop",
+"pigeons"
+],
+"title": "Fixed the hinge"
+},
+{
+"id": "clear-committee-09",
+"kind": "clear",
+"note": "note-flat-3-did",
+"text": "Flat 3 did not agree to the repaint.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"shop",
+"starter:family"
+],
+"title": "Flat 3 did"
+},
+{
+"id": "clear-committee-02",
+"kind": "clear",
+"note": "note-flat-6-still",
+"text": "Flat 6 still has not paid the monthly building fee.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"loan",
+"starter:identity"
+],
+"title": "Flat 6 still"
+},
+{
+"id": "distractor-050",
+"kind": "distractor",
+"note": "note-found-a-lost",
+"text": "Found a lost coin when I moved the sofa.",
+"truth": [],
+"held": true,
+"top": [
+"committee",
+"home",
+"starter:identity"
+],
+"title": "Found a lost"
+},
+{
+"id": "distractor-061",
+"kind": "distractor",
+"note": "note-found-an-old",
+"text": "Found an old photo from my school trip to Aqaba.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:places",
+"shop"
+],
+"title": "Found an old"
+},
+{
+"id": "clear-pigeons-07",
+"kind": "clear",
+"note": "note-fresh-straw-for",
+"text": "Fresh straw for the nests.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"starter:misc",
+"starter:shopping"
+],
+"title": "Fresh straw for"
+},
+{
+"id": "subtle-28",
+"kind": "subtle",
+"note": "note-friday-calls-from",
+"text": "Friday calls from Dubai always end with him saying next year.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:identity",
+"starter:family"
+],
+"title": "Friday calls from"
+},
+{
+"id": "distractor-085",
+"kind": "distractor",
+"note": "note-friday-lunch-was",
+"text": "Friday lunch was mansaf at my uncle's house.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:misc"
+],
+"title": "Friday lunch was"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-friday-plans",
+"text": "Rana's sister Dalal is coming on Friday.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:family",
+"khaled"
+],
+"title": "Friday plans"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-friday-plans",
+"text": "The bank wants a signed form by the 8th.",
+"truth": [
+"loan"
+],
+"held": false,
+"top": [
+"loan",
+"committee",
+"starter:identity"
+],
+"title": "Friday plans"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-friday-plans",
+"text": "Sold the last three breakers before closing.",
+"truth": [
+"shop"
+],
+"held": false,
+"top": [
+"shop",
+"committee",
+"home"
+],
+"title": "Friday plans"
+},
+{
+"id": "distractor-059",
+"kind": "distractor",
+"note": "note-friday-sermon-was",
+"text": "Friday sermon was about patience.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:beliefs",
+"home"
+],
+"title": "Friday sermon was"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-garden-wish",
+"text": "Mum asked for her stick before dinner.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"pigeons",
+"mother",
+"starter:shopping"
+],
+"title": "Garden wish"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-garden-wish",
+"text": "She wants to sit in the garden for an hour.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"pigeons",
+"mother",
+"starter:shopping"
+],
+"title": "Garden wish"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-garden-wish",
+"text": "The corner kiosk was closed again.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:shopping",
+"pigeons"
+],
+"title": "Garden wish"
+},
+{
+"id": "clear-pigeons-08",
+"kind": "clear",
+"note": "note-gave-the-whole",
+"text": "Gave the whole loft the paratyphoid vaccine.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"mother",
+"starter:medical"
+],
+"title": "Gave the whole"
+},
+{
+"id": "distractor-042",
+"kind": "distractor",
+"note": "note-got-a-message",
+"text": "Got a message from an unknown number and ignored it.",
+"truth": [],
+"held": false,
+"top": [
+"starter:identity",
+"starter:style",
+"loan"
+],
+"title": "Got a message"
+},
+{
+"id": "clear-home-03",
+"kind": "clear",
+"note": "note-groceries-cost-us",
+"text": "Groceries cost us 85 this week, too much.",
+"truth": [
+"home"
+],
+"held": false,
+"top": [
+"home",
+"starter:money",
+"starter:shopping"
+],
+"title": "Groceries cost us"
+},
+{
+"id": "clear-pigeons-09",
+"kind": "clear",
+"note": "note-habb-for-the",
+"text": "Habb for the hamam is nearly finished.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"shop",
+"khaled",
+"starter:beliefs"
+],
+"title": "Habb for the"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-had-mint-tea",
+"text": "Had mint tea on the balcony.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"pigeons"
+],
+"title": "Had mint tea"
+},
+{
+"id": "clear-mother-03",
+"kind": "clear",
+"note": "note-hajja-fatima-forgot",
+"text": "Hajja Fatima forgot her insulin dose again.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"khaled",
+"kids"
+],
+"title": "Hajja Fatima forgot"
+},
+{
+"id": "distractor-016",
+"kind": "distractor",
+"note": "note-heard-a-good",
+"text": "Heard a good song on the radio.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"home"
+],
+"title": "Heard a good"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-heating",
+"text": "Bought heater fuel and the receipt says 18.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"loan"
+],
+"title": "Heating"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-heating",
+"text": "Rana is thinking of a second sewing machine.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:shopping",
+"shop"
+],
+"title": "Heating"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-heating",
+"text": "Mum sleeps better with the radio on.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"shop",
+"home"
+],
+"title": "Heating"
+},
+{
+"id": "overlap-19",
+"kind": "overlap",
+"note": "note-help-me-budget",
+"text": "Help me budget so the instalment and rent both fit in 400.",
+"truth": [
+"home",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"home"
+],
+"title": "Help me budget"
+},
+{
+"id": "clear-kids-09",
+"kind": "clear",
+"note": "note-help-me-write",
+"text": "Help me write an excuse note to Omar's teacher for his fever.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:style",
+"khaled"
+],
+"title": "Help me write"
+},
+{
+"id": "subtle-12",
+"kind": "subtle",
+"note": "note-her-sweet-tooth",
+"text": "Her sweet tooth is going to put Hajja Fatima in hospital.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"kids",
+"rana"
+],
+"title": "Her sweet tooth"
+},
+{
+"id": "distractor-054",
+"kind": "distractor",
+"note": "note-hung-the-winter",
+"text": "Hung the winter blankets out to air.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:shopping",
+"home"
+],
+"title": "Hung the winter"
+},
+{
+"id": "clear-health-06",
+"kind": "clear",
+"note": "note-i-did-not-2",
+"text": "I did not have any chest pain today.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"title": "I did not"
+},
+{
+"id": "clear-loan-05",
+"kind": "clear",
+"note": "note-i-did-not",
+"text": "I did not miss a single instalment in two years.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"starter:values"
+],
+"title": "I did not"
+},
+{
+"id": "clear-shop-04",
+"kind": "clear",
+"note": "note-i-think-abu",
+"text": "I think Abu Hamdi at the wholesale market raised his price on circuit breakers.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"khaled",
+"home"
+],
+"title": "I think Abu"
+},
+{
+"id": "overlap-31",
+"kind": "overlap",
+"note": "note-i-took-spare",
+"text": "I took spare breakers and cable home for the flat.",
+"truth": [
+"shop",
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"committee"
+],
+"title": "I took spare"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-instalment-day",
+"text": "Instalment day again.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"home",
+"starter:topics"
+],
+"title": "Instalment day"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-instalment-day",
+"text": "Hajja Fatima says her chest feels heavy.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"starter:medical"
+],
+"title": "Instalment day"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-instalment-day",
+"text": "The neighbours' generator is noisy.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"loan",
+"home"
+],
+"title": "Instalment day"
+},
+{
+"id": "distractor-048",
+"kind": "distractor",
+"note": "note-ironed-the-shirts",
+"text": "Ironed the shirts for the week.",
+"truth": [],
+"held": true,
+"top": [
+"home",
+"starter:misc",
+"starter:shopping"
+],
+"title": "Ironed the shirts"
+},
+{
+"id": "distractor-001",
+"kind": "distractor",
+"note": "note-it-rained-for",
+"text": "It rained for the first time since March.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"home",
+"starter:places"
+],
+"title": "It rained for"
+},
+{
+"id": "clear-kids-07",
+"kind": "clear",
+"note": "note-jotted-down-2",
+"text": "Omar's reading, page 12.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"starter:education",
+"kids",
+"khaled"
+],
+"title": "Jotted down"
+},
+{
+"id": "clear-pigeons-05",
+"kind": "clear",
+"note": "note-jotted-down-3",
+"text": "Cleaned the loft floor and changed the straw.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"shop",
+"home"
+],
+"title": "Jotted down"
+},
+{
+"id": "subtle-10",
+"kind": "subtle",
+"note": "note-jotted-down-4",
+"text": "Mum asked for her pink pills at midnight and could not find them.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:misc",
+"starter:medical"
+],
+"title": "Jotted down"
+},
+{
+"id": "overlap-06",
+"kind": "overlap",
+"note": "note-jotted-down-5",
+"text": "Khaled wants to pay for mum's eye operation.",
+"truth": [
+"mother",
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:topics",
+"mother"
+],
+"title": "Jotted down"
+},
+{
+"id": "overlap-24",
+"kind": "overlap",
+"note": "note-jotted-down-6",
+"text": "Rana wants to take the kids to her sister in Madaba.",
+"truth": [
+"kids",
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"khaled",
+"kids"
+],
+"title": "Jotted down"
+},
+{
+"id": "trap-07",
+"kind": "trap",
+"note": "note-jotted-down-7",
+"text": "The committee of the football club sacked its coach.",
+"truth": [],
+"held": true,
+"top": [
+"committee",
+"starter:work",
+"starter:hobbies"
+],
+"title": "Jotted down"
+},
+{
+"id": "clear-mother-02",
+"kind": "clear",
+"note": "note-jotted-down",
+"text": "Took mum to Dr Haddad for her knee.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"starter:medical",
+"health"
+],
+"title": "Jotted down"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-late-night",
+"text": "Could not sleep until two in the morning.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"title": "Late night"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-late-night",
+"text": "Paid the water tanker 15 in cash.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"starter:money",
+"loan"
+],
+"title": "Late night"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-late-night",
+"text": "Yazan is asking for a raise.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"kids"
+],
+"title": "Late night"
+},
+{
+"id": "clear-kids-06",
+"kind": "clear",
+"note": "note-later-2",
+"text": "Layan got 18 out of 20 in Arabic.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:education",
+"khaled"
+],
+"title": "Later"
+},
+{
+"id": "clear-pigeons-01",
+"kind": "clear",
+"note": "note-later-3",
+"text": "Let the pigeons out at sunset and all 34 came back.",
+"truth": [
+"pigeons"
+],
+"held": false,
+"top": [
+"pigeons",
+"starter:places",
+"shop"
+],
+"title": "Later"
+},
+{
+"id": "clear-khaled-08",
+"kind": "clear",
+"note": "note-later-4",
+"text": "Khaled asked me about the land papers, ya rab.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:beliefs",
+"shop"
+],
+"title": "Later"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-later-5",
+"text": "Mum's sugar and mine, both high.",
+"truth": [
+"mother",
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:misc"
+],
+"title": "Later"
+},
+{
+"id": "overlap-23",
+"kind": "overlap",
+"note": "note-later-6",
+"text": "Rana did not want Omar to repeat the year.",
+"truth": [
+"kids",
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"kids",
+"starter:media"
+],
+"title": "Later"
+},
+{
+"id": "trap-05",
+"kind": "trap",
+"note": "note-later-7",
+"text": "Pigeons were used to carry messages in old wars.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:education",
+"starter:values"
+],
+"title": "Later"
+},
+{
+"id": "trap-27",
+"kind": "trap",
+"note": "note-later-8",
+"text": "Rana sews costumes for kids in the neighbourhood and charges almost nothing.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:causes",
+"starter:topics"
+],
+"title": "Later"
+},
+{
+"id": "clear-mother-01",
+"kind": "clear",
+"note": "note-later",
+"text": "Mum's sugar was 240 this morning.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"title": "Later"
+},
+{
+"id": "clear-loan-08",
+"kind": "clear",
+"note": "note-lazem-i-pay",
+"text": "Lazem I pay the bank qist before Thursday.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"kids",
+"khaled"
+],
+"title": "Lazem I pay"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-ledger",
+"text": "Entered the stairs cleaner's wage in the ledger.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"starter:money",
+"committee",
+"starter:work"
+],
+"title": "Ledger"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-ledger",
+"text": "Rana will turn 38 next month.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:work",
+"khaled"
+],
+"title": "Ledger"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-ledger",
+"text": "The taxi smelled of mint gum.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"committee",
+"kids"
+],
+"title": "Ledger"
+},
+{
+"id": "distractor-088",
+"kind": "distractor",
+"note": "note-left-my-umbrella",
+"text": "Left my umbrella at the cafe.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"health",
+"starter:values"
+],
+"title": "Left my umbrella"
+},
+{
+"id": "clear-committee-08",
+"kind": "clear",
+"note": "note-lift-service-receipt",
+"text": "Lift service receipt, entered.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"starter:identity",
+"starter:style"
+],
+"title": "Lift service receipt"
+},
+{
+"id": "distractor-069",
+"kind": "distractor",
+"note": "note-looked-up-how",
+"text": "Looked up how far Jerash is from here.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:places",
+"shop"
+],
+"title": "Looked up how"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-maintenance",
+"text": "The loft roof leaks and needs a plastic sheet.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"committee",
+"shop"
+],
+"title": "Maintenance"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-maintenance",
+"text": "Aunt Samira called about nothing.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"khaled",
+"committee"
+],
+"title": "Maintenance"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-maintenance",
+"text": "Rashid will present the accounts on Sunday.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"rana",
+"khaled",
+"committee"
+],
+"title": "Maintenance"
+},
+{
+"id": "clear-home-08",
+"kind": "clear",
+"note": "note-make-me-a",
+"text": "Make me a monthly budget table for rent, food and bills with 600 total.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"starter:money",
+"home",
+"starter:style"
+],
+"title": "Make me a"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-mashallah-the-sunset",
+"text": "Mashallah the sunset was beautiful.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"kids"
+],
+"title": "Mashallah the sunset"
+},
+{
+"id": "subtle-14",
+"kind": "subtle",
+"note": "note-maybe-i-should",
+"text": "Maybe I should see someone about waking at 3 every night.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"starter:medical",
+"starter:misc",
+"health"
+],
+"title": "Maybe I should"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-meeting-prep",
+"text": "Prepare the fund summary before Sunday.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"starter:work",
+"starter:style"
+],
+"title": "Meeting prep"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-meeting-prep",
+"text": "Omar's teacher sent a note home.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:education",
+"starter:family"
+],
+"title": "Meeting prep"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-meeting-prep",
+"text": "Mum's clinic called to confirm the visit.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:family",
+"starter:medical"
+],
+"title": "Meeting prep"
+},
+{
+"id": "clear-rana-01",
+"kind": "clear",
+"note": "note-memo-2",
+"text": "Rana got three new dress orders for the wedding season.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:shopping",
+"starter:work"
+],
+"title": "Memo"
+},
+{
+"id": "clear-khaled-01",
+"kind": "clear",
+"note": "note-memo-3",
+"text": "Khaled called from Dubai on Friday evening.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:topics",
+"rana"
+],
+"title": "Memo"
+},
+{
+"id": "subtle-16",
+"kind": "subtle",
+"note": "note-memo-4",
+"text": "Omar drew our whole family with a purple dog on his notebook.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"starter:beliefs"
+],
+"title": "Memo"
+},
+{
+"id": "overlap-09",
+"kind": "overlap",
+"note": "note-memo-5",
+"text": "Khaled is flying in for Eid to see mum, she is not well.",
+"truth": [
+"mother",
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"starter:family"
+],
+"title": "Memo"
+},
+{
+"id": "overlap-28",
+"kind": "overlap",
+"note": "note-memo-6",
+"text": "Our own building fee went up to 12 and I am treasurer so I cannot be late.",
+"truth": [
+"committee",
+"home"
+],
+"held": false,
+"top": [
+"committee",
+"home",
+"starter:beliefs"
+],
+"title": "Memo"
+},
+{
+"id": "trap-11",
+"kind": "trap",
+"note": "note-memo-7",
+"text": "Abu Fadi's mother is in hospital with a broken hip.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"starter:topics"
+],
+"title": "Memo"
+},
+{
+"id": "clear-mother-05",
+"kind": "clear",
+"note": "note-memo",
+"text": "Mum's blood pressure, 160 over 100.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"title": "Memo"
+},
+{
+"id": "clear-committee-07",
+"kind": "clear",
+"note": "note-mr-rashid-wants",
+"text": "Mr Rashid wants an audit of the fund, fair enough.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"khaled",
+"loan"
+],
+"title": "Mr Rashid wants"
+},
+{
+"id": "distractor-033",
+"kind": "distractor",
+"note": "note-municipality-trucks-were",
+"text": "Municipality trucks were collecting rubbish at dawn.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"pigeons",
+"shop"
+],
+"title": "Municipality trucks were"
+},
+{
+"id": "clear-pigeons-03",
+"kind": "clear",
+"note": "note-my-blue-bar",
+"text": "My blue bar hen laid two eggs in the corner nest.",
+"truth": [
+"pigeons"
+],
+"held": false,
+"top": [
+"pigeons",
+"shop",
+"starter:beliefs"
+],
+"title": "My blue bar"
+},
+{
+"id": "distractor-041",
+"kind": "distractor",
+"note": "note-my-cousin-ayman-s",
+"text": "My cousin Ayman's wife had a baby girl.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"kids",
+"starter:family"
+],
+"title": "My cousin Ayman's"
+},
+{
+"id": "trap-18",
+"kind": "trap",
+"note": "note-my-cousin-hani",
+"text": "My cousin Hani says his kids are driving him crazy.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"kids",
+"starter:family"
+],
+"title": "My cousin Hani"
+},
+{
+"id": "clear-health-09",
+"kind": "clear",
+"note": "note-my-knee-clicks",
+"text": "My knee clicks when I go down the stairs.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"title": "My knee clicks"
+},
+{
+"id": "clear-health-01",
+"kind": "clear",
+"note": "note-my-lower-back",
+"text": "My lower back is killing me after lifting the boxes.",
+"truth": [
+"health"
+],
+"held": false,
+"top": [
+"health",
+"starter:medical",
+"starter:shopping"
+],
+"title": "My lower back"
+},
+{
+"id": "distractor-012",
+"kind": "distractor",
+"note": "note-my-neighbour-is",
+"text": "My neighbour is repainting his gate green.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"committee",
+"health"
+],
+"title": "My neighbour is"
+},
+{
+"id": "distractor-025",
+"kind": "distractor",
+"note": "note-my-phone-screen",
+"text": "My phone screen has a small crack.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:identity",
+"home"
+],
+"title": "My phone screen"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-my-wife-hummed",
+"text": "My wife hummed all through dinner, first time in weeks.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"mother",
+"starter:misc",
+"pigeons"
+],
+"title": "My wife hummed"
+},
+{
+"id": "subtle-20",
+"kind": "subtle",
+"note": "note-my-wife-needed",
+"text": "My wife needed the German scissors for her cutting, so I ordered a pair.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"home",
+"rana"
+],
+"title": "My wife needed"
+},
+{
+"id": "subtle-21",
+"kind": "subtle",
+"note": "note-my-wife-s-fine",
+"text": "My wife's fine tonight did not sound fine.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"title": "My wife's fine"
+},
+{
+"id": "distractor-015",
+"kind": "distractor",
+"note": "note-need-to-charge",
+"text": "Need to charge my phone.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"home",
+"health"
+],
+"title": "Need to charge"
+},
+{
+"id": "clear-shop-03",
+"kind": "clear",
+"note": "note-need-to-reorder",
+"text": "Need to reorder the 4mm cable, only one roll left.",
+"truth": [
+"shop"
+],
+"held": false,
+"top": [
+"shop",
+"starter:shopping",
+"committee"
+],
+"title": "Need to reorder"
+},
+{
+"id": "clear-shop-08",
+"kind": "clear",
+"note": "note-no-customer-asked",
+"text": "No customer asked for the new smart plugs all week.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"starter:work",
+"home"
+],
+"title": "No customer asked"
+},
+{
+"id": "subtle-25",
+"kind": "subtle",
+"note": "note-nobody-wants-to",
+"text": "Nobody wants to be the one to knock on flat 6.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"pigeons",
+"shop"
+],
+"title": "Nobody wants to"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-not-paying",
+"text": "The committee did not collect from flat 6 this month.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"loan",
+"home"
+],
+"title": "Not paying"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-not-paying",
+"text": "Layan did not want her lunch at school.",
+"truth": [
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"starter:money",
+"home"
+],
+"title": "Not paying"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-not-paying",
+"text": "The wind took the washing off the rope.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"committee",
+"pigeons"
+],
+"title": "Not paying"
+},
+{
+"id": "clear-rana-06",
+"kind": "clear",
+"note": "note-noted-2",
+"text": "Rana did not eat dinner, she just kept sewing.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"starter:media",
+"kids"
+],
+"title": "Noted"
+},
+{
+"id": "clear-khaled-05",
+"kind": "clear",
+"note": "note-noted-3",
+"text": "Khaled sent photos of his new apartment in Dubai.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:topics",
+"starter:work"
+],
+"title": "Noted"
+},
+{
+"id": "overlap-01",
+"kind": "overlap",
+"note": "note-noted-4",
+"text": "Mum's high blood pressure is the same as mine, so we compared readings.",
+"truth": [
+"mother",
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"title": "Noted"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-noted-5",
+"text": "Rana and I both went to Omar's parent meeting.",
+"truth": [
+"kids",
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"kids",
+"starter:beliefs"
+],
+"title": "Noted"
+},
+{
+"id": "overlap-35",
+"kind": "overlap",
+"note": "note-noted-6",
+"text": "Omar and the pigeons on the roof.",
+"truth": [
+"pigeons",
+"kids"
+],
+"held": true,
+"top": [
+"pigeons",
+"kids",
+"khaled"
+],
+"title": "Noted"
+},
+{
+"id": "trap-22",
+"kind": "trap",
+"note": "note-noted-7",
+"text": "Omar's school project is about birds and he wants a poster of an eagle.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"starter:shopping"
+],
+"title": "Noted"
+},
+{
+"id": "clear-kids-02",
+"kind": "clear",
+"note": "note-noted",
+"text": "Omar cried at the school gate this morning.",
+"truth": [
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"khaled",
+"starter:family"
+],
+"title": "Noted"
+},
+{
+"id": "distractor-037",
+"kind": "distractor",
+"note": "note-opened-the-window",
+"text": "Opened the window to let the air in.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"shop",
+"pigeons"
+],
+"title": "Opened the window"
+},
+{
+"id": "clear-rana-04",
+"kind": "clear",
+"note": "note-our-anniversary-is",
+"text": "Our anniversary is next week and I have no idea what to buy.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:family",
+"home"
+],
+"title": "Our anniversary is"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-our-lift-share",
+"text": "Our lift share, 25 from the house money.",
+"truth": [
+"committee",
+"home"
+],
+"held": true,
+"top": [
+"home",
+"committee",
+"starter:beliefs"
+],
+"title": "Our lift share"
+},
+{
+"id": "clear-committee-06",
+"kind": "clear",
+"note": "note-paid-the-stairs",
+"text": "Paid the stairs cleaner her 60 from the building fund.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"home",
+"committee",
+"starter:money"
+],
+"title": "Paid the stairs"
+},
+{
+"id": "clear-kids-03",
+"kind": "clear",
+"note": "note-parent-meeting-at",
+"text": "Parent meeting at Omar's school is at 4pm Thursday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:identity"
+],
+"title": "Parent meeting at"
+},
+{
+"id": "clear-kids-05",
+"kind": "clear",
+"note": "note-quick-note-2",
+"text": "Omar did not do his homework again.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"starter:education"
+],
+"title": "Quick note"
+},
+{
+"id": "clear-rana-09",
+"kind": "clear",
+"note": "note-quick-note-3",
+"text": "Rana, birthday on the 9th.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"kids",
+"starter:family"
+],
+"title": "Quick note"
+},
+{
+"id": "clear-khaled-07",
+"kind": "clear",
+"note": "note-quick-note-4",
+"text": "Khaled, Friday call.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:medical",
+"starter:family"
+],
+"title": "Quick note"
+},
+{
+"id": "overlap-04",
+"kind": "overlap",
+"note": "note-quick-note-5",
+"text": "Mum's coughing wakes me at night and now my chest hurts too.",
+"truth": [
+"mother",
+"health"
+],
+"held": true,
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"title": "Quick note"
+},
+{
+"id": "overlap-22",
+"kind": "overlap",
+"note": "note-quick-note-6",
+"text": "Rana thinks Layan needs a tutor and I agree.",
+"truth": [
+"kids",
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"kids",
+"starter:media"
+],
+"title": "Quick note"
+},
+{
+"id": "trap-04",
+"kind": "trap",
+"note": "note-quick-note-7",
+"text": "My neighbour's pigeons keep landing on our satellite dish.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:values",
+"starter:identity"
+],
+"title": "Quick note"
+},
+{
+"id": "trap-24",
+"kind": "trap",
+"note": "note-quick-note-8",
+"text": "Khaled is on the committee of his Jordanian club in Dubai.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:hobbies",
+"shop"
+],
+"title": "Quick note"
+},
+{
+"id": "clear-loan-06",
+"kind": "clear",
+"note": "note-quick-note",
+"text": "Loan statement: 19 instalments left.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"title": "Quick note"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-quiet-thursday",
+"text": "Only five customers came all day.",
+"truth": [
+"shop"
+],
+"held": false,
+"top": [
+"shop",
+"starter:work",
+"starter:misc"
+],
+"title": "Quiet Thursday"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-quiet-thursday",
+"text": "I need new glasses I think.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"title": "Quiet Thursday"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-quiet-thursday",
+"text": "Gas cylinder is almost empty.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"starter:medical"
+],
+"title": "Quiet Thursday"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-quran-night",
+"text": "Layan has a quran recital competition.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:causes",
+"starter:education"
+],
+"title": "Quran night"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-quran-night",
+"text": "The shop shutter is jammed again.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"khaled",
+"starter:topics"
+],
+"title": "Quran night"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-quran-night",
+"text": "It smells like rain.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:education",
+"kids"
+],
+"title": "Quran night"
+},
+{
+"id": "clear-rana-08",
+"kind": "clear",
+"note": "note-random-2",
+"text": "Rana's shughul is piling up, three dresses by Friday.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"khaled",
+"starter:topics"
+],
+"title": "Random"
+},
+{
+"id": "clear-khaled-06",
+"kind": "clear",
+"note": "note-random-3",
+"text": "My brother did not answer his phone again.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:family",
+"kids"
+],
+"title": "Random"
+},
+{
+"id": "overlap-02",
+"kind": "overlap",
+"note": "note-random-4",
+"text": "Lifting mum into the car gave me a spasm in my back.",
+"truth": [
+"mother",
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:misc"
+],
+"title": "Random"
+},
+{
+"id": "overlap-21",
+"kind": "overlap",
+"note": "note-random-5",
+"text": "Rana is sewing Layan's costume for the school play.",
+"truth": [
+"kids",
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"kids",
+"starter:media"
+],
+"title": "Random"
+},
+{
+"id": "overlap-36",
+"kind": "overlap",
+"note": "note-random-6",
+"text": "Layan wants to show her school friends the loft.",
+"truth": [
+"pigeons",
+"kids"
+],
+"held": false,
+"top": [
+"kids",
+"rana",
+"starter:misc"
+],
+"title": "Random"
+},
+{
+"id": "trap-23",
+"kind": "trap",
+"note": "note-random-7",
+"text": "Rana asked for a lift to the fabric shop on Friday.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"starter:misc",
+"kids"
+],
+"title": "Random"
+},
+{
+"id": "clear-kids-04",
+"kind": "clear",
+"note": "note-random",
+"text": "Layan wants to join the swimming club.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:misc",
+"starter:family"
+],
+"title": "Random"
+},
+{
+"id": "trap-25",
+"kind": "trap",
+"note": "note-rashid-suggested-the",
+"text": "Rashid suggested the lift fund give a short loan to flat 2.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"khaled",
+"rana"
+],
+"title": "Rashid suggested the"
+},
+{
+"id": "subtle-26",
+"kind": "subtle",
+"note": "note-rashid-wants-the",
+"text": "Rashid wants the quarterly numbers pinned up by Sunday.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:topics",
+"committee"
+],
+"title": "Rashid wants the"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-read-half-an",
+"text": "Read half an article about deep sea fish.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:education",
+"starter:work"
+],
+"title": "Read half an"
+},
+{
+"id": "distractor-080",
+"kind": "distractor",
+"note": "note-reading-a-novel",
+"text": "Reading a novel about a sailor.",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:media",
+"starter:hobbies"
+],
+"title": "Reading a novel"
+},
+{
+"id": "clear-mother-07",
+"kind": "clear",
+"note": "note-remind-me-to",
+"text": "Remind me to collect mum's tablets from the pharmacy at 5.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"starter:style",
+"committee",
+"mother"
+],
+"title": "Remind me to"
+},
+{
+"id": "clear-rana-03",
+"kind": "clear",
+"note": "note-reminder-2",
+"text": "Rana was quiet all evening and I think I upset her.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:medical",
+"starter:style"
+],
+"title": "Reminder"
+},
+{
+"id": "clear-khaled-03",
+"kind": "clear",
+"note": "note-reminder-3",
+"text": "My brother is flying in for Eid on the 14th.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:family"
+],
+"title": "Reminder"
+},
+{
+"id": "subtle-18",
+"kind": "subtle",
+"note": "note-reminder-4",
+"text": "Omar's front tooth fell out in the car.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"khaled"
+],
+"title": "Reminder"
+},
+{
+"id": "overlap-11",
+"kind": "overlap",
+"note": "note-reminder-5",
+"text": "Shop takings this week barely covered the bank instalment.",
+"truth": [
+"shop",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"home",
+"starter:money"
+],
+"title": "Reminder"
+},
+{
+"id": "overlap-33",
+"kind": "overlap",
+"note": "note-reminder-6",
+"text": "Omar was on the roof with me feeding the pigeons.",
+"truth": [
+"pigeons",
+"kids"
+],
+"held": true,
+"top": [
+"pigeons",
+"kids",
+"khaled"
+],
+"title": "Reminder"
+},
+{
+"id": "trap-16",
+"kind": "trap",
+"note": "note-reminder-7",
+"text": "The old building across the road has a broken lift.",
+"truth": [],
+"held": true,
+"top": [
+"committee",
+"shop",
+"starter:identity"
+],
+"title": "Reminder"
+},
+{
+"id": "clear-mother-08",
+"kind": "clear",
+"note": "note-reminder",
+"text": "Mum fell in the bathroom last night, no break thank God.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:family",
+"committee"
+],
+"title": "Reminder"
+},
+{
+"id": "overlap-17",
+"kind": "overlap",
+"note": "note-rent-and-the",
+"text": "Rent and the bank payment both fall in the first week.",
+"truth": [
+"home",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"home",
+"starter:education"
+],
+"title": "Rent and the"
+},
+{
+"id": "clear-home-01",
+"kind": "clear",
+"note": "note-rent-for-the",
+"text": "Rent for the flat is 180 and due on the 1st.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"loan",
+"home",
+"committee"
+],
+"title": "Rent for the"
+},
+{
+"id": "clear-home-09",
+"kind": "clear",
+"note": "note-sarafna-30-dinar",
+"text": "Sarafna 30 dinar on malabis al eid.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"rana"
+],
+"title": "Sarafna 30 dinar"
+},
+{
+"id": "distractor-062",
+"kind": "distractor",
+"note": "note-sat-in-the",
+"text": "Sat in the car for ten minutes listening to the rain.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:education",
+"starter:media"
+],
+"title": "Sat in the"
+},
+{
+"id": "distractor-045",
+"kind": "distractor",
+"note": "note-sat-on-the",
+"text": "Sat on the balcony for a while.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"pigeons"
+],
+"title": "Sat on the"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-saturday-night",
+"text": "Washed the loft windows with soap.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"shop",
+"home"
+],
+"title": "Saturday night"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-saturday-night",
+"text": "The groceries were 62 this week.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"starter:misc",
+"starter:money"
+],
+"title": "Saturday night"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-saturday-night",
+"text": "The moon was huge over the hill.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:hobbies",
+"health"
+],
+"title": "Saturday night"
+},
+{
+"id": "distractor-060",
+"kind": "distractor",
+"note": "note-shaved-and-trimmed",
+"text": "Shaved and trimmed my beard.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:values"
+],
+"title": "Shaved and trimmed"
+},
+{
+"id": "clear-loan-04",
+"kind": "clear",
+"note": "note-should-i-ask",
+"text": "Should I ask Abu Nabil to stay on as my guarantor?",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"khaled",
+"committee"
+],
+"title": "Should I ask"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-since-saturday",
+"text": "I have not smoked since Saturday.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"title": "Since Saturday"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-since-saturday",
+"text": "Yazan sold the display model.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"kids",
+"loan"
+],
+"title": "Since Saturday"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-since-saturday",
+"text": "The market was crowded.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"home",
+"starter:places"
+],
+"title": "Since Saturday"
+},
+{
+"id": "clear-health-03",
+"kind": "clear",
+"note": "note-slept-only-four",
+"text": "Slept only four hours again, head is heavy.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"title": "Slept only four"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-slow-week",
+"text": "Business is slow and I am worried.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"starter:work",
+"shop",
+"health"
+],
+"title": "Slow week"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-slow-week",
+"text": "Omar wants a bike for his birthday.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"khaled"
+],
+"title": "Slow week"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-slow-week",
+"text": "Zaitoun's mate laid eggs.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"shop"
+],
+"title": "Slow week"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-sneezes",
+"text": "Another bird got the sneezes.",
+"truth": [
+"pigeons"
+],
+"held": false,
+"top": [
+"pigeons",
+"mother",
+"starter:topics"
+],
+"title": "Sneezes"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-sneezes",
+"text": "The building fund is at 390 now.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"home",
+"pigeons"
+],
+"title": "Sneezes"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-sneezes",
+"text": "The sky is clear tonight.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"mother",
+"pigeons"
+],
+"title": "Sneezes"
+},
+{
+"id": "clear-shop-01",
+"kind": "clear",
+"note": "note-sold-twelve-led",
+"text": "Sold twelve LED bulbs and two extension leads before noon today.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"starter:work"
+],
+"title": "Sold twelve LED"
+},
+{
+"id": "distractor-009",
+"kind": "distractor",
+"note": "note-someone-double-parked",
+"text": "Someone double parked and blocked half the street.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:identity",
+"committee"
+],
+"title": "Someone double parked"
+},
+{
+"id": "distractor-029",
+"kind": "distractor",
+"note": "note-someone-left-a",
+"text": "Someone left a mattress on the pavement.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"home",
+"committee"
+],
+"title": "Someone left a"
+},
+{
+"id": "distractor-079",
+"kind": "distractor",
+"note": "note-someone-s-alarm-kept",
+"text": "Someone's alarm kept going off in the next flat.",
+"truth": [],
+"held": true,
+"top": [
+"committee",
+"pigeons",
+"starter:identity"
+],
+"title": "Someone's alarm kept"
+},
+{
+"id": "subtle-23",
+"kind": "subtle",
+"note": "note-something-got-in",
+"text": "Something got in overnight and left feathers all over the roof.",
+"truth": [
+"pigeons"
+],
+"held": false,
+"top": [
+"pigeons",
+"shop",
+"committee"
+],
+"title": "Something got in"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-stairwell-news",
+"text": "The lift is stuck again and flat 8 is furious.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"starter:work",
+"khaled"
+],
+"title": "Stairwell news"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-stairwell-news",
+"text": "Layan's birthday is on the 20th.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"starter:work"
+],
+"title": "Stairwell news"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-stairwell-news",
+"text": "Found a nice jacket in a window downtown.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:identity",
+"starter:shopping"
+],
+"title": "Stairwell news"
+},
+{
+"id": "clear-loan-02",
+"kind": "clear",
+"note": "note-still-owe-the",
+"text": "Still owe the bank about 6400 on the stock loan.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"title": "Still owe the"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-stock-check",
+"text": "Counted 14 rolls of cable on the back shelf.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"starter:shopping",
+"home"
+],
+"title": "Stock check"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-stock-check",
+"text": "Flat 7 wants the stairwell painted.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"mother",
+"shop"
+],
+"title": "Stock check"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-stock-check",
+"text": "The doctor says my sugar is borderline.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"mother"
+],
+"title": "Stock check"
+},
+{
+"id": "distractor-032",
+"kind": "distractor",
+"note": "note-strong-coffee-this",
+"text": "Strong coffee this morning.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"health",
+"home"
+],
+"title": "Strong coffee this"
+},
+{
+"id": "distractor-068",
+"kind": "distractor",
+"note": "note-stuck-behind-a",
+"text": "Stuck behind a donkey cart on the old road.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"committee",
+"kids"
+],
+"title": "Stuck behind a"
+},
+{
+"id": "clear-health-08",
+"kind": "clear",
+"note": "note-suda3-since-noon",
+"text": "Suda3 since noon and my eyes burn.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"rana"
+],
+"title": "Suda3 since noon"
+},
+{
+"id": "clear-rana-07",
+"kind": "clear",
+"note": "note-suggest-a-gift",
+"text": "Suggest a gift for Rana for our anniversary, under 40.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:shopping",
+"starter:places"
+],
+"title": "Suggest a gift"
+},
+{
+"id": "distractor-074",
+"kind": "distractor",
+"note": "note-summarise-today-s-headlines",
+"text": "Summarise today's headlines in two lines for me.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:work",
+"starter:style"
+],
+"title": "Summarise today's headlines"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-sunday-evening",
+"text": "Paid 210 to the bank this afternoon.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:money",
+"home"
+],
+"title": "Sunday evening"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-sunday-evening",
+"text": "Wheat is up another 2 dinar a sack.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"home",
+"starter:topics",
+"pigeons"
+],
+"title": "Sunday evening"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-sunday-evening",
+"text": "Omar finished his reading book.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"starter:education"
+],
+"title": "Sunday evening"
+},
+{
+"id": "distractor-047",
+"kind": "distractor",
+"note": "note-swept-the-balcony",
+"text": "Swept the balcony and the doorstep.",
+"truth": [],
+"held": true,
+"top": [
+"committee",
+"pigeons",
+"shop"
+],
+"title": "Swept the balcony"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-tank-day",
+"text": "The water tanker came late and the roof tank was empty.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"shop",
+"pigeons",
+"home"
+],
+"title": "Tank day"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-tank-day",
+"text": "Mum's knee swelled again.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"health",
+"starter:family"
+],
+"title": "Tank day"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-tank-day",
+"text": "Football on TV tonight.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:topics",
+"starter:family"
+],
+"title": "Tank day"
+},
+{
+"id": "distractor-072",
+"kind": "distractor",
+"note": "note-teenagers-were-playing",
+"text": "Teenagers were playing football in the car park.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"kids",
+"starter:hobbies"
+],
+"title": "Teenagers were playing"
+},
+{
+"id": "clear-health-07",
+"kind": "clear",
+"note": "note-tell-me-whether",
+"text": "Tell me whether a 30 minute walk after fajr is enough for my heart.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:misc",
+"starter:values"
+],
+"title": "Tell me whether"
+},
+{
+"id": "distractor-023",
+"kind": "distractor",
+"note": "note-the-air-feels",
+"text": "The air feels heavy today.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:topics",
+"starter:misc"
+],
+"title": "The air feels"
+},
+{
+"id": "clear-loan-01",
+"kind": "clear",
+"note": "note-the-bank-instalment",
+"text": "The bank instalment of 210 is due on the 5th.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:family",
+"starter:money"
+],
+"title": "The bank instalment"
+},
+{
+"id": "distractor-018",
+"kind": "distractor",
+"note": "note-the-bus-did",
+"text": "The bus did not come for twenty minutes.",
+"truth": [],
+"held": true,
+"top": [
+"kids",
+"starter:education",
+"starter:style"
+],
+"title": "The bus did"
+},
+{
+"id": "distractor-020",
+"kind": "distractor",
+"note": "note-the-cafe-owner",
+"text": "The cafe owner says business is slow for him.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"starter:misc",
+"starter:work"
+],
+"title": "The cafe owner"
+},
+{
+"id": "distractor-067",
+"kind": "distractor",
+"note": "note-the-call-to",
+"text": "The call to prayer from the next mosque was off key.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:media",
+"starter:misc"
+],
+"title": "The call to"
+},
+{
+"id": "distractor-031",
+"kind": "distractor",
+"note": "note-the-charging-cable",
+"text": "The charging cable is lost somewhere in the car.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"kids",
+"health"
+],
+"title": "The charging cable"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-the-city-feels",
+"text": "The city feels empty on Friday mornings.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"starter:causes"
+],
+"title": "The city feels"
+},
+{
+"id": "overlap-03",
+"kind": "overlap",
+"note": "note-the-doctor-said",
+"text": "The doctor said mum's sugar problem runs in families and I should get tested too.",
+"truth": [
+"mother",
+"health"
+],
+"held": true,
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"title": "The doctor said"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-the-doha-offer",
+"text": "The Doha offer might finally get him out of that heat.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:topics",
+"starter:work"
+],
+"title": "The Doha offer"
+},
+{
+"id": "subtle-03",
+"kind": "subtle",
+"note": "note-the-fuses-by",
+"text": "The fuses by the till are gone and people keep asking.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"committee",
+"health"
+],
+"title": "The fuses by"
+},
+{
+"id": "clear-home-04",
+"kind": "clear",
+"note": "note-the-gas-cylinder",
+"text": "The gas cylinder ran out so we bought another for 12.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"shop",
+"pigeons"
+],
+"title": "The gas cylinder"
+},
+{
+"id": "subtle-06",
+"kind": "subtle",
+"note": "note-the-grace-period",
+"text": "The grace period they gave me ends on Thursday.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"starter:identity",
+"starter:money"
+],
+"title": "The grace period"
+},
+{
+"id": "subtle-07",
+"kind": "subtle",
+"note": "note-the-heater-fuel",
+"text": "The heater fuel ran out in the coldest week of the year.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"loan"
+],
+"title": "The heater fuel"
+},
+{
+"id": "subtle-27",
+"kind": "subtle",
+"note": "note-the-lift-stopped",
+"text": "The lift stopped between floors two and three again.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"starter:medical",
+"starter:identity"
+],
+"title": "The lift stopped"
+},
+{
+"id": "distractor-064",
+"kind": "distractor",
+"note": "note-the-man-in",
+"text": "The man in the queue ahead argued with the cashier about a coupon.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"home",
+"starter:values"
+],
+"title": "The man in"
+},
+{
+"id": "trap-01",
+"kind": "trap",
+"note": "note-the-man-on",
+"text": "The man on the news said a court wrote off his loan.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"starter:media",
+"starter:topics"
+],
+"title": "The man on"
+},
+{
+"id": "subtle-09",
+"kind": "subtle",
+"note": "note-the-meter-man",
+"text": "The meter man said the reading nearly doubled since last winter.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"pigeons"
+],
+"title": "The meter man"
+},
+{
+"id": "distractor-006",
+"kind": "distractor",
+"note": "note-the-new-bakery",
+"text": "The new bakery on the corner smells great.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"home",
+"pigeons"
+],
+"title": "The new bakery"
+},
+{
+"id": "distractor-028",
+"kind": "distractor",
+"note": "note-the-news-said",
+"text": "The news said it will be 38 degrees on Thursday.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"health",
+"home"
+],
+"title": "The news said"
+},
+{
+"id": "distractor-083",
+"kind": "distractor",
+"note": "note-the-old-olive",
+"text": "The old olive tree near the junction is hundreds of years old.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"pigeons",
+"shop"
+],
+"title": "The old olive"
+},
+{
+"id": "trap-06",
+"kind": "trap",
+"note": "note-the-owner-of",
+"text": "The owner of the next shop shouted at a customer in the street.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"starter:work",
+"health"
+],
+"title": "The owner of"
+},
+{
+"id": "distractor-071",
+"kind": "distractor",
+"note": "note-the-park-near",
+"text": "The park near the highway has new benches.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:misc",
+"pigeons"
+],
+"title": "The park near"
+},
+{
+"id": "distractor-065",
+"kind": "distractor",
+"note": "note-the-post-office",
+"text": "The post office was closed for a holiday.",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"starter:misc",
+"starter:identity"
+],
+"title": "The post office"
+},
+{
+"id": "trap-09",
+"kind": "trap",
+"note": "note-the-radio-said-2",
+"text": "The radio said rent in Amman has gone up again.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"home"
+],
+"title": "The radio said"
+},
+{
+"id": "distractor-086",
+"kind": "distractor",
+"note": "note-the-radio-said",
+"text": "The radio said there will be thunderstorms tomorrow.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"home",
+"shop"
+],
+"title": "The radio said"
+},
+{
+"id": "trap-28",
+"kind": "trap",
+"note": "note-the-rent-of",
+"text": "The rent of the shop went up by 20 and my sales do not justify it.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"starter:work",
+"home"
+],
+"title": "The rent of"
+},
+{
+"id": "clear-committee-05",
+"kind": "clear",
+"note": "note-the-roof-water",
+"text": "The roof water tank needs cleaning and the quote is 120.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"pigeons",
+"shop",
+"home"
+],
+"title": "The roof water"
+},
+{
+"id": "trap-19",
+"kind": "trap",
+"note": "note-the-school-down",
+"text": "The school down the road was closed for a rat problem.",
+"truth": [],
+"held": true,
+"top": [
+"kids",
+"pigeons",
+"committee"
+],
+"title": "The school down"
+},
+{
+"id": "distractor-081",
+"kind": "distractor",
+"note": "note-the-sky-is",
+"text": "The sky is full of stars out of town.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:misc",
+"health"
+],
+"title": "The sky is"
+},
+{
+"id": "distractor-002",
+"kind": "distractor",
+"note": "note-the-sky-over",
+"text": "The sky over Zarqa turned orange at five.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:topics",
+"shop"
+],
+"title": "The sky over"
+},
+{
+"id": "distractor-036",
+"kind": "distractor",
+"note": "note-the-street-lamp",
+"text": "The street lamp outside keeps flickering.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"pigeons",
+"health"
+],
+"title": "The street lamp"
+},
+{
+"id": "distractor-022",
+"kind": "distractor",
+"note": "note-the-sunset-prayer",
+"text": "The sunset prayer was short today.",
+"truth": [],
+"held": true,
+"top": [
+"starter:beliefs",
+"khaled",
+"shop"
+],
+"title": "The sunset prayer"
+},
+{
+"id": "distractor-010",
+"kind": "distractor",
+"note": "note-the-taxi-driver",
+"text": "The taxi driver told me a long story about his cousin.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"khaled"
+],
+"title": "The taxi driver"
+},
+{
+"id": "distractor-013",
+"kind": "distractor",
+"note": "note-the-tea-at",
+"text": "The tea at the corner stand was too sweet.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"home"
+],
+"title": "The tea at"
+},
+{
+"id": "distractor-076",
+"kind": "distractor",
+"note": "note-the-wifi-at",
+"text": "The wifi at the cafe is slow.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"shop",
+"home"
+],
+"title": "The wifi at"
+},
+{
+"id": "distractor-017",
+"kind": "distractor",
+"note": "note-the-wind-knocked",
+"text": "The wind knocked over some plastic chairs outside.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"home",
+"committee"
+],
+"title": "The wind knocked"
+},
+{
+"id": "subtle-22",
+"kind": "subtle",
+"note": "note-the-young-ones",
+"text": "The young ones are finally flying circles over the roof.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"pigeons",
+"kids",
+"starter:family"
+],
+"title": "The young ones"
+},
+{
+"id": "trap-12",
+"kind": "trap",
+"note": "note-their-daughter-got",
+"text": "Their daughter got into medical school, said the cashier.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"home",
+"mother"
+],
+"title": "Their daughter got"
+},
+{
+"id": "distractor-038",
+"kind": "distractor",
+"note": "note-there-was-a",
+"text": "There was a wedding convoy on the main road with horns blaring.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"starter:misc",
+"starter:family"
+],
+"title": "There was a"
+},
+{
+"id": "trap-17",
+"kind": "trap",
+"note": "note-they-say-a",
+"text": "They say a shop on Rusaifa street sold fake cables and got closed.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"rana",
+"khaled"
+],
+"title": "They say a"
+},
+{
+"id": "distractor-096",
+"kind": "distractor",
+"note": "note-things-to-see",
+"text": "Things to see in Jerash: Hadrian's arch, the oval plaza, the theatre.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"khaled",
+"starter:hobbies"
+],
+"title": "Things to see"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-thread-and-pills",
+"text": "Rana found a cheaper thread seller near the old market.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:topics",
+"mother"
+],
+"title": "Thread and pills"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-thread-and-pills",
+"text": "My shoulder is stiff again in the mornings.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"mother"
+],
+"title": "Thread and pills"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-thread-and-pills",
+"text": "Mum's evening pills are almost finished.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"starter:medical",
+"committee"
+],
+"title": "Thread and pills"
+},
+{
+"id": "subtle-15",
+"kind": "subtle",
+"note": "note-three-days-without",
+"text": "Three days without a cigarette and I want to chew the steering wheel.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"starter:medical",
+"health",
+"starter:misc"
+],
+"title": "Three days without"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-tired",
+"text": "My feet ache every night now.",
+"truth": [
+"health"
+],
+"held": true,
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"title": "Tired"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-tired",
+"text": "Two customers argued over the last extension lead.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"starter:work",
+"starter:family"
+],
+"title": "Tired"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-tired",
+"text": "Mum needs her feet checked.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"health",
+"starter:family"
+],
+"title": "Tired"
+},
+{
+"id": "clear-kids-08",
+"kind": "clear",
+"note": "note-to-remember-2",
+"text": "Layan said ya baba, please let me go on the trip.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:places",
+"starter:beliefs"
+],
+"title": "To remember"
+},
+{
+"id": "clear-committee-03",
+"kind": "clear",
+"note": "note-to-remember-3",
+"text": "Committee meeting is Sunday after isha in the stairwell.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"starter:beliefs",
+"rana"
+],
+"title": "To remember"
+},
+{
+"id": "subtle-11",
+"kind": "subtle",
+"note": "note-to-remember-4",
+"text": "Mum refuses to let me hold her arm on the stairs.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"kids",
+"starter:family"
+],
+"title": "To remember"
+},
+{
+"id": "overlap-08",
+"kind": "overlap",
+"note": "note-to-remember-5",
+"text": "Khaled did not know about mum's fall.",
+"truth": [
+"mother",
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"starter:media"
+],
+"title": "To remember"
+},
+{
+"id": "overlap-26",
+"kind": "overlap",
+"note": "note-to-remember-6",
+"text": "The building water bill is split five ways and ours is 18.",
+"truth": [
+"committee",
+"home"
+],
+"held": true,
+"top": [
+"home",
+"pigeons",
+"shop"
+],
+"title": "To remember"
+},
+{
+"id": "trap-08",
+"kind": "trap",
+"note": "note-to-remember-7",
+"text": "Khaled Al-Hamad scored twice for the national team.",
+"truth": [],
+"held": false,
+"top": [
+"khaled",
+"starter:media",
+"shop"
+],
+"title": "To remember"
+},
+{
+"id": "clear-mother-04",
+"kind": "clear",
+"note": "note-to-remember",
+"text": "Mum did not sleep at all and her feet are swollen.",
+"truth": [
+"mother"
+],
+"held": false,
+"top": [
+"mother",
+"health",
+"starter:family"
+],
+"title": "To remember"
+},
+{
+"id": "clear-rana-02",
+"kind": "clear",
+"note": "note-today-2",
+"text": "Rana's sewing machine needs a new belt.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:shopping",
+"kids"
+],
+"title": "Today"
+},
+{
+"id": "clear-khaled-02",
+"kind": "clear",
+"note": "note-today-3",
+"text": "Khaled says his company may move him to Doha.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:topics",
+"starter:work"
+],
+"title": "Today"
+},
+{
+"id": "subtle-17",
+"kind": "subtle",
+"note": "note-today-4",
+"text": "Layan has not spoken to me since I said no to the sleepover.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:family",
+"starter:medical"
+],
+"title": "Today"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-today-5",
+"text": "Khaled sent mum's medicine money through the exchange house.",
+"truth": [
+"mother",
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"mother",
+"home"
+],
+"title": "Today"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-today-6",
+"text": "The shop electricity bill is separate from the flat bill and I keep mixing them up.",
+"truth": [
+"shop",
+"home"
+],
+"held": true,
+"top": [
+"shop",
+"home",
+"health"
+],
+"title": "Today"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-today-7",
+"text": "Rana who works at the electricity office shouted at everyone in the queue.",
+"truth": [],
+"held": true,
+"top": [
+"rana",
+"shop",
+"starter:beliefs"
+],
+"title": "Today"
+},
+{
+"id": "clear-mother-06",
+"kind": "clear",
+"note": "note-today",
+"text": "Mum's rukba hurts so much she cannot kneel for prayer.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:beliefs",
+"khaled"
+],
+"title": "Today"
+},
+{
+"id": "overlap-13",
+"kind": "overlap",
+"note": "note-told-the-bank",
+"text": "Told the bank officer my shop sales dropped since the new mall opened.",
+"truth": [
+"shop",
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"shop",
+"starter:shopping"
+],
+"title": "Told the bank"
+},
+{
+"id": "distractor-078",
+"kind": "distractor",
+"note": "note-took-a-different",
+"text": "Took a different route home and got lost for a bit.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"shop",
+"health"
+],
+"title": "Took a different"
+},
+{
+"id": "distractor-049",
+"kind": "distractor",
+"note": "note-took-out-the",
+"text": "Took out the rubbish before leaving.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:causes",
+"starter:values"
+],
+"title": "Took out the"
+},
+{
+"id": "distractor-004",
+"kind": "distractor",
+"note": "note-traffic-on-the",
+"text": "Traffic on the airport road was a mess today.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:identity",
+"shop"
+],
+"title": "Traffic on the"
+},
+{
+"id": "distractor-073",
+"kind": "distractor",
+"note": "note-tried-the-new",
+"text": "Tried the new shawarma place and the garlic sauce was great.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"health",
+"khaled"
+],
+"title": "Tried the new"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-tuesday-jottings",
+"text": "Opened the shop at 9 and Yazan was already waiting outside.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"starter:medical",
+"starter:hobbies"
+],
+"title": "Tuesday jottings"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-tuesday-jottings",
+"text": "Paid the phone bill at the kiosk.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"starter:medical",
+"starter:family"
+],
+"title": "Tuesday jottings"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-tuesday-jottings",
+"text": "Layan needs 3 dinar for the school trip tomorrow.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"khaled",
+"rana"
+],
+"title": "Tuesday jottings"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-tutor-talk",
+"text": "Layan's maths tutor charges 8 an hour.",
+"truth": [
+"kids"
+],
+"held": true,
+"top": [
+"kids",
+"starter:education",
+"starter:money"
+],
+"title": "Tutor talk"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-tutor-talk",
+"text": "Mum slept fine for once.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:education",
+"loan"
+],
+"title": "Tutor talk"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-tutor-talk",
+"text": "Someone parked across the entrance.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"committee",
+"starter:values"
+],
+"title": "Tutor talk"
+},
+{
+"id": "subtle-05",
+"kind": "subtle",
+"note": "note-two-hundred-and",
+"text": "Two hundred and ten leaves my account on the 5th no matter what.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"starter:money",
+"loan",
+"starter:identity"
+],
+"title": "Two hundred and"
+},
+{
+"id": "trap-26",
+"kind": "trap",
+"note": "note-waited-two-hours",
+"text": "Waited two hours at the doctor's office for mum's turn.",
+"truth": [
+"mother"
+],
+"held": true,
+"top": [
+"mother",
+"starter:values",
+"kids"
+],
+"title": "Waited two hours"
+},
+{
+"id": "distractor-021",
+"kind": "distractor",
+"note": "note-walked-past-the",
+"text": "Walked past the old cinema and it is still closed.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"committee",
+"shop"
+],
+"title": "Walked past the"
+},
+{
+"id": "distractor-094",
+"kind": "distractor",
+"note": "note-wallah-the-traffic",
+"text": "Wallah the traffic is crazy.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:misc",
+"starter:places"
+],
+"title": "Wallah the traffic"
+},
+{
+"id": "distractor-026",
+"kind": "distractor",
+"note": "note-washed-the-car",
+"text": "Washed the car on the street.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"health",
+"starter:values"
+],
+"title": "Washed the car"
+},
+{
+"id": "distractor-034",
+"kind": "distractor",
+"note": "note-watched-a-documentary",
+"text": "Watched a documentary about Petra.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"khaled",
+"starter:places"
+],
+"title": "Watched a documentary"
+},
+{
+"id": "distractor-007",
+"kind": "distractor",
+"note": "note-watched-the-football",
+"text": "Watched the football match at the cafe.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"starter:education"
+],
+"title": "Watched the football"
+},
+{
+"id": "distractor-075",
+"kind": "distractor",
+"note": "note-watched-the-moon",
+"text": "Watched the moon rise over the hills.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Watched the moon"
+},
+{
+"id": "clear-home-06",
+"kind": "clear",
+"note": "note-water-tanker-15",
+"text": "Water tanker, 15.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"pigeons",
+"shop",
+"starter:hobbies"
+],
+"title": "Water tanker 15"
+},
+{
+"id": "distractor-051",
+"kind": "distractor",
+"note": "note-watered-the-mint",
+"text": "Watered the mint on the balcony.",
+"truth": [],
+"held": true,
+"top": [
+"pigeons",
+"health",
+"khaled"
+],
+"title": "Watered the mint"
+},
+{
+"id": "subtle-08",
+"kind": "subtle",
+"note": "note-we-ate-lentils",
+"text": "We ate lentils three nights in a row to stretch the month.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"starter:medical",
+"home",
+"starter:misc"
+],
+"title": "We ate lentils"
+},
+{
+"id": "overlap-18",
+"kind": "overlap",
+"note": "note-we-cut-the",
+"text": "We cut the internet to afford the loan payment.",
+"truth": [
+"home",
+"loan"
+],
+"held": true,
+"top": [
+"home",
+"loan",
+"shop"
+],
+"title": "We cut the"
+},
+{
+"id": "clear-home-05",
+"kind": "clear",
+"note": "note-we-did-not",
+"text": "We did not pay the internet this month.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"starter:family",
+"kids"
+],
+"title": "We did not"
+},
+{
+"id": "overlap-27",
+"kind": "overlap",
+"note": "note-we-owe-the",
+"text": "We owe the committee two months of fees and the flat budget is tight.",
+"truth": [
+"committee",
+"home"
+],
+"held": false,
+"top": [
+"committee",
+"home",
+"loan"
+],
+"title": "We owe the"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-wedding-season",
+"text": "Rana is making the bridesmaid dresses for the cousins' wedding.",
+"truth": [
+"rana"
+],
+"held": true,
+"top": [
+"rana",
+"starter:hobbies",
+"starter:shopping"
+],
+"title": "Wedding season"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-wedding-season",
+"text": "The roads were clear on the way home.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"shop"
+],
+"title": "Wedding season"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-wedding-season",
+"text": "Khaled will transfer the land share next week.",
+"truth": [
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"rana",
+"starter:beliefs"
+],
+"title": "Wedding season"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-weekend-list",
+"text": "Grocery money for the week is 70.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"starter:money",
+"starter:shopping"
+],
+"title": "Weekend list"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-weekend-list",
+"text": "Rana ironed my good shirt.",
+"truth": [
+"rana"
+],
+"held": false,
+"top": [
+"rana",
+"starter:shopping",
+"starter:misc"
+],
+"title": "Weekend list"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-weekend-list",
+"text": "Khaled will call after the match.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:misc",
+"starter:family"
+],
+"title": "Weekend list"
+},
+{
+"id": "trap-21",
+"kind": "trap",
+"note": "note-went-to-the-2",
+"text": "Went to the bank to take out the grocery money and bought rice on the way.",
+"truth": [
+"home"
+],
+"held": true,
+"top": [
+"home",
+"loan",
+"starter:misc"
+],
+"title": "Went to the"
+},
+{
+"id": "distractor-066",
+"kind": "distractor",
+"note": "note-went-to-the",
+"text": "Went to the barber and he talked politics the whole time.",
+"truth": [],
+"held": true,
+"top": [
+"shop",
+"starter:media",
+"starter:family"
+],
+"title": "Went to the"
+},
+{
+"id": "trap-10",
+"kind": "trap",
+"note": "note-what-if-everyone",
+"text": "What if everyone on the street took a loan at once?",
+"truth": [],
+"held": true,
+"top": [
+"loan",
+"starter:misc",
+"starter:education"
+],
+"title": "What if everyone"
+},
+{
+"id": "distractor-090",
+"kind": "distractor",
+"note": "note-what-is-the",
+"text": "What is the capital of Chad?",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"khaled",
+"starter:education"
+],
+"title": "What is the"
+},
+{
+"id": "distractor-087",
+"kind": "distractor",
+"note": "note-where-did-i",
+"text": "Where did I leave my keys again?",
+"truth": [],
+"held": false,
+"top": [
+"starter:identity",
+"committee",
+"starter:misc"
+],
+"title": "Where did I"
+},
+{
+"id": "distractor-035",
+"kind": "distractor",
+"note": "note-wish-the-summer",
+"text": "Wish the summer would end already.",
+"truth": [],
+"held": true,
+"top": [
+"health",
+"starter:misc",
+"khaled"
+],
+"title": "Wish the summer"
+},
+{
+"id": "clear-committee-04",
+"kind": "clear",
+"note": "note-write-me-a-2",
+"text": "Write me a reminder notice for the notice board about the 10 fee.",
+"truth": [
+"committee"
+],
+"held": true,
+"top": [
+"committee",
+"starter:style",
+"starter:identity"
+],
+"title": "Write me a"
+},
+{
+"id": "overlap-07",
+"kind": "overlap",
+"note": "note-write-me-a-3",
+"text": "Write me a note to Khaled saying mum's operation is on the 12th.",
+"truth": [
+"mother",
+"khaled"
+],
+"held": false,
+"top": [
+"khaled",
+"starter:misc",
+"starter:style"
+],
+"title": "Write me a"
+},
+{
+"id": "distractor-089",
+"kind": "distractor",
+"note": "note-write-me-a-4",
+"text": "Write me a short poem about rain.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Write me a"
+},
+{
+"id": "clear-shop-05",
+"kind": "clear",
+"note": "note-write-me-a",
+"text": "Write me a short price list in Arabic and English for the shop window.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"starter:shopping"
+],
+"title": "Write me a"
+},
+{
+"id": "clear-shop-07",
+"kind": "clear",
+"note": "note-yalla-closed-the",
+"text": "Yalla, closed the dukkan at 8 and nobody bought a single switch after 5.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"khaled",
+"kids"
+],
+"title": "Yalla closed the"
+},
+{
+"id": "distractor-092",
+"kind": "distractor",
+"note": "note-yalla-let-us",
+"text": "Yalla let us go before the rain.",
+"truth": [],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:misc"
+],
+"title": "Yalla let us"
+},
+{
+"id": "subtle-01",
+"kind": "subtle",
+"note": "note-yazan-finally-learned",
+"text": "Yazan finally learned the barcode scanner, it only took him a month.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"kids",
+"shop",
+"pigeons"
+],
+"title": "Yazan finally learned"
+},
+{
+"id": "clear-shop-02",
+"kind": "clear",
+"note": "note-yazan-opened-late",
+"text": "Yazan opened late again, nearly 10am.",
+"truth": [
+"shop"
+],
+"held": true,
+"top": [
+"shop",
+"kids",
+"health"
+],
+"title": "Yazan opened late"
+},
+{
+"id": "subtle-24",
+"kind": "subtle",
+"note": "note-zaitoun-came-back",
+"text": "Zaitoun came back with a torn wing and a missing ring.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:medical",
+"starter:work"
+],
+"title": "Zaitoun came back"
+},
+{
+"id": "clear-pigeons-06",
+"kind": "clear",
+"note": "note-zaitoun-did-not",
+"text": "Zaitoun did not come back with the rest of the flock.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:topics"
+],
+"title": "Zaitoun did not"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-zaitoun",
+"text": "Zaitoun came back after two days.",
+"truth": [
+"pigeons"
+],
+"held": true,
+"top": [
+"khaled",
+"shop",
+"starter:topics"
+],
+"title": "Zaitoun"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-zaitoun",
+"text": "Dubai is 42 degrees according to Khaled.",
+"truth": [
+"khaled"
+],
+"held": true,
+"top": [
+"khaled",
+"starter:places",
+"starter:topics"
+],
+"title": "Zaitoun"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-zaitoun",
+"text": "The instalment is paid for the month.",
+"truth": [
+"loan"
+],
+"held": true,
+"top": [
+"loan",
+"khaled",
+"shop"
+],
+"title": "Zaitoun"
+}
+]
+}

@@ -93,7 +93,8 @@ describe('nothing is shared before it is sorted', () => {
 describe('what each connection can see, on every path', () => {
   const expected: Record<string, string[]> = {
     defaults: ['STYLE-1', 'WORK-2', 'OTHER-7', 'INT-9'],
-    legacy: ['STYLE-1', 'WORK-2', 'OTHER-7', 'INT-9'],
+    // A connection with no area list on disk reads no area (fail closed, 2026-12-03); before, it read the everyday ones.
+    legacy: [],
     styleOnly: ['STYLE-1'],
     everything: ['STYLE-1', 'WORK-2', 'HEALTH-3', 'EMAIL-4', 'MONEY-5', 'OTHER-7', 'INT-9'],
   };

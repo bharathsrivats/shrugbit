@@ -468,6 +468,8 @@ describe('turning it off', () => {
     expect(s.state).toBe('off');
     expect(s.note).toMatch(/because Shrugbit was locked/);
     expect(phone.window.status()).toMatchObject({ open: false, closedBecause: 'lock' });
+    // A connection kept from before may be cut (Node 20) rather than refused; the one after it must be refused.
+    await expect(request(port, 'GET', '/.well-known/oauth-protected-resource', { host: NAME })).rejects.toThrow(/ECONNREFUSED|ECONNRESET|socket hang up/);
     await expect(request(port, 'GET', '/.well-known/oauth-protected-resource', { host: NAME })).rejects.toThrow(/ECONNREFUSED/);
     await phone.job;
     expect(ended().length).toBe(1);

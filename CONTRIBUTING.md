@@ -28,7 +28,7 @@ Optional, slower: `sh scripts/determinism-matrix.sh` runs the suite in six time 
 
 ## What the automated checks cover
 
-CI runs on Linux and macOS with Node 20 and 22: types, the whole suite, the connection simulator (0 leaks, identical reruns and twin vaults), the crash test (at a shallower depth, 3), a dependency audit and the license check.
+CI runs on Linux and macOS with Node 20 and 22: types, the suite without the timing files in `tests/timing-lane.txt` (they need a quiet machine; run them alone with `sh scripts/timing-lane.sh`), the connection simulator (0 leaks, identical reruns and twin vaults), the crash test (at a shallower depth, 3), a dependency audit and the license check.
 
 ## Reporting a security problem
 

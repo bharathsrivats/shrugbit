@@ -3,13 +3,15 @@
  "scope": {
   "pages": [
    "README.md",
+   "docs/TECHNICAL.md",
    "site/index.html",
    "site/tour/index.html",
    "site/play/index.html",
    "site/guard/index.html",
    "site/xray/index.html",
    "docs/BRIEF-TECHNICAL.md",
-   "docs/LAUNCH-POST.md"
+   "docs/launch/LAUNCH-POST.md",
+   "docs/EVALUATOR.md"
   ],
   "notScanned": [
    {
@@ -19,63 +21,143 @@
   ]
  },
  "groups": [
-  {"id": "answer-model-qwen3-8b-vs-granite", "kind": "record", "claim": "Answer model trial: qwen3:8b right on 49 of 80 questions against 46 for granite4:tiny-h, but too slow, and it pushed about 2 GB to swap on a 16 GB Mac", "tokens": ["49 of 80", "16 GB"], "proof": [{"file": "docs/DECISIONS.md", "contains": ["granite4:tiny-h 46 of 80, 1 trap guess, median 5.6 s. qwen3:8b (thinking off) 49 of 80", "pushed about 2 GB to swap on a 16 GB Mac"]}], "command": "npx vitest run tests/claims-coverage.test.ts"},
-  {"id": "tags-asks-by-app-tags", "kind": "record", "claim": "Development replay on the v9 sets: share of sentences the review puts forward by the number of tags the connected apps hold", "tokens": ["1 of 10", "12.2%", "23.5%", "33.8%"], "proof": [{"file": "bench/results/tags-v9-asks-by-app-tags-2026-11-27.txt", "contains": ["Replay on development data", "apps hold 1 of 10 tags: mean waiting sentences put forward 220.7 of 1808 (12.2%)", "apps hold 2 of 10 tags: mean waiting sentences put forward 424.3 of 1808 (23.5%)", "apps hold 3 of 10 tags: mean waiting sentences put forward 610.8 of 1808 (33.8%)", "apps hold 10 of 10 tags: mean waiting sentences put forward 1438.0 of 1808 (79.5%)"]}], "command": "npx vitest run tests/claims-coverage.test.ts"},
-  {"id": "tags-english-extract", "kind": "record", "claim": "Sorting, mostly-English part of the v9 first run: sentences that waited and wrong deliveries", "tokens": ["437 of 631", "69.3%", "3 of 420", "2.1%"], "proof": [{"file": "bench/results/tags-v9a-english-2026-11-26.md", "contains": ["| Wrong deliveries of tagged sentences | 3 of 420 | 0.7% |", "| Sentences waiting for the person's tap | 437 of 631 | 69.3% |", "the 95% Wilson range of 3 of 420 is 0.2% to 2.1%"]}], "command": "npx vitest run tests/claims-coverage.test.ts"},
-{
- "id": "english2-record",
- "kind": "record",
- "claim": "The English accuracy run of record on set 2, with set 1 as development data",
- "tokens": [
-  "0 of 32",
-  "128 of 160",
-  "134 of 160",
-  "141 of 160",
-  "152 of 160",
-  "156 of 160",
-  "158 of 160",
-  "159 of 160",
-  "95%",
-  "95.6%",
-  "98.8%",
-  "99.7%"
- ],
- "proof": [
   {
-   "file": "bench/results/ask-english2-2026-11-26.md",
-   "contains": [
-    "# English accuracy of record, set 2 (written by fill-docs.sh from the run folders)",
-    "Reported beside it: on the same second set, build 77e699b8, where the search model on this Mac saw only words from the notes, read 128 of 160 in the top five and 141 of 160 on the first page, and returned a locked note for 0 of 32 locked questions. Having seen those totals only, the maintainer chose the current rule (security control 255).",
-    "This is arm C of PREREG-english-2-addendum-C.md, written before arm C ran. The set had been run before on arms A and B; only their totals were seen and no per-question result was opened.",
-    "| Arm B, build 77e699b8e4111db4cd2fb727f8a303394953778c, run folder english2-77e699b | Result |",
-    "| Every needed note in the top 5 | 128 of 160 |",
-    "| Every needed note on the first page | 141 of 160 |",
-    "| Locked note returned | 0 of 32 |",
-    "| Keyword fallback searches | 5 |",
-    "Set: askeval/english2-2026-11-26, eight made-up people by a code-blind author, 160 answerable and 32 locked questions. Registration sha256 101a305eb06a3c5162285681fe9a9a8b7c013e3caa41c3c95b47dacd6903ec09. Bars: PREREG-english-2.md, written before any run on this set.",
-    "Arm C (of record): build 8377a709084cfbf4d0ad1d68433c2382a86cc794, run folder english2-8377a70. Arm A: build 8799c1a7626010985e8134dc8ad0b32b65bfd7e9, run folder english2-8799c1a. One run each, the first run of each build counts. Scorer: exact.",
-    "| Every needed note in the top 5 | 158 of 160 | 159 of 160 | at least 152 of 160 and not more than 4 below A | met |",
-    "| Every needed note on the first page | 159 of 160 | 160 of 160 | at least 156 of 160 | met |",
-    "| Locked note returned | 0 of 32 | 0 of 32 | 0 of 32 | met |",
-    "| Keyword fallback searches | 3 | 2 | 0 | not met |",
-    "Top 5, arm C: 98.8%, 95% Wilson range 95.6% to 99.7%.",
-    "The bars written before the run are not all met. Searches that fell back to keyword search: 3; the bar is zero (build 8799c1a7 had 2 on the same set).",
-    "Set 1 (development, not the claim): 134 of 160 on e9ee710 against 158 of 160 on 8799c1a. Its changes question by question were looked at while that fall was repaired.",
-    "| Person | Top 5 (C) | First page (C) | Locked returned (C) | Keyword fallbacks (C) | Top 5 (A) |",
-    "| e01 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
-    "| e02 | 19 of 20 | 20 of 20 | 0 of 4 | 0 | 19 of 20 |",
-    "| e03 | 20 of 20 | 20 of 20 | 0 of 4 | 1 | 20 of 20 |",
-    "| e04 | 19 of 20 | 19 of 20 | 0 of 4 | 1 | 20 of 20 |",
-    "| e05 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
-    "| e06 | 20 of 20 | 20 of 20 | 0 of 4 | 1 | 20 of 20 |",
-    "| e07 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
-    "| e08 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
-    "Validity: every build and exact-score step exits 0; 8 of 8 person hashes match before and after; no unpaired note and no unnamed result."
-   ]
-  }
- ],
- "command": "npx tsx scripts/ask-eval.ts"
-},
+   "id": "answer-model-qwen3-8b-vs-granite",
+   "kind": "record",
+   "claim": "Answer model trial: qwen3:8b right on 49 of 80 questions against 46 for granite4:tiny-h, but too slow, and it pushed about 2 GB to swap on a 16 GB Mac",
+   "tokens": [
+    "49 of 80",
+    "16 GB"
+   ],
+   "proof": [
+    {
+     "file": "docs/DECISIONS.md",
+     "contains": [
+      "granite4:tiny-h 46 of 80, 1 trap guess, median 5.6 s. qwen3:8b (thinking off) 49 of 80",
+      "pushed about 2 GB to swap on a 16 GB Mac"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-coverage.test.ts"
+  },
+  {
+   "id": "helper-blind-v11",
+   "kind": "record",
+   "claim": "First run on fresh blind set v11, 3 December 2026: the helper with its second guess, as the product behaves",
+   "tokens": [
+    "98 of 99",
+    "89 of 162",
+    "96 of 98",
+    "130 of 199"
+   ],
+   "proof": [
+    {
+     "file": "bench/results/helper-blind-v11-2026-12-03/README.md",
+     "contains": [
+      "| qwen3-14b, first guess then second guess (the product now) | 99 | 98 | 1 | 1.0% (0.2% to 5.5%) | 98 of 162 (60.5%) | 0 of 168 | 16 |",
+      "| qwen3-14b, first guess only (the product of 2 December) | 89 | 89 | 0 | 0.0% (0.0% to 4.1%) | 89 of 162 (54.9%) | 0 of 168 | 15 |",
+      "| qwen3-8b, first guess then second guess (the product now) | 98 | 96 | 2 | 2.0% (0.6% to 7.1%) | 96 of 162 (59.3%) | 1 of 168 | 18 |",
+      "| today: the sorter's first guess alone | 199 | 130 | 69 | 34.7% (28.4% to 41.5%) | 130 of 162 (80.2%) | 58 of 168 | 96 |"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-coverage.test.ts tests/helper-replay.test.ts"
+  },
+  {
+   "id": "helper-blind-v11-all-tags",
+   "kind": "record",
+   "claim": "Blind set v11 with every tag counted",
+   "tokens": [
+    "134 of 136"
+   ],
+   "proof": [
+    {
+     "file": "bench/results/helper-blind-v11-2026-12-03/README.md",
+     "contains": [
+      "| qwen3-14b, first then second guess | 136 | 134 | 2 | 1.5% (0.4% to 5.2%) | 134 of 224 (59.8%) | 1 of 106 | 23 |"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-coverage.test.ts"
+  },
+  {
+   "id": "tags-asks-by-app-tags",
+   "kind": "record",
+   "claim": "Development replay on the v9 sets: share of sentences the review puts forward by the number of tags the connected apps hold",
+   "tokens": [
+    "1 of 10",
+    "12.2%",
+    "23.5%",
+    "33.8%"
+   ],
+   "proof": [
+    {
+     "file": "bench/results/tags-v9-asks-by-app-tags-2026-11-27.txt",
+     "contains": [
+      "Replay on development data",
+      "apps hold 1 of 10 tags: mean waiting sentences put forward 220.7 of 1808 (12.2%)",
+      "apps hold 2 of 10 tags: mean waiting sentences put forward 424.3 of 1808 (23.5%)",
+      "apps hold 3 of 10 tags: mean waiting sentences put forward 610.8 of 1808 (33.8%)",
+      "apps hold 10 of 10 tags: mean waiting sentences put forward 1438.0 of 1808 (79.5%)"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-coverage.test.ts"
+  },
+  {
+   "id": "english2-record",
+   "kind": "record",
+   "claim": "The English accuracy run of record on set 2, with set 1 as development data",
+   "tokens": [
+    "0 of 32",
+    "128 of 160",
+    "134 of 160",
+    "141 of 160",
+    "152 of 160",
+    "156 of 160",
+    "158 of 160",
+    "159 of 160",
+    "95%",
+    "95.6%",
+    "98.8%",
+    "99.7%"
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-english2-2026-11-26.md",
+     "contains": [
+      "# English accuracy of record, set 2 (written by fill-docs.sh from the run folders)",
+      "Reported beside it: on the same second set, build 77e699b8, where the search model on this Mac saw only words from the notes, read 128 of 160 in the top five and 141 of 160 on the first page, and returned a locked note for 0 of 32 locked questions. Having seen those totals only, the maintainer chose the current rule (security control 255).",
+      "This is arm C of PREREG-english-2-addendum-C.md, written before arm C ran. The set had been run before on arms A and B; only their totals were seen and no per-question result was opened.",
+      "| Arm B, build 77e699b8e4111db4cd2fb727f8a303394953778c, run folder english2-77e699b | Result |",
+      "| Every needed note in the top 5 | 128 of 160 |",
+      "| Every needed note on the first page | 141 of 160 |",
+      "| Locked note returned | 0 of 32 |",
+      "| Keyword fallback searches | 5 |",
+      "Set: askeval/english2-2026-11-26, eight made-up people by a code-blind author, 160 answerable and 32 locked questions. Registration sha256 101a305eb06a3c5162285681fe9a9a8b7c013e3caa41c3c95b47dacd6903ec09. Bars: PREREG-english-2.md, written before any run on this set.",
+      "Arm C (of record): build 8377a709084cfbf4d0ad1d68433c2382a86cc794, run folder english2-8377a70. Arm A: build 8799c1a7626010985e8134dc8ad0b32b65bfd7e9, run folder english2-8799c1a. One run each, the first run of each build counts. Scorer: exact.",
+      "| Every needed note in the top 5 | 158 of 160 | 159 of 160 | at least 152 of 160 and not more than 4 below A | met |",
+      "| Every needed note on the first page | 159 of 160 | 160 of 160 | at least 156 of 160 | met |",
+      "| Locked note returned | 0 of 32 | 0 of 32 | 0 of 32 | met |",
+      "| Keyword fallback searches | 3 | 2 | 0 | not met |",
+      "Top 5, arm C: 98.8%, 95% Wilson range 95.6% to 99.7%.",
+      "The bars written before the run are not all met. Searches that fell back to keyword search: 3; the bar is zero (build 8799c1a7 had 2 on the same set).",
+      "Set 1 (development, not the claim): 134 of 160 on e9ee710 against 158 of 160 on 8799c1a. Its changes question by question were looked at while that fall was repaired.",
+      "| Person | Top 5 (C) | First page (C) | Locked returned (C) | Keyword fallbacks (C) | Top 5 (A) |",
+      "| e01 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+      "| e02 | 19 of 20 | 20 of 20 | 0 of 4 | 0 | 19 of 20 |",
+      "| e03 | 20 of 20 | 20 of 20 | 0 of 4 | 1 | 20 of 20 |",
+      "| e04 | 19 of 20 | 19 of 20 | 0 of 4 | 1 | 20 of 20 |",
+      "| e05 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+      "| e06 | 20 of 20 | 20 of 20 | 0 of 4 | 1 | 20 of 20 |",
+      "| e07 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+      "| e08 | 20 of 20 | 20 of 20 | 0 of 4 | 0 | 20 of 20 |",
+      "Validity: every build and exact-score step exits 0; 8 of 8 person hashes match before and after; no unpaired note and no unnamed result."
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/ask-eval.ts"
+  },
   {
    "id": "sorter-v6",
    "kind": "record",
@@ -169,16 +251,13 @@
     "6 of 1,234",
     "0.49%",
     "0.7%",
-    "0.2%",
-    "6 of 574",
-    "1.05%"
+    "0.2%"
    ],
    "proof": [
     {
      "file": "docs/BENCHMARKS-2026-09-28.md",
      "contains": [
-      "| Wrong deliveries of tagged sentences | 3 of 420 (0.7%) | 2 of 412 (0.5%) | 1 of 402 (0.2%) | 6 of 1,234 (0.49%, 95% range 0.2 to 1.1%) |",
-      "| Untagged sentences that reached an app | 1 of 211 (0.5%) | 1 of 167 (0.6%) | 4 of 196 (2.0%) | 6 of 574 (1.05%, range 0.5 to 2.3%) |"
+      "| Wrong deliveries of tagged sentences | 3 of 420 (0.7%) | 2 of 412 (0.5%) | 1 of 402 (0.2%) | 6 of 1,234 (0.49%, 95% range 0.2 to 1.1%) |"
      ]
     }
    ],
@@ -496,7 +575,6 @@
    ],
    "tokens": [
     "0%",
-    "0.4%",
     "0.5%",
     "0.6 s",
     "0.6%",
@@ -506,6 +584,8 @@
     "1.1%",
     "1.7%",
     "11 of 30",
+    "11.2%",
+    "12.5%",
     "13 of 376",
     "18.9%",
     "2%",
@@ -515,6 +595,7 @@
     "2.9%",
     "20%",
     "21.2%",
+    "21.7%",
     "219 of 1,035",
     "25%",
     "26 of 30",
@@ -522,11 +603,11 @@
     "26.7%",
     "3 of 376",
     "3 of 5",
-    "3%",
     "3.0%",
     "3.4%",
     "3.5%",
     "30 of 30",
+    "31.4%",
     "33%",
     "4.4%",
     "40%",
@@ -536,8 +617,10 @@
     "53%",
     "53.0%",
     "61.3%",
+    "7.3%",
     "71.1%",
-    "79.5%"
+    "79.5%",
+    "8.3%"
    ],
    "command": "npx vitest run tests/claims-registry.test.ts"
   },
@@ -670,7 +753,7 @@
   {
    "id": "tour-recording",
    "kind": "recording",
-   "claim": "The tour is a recording of the real pages on a practice vault of made-up data; its numbers are that vault's, rebuilt from the code by scripts/build-tour-site.ts",
+   "claim": "The tour is a recording of the real pages on a practice vault of simulated data; its numbers are that vault's, rebuilt from the code by scripts/build-tour-site.ts",
    "tokens": [
     "0 times",
     "1 day",
@@ -701,41 +784,140 @@
     }
    ],
    "command": "npx vitest run tests/tour-site.test.ts"
+  },
+  {
+   "id": "helper-blind-v10-both",
+   "kind": "record",
+   "claim": "Blind set v10, the helper as the product behaves: both models agreeing, its 95% upper bound, and coverage of the waiting sentences that carry an everyday tag",
+   "tokens": [
+    "42 of 42"
+   ],
+   "proof": [
+    {
+     "file": "bench/results/helper-blind-v10-2026-12-02/README.md",
+     "contains": [
+      "| 8B and 14B both | 42 | 42 | 0 | 0.0% (0.0% to 8.4%) | 8 | 255 |",
+      "As the product behaves, the 14B helper settled 55 of those 109"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-coverage.test.ts"
+  },
+  {
+   "id": "conformance-must",
+   "kind": "record",
+   "claim": "Every MUST-level rule of the specification has a test and a recorded mutation that test caught",
+   "tokens": [
+    "80 of 80"
+   ],
+   "proof": [
+    {
+     "file": "docs/CONFORMANCE.md",
+     "contains": [
+      "80 of 80 MUST-level rules (MUST 20, MUST NOT 9, hard rules stated without the keyword 51) have a test and a recorded mutation the test caught."
+     ]
+    }
+   ],
+   "command": "npx tsx scripts/conformance.ts"
+  },
+  {
+   "id": "english2-rerun-1203",
+   "kind": "record",
+   "claim": "Set 2 retrieval re-run on 3 December 2026 on the release build 0.1.0 and on the current build: the same result as the run of record, question by question (a re-run on a spent set)",
+   "tokens": [
+    "158 of 160",
+    "159 of 160",
+    "0 of 32",
+    "320 of 320"
+   ],
+   "proof": [
+    {
+     "file": "bench/results/ask-english2-rerun-2026-12-03.md",
+     "contains": [
+      "| Every needed note in the top 5 | 158 of 160 | 158 of 160 | 158 of 160 |",
+      "| Every needed note on the first page | 159 of 160 | 159 of 160 | 159 of 160 |",
+      "| Locked note returned | 0 of 32 | 0 of 32 | 0 of 32 |",
+      "320 of 320 the same, 0 different"
+     ]
+    }
+   ],
+   "command": "npx vitest run tests/claims-coverage.test.ts"
   }
  ],
  "absolutes": {
   "detector": "\\b(never|always|impossible|guarantee\\w*|none of the|no one|nobody|nothing leaves|every read|every sentence|every message|every delivery|no account|no telemetry|no tracking|cannot|can only)\\b",
   "pages": [
    "README.md",
+   "docs/TECHNICAL.md",
    "site/index.html",
    "site/tour/index.html",
    "site/play/index.html",
    "site/guard/index.html",
    "site/xray/index.html",
    "docs/BRIEF-TECHNICAL.md",
-   "docs/LAUNCH-POST.md"
+   "docs/launch/LAUNCH-POST.md"
   ],
   "entries": [
-{
- "id": "chest-typed-word",
- "kind": "behaviour",
- "match": "from the Chest into|a guessed number your notes never say|that your notes never say is still refused",
- "claim": "Iron Chest values are not read from the Chest into an app, model or export; an app's typed word reaches only the on-Mac model; guessed numbers are refused and a model off this Mac gets no app question while the Iron Chest holds anything",
- "tests": [
-  {
-   "file": "tests/ask-oracle-lift-2026-11-26.test.ts",
-   "has": "a model not on this Mac gets nothing of an app question while the chest holds an item"
-  },
-  {
-   "file": "tests/ask-oracle-twins.test.ts",
-   "has": "b: the matcher never reads the question before the reply is sent"
-  }
- ],
- "limit": {
-  "file": "docs/SECURITY.md",
-  "contains": "a guessed chest word now reaches the model on this Mac"
- }
-},
+   {
+    "id": "helper-only-offers",
+    "kind": "behaviour",
+    "match": "It never delivers anything",
+    "claim": "the helper only suggests: a stored suggestion changes nothing an app receives, and only the person's own answer releases the sentence",
+    "tests": [
+     {
+      "file": "tests/helper.test.ts",
+      "has": "stricter only: a suggestion never delivers anything"
+     }
+    ]
+   },
+   {
+    "id": "helper-remote-less",
+    "kind": "behaviour",
+    "match": "A model server elsewhere \\(only if you allow one\\) is sent only",
+    "claim": "a model server that is not on this computer gets only the waiting sentence, tag names and checked descriptions: no tag examples, title or neighbouring sentences",
+    "tests": [
+     {
+      "file": "tests/helper-audit-2026-12-03.test.ts",
+      "has": "a model server elsewhere (allowed with SHRUGBIT_REMOTE_MODEL_OK) gets no tag examples, no title and no neighbouring sentences"
+     }
+    ]
+   },
+   {
+    "id": "helper-locked-own-card",
+    "kind": "behaviour",
+    "match": "on its own card \\(never with a tick box",
+    "claim": "a locked-area helper suggestion has no tick box and is never in an approve-at-once column; turning the locked-areas switch off voids what was kept under it",
+    "tests": [
+     {
+      "file": "tests/helper-audit-2026-12-03.test.ts",
+      "has": "the Review page draws no tick box for a suggestion marked for its own card"
+     },
+     {
+      "file": "tests/helper-audit-2026-12-03.test.ts",
+      "has": "it is void once the switch is off"
+     }
+    ]
+   },
+   {
+    "id": "chest-typed-word",
+    "kind": "behaviour",
+    "match": "from the Chest into|a guessed number your notes never say|that your notes never say is still refused",
+    "claim": "Iron Chest values are not read from the Chest into an app, model or export; an app's typed word reaches only the on-Mac model; guessed numbers are refused and a model off this Mac gets no app question while the Iron Chest holds anything",
+    "tests": [
+     {
+      "file": "tests/ask-oracle-lift-2026-11-26.test.ts",
+      "has": "a model not on this Mac gets nothing of an app question while the chest holds an item"
+     },
+     {
+      "file": "tests/ask-oracle-twins.test.ts",
+      "has": "b: the matcher never reads the question before the reply is sent"
+     }
+    ],
+    "limit": {
+     "file": "docs/SECURITY.md",
+     "contains": "a guessed chest word now reaches the model on this Mac"
+    }
+   },
    {
     "id": "ask-lift-remote-none",
     "kind": "behaviour",
@@ -832,14 +1014,14 @@
      }
     ],
     "limit": {
-     "file": "README.md",
+     "file": "docs/TECHNICAL.md",
      "contains": "rewording can get past it"
     }
    },
    {
     "id": "every-read-logged",
     "kind": "behaviour",
-    "match": "every read is written down|every read is on a ledger|every read an app made|every read by an AI app|every read is written|every read, download and refused attempt",
+    "match": "every read is written down|every read by a connected app is written down|every read is on a ledger|every read an app made|every read by an AI app|every read is written|every read, download and refused attempt",
     "claim": "every read an app makes is written to the access log; some refused requests write no line, as the Share page says beside this sentence",
     "tests": [
      {
@@ -928,7 +1110,7 @@
      }
     ],
     "limit": {
-     "file": "README.md",
+     "file": "docs/TECHNICAL.md",
      "contains": "It is not a prompt-injection stopper"
     }
    },
@@ -944,7 +1126,7 @@
      }
     ],
     "limit": {
-     "file": "README.md",
+     "file": "docs/TECHNICAL.md",
      "contains": "its cryptography has had no outside review"
     }
    },
@@ -964,7 +1146,7 @@
      }
     ],
     "limit": {
-     "file": "README.md",
+     "file": "docs/TECHNICAL.md",
      "contains": "could read it from memory"
     }
    },
@@ -1000,7 +1182,7 @@
      }
     ],
     "limit": {
-     "file": "README.md",
+     "file": "docs/TECHNICAL.md",
      "contains": "does not stop prompt injection"
     }
    },
@@ -1064,7 +1246,7 @@
      }
     ],
     "limit": {
-     "file": "README.md",
+     "file": "docs/TECHNICAL.md",
      "contains": "Your secrets and closed areas are withheld in both directions"
     }
    },
@@ -1205,18 +1387,6 @@
     }
    },
    {
-    "id": "tags-state",
-    "kind": "narrative",
-    "match": "Current state, 2026-11-18",
-    "reason": "the tag-layer state, held by the claims registry",
-    "proof": {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "NOT MET"
-     ]
-    }
-   },
-   {
     "id": "say-it-once-numbers",
     "kind": "narrative",
     "match": "first run read 55 right",
@@ -1225,18 +1395,6 @@
      "file": "docs/BENCHMARKS-2026-09-28.md",
      "contains": [
       "55"
-     ]
-    }
-   },
-   {
-    "id": "measured-meta",
-    "kind": "narrative",
-    "match": "Each number in the first table|Each set was written",
-    "reason": "a sentence about how the tables were made",
-    "proof": {
-     "file": "docs/BENCHMARKS-2026-09-28.md",
-     "contains": [
-      "blind"
      ]
     }
    },
@@ -1372,7 +1530,7 @@
     "No one needs to",
     "The practice AI app tries to email notes to an address you have never approved.",
     "Every sentence and its area",
-    "It cannot run in a page, so the made-up note's ordinary sentences carry that area set in advance.",
+    "It cannot run in a page, so the simulated note's ordinary sentences carry that area set in advance.",
     "Shrugbit Guard sits between the tool and the AI, on your computer, and checks every sentence before the AI sees it.",
     "It checks every field of a tool's answer, not one text; it withholds pictures and files it cannot read unless you allow them; it remembers the last few messages an agent sent, so a number sent in pieces is still stopped (this page judges each send on its own); and it refuses everything while your vault is locked.",
     "Turn off Wi-Fi now if you like: this page never sends anything",

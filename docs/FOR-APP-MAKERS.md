@@ -14,11 +14,29 @@ What you get:
 
 Status: alpha. No outside audit. The proofs are a preview with simulated issuers.
 
+## The tools, at a glance
+
+The MCP endpoint is `http://127.0.0.1:3457/mcp` on the person's Mac, with a bearer token per connection. Which tools a connection is offered depends on its grant; the definitions are in `src/connect/mcp.ts`.
+
+| Tool | Offered when | What it does |
+|---|---|---|
+| `get_offer` | Always | What this connection may read, from which areas, until when and on what terms, with a hash you can keep |
+| `get_context` | The connection reads notes | One markdown document with everything shared with this app, within a token budget; call it once at the start |
+| `search` | The connection reads notes | Finds shared notes and profile files; returns ids for `fetch`. An empty query lists everything shared, 25 at a time |
+| `fetch` | The connection reads notes | Reads one shared item by the id `search` returned |
+| `get_slice`, `update_slice`, `append_slice` | The grant allows a note of the app's own | The one note this app keeps about the person (markdown, up to 16 KB), versioned and visible to the person |
+| `request_access` | The person left the door open for this app | Asks for more areas, with one sentence of reason; the person answers on their own screen, and the reply is the same whatever they answer |
+| `request_proof`, `get_proof` | Always (preview, simulated issuers) | Asks yes-or-no questions and receives proofs instead of values; each waits for the person's yes |
+| `propose_memory` | The grant allows suggestions | Suggests something to remember; nothing is saved until the person approves it |
+| `ask` | The person turned on on-device answers (off by default) | A short answer written by a model on the person's Mac from what this app may read |
+
+Anything the grant does not cover is withheld with the same reply whatever it holds.
+
 ## What that is worth, measured
 
 Results of record are English, on sample people; other languages are experimental and older runs are development data.
 
-On the path your app uses, one search with the question as written put every needed note in its first five results for 158 of 160 answerable questions from eight sample people writing in English, with 0 of 32 locked notes returned, in one run on build 8377a709 ([the record](../bench/results/ask-english2-2026-11-26.md)). Three of the four bars set before the run were met. This measures which notes come back, not what your app writes from them.
+On the path your app uses, one search with the question as written put every needed note in its first five results for 158 of 160 answerable questions from eight sample people writing in English, with 0 of 32 locked notes returned, on the release build 0.1.0 ([the record](../bench/results/ask-english2-rerun-2026-12-03.md)). Three of the four bars set before the run were met. This measures which notes come back, not what your app writes from them.
 
 Reported beside it: on the same set, a stricter build, 77e699b8, where the search model on this Mac saw only words from the notes, read 128 of 160 in the top five and 141 of 160 on the first page, and returned a locked note for 0 of 32 locked questions. The maintainer chose the current, less strict rule after seeing totals only (D-LIFT-1126, security control 255). The bar of zero keyword-fallback searches is missed (3; build 8799c1a7 had 2). A first set of eight sample people is development data: 134 of 160 on build e9ee710, against 158 of 160 on build 8799c1a.
 

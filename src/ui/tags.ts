@@ -1,4 +1,5 @@
-import { moreMenu, page } from './layout.js';
+import { esc, moreMenu, page } from './layout.js';
+import { HELPER_LABEL, HELPER_NOTE } from '../connect/helper.js';
 import { GRID_CSS, GRID_JS } from './grid.js';
 
 /** The Tags page. Everything is drawn in the browser from /api/tags/list and /api/review/list. */
@@ -15,6 +16,7 @@ export function renderTags(nonce: string): string {
     { label: 'What each app may read', reveal: '#apps-card' },
     { label: 'How sure Shrugbit must be', reveal: '#strict-card' },
     { label: 'Second opinion', reveal: '#second-card' },
+    { label: 'Helper (experimental)', reveal: '#helper-card' },
   ])}</div></div>
 
 <div class="card adv" id="apps-card">
@@ -58,7 +60,7 @@ export function renderTags(nonce: string): string {
     <label class="check"><input type="radio" name="strict" value="balanced"> Balanced</label>
     <label class="check"><input type="radio" name="strict" value="relaxed"> Relaxed: ask me less, accept more mistakes</label>
   </div>
-  <p class="hint"><b>Apps ticked by tag</b> (above). Measured on the newest set of notes Shrugbit had never seen (376 sentences that carry a tag), with Strict: one sorting model let 3.5% of them reach an app that lacks one of their tags, and two sorting models that must agree let 0.8% (3 sentences). With two models about 19% of one-tag sentences reached their own tag's app without a tap, with one about 26%; with two models you are asked about 71% of sentences, with one 61%; the rest waited or went nowhere. Gate A1 is not met (docs/RELEASE-GATES.md): the bars are 2% wrong, 40% without a tap and 25% asked. On earlier test sets Relaxed asked about fewer sentences and let 1% to 6% through to a wrong app. Every answer you give teaches Shrugbit. These are test notes written by a model, not yours: expect it to be less sure at first.</p>
+  <p class="hint"><b>Apps ticked by tag</b> (above). Measured on a fresh set of simulated notes, with Strict and the caretaker on: 0.7% wrong deliveries; with each app holding one tag, 11.2% of sentences ask for your tap, and with two tags 21.7% (with three, 31.4%); 8.3% reach an app without a tap. The targets and limits: docs/RESULTS.md. Every answer you give teaches Shrugbit. These are test notes written by a model, not yours: expect it to be less sure at first.</p>
   <p class="hint"><b>Apps ticked by area</b> (the Share tab): in Strict, 97% of what flowed went to the right area and 1 sensitive sentence in 110 slipped into an ordinary area; about half of ordinary sentences waited for a tap.</p>
 </div>
 
@@ -74,6 +76,23 @@ export function renderTags(nonce: string): string {
   <p class="hint">Off: 0.6% (8 sentences; 95% range 0.3 to 1.3%) reached a wrong app, 25.8% of one-tag sentences went out without a tap, 74.2% waited, and 7 of 574 sentences that carry none of the test person's tags reached an app. On one of the set's three parts (v9c) Off had 3 of 402 wrong against 1 of 402 with On.</p>
   <p class="hint">With one sorting model for every area, which is not offered: 1.5% (95% range 0.9 to 2.3%) reached a wrong app, 39.8% of one-tag sentences went out without a tap, 62.3% waited, and 29 of 574 sentences that carry none of the test person's tags reached an app.</p>
   <p class="hint" id="second-missing"></p>
+</div>
+
+<div class="card adv" id="helper-card" data-setting="helper">
+  <h2>Helper (experimental)</h2>
+  <div class="row"><span id="helper-state"><b>${esc(HELPER_LABEL)}:</b> <span id="helper-onoff">off</span></span>
+    <button type="button" id="helper-toggle" data-helper="on">Turn on</button>
+    <button type="button" id="helper-run" data-helper="run" hidden>Look at what waits now</button>
+    <button type="button" class="link" id="helper-forget" data-helper="forget" hidden>Turn off and forget helper suggestions</button></div>
+  <p class="hint" id="helper-detail"></p>
+  <p class="hint">${esc(HELPER_NOTE)}</p>
+  <div id="helper-rule" hidden>
+    <h3>Standing rule, one tag at a time (experimental; off unless you turn it on)</h3>
+    <p class="hint" id="helper-rule-note"></p>
+    <div id="helper-rule-tags"></div>
+    <div id="helper-rule-recent"></div>
+  </div>
+  <p class="hint">Measured on one made-up person's test notes that had been used before (development data, not a result on your notes): of 437 sentences that waited, a 14B model checked against the sorter was offered for 252, right on 235 and wrong on 17; an 8B model for 291, right on 238 and wrong on 53. The rest kept waiting.</p>
 </div>`;
 
   const script = `
@@ -87,6 +106,7 @@ async function load() {
   wantedTotal = r.askedTotal || r.wantedTotal || 0;
   unreadable = !!r.fallback;
   lastBatches = r.batches || [];
+  drawHelper(r.helper);
   unsorted = r.unsorted || null;
   drawReview(r.items);
   await drawAreaCheck();
@@ -264,11 +284,12 @@ function drawReview(items) {
   // Every control names its line for a screen reader (UI final pass 2026-11-27, item 4): aria-describedby points at the line's text.
   const about = (it) => ' aria-describedby="' + esc(lineId(it)) + '"';
   const tagButton = (it, c) => '<button type="button" data-action="decide"' + attrs(it) + about(it) + ' data-tags="' + esc(c.tag) + '"' + (c.sensitive ? ' title="Stays private: only apps you allow this area read it"' : suggested(it) && suggested(it).tag === c.tag ? ' class="picked" title="Suggested"' : '') + '>' + esc(c.name) + (c.sensitive ? ' (private)' : '') + '</button>';
-  const suggestRow = (it) => { const s = suggested(it); return s ? '<div class="suggest-row"><span>Suggested: <b>' + esc(s.name) + '</b></span><button type="button" class="primary" data-action="decide"' + attrs(it) + ' data-tags="' + esc(s.tag) + '" aria-describedby="' + esc(lineId(it)) + ' why-' + esc(it.key) + '">Approve ' + esc(s.name) + '</button><span class="hint" id="why-' + esc(it.key) + '">' + esc(s.reason) + '</span></div>' : ''; };
+  const suggestRow = (it) => { const s = suggested(it); return s ? '<div class="suggest-row"><span>Suggested: <b>' + esc(s.name) + '</b></span><button type="button" class="primary" data-action="decide"' + attrs(it) + ' data-tags="' + esc(s.tag) + '" aria-describedby="' + esc(lineId(it)) + ' why-' + esc(it.key) + '">Approve ' + esc(s.name) + '</button><span class="hint" id="why-' + esc(it.key) + '">' + (s.helper ? '<span class="pill pill-plain" data-from-helper>Helper</span> ' : '') + esc(s.reason) + '</span></div>' : ''; };
   const keep = (it, first) => '<button type="button" class="' + (first ? 'primary' : 'link') + '" data-action="decide"' + attrs(it) + about(it) + ' data-hold="1">Keep private</button>';
   // A tick for a single line with a clear everyday suggestion only: never for a close call into a private area, never for a group of
   // lines, and never ticked by the page. "Approve N ticked" files only what the person ticked, each under its own suggestion.
-  const tick = (it) => { const s = suggested(it); return s && !it.lines ? '<label class="check review-tick"><input type="checkbox" data-review-tick data-file="' + esc(it.fileId) + '" data-key="' + esc(it.key) + '" data-tag="' + esc(s.tag) + '" data-name="' + esc(s.name) + '"' + about(it) + '> Tick to file as ' + esc(s.name) + '</label>' : ''; };
+  // Never for a suggestion marked noBulk (a locked-area or sensitive tag, or a line that shows a sign of one): it is approved on its own card only.
+  const tick = (it) => { const s = suggested(it); return s && !it.lines && !s.noBulk ? '<label class="check review-tick"><input type="checkbox" data-review-tick data-file="' + esc(it.fileId) + '" data-key="' + esc(it.key) + '" data-tag="' + esc(s.tag) + '" data-name="' + esc(s.name) + '"' + about(it) + '> Tick to file as ' + esc(s.name) + '</label>' : ''; };
   // Several lines of one note read alike: all of them shown, one answer for all, or one by one.
   const batch = (it) => '<p class="hint">These ' + it.lines.length + ' lines read alike. One answer covers all of them, or <button type="button" class="link" data-action="one-by-one"' + attrs(it) + '>answer them one by one</button>.</p><ul class="batch">' + it.lines.map(l => '<li>' + esc(l.text) + '</li>').join('') + '</ul>';
   // What an app looked for (2026-10-11): which app, and how often, so the person knows why this one comes first.
@@ -385,6 +406,57 @@ document.getElementById('strictness').addEventListener('change', async (e) => {
   if (e.target.name !== 'strict') return;
   view = await api('/api/tags/strictness', { value: e.target.value });
   toast('Saved.');
+  await load();
+});
+// Helper (experimental): its switch, what it stored, and the one button that turns it off and deletes what it stored.
+function drawHelper(h) {
+  h = h || { on: false, model: null, stored: 0 };
+  // With no choice saved it is on while a supported model is installed on this computer; the card says which reason holds.
+  $('helper-onoff').textContent = h.on ? 'on' : 'off';
+  const why = h.choice === 'unset' ? (h.found ? 'On because ' + h.found + ' is installed on this computer; turning it off keeps it off. ' : 'Off: no supported model is installed on this computer (in a terminal: shrugbit models status). ') : h.choice === 'damaged' ? 'Off: its setting could not be read, so it stays off until you choose. ' : '';
+  $('helper-onoff').dataset.choice = h.choice || 'unset';
+  const t = $('helper-toggle');
+  t.textContent = h.on ? 'Turn off' : 'Turn on';
+  t.dataset.helper = h.on ? 'off' : 'on';
+  $('helper-run').hidden = !h.on || !h.model;
+  $('helper-forget').hidden = !h.on && !h.stored;
+  $('helper-detail').textContent = why + (h.model ? 'Model: ' + h.model + '.' : 'No model is named or installed yet. In a terminal: shrugbit models status (a download starts only after you say yes).')
+    + ' Stored suggestions: ' + (h.stored || 0) + '.' + (h.running ? ' It is looking at what waits now.' : '');
+  drawRule(h);
+}
+// The standing rule (connect/helper-rule.ts): per everyday tag, off unless the person turns it on here; what it approved, each with Undo.
+function drawRule(h) {
+  const r = h.rule || { tags: [], recent: [] };
+  $('helper-rule').hidden = !(h.on && r.tags.length) && !r.recent.length;
+  $('helper-rule-note').textContent = r.note || '';
+  $('helper-rule-tags').innerHTML = h.on ? r.tags.map(t => '<div class="row"><span><b>' + esc(t.name) + '</b>: ' + (t.on ? 'on until ' + esc(String(t.until).slice(0, 10)) + ', at most ' + (t.bound * 100) + ' wrong in 100' + (t.threshold ? '' : ' (approving nothing yet: your own answers to its cards have not shown that yet; ' + r.answered.cards + ' counted, ' + r.answered.wrong + ' not as suggested)') : t.paused ? 'paused (you took back several of its approvals)' : 'off') + '</span>'
+    + '<button type="button" data-rule-tag="' + esc(t.id) + '" data-rule-on="' + (t.on ? '0' : '1') + '">' + (t.on ? 'Turn off' : esc(r.label) + ' (' + r.days + ' days)') + '</button></div>').join('') : '';
+  $('helper-rule-recent').innerHTML = r.recent.length ? '<p class="hint">Approved for you by a standing rule (newest first):</p>' + r.recent.map(a => '<div class="row"><span>' + esc(a.name) + ': ' + esc(a.text || 'a sentence') + '</span>'
+    + '<button type="button" data-rule-undo="' + esc(a.fileId) + '" data-rule-key="' + esc(a.key) + '">Undo</button></div>').join('') : '';
+}
+document.getElementById('helper-rule').addEventListener('click', async (e) => {
+  const b = e.target && e.target.dataset ? e.target : null;
+  if (!b) return;
+  if (b.dataset.ruleTag) {
+    const on = b.dataset.ruleOn === '1';
+    // Turning it on is a loosening: the person reads what it does and says yes here, on this page.
+    if (on && !(typeof confirm === 'function' && confirm($('helper-rule-note').textContent + ' Turn it on for this tag?'))) return;
+    await api('/api/helper/rule', { tag: b.dataset.ruleTag, on });
+    toast(on ? 'On for this tag. Each approval is listed here with Undo.' : 'Off for this tag. It waits for your own tap again.');
+  } else if (b.dataset.ruleUndo) {
+    await api('/api/helper/rule-undo', { fileId: b.dataset.ruleUndo, key: b.dataset.ruleKey });
+    toast('Taken back. That sentence waits for your answer again.');
+  } else return;
+  e.stopPropagation();
+  await load();
+});
+document.getElementById('helper-card').addEventListener('click', async (e) => {
+  const b = e.target && e.target.dataset && e.target.dataset.helper ? e.target : null;
+  if (!b) return;
+  const what = b.dataset.helper;
+  if (what === 'on' || what === 'off') { await api('/api/helper/setting', { on: what === 'on' }); toast(what === 'on' ? 'Helper is on. It only suggests; nothing reaches an app without your answer.' : 'Helper is off.'); }
+  else if (what === 'forget') { await api('/api/helper/setting', { on: false, forget: true }); toast('Helper is off and its suggestions are forgotten.'); }
+  else if (what === 'run') { b.disabled = true; try { const r = await api('/api/helper/run', {}); toast(r.message, !r.ok); } finally { b.disabled = false; } }
   await load();
 });
 function drawSecond() {

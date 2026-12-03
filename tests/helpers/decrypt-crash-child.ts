@@ -67,11 +67,15 @@ if (mode === 'hold') {
   const until = Date.now() + Number(process.env.HOLD_MS ?? 4000);
   let saved = 0; let refused = 0; const values: string[] = [];
   while (Date.now() < until) {
+    // The chest holds 200 items (chest.ts): a fast machine fills it inside the hold. Stay open, stop adding.
+    if (saved + refused >= 150) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25); continue; }
     const value = `QH${String(100000 + saved + refused)}`;
     try { addChestItem({ label: `held ${value}`, kind: 'account', value }, root); saved++; values.push(value); } catch { refused++; }
   }
   out({ saved, refused, values });
 }
+// One change to vault.json by another window (an Iron Chest save), then exit (2026-12-03, the unlock-during-a-write test).
+if (mode === 'add-one') { registerRoot(root); unlock(root, PP); addChestItem({ label: 'between', kind: 'account', value: `QB${process.env.ADD_N ?? '700001'}` }, root); out({ ok: true }); }
 if (mode === 'check') {
   registerRoot(root);
   const s0 = vaultStatus(root);

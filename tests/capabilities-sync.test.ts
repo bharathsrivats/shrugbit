@@ -15,7 +15,7 @@ const present = (PAGES as string[]).filter(p => read(p) !== null);
 
 describe('behaviours described on the pages are the ones the tree holds', () => {
   it('the pages that carry markers exist, and between them they carry every behaviour that is in the tree', () => {
-    expect(present).toEqual(expect.arrayContaining(['README.md', 'site/index.html']));
+    expect(present).toEqual(expect.arrayContaining(['docs/TECHNICAL.md', 'site/index.html']));
     const used = new Set(present.flatMap(p => [...read(p)!.matchAll(/<!--cap:([a-z0-9-]+):/g)].map(m => m[1])));
     const inTree = reg.capabilities.filter(c => offReason(c, read) === null).map(c => c.id);
     expect(inTree.filter(id => !used.has(id)), 'a behaviour in the tree that no page describes').toEqual([]);

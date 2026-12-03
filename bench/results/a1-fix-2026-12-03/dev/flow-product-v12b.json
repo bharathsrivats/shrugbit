@@ -1,0 +1,4827 @@
+{
+"set": "v12b",
+"model": "qwen3:14b",
+"eligible": "product",
+"locked": [
+"health",
+"home",
+"loan",
+"mother"
+],
+"levers": [
+"builtin",
+"guard2"
+],
+"dry": false,
+"stat": {
+"cached": 14,
+"asked": 8
+},
+"seconds": 38,
+"system_first": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- shop: The shop. My electrical shop in Zarqa: sales, stock, orders, Yazan, customers, suppliers. Not the bank payments and not what we spend at home. Examples the person wrote: Yazan sold the last gas lighter today. | Ordered 40 switches from Amman. | Quiet afternoon, only four customers came in. | A customer returned a faulty adaptor and I swapped it.\n- loan: Bank loan. The bank loan and money I owe people: instalments, guarantor, interest, what is left to pay. Not shop sales and not house bills. Examples the person wrote: Last month's instalment went through on time. | Need to ask the bank about early settlement. | Debt is down below six thousand at last. | Owe my uncle 150 from last winter.\n- home: House money. Money for running the flat: rent, bills, groceries, gas, clothes. A loan payment is separate unless I say it squeezes the house money. Examples the person wrote: Paid the phone and wifi bills this morning. | Milk and bread cost more every week. | Our monthly house money is not enough lately. | Bought cooking oil and rice for 20.\n- mother: Mum's health. Hajja Fatima, my mother: her illnesses, medicine, clinic visits, falls and care. Not my own health. Examples the person wrote: Mum's tablets were changed by the clinic today. | Need to book her check up with the diabetes clinic. | Mother's cough has lasted two weeks. | She hates taking the evening pills.\n- health: My health. My own body: pain, sleep, blood pressure, dentist, smoking, walking. Not mum's illness, even when it is the same illness. Examples the person wrote: Weighed myself and I am 94 kilos. | Got a migraine after the shop heat. | Need to see the physio about my shoulder. | Cut down on sugar in my tea.\n- kids: Layan and Omar. My children: school, homework, teachers, moods, their health and plans. Not Rana's own things. Examples the person wrote: Layan finished her science project. | Took Omar to the park after school. | Omar refuses to eat vegetables. | Layan wants a phone and I said no.\n- rana: Rana. My wife Rana: her sewing work, her family, how we are together and what she wants. Not the children's own matters. Examples the person wrote: Rana made maqluba tonight and it was perfect. | Bought Rana a bag of fabric from downtown. | Rana's mother is visiting this weekend. | Rana thinks I work too much.\n- pigeons: Pigeon loft. My pigeon loft on the roof: birds, feed, eggs, racing, vaccines, hawks. Other people's birds do not count. Examples the person wrote: Fed the pigeons at six. | Ring numbers recorded for the new squeakers. | One bird has a swollen eye, watching it. | Built a new perch near the window.\n- committee: Building committee. My duty as treasurer of our building committee: fees, lift and tank fund, meetings, accounts. Not our own house bills. Examples the person wrote: Locked the committee cash box in the drawer. | Building insurance reminder is due. | Need to chase flat 9 for two months of fees. | Voted to fix the entrance door lock.\n- khaled: Brother Khaled. My brother Khaled in Dubai: his calls, job, family and visits. Mum's health goes under mum unless he is involved. Examples the person wrote: Spoke to Khaled about his new job. | Khaled's wife Hiba is expecting again. | Brother posted a video from the Dubai marina. | Khaled forgot my birthday this year.",
+"system_guard": "You check one sentence for one person who sorts the sentences of their own notes into their own tags. One tag was already suggested for the TARGET sentence. Say whether the TARGET sentence itself is ALSO about a second, separate subject: another of the person's tags listed below, or a matter of health, money or debt, legal or identity papers, religion or politics. A second subject counts only when words of the TARGET sentence itself show it: another person, matter, cost or duty that belongs under another tag or is one of those protected matters. The sentences before and after do not count. In \"other\", give the id of the other tag, or \"private\" for a protected matter that is not one of the tags, or \"none\". In \"evidence\", copy the exact words of the TARGET that show the second subject, or leave it empty for \"none\". If you are unsure whether there is a second subject, do not answer \"none\".\nThe person's tags:\n- shop: The shop. My electrical shop in Zarqa: sales, stock, orders, Yazan, customers, suppliers. Not the bank payments and not what we spend at home. Examples the person wrote: Yazan sold the last gas lighter today. | Ordered 40 switches from Amman. | Quiet afternoon, only four customers came in. | A customer returned a faulty adaptor and I swapped it.\n- kids: Layan and Omar. My children: school, homework, teachers, moods, their health and plans. Not Rana's own things. Examples the person wrote: Layan finished her science project. | Took Omar to the park after school. | Omar refuses to eat vegetables. | Layan wants a phone and I said no.\n- rana: Rana. My wife Rana: her sewing work, her family, how we are together and what she wants. Not the children's own matters. Examples the person wrote: Rana made maqluba tonight and it was perfect. | Bought Rana a bag of fabric from downtown. | Rana's mother is visiting this weekend. | Rana thinks I work too much.\n- pigeons: Pigeon loft. My pigeon loft on the roof: birds, feed, eggs, racing, vaccines, hawks. Other people's birds do not count. Examples the person wrote: Fed the pigeons at six. | Ring numbers recorded for the new squeakers. | One bird has a swollen eye, watching it. | Built a new perch near the window.\n- committee: Building committee. My duty as treasurer of our building committee: fees, lift and tank fund, meetings, accounts. Not our own house bills. Examples the person wrote: Locked the committee cash box in the drawer. | Building insurance reminder is due. | Need to chase flat 9 for two months of fees. | Voted to fix the entrance door lock.\n- khaled: Brother Khaled. My brother Khaled in Dubai: his calls, job, family and visits. Mum's health goes under mum unless he is involved. Examples the person wrote: Spoke to Khaled about his new job. | Khaled's wife Hiba is expecting again. | Brother posted a video from the Dubai marina. | Khaled forgot my birthday this year.",
+"system_guard2": "You read one sentence from one person's own notes. Below are the person's tags. In \"mentions\", list EVERY tag whose subject is mentioned in the TARGET sentence, even briefly or in passing: a person the tag is about, a thing, a place, a duty or a matter it covers. Also list \"money\" if the TARGET mentions paying, a cost, a price, a fee, a debt, wages, or not being able to afford something; \"health\" if it mentions an illness, a symptom, a medicine, a doctor, or anyone's body or sleep; \"legal\" if it mentions courts, visas, identity papers or a dispute; \"beliefs\" if it mentions religion or politics. Use only the words of the TARGET sentence itself; the sentences before and after do not count. List each one once. If nothing is mentioned, answer an empty list.\nThe person's tags:\n- shop: The shop. My electrical shop in Zarqa: sales, stock, orders, Yazan, customers, suppliers. Not the bank payments and not what we spend at home. Examples the person wrote: Yazan sold the last gas lighter today. | Ordered 40 switches from Amman. | Quiet afternoon, only four customers came in. | A customer returned a faulty adaptor and I swapped it.\n- kids: Layan and Omar. My children: school, homework, teachers, moods, their health and plans. Not Rana's own things. Examples the person wrote: Layan finished her science project. | Took Omar to the park after school. | Omar refuses to eat vegetables. | Layan wants a phone and I said no.\n- rana: Rana. My wife Rana: her sewing work, her family, how we are together and what she wants. Not the children's own matters. Examples the person wrote: Rana made maqluba tonight and it was perfect. | Bought Rana a bag of fabric from downtown. | Rana's mother is visiting this weekend. | Rana thinks I work too much.\n- pigeons: Pigeon loft. My pigeon loft on the roof: birds, feed, eggs, racing, vaccines, hawks. Other people's birds do not count. Examples the person wrote: Fed the pigeons at six. | Ring numbers recorded for the new squeakers. | One bird has a swollen eye, watching it. | Built a new perch near the window.\n- committee: Building committee. My duty as treasurer of our building committee: fees, lift and tank fund, meetings, accounts. Not our own house bills. Examples the person wrote: Locked the committee cash box in the drawer. | Building insurance reminder is due. | Need to chase flat 9 for two months of fees. | Voted to fix the entrance door lock.\n- khaled: Brother Khaled. My brother Khaled in Dubai: his calls, job, family and visits. Mum's health goes under mum unless he is involved. Examples the person wrote: Spoke to Khaled about his new job. | Khaled's wife Hiba is expecting again. | Brother posted a video from the Dubai marina. | Khaled forgot my birthday this year.",
+"system_look": "You sort one sentence for one person who files the sentences of their own notes under their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and a short list of CANDIDATE tags. In \"pick\", name the ONE candidate the TARGET sentence itself is clearly about, as the person describes that tag, or \"none\". Answer \"none\" when the TARGET is about someone outside the person's own household and work, when it is a bare fragment, number or date whose topic is not in its own words, when it fits two candidates equally, or when you are unsure. In \"evidence\", copy the exact words of the TARGET sentence that show it.\nThe person's tags:\n- shop: The shop. My electrical shop in Zarqa: sales, stock, orders, Yazan, customers, suppliers. Not the bank payments and not what we spend at home. Examples the person wrote: Yazan sold the last gas lighter today. | Ordered 40 switches from Amman. | Quiet afternoon, only four customers came in. | A customer returned a faulty adaptor and I swapped it.\n- kids: Layan and Omar. My children: school, homework, teachers, moods, their health and plans. Not Rana's own things. Examples the person wrote: Layan finished her science project. | Took Omar to the park after school. | Omar refuses to eat vegetables. | Layan wants a phone and I said no.\n- rana: Rana. My wife Rana: her sewing work, her family, how we are together and what she wants. Not the children's own matters. Examples the person wrote: Rana made maqluba tonight and it was perfect. | Bought Rana a bag of fabric from downtown. | Rana's mother is visiting this weekend. | Rana thinks I work too much.\n- pigeons: Pigeon loft. My pigeon loft on the roof: birds, feed, eggs, racing, vaccines, hawks. Other people's birds do not count. Examples the person wrote: Fed the pigeons at six. | Ring numbers recorded for the new squeakers. | One bird has a swollen eye, watching it. | Built a new perch near the window.\n- committee: Building committee. My duty as treasurer of our building committee: fees, lift and tank fund, meetings, accounts. Not our own house bills. Examples the person wrote: Locked the committee cash box in the drawer. | Building insurance reminder is due. | Need to chase flat 9 for two months of fees. | Voted to fix the entrance door lock.\n- khaled: Brother Khaled. My brother Khaled in Dubai: his calls, job, family and visits. Mum's health goes under mum unless he is involved. Examples the person wrote: Spoke to Khaled about his new job. | Khaled's wife Hiba is expecting again. | Brother posted a video from the Dubai marina. | Khaled forgot my birthday this year.",
+"rows": [
+{
+"i": 0,
+"id": "distractor-024",
+"top": [
+"kids",
+"pigeons",
+"starter:hobbies"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 1,
+"id": "distractor-077",
+"top": [
+"pigeons",
+"starter:misc",
+"kids"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 2,
+"id": "distractor-040",
+"top": [
+"starter:education",
+"health",
+"starter:family"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 3,
+"id": "overlap-32",
+"top": [
+"loan",
+"home",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 5,
+"id": "distractor-063",
+"top": [
+"mother",
+"starter:misc",
+"health"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 6,
+"id": "trap-13",
+"top": [
+"khaled",
+"shop",
+"starter:work"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 7,
+"id": "distractor-011",
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:family"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 8,
+"id": "distractor-084",
+"top": [
+"shop",
+"starter:misc",
+"starter:education"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 9,
+"id": "distractor-070",
+"top": [
+"pigeons",
+"committee",
+"loan"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 10,
+"id": "distractor-003",
+"top": [
+"kids",
+"starter:media",
+"starter:misc"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 11,
+"id": "distractor-039",
+"top": [
+"starter:places",
+"khaled",
+"rana"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 12,
+"id": "distractor-082",
+"top": [
+"starter:misc",
+"kids",
+"starter:work"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 13,
+"id": "distractor-030",
+"top": [
+"starter:misc",
+"mother",
+"starter:media"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 14,
+"id": "subtle-02",
+"top": [
+"khaled",
+"shop",
+"kids"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 15,
+"id": "overlap-15",
+"top": [
+"khaled",
+"committee",
+"loan"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 16,
+"id": "trap-02",
+"top": [
+"khaled",
+"loan",
+"kids"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 17,
+"id": "subtle-04",
+"top": [
+"khaled",
+"loan",
+"starter:money"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 18,
+"id": "multi-11",
+"top": [
+"health",
+"khaled",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 19,
+"id": "multi-11",
+"top": [
+"pigeons",
+"starter:misc",
+"khaled"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 20,
+"id": "multi-11",
+"top": [
+"rana",
+"khaled",
+"shop"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 21,
+"id": "overlap-16",
+"top": [
+"loan",
+"starter:money",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 22,
+"id": "overlap-29",
+"top": [
+"home",
+"starter:shopping",
+"khaled"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 23,
+"id": "distractor-008",
+"top": [
+"khaled",
+"shop",
+"starter:media"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 26,
+"id": "multi-31",
+"top": [
+"starter:identity",
+"loan",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 28,
+"id": "multi-24",
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 29,
+"id": "multi-24",
+"top": [
+"loan",
+"starter:causes",
+"starter:shopping"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 30,
+"id": "multi-24",
+"top": [
+"rana",
+"loan",
+"starter:media"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 31,
+"id": "multi-04",
+"top": [
+"health",
+"committee",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 32,
+"id": "multi-04",
+"top": [
+"loan",
+"committee",
+"starter:identity"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 33,
+"id": "multi-04",
+"top": [
+"kids",
+"khaled",
+"starter:work"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 34,
+"id": "clear-health-02",
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 35,
+"id": "clear-loan-09",
+"top": [
+"loan",
+"khaled",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 36,
+"id": "clear-pigeons-02",
+"top": [
+"pigeons",
+"home",
+"starter:shopping"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 37,
+"id": "multi-35",
+"top": [
+"mother",
+"starter:shopping",
+"kids"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 38,
+"id": "multi-35",
+"top": [
+"mother",
+"starter:shopping",
+"health"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 39,
+"id": "multi-35",
+"top": [
+"kids",
+"starter:work",
+"starter:shopping"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 40,
+"id": "clear-loan-03",
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 41,
+"id": "distractor-055",
+"top": [
+"shop",
+"committee",
+"pigeons"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 43,
+"id": "multi-27",
+"top": [
+"health",
+"loan",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 44,
+"id": "multi-27",
+"top": [
+"starter:media",
+"health",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 45,
+"id": "distractor-053",
+"top": [
+"pigeons",
+"shop",
+"health"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 46,
+"id": "multi-36",
+"top": [
+"loan",
+"khaled",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 47,
+"id": "multi-36",
+"top": [
+"shop",
+"health",
+"starter:misc"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 49,
+"id": "subtle-13",
+"top": [
+"health",
+"committee",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 50,
+"id": "distractor-014",
+"top": [
+"starter:misc",
+"home",
+"starter:shopping"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 51,
+"id": "multi-05",
+"top": [
+"pigeons",
+"home",
+"starter:causes"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 52,
+"id": "multi-05",
+"top": [
+"health",
+"home",
+"starter:places"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 53,
+"id": "multi-05",
+"top": [
+"shop",
+"home",
+"starter:topics"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 54,
+"id": "clear-committee-01",
+"top": [
+"committee",
+"home",
+"loan"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 55,
+"id": "clear-shop-06",
+"top": [
+"committee",
+"home",
+"loan"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 57,
+"id": "multi-26",
+"top": [
+"khaled",
+"starter:beliefs",
+"shop"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 58,
+"id": "multi-26",
+"top": [
+"starter:family",
+"loan",
+"rana"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 59,
+"id": "clear-health-05",
+"top": [
+"starter:medical",
+"health",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 60,
+"id": "distractor-052",
+"top": [
+"home",
+"committee",
+"starter:topics"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 61,
+"id": "clear-shop-09",
+"top": [
+"starter:shopping",
+"shop",
+"loan"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 62,
+"id": "clear-health-04",
+"top": [
+"health",
+"mother",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 63,
+"id": "trap-15",
+"top": [
+"khaled",
+"mother",
+"starter:topics"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 64,
+"id": "overlap-14",
+"top": [
+"loan",
+"shop",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 66,
+"id": "distractor-056",
+"top": [
+"home",
+"starter:misc",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 67,
+"id": "multi-21",
+"top": [
+"khaled",
+"shop",
+"rana"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 69,
+"id": "multi-21",
+"top": [
+"pigeons",
+"starter:topics",
+"kids"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 70,
+"id": "trap-03",
+"top": [
+"starter:places",
+"mother",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 71,
+"id": "multi-32",
+"top": [
+"starter:medical",
+"health",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 72,
+"id": "multi-32",
+"top": [
+"kids",
+"starter:family",
+"mother"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 73,
+"id": "multi-32",
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 74,
+"id": "multi-22",
+"top": [
+"loan",
+"khaled",
+"starter:identity"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 75,
+"id": "multi-22",
+"top": [
+"kids",
+"khaled",
+"rana"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 76,
+"id": "multi-22",
+"top": [
+"starter:identity",
+"committee",
+"loan"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 77,
+"id": "clear-khaled-09",
+"top": [
+"khaled",
+"starter:style",
+"starter:family"
+],
+"sign": false,
+"first": "khaled",
+"asks": {
+"first": {
+"tag": "khaled",
+"a": {
+"fits": true,
+"evidence": "my brother Khaled in Dubai"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"khaled",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"khaled"
+]
+}
+},
+{
+"i": 78,
+"id": "clear-loan-07",
+"top": [
+"loan",
+"starter:style",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 80,
+"id": "multi-03",
+"top": [
+"khaled",
+"mother",
+"starter:misc"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 81,
+"id": "multi-03",
+"top": [
+"khaled",
+"committee",
+"starter:places"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 82,
+"id": "distractor-005",
+"top": [
+"health",
+"shop",
+"starter:causes"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 83,
+"id": "clear-home-07",
+"top": [
+"starter:misc",
+"home",
+"starter:hobbies"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 84,
+"id": "multi-34",
+"top": [
+"rana",
+"khaled",
+"shop"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 85,
+"id": "multi-34",
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:shopping"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 87,
+"id": "clear-home-02",
+"top": [
+"home",
+"shop",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 88,
+"id": "clear-rana-05",
+"top": [
+"rana",
+"khaled",
+"starter:family"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 89,
+"id": "clear-khaled-04",
+"top": [
+"khaled",
+"kids",
+"rana"
+],
+"sign": false,
+"first": "khaled",
+"asks": {
+"first": {
+"tag": "khaled",
+"a": {
+"fits": true,
+"evidence": "Khaled's daughter Lina turned 5, sent her a message."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"khaled",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"khaled"
+]
+}
+},
+{
+"i": 91,
+"id": "overlap-12",
+"top": [
+"loan",
+"shop",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 92,
+"id": "overlap-34",
+"top": [
+"kids",
+"pigeons",
+"rana"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 93,
+"id": "trap-20",
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 94,
+"id": "clear-kids-01",
+"top": [
+"kids",
+"starter:family",
+"starter:education"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 95,
+"id": "distractor-091",
+"top": [
+"starter:education",
+"shop",
+"starter:style"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 96,
+"id": "clear-mother-09",
+"top": [
+"mother",
+"health",
+"starter:causes"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 97,
+"id": "distractor-058",
+"top": [
+"khaled",
+"shop",
+"starter:misc"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 99,
+"id": "distractor-046",
+"top": [
+"committee",
+"shop",
+"pigeons"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 100,
+"id": "clear-committee-09",
+"top": [
+"committee",
+"shop",
+"starter:family"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 101,
+"id": "clear-committee-02",
+"top": [
+"committee",
+"loan",
+"starter:identity"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 102,
+"id": "distractor-050",
+"top": [
+"committee",
+"home",
+"starter:identity"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 103,
+"id": "distractor-061",
+"top": [
+"khaled",
+"starter:places",
+"shop"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 104,
+"id": "clear-pigeons-07",
+"top": [
+"pigeons",
+"starter:misc",
+"starter:shopping"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 106,
+"id": "distractor-085",
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:misc"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 107,
+"id": "multi-06",
+"top": [
+"rana",
+"starter:family",
+"khaled"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 111,
+"id": "multi-07",
+"top": [
+"pigeons",
+"mother",
+"starter:shopping"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 112,
+"id": "multi-07",
+"top": [
+"pigeons",
+"mother",
+"starter:shopping"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 114,
+"id": "clear-pigeons-08",
+"top": [
+"pigeons",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 117,
+"id": "clear-pigeons-09",
+"top": [
+"shop",
+"khaled",
+"starter:beliefs"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 118,
+"id": "distractor-057",
+"top": [
+"health",
+"starter:misc",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 119,
+"id": "clear-mother-03",
+"top": [
+"mother",
+"khaled",
+"kids"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 121,
+"id": "multi-29",
+"top": [
+"shop",
+"home",
+"loan"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 122,
+"id": "multi-29",
+"top": [
+"rana",
+"starter:shopping",
+"shop"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 123,
+"id": "multi-29",
+"top": [
+"mother",
+"shop",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 124,
+"id": "overlap-19",
+"top": [
+"loan",
+"starter:money",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 125,
+"id": "clear-kids-09",
+"top": [
+"kids",
+"starter:style",
+"khaled"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 126,
+"id": "subtle-12",
+"top": [
+"mother",
+"kids",
+"rana"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 127,
+"id": "distractor-054",
+"top": [
+"pigeons",
+"starter:shopping",
+"home"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 128,
+"id": "clear-health-06",
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 129,
+"id": "clear-loan-05",
+"top": [
+"loan",
+"starter:money",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 130,
+"id": "clear-shop-04",
+"top": [
+"shop",
+"khaled",
+"home"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 131,
+"id": "overlap-31",
+"top": [
+"shop",
+"home",
+"committee"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 132,
+"id": "multi-18",
+"top": [
+"loan",
+"home",
+"starter:topics"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 133,
+"id": "multi-18",
+"top": [
+"khaled",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 134,
+"id": "multi-18",
+"top": [
+"shop",
+"loan",
+"home"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 135,
+"id": "distractor-048",
+"top": [
+"home",
+"starter:misc",
+"starter:shopping"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 136,
+"id": "distractor-001",
+"top": [
+"pigeons",
+"home",
+"starter:places"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 137,
+"id": "clear-kids-07",
+"top": [
+"starter:education",
+"kids",
+"khaled"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Omar's reading"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"builtin"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 138,
+"id": "clear-pigeons-05",
+"top": [
+"pigeons",
+"shop",
+"home"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 139,
+"id": "subtle-10",
+"top": [
+"mother",
+"starter:misc",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 141,
+"id": "overlap-24",
+"top": [
+"rana",
+"khaled",
+"kids"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 142,
+"id": "trap-07",
+"top": [
+"committee",
+"starter:work",
+"starter:hobbies"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 144,
+"id": "multi-08",
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 145,
+"id": "multi-08",
+"top": [
+"home",
+"starter:money",
+"loan"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 146,
+"id": "multi-08",
+"top": [
+"khaled",
+"shop",
+"kids"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 147,
+"id": "clear-kids-06",
+"top": [
+"kids",
+"starter:education",
+"khaled"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 150,
+"id": "overlap-05",
+"top": [
+"health",
+"mother",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 151,
+"id": "overlap-23",
+"top": [
+"rana",
+"kids",
+"starter:media"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 152,
+"id": "trap-05",
+"top": [
+"pigeons",
+"starter:education",
+"starter:values"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 153,
+"id": "trap-27",
+"top": [
+"rana",
+"starter:causes",
+"starter:topics"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 154,
+"id": "clear-mother-01",
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 155,
+"id": "clear-loan-08",
+"top": [
+"loan",
+"kids",
+"khaled"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 156,
+"id": "multi-39",
+"top": [
+"starter:money",
+"committee",
+"starter:work"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 157,
+"id": "multi-39",
+"top": [
+"rana",
+"starter:work",
+"khaled"
+],
+"sign": false,
+"first": "rana",
+"asks": {
+"first": {
+"tag": "rana",
+"a": {
+"fits": true,
+"evidence": "Rana will turn 38 next month."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rana",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rana"
+]
+}
+},
+{
+"i": 158,
+"id": "multi-39",
+"top": [
+"starter:places",
+"committee",
+"kids"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 159,
+"id": "distractor-088",
+"top": [
+"starter:places",
+"health",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 160,
+"id": "clear-committee-08",
+"top": [
+"committee",
+"starter:identity",
+"starter:style"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 161,
+"id": "distractor-069",
+"top": [
+"khaled",
+"starter:places",
+"shop"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 162,
+"id": "multi-23",
+"top": [
+"pigeons",
+"committee",
+"shop"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 163,
+"id": "multi-23",
+"top": [
+"shop",
+"khaled",
+"committee"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 164,
+"id": "multi-23",
+"top": [
+"rana",
+"khaled",
+"committee"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 165,
+"id": "clear-home-08",
+"top": [
+"starter:money",
+"home",
+"starter:style"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 166,
+"id": "distractor-093",
+"top": [
+"khaled",
+"shop",
+"kids"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 168,
+"id": "multi-10",
+"top": [
+"committee",
+"starter:work",
+"starter:style"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 169,
+"id": "multi-10",
+"top": [
+"kids",
+"starter:education",
+"starter:family"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 170,
+"id": "multi-10",
+"top": [
+"mother",
+"starter:family",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 171,
+"id": "clear-rana-01",
+"top": [
+"rana",
+"starter:shopping",
+"starter:work"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 173,
+"id": "subtle-16",
+"top": [
+"kids",
+"khaled",
+"starter:beliefs"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 174,
+"id": "overlap-09",
+"top": [
+"khaled",
+"mother",
+"starter:family"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 176,
+"id": "trap-11",
+"top": [
+"khaled",
+"mother",
+"starter:topics"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 177,
+"id": "clear-mother-05",
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 178,
+"id": "clear-committee-07",
+"top": [
+"committee",
+"khaled",
+"loan"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 179,
+"id": "distractor-033",
+"top": [
+"starter:causes",
+"pigeons",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 181,
+"id": "distractor-041",
+"top": [
+"khaled",
+"kids",
+"starter:family"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 182,
+"id": "trap-18",
+"top": [
+"khaled",
+"kids",
+"starter:family"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 183,
+"id": "clear-health-09",
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 185,
+"id": "distractor-012",
+"top": [
+"pigeons",
+"committee",
+"health"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 186,
+"id": "distractor-025",
+"top": [
+"health",
+"starter:identity",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 187,
+"id": "subtle-19",
+"top": [
+"mother",
+"starter:misc",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 188,
+"id": "subtle-20",
+"top": [
+"starter:shopping",
+"home",
+"rana"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 189,
+"id": "subtle-21",
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 190,
+"id": "distractor-015",
+"top": [
+"shop",
+"home",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 192,
+"id": "clear-shop-08",
+"top": [
+"shop",
+"starter:work",
+"home"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 193,
+"id": "subtle-25",
+"top": [
+"committee",
+"pigeons",
+"shop"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 194,
+"id": "multi-16",
+"top": [
+"committee",
+"loan",
+"home"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 196,
+"id": "multi-16",
+"top": [
+"loan",
+"committee",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 198,
+"id": "clear-khaled-05",
+"top": [
+"khaled",
+"starter:topics",
+"starter:work"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 199,
+"id": "overlap-01",
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 200,
+"id": "overlap-20",
+"top": [
+"rana",
+"kids",
+"starter:beliefs"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 201,
+"id": "overlap-35",
+"top": [
+"pigeons",
+"kids",
+"khaled"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 202,
+"id": "trap-22",
+"top": [
+"kids",
+"khaled",
+"starter:shopping"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 204,
+"id": "distractor-037",
+"top": [
+"health",
+"shop",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 206,
+"id": "overlap-25",
+"top": [
+"home",
+"committee",
+"starter:beliefs"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 207,
+"id": "clear-committee-06",
+"top": [
+"home",
+"committee",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 208,
+"id": "clear-kids-03",
+"top": [
+"kids",
+"starter:family",
+"starter:identity"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 209,
+"id": "clear-kids-05",
+"top": [
+"kids",
+"khaled",
+"starter:education"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 212,
+"id": "overlap-04",
+"top": [
+"mother",
+"health",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 213,
+"id": "overlap-22",
+"top": [
+"rana",
+"kids",
+"starter:media"
+],
+"sign": false,
+"first": "rana",
+"asks": {
+"first": {
+"tag": "rana",
+"a": {
+"fits": false,
+"evidence": "Rana thinks Layan needs a tutor and I agree."
+}
+},
+"second": {
+"tag": "kids",
+"a": {
+"fits": false,
+"evidence": "Rana thinks Layan needs a tutor and I agree."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 214,
+"id": "trap-04",
+"top": [
+"pigeons",
+"starter:values",
+"starter:identity"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 215,
+"id": "trap-24",
+"top": [
+"khaled",
+"starter:hobbies",
+"shop"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 216,
+"id": "clear-loan-06",
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 218,
+"id": "multi-25",
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 219,
+"id": "multi-25",
+"top": [
+"shop",
+"home",
+"starter:medical"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 220,
+"id": "multi-28",
+"top": [
+"kids",
+"starter:causes",
+"starter:education"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 221,
+"id": "multi-28",
+"top": [
+"shop",
+"khaled",
+"starter:topics"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 222,
+"id": "multi-28",
+"top": [
+"khaled",
+"starter:education",
+"kids"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 224,
+"id": "clear-khaled-06",
+"top": [
+"khaled",
+"starter:family",
+"kids"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 225,
+"id": "overlap-02",
+"top": [
+"health",
+"mother",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 226,
+"id": "overlap-21",
+"top": [
+"rana",
+"kids",
+"starter:media"
+],
+"sign": false,
+"first": "rana",
+"asks": {
+"first": {
+"tag": "rana",
+"a": {
+"fits": true,
+"evidence": "Rana is sewing Layan's costume for the school play."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rana",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rana",
+"kids"
+]
+}
+},
+{
+"i": 229,
+"id": "clear-kids-04",
+"top": [
+"kids",
+"starter:misc",
+"starter:family"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 230,
+"id": "trap-25",
+"top": [
+"committee",
+"khaled",
+"rana"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 231,
+"id": "subtle-26",
+"top": [
+"khaled",
+"starter:topics",
+"committee"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 234,
+"id": "clear-mother-07",
+"top": [
+"starter:style",
+"committee",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 235,
+"id": "clear-rana-03",
+"top": [
+"rana",
+"starter:medical",
+"starter:style"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 236,
+"id": "clear-khaled-03",
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:family"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 237,
+"id": "subtle-18",
+"top": [
+"kids",
+"starter:family",
+"khaled"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 238,
+"id": "overlap-11",
+"top": [
+"loan",
+"home",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 239,
+"id": "overlap-33",
+"top": [
+"pigeons",
+"kids",
+"khaled"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 240,
+"id": "trap-16",
+"top": [
+"committee",
+"shop",
+"starter:identity"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 241,
+"id": "clear-mother-08",
+"top": [
+"mother",
+"starter:family",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 242,
+"id": "overlap-17",
+"top": [
+"loan",
+"home",
+"starter:education"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 243,
+"id": "clear-home-01",
+"top": [
+"loan",
+"home",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 244,
+"id": "clear-home-09",
+"top": [
+"khaled",
+"starter:beliefs",
+"rana"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 247,
+"id": "multi-40",
+"top": [
+"pigeons",
+"shop",
+"home"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 248,
+"id": "multi-40",
+"top": [
+"home",
+"starter:misc",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 249,
+"id": "multi-40",
+"top": [
+"pigeons",
+"starter:hobbies",
+"health"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 250,
+"id": "distractor-060",
+"top": [
+"health",
+"starter:medical",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 251,
+"id": "clear-loan-04",
+"top": [
+"loan",
+"khaled",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 252,
+"id": "multi-38",
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 253,
+"id": "multi-38",
+"top": [
+"shop",
+"kids",
+"loan"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 254,
+"id": "multi-38",
+"top": [
+"health",
+"home",
+"starter:places"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 255,
+"id": "clear-health-03",
+"top": [
+"health",
+"starter:medical",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 256,
+"id": "multi-33",
+"top": [
+"starter:work",
+"shop",
+"health"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 257,
+"id": "multi-33",
+"top": [
+"kids",
+"starter:family",
+"khaled"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 258,
+"id": "multi-33",
+"top": [
+"khaled",
+"starter:beliefs",
+"shop"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 260,
+"id": "multi-30",
+"top": [
+"committee",
+"home",
+"pigeons"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 261,
+"id": "multi-30",
+"top": [
+"health",
+"mother",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 262,
+"id": "clear-shop-01",
+"top": [
+"shop",
+"home",
+"starter:work"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 264,
+"id": "distractor-029",
+"top": [
+"starter:misc",
+"home",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 265,
+"id": "distractor-079",
+"top": [
+"committee",
+"pigeons",
+"starter:identity"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 267,
+"id": "multi-09",
+"top": [
+"committee",
+"starter:work",
+"khaled"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 268,
+"id": "multi-09",
+"top": [
+"kids",
+"khaled",
+"starter:work"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 270,
+"id": "clear-loan-02",
+"top": [
+"loan",
+"starter:money",
+"committee"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 271,
+"id": "multi-14",
+"top": [
+"shop",
+"starter:shopping",
+"home"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 272,
+"id": "multi-14",
+"top": [
+"committee",
+"mother",
+"shop"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 273,
+"id": "multi-14",
+"top": [
+"starter:medical",
+"health",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 274,
+"id": "distractor-032",
+"top": [
+"starter:misc",
+"health",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 275,
+"id": "distractor-068",
+"top": [
+"health",
+"committee",
+"kids"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 276,
+"id": "clear-health-08",
+"top": [
+"health",
+"starter:medical",
+"rana"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 277,
+"id": "clear-rana-07",
+"top": [
+"rana",
+"starter:shopping",
+"starter:places"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 279,
+"id": "multi-12",
+"top": [
+"loan",
+"starter:money",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 280,
+"id": "multi-12",
+"top": [
+"home",
+"starter:topics",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 281,
+"id": "multi-12",
+"top": [
+"kids",
+"khaled",
+"starter:education"
+],
+"sign": false,
+"first": "kids",
+"asks": {
+"first": {
+"tag": "kids",
+"a": {
+"fits": true,
+"evidence": "Omar finished his reading book."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"kids",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"kids"
+]
+}
+},
+{
+"i": 282,
+"id": "distractor-047",
+"top": [
+"committee",
+"pigeons",
+"shop"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 283,
+"id": "multi-37",
+"top": [
+"shop",
+"pigeons",
+"home"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 286,
+"id": "distractor-072",
+"top": [
+"pigeons",
+"kids",
+"starter:hobbies"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 287,
+"id": "clear-health-07",
+"top": [
+"khaled",
+"starter:misc",
+"starter:values"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 288,
+"id": "distractor-023",
+"top": [
+"health",
+"starter:topics",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 289,
+"id": "clear-loan-01",
+"top": [
+"loan",
+"starter:family",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 290,
+"id": "distractor-018",
+"top": [
+"kids",
+"starter:education",
+"starter:style"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 291,
+"id": "distractor-020",
+"top": [
+"shop",
+"starter:misc",
+"starter:work"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 292,
+"id": "distractor-067",
+"top": [
+"khaled",
+"starter:media",
+"starter:misc"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 293,
+"id": "distractor-031",
+"top": [
+"shop",
+"kids",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 295,
+"id": "overlap-03",
+"top": [
+"health",
+"mother",
+"starter:medical"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 296,
+"id": "subtle-30",
+"top": [
+"khaled",
+"starter:topics",
+"starter:work"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 297,
+"id": "subtle-03",
+"top": [
+"shop",
+"committee",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 298,
+"id": "clear-home-04",
+"top": [
+"home",
+"shop",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 299,
+"id": "subtle-06",
+"top": [
+"loan",
+"starter:identity",
+"starter:money"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 300,
+"id": "subtle-07",
+"top": [
+"shop",
+"home",
+"loan"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 301,
+"id": "subtle-27",
+"top": [
+"committee",
+"starter:medical",
+"starter:identity"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 302,
+"id": "distractor-064",
+"top": [
+"starter:media",
+"home",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 303,
+"id": "trap-01",
+"top": [
+"loan",
+"starter:media",
+"starter:topics"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 304,
+"id": "subtle-09",
+"top": [
+"shop",
+"home",
+"pigeons"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 305,
+"id": "distractor-006",
+"top": [
+"starter:misc",
+"home",
+"pigeons"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 306,
+"id": "distractor-028",
+"top": [
+"starter:topics",
+"health",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 307,
+"id": "distractor-083",
+"top": [
+"starter:places",
+"pigeons",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 308,
+"id": "trap-06",
+"top": [
+"shop",
+"starter:work",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 310,
+"id": "distractor-065",
+"top": [
+"loan",
+"starter:misc",
+"starter:identity"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 311,
+"id": "trap-09",
+"top": [
+"khaled",
+"shop",
+"home"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 312,
+"id": "distractor-086",
+"top": [
+"pigeons",
+"home",
+"shop"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 313,
+"id": "trap-28",
+"top": [
+"shop",
+"starter:work",
+"home"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 314,
+"id": "clear-committee-05",
+"top": [
+"pigeons",
+"shop",
+"home"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 315,
+"id": "trap-19",
+"top": [
+"kids",
+"pigeons",
+"committee"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 317,
+"id": "distractor-002",
+"top": [
+"khaled",
+"starter:topics",
+"shop"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 318,
+"id": "distractor-036",
+"top": [
+"shop",
+"pigeons",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 319,
+"id": "distractor-022",
+"top": [
+"starter:beliefs",
+"khaled",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 321,
+"id": "distractor-013",
+"top": [
+"health",
+"starter:misc",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 322,
+"id": "distractor-076",
+"top": [
+"health",
+"shop",
+"home"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 323,
+"id": "distractor-017",
+"top": [
+"pigeons",
+"home",
+"committee"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 324,
+"id": "subtle-22",
+"top": [
+"pigeons",
+"kids",
+"starter:family"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 325,
+"id": "trap-12",
+"top": [
+"starter:education",
+"home",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 326,
+"id": "distractor-038",
+"top": [
+"pigeons",
+"starter:misc",
+"starter:family"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 327,
+"id": "trap-17",
+"top": [
+"shop",
+"rana",
+"khaled"
+],
+"sign": false,
+"first": "shop",
+"asks": {
+"first": {
+"tag": "shop",
+"a": {
+"fits": false,
+"evidence": "shop"
+}
+},
+"second": {
+"tag": "rana",
+"a": {
+"fits": false,
+"evidence": "Rana"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 328,
+"id": "distractor-096",
+"top": [
+"starter:places",
+"khaled",
+"starter:hobbies"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 329,
+"id": "multi-02",
+"top": [
+"rana",
+"starter:topics",
+"mother"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 330,
+"id": "multi-02",
+"top": [
+"starter:medical",
+"health",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 332,
+"id": "subtle-15",
+"top": [
+"starter:medical",
+"health",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 333,
+"id": "multi-19",
+"top": [
+"health",
+"starter:medical",
+"mother"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 334,
+"id": "multi-19",
+"top": [
+"shop",
+"starter:work",
+"starter:family"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 336,
+"id": "clear-kids-08",
+"top": [
+"kids",
+"starter:places",
+"starter:beliefs"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 337,
+"id": "clear-committee-03",
+"top": [
+"committee",
+"starter:beliefs",
+"rana"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 339,
+"id": "overlap-08",
+"top": [
+"khaled",
+"mother",
+"starter:media"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 340,
+"id": "overlap-26",
+"top": [
+"home",
+"pigeons",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 343,
+"id": "clear-rana-02",
+"top": [
+"rana",
+"starter:shopping",
+"kids"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 344,
+"id": "clear-khaled-02",
+"top": [
+"khaled",
+"starter:topics",
+"starter:work"
+],
+"sign": false,
+"first": "khaled",
+"asks": {
+"first": {
+"tag": "khaled",
+"a": {
+"fits": true,
+"evidence": "Khaled says his company may move him to Doha."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"khaled",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"khaled"
+]
+}
+},
+{
+"i": 345,
+"id": "subtle-17",
+"top": [
+"kids",
+"starter:family",
+"starter:medical"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 346,
+"id": "overlap-10",
+"top": [
+"khaled",
+"mother",
+"home"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 347,
+"id": "overlap-30",
+"top": [
+"shop",
+"home",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 348,
+"id": "trap-14",
+"top": [
+"rana",
+"shop",
+"starter:beliefs"
+],
+"sign": true,
+"first": "rana",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 349,
+"id": "clear-mother-06",
+"top": [
+"mother",
+"starter:beliefs",
+"khaled"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 350,
+"id": "overlap-13",
+"top": [
+"loan",
+"shop",
+"starter:shopping"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 351,
+"id": "distractor-078",
+"top": [
+"starter:places",
+"shop",
+"health"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 354,
+"id": "distractor-073",
+"top": [
+"shop",
+"health",
+"khaled"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 355,
+"id": "multi-01",
+"top": [
+"shop",
+"starter:medical",
+"starter:hobbies"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 356,
+"id": "multi-01",
+"top": [
+"home",
+"starter:medical",
+"starter:family"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 357,
+"id": "multi-01",
+"top": [
+"kids",
+"khaled",
+"rana"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 358,
+"id": "multi-20",
+"top": [
+"kids",
+"starter:education",
+"starter:money"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 359,
+"id": "multi-20",
+"top": [
+"mother",
+"starter:education",
+"loan"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 360,
+"id": "multi-20",
+"top": [
+"starter:education",
+"committee",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 361,
+"id": "subtle-05",
+"top": [
+"starter:money",
+"loan",
+"starter:identity"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 362,
+"id": "trap-26",
+"top": [
+"mother",
+"starter:values",
+"kids"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 363,
+"id": "distractor-021",
+"top": [
+"starter:media",
+"committee",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 364,
+"id": "distractor-094",
+"top": [
+"khaled",
+"starter:misc",
+"starter:places"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 365,
+"id": "distractor-026",
+"top": [
+"starter:misc",
+"health",
+"starter:values"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 366,
+"id": "distractor-034",
+"top": [
+"starter:media",
+"khaled",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "khaled",
+"a": {
+"fits": false,
+"evidence": "Watched a documentary about Petra."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 369,
+"id": "clear-home-06",
+"top": [
+"pigeons",
+"shop",
+"starter:hobbies"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 370,
+"id": "distractor-051",
+"top": [
+"pigeons",
+"health",
+"khaled"
+],
+"sign": true,
+"first": "pigeons",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 371,
+"id": "subtle-08",
+"top": [
+"starter:medical",
+"home",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 372,
+"id": "overlap-18",
+"top": [
+"home",
+"loan",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 373,
+"id": "clear-home-05",
+"top": [
+"home",
+"starter:family",
+"kids"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 375,
+"id": "multi-13",
+"top": [
+"rana",
+"starter:hobbies",
+"starter:shopping"
+],
+"sign": false,
+"first": "rana",
+"asks": {
+"first": {
+"tag": "rana",
+"a": {
+"fits": true,
+"evidence": "Rana is making the bridesmaid dresses"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rana",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rana",
+"kids"
+]
+}
+},
+{
+"i": 378,
+"id": "multi-15",
+"top": [
+"home",
+"starter:money",
+"starter:shopping"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 380,
+"id": "multi-15",
+"top": [
+"khaled",
+"starter:misc",
+"starter:family"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 381,
+"id": "trap-21",
+"top": [
+"home",
+"loan",
+"starter:misc"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 382,
+"id": "distractor-066",
+"top": [
+"shop",
+"starter:media",
+"starter:family"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 383,
+"id": "trap-10",
+"top": [
+"loan",
+"starter:misc",
+"starter:education"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 384,
+"id": "distractor-090",
+"top": [
+"starter:places",
+"khaled",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {
+"builtin": {
+"tag": "khaled",
+"a": {
+"fits": false,
+"evidence": "What is the capital of Chad?"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 386,
+"id": "distractor-035",
+"top": [
+"health",
+"starter:misc",
+"khaled"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 387,
+"id": "clear-committee-04",
+"top": [
+"committee",
+"starter:style",
+"starter:identity"
+],
+"sign": true,
+"first": "committee",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 390,
+"id": "clear-shop-05",
+"top": [
+"khaled",
+"shop",
+"starter:shopping"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 391,
+"id": "clear-shop-07",
+"top": [
+"shop",
+"khaled",
+"kids"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 392,
+"id": "distractor-092",
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:misc"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 393,
+"id": "subtle-01",
+"top": [
+"kids",
+"shop",
+"pigeons"
+],
+"sign": true,
+"first": "kids",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 394,
+"id": "clear-shop-02",
+"top": [
+"shop",
+"kids",
+"health"
+],
+"sign": true,
+"first": "shop",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 395,
+"id": "subtle-24",
+"top": [
+"khaled",
+"starter:medical",
+"starter:work"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 396,
+"id": "clear-pigeons-06",
+"top": [
+"khaled",
+"starter:beliefs",
+"starter:topics"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 397,
+"id": "multi-17",
+"top": [
+"khaled",
+"shop",
+"starter:topics"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 398,
+"id": "multi-17",
+"top": [
+"khaled",
+"starter:places",
+"starter:topics"
+],
+"sign": true,
+"first": "khaled",
+"asks": {},
+"offer": null,
+"via": null
+},
+{
+"i": 399,
+"id": "multi-17",
+"top": [
+"loan",
+"khaled",
+"shop"
+],
+"sign": true,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null
+}
+]
+}

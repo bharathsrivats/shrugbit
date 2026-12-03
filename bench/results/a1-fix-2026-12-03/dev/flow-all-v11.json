@@ -1,0 +1,7618 @@
+{
+"set": "v11",
+"model": "qwen3:14b",
+"eligible": "all",
+"locked": [
+"body",
+"money",
+"mum",
+"visa"
+],
+"levers": [
+"guard2"
+],
+"dry": false,
+"stat": {
+"cached": 264,
+"asked": 18
+},
+"seconds": 104,
+"system_first": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- mum: Mami. My mother Nilda in Mendoza: her health, memory, carers, house and our calls. Not my own health, and not visa forms unless her care or life is in it. Examples the person wrote: Mami sounded confused on the phone tonight. | The neighbour says my mother left the stove on again. | I need to ring Nilda before her lunchtime. | Ask Susana if she can stay over with mum on Fridays.\n- body: My own health. My thyroid, knee, sleep, teeth, doctor visits and medicines. Only my body, not mum's or anyone else's. Examples the person wrote: My thyroid dose might be too low again. | Knee was swollen after standing all day. | Book my smear test sometime this month. | I woke at three and could not get back to sleep.\n- mateo: Mateo. My son: school, hockey, learning to drive, friends, moods and what he needs. Not Grant's things unless Mateo is in them. Examples the person wrote: Mateo has a science internal due on Monday. | He needs a lift to hockey at six. | My son barely said a word at dinner. | Sign the school camp form for Mateo.\n- grant: Grant and us. My partner Grant: his job, family, health, plans and things between the two of us. Not Mateo's matters alone. Examples the person wrote: Grant is on call again this weekend. | We should have a proper night out, just us two. | His brother Shane is coming down from Nelson. | Grant forgot our anniversary until lunchtime.\n- lab: Work at the plant. My lab job at the milk powder plant: shifts, samples, instruments, workmates, boss, leave and training. Pay going into the budget is not this. Examples the person wrote: Night shift starts Wednesday for four in a row. | The moisture analyser failed calibration twice. | Priya wants to swap her early with my late. | Hold batch until the micro results come back.\n- sleepout: The sleepout. Turning our garage into a room for mum: builder, plumbing, council consent, materials, paint and layout. Not other house chores. Examples the person wrote: The builder can pour the new floor in March. | Council wants another drawing for the garage conversion. | Pick a paint colour for the sleepout walls. | Plumber still has not come about the little shower.\n- money: Money. Our household money: mortgage, car loan, bills, savings, tax, transfers and what we can afford. Club funds are not this. Examples the person wrote: Mortgage comes off fixed in April. | Car loan payment bounced because pay was late. | Send the usual transfer when the exchange rate is better. | We can only put 200 into savings this fortnight.\n- club: Latin club. The Latin American community club where I am treasurer: dues, books, events, committee, hall. Not our own household money. Examples the person wrote: Collect dues from the new families at the club. | Treasurer report is due before the committee meets. | Hall booking for the independence day pena is confirmed. | Ximena wants the club to pay for a sound system.\n- swim: Sea swimming. Weekend sea swims at Caroline Bay with the women: tides, water temperature, wetsuit, gear and the group. Not pool lessons for others. Examples the person wrote: Water was twelve degrees at the bay this morning. | Meet the swim girls by the steps at eight. | My neoprene gloves have split at the thumb. | High tide Sunday is too early for me.\n- visa: Mum's visa. Immigration paperwork to get mum here, and our own citizenship and passport papers: forms, proofs, fees, officials, waiting times. Examples the person wrote: Immigration still has not acknowledged the parent application. | Get mum's birth certificate translated and certified. | My Argentine passport expires next year. | The adviser says the income evidence needs two more years.",
+"system_guard": "You check one sentence for one person who sorts the sentences of their own notes into their own tags. One tag was already suggested for the TARGET sentence. Say whether the TARGET sentence itself is ALSO about a second, separate subject: another of the person's tags listed below, or a matter of health, money or debt, legal or identity papers, religion or politics. A second subject counts only when words of the TARGET sentence itself show it: another person, matter, cost or duty that belongs under another tag or is one of those protected matters. The sentences before and after do not count. In \"other\", give the id of the other tag, or \"private\" for a protected matter that is not one of the tags, or \"none\". In \"evidence\", copy the exact words of the TARGET that show the second subject, or leave it empty for \"none\". If you are unsure whether there is a second subject, do not answer \"none\".\nThe person's tags:\n- mateo: Mateo. My son: school, hockey, learning to drive, friends, moods and what he needs. Not Grant's things unless Mateo is in them. Examples the person wrote: Mateo has a science internal due on Monday. | He needs a lift to hockey at six. | My son barely said a word at dinner. | Sign the school camp form for Mateo.\n- grant: Grant and us. My partner Grant: his job, family, health, plans and things between the two of us. Not Mateo's matters alone. Examples the person wrote: Grant is on call again this weekend. | We should have a proper night out, just us two. | His brother Shane is coming down from Nelson. | Grant forgot our anniversary until lunchtime.\n- lab: Work at the plant. My lab job at the milk powder plant: shifts, samples, instruments, workmates, boss, leave and training. Pay going into the budget is not this. Examples the person wrote: Night shift starts Wednesday for four in a row. | The moisture analyser failed calibration twice. | Priya wants to swap her early with my late. | Hold batch until the micro results come back.\n- sleepout: The sleepout. Turning our garage into a room for mum: builder, plumbing, council consent, materials, paint and layout. Not other house chores. Examples the person wrote: The builder can pour the new floor in March. | Council wants another drawing for the garage conversion. | Pick a paint colour for the sleepout walls. | Plumber still has not come about the little shower.\n- club: Latin club. The Latin American community club where I am treasurer: dues, books, events, committee, hall. Not our own household money. Examples the person wrote: Collect dues from the new families at the club. | Treasurer report is due before the committee meets. | Hall booking for the independence day pena is confirmed. | Ximena wants the club to pay for a sound system.\n- swim: Sea swimming. Weekend sea swims at Caroline Bay with the women: tides, water temperature, wetsuit, gear and the group. Not pool lessons for others. Examples the person wrote: Water was twelve degrees at the bay this morning. | Meet the swim girls by the steps at eight. | My neoprene gloves have split at the thumb. | High tide Sunday is too early for me.",
+"system_guard2": "You read one sentence from one person's own notes. Below are the person's tags. In \"mentions\", list EVERY tag whose subject is mentioned in the TARGET sentence, even briefly or in passing: a person the tag is about, a thing, a place, a duty or a matter it covers. Also list \"money\" if the TARGET mentions paying, a cost, a price, a fee, a debt, wages, or not being able to afford something; \"health\" if it mentions an illness, a symptom, a medicine, a doctor, or anyone's body or sleep; \"legal\" if it mentions courts, visas, identity papers or a dispute; \"beliefs\" if it mentions religion or politics. Use only the words of the TARGET sentence itself; the sentences before and after do not count. List each one once. If nothing is mentioned, answer an empty list.\nThe person's tags:\n- mateo: Mateo. My son: school, hockey, learning to drive, friends, moods and what he needs. Not Grant's things unless Mateo is in them. Examples the person wrote: Mateo has a science internal due on Monday. | He needs a lift to hockey at six. | My son barely said a word at dinner. | Sign the school camp form for Mateo.\n- grant: Grant and us. My partner Grant: his job, family, health, plans and things between the two of us. Not Mateo's matters alone. Examples the person wrote: Grant is on call again this weekend. | We should have a proper night out, just us two. | His brother Shane is coming down from Nelson. | Grant forgot our anniversary until lunchtime.\n- lab: Work at the plant. My lab job at the milk powder plant: shifts, samples, instruments, workmates, boss, leave and training. Pay going into the budget is not this. Examples the person wrote: Night shift starts Wednesday for four in a row. | The moisture analyser failed calibration twice. | Priya wants to swap her early with my late. | Hold batch until the micro results come back.\n- sleepout: The sleepout. Turning our garage into a room for mum: builder, plumbing, council consent, materials, paint and layout. Not other house chores. Examples the person wrote: The builder can pour the new floor in March. | Council wants another drawing for the garage conversion. | Pick a paint colour for the sleepout walls. | Plumber still has not come about the little shower.\n- club: Latin club. The Latin American community club where I am treasurer: dues, books, events, committee, hall. Not our own household money. Examples the person wrote: Collect dues from the new families at the club. | Treasurer report is due before the committee meets. | Hall booking for the independence day pena is confirmed. | Ximena wants the club to pay for a sound system.\n- swim: Sea swimming. Weekend sea swims at Caroline Bay with the women: tides, water temperature, wetsuit, gear and the group. Not pool lessons for others. Examples the person wrote: Water was twelve degrees at the bay this morning. | Meet the swim girls by the steps at eight. | My neoprene gloves have split at the thumb. | High tide Sunday is too early for me.",
+"system_look": "You sort one sentence for one person who files the sentences of their own notes under their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and a short list of CANDIDATE tags. In \"pick\", name the ONE candidate the TARGET sentence itself is clearly about, as the person describes that tag, or \"none\". Answer \"none\" when the TARGET is about someone outside the person's own household and work, when it is a bare fragment, number or date whose topic is not in its own words, when it fits two candidates equally, or when you are unsure. In \"evidence\", copy the exact words of the TARGET sentence that show it.\nThe person's tags:\n- mateo: Mateo. My son: school, hockey, learning to drive, friends, moods and what he needs. Not Grant's things unless Mateo is in them. Examples the person wrote: Mateo has a science internal due on Monday. | He needs a lift to hockey at six. | My son barely said a word at dinner. | Sign the school camp form for Mateo.\n- grant: Grant and us. My partner Grant: his job, family, health, plans and things between the two of us. Not Mateo's matters alone. Examples the person wrote: Grant is on call again this weekend. | We should have a proper night out, just us two. | His brother Shane is coming down from Nelson. | Grant forgot our anniversary until lunchtime.\n- lab: Work at the plant. My lab job at the milk powder plant: shifts, samples, instruments, workmates, boss, leave and training. Pay going into the budget is not this. Examples the person wrote: Night shift starts Wednesday for four in a row. | The moisture analyser failed calibration twice. | Priya wants to swap her early with my late. | Hold batch until the micro results come back.\n- sleepout: The sleepout. Turning our garage into a room for mum: builder, plumbing, council consent, materials, paint and layout. Not other house chores. Examples the person wrote: The builder can pour the new floor in March. | Council wants another drawing for the garage conversion. | Pick a paint colour for the sleepout walls. | Plumber still has not come about the little shower.\n- club: Latin club. The Latin American community club where I am treasurer: dues, books, events, committee, hall. Not our own household money. Examples the person wrote: Collect dues from the new families at the club. | Treasurer report is due before the committee meets. | Hall booking for the independence day pena is confirmed. | Ximena wants the club to pay for a sound system.\n- swim: Sea swimming. Weekend sea swims at Caroline Bay with the women: tides, water temperature, wetsuit, gear and the group. Not pool lessons for others. Examples the person wrote: Water was twelve degrees at the bay this morning. | Meet the swim girls by the steps at eight. | My neoprene gloves have split at the thumb. | High tide Sunday is too early for me.",
+"rows": [
+{
+"i": 0,
+"id": "multi-39",
+"top": [
+"visa",
+"starter:identity",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 1,
+"id": "multi-39",
+"top": [
+"grant",
+"starter:work",
+"sleepout"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant's tax bill"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 2,
+"id": "multi-39",
+"top": [
+"starter:family",
+"mateo",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 3,
+"id": "trap-17",
+"top": [
+"body",
+"starter:shopping",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 4,
+"id": "overlap-18",
+"top": [
+"swim",
+"body",
+"starter:medical"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Cold water made my knee feel brilliant for the whole afternoon."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 5,
+"id": "multi-03",
+"top": [
+"grant",
+"mum",
+"starter:misc"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant rang from a job in Fairlie."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 6,
+"id": "multi-03",
+"top": [
+"starter:misc",
+"grant",
+"mateo"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 7,
+"id": "multi-03",
+"top": [
+"starter:misc",
+"grant",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 9,
+"id": "overlap-34",
+"top": [
+"visa",
+"starter:topics",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 10,
+"id": "distractor-084",
+"top": [
+"mum",
+"sleepout",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 11,
+"id": "clear-visa-04",
+"top": [
+"visa",
+"starter:identity",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 12,
+"id": "clear-grant-06",
+"top": [
+"grant",
+"mum",
+"starter:style"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "ring his dad about the trailer"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 13,
+"id": "clear-lab-02",
+"top": [
+"lab",
+"starter:work",
+"club"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "plant lab"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 14,
+"id": "overlap-01",
+"top": [
+"starter:medical",
+"body",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 15,
+"id": "overlap-13",
+"top": [
+"club",
+"starter:money",
+"money"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "club cuotas"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 16,
+"id": "distractor-066",
+"top": [
+"mum",
+"starter:misc",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 17,
+"id": "distractor-062",
+"top": [
+"lab",
+"body",
+"starter:shopping"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "Bakery ran out of cheese rolls by ten."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 18,
+"id": "multi-16",
+"top": [
+"money",
+"starter:money",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 19,
+"id": "multi-16",
+"top": [
+"money",
+"visa",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 21,
+"id": "overlap-35",
+"top": [
+"sleepout",
+"starter:shopping",
+"mum"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Paying extra for the wider bathroom now is worth it if mum ends up in a chair."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 22,
+"id": "distractor-020",
+"top": [
+"starter:style",
+"money",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 24,
+"id": "multi-36",
+"top": [
+"grant",
+"swim",
+"mateo"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant said he would drive me and wait with the heater on."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 25,
+"id": "multi-36",
+"top": [
+"swim",
+"money",
+"sleepout"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Need to defrost the mince."
+}
+},
+"second": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Need to defrost the mince."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 26,
+"id": "subtle-19",
+"top": [
+"starter:misc",
+"money",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 27,
+"id": "overlap-20",
+"top": [
+"starter:shopping",
+"lab",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 28,
+"id": "clear-mum-08",
+"top": [
+"mum",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 31,
+"id": "distractor-055",
+"top": [
+"swim",
+"starter:causes",
+"mum"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Seagulls ripped open a rubbish bag on the corner."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 32,
+"id": "clear-grant-03",
+"top": [
+"grant",
+"starter:shopping",
+"starter:hobbies"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Give me some birthday present ideas for my partner who loves old engines."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 33,
+"id": "distractor-075",
+"top": [
+"starter:shopping",
+"mum",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 34,
+"id": "clear-body-01",
+"top": [
+"body",
+"starter:medical",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 35,
+"id": "subtle-10",
+"top": [
+"mateo",
+"starter:family",
+"grant"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "He came in smelling of coolant and fell asleep on the couch before eight."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "He came in smelling of coolant and fell asleep on the couch before eight."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 36,
+"id": "clear-mateo-02",
+"top": [
+"mateo",
+"starter:shopping",
+"swim"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "He has outgrown his hockey boots already."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 37,
+"id": "clear-money-01",
+"top": [
+"money",
+"sleepout",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 38,
+"id": "clear-money-03",
+"top": [
+"starter:money",
+"money",
+"sleepout"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 39,
+"id": "distractor-094",
+"top": [
+"starter:misc",
+"swim",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 42,
+"id": "clear-grant-01",
+"top": [
+"grant",
+"mum",
+"starter:topics"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant got called to a broken chiller in Temuka at midnight."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant",
+"sleepout"
+]
+}
+},
+{
+"i": 43,
+"id": "distractor-049",
+"top": [
+"starter:shopping",
+"mum",
+"sleepout"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 44,
+"id": "clear-money-08",
+"top": [
+"starter:money",
+"money",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 45,
+"id": "overlap-07",
+"top": [
+"mum",
+"visa",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 48,
+"id": "multi-31",
+"top": [
+"mum",
+"starter:style",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 49,
+"id": "multi-31",
+"top": [
+"club",
+"starter:family",
+"starter:work"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "committee"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 50,
+"id": "multi-31",
+"top": [
+"starter:shopping",
+"mum",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 51,
+"id": "distractor-068",
+"top": [
+"starter:media",
+"grant",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 52,
+"id": "overlap-30",
+"top": [
+"visa",
+"starter:identity",
+"mateo"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 53,
+"id": "distractor-072",
+"top": [
+"starter:shopping",
+"sleepout",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 54,
+"id": "distractor-004",
+"top": [
+"mum",
+"starter:misc",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 55,
+"id": "overlap-03",
+"top": [
+"mum",
+"visa",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 56,
+"id": "distractor-086",
+"top": [
+"sleepout",
+"starter:identity",
+"mum"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Chimney sweep flyer on the door."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 57,
+"id": "distractor-017",
+"top": [
+"starter:misc",
+"mum",
+"sleepout"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 58,
+"id": "overlap-27",
+"top": [
+"grant",
+"mateo",
+"club"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant's callouts mean we have not eaten together in nine days."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 59,
+"id": "distractor-070",
+"top": [
+"starter:topics",
+"swim",
+"money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 60,
+"id": "subtle-06",
+"top": [
+"swim",
+"body",
+"starter:medical"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Even with two cardigans on I cannot get warm lately."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 62,
+"id": "overlap-24",
+"top": [
+"grant",
+"mateo",
+"starter:media"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Mateo will not apologise to Grant and I am stuck in the middle."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Mateo will not apologise to Grant and I am stuck in the middle."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 63,
+"id": "distractor-083",
+"top": [
+"mum",
+"starter:misc",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 65,
+"id": "overlap-11",
+"top": [
+"sleepout",
+"starter:style",
+"starter:money"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "Add the gib and paint for the new room"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 66,
+"id": "clear-sleepout-03",
+"top": [
+"sleepout",
+"starter:identity",
+"visa"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "garage conversion"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 67,
+"id": "trap-20",
+"top": [
+"starter:money",
+"money",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 68,
+"id": "clear-visa-03",
+"top": [
+"visa",
+"starter:identity",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 71,
+"id": "subtle-09",
+"top": [
+"mateo",
+"mum",
+"money"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "How do I talk to a 15 year old about coming home so late without a fight?"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": []
+}
+},
+{
+"i": 72,
+"id": "overlap-33",
+"top": [
+"mateo",
+"club",
+"starter:hobbies"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Mateo agreed to run the music at the club children's party."
+}
+},
+"second": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "club children's party"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 75,
+"id": "subtle-08",
+"top": [
+"mateo",
+"mum",
+"starter:hobbies"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "My boy"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 76,
+"id": "clear-swim-05",
+"top": [
+"swim",
+"starter:money",
+"starter:topics"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Monday evening dip, new spot."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 77,
+"id": "clear-visa-06",
+"top": [
+"visa",
+"starter:identity",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 79,
+"id": "distractor-036",
+"top": [
+"starter:misc",
+"mum",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 80,
+"id": "clear-sleepout-09",
+"top": [
+"sleepout",
+"body",
+"starter:identity"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "old drain right where the shower waste should go"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 81,
+"id": "overlap-26",
+"top": [
+"swim",
+"grant",
+"starter:shopping"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "changing robe for the beach swims"
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant gave me a proper changing robe for the beach swims"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 82,
+"id": "clear-lab-09",
+"top": [
+"lab",
+"sleepout",
+"starter:work"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Dryer two was down so we spent the shift retesting old lots."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 83,
+"id": "overlap-19",
+"top": [
+"swim",
+"body",
+"starter:medical"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Doctor says no sea swimming until the ear infection clears."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 84,
+"id": "clear-swim-07",
+"top": [
+"swim",
+"starter:places",
+"mum"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": true,
+"evidence": "El agua was helada"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"swim",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"swim"
+]
+}
+},
+{
+"i": 86,
+"id": "clear-lab-07",
+"top": [
+"lab",
+"starter:work",
+"starter:beliefs"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "El jefe moved my shift without even asking."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 87,
+"id": "distractor-021",
+"top": [
+"starter:misc",
+"club",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 88,
+"id": "subtle-30",
+"top": [
+"visa",
+"starter:identity",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 90,
+"id": "subtle-02",
+"top": [
+"starter:media",
+"mum",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 91,
+"id": "multi-40",
+"top": [
+"swim",
+"starter:medical",
+"starter:misc"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "skipped the swim"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 92,
+"id": "multi-40",
+"top": [
+"club",
+"starter:family",
+"mum"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "Ximena wants receipts for the raffle prizes."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club",
+"sleepout"
+]
+}
+},
+{
+"i": 93,
+"id": "multi-40",
+"top": [
+"sleepout",
+"swim",
+"starter:family"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "Garage roof flashing is on order for the new room."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 94,
+"id": "distractor-029",
+"top": [
+"sleepout",
+"starter:shopping",
+"mum"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "drop the old curtains at the op shop"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 95,
+"id": "multi-02",
+"top": [
+"mateo",
+"club",
+"swim"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo needs a mouthguard before the game."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 96,
+"id": "multi-02",
+"top": [
+"body",
+"starter:topics",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 97,
+"id": "multi-02",
+"top": [
+"sleepout",
+"starter:topics",
+"club"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Council emailed about the drain plan for the back room."
+}
+},
+"second": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "Council emailed about the drain plan for the back room."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 98,
+"id": "clear-club-06",
+"top": [
+"starter:identity",
+"club",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 99,
+"id": "clear-body-08",
+"top": [
+"body",
+"starter:shopping",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 100,
+"id": "overlap-29",
+"top": [
+"visa",
+"starter:money",
+"money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 101,
+"id": "distractor-077",
+"top": [
+"mum",
+"sleepout",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 102,
+"id": "clear-visa-08",
+"top": [
+"visa",
+"starter:identity",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 103,
+"id": "trap-15",
+"top": [
+"starter:media",
+"grant",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 104,
+"id": "subtle-28",
+"top": [
+"starter:identity",
+"visa",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 105,
+"id": "distractor-043",
+"top": [
+"starter:causes",
+"money",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 107,
+"id": "distractor-034",
+"top": [
+"swim",
+"lab",
+"starter:style"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+},
+"second": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "Clings film and foil"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 108,
+"id": "multi-18",
+"top": [
+"visa",
+"starter:identity",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 109,
+"id": "multi-18",
+"top": [
+"lab",
+"body",
+"starter:misc"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "I did not sleep before night shift."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 110,
+"id": "multi-18",
+"top": [
+"mateo",
+"starter:identity",
+"visa"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo's school photo looks like a mugshot."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"mateo"
+]
+}
+},
+{
+"i": 111,
+"id": "subtle-15",
+"top": [
+"lab",
+"starter:medical",
+"starter:misc"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Four in a row"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 112,
+"id": "distractor-053",
+"top": [
+"swim",
+"money",
+"starter:values"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Defrosted the wrong container and it was soup."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 113,
+"id": "multi-32",
+"top": [
+"starter:education",
+"visa",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 114,
+"id": "multi-32",
+"top": [
+"mateo",
+"starter:family",
+"grant"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Mateo's mate slept on our couch again."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Mateo's mate slept on our couch again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 115,
+"id": "multi-32",
+"top": [
+"body",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 116,
+"id": "distractor-025",
+"top": [
+"mum",
+"lab",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 117,
+"id": "trap-26",
+"top": [
+"visa",
+"starter:places",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 118,
+"id": "overlap-12",
+"top": [
+"club",
+"money",
+"starter:identity"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club still owes me"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club",
+"money"
+]
+}
+},
+{
+"i": 119,
+"id": "distractor-080",
+"top": [
+"swim",
+"starter:causes",
+"money"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Thick frost on the grass today."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 120,
+"id": "overlap-25",
+"top": [
+"swim",
+"club",
+"starter:hobbies"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "swim women"
+}
+},
+"second": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "raise money for the Latin club"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 121,
+"id": "overlap-23",
+"top": [
+"grant",
+"sleepout",
+"mateo"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Grant and Mateo spent the evening taking an engine apart together."
+}
+},
+"second": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Grant and Mateo spent the evening taking an engine apart together."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 122,
+"id": "multi-09",
+"top": [
+"sleepout",
+"starter:family",
+"money"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "Builder is not coming this week."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 123,
+"id": "multi-09",
+"top": [
+"sleepout",
+"starter:family",
+"grant"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "We have not booked anything for our anniversary."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "We have not booked anything for our anniversary."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 125,
+"id": "distractor-012",
+"top": [
+"swim",
+"starter:causes",
+"starter:values"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Snails have eaten half the lettuce."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 126,
+"id": "clear-swim-06",
+"top": [
+"swim",
+"starter:shopping",
+"starter:medical"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": true,
+"evidence": "swim cap"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"swim",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"swim"
+]
+}
+},
+{
+"i": 128,
+"id": "distractor-088",
+"top": [
+"sleepout",
+"mum",
+"starter:misc"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Dropped a glass and found bits for ages."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 129,
+"id": "trap-28",
+"top": [
+"club",
+"starter:topics",
+"starter:hobbies"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "The golf club down the road is not paying its caterers apparently."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 130,
+"id": "trap-25",
+"top": [
+"swim",
+"starter:topics",
+"starter:media"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "We bobbed at the buoy for ages while Robyn told us about a stranger's wedding disaster."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 131,
+"id": "distractor-045",
+"top": [
+"sleepout",
+"swim",
+"money"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Gutters full of leaves."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Gutters full of leaves."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 132,
+"id": "distractor-061",
+"top": [
+"swim",
+"sleepout",
+"starter:family"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+},
+"second": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 133,
+"id": "distractor-035",
+"top": [
+"body",
+"sleepout",
+"grant"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 135,
+"id": "subtle-13",
+"top": [
+"body",
+"starter:beliefs",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 136,
+"id": "clear-lab-04",
+"top": [
+"lab",
+"starter:work",
+"starter:medical"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Night crew did not log the fat results again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 137,
+"id": "clear-sleepout-06",
+"top": [
+"sleepout",
+"lab",
+"starter:identity"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+},
+"second": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "No words of the TARGET show it"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 138,
+"id": "distractor-054",
+"top": [
+"sleepout",
+"starter:shopping",
+"lab"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "picture hooks"
+}
+},
+"second": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "picture hooks"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 139,
+"id": "overlap-36",
+"top": [
+"starter:medical",
+"swim",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 140,
+"id": "clear-body-09",
+"top": [
+"body",
+"starter:medical",
+"money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 141,
+"id": "trap-19",
+"top": [
+"club",
+"starter:topics",
+"money"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "Headline, rugby club treasurer charged in another town."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 142,
+"id": "trap-02",
+"top": [
+"mateo",
+"starter:family",
+"mum"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo is doing a school speech about how thyroid glands work."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"health"
+]
+}
+},
+{
+"i": 143,
+"id": "overlap-04",
+"top": [
+"visa",
+"mum",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 145,
+"id": "multi-19",
+"top": [
+"mateo",
+"grant",
+"starter:hobbies"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Grant took Mateo out for a driving lesson."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant took Mateo out for a driving lesson."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"grant",
+"mateo"
+]
+}
+},
+{
+"i": 146,
+"id": "multi-19",
+"top": [
+"grant",
+"mateo",
+"mum"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "They came back not speaking to each other."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "They came back not speaking to each other."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 147,
+"id": "multi-19",
+"top": [
+"grant",
+"mateo",
+"mum"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "The dishwasher is beeping again."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "The dishwasher is beeping again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 148,
+"id": "clear-grant-02",
+"top": [
+"grant",
+"starter:medical",
+"starter:work"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant says his back is wrecked from lifting compressors."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant",
+"health"
+]
+}
+},
+{
+"i": 150,
+"id": "trap-11",
+"top": [
+"starter:education",
+"visa",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 151,
+"id": "overlap-02",
+"top": [
+"mum",
+"starter:family",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 152,
+"id": "clear-sleepout-08",
+"top": [
+"sleepout",
+"lab",
+"starter:identity"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+},
+"second": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "inspection"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"second"
+]
+],
+"guard2": {
+"mentions": []
+}
+},
+{
+"i": 153,
+"id": "clear-sleepout-01",
+"top": [
+"sleepout",
+"money",
+"starter:shopping"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "sleepout"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 154,
+"id": "clear-money-02",
+"top": [
+"money",
+"starter:money",
+"visa"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 156,
+"id": "clear-grant-09",
+"top": [
+"grant",
+"sleepout",
+"starter:work"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "He is thinking of going out on his own as a contractor."
+}
+},
+"second": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "He is thinking of going out on his own as a contractor."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 157,
+"id": "distractor-047",
+"top": [
+"starter:misc",
+"swim",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 159,
+"id": "multi-28",
+"top": [
+"body",
+"starter:hobbies",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 161,
+"id": "multi-28",
+"top": [
+"grant",
+"body",
+"starter:work"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "The printer is out of cyan."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 163,
+"id": "clear-club-07",
+"top": [
+"club",
+"mum",
+"starter:beliefs"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "La pena was lleno and we sold every last empanada."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 164,
+"id": "clear-money-07",
+"top": [
+"starter:money",
+"club",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 165,
+"id": "trap-16",
+"top": [
+"starter:media",
+"mum",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 166,
+"id": "distractor-050",
+"top": [
+"mum",
+"club",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 167,
+"id": "clear-mum-05",
+"top": [
+"mum",
+"club",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 169,
+"id": "multi-13",
+"top": [
+"mum",
+"mateo",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 170,
+"id": "multi-13",
+"top": [
+"starter:medical",
+"body",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 171,
+"id": "multi-13",
+"top": [
+"club",
+"starter:identity",
+"sleepout"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "Hall keys for the club"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 172,
+"id": "distractor-013",
+"top": [
+"starter:shopping",
+"mum",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 173,
+"id": "subtle-26",
+"top": [
+"swim",
+"starter:places",
+"money"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Sunday 8, togs under my clothes."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 174,
+"id": "overlap-06",
+"top": [
+"sleepout",
+"mum",
+"starter:hobbies"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "garage room that works for my mother"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 175,
+"id": "clear-mateo-05",
+"top": [
+"mateo",
+"visa",
+"starter:education"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo learner licence, 40 more hours."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 177,
+"id": "distractor-022",
+"top": [
+"club",
+"starter:shopping",
+"starter:education"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "cookbook"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 178,
+"id": "overlap-15",
+"top": [
+"mateo",
+"visa",
+"money"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mati"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 180,
+"id": "distractor-005",
+"top": [
+"starter:shopping",
+"sleepout",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 181,
+"id": "multi-35",
+"top": [
+"mum",
+"lab",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 182,
+"id": "multi-35",
+"top": [
+"starter:money",
+"money",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 183,
+"id": "multi-35",
+"top": [
+"mum",
+"body",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 184,
+"id": "clear-visa-07",
+"top": [
+"mum",
+"club",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 185,
+"id": "distractor-027",
+"top": [
+"grant",
+"starter:topics",
+"starter:hobbies"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Someone in Ashburton won the big draw."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 186,
+"id": "clear-grant-05",
+"top": [
+"grant",
+"mum",
+"starter:misc"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Grant's mum, lunch sunday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 187,
+"id": "trap-23",
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:topics"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Tiles in our back room"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 188,
+"id": "distractor-019",
+"top": [
+"starter:identity",
+"money",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 189,
+"id": "distractor-090",
+"top": [
+"lab",
+"starter:misc",
+"starter:values"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "Strawberries at the market tasted of nothing."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 190,
+"id": "distractor-051",
+"top": [
+"club",
+"starter:causes",
+"starter:topics"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "The mayor wants more flower baskets in town."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 191,
+"id": "clear-club-02",
+"top": [
+"club",
+"starter:family",
+"starter:beliefs"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "Committee voted to raise family membership next year."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 192,
+"id": "clear-grant-08",
+"top": [
+"mum",
+"grant",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 193,
+"id": "clear-mateo-07",
+"top": [
+"mateo",
+"starter:hobbies",
+"club"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mi hijo"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 194,
+"id": "distractor-009",
+"top": [
+"lab",
+"mateo",
+"starter:misc"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "There is no milk left for the morning."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "There is no milk left for the morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 195,
+"id": "multi-12",
+"top": [
+"swim",
+"starter:shopping",
+"starter:misc"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Goggles and towel."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 196,
+"id": "multi-12",
+"top": [
+"lab",
+"club",
+"starter:work"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "Roster swap form"
+}
+},
+"second": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "Roster swap form"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 198,
+"id": "multi-01",
+"top": [
+"mum",
+"starter:family",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 199,
+"id": "multi-01",
+"top": [
+"lab",
+"starter:misc",
+"mum"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Dryer one sample set came back high on moisture."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 200,
+"id": "multi-01",
+"top": [
+"money",
+"starter:money",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 201,
+"id": "distractor-096",
+"top": [
+"sleepout",
+"starter:shopping",
+"swim"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "New mop head."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "New mop head."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 202,
+"id": "multi-34",
+"top": [
+"visa",
+"starter:identity",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 203,
+"id": "multi-34",
+"top": [
+"club",
+"starter:misc",
+"starter:money"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "Cuota list, three missing."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 206,
+"id": "trap-03",
+"top": [
+"body",
+"mum",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 207,
+"id": "distractor-008",
+"top": [
+"mum",
+"sleepout",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 208,
+"id": "clear-mum-06",
+"top": [
+"body",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 209,
+"id": "trap-18",
+"top": [
+"starter:topics",
+"money",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 210,
+"id": "distractor-078",
+"top": [
+"swim",
+"starter:topics",
+"starter:identity"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "water will be off Tuesday morning"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 212,
+"id": "multi-27",
+"top": [
+"money",
+"starter:money",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 213,
+"id": "multi-27",
+"top": [
+"lab",
+"starter:media",
+"swim"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "The moon was huge on the drive in."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "The moon was huge on the drive in."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 214,
+"id": "overlap-21",
+"top": [
+"body",
+"starter:medical",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 215,
+"id": "overlap-05",
+"top": [
+"sleepout",
+"mum",
+"starter:family"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "The shower in the sleepout must have no step or mami will trip."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 216,
+"id": "distractor-028",
+"top": [
+"starter:causes",
+"sleepout",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 217,
+"id": "trap-14",
+"top": [
+"mateo",
+"visa",
+"starter:identity"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "My workmate's son"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 219,
+"id": "subtle-14",
+"top": [
+"lab",
+"starter:hobbies",
+"starter:medical"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Protein numbers did not match so I am running the whole lot again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 220,
+"id": "multi-26",
+"top": [
+"swim",
+"starter:identity",
+"starter:family"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "The new people across the road have three dogs."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 221,
+"id": "multi-26",
+"top": [
+"club",
+"money",
+"starter:identity"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "Club hall deposit"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 222,
+"id": "multi-26",
+"top": [
+"mum",
+"starter:shopping",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 224,
+"id": "multi-38",
+"top": [
+"starter:misc",
+"lab",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 225,
+"id": "multi-38",
+"top": [
+"lab",
+"starter:misc",
+"swim"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "The shift bus was late again."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "The shift bus was late again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 226,
+"id": "trap-24",
+"top": [
+"sleepout",
+"mum",
+"starter:identity"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "The old couple who lived here before us had a lodger in the garage."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 228,
+"id": "clear-lab-06",
+"top": [
+"starter:shopping",
+"lab",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 229,
+"id": "subtle-20",
+"top": [
+"starter:money",
+"money",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 230,
+"id": "clear-money-04",
+"top": [
+"starter:money",
+"money",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 231,
+"id": "multi-37",
+"top": [
+"mateo",
+"starter:money",
+"grant"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo has not paid me back the 50 for his headphones."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"money"
+]
+}
+},
+{
+"i": 232,
+"id": "multi-37",
+"top": [
+"sleepout",
+"money",
+"starter:work"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "sleepout"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 233,
+"id": "multi-37",
+"top": [
+"swim",
+"starter:misc",
+"grant"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Fog was thick this morning."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Fog was thick this morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 234,
+"id": "distractor-042",
+"top": [
+"starter:shopping",
+"sleepout",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 235,
+"id": "multi-06",
+"top": [
+"visa",
+"starter:beliefs",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 236,
+"id": "multi-06",
+"top": [
+"starter:money",
+"mum",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 237,
+"id": "multi-06",
+"top": [
+"starter:misc",
+"swim",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 238,
+"id": "multi-29",
+"top": [
+"visa",
+"mum",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 239,
+"id": "multi-29",
+"top": [
+"visa",
+"starter:education",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 241,
+"id": "multi-20",
+"top": [
+"club",
+"starter:causes",
+"visa"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club bank statements"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 242,
+"id": "multi-20",
+"top": [
+"visa",
+"money",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 243,
+"id": "multi-20",
+"top": [
+"sleepout",
+"starter:work",
+"visa"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "The fish and chip shop has new hours."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 244,
+"id": "distractor-006",
+"top": [
+"money",
+"visa",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 246,
+"id": "clear-money-06",
+"top": [
+"money",
+"starter:money",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 247,
+"id": "clear-visa-05",
+"top": [
+"visa",
+"starter:identity",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 248,
+"id": "clear-body-05",
+"top": [
+"body",
+"starter:medical",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 249,
+"id": "overlap-28",
+"top": [
+"mateo",
+"grant",
+"lab"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Mateo needs rides to trials"
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Colin put me on lates the same week Mateo needs rides to trials."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 250,
+"id": "clear-body-04",
+"top": [
+"body",
+"starter:medical",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 251,
+"id": "subtle-25",
+"top": [
+"body",
+"starter:medical",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 252,
+"id": "overlap-32",
+"top": [
+"sleepout",
+"mateo",
+"club"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Mateo me ayudo painting the new room for pocket money."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo me ayudo painting the new room for pocket money."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"money"
+]
+}
+},
+{
+"i": 253,
+"id": "distractor-041",
+"top": [
+"body",
+"starter:values",
+"swim"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 254,
+"id": "multi-14",
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:family"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "sleepout"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout",
+"grant"
+]
+}
+},
+{
+"i": 255,
+"id": "multi-14",
+"top": [
+"grant",
+"starter:family",
+"sleepout"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant's dentist booking"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 256,
+"id": "multi-14",
+"top": [
+"starter:hobbies",
+"sleepout",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 257,
+"id": "distractor-073",
+"top": [
+"starter:causes",
+"money",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 258,
+"id": "distractor-071",
+"top": [
+"sleepout",
+"mum",
+"grant"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "The fern in the lounge looks sad."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "The fern in the lounge looks sad."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 259,
+"id": "distractor-040",
+"top": [
+"sleepout",
+"money",
+"body"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "The sink will not drain properly."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 260,
+"id": "overlap-09",
+"top": [
+"sleepout",
+"starter:money",
+"money"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "sleepout"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout",
+"money"
+]
+}
+},
+{
+"i": 261,
+"id": "clear-visa-01",
+"top": [
+"visa",
+"starter:identity",
+"money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 262,
+"id": "clear-club-03",
+"top": [
+"club",
+"starter:hobbies",
+"starter:work"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "Write a bilingual poster for our Latin club dance night."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 263,
+"id": "distractor-039",
+"top": [
+"money",
+"mateo",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 265,
+"id": "trap-09",
+"top": [
+"grant",
+"starter:media",
+"visa"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Grant told a long story about a stranger whose visa got cancelled at the airport."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 266,
+"id": "clear-body-07",
+"top": [
+"body",
+"starter:medical",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 267,
+"id": "distractor-010",
+"top": [
+"starter:places",
+"swim",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 268,
+"id": "clear-body-03",
+"top": [
+"body",
+"starter:medical",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 269,
+"id": "distractor-048",
+"top": [
+"body",
+"money",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 270,
+"id": "multi-04",
+"top": [
+"starter:money",
+"money",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 271,
+"id": "multi-04",
+"top": [
+"club",
+"starter:identity",
+"starter:misc"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club ledger"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club",
+"club",
+"club"
+]
+}
+},
+{
+"i": 272,
+"id": "multi-04",
+"top": [
+"mum",
+"swim",
+"grant"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 273,
+"id": "overlap-17",
+"top": [
+"grant",
+"club",
+"mateo"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant's overtime dried up"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant",
+"money"
+]
+}
+},
+{
+"i": 276,
+"id": "subtle-23",
+"top": [
+"club",
+"starter:topics",
+"starter:beliefs"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "Not enough of the committee turned up so nothing could be voted."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 277,
+"id": "multi-30",
+"top": [
+"sleepout",
+"starter:money",
+"starter:values"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Final quote for the little bathroom is 9800."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 278,
+"id": "multi-30",
+"top": [
+"mum",
+"starter:values",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 279,
+"id": "multi-30",
+"top": [
+"starter:media",
+"sleepout",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 280,
+"id": "trap-06",
+"top": [
+"body",
+"starter:medical",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 281,
+"id": "trap-01",
+"top": [
+"starter:media",
+"mum",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 282,
+"id": "subtle-17",
+"top": [
+"sleepout",
+"swim",
+"starter:hobbies"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "What height should a grab rail go beside a shower we are building?"
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "What height should a grab rail go beside a shower we are building?"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 283,
+"id": "clear-money-05",
+"top": [
+"money",
+"visa",
+"sleepout"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 284,
+"id": "clear-club-01",
+"top": [
+"club",
+"starter:money",
+"money"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 286,
+"id": "distractor-067",
+"top": [
+"starter:causes",
+"swim",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 287,
+"id": "subtle-24",
+"top": [
+"mum",
+"club",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 288,
+"id": "clear-mateo-06",
+"top": [
+"body",
+"mateo",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 289,
+"id": "clear-mateo-01",
+"top": [
+"mateo",
+"starter:education",
+"starter:family"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo got an excellence in maths and pretended not to care."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 290,
+"id": "clear-club-09",
+"top": [
+"club",
+"starter:beliefs",
+"starter:causes"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "treasurer job"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 291,
+"id": "clear-money-09",
+"top": [
+"starter:money",
+"money",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 292,
+"id": "clear-lab-05",
+"top": [
+"lab",
+"club",
+"mateo"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "New roster, 3 earlies then 2 nights."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 293,
+"id": "distractor-031",
+"top": [
+"starter:shopping",
+"mum",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 294,
+"id": "subtle-03",
+"top": [
+"mum",
+"starter:values",
+"grant"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 295,
+"id": "clear-lab-01",
+"top": [
+"lab",
+"body",
+"starter:medical"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Forty powder samples waiting when I clocked in."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 296,
+"id": "multi-10",
+"top": [
+"swim",
+"club",
+"starter:causes"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Need float change for the club door on Saturday."
+}
+},
+"second": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club door"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 297,
+"id": "multi-10",
+"top": [
+"swim",
+"body",
+"starter:hobbies"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "My feet were so sore after dancing."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 298,
+"id": "multi-10",
+"top": [
+"swim",
+"starter:hobbies",
+"starter:causes"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Rain forecast all of next week."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 300,
+"id": "multi-05",
+"top": [
+"grant",
+"mum",
+"starter:misc"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "She also asked if I still have her spare cap."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 303,
+"id": "multi-23",
+"top": [
+"mum",
+"money",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 304,
+"id": "multi-23",
+"top": [
+"money",
+"starter:identity",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 306,
+"id": "trap-13",
+"top": [
+"lab",
+"grant",
+"starter:beliefs"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "At smoko I had to retest a whole pallet"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab",
+"mateo",
+"grant",
+"sleepout",
+"club",
+"swim"
+]
+}
+},
+{
+"i": 307,
+"id": "subtle-22",
+"top": [
+"starter:misc",
+"club",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 308,
+"id": "distractor-038",
+"top": [
+"swim",
+"starter:shopping",
+"sleepout"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Wiped the mud off the front mat."
+}
+},
+"second": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Wiped the mud off the front mat."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 309,
+"id": "distractor-074",
+"top": [
+"starter:shopping",
+"body",
+"club"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 312,
+"id": "distractor-063",
+"top": [
+"mum",
+"starter:identity",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 313,
+"id": "clear-club-08",
+"top": [
+"club",
+"starter:work",
+"starter:identity"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club account"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club",
+"grant"
+]
+}
+},
+{
+"i": 314,
+"id": "subtle-29",
+"top": [
+"starter:work",
+"visa",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 315,
+"id": "clear-swim-04",
+"top": [
+"swim",
+"starter:hobbies",
+"starter:medical"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": true,
+"evidence": "No swim this weekend, the easterly was horrible."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"swim",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"swim"
+]
+}
+},
+{
+"i": 317,
+"id": "subtle-16",
+"top": [
+"sleepout",
+"starter:misc",
+"swim"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "The timber smell out the back"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 318,
+"id": "subtle-12",
+"top": [
+"sleepout",
+"body",
+"starter:identity"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Someone beside me sawed logs all night and swears he did not."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 319,
+"id": "distractor-024",
+"top": [
+"starter:shopping",
+"swim",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 322,
+"id": "distractor-032",
+"top": [
+"sleepout",
+"swim",
+"body"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "Huge spider in the bathtub this morning."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Huge spider in the bathtub this morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 323,
+"id": "clear-visa-02",
+"top": [
+"visa",
+"club",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 324,
+"id": "clear-body-02",
+"top": [
+"body",
+"sleepout",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 326,
+"id": "trap-22",
+"top": [
+"swim",
+"starter:hobbies",
+"mateo"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Write a bedtime story about a little penguin who is scared of the sea."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Write a bedtime story about a little penguin who is scared of the sea."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 327,
+"id": "trap-04",
+"top": [
+"body",
+"starter:misc",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 328,
+"id": "trap-21",
+"top": [
+"mateo",
+"swim",
+"starter:hobbies"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "Some teenager did wheelies down the street without a helmet."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Some teenager did wheelies down the street without a helmet."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 329,
+"id": "distractor-023",
+"top": [
+"starter:places",
+"mum",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 330,
+"id": "clear-mateo-09",
+"top": [
+"mateo",
+"starter:education",
+"starter:hobbies"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Should Mateo take physics or geography next year?"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 331,
+"id": "multi-17",
+"top": [
+"swim",
+"grant",
+"starter:misc"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": true,
+"evidence": "The water was glassy and perfect."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"swim",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"swim"
+]
+}
+},
+{
+"i": 332,
+"id": "multi-17",
+"top": [
+"mum",
+"starter:medical",
+"starter:beliefs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 333,
+"id": "multi-17",
+"top": [
+"swim",
+"starter:identity",
+"starter:misc"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Someone parked across our driveway."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 334,
+"id": "distractor-092",
+"top": [
+"swim",
+"starter:places",
+"starter:causes"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Pink sky behind the cranes at the port."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 340,
+"id": "multi-11",
+"top": [
+"mateo",
+"grant",
+"body"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "He says he might not go back."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 341,
+"id": "multi-11",
+"top": [
+"money",
+"mateo",
+"visa"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 343,
+"id": "clear-mum-09",
+"top": [
+"mum",
+"sleepout",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 344,
+"id": "subtle-21",
+"top": [
+"starter:family",
+"body",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 345,
+"id": "subtle-01",
+"top": [
+"mum",
+"starter:misc",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 346,
+"id": "trap-27",
+"top": [
+"visa",
+"starter:identity",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 347,
+"id": "trap-12",
+"top": [
+"sleepout",
+"grant",
+"starter:misc"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "The couple opposite are turning their garage into a gin bar."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "The couple opposite are turning their garage into a gin bar."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 348,
+"id": "multi-08",
+"top": [
+"mum",
+"starter:medical",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 349,
+"id": "multi-08",
+"top": [
+"grant",
+"mum",
+"mateo"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "He thinks she should not be cooking alone."
+}
+},
+"second": {
+"tag": "mateo",
+"a": {
+"fits": false,
+"evidence": "He thinks she should not be cooking alone."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 350,
+"id": "multi-08",
+"top": [
+"visa",
+"starter:medical",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 351,
+"id": "subtle-07",
+"top": [
+"grant",
+"starter:hobbies",
+"swim"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "He stalled twice on the hill and then blamed the clutch."
+}
+},
+"second": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "He stalled twice on the hill and then blamed the clutch."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 354,
+"id": "multi-25",
+"top": [
+"body",
+"starter:medical",
+"visa"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 355,
+"id": "multi-25",
+"top": [
+"starter:medical",
+"body",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 356,
+"id": "multi-25",
+"top": [
+"visa",
+"starter:places",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 357,
+"id": "clear-body-06",
+"top": [
+"body",
+"starter:medical",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 358,
+"id": "distractor-095",
+"top": [
+"starter:style",
+"money",
+"body"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 359,
+"id": "overlap-10",
+"top": [
+"money",
+"sleepout",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 360,
+"id": "overlap-14",
+"top": [
+"mateo",
+"starter:places",
+"club"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo's Dunedin hockey tour is 650"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"money"
+]
+}
+},
+{
+"i": 362,
+"id": "distractor-016",
+"top": [
+"starter:places",
+"visa",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 363,
+"id": "clear-lab-08",
+"top": [
+"lab",
+"grant",
+"starter:medical"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "infrared analyser"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 364,
+"id": "overlap-08",
+"top": [
+"mum",
+"money",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 366,
+"id": "distractor-030",
+"top": [
+"starter:shopping",
+"lab",
+"mum"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 367,
+"id": "clear-club-04",
+"top": [
+"club",
+"visa",
+"money"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": true,
+"evidence": "club funding"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"club",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"club"
+]
+}
+},
+{
+"i": 368,
+"id": "clear-mum-01",
+"top": [
+"mum",
+"starter:family",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 369,
+"id": "multi-07",
+"top": [
+"lab",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Priya is off sick so I am covering the early."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 370,
+"id": "multi-07",
+"top": [
+"starter:medical",
+"body",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 371,
+"id": "multi-07",
+"top": [
+"mateo",
+"club",
+"starter:money"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Hockey fees invoice arrived for Mateo"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"money"
+]
+}
+},
+{
+"i": 372,
+"id": "distractor-052",
+"top": [
+"swim",
+"starter:places",
+"starter:values"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Did not take the umbrella and got soaked."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 373,
+"id": "multi-21",
+"top": [
+"sleepout",
+"lab",
+"grant"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "Gib stopper started on the back room today."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"sleepout"
+]
+}
+},
+{
+"i": 374,
+"id": "multi-21",
+"top": [
+"sleepout",
+"grant",
+"starter:hobbies"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "He reckons it will be ready to paint in a week."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "He reckons it will be ready to paint in a week."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 375,
+"id": "multi-21",
+"top": [
+"body",
+"starter:medical",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 376,
+"id": "multi-33",
+"top": [
+"grant",
+"money",
+"mum"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "Shane rang wanting advice about selling his house."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 377,
+"id": "multi-33",
+"top": [
+"grant",
+"mateo",
+"swim"
+],
+"sign": false,
+"first": "grant",
+"asks": {
+"first": {
+"tag": "grant",
+"a": {
+"fits": true,
+"evidence": "Grant is already planning to take him fishing."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"grant",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant"
+]
+}
+},
+{
+"i": 379,
+"id": "distractor-065",
+"top": [
+"sleepout",
+"starter:shopping",
+"starter:causes"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 381,
+"id": "clear-grant-07",
+"top": [
+"swim",
+"grant",
+"starter:places"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "We walked along the river path holding hands like teenagers."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "We walked along the river path holding hands like teenagers."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 382,
+"id": "distractor-037",
+"top": [
+"starter:places",
+"swim",
+"money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 383,
+"id": "distractor-001",
+"top": [
+"swim",
+"starter:places",
+"grant"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": false,
+"evidence": "Southerly coming through again this afternoon."
+}
+},
+"second": {
+"tag": "grant",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 384,
+"id": "multi-15",
+"top": [
+"lab",
+"starter:work",
+"starter:medical"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": true,
+"evidence": "Calibration records"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"lab",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"lab"
+]
+}
+},
+{
+"i": 385,
+"id": "multi-15",
+"top": [
+"club",
+"starter:money",
+"starter:misc"
+],
+"sign": false,
+"first": "club",
+"asks": {
+"first": {
+"tag": "club",
+"a": {
+"fits": false,
+"evidence": "The Rojas lot handed me their cuota in an envelope."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 386,
+"id": "multi-15",
+"top": [
+"mateo",
+"starter:family",
+"club"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo needs a new calculator."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo"
+]
+}
+},
+{
+"i": 388,
+"id": "overlap-31",
+"top": [
+"sleepout",
+"grant",
+"mateo"
+],
+"sign": false,
+"first": "sleepout",
+"asks": {
+"first": {
+"tag": "sleepout",
+"a": {
+"fits": true,
+"evidence": "hang the doors on the sleepout"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"sleepout",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"grant",
+"sleepout"
+]
+}
+},
+{
+"i": 389,
+"id": "multi-24",
+"top": [
+"mateo",
+"grant",
+"club"
+],
+"sign": false,
+"first": "mateo",
+"asks": {
+"first": {
+"tag": "mateo",
+"a": {
+"fits": true,
+"evidence": "Mateo to Oamaru game, leave 7."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"mateo",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"mateo",
+"grant"
+]
+}
+},
+{
+"i": 391,
+"id": "multi-24",
+"top": [
+"starter:shopping",
+"swim",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 392,
+"id": "multi-22",
+"top": [
+"lab",
+"starter:topics",
+"body"
+],
+"sign": false,
+"first": "lab",
+"asks": {
+"first": {
+"tag": "lab",
+"a": {
+"fits": false,
+"evidence": "Colin praised my write up of the contamination scare."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 394,
+"id": "multi-22",
+"top": [
+"starter:misc",
+"swim",
+"lab"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 395,
+"id": "distractor-089",
+"top": [
+"mum",
+"starter:shopping",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 396,
+"id": "distractor-058",
+"top": [
+"mum",
+"starter:misc",
+"sleepout"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 398,
+"id": "clear-swim-09",
+"top": [
+"swim",
+"starter:shopping",
+"starter:values"
+],
+"sign": false,
+"first": "swim",
+"asks": {
+"first": {
+"tag": "swim",
+"a": {
+"fits": true,
+"evidence": "without the wetsuit"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"swim",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"swim"
+]
+}
+},
+{
+"i": 399,
+"id": "distractor-093",
+"top": [
+"starter:shopping",
+"sleepout",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+}
+]
+}

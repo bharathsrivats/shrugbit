@@ -145,8 +145,9 @@ describe('the proof before the key is sent', () => {
   });
   it('the system\'s list cannot be asked (no lsof, or it fails): no', async () => {
     const w = await world(port => ({ pid: process.pid, port }));
-    expect(await listensOn(process.pid, w.port, [])).toBe(false);
-    expect(await listensOn(process.pid, w.port, [path.join(w.root, 'no-such-lsof')])).toBe(false);
+    const elsewhere = { linux: false, proc: '/proc' }; // with no lsof, Linux asks its own list instead
+    expect(await listensOn(process.pid, w.port, [], elsewhere)).toBe(false);
+    expect(await listensOn(process.pid, w.port, [path.join(w.root, 'no-such-lsof')], elsewhere)).toBe(false);
     expect(await listensOn(process.pid, w.port, ['/usr/bin/false', '/bin/false'])).toBe(false);
   });
   it('a redirect is not followed, so the key goes to that port and nowhere else', async () => {

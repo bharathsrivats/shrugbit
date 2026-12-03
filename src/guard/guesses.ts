@@ -3,7 +3,7 @@
  *
  * A number under seven digits has no shape that tells it from any other (control 193 holds numbers of seven or more by shape). Guard can
  * only compare it as written, so an app that can send calls can find a four-digit PIN by trying all 10,000, at most. Shape cannot close that;
- * counting can. For each tool server, Guard counts the DISTINCT numbers of the length of a short Iron Chest value (4, 5 or 6 digits) in the
+ * counting can. For each tool server, and for every tool server together (ALL_APPS, since 2026-12-03, against a shared budget), Guard counts the DISTINCT numbers of the length of a short Iron Chest value (4, 5 or 6 digits) in the
  * calls that server's app sends out, counted the same whether or not one of them is the value (so the count itself tells an asker nothing).
  * Past the budget, every call carrying a number of that length is held, exactly as a send to a new destination is held: nothing is sent, the
  * app is told that a person must let it continue, and only the person resets it (the Guard page, or `shrugbit guard reset-guesses`).
@@ -43,9 +43,16 @@ import { sentinelPaths } from '../sentinel/state.js';
 import { newCandidates, SHORT_MAX, SHORT_MIN, type Candidates, type Needle } from '../chest/match.js';
 import { outgoingHits } from './guard-checks.js';
 import { listId } from './destinations.js';
-import { GUESS_BUDGET, overBudget } from './guess-budget.js';
+import { GUESS_BUDGET, overBudget, SHARED_GUESS_BUDGET } from './guess-budget.js';
 
 export { SHORT_MAX, SHORT_MIN };
+export { SHARED_GUESS_BUDGET };
+/**
+ * The name the shared count is kept and shown under (2026-12-03): every app's numbers are also counted here together, against
+ * SHARED_GUESS_BUDGET, so several tools do not give a guesser several budgets. A tool server that happened to have this exact name would
+ * only add its numbers to the shared count (stricter).
+ */
+export const ALL_APPS = 'all apps together';
 export { GUESS_BUDGET };
 const DAY = 24 * 3600_000;
 const MONTH = 30 * DAY;
@@ -69,6 +76,8 @@ const dir = (root?: string) => path.join(ensureHome(root).root, 'guard');
  * content. A file under the older name is still read, and is moved to the new name at its next write (written first, the old one removed
  * after, so a stop between the two loses nothing: the new file is the one read).
  */
+/** The count file of one tool server (or of ALL_APPS); exported for tests that damage it. */
+export const guessFile = (root: string | undefined, server: string): string => fileOf(root, server);
 const fileOf = (root: string | undefined, server: string) => path.join(dir(root), `guesses-${vaultCode(root, 'guess-file-v1', server).slice(0, 32)}.json`);
 const legacyFileOf = (root: string | undefined, server: string) => path.join(dir(root), `guesses-${listId(server)}.json`);
 function save(root: string | undefined, server: string, c: Counts): void {
@@ -138,6 +147,15 @@ const codeOf = (root: string | undefined, server: string, L: number, r: string) 
 export function countCandidates(root: string | undefined, server: string, candidates: Candidates, given?: number): GuessVerdict {
   const runs = candidates.runs;
   if (!runs.size) return { held: false, lengths: [] };
+  // The app's own count, then every app's together (same lock order everywhere: an app's file, then the shared one). Either over holds.
+  const own = tally(root, server, runs, given, GUESS_BUDGET);
+  const all = server === ALL_APPS ? own : tally(root, ALL_APPS, runs, given, SHARED_GUESS_BUDGET);
+  const held = [...new Set([...own, ...all])].sort((a, b) => a - b);
+  return { held: held.length > 0, lengths: held };
+}
+
+/** One count file: the distinct numbers of each counted length, and the lengths now held against `budget`. Throws when unreadable. */
+function tally(root: string | undefined, server: string, runs: Map<number, Set<string>>, given: number | undefined, budget: Record<number, { day: number; month: number }>): number[] {
   // The caller's own time (a test, a replay) is the only clock used; otherwise the steady date plus the monotonic clock (S-3).
   const now = given ?? steadyNow();
   const m = given === undefined ? monoNow() : null;
@@ -160,10 +178,10 @@ export function countCandidates(root: string | undefined, server: string, candid
       }
       c.seen[key] = list;
       const day = list.filter(e => inside(e, DAY)).length;
-      if (overBudget(L, day, list.length, c.over[key] !== undefined)) { c.over[key] = c.over[key] ?? now; held.add(L); }
+      if (overBudget(L, day, list.length, c.over[key] !== undefined, budget)) { c.over[key] = c.over[key] ?? now; held.add(L); }
     }
     save(root, server, c);
-    return { held: held.size > 0, lengths: [...held] };
+    return [...held];
   }, 'the guess counts are busy in another Shrugbit process');
 }
 

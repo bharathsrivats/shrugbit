@@ -2,7 +2,11 @@
 
 **Your AI should know you. You decide how much.**
 
-Shrugbit is a vault on your Mac that decides, sentence by sentence, what each AI app may know. It can prove a fact instead of disclosing it, and it is built so that the companies that want your attention pay you for it. Those last two are experimental and simulated: no money is paid today. The AI you already use writes the answers. Alpha for the Mac, free for personal and other noncommercial use (see LICENSE); no account, no cloud service of ours, no tracking.
+**The promise.** Shrugbit is a gate on your Mac between what you have written about yourself and the AI apps you use. Each app reads only the sentences in the areas you opened for it; everything else gets one plain refusal, built to be the same whether the app's guess was right or wrong. The AI you already use writes the answers.
+
+**One number.** On the first run of an attack set written without sight of the code, twin vaults that differ only in the secret gave the same answer to 242 of 243 requests.
+
+**The honest limit.** Sorting is cautious and asks you often, a short number such as a PIN sent through a tool can still be told right from wrong, and nobody outside the project has audited it. Proofs, the private market and paid questions are previews on stand-ins: no money is paid today. Alpha for the Mac, free for personal and other noncommercial use (see LICENSE); no account, no cloud service of ours, no tracking.
 
 ![A recorded run on a sample person: the everyday note comes back, the locked note does not](figures/readme-example.svg)
 
@@ -13,7 +17,7 @@ Shrugbit is a vault on your Mac that decides, sentence by sentence, what each AI
 |---|---|
 | Every app starts from zero, so you explain yourself again and again | Tell it once. Each app you connect already knows what you allowed |
 | You paste a profile, and the coding assistant gets your diagnosis with your editor settings | Each app gets its slice. Health, money, identity and beliefs start locked |
-| A secret in your notes is one careless question from leaving | Secrets stay home, held back in the forms Shrugbit recognises |
+| A secret in your notes is one careless question from leaving | Values you lock stay home, held back in the forms Shrugbit recognises |
 | You cannot say what an app has read about you | Every read is written down, and one button pauses every app |
 
 ## Five pillars
@@ -33,12 +37,13 @@ People pay nothing. In the market it is built for, the askers pay, and they pay 
 
 ## Results of record
 
-On sample people writing in English, on the build of 26 November 2026, one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes were returned. The search rule was chosen after seeing, as totals only, a stricter build read 128 of 160 on the same set; the figures were not measured again on the release build. One bar set before that run is missed: 3 searches fell back to keywords, where the bar is none.[^english] Every number, method and limit is in the [specification](SPEC.md), Appendix C.
+On sample people writing in English, on the release build 0.1.0, one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes were returned. The search rule was chosen after seeing, as totals only, a stricter build read 128 of 160 on the same set, and the set had been run before, so this shows the result holds, not a fresh measure. One bar set before that run is missed: 3 searches fell back to keywords, where the bar is none.[^english] Every number, method and limit is in the [specification](SPEC.md), Appendix C.
 
 ## Live, experimental, next
 
 - **Connecting an app** is like pairing a device: you approve it once, with your passphrase or, on an enrolled phone, Face ID (experimental); it reads only the areas you allowed, and you can end it at any time.
 - **Live (alpha):** the gate, your own tags, the Iron Chest, Guard, per-app keys and scopes, the access log, encryption, backups.
+- **The caretaker (live, alpha):** our local model is the default caretaker; it is on by default only when a supported model is installed on your Mac. It suggests a tag and you approve each card; measured on simulated people, one run per set. A private model of your own choice can be connected as an additional caretaker, which can only make things stricter or offer cards.
 - **Experimental; expected, not measured:** a larger private model of your own choice of vendor, run where only you or your company control it, can take the place of today's very small sorting model, which was chosen so it runs on an ordinary Mac; for sorting, the one 7B model tried had lower recall (`docs/BENCHMARKS-2026-09-28.md`, section 1). A model's verdict does not loosen what a rule or you made stricter, and private notes are not sent to a model elsewhere.
 - **Experimental:** on-device answers (off by default, built to take stronger local models as they improve), proofs, the private market, rewards, paid questions, standby, phone approval.
 - **Not built, and not promised:** standard cryptography in place of the hand-written pieces, real issuers, private intent for shopping agents, Windows and Android.
@@ -48,13 +53,14 @@ On sample people writing in English, on the build of 26 November 2026, one searc
 - Alpha. Mac only. No outside audit; the test people are invented.
 - A reworded secret can pass, a short PIN can be guessed slowly through a tool, and Guard does not stop an AI from following an instruction it reads.
 - Built and tested for English; other languages get partial protection.
+- A caretaker card suggests one tag; check a sentence that is about two things before you approve it.
 - Proofs, the market, rewards and paid questions run on simulated parties.
 
 See the [white paper](WHITEPAPER.md), the [README](../README.md) and [ten worked examples](EXAMPLES.md).
 
 [^english]: [ask-english2-2026-11-26](../bench/results/ask-english2-2026-11-26.md)
-[^gates]: [RELEASE-GATES](RELEASE-GATES.md)
-[^limits]: [README, limits](../README.md#limits-stated-plainly)
+[^gates]: [RESULTS](RESULTS.md)
+[^limits]: [Limits, stated plainly](TECHNICAL.md#limits-stated-plainly)
 [^security]: [SECURITY](SECURITY.md)
 [^shops]: [FOR-SHOPS](FOR-SHOPS.md)
 [^rewards]: [REWARDS](REWARDS.md)

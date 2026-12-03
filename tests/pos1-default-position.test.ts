@@ -58,7 +58,7 @@ describe('POS-1 in the code: a new connection reads with search and has no ask t
 
 describe('POS-1 and D-CORE1 in the words: Shrugbit hands the AI the right notes and the AI writes the answers; the on-device answer is an experimental setting, off by default', () => {
   const read = (p: string) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-  const PAGES = ['README.md', 'docs/START-HERE.md', 'docs/WHITEPAPER.md', 'docs/FOR-APP-MAKERS.md', 'docs/BENCHMARK-BOOK.md', 'site/index.html', 'docs/claims.json', 'scripts/build-proof-page.ts', 'site/proof/index.html'];
+  const PAGES = ['README.md', 'docs/TECHNICAL.md', 'docs/START-HERE.md', 'docs/WHITEPAPER.md', 'docs/FOR-APP-MAKERS.md', 'docs/BENCHMARK-BOOK.md', 'site/index.html', 'docs/claims.json', 'scripts/build-proof-page.ts', 'site/proof/index.html'];
   it('no sentence of any page makes the small on-device model, the answers-only mode or quote mode the default (every sentence and table cell is checked, not one phrase)', () => {
     // A sentence or table cell is flagged when it names the small reader or the answers-only mode and also says "default" (or "gets" /
     // "starts with" in the sense of a new connection), unless it says plainly that this is NOT the default. A reworded old claim has
@@ -102,7 +102,7 @@ describe('POS-1 and D-CORE1 in the words: Shrugbit hands the AI the right notes 
     expect(src).not.toContain('<input type="checkbox" name="answers" checked>');
   });
   it('the README, the landing page, START-HERE, FOR-APP-MAKERS and the white paper say the on-device answer is an experimental setting in Advanced settings, off by default, and that the AI the person uses writes the answers', () => {
-    for (const p of ['README.md', 'site/index.html', 'docs/START-HERE.md', 'docs/FOR-APP-MAKERS.md', 'docs/WHITEPAPER.md']) {
+    for (const p of ['docs/TECHNICAL.md', 'site/index.html', 'docs/START-HERE.md', 'docs/FOR-APP-MAKERS.md', 'docs/WHITEPAPER.md']) {
       const t = read(p).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       expect(t, `${p}: experimental`).toMatch(/On-device answers \(experimental\)|experimental/);
       expect(t, `${p}: off by default`).toMatch(/off by default/i);
@@ -115,27 +115,27 @@ describe('POS-1 and D-CORE1 in the words: Shrugbit hands the AI the right notes 
     for (const id of ['D-POS1', 'D-CORE1']) { expect(d).toContain(id); expect(d.slice(d.indexOf(id))).toMatch(/Cost, in plain words/); }
   });
   it('the first blind runs of the small reader are stated as measured, with an invisible placeholder (WAVE4-P1) for the connected-app runs that wait for the usage limit', () => {
-    for (const p of ['README.md', 'site/index.html']) {
+    for (const p of ['docs/TECHNICAL.md', 'site/index.html']) {
       const r = read(p);
       expect(r, p).toMatch(/<!-- WAVE4-P1:/);
       expect(r.replace(/<!--[\s\S]*?-->/g, ''), p).not.toMatch(/\{\{WAVE4\}\}/);
     }
   });
   it('the ten-person outcomes are stated where the position is stated: the retrieval figure and its unmet bar, the on-device figure, the final-build commit, and that the connected-app claim is not decided', () => {
-    for (const p of ['README.md', 'site/index.html', 'docs/START-HERE.md', 'docs/SPEC.md']) {
+    for (const p of ['docs/TECHNICAL.md', 'site/index.html', 'docs/START-HERE.md', 'docs/SPEC.md']) {
       const t = read(p).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       expect(t, `${p}: retrieval`).toContain('183 of 201');
       expect(t, `${p}: the bar is not met`).toMatch(/not met|NOT MET/);
       expect(t, `${p}: the on-device figure`).toContain('90 of 201');
     }
-    for (const p of ['README.md', 'site/index.html']) {
+    for (const p of ['docs/TECHNICAL.md', 'site/index.html']) {
       const t = read(p).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       expect(t, p).toMatch(/claim is not decided/);
       expect(t, p).toContain('66.7%');
     }
   });
   it('no page calls the on-device answer reliable or accurate', () => {
-    for (const p of ['README.md', 'site/index.html', 'docs/START-HERE.md', 'docs/WHITEPAPER.md', 'docs/FOR-APP-MAKERS.md', 'docs/BRIEF-TECHNICAL.md', 'docs/LAUNCH-POST.md']) {
+    for (const p of ['README.md', 'docs/TECHNICAL.md', 'site/index.html', 'docs/START-HERE.md', 'docs/WHITEPAPER.md', 'docs/FOR-APP-MAKERS.md', 'docs/BRIEF-TECHNICAL.md', 'docs/launch/LAUNCH-POST.md']) {
       const t = read(p).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
       for (const s of t.split(/(?<=[.!?;])\s+|\n/)) if (/on-device|small (?:on-device )?model|answers[- ]only/i.test(s) && /\b(?:reliable|accurate|accurately|reliably)\b/i.test(s) && !/\bnot\b|no launch|nothing|never/i.test(s)) throw new Error(`${p}: ${s.trim().slice(0, 140)}`);
     }

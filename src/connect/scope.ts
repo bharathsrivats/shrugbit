@@ -5,7 +5,7 @@
 import { closedAreas } from '../context/closed.js';
 import type { ContextFile, ContextKind, Share } from '../context/doc.js';
 import { KIND_LABEL } from '../context/doc.js';
-import { SILOS, SILO_INFO, type Silo } from '../context/silo.js';
+import { DEFAULT_SILOS, SILOS, SILO_INFO, type Silo } from '../context/silo.js';
 import { grantReadsNotes, type GrantMode, type ScopeLike } from './grants.js';
 import { analyzeVault } from '../sentinel/analyze.js';
 import { account, composeFor, fileGate, spanGate, viewFor, type Accounting, type Withheld } from '../sentinel/policy.js';
@@ -44,9 +44,11 @@ export interface ScopePreview {
 }
 
 /** `root` is required: the sentences' verdicts live in that vault, and a preview built on another vault's verdicts would be wrong. */
+// A preview with no area list shows what createGrant would store (the everyday areas), never the empty set a stored
+// connection with no list now reads (grants.ts grantSilos), so the sheet never shows less than the app would get.
 export function previewScope(files: ContextFile[], scope: PreviewScope, audience: string, root: string | undefined): ScopePreview {
   const closed = closedAreas(root);
-  const like: ScopeLike = { scope: { kinds: scope.kinds, shares: scope.shares, silos: scope.silos, ...(closed.length ? { closed } : {}), ...(scope.buckets ? { buckets: scope.buckets } : {}), ...(scope.tags ? { tags: scope.tags } : {}) }, mode: scope.mode };
+  const like: ScopeLike = { scope: { kinds: scope.kinds, shares: scope.shares, silos: scope.silos ?? DEFAULT_SILOS, ...(closed.length ? { closed } : {}), ...(scope.buckets ? { buckets: scope.buckets } : {}), ...(scope.tags ? { tags: scope.tags } : {}) }, mode: scope.mode };
   const reads = grantReadsNotes(like);
   const analyses = analyzeVault(root, files);
   // For an answers-only app, show what its answers may draw on.
@@ -121,7 +123,7 @@ const NEVER_ORDER: Withheld[] = ['private', 'secret', 'silo', 'bucket', 'unrevie
  */
 export function sheetExamples(files: ContextFile[], scope: PreviewScope, root: string | undefined, limit = 3): SheetExamples {
   const closed = closedAreas(root);
-  const mk = (mode: GrantMode | undefined): ScopeLike => ({ scope: { kinds: scope.kinds, shares: scope.shares, silos: scope.silos, ...(closed.length ? { closed } : {}), ...(scope.buckets ? { buckets: scope.buckets } : {}), ...(scope.tags ? { tags: scope.tags } : {}) }, mode });
+  const mk = (mode: GrantMode | undefined): ScopeLike => ({ scope: { kinds: scope.kinds, shares: scope.shares, silos: scope.silos ?? DEFAULT_SILOS, ...(closed.length ? { closed } : {}), ...(scope.buckets ? { buckets: scope.buckets } : {}), ...(scope.tags ? { tags: scope.tags } : {}) }, mode });
   const like = mk(scope.mode);
   const reads = grantReadsNotes(like);
   const analyses = analyzeVault(root, files);

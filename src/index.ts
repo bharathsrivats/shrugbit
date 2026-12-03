@@ -8,10 +8,11 @@ import { appendAccess } from './connect/ledger.js';
 import type { Preset } from './context/compose.js';
 import { KINDS, type ContextKind, type Share } from './context/doc.js';
 import { weakPassphrase } from './secure/passphrase.js';
-import { describeFailure, parsePort, plainError, positionals, precheck, resumeLockedText, resumeOutcome, revokeOutcome, safeEcho } from './cli-args.js';
+import { canonicalArgs, describeFailure, parsePort, plainError, positionals, precheck, resumeLockedText, resumeOutcome, revokeOutcome, safeEcho } from './cli-args.js';
 import { createWorkspace, findWorkspace, forgetWorkspace, listWorkspaces } from './workspaces.js';
 
-const args = process.argv.slice(2);
+// `caretaker suggest ...` is the documented name of `helper ...` (cli-args.ts canonicalArgs): rewritten once, before every check.
+const args = canonicalArgs(process.argv.slice(2));
 const command = args[0] ?? 'status';
 
 function flag(name: string): string | undefined {
@@ -501,7 +502,7 @@ async function main() {
       //   shrugbit caretaker undo ID | keep ID | accept ID CODE | dismiss ID   (CODE: shown by `changes`)
       const ct = await import('./connect/caretaker.js');
       const sub = args[1];
-      if (sub === 'on' || sub === 'off') { ct.setCaretaker(sub === 'on'); console.log(`Caretaker (experimental) is ${ct.caretakerOn() ? 'on' : 'off'}.`); break; }
+      if (sub === 'on' || sub === 'off') { ct.setCaretaker(sub === 'on'); console.log(`Your own sorting agent as caretaker is ${ct.caretakerOn() ? 'on' : 'off'}.`); break; }
       if (sub === 'add') {
         const vendor = flag('--vendor');
         if (!vendor) throw new Error('usage: shrugbit caretaker add --vendor NAME [--shares public,personal] [--silos learning,interests] [--days N]');
@@ -521,7 +522,71 @@ async function main() {
         break;
       }
       if (sub === 'changes') { console.log(ct.caretakerChangesText()); break; }
-      throw new Error('usage: shrugbit caretaker on|off|add|preferences|changes|undo|keep|accept|dismiss');
+      throw new Error('usage: shrugbit caretaker suggest on|off|status|... (tag suggestions), or caretaker on|off|add|preferences|changes|undo|keep|accept|dismiss (your own sorting agent)');
+    }
+    case 'models': {
+      // Which models Shrugbit uses and which are here (understand/models.ts). install downloads through Ollama on this computer only
+      // after the person types yes at a terminal; it never installs Ollama.
+      const md = await import('./understand/models.js');
+      if (args[1] === 'install') {
+        const ask = async (q: string) => {
+          const { createInterface } = await import('node:readline/promises');
+          const rl = createInterface({ input: process.stdin, output: process.stdout });
+          try { return await rl.question(q); } finally { rl.close(); }
+        };
+        const r = await md.modelsInstall(args.slice(2).map(String), { tty: !!process.stdin.isTTY && !!process.stdout.isTTY, ask, say: l => console.log(l) });
+        (r.ok ? console.log : console.error)(r.message);
+        process.exit(r.ok ? 0 : 1);
+      }
+      if (args[1] !== undefined && args[1] !== 'status') { console.error('Usage: shrugbit models status | install [NAME...]'); process.exit(2); }
+      console.log(md.modelsStatusText(await md.modelsState()));
+      break;
+    }
+    case 'helper': {
+      // Helper (experimental, connect/helper.ts): a model on this computer suggests one of your own tags for a waiting sentence, offered
+      // only when the sorter's first guess is the same tag. Nothing reaches an app without your own answer on the Review page.
+      //   shrugbit helper on|off|status
+      //   shrugbit helper model NAME          a model already on this computer (nothing is downloaded by itself)
+      //   shrugbit helper run [--limit N]     one pass over the sentences that wait
+      //   shrugbit helper forget              delete every stored suggestion
+      //   shrugbit helper rule on|off TAG     a standing rule for one everyday tag: its suggestions are approved for you (asks for a typed yes)
+      const hp = await import('./connect/helper.js');
+      const sub = args[1];
+      if (sub === 'on' || sub === 'off') { hp.setHelper(sub === 'on'); console.log(`Caretaker suggestions are ${hp.helperOn() ? 'on' : 'off'}.`); if (sub === 'on') console.error(hp.HELPER_NOTE); break; }
+      if (sub === 'locked' && (args[2] === 'on' || args[2] === 'off')) {
+        // On loosens what the model reads: a person at a terminal types yes (connect/helper.ts commandHelperLocked). Off never asks.
+        const ask = async (q: string) => {
+          const { createInterface } = await import('node:readline/promises');
+          const rl = createInterface({ input: process.stdin, output: process.stdout });
+          try { return await rl.question(q); } finally { rl.close(); }
+        };
+        const r = await hp.commandHelperLocked(args[2] === 'on', { tty: !!process.stdin.isTTY && !!process.stdout.isTTY, ask });
+        (r.ok ? console.log : console.error)(r.message);
+        if (!r.ok) process.exitCode = 1;
+        break;
+      }
+      if (sub === 'rule' && (args[2] === 'on' || args[2] === 'off')) {
+        // A standing rule for one everyday tag (connect/helper-rule.ts): on needs a typed yes at a terminal; off never asks.
+        const hr = await import('./connect/helper-rule.js');
+        const ask = async (q: string) => {
+          const { createInterface } = await import('node:readline/promises');
+          const rl = createInterface({ input: process.stdin, output: process.stdout });
+          try { return await rl.question(q); } finally { rl.close(); }
+        };
+        const r = await hr.commandHelperRule(args[2] === 'on', String(args[3] ?? ''), { tty: !!process.stdin.isTTY && !!process.stdout.isTTY, ask });
+        (r.ok ? console.log : console.error)(r.message);
+        if (!r.ok) process.exitCode = 1;
+        break;
+      }
+      if (sub === 'status') { await hp.refreshHelperDefault(process.env, true); console.log(hp.helperStatusText()); console.log(`Locked areas: ${hp.helperLockedOn() ? 'included (your switch)' : 'left alone'}.`); break; }
+      if (sub === 'model') { hp.setHelperModel(String(args[2] ?? '')); console.log(`Caretaker model: ${hp.helperModel()}.`); break; }
+      if (sub === 'forget') { const n = hp.forgetHelper(); console.log(`Forgot ${n} stored suggestion${n === 1 ? '' : 's'}.`); break; }
+      if (sub === 'run') {
+        const r = await hp.helperRun(undefined, { limit: intFlag('--limit', 25) });
+        if (r.ok) console.log(r.message); else { console.error(r.message); process.exitCode = 1; }
+        break;
+      }
+      throw new Error('usage: shrugbit caretaker suggest on|off|locked on|off|status|model NAME|run [--limit N]|forget|rule on|off TAG');
     }
     case 'grant': {
       const sub = args[1];
@@ -964,7 +1029,7 @@ async function main() {
       // answers its /healthz, 1 otherwise. Asks this machine only; says nothing about the vault.
       let port = 3456;
       try { port = parsePort(positionals(args)[0] ?? process.env.SHRUGBIT_PORT ?? '3456', 'the port of the running Shrugbit'); } catch { process.exit(1); }
-      try { const r = await fetch(`http://127.0.0.1:${port}/healthz`, { signal: AbortSignal.timeout(4_000) }); process.exit(r.ok ? 0 : 1); } catch { process.exit(1); }
+      try { const { localFetch } = await import('./net/local-fetch.js'); const r = await localFetch(`http://127.0.0.1:${port}/healthz`, { signal: AbortSignal.timeout(4_000) }); process.exit(r.ok ? 0 : 1); } catch { process.exit(1); }
       break;
     }
 
@@ -999,7 +1064,7 @@ async function main() {
       console.log();
       console.log('To check this computer (Node.js, the local AI, ports, disk): shrugbit doctor');
       console.log('To check Shrugbit itself (nothing leaves, files encrypted, history intact, Iron Chest, Guard): shrugbit selftest');
-      console.log('Commands: demo | panic | resume | caretaker on|off|add|changes | doctor | selftest [--copy] [--json] | workspace list|create|forget | serve [port] [--workspace name] | phone start|allow|status|stop | open [--workspace name] [--print] | vault-init | backup [--out f] [--out-dir d --keep n] | backup verify <f> | backup-server connect|push|list|restore|forget | standby on|add|list|remove|push|pull-log|reset-log|off|destroy | standby-serve | restore <f> --to <folder> | mcp [--http] | guard --name <name> [--allow-areas health,money] [--allow-media] [--trust-destinations] [--allow-secrets-out] -- <server command> | guard allow --name <name> <address> [--domain] | guard holds | connect "Claude Desktop"|Cursor [--undo] | guard wrap --app "Claude Desktop"|Cursor [--yes] | guard unwrap --app <app> | export [--preset shareable] [--budget 4000] [--out file] | grant add|list|revoke | rewards verify <f> | status');
+      console.log('Commands: demo | panic | resume | caretaker on|off|add|changes | models status|install | helper on|off|status|model|run|forget | doctor | selftest [--copy] [--json] | workspace list|create|forget | serve [port] [--workspace name] | phone start|allow|status|stop | open [--workspace name] [--print] | vault-init | backup [--out f] [--out-dir d --keep n] | backup verify <f> | backup-server connect|push|list|restore|forget | standby on|add|list|remove|push|pull-log|reset-log|off|destroy | standby-serve | restore <f> --to <folder> | mcp [--http] | guard --name <name> [--allow-areas health,money] [--allow-media] [--trust-destinations] [--allow-secrets-out] -- <server command> | guard allow --name <name> <address> [--domain] | guard holds | connect "Claude Desktop"|Cursor [--undo] | guard wrap --app "Claude Desktop"|Cursor [--yes] | guard unwrap --app <app> | export [--preset shareable] [--budget 4000] [--out file] | grant add|list|revoke | rewards verify <f> | status');
       break;
     }
   }

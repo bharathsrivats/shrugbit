@@ -140,7 +140,7 @@ describe('the tag layer\'s blind-set figures a page states are the records\'', (
     expect(firsts.length).toBeGreaterThanOrEqual(2);
     for (const f of firsts) expect(strict(f), f).not.toBeNull();
   });
-  it.each(['README.md', 'docs/RELEASE-GATES.md', 'docs/SPEC.md', 'site/index.html'])('%s states every first run\'s figure', (page) => {
+  it.each(['docs/TECHNICAL.md', 'docs/SPEC.md'])('%s states every first run\'s figure', (page) => {
     for (const f of firsts) { const s = strict(f)!; expect(text.get(page) ?? read(page), `${page} lacks ${f}: ${s.pct}%`).toContain(`${s.pct}%`); }
   });
 });

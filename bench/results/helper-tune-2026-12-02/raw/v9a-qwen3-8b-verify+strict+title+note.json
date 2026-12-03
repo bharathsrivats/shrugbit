@@ -1,0 +1,2140 @@
+{
+"set": "v9a",
+"model": "qwen3:8b",
+"variant": "verify+strict+title+note",
+"seconds": 1149,
+"resumed_at": 0,
+"sample_id": "subtle-09",
+"sample_question": "Note title: 2019 paper\nOther sentences of the same note:\n(none)\nSentence before: (none)\nTARGET sentence: Nethmi says the 2019 paper was cruel, question 4 was like reading through a keyhole.\nSentence after: (none)\nSuggested tag: daughter (Nethmi's studies)",
+"system": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- business: Spice and sewing business. Her curry powder, cinnamon, pepper, cushion covers: orders, customers, packing, prices, stock. Not the loans behind it, not her garden unless sold. Examples the person wrote: Hotel Lakmini wants 20kg curry powder by Friday, need to roast tmrw morning. | Packed 40 cinnamon quills 100g bags, labels got smudged again ado. | Boutique in Kandy asked for cushion covers, 6 pcs, floral blue, Rs 1,800 each. | Ran out of the small ziplock bags, must go to Peradeniya town before 3.\n- debts: Loans and seettu. Money borrowed or owed: bank loan, instalments, interest, the seettu, supplier credit, informal lending. Not income, savings or purchases without borrowing. Examples the person wrote: Seettu hand is mine in March, 12 members x Rs 5k, cant be late again. | Bank loan instalment 18,750 due on the 10th, account short by 4k. | Owe the spice wholesaler Rs 32,000 still, he is being polite but I can tell. | Interest on the Samurdhi loan keeps growing even when I pay on time.\n- health: My own health. Her own thyroid, migraines, tests, medicine, doctor visits, sleep and symptoms. Not Amma's, not Ruwan's, not Nethmi's health. Examples the person wrote: Thyroid tablet 75 mcg every morning empty stomach, keep forgetting till 9. | Migraine again since yesterday, left eye, took the tablet and slept in dark. | Blood test at Peradeniya hospital Thursday 7am, fasting, TSH repeat. | Doctor said dose may go up, felt tired and cold all week since.\n- amma: Amma's care. Her mother's diabetes, knees, tablets, clinic visits, food, mood and daily care. Not Dilani's own health, not the deed dispute unless Amma is involved. Examples the person wrote: Amma sugar was 220 this morning, forgot her evening tablet again. | Amma's knees very bad on stairs, she refuses the walking stick. | Took amma to the diabetes clinic, queue 3 hours, doctor said eye check next. | Amma wont eat the red rice, says it tastes like medicine.\n- daughter: Nethmi's studies. Her daughter Nethmi's A/Level subjects, tuition, exams, results, mood and plans. Not household money or loans in general unless tied to her. Examples the person wrote: Nethmi has chemistry paper tomorrow, she is pretending not to be nervous. | Combined maths tuition in Kandy is Tuesdays and Saturdays, bus costs too. | Nethmi got 54 in the mock physics, she cried in the bathroom. | Her teacher says she should try for the physical science stream at Peradeniya uni.\n- ruwan: Ruwan in Kuwait. Her husband Ruwan: his delivery van job in Kuwait, calls, visa, contract, leave, his health and how he is coping. Not money debts unless stated. Examples the person wrote: Ruwan called at 5am my time, said the van broke down in the heat. | His visa renewal is in August, agent wants a 3 month fee upfront. | Rowan's contract ends in December, he wants to come home for 2 months. | Ruwan sounded tired, working 12 hr shifts with no day off.\n- landcase: Land deed dispute. The legal dispute with her late father's brother over the plot behind the house: deed, survey, lawyer, court dates, witnesses. Not building work. Examples the person wrote: Court date for the plot case moved to 14 March, lawyer says be there by 8. | Uncle Piyadasa's claim is based on an old deed from 1974, we dont have the original. | Surveyor from district office will measure the boundary on the 22nd. | Lawyer Mr Herath wants 25k more before the next hearing.\n- temple: Temple and faith. Her Buddhist practice: poya day sil, pirith, dana, the village temple, meditation, the monk's sermons. Not the temple's fundraising unrelated to her. Examples the person wrote: Poya on Sunday, going to Galaboda temple for sil, white dress ironed. | Offered dana lunch for 30 monks on Amma's birthday, the temple committee organised. | Pirith chanting tonight at the village temple, will go after packing. | Meditation 15 min every morning before the kids wake, hard but trying.\n- garden: Home garden. Her home garden: pepper vines, jackfruit, curry leaf, beans, composting, pests and weather for plants. Not packing or selling produce as stock. Examples the person wrote: Pepper vine on the jackfruit tree finally flowering, so happy. | Aphids all over the curry leaf, tried neem water spray today. | Planted beans and snake gourd by the fence, rain came just in time. | Jackfruit is ready, 3 big ones, giving one to the neighbour.\n- house: House and building. Her house: the half-built upper floor, roof leaks, walls, tiles, wiring, water and electricity bills, builders. Not the land case and not the loans for it. Examples the person wrote: Roof leaking over Amma's room again, need tin sheets, mason says Rs 40k. | Electricity bill came 6,420, the iron and the water pump is the reason. | Builder Nimal says the second floor slab can be poured after the dry season. | Window frame in the kitchen rotting, termites, call the carpenter.",
+"schema": {
+"type": "object",
+"properties": {
+"fits": {
+"type": "boolean"
+},
+"evidence": {
+"type": "string"
+}
+},
+"required": [
+"fits",
+"evidence"
+]
+},
+"answers": [
+{
+"id": "subtle-09",
+"fits": true,
+"evidence": "Nethmi says the 2019 paper was cruel, question 4 was like reading through a keyhole."
+},
+{
+"id": "subtle-04",
+"fits": false,
+"evidence": "Awake at 3 again, counted the fan blades till the crows started."
+},
+{
+"id": "subtle-25",
+"skipped": true
+},
+{
+"id": "subtle-03",
+"fits": false,
+"evidence": "Akka said there is no hurry about the 10k, which in our family means hurry."
+},
+{
+"id": "clear-debts-04",
+"fits": true,
+"evidence": "Akka ta gatta 10k eka ada return karanna oni, mama kiwwe sathiyak ethule kiyala."
+},
+{
+"id": "clear-amma-12",
+"fits": true,
+"evidence": "Amma's blood pressure was a little high at the clinic and she wanted to go home before the nurse finished."
+},
+{
+"id": "overlap-26",
+"fits": true,
+"evidence": "Amma must sign the deed transfer at the registrar on Thursday, her hand shakes so I practised her signature with her."
+},
+{
+"id": "distractor-033",
+"fits": false,
+"evidence": "Anoma came by after lunch."
+},
+{
+"id": "distractor-033",
+"fits": false,
+"evidence": "Then she showed me the photos, the green dress was the best."
+},
+{
+"id": "overlap-50",
+"fits": true,
+"evidence": "Picked 500g of the leaves for the Hotel Lakmini batch before they spoil."
+},
+{
+"id": "overlap-50",
+"fits": false,
+"evidence": "Hotel wants 20kg curry powder by Friday so I roast tmrw."
+},
+{
+"id": "multi-20",
+"fits": true,
+"evidence": "Nimal built the back boundary wall on credit, Rs 80k owed, and Mr Herath says it may have to come down."
+},
+{
+"id": "multi-20",
+"fits": false,
+"evidence": "Made tea, did not drink it."
+},
+{
+"id": "multi-02",
+"fits": true,
+"evidence": "He says the contract may end early."
+},
+{
+"id": "multi-02",
+"fits": false,
+"evidence": "Nethmi heard from the stairs and went quiet, skipped dinner."
+},
+{
+"id": "trap-30",
+"fits": false,
+"evidence": "Booked the badminton court for Thursday 6pm with Sandya, her turn to bring the shuttles."
+},
+{
+"id": "distractor-028",
+"skipped": true
+},
+{
+"id": "overlap-10",
+"fits": true,
+"evidence": "Packed 30 cinnamon bags for the hotel order today."
+},
+{
+"id": "overlap-10",
+"fits": true,
+"evidence": "Still owe the wholesaler 32k so told him I'll pay half on Friday."
+},
+{
+"id": "trap-04",
+"fits": false,
+"evidence": "My migraine today is the neighbour's radio, three hours of baila without a break."
+},
+{
+"id": "overlap-02",
+"fits": true,
+"evidence": "Amma wage diabetes mata enawada kiyala bayai, last test eke mage sugar 108 thibuna."
+},
+{
+"id": "distractor-030",
+"fits": false,
+"evidence": "Write me a short birthday wish in Sinhala for my friend Sunethra, warm but not too formal."
+},
+{
+"id": "subtle-01",
+"fits": false,
+"evidence": "Mrs Gunasena's cousin wants the same blue as last time but a size smaller, so I cut the cloth tonight."
+},
+{
+"id": "clear-business-08",
+"fits": true,
+"evidence": "Fabric for the cushion covers finished, need 3m more of the blue cotton before the boutique order."
+},
+{
+"id": "distractor-024",
+"skipped": true
+},
+{
+"id": "distractor-087",
+"fits": false,
+"evidence": "Went with a friend for a walk in Peradeniya Botanic Gardens, the orchids were out."
+},
+{
+"id": "clear-business-03",
+"fits": true,
+"evidence": "Boutique eke order eka ada confirm una, cinnamon quills 50 packets hari Monday deliver karanna oni."
+},
+{
+"id": "multi-48",
+"fits": true,
+"evidence": "Boutique paid 14,400 for the 8 cushion covers."
+},
+{
+"id": "multi-48",
+"fits": true,
+"evidence": "Sent 10k to the seettu straight away."
+},
+{
+"id": "multi-48",
+"fits": true,
+"evidence": "Ruwan sent 40k, do not know what to do first."
+},
+{
+"id": "distractor-114",
+"fits": false,
+"evidence": ""
+},
+{
+"id": "subtle-12",
+"fits": false,
+"evidence": "Mama's son was at the gate again with that brown folder, told him to talk to Mr Herath."
+},
+{
+"id": "trap-10",
+"skipped": true
+},
+{
+"id": "distractor-026",
+"skipped": true
+},
+{
+"id": "distractor-013",
+"skipped": true
+},
+{
+"id": "distractor-013",
+"fits": false,
+"evidence": "She looked so well, and her new haircut suits her."
+},
+{
+"id": "multi-08",
+"fits": true,
+"evidence": "tin sheets x12"
+},
+{
+"id": "multi-08",
+"fits": true,
+"evidence": "cinnamon sticks 5kg for the boutique"
+},
+{
+"id": "multi-08",
+"fits": true,
+"evidence": "white jasmine for temple"
+},
+{
+"id": "distractor-035",
+"skipped": true
+},
+{
+"id": "trap-19",
+"skipped": true
+},
+{
+"id": "trap-19",
+"fits": true,
+"evidence": "True, I should stop skipping the thyroid tablet in the mornings."
+},
+{
+"id": "clear-landcase-12",
+"fits": true,
+"evidence": "Case file:"
+},
+{
+"id": "clear-landcase-12",
+"fits": true,
+"evidence": "certified copy of the 1974 deed for the case"
+},
+{
+"id": "clear-landcase-12",
+"fits": true,
+"evidence": "survey plan from the district office for the case"
+},
+{
+"id": "clear-landcase-12",
+"fits": true,
+"evidence": "witness statement for the case"
+},
+{
+"id": "clear-house-08",
+"fits": true,
+"evidence": "Bought 20 bags of cement for the stairs, stored under the tarp."
+},
+{
+"id": "distractor-124",
+"fits": false,
+"evidence": "A cement mixer truck blocked the lane to the junction for 20 minutes, everyone shouting."
+},
+{
+"id": "multi-41",
+"fits": true,
+"evidence": "My mother Amma has diabetes and weak knees, can you suggest a gentle 10 minute chair exercise routine for her?"
+},
+{
+"id": "overlap-14",
+"fits": false,
+"evidence": "Chamila's husband in Kuwait also did not send this month"
+},
+{
+"id": "distractor-085",
+"fits": false,
+"evidence": "Cheese kottu, extra spicy."
+},
+{
+"id": "subtle-28",
+"fits": false,
+"evidence": "Duwa kiwwa chem miss ge paper eka kaduwa wage, marks nathi wenawa kiyala bayai."
+},
+{
+"id": "distractor-063",
+"fits": false,
+"evidence": "Bought a cinnamon bun at the Peradeniya bakery, warm and sweet, ate it on the bench."
+},
+{
+"id": "trap-20",
+"fits": true,
+"evidence": "Nethmi's maths class fee, Rs 4,500, paid in cash at the counter."
+},
+{
+"id": "multi-46",
+"fits": true,
+"evidence": "Amma's knees were bad this morning."
+},
+{
+"id": "multi-46",
+"fits": true,
+"evidence": "Took her to the clinic at 6, queue was 3 hours."
+},
+{
+"id": "multi-46",
+"fits": true,
+"evidence": "The doctor said it is the sugar more than the knees."
+},
+{
+"id": "subtle-08",
+"fits": true,
+"evidence": "Nethmi came back from Kandy with her lunch box untouched, said she was fine and shut the door."
+},
+{
+"id": "distractor-004",
+"skipped": true
+},
+{
+"id": "subtle-32",
+"fits": true,
+"evidence": "Is it normal to feel colder after my dose was raised?"
+},
+{
+"id": "subtle-32",
+"skipped": true
+},
+{
+"id": "clear-garden-06",
+"fits": true,
+"evidence": "Compost heap, turn it Sunday"
+},
+{
+"id": "trap-06",
+"skipped": true
+},
+{
+"id": "distractor-091",
+"skipped": true
+},
+{
+"id": "overlap-22",
+"fits": true,
+"evidence": "Lawyer says the court may stop the second floor if the survey puts the corner past our line."
+},
+{
+"id": "overlap-29",
+"fits": true,
+"evidence": "Amma's knees gave way on the Kandy court road yesterday, bought her a stick at the pharmacy, she accepted it for once."
+},
+{
+"id": "clear-business-12",
+"fits": true,
+"evidence": "Raised the cushion cover price to Rs 2,000 and the boutique said ok straight away."
+},
+{
+"id": "distractor-058",
+"fits": false,
+"evidence": "Neighbour's cow wandered down the lane at dawn, stopped the whole bus."
+},
+{
+"id": "distractor-015",
+"fits": false,
+"evidence": "Phone battery dying by noon, cracked screen worse now."
+},
+{
+"id": "clear-house-10",
+"fits": true,
+"evidence": "Tiles for the upper floor bathroom arrived, 3 boxes are cracked, will ask the shop to replace them."
+},
+{
+"id": "overlap-23",
+"fits": true,
+"evidence": "Back wall of the kitchen is cracking where the old tree root went, mason coming Monday."
+},
+{
+"id": "distractor-008",
+"skipped": true
+},
+{
+"id": "distractor-061",
+"skipped": true
+},
+{
+"id": "trap-16",
+"fits": true,
+"evidence": "Two big bags of curry leaf picked from our tree for the boutique order tomorrow."
+},
+{
+"id": "multi-25",
+"fits": true,
+"evidence": "Lost about Rs 6k of stock."
+},
+{
+"id": "multi-25",
+"fits": false,
+"evidence": "Do not tell Ruwan, he will worry in the heat there."
+},
+{
+"id": "distractor-122",
+"skipped": true
+},
+{
+"id": "clear-amma-03",
+"fits": true,
+"evidence": "Suggest soft low-sugar dinner ideas for my mother who is 74, diabetic and has weak knees, easy for her to chew."
+},
+{
+"id": "overlap-08",
+"fits": true,
+"evidence": "Gave the Kandy boutique Rs 50 off per kg on 40kg orders, two more hotels showed interest in the cinnamon."
+},
+{
+"id": "clear-health-09",
+"fits": true,
+"evidence": "Doctor raised the dose last week."
+},
+{
+"id": "clear-health-09",
+"fits": true,
+"evidence": "Since then I feel less cold in the mornings."
+},
+{
+"id": "clear-house-05",
+"fits": true,
+"evidence": "Roof did not leak at all in last night's rain, the new sheets finally worked."
+},
+{
+"id": "clear-business-11",
+"fits": true,
+"evidence": "Hotel Lakmini called again about the delivery."
+},
+{
+"id": "clear-business-11",
+"fits": true,
+"evidence": "They want it before 10 instead, so roasting moves to 4am."
+},
+{
+"id": "distractor-102",
+"fits": false,
+"evidence": "Tried a new egg curry recipe from the radio today."
+},
+{
+"id": "distractor-102",
+"fits": false,
+"evidence": "It needed coconut milk, so I used the tin one from the shelf."
+},
+{
+"id": "distractor-102",
+"fits": false,
+"evidence": "Smell was lovely, but I over-boiled the eggs."
+},
+{
+"id": "distractor-102",
+"skipped": true
+},
+{
+"id": "distractor-102",
+"fits": false,
+"evidence": "Left a bowl for the neighbour, she said it was better than hers, which I doubt."
+},
+{
+"id": "distractor-102",
+"fits": false,
+"evidence": "Washed up and wiped the table."
+},
+{
+"id": "distractor-014",
+"skipped": true
+},
+{
+"id": "distractor-062",
+"skipped": true
+},
+{
+"id": "distractor-062",
+"skipped": true
+},
+{
+"id": "distractor-062",
+"fits": false,
+"evidence": "Made kiribath for the morning."
+},
+{
+"id": "distractor-056",
+"fits": false,
+"evidence": "Saw a long queue at the exam centre near the bus halt, hundreds of kids with pencils."
+},
+{
+"id": "multi-50",
+"fits": true,
+"evidence": "Taking Nethmi's A/L exam fee, Rs 22k, from the seettu hand in March."
+},
+{
+"id": "multi-50",
+"fits": true,
+"evidence": "The rest I keep for the roof sheets."
+},
+{
+"id": "multi-50",
+"fits": false,
+"evidence": "Amma's clinic"
+},
+{
+"id": "trap-35",
+"fits": true,
+"evidence": "Nethmi did not take her phone to the exam hall, obviously."
+},
+{
+"id": "subtle-26",
+"fits": false,
+"evidence": "Eye eka pulusenawa wage, light ekath beri, tablet eka gaththa, dark room eke nidaganawa."
+},
+{
+"id": "overlap-36",
+"fits": true,
+"evidence": "Fasting for poya sil sets off my migraine by afternoon"
+},
+{
+"id": "multi-31",
+"fits": false,
+"evidence": "Packing will wait till I am back."
+},
+{
+"id": "multi-31",
+"fits": false,
+"evidence": "Nethmi will take Amma's clinic card for the eye check."
+},
+{
+"id": "distractor-070",
+"fits": false,
+"evidence": "He said the film starts at six."
+},
+{
+"id": "distractor-070",
+"fits": false,
+"evidence": "We sat in the last row, the seats were broken."
+},
+{
+"id": "multi-30",
+"fits": true,
+"evidence": "Hotel Lakmini has not paid the Rs 24k and I need it before the seettu on Friday."
+},
+{
+"id": "multi-30",
+"skipped": true
+},
+{
+"id": "clear-business-07",
+"fits": true,
+"evidence": "cushion covers 6 pcs"
+},
+{
+"id": "multi-01",
+"skipped": true
+},
+{
+"id": "multi-01",
+"skipped": true
+},
+{
+"id": "distractor-068",
+"fits": false,
+"evidence": "Fruit stall, 3 mangoes, 2 limes."
+},
+{
+"id": "multi-13",
+"fits": false,
+"evidence": "Piyadasa mama's son came to the gate again."
+},
+{
+"id": "multi-13",
+"fits": false,
+"evidence": "Rang Mr Herath, he says do not argue, just write down the time."
+},
+{
+"id": "distractor-049",
+"fits": false,
+"evidence": "Ada godak wahinawa, bus eke hithuwe nehe."
+},
+{
+"id": "distractor-025",
+"fits": false,
+"evidence": "The deed was good, I helped an old man cross the road and he blessed me, small things."
+},
+{
+"id": "overlap-47",
+"fits": true,
+"evidence": "Mage govi pepper tika gaththa, boutique eke order ekata 2kg thiyenawa, thawa kg ekak ona."
+},
+{
+"id": "distractor-093",
+"skipped": true
+},
+{
+"id": "overlap-18",
+"fits": true,
+"evidence": "Hardware list: cement 10 bags, 20m wire, tile glue, silicone for the tank, cash only at the shop."
+},
+{
+"id": "trap-26",
+"fits": true,
+"evidence": "Maybe the headache is from the weather and not the thyroid, who knows."
+},
+{
+"id": "multi-42",
+"fits": true,
+"evidence": "Lawyer wants 25k more, no idea where from."
+},
+{
+"id": "multi-42",
+"fits": true,
+"evidence": "Might ask akka again, I owe her 10k already."
+},
+{
+"id": "overlap-24",
+"fits": true,
+"evidence": "hearing postponed to April again, lawyer apologised"
+},
+{
+"id": "clear-landcase-03",
+"fits": true,
+"evidence": "the plot behind our house"
+},
+{
+"id": "multi-40",
+"fits": true,
+"evidence": "Slept three hours, heart pounding at 4am."
+},
+{
+"id": "multi-40",
+"fits": true,
+"evidence": "Amma's evening sugar 180 so at least one of us is steady."
+},
+{
+"id": "multi-40",
+"fits": false,
+"evidence": "Packed pepper bags till noon to catch up."
+},
+{
+"id": "distractor-017",
+"fits": false,
+"evidence": "Heta udeta bus eke yanna ona, 7.15 ta."
+},
+{
+"id": "distractor-016",
+"skipped": true
+},
+{
+"id": "clear-health-12",
+"fits": true,
+"evidence": "bring last TSH report"
+},
+{
+"id": "clear-health-12",
+"fits": true,
+"evidence": "ask about migraine tablets"
+},
+{
+"id": "clear-health-12",
+"fits": true,
+"evidence": "fasting from 9pm for the blood test"
+},
+{
+"id": "distractor-069",
+"fits": false,
+"evidence": "Pepper on the chips was too much, my eyes watered, pepper spray level."
+},
+{
+"id": "distractor-012",
+"skipped": true
+},
+{
+"id": "multi-15",
+"fits": true,
+"evidence": "Bank instalment 18,750 on the 10th."
+},
+{
+"id": "multi-15",
+"fits": true,
+"evidence": "Account short by 4k again."
+},
+{
+"id": "multi-15",
+"fits": true,
+"evidence": "Ruwan's transfer on the 8th will cover the bank instalment and part of the wholesaler balance."
+},
+{
+"id": "clear-amma-06",
+"fits": true,
+"evidence": "Amma's insulin needles, buy before weekend"
+},
+{
+"id": "subtle-23",
+"fits": true,
+"evidence": "Nimal wants to know if the iron rods can wait till after the rains."
+},
+{
+"id": "distractor-032",
+"fits": false,
+"evidence": "Bought a jackfruit chips packet from the stall, too salty, left half."
+},
+{
+"id": "multi-11",
+"fits": true,
+"evidence": "Took two to Hotel Lakmini's kitchen, he will pay Rs 1,500 each."
+},
+{
+"id": "overlap-48",
+"fits": true,
+"evidence": "Packed a small jar of our own pepper for akka's birthday last week"
+},
+{
+"id": "multi-43",
+"fits": true,
+"evidence": "Jasmine from the garden for the temple"
+},
+{
+"id": "multi-43",
+"fits": true,
+"evidence": "Offered them at the shrine room, hands shaking from the migraine."
+},
+{
+"id": "multi-43",
+"fits": false,
+"evidence": "Neighbour boy returned the ladder."
+},
+{
+"id": "distractor-098",
+"skipped": true
+},
+{
+"id": "subtle-36",
+"fits": true,
+"evidence": "Jasmine buds, 4 so far, by the well."
+},
+{
+"id": "subtle-27",
+"fits": false,
+"evidence": "Amma ge kakul amaruyi kiyala kiwwa, steps wala gihin walak naha, mama ge atha aran giya."
+},
+{
+"id": "trap-01",
+"fits": false,
+"evidence": "Neighbour Kamal took a huge bank loan for his lorry and now he cannot sleep, poor man."
+},
+{
+"id": "overlap-44",
+"fits": false,
+"evidence": "Kamal's mother stopped going to the temple because of her knees"
+},
+{
+"id": "overlap-05",
+"fits": false,
+"evidence": "Kamal's mother has sugar and a thyroid problem both, her son told me at the shop, she is very low lately."
+},
+{
+"id": "overlap-34",
+"fits": false,
+"evidence": "Kamal borrowed from the seettu for his son's A/L tuition fees, whole lane knows."
+},
+{
+"id": "overlap-09",
+"fits": false,
+"evidence": "Neighbour Kamal borrowed 40k for his shop stock and cannot repay, whole lane talking."
+},
+{
+"id": "distractor-018",
+"skipped": true
+},
+{
+"id": "distractor-018",
+"fits": false,
+"evidence": "The Peradeniya road was packed with school kids."
+},
+{
+"id": "distractor-018",
+"skipped": true
+},
+{
+"id": "distractor-018",
+"fits": false,
+"evidence": "Reached home at 6 and put the kettle on."
+},
+{
+"id": "distractor-018",
+"skipped": true
+},
+{
+"id": "distractor-037",
+"fits": false,
+"evidence": "Saw a kingfisher on the electricity wire near the paddy, so bright blue."
+},
+{
+"id": "distractor-034",
+"fits": false,
+"evidence": "Maybe a kiribath tomorrow."
+},
+{
+"id": "distractor-054",
+"fits": false,
+"evidence": "Watched kids fly kites on the paddy field behind the school."
+},
+{
+"id": "overlap-42",
+"fits": true,
+"evidence": "Amma ta knee wedanawa nisa poya ta temple ekata yanna ba kiwwa, sil gannath ba."
+},
+{
+"id": "distractor-003",
+"fits": false,
+"evidence": "Ada hawasa kottu kewwa, godak rasai."
+},
+{
+"id": "distractor-003",
+"fits": false,
+"evidence": "Heta bath wela."
+},
+{
+"id": "distractor-057",
+"fits": false,
+"evidence": "Heta ladies club eke meeting thiyenawa, kama ganna enna kiwa."
+},
+{
+"id": "clear-daughter-10",
+"fits": true,
+"evidence": "Nethmi wants a laptop for A/L project work"
+},
+{
+"id": "clear-landcase-08",
+"fits": true,
+"evidence": "Lawyer Mr Herath wants us to bring the survey plan and two witnesses before the next hearing."
+},
+{
+"id": "distractor-053",
+"fits": false,
+"evidence": "Roof of the bus was leaking on my seat, driver just laughed."
+},
+{
+"id": "clear-debts-12",
+"fits": true,
+"evidence": "Lent Rs 4,000 to my cousin Menaka last month and she still has not paid me back."
+},
+{
+"id": "overlap-19",
+"fits": true,
+"evidence": "The loan officer came to the house this morning and asked why the instalment on the 10th was late."
+},
+{
+"id": "multi-05",
+"skipped": true
+},
+{
+"id": "multi-05",
+"fits": true,
+"evidence": "Hotel Lakmini took 20kg curry powder and paid half, Rs 24k, the rest next month."
+},
+{
+"id": "multi-05",
+"fits": true,
+"evidence": "Packed 40 quills in the evening, my fingers smell like cinnamon till tomorrow."
+},
+{
+"id": "multi-05",
+"fits": true,
+"evidence": "Nethmi is revising on the verandah under the bulb, mosquito coils burning."
+},
+{
+"id": "clear-business-05",
+"skipped": true
+},
+{
+"id": "distractor-119",
+"skipped": true
+},
+{
+"id": "overlap-39",
+"fits": true,
+"evidence": "Had a migraine when the temple loudspeaker came on last Sunday, slept in the dark with the tablet."
+},
+{
+"id": "multi-09",
+"fits": true,
+"evidence": "Seettu hand is mine in March"
+},
+{
+"id": "multi-09",
+"fits": true,
+"evidence": "Thinking of using it to finish the tiles upstairs."
+},
+{
+"id": "multi-09",
+"fits": false,
+"evidence": "Mason will start only after Poson."
+},
+{
+"id": "subtle-14",
+"fits": true,
+"evidence": "Stone markers at the back of the plot, mama swears they were moved, surveyor will say on the 22nd."
+},
+{
+"id": "distractor-002",
+"fits": false,
+"evidence": "Bought 2 pounds of beans and a bunch of kankun at the Peradeniya market, cheap today."
+},
+{
+"id": "distractor-109",
+"fits": false,
+"evidence": "Eggs 6, brinjal 3, bunch of kankun, curd pot."
+},
+{
+"id": "distractor-043",
+"fits": false,
+"evidence": "Walked to the Peradeniya junction for vegetables and a newspaper."
+},
+{
+"id": "distractor-043",
+"fits": false,
+"evidence": "The papaya lady gave me an extra one for free, so sweet of her."
+},
+{
+"id": "distractor-043",
+"fits": false,
+"evidence": "Bought a small bunch of red onions and some green chillies."
+},
+{
+"id": "distractor-066",
+"fits": false,
+"evidence": "Found a mason jar at the market, pretty, may use it for flowers."
+},
+{
+"id": "clear-daughter-09",
+"fits": true,
+"evidence": "Nethmi came back from the class very quiet."
+},
+{
+"id": "clear-daughter-09",
+"fits": true,
+"evidence": "The teacher had returned the maths paper with 48."
+},
+{
+"id": "clear-daughter-02",
+"fits": true,
+"evidence": "Combined maths tuition in Kandy is Tuesdays and Saturdays, Nethmi comes home on the 7pm bus."
+},
+{
+"id": "multi-36",
+"fits": true,
+"evidence": "I think Amma's insulin is working better now."
+},
+{
+"id": "distractor-073",
+"fits": false,
+"evidence": "Meditation app ad popped up on my phone again."
+},
+{
+"id": "overlap-37",
+"fits": true,
+"evidence": "Meditation kalama migraine eka tikak adu wenawa, daily 15 min karanawa."
+},
+{
+"id": "clear-business-02",
+"fits": true,
+"evidence": "Write a polite WhatsApp to the Kandy boutique saying their 6 floral cushion covers will be ready on Thursday."
+},
+{
+"id": "trap-07",
+"fits": true,
+"evidence": "Hotel Lakmini wants 20kg curry powder by Friday, need to roast tmrw morning."
+},
+{
+"id": "clear-ruwan-03",
+"fits": true,
+"evidence": "Draft a short message to Ruwan asking him to take a rest day and drink water, he is working 12 hour shifts in Kuwait heat."
+},
+{
+"id": "subtle-22",
+"fits": false,
+"evidence": "Meter reader came and said the number jumped again, six thousand something, shook his head."
+},
+{
+"id": "clear-garden-04",
+"fits": false,
+"evidence": "Miris wela kos gaha mathata gihin mal gaththa, mama godak sathutui."
+},
+{
+"id": "subtle-10",
+"fits": true,
+"evidence": "Missed call from the Kuwait number at 4.50, rang back and only got the long beep."
+},
+{
+"id": "clear-temple-05",
+"fits": true,
+"evidence": "Missed the pirith at the temple last night, I fell asleep on the mat."
+},
+{
+"id": "overlap-45",
+"fits": true,
+"evidence": "She cannot make the poya temple walk any more, two poyas missed now."
+},
+{
+"id": "overlap-45",
+"fits": true,
+"evidence": "I go for sil alone on Sunday, white dress ironed."
+},
+{
+"id": "multi-22",
+"fits": true,
+"evidence": "Her tuition teacher wants another Rs 3k for the revision pack, and we are two months behind on his fees."
+},
+{
+"id": "multi-22",
+"fits": true,
+"evidence": "Told Nethmi we will manage, will ask akka."
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"fits": true,
+"evidence": "Nethmi tuition Rs 3k, owed 2 months"
+},
+{
+"id": "distractor-083",
+"fits": false,
+"evidence": "Mongoose in the lane, scared the hens next door."
+},
+{
+"id": "subtle-16",
+"fits": true,
+"evidence": "Sat on the verandah at 5 for 15 minutes counting breaths, mind jumped like a monkey by the third."
+},
+{
+"id": "distractor-089",
+"fits": false,
+"evidence": "Explain in two lines what a monsoon is."
+},
+{
+"id": "multi-35",
+"fits": true,
+"evidence": "Meditation at 5 was good, only 15 minutes but the mind was quiet."
+},
+{
+"id": "multi-35",
+"fits": true,
+"evidence": "My thyroid dose goes up from Monday, doctor's message."
+},
+{
+"id": "multi-35",
+"fits": true,
+"evidence": "Poya next week, sil at Galaboda, white dress to iron."
+},
+{
+"id": "trap-02",
+"fits": false,
+"evidence": "Mrs Gunasena rang to say her migraine is bad so she will collect the cushion covers next week instead."
+},
+{
+"id": "overlap-03",
+"fits": false,
+"evidence": "Took Amma to hosp yesterday for the lump on her neck, she kept saying thyroid, thyroid, doctor says it's just a cyst."
+},
+{
+"id": "multi-34",
+"skipped": true
+},
+{
+"id": "multi-34",
+"fits": false,
+"evidence": "In the meantime the neighbour's boy will fetch it."
+},
+{
+"id": "multi-34",
+"fits": true,
+"evidence": "Boutique order for 6 cushion covers still not cut."
+},
+{
+"id": "distractor-031",
+"fits": false,
+"evidence": "Neighbour's dog barked all night, cant blame him, a cat was on the wall."
+},
+{
+"id": "trap-08",
+"fits": false,
+"evidence": "My neighbour's son gets bad migraines at school, give me a short list of foods he should avoid so I can tell her."
+},
+{
+"id": "clear-daughter-11",
+"fits": true,
+"evidence": "- Nethmi: combined maths paper Monday"
+},
+{
+"id": "clear-daughter-11",
+"fits": true,
+"evidence": "Nethmi: physics practical Wednesday"
+},
+{
+"id": "clear-daughter-11",
+"fits": true,
+"evidence": "- Nethmi: chemistry tuition Friday"
+},
+{
+"id": "overlap-30",
+"fits": false,
+"evidence": "Piyadasa mama's lawyer filed a new claim on the plot."
+},
+{
+"id": "overlap-30",
+"fits": true,
+"evidence": "Doctor says this case stress is pushing her sugar up."
+},
+{
+"id": "distractor-103",
+"fits": false,
+"evidence": "Passed the new hotel by the Peradeniya bridge, big lobby, looks pricey."
+},
+{
+"id": "clear-ruwan-12",
+"fits": true,
+"evidence": "Ruwan moved to a new shared room in Kuwait, says the aircon finally works and he sleeps better."
+},
+{
+"id": "distractor-111",
+"fits": false,
+"evidence": "Sinhala New Year was fun, but nobody remembers who won the sack race."
+},
+{
+"id": "trap-21",
+"fits": false,
+"evidence": "Next gama eke pansale perahera eke eliphants 15 la hitiya, Kamal video eka evwa."
+},
+{
+"id": "distractor-110",
+"fits": false,
+"evidence": "Not a single bus came for 40 minutes, then 3 together."
+},
+{
+"id": "distractor-045",
+"skipped": true
+},
+{
+"id": "distractor-052",
+"skipped": true
+},
+{
+"id": "clear-health-05",
+"fits": true,
+"evidence": "No migraine this week at all, first time in a month."
+},
+{
+"id": "subtle-34",
+"skipped": true
+},
+{
+"id": "distractor-090",
+"fits": false,
+"evidence": "It did not rain for once, so the washing dried by noon."
+},
+{
+"id": "trap-27",
+"fits": true,
+"evidence": "No loan instalment, no seettu hand, nothing owed to anyone this month, what a relief."
+},
+{
+"id": "multi-14",
+"fits": false,
+"evidence": "Rs 4,500."
+},
+{
+"id": "multi-14",
+"fits": true,
+"evidence": "For Nethmi's combined maths tuition, first month."
+},
+{
+"id": "clear-temple-11",
+"fits": true,
+"evidence": "Offered an oil lamp and a small dana at the temple on poya, felt very calm after."
+},
+{
+"id": "multi-24",
+"fits": true,
+"evidence": "Mr Herath wants Amma to be a witness in court, she says she remembers everything."
+},
+{
+"id": "multi-24",
+"fits": true,
+"evidence": "The stress of the case is already making her sugar jump."
+},
+{
+"id": "distractor-080",
+"skipped": true
+},
+{
+"id": "clear-debts-05",
+"fits": true,
+"evidence": "Finally paid off the old Samurdhi loan last year, now only the bank loan is left."
+},
+{
+"id": "clear-landcase-09",
+"fits": true,
+"evidence": "We need a certified copy for the case."
+},
+{
+"id": "subtle-13",
+"fits": false,
+"evidence": "must show Mr Herath before the 14th"
+},
+{
+"id": "distractor-044",
+"skipped": true
+},
+{
+"id": "overlap-46",
+"fits": true,
+"evidence": "My own pepper picked this morning, 6kg, goes straight into the boutique order."
+},
+{
+"id": "distractor-027",
+"fits": false,
+"evidence": "Oya ennam kiyala hitiya, awe nehe."
+},
+{
+"id": "distractor-027",
+"fits": false,
+"evidence": "Phone eka off."
+},
+{
+"id": "distractor-086",
+"skipped": true
+},
+{
+"id": "overlap-35",
+"fits": true,
+"evidence": "Class fee Rs 6k due Saturday, I only have 2k in the tin."
+},
+{
+"id": "distractor-096",
+"fits": false,
+"evidence": "Ada bath hadanna hitune nehe, shop ekin parcel ekak aran kewwa."
+},
+{
+"id": "trap-13",
+"fits": false,
+"evidence": "The bank officer asked to borrow my pen."
+},
+{
+"id": "trap-13",
+"fits": false,
+"evidence": "He walked out with it and the lady had to chase him."
+},
+{
+"id": "distractor-005",
+"skipped": true
+},
+{
+"id": "distractor-005",
+"fits": false,
+"evidence": "Small loan, big relief."
+},
+{
+"id": "multi-33",
+"fits": true,
+"evidence": "Garden eke pepper wela hodata pala gannawa, mama harima sathutui."
+},
+{
+"id": "multi-33",
+"fits": true,
+"evidence": "Boutique ta 2kg ganna puluwan wei, ape govi pepper walin."
+},
+{
+"id": "overlap-49",
+"fits": true,
+"evidence": "Boutique wants a pepper vine design on the cushion covers, 8 pcs, green on white, Rs 1,800 each."
+},
+{
+"id": "overlap-32",
+"fits": true,
+"evidence": "Nethmi ge physics class eke fee eka gewala nä, overdue wela, sir kiwwa next week ta kalin gewanna kiyala."
+},
+{
+"id": "clear-daughter-04",
+"fits": true,
+"evidence": "Nethmi ge physics mock eka 54 una, bathroom eke ahala kandanna giya, mata dukai."
+},
+{
+"id": "clear-daughter-06",
+"fits": true,
+"evidence": "Nethmi, physics tuition 4pm Saturday"
+},
+{
+"id": "overlap-41",
+"fits": true,
+"evidence": "Arranged pirith at the village temple for Amma's sugar to settle, she asked for it herself."
+},
+{
+"id": "overlap-43",
+"fits": true,
+"evidence": "Temple eke amma kenek mata pirith pothe line eka ugannuwa, eka hari lassanai."
+},
+{
+"id": "multi-03",
+"fits": true,
+"evidence": "Ada pirith thiyenawa gamey wihareyedi."
+},
+{
+"id": "multi-03",
+"fits": true,
+"evidence": "Mage head eka hari bari, tablet ekak gaththa."
+},
+{
+"id": "multi-03",
+"fits": true,
+"evidence": "Amma is not coming, her knees are too bad for the temple steps tonight."
+},
+{
+"id": "distractor-105",
+"skipped": true
+},
+{
+"id": "distractor-038",
+"fits": false,
+"evidence": "Pol rotti saha lunu miris hadala kewwa, hari honda."
+},
+{
+"id": "distractor-007",
+"fits": false,
+"evidence": "Give me a simple recipe for pol sambol, no chilli flakes."
+},
+{
+"id": "multi-44",
+"fits": true,
+"evidence": "Cannot pay in full this month, borrowing 3k from akka."
+},
+{
+"id": "multi-44",
+"fits": true,
+"evidence": "Must repay her by the 20th."
+},
+{
+"id": "multi-16",
+"fits": true,
+"evidence": "Tablet ekak gaththa, migraine eka thawa thiyenawa."
+},
+{
+"id": "multi-16",
+"fits": true,
+"evidence": "Poya dawasata sil ganna yanawa, but upawas karanna beri, migraine eka enawa."
+},
+{
+"id": "multi-16",
+"fits": true,
+"evidence": "Amma ta kema hadanna one, sugar nisa red rice nathuwa."
+},
+{
+"id": "multi-45",
+"fits": true,
+"evidence": "Poya sil is hard when I am fasting and the migraine starts by 4pm."
+},
+{
+"id": "multi-45",
+"fits": true,
+"evidence": "Amma wants to join this poya but her knees refuse, and my fasting migraine will not help."
+},
+{
+"id": "multi-45",
+"fits": true,
+"evidence": "Dinner was only plantain curry."
+},
+{
+"id": "subtle-24",
+"fits": true,
+"evidence": "For ya is next week so the hotel orders will come early, start roasting Thursday."
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "multi-26",
+"fits": true,
+"evidence": "Amma ta ekka yanna bari, kakul nisa."
+},
+{
+"id": "multi-26",
+"fits": false,
+"evidence": "Dana ekata Rs 2k deela yanna."
+},
+{
+"id": "subtle-31",
+"fits": true,
+"evidence": "pepper at Rs 450 and the quill packs"
+},
+{
+"id": "multi-18",
+"fits": true,
+"evidence": "Meditated 15 minutes this morning, the headache stayed away for the whole day."
+},
+{
+"id": "multi-18",
+"fits": true,
+"evidence": "Packed 12 cushion covers in the evening."
+},
+{
+"id": "multi-18",
+"fits": false,
+"evidence": "Sunday rain, nothing to report."
+},
+{
+"id": "trap-28",
+"skipped": true
+},
+{
+"id": "multi-04",
+"fits": true,
+"evidence": "No migraine this week, first time in a month."
+},
+{
+"id": "multi-04",
+"fits": true,
+"evidence": "Paid off the seettu last year but still jumpy when the 10th comes."
+},
+{
+"id": "clear-business-04",
+"fits": true,
+"evidence": "Cinnamon quills 100g x 60, labels still pending"
+},
+{
+"id": "distractor-095",
+"fits": false,
+"evidence": "A lawyer came on the radio phone in about road accidents, I listened while sweeping."
+},
+{
+"id": "distractor-009",
+"skipped": true
+},
+{
+"id": "distractor-001",
+"skipped": true
+},
+{
+"id": "multi-06",
+"fits": false,
+"evidence": "guesthouse in Ella that owes me Rs 18k for pepper and quills"
+},
+{
+"id": "overlap-31",
+"fits": true,
+"evidence": "Help me plan how to repay the Rs 15k I borrowed from the seettu for Nethmi's exam fees and tuition, I can manage 5k a month."
+},
+{
+"id": "clear-debts-03",
+"fits": true,
+"evidence": "Make me a repayment table for a Rs 300,000 bank loan at Rs 18,750 a month so I can see when it finishes."
+},
+{
+"id": "clear-daughter-03",
+"fits": true,
+"evidence": "Give me a revision timetable for Nethmi, A/L physical science, three weeks before her trial exam."
+},
+{
+"id": "distractor-106",
+"fits": false,
+"evidence": "Heard from Sandya's husband that the road to Kadugannawa is clear."
+},
+{
+"id": "multi-21",
+"fits": true,
+"evidence": "Roof eka leak wenawa Amma ge room eke, mason kiwwa 40k."
+},
+{
+"id": "multi-21",
+"fits": false,
+"evidence": "Poya ta temple eka yanna thiyenawa, white dress iron karala."
+},
+{
+"id": "overlap-16",
+"fits": true,
+"evidence": "Mason said Rs 40k for the roof sheets, he will take it on credit and I pay 5k a month."
+},
+{
+"id": "multi-29",
+"fits": true,
+"evidence": "Mason will fix them Thursday, I pay him from Ruwan's remittance."
+},
+{
+"id": "multi-29",
+"fits": true,
+"evidence": "Amma's room finally dry."
+},
+{
+"id": "subtle-40",
+"fits": true,
+"evidence": "Smells like wet earth, nice."
+},
+{
+"id": "multi-38",
+"fits": true,
+"evidence": "For ya is Thursday so the boutique wants the order before."
+},
+{
+"id": "multi-38",
+"fits": false,
+"evidence": "Dinner was just bread."
+},
+{
+"id": "trap-25",
+"fits": true,
+"evidence": "Rowan said the van is fixed and he will ring on for ya Sunday, his half day."
+},
+{
+"id": "clear-ruwan-11",
+"fits": true,
+"evidence": "Ruwan has a cough from the dust and the AC in the van, he says it is nothing."
+},
+{
+"id": "overlap-11",
+"fits": true,
+"evidence": "Ruwan wired 60k this month and 18,750 of it went straight to the bank loan instalment."
+},
+{
+"id": "trap-34",
+"fits": true,
+"evidence": "Ruwan salli 60k yewwa, seettu eka gewanna puluwan."
+},
+{
+"id": "clear-ruwan-06",
+"fits": true,
+"evidence": "Ruwan call 5am, van problem"
+},
+{
+"id": "distractor-121",
+"fits": false,
+"evidence": "No luck finding samba rice at the Co-op, only white."
+},
+{
+"id": "distractor-074",
+"fits": false,
+"evidence": "Mama ada pol sambol hadala kewwa, lunu kama godak wuna."
+},
+{
+"id": "overlap-04",
+"fits": true,
+"evidence": "Went to the diabetes clinic building at Peradeniya hosp for my own blood test since the lab is on same floor, TSH repeat."
+},
+{
+"id": "subtle-06",
+"fits": true,
+"evidence": "Amma asked me twice what day it is today, then smiled as if nothing happened."
+},
+{
+"id": "clear-amma-11",
+"fits": true,
+"evidence": "Amma tells the same village story every evening now, I nod and listen."
+},
+{
+"id": "clear-debts-09",
+"fits": true,
+"evidence": "Took a loan from the Samurdhi society two years ago."
+},
+{
+"id": "clear-debts-09",
+"fits": true,
+"evidence": "The interest keeps growing even when I pay on time."
+},
+{
+"id": "trap-14",
+"fits": true,
+"evidence": "Paid off the Samurdhi loan in full back in 2019, the last Rs 6k on a rainy Tuesday."
+},
+{
+"id": "distractor-101",
+"fits": false,
+"evidence": "Haven't called Sandya since March, must say hello this week."
+},
+{
+"id": "distractor-088",
+"fits": false,
+"evidence": "Heta mage friend Sandya enawa, tea ekak gannam."
+},
+{
+"id": "distractor-055",
+"fits": false,
+"evidence": "Heard back from Sandya."
+},
+{
+"id": "distractor-055",
+"fits": false,
+"evidence": "Said she will come Friday."
+},
+{
+"id": "distractor-097",
+"fits": false,
+"evidence": "Mock cricket match at the school ground, teachers vs old boys, hilarious."
+},
+{
+"id": "clear-business-10",
+"fits": true,
+"evidence": "Sealing machine jammed again and 80 pepper packets are waiting to be sealed before the courier comes."
+},
+{
+"id": "multi-32",
+"fits": true,
+"evidence": "Ruwan's contract ends in December anyway."
+},
+{
+"id": "multi-32",
+"fits": false,
+"evidence": "Boil the water for tea, sit a bit."
+},
+{
+"id": "overlap-12",
+"fits": false,
+"evidence": "Ruwan evapu salli walin seettu eka gewwa, ada mata hari nidahasa."
+},
+{
+"id": "clear-debts-06",
+"fits": true,
+"evidence": "Seettu Rs 5k, due Friday"
+},
+{
+"id": "trap-18",
+"fits": false,
+"evidence": "Seettu eken salli aran, uda mala slab eka dala gannada?"
+},
+{
+"id": "distractor-116",
+"skipped": true
+},
+{
+"id": "clear-health-11",
+"fits": true,
+"evidence": "Neck felt tight today and the hands were shaking a bit, maybe the thyroid dose is too high."
+},
+{
+"id": "subtle-02",
+"fits": true,
+"evidence": "Sold out of the 50g ones again, the hotel lady took everything off the shelf and asked for more by Monday."
+},
+{
+"id": "distractor-064",
+"skipped": true
+},
+{
+"id": "overlap-40",
+"fits": true,
+"evidence": "Last time the fast triggered my migraine so I will eat a small rice meal first."
+},
+{
+"id": "overlap-40",
+"fits": true,
+"evidence": "Thyroid dose may go up after Thursday's test."
+},
+{
+"id": "clear-temple-06",
+"fits": true,
+"evidence": "Sil tomorrow, white sarong"
+},
+{
+"id": "overlap-17",
+"fits": true,
+"evidence": "Took my seettu hand to pour the second floor slab, builder Nimal is booked for just after poya."
+},
+{
+"id": "subtle-33",
+"fits": true,
+"evidence": "It is for my mother."
+},
+{
+"id": "clear-landcase-10",
+"fits": true,
+"evidence": "Piyadasa mama sent his son to the gate to shout about the boundary, told the lawyer straight away."
+},
+{
+"id": "distractor-020",
+"fits": false,
+"evidence": "curry stains"
+},
+{
+"id": "distractor-020",
+"fits": false,
+"evidence": "Quick answer please."
+},
+{
+"id": "distractor-047",
+"fits": false,
+"evidence": "Stairs at the bus station in Kandy are so steep, a girl nearly fell with her bag."
+},
+{
+"id": "distractor-113",
+"fits": false,
+"evidence": "Walking stick seller at the bus stand was singing a baila tune, sold 3 in a minute."
+},
+{
+"id": "distractor-123",
+"skipped": true
+},
+{
+"id": "distractor-125",
+"skipped": true
+},
+{
+"id": "multi-19",
+"fits": true,
+"evidence": "Forgot to check it again at noon."
+},
+{
+"id": "multi-19",
+"fits": true,
+"evidence": "I am scared I will end up with the same thing, my mother and her mother both had it."
+},
+{
+"id": "distractor-077",
+"skipped": true
+},
+{
+"id": "multi-49",
+"fits": true,
+"evidence": "Amma slept through the afternoon, knees better with the heat pad."
+},
+{
+"id": "multi-49",
+"fits": true,
+"evidence": "Nethmi did her chem questions till 9 and did not complain once."
+},
+{
+"id": "multi-49",
+"fits": true,
+"evidence": "Watered the beans and the vine, tied the plantain back."
+},
+{
+"id": "overlap-20",
+"fits": false,
+"evidence": "Neighbour Sunil took a loan to put a new roof on his shed, whole lane talks of it."
+},
+{
+"id": "distractor-104",
+"fits": false,
+"evidence": "A good dose of sunshine finally, the whole valley glowing."
+},
+{
+"id": "multi-07",
+"fits": true,
+"evidence": "Surveyor from the district office confirmed the 22nd for the boundary."
+},
+{
+"id": "multi-07",
+"fits": true,
+"evidence": "Mr Herath says Amma must be present to sign the plan as she is a party."
+},
+{
+"id": "subtle-30",
+"fits": true,
+"evidence": "Write me a short polite note asking the surveyor to confirm the 22nd, in English, for the plot behind our house."
+},
+{
+"id": "subtle-05",
+"fits": true,
+"evidence": "ever since they changed the dose"
+},
+{
+"id": "distractor-019",
+"skipped": true
+},
+{
+"id": "clear-health-03",
+"skipped": true
+},
+{
+"id": "multi-12",
+"fits": true,
+"evidence": "Amma did not take hers either."
+},
+{
+"id": "multi-12",
+"skipped": true
+},
+{
+"id": "trap-22",
+"fits": false,
+"evidence": "Taxi driver said his father lost the family land to a cousin in court, sad story all the way to Kandy."
+},
+{
+"id": "distractor-094",
+"skipped": true
+},
+{
+"id": "distractor-107",
+"skipped": true
+},
+{
+"id": "distractor-118",
+"skipped": true
+},
+{
+"id": "distractor-041",
+"skipped": true
+},
+{
+"id": "overlap-33",
+"fits": true,
+"evidence": "Paid Nethmi's tuition Rs 4,500 for the term, bus fare on top, combined maths sir says she is improving."
+},
+{
+"id": "clear-daughter-12",
+"fits": true,
+"evidence": "Nethmi's school sent the term report, she is 11th in the class and the teacher wrote improving."
+},
+{
+"id": "multi-37",
+"fits": true,
+"evidence": "He wants Rs 15k and I will pay half when he starts and half from the seettu in March."
+},
+{
+"id": "multi-37",
+"fits": true,
+"evidence": "Termites in the kitchen window frame, carpenter says replace all of it."
+},
+{
+"id": "subtle-21",
+"fits": false,
+"evidence": "Drip drip, third night in a row, big pot under it, moved the bed half a metre."
+},
+{
+"id": "subtle-39",
+"fits": true,
+"evidence": "Thursday: roast and grind 20kg"
+},
+{
+"id": "subtle-39",
+"fits": true,
+"evidence": "Friday: pack and label"
+},
+{
+"id": "subtle-39",
+"fits": true,
+"evidence": "two boxes to Kandy"
+},
+{
+"id": "distractor-040",
+"fits": false,
+"evidence": "Heard thunder at 5, then nothing, typical Kandy."
+},
+{
+"id": "overlap-13",
+"fits": true,
+"evidence": "Ruwan sent money Thursday"
+},
+{
+"id": "trap-23",
+"fits": true,
+"evidence": "Thyroid tablet 75 mcg every morning empty stomach, keep forgetting till 9."
+},
+{
+"id": "distractor-075",
+"fits": false,
+"evidence": "Tile shop on the main road has a sale banner, saw it while on the bus."
+},
+{
+"id": "trap-32",
+"skipped": true
+},
+{
+"id": "trap-32",
+"fits": true,
+"evidence": "call the lawyer's clerk about the hearing"
+},
+{
+"id": "trap-32",
+"skipped": true
+},
+{
+"id": "trap-32",
+"fits": true,
+"evidence": "check Amma's tablet stock"
+},
+{
+"id": "clear-debts-10",
+"fits": true,
+"evidence": "To pay this month:"
+},
+{
+"id": "clear-debts-10",
+"fits": true,
+"evidence": "bank instalment 18,750"
+},
+{
+"id": "clear-debts-10",
+"fits": true,
+"evidence": "seettu 5,000"
+},
+{
+"id": "clear-debts-10",
+"fits": true,
+"evidence": "return 3,000 to akka"
+},
+{
+"id": "distractor-117",
+"skipped": true
+},
+{
+"id": "subtle-38",
+"fits": true,
+"evidence": "tin sheets x12"
+},
+{
+"id": "subtle-38",
+"skipped": true
+},
+{
+"id": "subtle-38",
+"fits": true,
+"evidence": "call the mason"
+},
+{
+"id": "subtle-38",
+"fits": true,
+"evidence": "buy a tarp"
+},
+{
+"id": "distractor-108",
+"fits": false,
+"evidence": "Newspaper headline called the traffic plan a migraine for Kandy, which made me laugh."
+},
+{
+"id": "distractor-042",
+"skipped": true
+},
+{
+"id": "multi-39",
+"fits": true,
+"evidence": "Nethmi's chem tuition fee is overdue two months now."
+},
+{
+"id": "multi-39",
+"fits": false,
+"evidence": "Mr Wickrama, the tutor, was nice about it but I felt small."
+},
+{
+"id": "multi-39",
+"fits": false,
+"evidence": "Went to the temple office to ask for flowers."
+},
+{
+"id": "distractor-010",
+"skipped": true
+},
+{
+"id": "multi-17",
+"fits": true,
+"evidence": "I owe Rs 32,000 to the spice wholesaler and the bank takes 18,750 on the 10th."
+},
+{
+"id": "multi-17",
+"fits": true,
+"evidence": "Can you make a simple monthly plan so I can pay both without borrowing more?"
+},
+{
+"id": "overlap-01",
+"fits": true,
+"evidence": "my TSH due"
+},
+{
+"id": "clear-house-12",
+"fits": true,
+"evidence": "Upstairs to do:"
+},
+{
+"id": "clear-house-12",
+"fits": true,
+"evidence": "upstairs wiring conduit"
+},
+{
+"id": "clear-house-12",
+"fits": true,
+"evidence": "- upstairs window frames"
+},
+{
+"id": "clear-house-12",
+"fits": true,
+"evidence": "- upstairs bathroom tiles"
+},
+{
+"id": "clear-temple-09",
+"fits": true,
+"evidence": "The temple committee asked for volunteers for the Vesak lanterns."
+},
+{
+"id": "clear-temple-09",
+"skipped": true
+},
+{
+"id": "clear-ruwan-09",
+"fits": true,
+"evidence": "The line froze twice and we gave up."
+},
+{
+"id": "overlap-15",
+"fits": true,
+"evidence": "That fee will have to come out of the seettu pot."
+},
+{
+"id": "overlap-15",
+"fits": true,
+"evidence": "My seettu hand only comes in March though."
+},
+{
+"id": "multi-10",
+"fits": true,
+"evidence": "Ruwan ge visa eka August walata renew karanna one, agent kiwwa 3 masaka fee eka kalin denna kiyala."
+},
+{
+"id": "multi-10",
+"fits": true,
+"evidence": "Ruwan Rs 60k yewuwa, seettu eka ta 5k eeken yanawa."
+},
+{
+"id": "multi-27",
+"fits": true,
+"evidence": "Ruwan."
+},
+{
+"id": "multi-27",
+"fits": true,
+"evidence": "Visa, August."
+},
+{
+"id": "multi-27",
+"fits": true,
+"evidence": "Agent wants 3 months upfront."
+},
+{
+"id": "clear-ruwan-02",
+"fits": true,
+"evidence": "His visa renewal is in August and the agent says the paperwork starts in June."
+},
+{
+"id": "overlap-25",
+"fits": true,
+"evidence": "Mason says the back wall needs plastering before the rains."
+},
+{
+"id": "overlap-25",
+"fits": true,
+"evidence": "Surveyor from the district office comes on the 22nd."
+},
+{
+"id": "distractor-120",
+"skipped": true
+},
+{
+"id": "subtle-07",
+"fits": true,
+"evidence": "Warm salt water for amma's feet again, the swelling was down by evening."
+},
+{
+"id": "multi-23",
+"skipped": true
+},
+{
+"id": "multi-23",
+"fits": true,
+"evidence": "Neem oil from town, Rs 480."
+},
+{
+"id": "multi-23",
+"fits": true,
+"evidence": "Builder Nimal wants a decision on the stair railing by Monday."
+},
+{
+"id": "multi-23",
+"skipped": true
+},
+{
+"id": "distractor-046",
+"fits": false,
+"evidence": "Cousin Sirimal's wedding photos came on WhatsApp, lovely colours."
+},
+{
+"id": "multi-47",
+"fits": true,
+"evidence": "What if the court says the plot is his?"
+},
+{
+"id": "multi-47",
+"fits": false,
+"evidence": "Where will Nethmi and I go?"
+},
+{
+"id": "multi-47",
+"fits": false,
+"evidence": "Would not want Nethmi to see me like this before her papers."
+},
+{
+"id": "multi-47",
+"skipped": true
+},
+{
+"id": "subtle-19",
+"fits": true,
+"evidence": "White ants at the roots of the king coconut again, ash from the hearth might help."
+},
+{
+"id": "subtle-15",
+"fits": true,
+"evidence": "Ironed the white again, rice only till noon, then quiet till the evening bell."
+},
+{
+"id": "overlap-07",
+"fits": true,
+"evidence": "Spice wholesaler ta Rs 32,000 deinna thiyenawa, next lot ekata kalin clear karanna oney kiyala kiwwa."
+},
+{
+"id": "clear-debts-08",
+"fits": true,
+"evidence": "Owe the spice wholesaler Rs 32,000 still, he is polite about it but I can tell he is waiting."
+},
+{
+"id": "overlap-28",
+"fits": true,
+"evidence": "The plot behind the house came to Amma after Thaththa passed, that is why Piyadasa mama says he has a share, lawyer is drafting the reply."
+},
+{
+"id": "clear-landcase-11",
+"fits": false,
+"evidence": "Witness Mr Karunaratne remembers the old boundary stones and will sign a statement for the case."
+},
+{
+"id": "overlap-27",
+"fits": true,
+"evidence": "Lawyer wants Amma as a witness in court on the 14th, she says she cannot climb the court steps with her knees."
+}
+]
+}

@@ -1,0 +1,1469 @@
+{
+"set": "v10",
+"model": "qwen3:14b",
+"variant": "verify+strict+title",
+"seconds": 1028,
+"resumed_at": 0,
+"sample_id": "trap-27",
+"sample_question": "Note title: A dad from\nSentence before: (none)\nTARGET sentence: A dad from Zosia's school was shouting at his son on the touchline, and I had to tell him to calm down.\nSentence after: (none)\nSuggested tag: coaching (Under 11s team)",
+"system": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- mumhealth: Mum's health. My mother Irena's body, illness, tablets and doctors. Her flat, post and neighbours go under the flat tag, unless it is about a trip for her medical care. Examples the person wrote: Mama's blood pressure tablets were changed again by her GP in Lublin. | Mum said her ankles are swollen every evening now. | Mum is seeing the heart specialist at the end of the month. | Her heart doctor wants another scan before he decides anything.\n- myhealth: My health. My own body: back, blood pressure, sleep, teeth, GP visits. Not mum's health, and not what happens to colleagues or neighbours. Examples the person wrote: My lower back is locking up again after the long shifts. | GP has booked me for a blood pressure check on Thursday. | I only slept about four hours last night. | Need to ring the dentist about this cracked tooth.\n- zosia: Zosia. Our daughter Zosia at school and at home: homework, teachers, friends, her moods and plans. Her football goes under the team tag when it is about the team. Examples the person wrote: Zosia has a spelling test on Friday. | Parents evening for Zosia is next Tuesday at half four. | Zosia cried at the school gate this morning. | She wants to learn the violin but we are not sure.\n- ola: Ola and me. My wife Ola, her course and her clinic job, and how the two of us are doing. Not about Zosia, even when Ola is with her. Examples the person wrote: Ola is tired because her hours at the clinic changed. | Ola and I need a proper evening out, just the two of us. | Ola's birthday is coming up and I have no idea what to get. | We argued about the holiday plans again last night.\n- work: My job. The depot: shifts, rota, staff, audits, my manager. Pay questions at work go here and also under household money. Examples the person wrote: Shift rota for next week still has not been posted. | Two pickers called in sick so I am short on the early shift. | Regional manager is visiting the depot on Monday. | I got my forklift refresher certificate today.\n- money: Household money. Our bills, savings, cards, mortgage and budget. Costs of repairs or trips go here as well as under their own tag. Examples the person wrote: The energy bill went up again from next month. | We put 200 in the savings account this month. | Council tax direct debit comes out on the first. | Credit card balance is down to 900 now.\n- house: The house. Repairs and building work at our home: damp, boiler, loft, gutters, decorating. Bills do not go here, and the plot is not the house. Examples the person wrote: There is a damp patch on the back bedroom wall again. | The boiler is making that banging noise. | Builder is coming Wednesday to look at the loft. | Need to repaint the hall before the visitors come.\n- allotment: Allotment plot 14. Everything about my plot: sowing, harvest, the shed, slugs, the site committee. Our back garden at home is the house, not this. Examples the person wrote: Planted the early potatoes on plot 14 today. | Slugs got into the lettuce again. | The water butt on the plot is nearly empty. | Need to dig over the beds before the frost goes.\n- coaching: Under 11s team. I coach Zosia's under 11 football team: training, fixtures, kit, parents, the league. Zosia herself as my daughter is not here. Examples the person wrote: Training on Thursday at 6 for the under 11s. | Need to send the team sheet to the league secretary by Friday. | We lost 3 nil to Harehills on Saturday. | Two of the boys keep missing training.\n- lublin: Mum's flat in Lublin. Mum's flat in Lublin, its papers, post and neighbours, and our trips to Poland. Her medical care is not here. Examples the person wrote: The flat in Lublin needs the water meter reading sent in. | Booked flights to Warsaw for the 14th. | Need to get the power of attorney papers signed for mum's flat. | Pani Krystyna next door has the keys to the flat.",
+"schema": {
+"type": "object",
+"properties": {
+"fits": {
+"type": "boolean"
+},
+"evidence": {
+"type": "string"
+}
+},
+"required": [
+"fits",
+"evidence"
+]
+},
+"answers": [
+{
+"id": "distractor-082",
+"skipped": true
+},
+{
+"id": "trap-27",
+"fits": false,
+"evidence": "A dad from Zosia's school was shouting at his son on the touchline, and I had to tell him to calm down."
+},
+{
+"id": "trap-24",
+"fits": true,
+"evidence": "Zosia wants lessons too."
+},
+{
+"id": "distractor-072",
+"fits": false,
+"evidence": "A lady in front of me on the bus was knitting a huge purple scarf."
+},
+{
+"id": "trap-03",
+"fits": false,
+"evidence": "A study I read says people who sleep under six hours have higher blood pressure."
+},
+{
+"id": "trap-25",
+"fits": false,
+"evidence": "flight to Warsaw"
+},
+{
+"id": "distractor-027",
+"skipped": true
+},
+{
+"id": "multi-34",
+"fits": true,
+"evidence": "Allotment AGM"
+},
+{
+"id": "multi-34",
+"fits": false,
+"evidence": "Zosia and Ola are both at the swimming pool."
+},
+{
+"id": "distractor-044",
+"fits": false,
+"evidence": "Ale zimno dzisiaj, musze wziac gruba kurtke."
+},
+{
+"id": "multi-21",
+"fits": true,
+"evidence": "Ola and I are going to see a film on Friday, just us."
+},
+{
+"id": "multi-21",
+"fits": false,
+"evidence": "plot 14"
+},
+{
+"id": "overlap-22",
+"fits": false,
+"evidence": "Ola and I disagree about Zosia getting a phone before secondary school and who pays for it."
+},
+{
+"id": "clear-ola-06",
+"fits": false,
+"evidence": "Ola and I have been married twelve years on Saturday."
+},
+{
+"id": "multi-31",
+"fits": true,
+"evidence": "Mum's walking stick snapped."
+},
+{
+"id": "trap-04",
+"fits": false,
+"evidence": "At the Gdansk shipyard in 2008 my old foreman used to say a shift is only over when the paperwork is signed."
+},
+{
+"id": "multi-23",
+"skipped": true
+},
+{
+"id": "multi-06",
+"fits": true,
+"evidence": "Back to the GP on Monday."
+},
+{
+"id": "multi-06",
+"fits": true,
+"evidence": "Loft hatch, still stuck."
+},
+{
+"id": "multi-05",
+"fits": true,
+"evidence": "mama znowu byla w szpitalu na kontroli"
+},
+{
+"id": "multi-05",
+"fits": false,
+"evidence": "mieszkanie mamy"
+},
+{
+"id": "multi-05",
+"fits": false,
+"evidence": "blood pressure"
+},
+{
+"id": "subtle-01",
+"fits": true,
+"evidence": "mama keeps losing her words halfway through a sentence"
+},
+{
+"id": "overlap-35",
+"fits": false,
+"evidence": "Bathroom tiles, leftover, now a path on the plot."
+},
+{
+"id": "clear-money-09",
+"fits": true,
+"evidence": "Bills: gas, water, phone, the TV licence."
+},
+{
+"id": "distractor-065",
+"skipped": true
+},
+{
+"id": "overlap-10",
+"fits": true,
+"evidence": "Boiler quote came in at 3100, which wipes out the savings."
+},
+{
+"id": "distractor-076",
+"fits": false,
+"evidence": "Bumped into a bloke I used to know at the bus stop and we talked about nothing."
+},
+{
+"id": "clear-work-08",
+"fits": true,
+"evidence": "move me to days next quarter"
+},
+{
+"id": "clear-money-07",
+"skipped": true
+},
+{
+"id": "distractor-045",
+"skipped": true
+},
+{
+"id": "clear-ola-09",
+"fits": false,
+"evidence": "Ola: card, flowers, table booked for Friday."
+},
+{
+"id": "clear-money-03",
+"fits": true,
+"evidence": "Checked the savings and we have 1800 put aside for emergencies."
+},
+{
+"id": "multi-15",
+"fits": true,
+"evidence": "Zosia's choir concert"
+},
+{
+"id": "multi-15",
+"skipped": true
+},
+{
+"id": "multi-15",
+"fits": false,
+"evidence": "A ginger kitten in the pet shop window, so cute."
+},
+{
+"id": "distractor-007",
+"fits": false,
+"evidence": "None"
+},
+{
+"id": "trap-12",
+"fits": false,
+"evidence": "Ola's colleague Janet is leaving the clinic to have her third baby."
+},
+{
+"id": "clear-allotment-07",
+"fits": true,
+"evidence": "plot 14"
+},
+{
+"id": "subtle-05",
+"fits": true,
+"evidence": "my legs were like lead"
+},
+{
+"id": "overlap-24",
+"fits": false,
+"evidence": "Ola cried at the school concert when Zosia sang her solo."
+},
+{
+"id": "clear-myhealth-08",
+"fits": true,
+"evidence": "blood pressure"
+},
+{
+"id": "subtle-30",
+"fits": false,
+"evidence": "Dad's old tools"
+},
+{
+"id": "trap-22",
+"fits": false,
+"evidence": "Dariusz's doctor signed him off with a bad back, so I am covering his rota."
+},
+{
+"id": "clear-work-07",
+"fits": true,
+"evidence": "Depot meeting, 8 sharp, bring the safety log."
+},
+{
+"id": "clear-work-09",
+"fits": true,
+"evidence": "Depot: stock count, forklift check, new starter induction."
+},
+{
+"id": "multi-02",
+"fits": true,
+"evidence": "boiler pressure"
+},
+{
+"id": "multi-02",
+"fits": true,
+"evidence": "Not a single bean came up on the plot."
+},
+{
+"id": "overlap-08",
+"fits": true,
+"evidence": "Zosia did not hand in her maths homework because of the extra Thursday training."
+},
+{
+"id": "clear-allotment-02",
+"fits": false,
+"evidence": "Did not make it to the allotment all week because of the rain."
+},
+{
+"id": "distractor-079",
+"skipped": true
+},
+{
+"id": "clear-zosia-02",
+"fits": true,
+"evidence": "Zosia did not want to go to school this morning."
+},
+{
+"id": "clear-house-08",
+"fits": true,
+"evidence": "planning permission for a small extension at the back"
+},
+{
+"id": "multi-24",
+"fits": true,
+"evidence": "Zosia dostala dzisiaj piatke z matematyki."
+},
+{
+"id": "multi-24",
+"fits": true,
+"evidence": "dzialke"
+},
+{
+"id": "multi-24",
+"fits": false,
+"evidence": "Mamie skonczyly sie tabletki na cisnienie"
+},
+{
+"id": "multi-10",
+"skipped": true
+},
+{
+"id": "multi-10",
+"fits": false,
+"evidence": "Zosia has a dentist check up on the 12th."
+},
+{
+"id": "multi-10",
+"fits": true,
+"evidence": "Mum's inhaler needs renewing."
+},
+{
+"id": "distractor-077",
+"fits": false,
+"evidence": "Dzieki za herbate, byla dokladnie taka jak lubie."
+},
+{
+"id": "multi-14",
+"fits": false,
+"evidence": "dzis mialem ciezki dzien w magazynie, ludzie nie przyszli"
+},
+{
+"id": "multi-14",
+"fits": false,
+"evidence": "Od rana boli mnie glowa."
+},
+{
+"id": "multi-14",
+"fits": false,
+"evidence": "Zosia ma jutro zebranie z nauczycielka"
+},
+{
+"id": "distractor-017",
+"skipped": true
+},
+{
+"id": "clear-ola-07",
+"fits": true,
+"evidence": "Ola's evening class, home late again."
+},
+{
+"id": "overlap-31",
+"fits": false,
+"evidence": "felt too dizzy at the depot to finish the stock count"
+},
+{
+"id": "distractor-063",
+"skipped": true
+},
+{
+"id": "multi-19",
+"fits": false,
+"evidence": "Savings: 200 in, 90 out, 1500 left."
+},
+{
+"id": "multi-19",
+"fits": false,
+"evidence": "None of the TARGET sentence's words clearly show it is about coaching the Under 11s team."
+},
+{
+"id": "overlap-15",
+"fits": false,
+"evidence": "Flights to Warsaw are 190 each over Easter and the savings are low."
+},
+{
+"id": "overlap-32",
+"fits": true,
+"evidence": "my feet are swollen"
+},
+{
+"id": "clear-coaching-05",
+"fits": true,
+"evidence": "under 11s"
+},
+{
+"id": "subtle-24",
+"fits": false,
+"evidence": "Got a bag of horse manure from the farm gate and my boot still stinks."
+},
+{
+"id": "clear-ola-01",
+"fits": true,
+"evidence": "Ola got offered extra days at the clinic"
+},
+{
+"id": "distractor-060",
+"fits": false,
+"evidence": "Got stuck behind a tractor on the way to the retail park."
+},
+{
+"id": "overlap-28",
+"skipped": true
+},
+{
+"id": "multi-33",
+"skipped": true
+},
+{
+"id": "multi-33",
+"skipped": true
+},
+{
+"id": "multi-33",
+"fits": false,
+"evidence": "Cut my finger on the tin and it bled like mad."
+},
+{
+"id": "clear-work-03",
+"fits": true,
+"evidence": "Had to write up Dariusz for leaving a pallet blocking the fire exit."
+},
+{
+"id": "multi-25",
+"fits": true,
+"evidence": "Zosia has a swimming gala on Saturday morning."
+},
+{
+"id": "multi-25",
+"fits": true,
+"evidence": "clashes with our home game"
+},
+{
+"id": "subtle-14",
+"fits": true,
+"evidence": "Head office wants pick rates up ten percent before the audit."
+},
+{
+"id": "distractor-084",
+"fits": false,
+"evidence": "Heard two lads on the bus arguing over a video game."
+},
+{
+"id": "clear-mumhealth-03",
+"fits": true,
+"evidence": "Her chest infection is back and the doctor wants her on antibiotics again."
+},
+{
+"id": "clear-zosia-03",
+"skipped": true
+},
+{
+"id": "clear-lublin-02",
+"fits": true,
+"evidence": "Lublin"
+},
+{
+"id": "multi-09",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "multi-09",
+"fits": false,
+"evidence": "The farmer at the gate sold me a sack of manure for the beds."
+},
+{
+"id": "multi-09",
+"fits": false,
+"evidence": "The plumber's van is outside number 7 again."
+},
+{
+"id": "multi-28",
+"fits": false,
+"evidence": "I did not say a word at the depot meeting."
+},
+{
+"id": "multi-28",
+"fits": true,
+"evidence": "front door lock"
+},
+{
+"id": "clear-work-02",
+"fits": true,
+"evidence": "supervisor rota"
+},
+{
+"id": "clear-myhealth-06",
+"skipped": true
+},
+{
+"id": "multi-36",
+"fits": false,
+"evidence": "I had to talk the new starter through his first pick run."
+},
+{
+"id": "multi-36",
+"fits": true,
+"evidence": "Paid the council tax instalment this morning."
+},
+{
+"id": "overlap-04",
+"fits": true,
+"evidence": "swollen ankles mum complains about"
+},
+{
+"id": "subtle-06",
+"fits": true,
+"evidence": "pins and needles in my left hand"
+},
+{
+"id": "multi-20",
+"fits": false,
+"evidence": "I left my gloves on the train."
+},
+{
+"id": "multi-20",
+"fits": true,
+"evidence": "loft conversion"
+},
+{
+"id": "multi-20",
+"fits": true,
+"evidence": "Zosia asked what happens to people when they die."
+},
+{
+"id": "overlap-02",
+"fits": true,
+"evidence": "I lie awake picturing mum falling again"
+},
+{
+"id": "multi-39",
+"fits": true,
+"evidence": "plot"
+},
+{
+"id": "multi-39",
+"fits": true,
+"evidence": "Zosia's school shoes are too small."
+},
+{
+"id": "clear-coaching-03",
+"fits": true,
+"evidence": "linesmen for the home game"
+},
+{
+"id": "overlap-20",
+"fits": true,
+"evidence": "Lublin flat"
+},
+{
+"id": "overlap-29",
+"fits": false,
+"evidence": "I wrenched my back lifting a pallet and the firm only pays statutory sick pay."
+},
+{
+"id": "trap-13",
+"fits": false,
+"evidence": "In the old days dad used to say you plant potatoes on Good Friday."
+},
+{
+"id": "distractor-022",
+"skipped": true
+},
+{
+"id": "clear-ola-04",
+"fits": false,
+"evidence": "Ola jest dzisiaj bardzo zmeczona po dyzurze."
+},
+{
+"id": "distractor-069",
+"fits": false,
+"evidence": "Kids on the street were chalking a giant hopscotch on the road."
+},
+{
+"id": "clear-work-04",
+"fits": false,
+"evidence": "Kierownik znowu zmienil grafik na ostatnia chwile."
+},
+{
+"id": "multi-13",
+"fits": false,
+"evidence": "Krystyna's cousin is picking us up from the Warsaw airport on the 20th."
+},
+{
+"id": "multi-13",
+"fits": false,
+"evidence": "The fixed rate quote from the bank came back at 5 percent."
+},
+{
+"id": "multi-13",
+"fits": true,
+"evidence": "Ola picked up two extra days from the clinic."
+},
+{
+"id": "distractor-018",
+"fits": false,
+"evidence": "Kupilem chleb i troche sera w sklepie."
+},
+{
+"id": "distractor-083",
+"fits": false,
+"evidence": "The fireworks last night scared every dog on the estate."
+},
+{
+"id": "distractor-078",
+"skipped": true
+},
+{
+"id": "subtle-18",
+"fits": false,
+"evidence": "List z banku mowi ze rata wzrosnie od kwietnia o 90."
+},
+{
+"id": "clear-house-07",
+"fits": true,
+"evidence": "Loft insulation"
+},
+{
+"id": "clear-zosia-04",
+"fits": false,
+"evidence": "Zosia ma jutro wycieczke szkolna i potrzebuje kanapek."
+},
+{
+"id": "distractor-008",
+"fits": false,
+"evidence": "Made a big pot of bigos and the whole kitchen smells of smoked sausage."
+},
+{
+"id": "clear-money-05",
+"fits": true,
+"evidence": "Make me a simple monthly budget sheet for our household with columns for bills, food and savings."
+},
+{
+"id": "clear-mumhealth-04",
+"fits": true,
+"evidence": "serce jej bije za szybko w nocy"
+},
+{
+"id": "clear-coaching-07",
+"fits": true,
+"evidence": "Match shirts, still two missing."
+},
+{
+"id": "trap-11",
+"fits": false,
+"evidence": "Maya's dad told me Maya failed her spelling test and cried all evening."
+},
+{
+"id": "clear-myhealth-09",
+"skipped": true
+},
+{
+"id": "clear-lublin-09",
+"fits": true,
+"evidence": "Lublin: meter reading, post"
+},
+{
+"id": "trap-23",
+"fits": false,
+"evidence": "Zosia's story"
+},
+{
+"id": "trap-10",
+"fits": false,
+"evidence": "Moj kuzyn z Krakowa sprzedaje mieszkanie po swojej mamie i kupcy ciagle sie wycofuja."
+},
+{
+"id": "subtle-15",
+"fits": true,
+"evidence": "Monday's pallet count was off by twelve and the whole line stared at me."
+},
+{
+"id": "overlap-34",
+"fits": false,
+"evidence": "plot"
+},
+{
+"id": "overlap-18",
+"fits": true,
+"evidence": "Lekarz w Lublinie mowi ze mama nie da rady na trzecim pietrze i trzeba zmienic mieszkanie."
+},
+{
+"id": "trap-16",
+"fits": false,
+"evidence": "Mrs Ahmed at number 9 is having a loft conversion and the skip has blocked the road for a week."
+},
+{
+"id": "overlap-01",
+"fits": false,
+"evidence": "Mum and I are both on the same blood pressure tablets now."
+},
+{
+"id": "clear-mumhealth-09",
+"fits": true,
+"evidence": "blood test Monday, pills sorted, hospital letter to find"
+},
+{
+"id": "multi-35",
+"fits": false,
+"evidence": "Mum cardiology, 23rd, 9 sharp."
+},
+{
+"id": "multi-35",
+"fits": false,
+"evidence": "Pitch booked for Sunday."
+},
+{
+"id": "clear-mumhealth-02",
+"fits": false,
+"evidence": "Mum did not eat anything at all yesterday, Basia says."
+},
+{
+"id": "clear-mumhealth-06",
+"fits": false,
+"evidence": "Mum fell in the bathroom on Sunday but nothing is broken."
+},
+{
+"id": "multi-38",
+"fits": true,
+"evidence": "Mum has been told to use a walker from now on."
+},
+{
+"id": "multi-38",
+"fits": false,
+"evidence": "Our fixed rate runs out in March and rates have gone up."
+},
+{
+"id": "multi-38",
+"fits": false,
+"evidence": "Pallet wrap deliveries are late again."
+},
+{
+"id": "multi-16",
+"fits": true,
+"evidence": "Mum has not taken her evening tablets for three days."
+},
+{
+"id": "multi-16",
+"fits": false,
+"evidence": "We did not go to the shop because it rained."
+},
+{
+"id": "multi-16",
+"fits": false,
+"evidence": "I never managed to finish the team sheet."
+},
+{
+"id": "multi-26",
+"fits": true,
+"evidence": "Mum's flat key"
+},
+{
+"id": "multi-26",
+"fits": false,
+"evidence": "Need new laces for my boots."
+},
+{
+"id": "multi-26",
+"fits": false,
+"evidence": "The doctor wants my cholesterol rechecked in June."
+},
+{
+"id": "clear-mumhealth-07",
+"fits": true,
+"evidence": "Mum's hip, still sore."
+},
+{
+"id": "multi-18",
+"fits": true,
+"evidence": "Mum's hospital appointment"
+},
+{
+"id": "multi-18",
+"fits": false,
+"evidence": "Basia says she will take her in the taxi."
+},
+{
+"id": "multi-18",
+"fits": false,
+"evidence": "The tea towels need ironing."
+},
+{
+"id": "clear-money-04",
+"fits": false,
+"evidence": "rachunek"
+},
+{
+"id": "multi-37",
+"fits": false,
+"evidence": "Ola ma nowy grafik i bedzie wracac pozno."
+},
+{
+"id": "multi-37",
+"skipped": true
+},
+{
+"id": "clear-lublin-04",
+"fits": true,
+"evidence": "papiery do mieszkania mamy"
+},
+{
+"id": "clear-myhealth-01",
+"fits": true,
+"evidence": "My knee clicks every time I go down the stairs now."
+},
+{
+"id": "trap-01",
+"fits": false,
+"evidence": "Mr Gill has been in hospital with his heart"
+},
+{
+"id": "overlap-26",
+"fits": true,
+"evidence": "unpaid training day"
+},
+{
+"id": "distractor-025",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "multi-40",
+"fits": true,
+"evidence": "My shoulder clicked again when I lifted the box."
+},
+{
+"id": "multi-40",
+"skipped": true
+},
+{
+"id": "multi-40",
+"fits": false,
+"evidence": "The grass verge outside the shop is full of crocuses."
+},
+{
+"id": "subtle-10",
+"fits": false,
+"evidence": "My wife rang from the break room just to say she loved me, out of nowhere."
+},
+{
+"id": "subtle-11",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "clear-allotment-04",
+"fits": true,
+"evidence": "Na dzialce pomidory"
+},
+{
+"id": "overlap-19",
+"fits": false,
+"evidence": "Need a medical certificate from mum's GP for the notary handling the flat papers."
+},
+{
+"id": "distractor-006",
+"fits": false,
+"evidence": "Need to put the bins out tonight, it is collection day tomorrow."
+},
+{
+"id": "clear-work-06",
+"fits": true,
+"evidence": "Night shift picked 400 fewer lines than planned and I have to explain why."
+},
+{
+"id": "clear-myhealth-02",
+"fits": true,
+"evidence": "No chest pain today, only the usual tightness in my shoulders."
+},
+{
+"id": "overlap-30",
+"fits": true,
+"evidence": "Occupational health at the depot wants to see me about my shoulder."
+},
+{
+"id": "overlap-17",
+"fits": true,
+"evidence": "Flying to Lublin"
+},
+{
+"id": "trap-09",
+"fits": false,
+"evidence": "On the radio a coach said the best way to train ten year olds is with short games."
+},
+{
+"id": "clear-money-01",
+"fits": true,
+"evidence": "credit card interest"
+},
+{
+"id": "subtle-08",
+"fits": true,
+"evidence": "Our girl has decided she hates her new table group and wants to move seats."
+},
+{
+"id": "subtle-25",
+"fits": false,
+"evidence": "Our keeper has grown six inches and now cannot catch anything."
+},
+{
+"id": "trap-08",
+"fits": false,
+"evidence": "Our neighbour Pat paid 9000 for a new boiler and now says it was a rip off."
+},
+{
+"id": "distractor-057",
+"skipped": true
+},
+{
+"id": "distractor-011",
+"skipped": true
+},
+{
+"id": "subtle-07",
+"fits": true,
+"evidence": "Our ten year old"
+},
+{
+"id": "overlap-12",
+"fits": true,
+"evidence": "Help me work out if we can afford 5000 from savings for the loft work with a builder starting in May."
+},
+{
+"id": "overlap-13",
+"fits": true,
+"evidence": "Lublin"
+},
+{
+"id": "overlap-11",
+"fits": true,
+"evidence": "Paid the plumber 180 on Friday and the leak is still there."
+},
+{
+"id": "multi-29",
+"fits": true,
+"evidence": "Pani Krystyna sent a photo of the flat's new door."
+},
+{
+"id": "multi-29",
+"fits": false,
+"evidence": "The under 11s have a tournament on the 14th."
+},
+{
+"id": "multi-29",
+"fits": true,
+"evidence": "Zosia has a recorder lesson at lunchtime."
+},
+{
+"id": "clear-myhealth-04",
+"fits": false,
+"evidence": ""
+},
+{
+"id": "clear-allotment-09",
+"fits": true,
+"evidence": "Plot: seed potatoes, twine, new fork."
+},
+{
+"id": "distractor-062",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-001",
+"skipped": true
+},
+{
+"id": "multi-07",
+"fits": false,
+"evidence": "Plot jobs: dig the leeks, mend the fence, empty the bin."
+},
+{
+"id": "multi-30",
+"skipped": true
+},
+{
+"id": "overlap-23",
+"fits": false,
+"evidence": "Ola nearly choked on her tea"
+},
+{
+"id": "subtle-28",
+"fits": false,
+"evidence": "mamy"
+},
+{
+"id": "clear-ola-03",
+"fits": true,
+"evidence": "Ola says she wants to take up pottery on Sundays."
+},
+{
+"id": "clear-zosia-09",
+"fits": false,
+"evidence": "School: reading log, PE kit, packed lunch form."
+},
+{
+"id": "overlap-05",
+"fits": true,
+"evidence": "Zosia scored twice for us on Saturday"
+},
+{
+"id": "overlap-16",
+"fits": true,
+"evidence": "Sent 400 to Lublin for a new front door for the flat"
+},
+{
+"id": "clear-zosia-06",
+"skipped": true
+},
+{
+"id": "clear-lublin-08",
+"fits": false,
+"evidence": "flat key"
+},
+{
+"id": "clear-coaching-08",
+"fits": true,
+"evidence": "Should I play the quieter boys more even if we lose?"
+},
+{
+"id": "clear-mumhealth-08",
+"fits": true,
+"evidence": "mum gets out of breath just walking to the shop"
+},
+{
+"id": "clear-money-08",
+"fits": true,
+"evidence": "Should we overpay the mortgage or keep the cash in savings?"
+},
+{
+"id": "distractor-010",
+"skipped": true
+},
+{
+"id": "clear-myhealth-07",
+"skipped": true
+},
+{
+"id": "distractor-051",
+"fits": false,
+"evidence": "Spent half an hour untangling the Christmas lights."
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "multi-03",
+"fits": false,
+"evidence": "The roads were gritted this morning."
+},
+{
+"id": "clear-ola-05",
+"fits": false,
+"evidence": "Ola"
+},
+{
+"id": "clear-allotment-06",
+"fits": false,
+"evidence": "plot 16"
+},
+{
+"id": "clear-zosia-07",
+"fits": true,
+"evidence": "Zosia, swimming lesson, Wednesday."
+},
+{
+"id": "clear-work-01",
+"fits": true,
+"evidence": "Our new warehouse system goes live on Monday"
+},
+{
+"id": "multi-22",
+"fits": false,
+"evidence": "Team photo day, Saturday."
+},
+{
+"id": "multi-22",
+"fits": false,
+"evidence": "Blood test results, waiting."
+},
+{
+"id": "multi-22",
+"fits": true,
+"evidence": "thermostat, hall"
+},
+{
+"id": "trap-14",
+"fits": false,
+"evidence": "Tell me how much a leaking roof usually costs to fix in the UK."
+},
+{
+"id": "overlap-07",
+"fits": true,
+"evidence": "coach's daughter"
+},
+{
+"id": "distractor-023",
+"fits": false,
+"evidence": "That bloke in the car park nearly reversed into a lamp post."
+},
+{
+"id": "clear-money-06",
+"fits": true,
+"evidence": "The bank wants us to choose a new mortgage deal by the end of February."
+},
+{
+"id": "distractor-096",
+"fits": false,
+"evidence": "The bin men came an hour early this morning and woke the whole road."
+},
+{
+"id": "multi-12",
+"fits": false,
+"evidence": "Tomato soup for lunch again."
+},
+{
+"id": "trap-21",
+"fits": true,
+"evidence": "The builder next door got 6000 for a porch, and it made me check what we still owe on the mortgage."
+},
+{
+"id": "distractor-002",
+"skipped": true
+},
+{
+"id": "overlap-03",
+"fits": false,
+"evidence": "my own heart has ever been checked, given mum's history"
+},
+{
+"id": "distractor-064",
+"fits": false,
+"evidence": "The chip shop has a new fryer and the queue is out the door again."
+},
+{
+"id": "distractor-094",
+"skipped": true
+},
+{
+"id": "trap-18",
+"skipped": true
+},
+{
+"id": "multi-01",
+"fits": false,
+"evidence": "The bus stop smelt of fried onions."
+},
+{
+"id": "subtle-16",
+"skipped": true
+},
+{
+"id": "clear-myhealth-03",
+"fits": true,
+"evidence": "my cholesterol is a bit high"
+},
+{
+"id": "overlap-27",
+"fits": true,
+"evidence": "household budget stays tight"
+},
+{
+"id": "distractor-086",
+"fits": false,
+"evidence": "The first daffodils are out on the verge by the roundabout."
+},
+{
+"id": "subtle-09",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "multi-27",
+"fits": true,
+"evidence": "The hose on the plot"
+},
+{
+"id": "multi-27",
+"fits": false,
+"evidence": "The energy company took 140 on the first."
+},
+{
+"id": "multi-27",
+"fits": true,
+"evidence": "Ola got her course results and passed."
+},
+{
+"id": "subtle-29",
+"fits": false,
+"evidence": "The housing cooperative wrote that the stairwell is being repainted in May and we may need to be there."
+},
+{
+"id": "distractor-088",
+"fits": false,
+"evidence": "The ice cream van came by in October, which seems a bit mad."
+},
+{
+"id": "clear-house-01",
+"fits": true,
+"evidence": "The kitchen tap has been dripping for a week and I keep forgetting to fix it."
+},
+{
+"id": "distractor-039",
+"fits": false,
+"evidence": "The lad next door got into university in Bristol."
+},
+{
+"id": "clear-coaching-06",
+"fits": true,
+"evidence": "The league wants all coaches to finish the safeguarding course by March."
+},
+{
+"id": "distractor-080",
+"skipped": true
+},
+{
+"id": "distractor-026",
+"fits": false,
+"evidence": "The lift in the shopping centre is broken again."
+},
+{
+"id": "trap-02",
+"fits": false,
+"evidence": "The man in the queue said his back has been killing him since the weekend."
+},
+{
+"id": "distractor-037",
+"skipped": true
+},
+{
+"id": "multi-11",
+"fits": false,
+"evidence": "The mortgage broker emailed with three options."
+},
+{
+"id": "multi-11",
+"fits": false,
+"evidence": "A pigeon landed on the cafe table next to us."
+},
+{
+"id": "multi-11",
+"fits": true,
+"evidence": "I have a physio session Thursday evening."
+},
+{
+"id": "distractor-004",
+"fits": false,
+"evidence": "The neighbour's cat"
+},
+{
+"id": "distractor-058",
+"skipped": true
+},
+{
+"id": "multi-08",
+"fits": true,
+"evidence": "under 11s"
+},
+{
+"id": "multi-08",
+"fits": true,
+"evidence": "pallet jack"
+},
+{
+"id": "trap-06",
+"fits": false,
+"evidence": "The new lad on the early shift told me he was sacked from his last warehouse for being late."
+},
+{
+"id": "clear-lublin-06",
+"fits": true,
+"evidence": "Lublin wants original documents for mum's flat"
+},
+{
+"id": "trap-28",
+"fits": true,
+"evidence": "mum's last reading was 170 over 100"
+},
+{
+"id": "overlap-36",
+"fits": false,
+"evidence": "The old kitchen door from the renovation is now the shed door on plot 14."
+},
+{
+"id": "subtle-22",
+"fits": true,
+"evidence": "The pigeons stripped every cabbage leaf down to the ribs again, so I need netting."
+},
+{
+"id": "multi-32",
+"skipped": true
+},
+{
+"id": "multi-32",
+"skipped": true
+},
+{
+"id": "multi-32",
+"fits": true,
+"evidence": "Loft insulation fitter turned up late."
+},
+{
+"id": "distractor-052",
+"fits": false,
+"evidence": "The postman delivered a parcel to the wrong door."
+},
+{
+"id": "distractor-009",
+"fits": false,
+"evidence": "The queue at the post office went out the door."
+},
+{
+"id": "subtle-27",
+"fits": false,
+"evidence": "The ref gave us a penalty in the last minute and I nearly hugged him."
+},
+{
+"id": "subtle-23",
+"fits": true,
+"evidence": "The rhubarb is going mad and I have nobody left to give it to."
+},
+{
+"id": "overlap-09",
+"fits": true,
+"evidence": "fix the chimney"
+},
+{
+"id": "trap-20",
+"fits": true,
+"evidence": "mum's referral"
+},
+{
+"id": "overlap-14",
+"fits": false,
+"evidence": "mum's flat"
+},
+{
+"id": "clear-allotment-03",
+"fits": false,
+"evidence": "plot 14"
+},
+{
+"id": "multi-17",
+"fits": true,
+"evidence": "The skip arrives at 8 tomorrow for the bathroom rubble."
+},
+{
+"id": "multi-17",
+"fits": false,
+"evidence": "Dariusz is off again, so I am on the loading bay."
+},
+{
+"id": "distractor-085",
+"fits": false,
+"evidence": "The sun came out just as I locked the car."
+},
+{
+"id": "distractor-020",
+"skipped": true
+},
+{
+"id": "distractor-035",
+"skipped": true
+},
+{
+"id": "trap-07",
+"fits": false,
+"evidence": "the allotment gate"
+},
+{
+"id": "trap-26",
+"fits": false,
+"evidence": "I texted Ola to ask if she fancies a curry tonight."
+},
+{
+"id": "subtle-21",
+"skipped": true
+},
+{
+"id": "distractor-073",
+"fits": false,
+"evidence": "digging"
+},
+{
+"id": "overlap-21",
+"fits": false,
+"evidence": "Ola took Zosia to the dentist and I only found out when they got home."
+},
+{
+"id": "distractor-056",
+"skipped": true
+},
+{
+"id": "trap-17",
+"fits": false,
+"evidence": "Tomek says his mum's new tablets knocked her out for a week."
+},
+{
+"id": "overlap-33",
+"fits": true,
+"evidence": "plot"
+},
+{
+"id": "clear-coaching-04",
+"fits": false,
+"evidence": "Trening dzieci jutro o szostej, trzeba zabrac pilki."
+},
+{
+"id": "clear-coaching-01",
+"fits": true,
+"evidence": "Under 11s have a cup semi final against Roundhay this Sunday."
+},
+{
+"id": "distractor-038",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "clear-house-04",
+"fits": false,
+"evidence": "W lazience znowu cieknie rura pod umywalka."
+},
+{
+"id": "overlap-06",
+"fits": true,
+"evidence": "Zosia wants to quit the team because the boys keep passing past her."
+},
+{
+"id": "clear-lublin-07",
+"fits": false,
+"evidence": "Warsaw flight, Friday 6am, check bags."
+},
+{
+"id": "subtle-17",
+"fits": true,
+"evidence": "150 short this month, again, so no takeaways"
+},
+{
+"id": "clear-house-06",
+"fits": true,
+"evidence": "knocking through the wall between the kitchen and the dining room"
+},
+{
+"id": "clear-money-02",
+"fits": true,
+"evidence": "have enough in the account when the broadband payment went out"
+},
+{
+"id": "subtle-12",
+"skipped": true
+},
+{
+"id": "multi-04",
+"fits": false,
+"evidence": "Our direct debit for the gym was taken twice."
+},
+{
+"id": "distractor-028",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-068",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "subtle-04",
+"fits": true,
+"evidence": "Woke at three again and could not get back off."
+},
+{
+"id": "clear-mumhealth-05",
+"fits": true,
+"evidence": "mum's cardiologist"
+}
+]
+}

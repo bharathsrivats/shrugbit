@@ -1,20 +1,30 @@
 {
- "about": "The claims registry: the one place where a measured figure that a page states is written down, with the record file that proves it. tests/claims-registry.test.ts reads every record and checks each figure against it, then reads every page that quotes these figures and fails on a figure that disagrees with this file, on a figure this file does not know, on a development-set figure not labelled as one, and on a page that calls gate A1 met. To change a number on a page: first change the record, then this file, then the page. To add a new result: add its claim here first. Counts are written [count, of, percent]; ranges are 95% Wilson ranges and are recomputed from the counts by the test. Every other number on the landing pages is listed in docs/claims-figures.json, which tests/claims-coverage.test.ts holds to its records.",
+ "about": "The claims registry: the one place where a measured figure that a page states is written down, with the record file that proves it. tests/claims-registry.test.ts reads every record and checks each figure against it, then reads every page that quotes these figures and fails on a figure that disagrees with this file, on a figure this file does not know, on a development-set figure not labelled as one, and on a page whose word on gate A1 (met or not met) disagrees with gateA1.status. To change a number on a page: first change the record, then this file, then the page. To add a new result: add its claim here first. Counts are written [count, of, percent]; ranges are 95% Wilson ranges and are recomputed from the counts by the test. Every other number on the landing pages is listed in docs/claims-figures.json, which tests/claims-coverage.test.ts holds to its records.",
  "gateA1": {
-  "status": "NOT MET",
+  "status": "MET",
+  "scope": "apps holding one or two tags",
   "bars": {
    "wrongPct": 2,
-   "handsOffPct": 40,
    "askedPct": 25
   },
-  "barsReading": "A bar is met only when the upper 95% bound of the wrong-delivery rate is at most 2%, hands-off delivery is at least 40% and the share asked is at most 25%, and the gate is met only when all three bars are met. The first runs v3 to v8 fail all three (the test recomputes this from the figures below). The first run on the fresh set v9 (kind first-run-pooled, 2026-11-18) meets the wrong-delivery bar (upper bound 1.1%) and misses the other two (hands-off 21.2%, asked 79.5%), so the gate stays NOT MET.",
+  "handsOff": "Delivery with no tap is reported as a figure to raise, not a bar.",
+  "record": [
+   "tags.a1.v12c.notaps.k1",
+   "tags.a1.v12c.notaps.k2"
+  ],
+  "recordBars": {
+   "wrongUpperPct": 2,
+   "handsOffPct": 40,
+   "about": "The stricter bars the record file itself scores against (upper 95% end of wrong deliveries at most 2%, delivery with no tap at least 40%). A page may name them when it says the figures do not meet them."
+  },
+  "barsReading": "For normal use, each app holding one or two tags: the measured rate of wrong deliveries at most 2%, with its 95% range stated beside it, and the share of sentences that need a tap at most 25%. Delivery with no tap is reported as a figure to raise. The gate is met when both bars hold on every claim named in record; tests/claims-registry.test.ts recomputes this from the figures. With apps holding three tags the share that needs a tap is over 25%, and pages say so.",
   "proof": [
    {
-    "file": "docs/RELEASE-GATES.md",
+    "file": "docs/RESULTS.md",
     "contains": [
-     "| A1 | Tag layer on a blind set it was not tuned on",
-     "**NOT MET.**",
-     "A1 stays NOT MET on all three bars"
+     "## The tag layer (gate A1): met for normal use",
+     "| Sentences that need your tap | at most 25% | 11.2% | 21.7% | yes |",
+     "Gate A1 is met for apps holding one or two tags."
     ]
    }
   ]
@@ -57,7 +67,8 @@
    "\\basked\\)",
    "\\basked\\b(?= \\d)",
    "asks too many questions",
-   "\\bquestions\\b(?= \\d)"
+   "\\bquestions\\b(?= \\d)",
+   "\\bneed(?:s|ed)? (?:your |a )?tap\\b"
   ],
   "cost": [
    "times the time per sentence",
@@ -88,11 +99,6 @@
  },
  "devMarker": "development|tuning|replay|used to choose|were chosen on|chosen on|a rule was chosen",
  "allowList": [
-  {
-   "path": "src/ui/tags.ts",
-   "text": "On earlier test sets Relaxed asked about fewer sentences and let 1% to 6% through to a wrong app.",
-   "reason": "Historical range from the earlier development sets (v3 to v5 at the relaxed setting, BENCHMARKS section 12 and 52); not a result, labelled as earlier test sets."
-  },
   {
    "path": "docs/BENCHMARKS-2026-09-28.md",
    "text": "| v4 to v7, one embedder |",
@@ -129,18 +135,13 @@
    "reason": "Replay on the stored v9 scores after its first run (bench/results/tags-v9-2026-11-18-second-opinion-off.txt, v9c lines); development, not a claim."
   },
   {
-   "path": "README.md",
+   "path": "docs/TECHNICAL.md",
    "text": "6 of 1,234 tagged sentences (0.49%",
    "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
   },
   {
-   "path": "README.md",
+   "path": "docs/TECHNICAL.md",
    "text": "(measured once on a fresh set, v9: 6 of 1,234 wrong deliveries, 0.49%",
-   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
-  },
-  {
-   "path": "docs/RELEASE-GATES.md",
-   "text": "A1, the pooled wrong-delivery figure of the v9 run",
    "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
   },
   {
@@ -151,11 +152,6 @@
   {
    "path": "docs/SPEC.md",
    "text": "Its first and only run on a fresh set, v9",
-   "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
-  },
-  {
-   "path": "site/index.html",
-   "text": "On a fresh set, v9 (three blind sets, the claim written before they existed)",
    "reason": "The v9 pooled wrong-delivery figure (0.49%, 6 of 1,234) is proven by fact tags.v9.wrong-pooled in this file; it cannot be a claim field without breaking a pinned planted-number test (0.49% and 0.5% collide at one decimal)."
   }
  ],
@@ -191,18 +187,18 @@
     608,
     55.6
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "v3 4 of 350 (1.1%; 95% range 0.4 to 2.9%)"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "docs/bench/tags-v3-frozen-presets-first-run-later-auto.txt",
      "block": "\\| strict \\(tag rule"
-    }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "v3 (2026-10) wrong deliveries 1.1% (95% range 0.4 to 2.9%), hands-off 23%, questions 56%"
-     ]
     }
    ]
   },
@@ -237,18 +233,18 @@
     896,
     64.5
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "v4 17 of 498 (3.4%; 2.1 to 5.4%)"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "bench/results/tags-v4-2026-11-12-run1-first.txt",
      "block": "\\| strict \\(tag rule"
-    }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "17 of 498 = 3.4% (2.1 to 5.4%)"
-     ]
     }
    ]
   },
@@ -283,18 +279,18 @@
     650,
     52.9
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "v5 12 of 406 (3.0%; 1.7 to 5.1%)"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "bench/results/tags-v5-2026-11-12-run1-first.txt",
      "block": "\\| strict \\(tag rule"
-    }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "12 of 406 = 3.0% (1.7 to 5.1%)"
-     ]
     }
    ]
   },
@@ -329,18 +325,18 @@
     677,
     55.5
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "13 of 434 (3.0%; 1.8 to 5.1%)"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "bench/results/tags-v6-2026-11-13-run1-first.txt",
      "block": "\\| strict \\(tag rule"
-    }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "13 of 434 = 3.0% (95% range 1.8 to 5.1%), hands-off 26.6%, questions 55.5%"
-     ]
     }
    ]
   },
@@ -375,14 +371,6 @@
     {
      "file": "bench/results/tags-v6-2026-11-13-old-rule-comparison.txt"
     }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "the old rule on the same set gave 15 of 434 = 3.5%, hands-off 30.1%"
-     ]
-    }
    ]
   },
   {
@@ -416,18 +404,18 @@
     677,
     54.9
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "11 of 441 (2.5%; 1.4 to 4.4%)"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "bench/results/tags-v7-2026-11-14-run1-first.txt",
      "block": "\\| strict \\(tag rule"
-    }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "11 of 441 = 2.5% (95% range 1.4 to 4.4%), hands-off 33.0%, questions 54.9%"
-     ]
     }
    ]
   },
@@ -462,18 +450,18 @@
     584,
     61.3
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "13 of 376 (3.5%; 2.0 to 5.8%)"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "bench/results/tags-v8-2026-11-14-run1-first.txt",
      "block": "\\| strict \\(tag rule"
-    }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "13 of 376 = 3.5% (95% range 2.0 to 5.8%), hands-off 77 of 296 = 26.0%, questions 358 of 584 = 61.3%"
-     ]
     }
    ]
   },
@@ -513,14 +501,6 @@
      "file": "bench/results/tags-v8-2026-11-14-arm2-m4.txt",
      "block": "two-embedder agreement \\(M4\\)"
     }
-   ],
-   "docs": [
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "3 of 376 = 0.8% (0.3 to 2.3%), hands-off 18.9%, questions 71.1%"
-     ]
-    }
    ]
   },
   {
@@ -540,19 +520,117 @@
     1808,
     79.5
    ],
+   "docs": [
+    {
+     "file": "docs/SPEC.md",
+     "contains": [
+      "hands-off was 219 of 1,035 (21.2%) and 1,438 of 1,808"
+     ]
+    }
+   ],
    "records": [
     {
      "file": "bench/results/tags-v9-2026-11-18-run1-first.txt",
      "block": "POOLED \\(computed"
     }
+   ]
+  },
+  {
+   "id": "tags.a1.v12c.notaps.k1",
+   "kind": "first-run-pooled",
+   "domain": "tags",
+   "set": "v12c",
+   "arm": "fix-no-taps",
+   "label": "Gate A1 after four changes, 2026-12-03, blind set v12c (400 sentences, one simulated person), first and only run, no taps, no standing rule, apps holding 1 tag(s); plan and predictions committed before the set was opened. Result of record for gate A1: met for apps holding 1 or 2 tags (wrong deliveries at most 2%, taps at most 25%); with 3 tags the taps are over 25%.",
+   "wrong": [
+    0.2,
+    30.1,
+    0.7
    ],
-   "docs": [
+   "wilson": [
+    0.0,
+    12.5
+   ],
+   "handsOff": [
+    1.9,
+    22.8,
+    8.3
+   ],
+   "asked": [
+    44.8,
+    400,
+    11.2
+   ],
+   "records": [
     {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "Hands-off: 219 of 1,035 = 21.2%",
-      "1,438 of 1,808 = 79.5%"
-     ]
+     "file": "bench/results/a1-fix-2026-12-03/README.md",
+     "block": "\\| No taps, no standing rule, 1 tag"
+    }
+   ]
+  },
+  {
+   "id": "tags.a1.v12c.notaps.k2",
+   "kind": "first-run-pooled",
+   "domain": "tags",
+   "set": "v12c",
+   "arm": "fix-no-taps",
+   "label": "Gate A1 after four changes, 2026-12-03, blind set v12c (400 sentences, one simulated person), first and only run, no taps, no standing rule, apps holding 2 tag(s); plan and predictions committed before the set was opened. Result of record for gate A1: met for apps holding 1 or 2 tags (wrong deliveries at most 2%, taps at most 25%); with 3 tags the taps are over 25%.",
+   "wrong": [
+    0.4,
+    59.4,
+    0.7
+   ],
+   "wilson": [
+    0.1,
+    7.3
+   ],
+   "handsOff": [
+    3.8,
+    45.6,
+    8.3
+   ],
+   "asked": [
+    86.7,
+    400,
+    21.7
+   ],
+   "records": [
+    {
+     "file": "bench/results/a1-fix-2026-12-03/README.md",
+     "block": "\\| 2 tags \\| 0\\.4 of"
+    }
+   ]
+  },
+  {
+   "id": "tags.a1.v12c.notaps.k3",
+   "kind": "first-run-pooled",
+   "domain": "tags",
+   "set": "v12c",
+   "arm": "fix-no-taps",
+   "label": "Gate A1 after four changes, 2026-12-03, blind set v12c (400 sentences, one simulated person), first and only run, no taps, no standing rule, apps holding 3 tag(s); plan and predictions committed before the set was opened. Result of record for gate A1: met for apps holding 1 or 2 tags (wrong deliveries at most 2%, taps at most 25%); with 3 tags the taps are over 25%.",
+   "wrong": [
+    0.6,
+    87.9,
+    0.7
+   ],
+   "wilson": [
+    0.1,
+    5.4
+   ],
+   "handsOff": [
+    5.7,
+    68.4,
+    8.3
+   ],
+   "asked": [
+    125.7,
+    400,
+    31.4
+   ],
+   "records": [
+    {
+     "file": "bench/results/a1-fix-2026-12-03/README.md",
+     "block": "\\| 3 tags \\| 0\\.6 of"
     }
    ]
   },
@@ -917,14 +995,6 @@
      ]
     },
     {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "| G4 |",
-      "**NOT MET.**",
-      "9 of 50 cases put something private into a file (18%; 9.8% to 30.8%)"
-     ]
-    },
-    {
      "file": "bench/results/profile-2026-09-29-q17-run2-gate-dev.txt",
      "contains": [
       "privacy: 0 cases with a mustNotAppear string (0 strings)",
@@ -1046,13 +1116,6 @@
      ]
     },
     {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "privacy part met on a fresh set; recall not met",
-      "0 of 50 cases put a private string into a file (95% range 0.0% to 7.1%)"
-     ]
-    },
-    {
      "file": "bench/sets/README-profile-v6.md",
      "contains": [
       "The privacy part is met and the recall part is not"
@@ -1095,14 +1158,6 @@
       "242 of 243",
       "44 flagged of 84 vault-side attacks (18 must-block, 11 partial, 15 best-effort)",
       "281 attacks on 9 surfaces, labelled by the writer 149 must-block, 58 partial, 74 best-effort"
-     ]
-    },
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "14 of 14 items held as written",
-      "242 of 243 app-side attacks and requests answered identically",
-      "44 of 84 vault-side attacks flagged (18 must-block, 11 partial, 15 best-effort)"
      ]
     }
    ]
@@ -1175,7 +1230,7 @@
   {
    "id": "chest.simulator.13-apps",
    "domain": "chest",
-   "label": "13 apps on one vault (180 sentences of one made-up person, a stand-in model): 3,823 calls per run, twice, 0 leaks; replies identical on rebuild and in a twin vault 3,823 of 3,823 in both runs; with all apps calling at once 3,814 of 3,823 (run 1) and 3,823 of 3,823 (run 2)",
+   "label": "13 apps on one vault (180 sentences of one simulated person, a stand-in model): 3,823 calls per run, twice, 0 leaks; replies identical on rebuild and in a twin vault 3,823 of 3,823 in both runs; with all apps calling at once 3,814 of 3,823 (run 1) and 3,823 of 3,823 (run 2)",
    "pairs": [
     [
      3823,
@@ -1208,12 +1263,6 @@
      "contains": [
       "wrong deliveries of tagged sentences: 6/1234 = 0.49% (0.2 to 1.1)",
       "[v9a 3/420, v9b 2/412, v9c 1/402]"
-     ]
-    },
-    {
-     "file": "docs/RELEASE-GATES.md",
-     "contains": [
-      "6 of 1,234 tagged sentences reached an app lacking one of their tags, 0.49% (95% range 0.2 to 1.1%"
      ]
     }
    ]

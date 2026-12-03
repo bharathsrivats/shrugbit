@@ -57,14 +57,14 @@ sup.fn { display: none !important; }
     <dl class="meta">
       {{AUTHOR}}
       <dt>Status</dt><dd>Release edition. Alpha software for the Mac.</dd>
-      <dt>Date</dt><dd>1 December 2026</dd>
+      <dt>Date</dt><dd>1 December 2026, updated 3 December</dd>
       <dt>Evidence</dt><dd>This is the executive overview. Every number, method and benchmark is in the specification and the records it cites.<fn k="spec"/></dd>
       <dt>Specification</dt><dd><a href="../SPEC.md">Technical specification</a>: every rule, number and benchmark in one place.</dd>
       <dt>Tools</dt><dd>AI assistance was used as a tool in building this software.</dd>
     </dl>
     <div class="abstract">
       <h4 style="margin-top:0">Abstract</h4>
-      <p>An AI app is only as useful as what it knows about you, and that knowledge has a price: repeat yourself, let each provider keep your life on its servers, or paste everything. Shrugbit is a fourth way: a vault on your own Mac that sorts your notes, sentence by sentence, into areas of your life and puts a gate before every AI app. Each app reads only the areas you open to it, values locked in the Iron Chest are held back in the forms it recognises, and every read is written down. In the English test of record (one run, on the build of 26 November 2026, eight sample people, one Mac), one search placed every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes were returned; one bar set beforehand was not met.<fn k="english"/> It is alpha software for the Mac, with no outside audit; its proofs, private market and paid questions are simulated experiments, and no money moves today.</p>
+      <p>An AI app is only as useful as what it knows about you, and that knowledge has a price: repeat yourself, let each provider keep your life on its servers, or paste everything. Shrugbit is a fourth way: a vault on your own Mac that sorts your notes, sentence by sentence, into areas of your life and puts a gate before every AI app. Each app reads only the areas you open to it, values locked in the Iron Chest are held back in the forms it recognises, and every read is written down. In the English test of record (eight sample people, one Mac, on the release build 0.1.0), one search placed every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes were returned; one bar set beforehand was not met.<fn k="rerun"/> The set had been run before, so this shows the result holds, not a fresh measure.<fn k="english"/> It is alpha software for the Mac, with no outside audit; its proofs, private market and paid questions are simulated experiments, and no money moves today.</p>
     </div>
   </div>
   <div class="pillar-strip" aria-label="Five pillars"><span>The gate <em>Each app reads only the areas you open to it.</em></span><span>The Iron Chest <em>Locked values are held back.</em></span><span>Guard <em>Checks your other tools, both ways.</em></span><span>Prove instead of tell <i>experimental</i><em>A yes, without the data.</em></span><span>The private market <i>experimental, simulated</i><em>Built for askers to pay.</em></span></div>
@@ -157,6 +157,7 @@ sup.fn { display: none !important; }
 
 <h2 id="tiers">Where it runs</h2>
 <p class="lead">Your own device first. A rented server only as a helper.</p>
+<p><b>Fewer, better questions: the caretaker (on by default only when qwen3:14b or qwen3:8b is already installed).</b> The caretaker, a model on your computer, may suggest a tag only when it agrees with one of Shrugbit&#8217;s own sorter&#8217;s two best guesses, and you approve each card. A private model of your own choice can be connected as an additional caretaker, which can only make things stricter or offer cards. Measured once on a fresh blind set (3 December 2026, set v11, one simulated person), the caretaker with a 14B model, asking about the sorter&#8217;s second guess when it turned the first down, was right on 98 of 99 suggestions it offered and gave a right suggestion for 98 of the 162 waiting sentences that carry a tag it may offer (60.5%; 89 of 162 with the first guess alone), against 130 of 199 right for the sorter&#8217;s own first guess alone; with an 8B model, 96 of 98 right. It offers fewer suggestions than the sorter alone, and the rest keep waiting and reach no app.</p>
 <ul class="wide">
   <li><b>Your own Mac is the recommended tier.</b> The vault, the sorting model and the keys stay with you, and it is the configuration tested in full.</li>
   <li><b>A rented server is a step below.</b> It serves as a sealed backup, and as a way to reach a read-only copy of what your chosen apps may read while your Mac is off. It cannot open or run your vault and it cannot answer questions. While a copy is open, whoever controls the server could read it from memory, and an area you opened only until a date is left out of the copy.<fn k="timed"/> Experimental: tested against stand-ins, not yet on a real server.<fn k="server"/></li>
@@ -217,6 +218,7 @@ sup.fn { display: none !important; }
   <li><b>No outside audit.</b> Internal agent audits only; the people in every test are samples.<fn k="audit"/></li>
   <li><b>On-device answers are off by default.</b> Your AI app writes the answers.</li>
   <li><b>Proofs, market, rewards and paid questions are simulated</b> or run on simulated parties, with cryptography not yet reviewed outside the project.</li>
+  <li><b>A caretaker card suggests one tag.</b> Check a sentence that is about two things before you approve it.</li>
   <li><b>Known gaps.</b> Sorting is statistical; a reworded secret can pass; English is the tested language.<fn k="tags_en"/><fn k="threat"/></li>
 </ul></div>
 
@@ -237,7 +239,7 @@ sup.fn { display: none !important; }
   <div><h3>Licence</h3><p>The licence is the one in the LICENSE file, unchanged. Personal and other noncommercial use is permitted there; commercial use needs a separate written licence from the author.</p></div>
 </div>
 <p class="footer-note">The records behind the measured figures are in the repository, with the technical specification as their guide.</p>
-<p class="footer-note">Shrugbit White Paper, release edition of 1 December 2026. AI assistance was used as a tool in building this software.</p>
+<p class="footer-note">Shrugbit White Paper, release edition of 1 December 2026, updated 3 December. AI assistance was used as a tool in building this software.</p>
 </div>
 
 

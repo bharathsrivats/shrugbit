@@ -16,7 +16,7 @@ describe('README figures', () => {
   it('the five figures the script draws are the five in docs/figures, and the README shows each one', () => {
     expect(Object.keys(FIGURES as object)).toEqual(NAMES);
     expect(fs.readdirSync(path.join(ROOT, 'docs/figures')).filter(f => f.endsWith('.svg')).sort()).toEqual(NAMES.map(n => `readme-${n}.svg`).sort());
-    for (const n of NAMES) expect(read('README.md')).toContain(`docs/figures/readme-${n}.svg`);
+    for (const n of NAMES) expect(read('README.md') + read('docs/TECHNICAL.md')).toContain(`figures/readme-${n}.svg`); // the README shows the hero; docs/TECHNICAL.md the rest
   });
   for (const name of NAMES) {
     describe(name, () => {

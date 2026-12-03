@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['README.md', 'docs/START-HERE.md', 'docs/SPEC.md', 'docs/FOR-APP-MAKERS.md', 'site/index.html'];
+export const PAGES = ['docs/TECHNICAL.md', 'docs/START-HERE.md', 'docs/SPEC.md', 'docs/FOR-APP-MAKERS.md', 'site/index.html'];
 const MARK = /<!--fig:([A-Za-z0-9_.]+)-->([^<]*)<!--\/fig-->/g;
 
 export function lookup(figures, key) {

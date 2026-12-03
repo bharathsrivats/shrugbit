@@ -12,6 +12,7 @@
  * The request goes to 127.0.0.1, the address checked, and follows no redirect. A link for the browser says localhost, which a browser
  * tries as ::1 first, so it is made only while that same process holds ::1 there too. A process that stops between the check and the request is the gap this leaves.
  */
+import { localFetch } from '../net/local-fetch.js';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -151,5 +152,5 @@ export async function ownerLink(root: string, next = '/'): Promise<OwnerLink> {
 export function ownerPost(to: { port: number; cookie?: string }, route: string, body: unknown, timeoutMs: number): Promise<Response> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json', Origin: `http://localhost:${to.port}` };
   if (to.cookie) headers.Cookie = to.cookie;
-  return fetch(`http://127.0.0.1:${to.port}${route}`, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
+  return localFetch(`http://127.0.0.1:${to.port}${route}`, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
 }

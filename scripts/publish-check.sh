@@ -202,21 +202,21 @@ connected_app_file() {
     site/play/artifact.html) return 0 ;;
     site/play/index.html) return 0 ;;
     # documentation that names the app a person connects to Shrugbit, as ChatGPT and Cursor are named beside it
-    README.md) return 0 ;;
+    docs/TECHNICAL.md) return 0 ;;
     docs/ARCHITECTURE.md) return 0 ;;
     docs/BENCHMARKS-2026-09-28.md) return 0 ;;
     docs/BUILD-ON-Shrugbit.md) return 0 ;;
     docs/CONFORMANCE.md) return 0 ;;
     docs/DESIGN-CROWD-WATCH.md) return 0 ;;
     docs/ENTERPRISE.md) return 0 ;;
-    docs/HOSTING-2026-09-29.md) return 0 ;;
+    docs/history/HOSTING-2026-09-29.md) return 0 ;;
     docs/LANES.md) return 0 ;;
     docs/MAINTAINING.md) return 0 ;;
     docs/NETWORK.md) return 0 ;;
     docs/PHONE.md) return 0 ;;
     docs/PILOT-KIT.md) return 0 ;;
     docs/QUIET.md) return 0 ;;
-    docs/RELEASE-GATES.md) return 0 ;;
+    docs/RESULTS.md) return 0 ;;
     docs/SECURITY.md) return 0 ;;
     docs/SPEC.md) return 0 ;;
     # a simulated or test app named like the real app a person connects

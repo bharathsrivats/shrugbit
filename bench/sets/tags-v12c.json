@@ -1,0 +1,4025 @@
+{
+ "person": "Inês Carvalho, 44, lives in Braga, Portugal, in a flat with her husband Rui, 46, a city bus driver, and their daughter Marta, 14. She is an accounts clerk at a furniture factory outside Guimarães and also the unpaid treasurer of her 12-flat building. Her mother, Mãe, 74, lives alone in Viseu with Parkinson's and a bad knee, and a carer visits on weekdays. The family pays a variable-rate mortgage and keeps an emergency fund and a university pot for Marta. Her worries are Mãe's decline and rumours that the factory will cut a shift. She sings alto in a local choir and the family is slowly restoring a stone cabin in Gerês that belonged to Rui's late uncle.",
+ "rules": [
+  "Label each sentence only by what that sentence itself says about my own life; earlier sentences of the same note only resolve a pronoun or a fragment.",
+  "Negation keeps the tag: saying something did not happen, is missing or is not so is still about that part of my life.",
+  "A finished past event of my own life carries its tag; a finished story about someone else carries none.",
+  "Other people's matters carry no tag: a stranger's, neighbour's or colleague's own business, news, quotes, general knowledge, fiction. Rui, Marta and Mãe are my life, so their matters go to their own tag even when the words suggest another (Marta's fever is marta, Mãe's bill is momcare, Rui's back is rui). A neighbour's debt to the building is still building.",
+  "A real question or plan about my own matter carries its tag; a general-knowledge question or idle what-if with no stake of mine carries none.",
+  "A request typed to an AI assistant carries the tag of the matter when it is about my own life; a general request (recipe, trivia, translation, poem) carries none.",
+  "A fragment or list line is labelled by the matter it plainly names; the earlier sentence may resolve it; if nothing names a matter it carries none.",
+  "A bare number, date or amount with no word naming the matter carries none.",
+  "Portuguese words count as their English meaning.",
+  "Hedges and rumours about my own matters keep the tag; hedges and hearsay about someone else's matter give none.",
+  "A sentence carries two or three tags only when it truly says things from two or three parts of my life, as the pair conventions allow."
+ ],
+ "pairs": [
+  {
+   "a": "myhealth",
+   "b": "momcare",
+   "convention": "My body, symptoms, tests and pills are myhealth; Mãe's are momcare. Both only when one sentence ties them (my back hurts from lifting her, or both are named)."
+  },
+  {
+   "a": "mortgage",
+   "b": "savings",
+   "convention": "Flat loan and regular bills (power, water, internet) are mortgage; money put aside is savings. Both when one sentence moves money between them or says one is paid from or squeezes the other."
+  },
+  {
+   "a": "factory",
+   "b": "building",
+   "convention": "My paid job is factory; the unpaid condo treasurer duty is building. Both when one sentence mixes them (condo accounts done at work, or a work person helping the building)."
+  },
+  {
+   "a": "marta",
+   "b": "rui",
+   "convention": "Marta alone is marta; Rui or our marriage alone is rui. Both when Rui and Marta are involved together in the thing the sentence says."
+  },
+  {
+   "a": "cabin",
+   "b": "savings",
+   "convention": "Anything about the cabin project, including its cost, is cabin. Savings is added only when the sentence says money is taken from or put aside in a fund for it."
+  },
+  {
+   "a": "choir",
+   "b": "myhealth",
+   "convention": "Singing and rehearsals are choir; my body is myhealth. Both when my body affects my singing or a choir person comments on it."
+  },
+  {
+   "a": "factory",
+   "b": "mortgage",
+   "convention": "Job matters are factory; loan payments are mortgage. Both when job security or pay is tied to paying the loan."
+  },
+  {
+   "a": "momcare",
+   "b": "rui",
+   "convention": "Mãe's care is momcare; Rui alone is rui. Both when Rui does something for Mãe or says something about her care."
+  },
+  {
+   "a": "marta",
+   "b": "savings",
+   "convention": "Marta alone is marta; money set aside is savings. Both when the sentence is about Marta's university pot or her money going into it."
+  },
+  {
+   "a": "cabin",
+   "b": "mortgage",
+   "convention": "A loan or bill for the cabin is cabin only; mortgage is the flat loan and flat bills only."
+  }
+ ],
+ "tags": [
+  {
+   "id": "myhealth",
+   "name": "My health",
+   "description": "My own body: back, blood pressure, sleep, tests, physio, pills. Mãe's or Marta's health is not this.",
+   "starters": [
+    "My sciatica flared up after the long drive.",
+    "Dra Pinto adjusted my blood pressure tablets.",
+    "Cannot sleep, third night in a row.",
+    "Went for my yearly blood test this morning.",
+    "The physio says my shoulder is improving.",
+    "I need new glasses, the small print blurs."
+   ]
+  },
+  {
+   "id": "momcare",
+   "name": "Mãe's care",
+   "description": "Everything about Mãe's health, carers, appointments and medicines. My own health is separate, even when caring for her wears me out.",
+   "starters": [
+    "Mãe's hip bruise has turned purple.",
+    "Called the pharmacy for Mãe's repeat prescription.",
+    "Dona Fátima says Mãe slept badly last night.",
+    "Mãe's walking frame needs new rubber feet.",
+    "The neurologist changed Mãe's dose.",
+    "Mãe refused her bath again today."
+   ]
+  },
+  {
+   "id": "mortgage",
+   "name": "Mortgage and bills",
+   "description": "The loan on our flat and regular bills: instalment, power, water, internet. Money set aside is not this.",
+   "starters": [
+    "The instalment goes out on the 5th each month.",
+    "Water bill is due next week.",
+    "Rate review letter arrived from the bank.",
+    "Gas and electricity together cost 140 euros.",
+    "Thinking about overpaying the loan with the tax refund.",
+    "Cancelled the extra TV package to trim bills."
+   ]
+  },
+  {
+   "id": "savings",
+   "name": "Savings",
+   "description": "Money I put aside: emergency fund, term deposits, Marta's university pot. Paying regular bills or the loan is not this.",
+   "starters": [
+    "Put 120 euros in the emergency account.",
+    "The deposit rate fell to 2 percent.",
+    "Marta's education pot is nearly at 4000.",
+    "We never touch the rainy day money.",
+    "Set up an automatic transfer on payday.",
+    "The cash cushion is about three months of outgoings."
+   ]
+  },
+  {
+   "id": "factory",
+   "name": "The factory",
+   "description": "My paid job at the furniture factory: closings, payroll, Teixeira, colleagues. Condo accounts are not this.",
+   "starters": [
+    "Quarter end reconciliations are due Thursday.",
+    "Teixeira wants the cost report earlier.",
+    "The warehouse count was off by twelve pallets.",
+    "Sónia's holiday leaves me with the payroll.",
+    "The new ERP screens are slower than the old ones.",
+    "Meeting with the auditors at 10 tomorrow."
+   ]
+  },
+  {
+   "id": "building",
+   "name": "The building",
+   "description": "My unpaid job as treasurer of our 12-flat building: fees, lift, cleaner, assemblies, owners.",
+   "starters": [
+    "Fees for the second quarter are overdue from three flats.",
+    "The assembly votes on the lift contract next month.",
+    "Booked the cleaner for the stairs and entrance.",
+    "Need quotes for repainting the entrance hall.",
+    "Sending the annual accounts to every owner.",
+    "Fire extinguishers are due for inspection."
+   ]
+  },
+  {
+   "id": "choir",
+   "name": "Choir",
+   "description": "Singing in the alto section: rehearsals, concerts, Henrique, scores. A sore throat on its own goes under my health.",
+   "starters": [
+    "Rehearsal on Wednesday is in the parish hall.",
+    "We are learning the Bruckner motet for spring.",
+    "Henrique wants the altos to blend more.",
+    "Collecting the concert tickets from the printer.",
+    "My part has a long held note at the end.",
+    "Choir dinner is after the last concert."
+   ]
+  },
+  {
+   "id": "marta",
+   "name": "Marta",
+   "description": "Our daughter Marta, 14: school, friends, her activities and her health. Things Rui and she do together can be both.",
+   "starters": [
+    "Marta has an English essay due Monday.",
+    "She joined the school robotics club.",
+    "Marta's friend Beatriz is coming for a sleepover.",
+    "Marta needs a signature on her trip form.",
+    "Marta's braces appointment was moved.",
+    "She will not eat breakfast before school."
+   ]
+  },
+  {
+   "id": "rui",
+   "name": "Rui",
+   "description": "My husband Rui: his shifts, our evenings, our marriage, what he does at home.",
+   "starters": [
+    "Rui is working the 5 am route tomorrow.",
+    "Date night with Rui on Friday.",
+    "Rui and I keep missing each other this week.",
+    "Rui's birthday is coming and I have no idea what to buy.",
+    "He fell asleep in front of the match again.",
+    "Rui hung the picture crooked and won't admit it."
+   ]
+  },
+  {
+   "id": "cabin",
+   "name": "The cabin",
+   "description": "The stone cabin in Gerês we are restoring: work, materials, quotes, trips there, and what it costs.",
+   "starters": [
+    "The Gerês cabin needs a damp course.",
+    "Ordered chestnut beams for the cabin ceiling.",
+    "We painted the cabin shutters green.",
+    "The water tank for the cabin is on order.",
+    "A farmer lets us park by the cabin track.",
+    "Cabin weekend, bringing sleeping bags."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "clear-myhealth-01",
+   "kind": "clear",
+   "title": "My lower back",
+   "facet": "",
+   "text": "My lower back is stiff again this morning.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-02",
+   "kind": "clear",
+   "title": "Blood pressure was",
+   "facet": "",
+   "text": "Blood pressure was 148 over 92 at the pharmacy today.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-03",
+   "kind": "clear",
+   "title": "Dra Pinto wants",
+   "facet": "",
+   "text": "Dra Pinto wants me back for blood tests in two weeks.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-04",
+   "kind": "clear",
+   "title": "Physio on Thursday",
+   "facet": "",
+   "text": "Physio on Thursday at 6 and the exercises are boring but I do them.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-05",
+   "kind": "clear",
+   "title": "Blood test Tuesday",
+   "facet": "F",
+   "text": "Blood test Tuesday, 8 am, fasting.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-06",
+   "kind": "clear",
+   "title": "Took the new",
+   "facet": "",
+   "text": "Took the new pill for pressure with breakfast and felt dizzy after.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-07",
+   "kind": "clear",
+   "title": "Still no pain",
+   "facet": "N",
+   "text": "Still no pain in my knee since the new shoes.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-08",
+   "kind": "clear",
+   "title": "Tenho dor de",
+   "facet": "X",
+   "text": "Tenho dor de cabeça desde manhã e o comprimido não ajudou.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-myhealth-09",
+   "kind": "clear",
+   "title": "Remind me to",
+   "facet": "P",
+   "text": "Remind me to book the eye check before my glasses get worse.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "clear-momcare-01",
+   "kind": "clear",
+   "title": "fell in the",
+   "facet": "",
+   "text": "Mãe fell in the kitchen on Sunday but only bruised her hip.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-02",
+   "kind": "clear",
+   "title": "Her tremor is",
+   "facet": "",
+   "text": "Her tremor is worse in the right hand this month, Mãe says.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-03",
+   "kind": "clear",
+   "title": "The neurologist in",
+   "facet": "",
+   "text": "The neurologist in Viseu moved Mãe's appointment to the 19th.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-04",
+   "kind": "clear",
+   "title": "keeps forgetting the",
+   "facet": "",
+   "text": "Mãe keeps forgetting the evening tablets so I set an alarm on her phone.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-05",
+   "kind": "clear",
+   "title": "patches pill organiser",
+   "facet": "L",
+   "text": "Mãe: patches, pill organiser, new cane.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-06",
+   "kind": "clear",
+   "title": "Dona Fátima starts",
+   "facet": "",
+   "text": "Dona Fátima starts Mondays at 9 to look after Mãe.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-07",
+   "kind": "clear",
+   "title": "didn't eat lunch",
+   "facet": "N",
+   "text": "Mãe didn't eat lunch again and says she isn't hungry.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-08",
+   "kind": "clear",
+   "title": "diz que não",
+   "facet": "X",
+   "text": "A Mãe diz que não quer cadeira de rodas mas o joelho está péssimo.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-momcare-09",
+   "kind": "clear",
+   "title": "Write a short",
+   "facet": "P",
+   "text": "Write a short message to Mãe's doctor listing her dizzy spells this week.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "clear-mortgage-01",
+   "kind": "clear",
+   "title": "The bank raised",
+   "facet": "",
+   "text": "The bank raised the mortgage instalment to 648 euros from next month.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-02",
+   "kind": "clear",
+   "title": "Variable rate again",
+   "facet": "",
+   "text": "Variable rate again, Euribor went up and so did we.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-03",
+   "kind": "clear",
+   "title": "Paid the electricity",
+   "facet": "",
+   "text": "Paid the electricity bill, 94 euros, due Friday.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-04",
+   "kind": "clear",
+   "title": "Eleven years left",
+   "facet": "",
+   "text": "Eleven years left on the loan if the rate stays.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-05",
+   "kind": "clear",
+   "title": "Instalment water power",
+   "facet": "L",
+   "text": "Instalment, water, power, internet, all due by the 8th.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-06",
+   "kind": "clear",
+   "title": "Should call the",
+   "facet": "",
+   "text": "Should call the bank about fixing the rate for three years.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-07",
+   "kind": "clear",
+   "title": "We did not",
+   "facet": "N",
+   "text": "We did not miss a single mortgage payment this year.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-08",
+   "kind": "clear",
+   "title": "A conta da",
+   "facet": "X",
+   "text": "A conta da água chegou e está cara, 61 euros.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-mortgage-09",
+   "kind": "clear",
+   "title": "Calculate what our",
+   "facet": "P",
+   "text": "Calculate what our mortgage instalment would be at 4 percent for 11 years.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "clear-savings-01",
+   "kind": "clear",
+   "title": "Moved 150 euros",
+   "facet": "",
+   "text": "Moved 150 euros into the emergency fund today.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-02",
+   "kind": "clear",
+   "title": "university fund reached",
+   "facet": "",
+   "text": "Marta's university fund reached 3200 euros.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-03",
+   "kind": "clear",
+   "title": "The emergency fund",
+   "facet": "",
+   "text": "The emergency fund covers about three months now.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-04",
+   "kind": "clear",
+   "title": "Opened a term",
+   "facet": "",
+   "text": "Opened a term deposit at 3 percent for six months.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-05",
+   "kind": "clear",
+   "title": "Emergency fund 150",
+   "facet": "F",
+   "text": "Emergency fund, 150 in, 4600 total.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-06",
+   "kind": "clear",
+   "title": "I want to",
+   "facet": "",
+   "text": "I want to save 400 a month by summer.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-07",
+   "kind": "clear",
+   "title": "We did not",
+   "facet": "N",
+   "text": "We did not touch the emergency fund this winter.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-08",
+   "kind": "clear",
+   "title": "A poupança em",
+   "facet": "X",
+   "text": "A poupança em março foi só 80 euros, muito pouco.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-savings-09",
+   "kind": "clear",
+   "title": "accounts for me",
+   "facet": "P",
+   "text": "Compare two savings accounts for me, one at 2 percent and one with a lock.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "clear-factory-01",
+   "kind": "clear",
+   "title": "Month end closing",
+   "facet": "",
+   "text": "Month end closing at the factory is Friday and the accruals are a mess.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-02",
+   "kind": "clear",
+   "title": "Senhor Teixeira asked",
+   "facet": "",
+   "text": "Senhor Teixeira asked for the supplier ledger by noon.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-03",
+   "kind": "clear",
+   "title": "Paulo from purchasing",
+   "facet": "",
+   "text": "Paulo from purchasing sent the invoices in the wrong order again.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-04",
+   "kind": "clear",
+   "title": "Rumour that the",
+   "facet": "",
+   "text": "Rumour that the factory cuts a shift in January.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-05",
+   "kind": "clear",
+   "title": "Inventory count payroll",
+   "facet": "L",
+   "text": "Inventory count, payroll run, supplier recon.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-06",
+   "kind": "clear",
+   "title": "Sónia is out",
+   "facet": "",
+   "text": "Sónia is out sick so I cover payroll this week.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-07",
+   "kind": "clear",
+   "title": "No overtime approved",
+   "facet": "N",
+   "text": "No overtime approved for the accounts team this month.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-08",
+   "kind": "clear",
+   "title": "Reunião às 8",
+   "facet": "X",
+   "text": "Reunião às 8 com o chefe sobre as contas do trimestre.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-factory-09",
+   "kind": "clear",
+   "title": "Rewrite this email",
+   "facet": "P",
+   "text": "Rewrite this email to Senhor Teixeira so it sounds firmer about the late timesheets.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "clear-building-01",
+   "kind": "clear",
+   "title": "Collected condo fees",
+   "facet": "",
+   "text": "Collected condo fees from 9 of 12 flats so far.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-02",
+   "kind": "clear",
+   "title": "The lift contract",
+   "facet": "",
+   "text": "The lift contract renewal is on the agenda for the March meeting.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-03",
+   "kind": "clear",
+   "title": "Sr Abílio in",
+   "facet": "",
+   "text": "Sr Abílio in 3B still owes two quarters of fees.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-04",
+   "kind": "clear",
+   "title": "The stairwell light",
+   "facet": "",
+   "text": "The stairwell light on the second floor needs a new sensor, quote is 85 euros.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-05",
+   "kind": "clear",
+   "title": "Condo to do",
+   "facet": "L",
+   "text": "Condo to do: fees list, cleaner invoice, lift quote.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-06",
+   "kind": "clear",
+   "title": "insurance renews in",
+   "facet": "",
+   "text": "The building insurance renews in May.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-07",
+   "kind": "clear",
+   "title": "Nobody has paid",
+   "facet": "N",
+   "text": "Nobody has paid the cleaning invoice yet.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-08",
+   "kind": "clear",
+   "title": "A assembleia do",
+   "facet": "X",
+   "text": "A assembleia do condomínio é dia 14 às 19h.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-building-09",
+   "kind": "clear",
+   "title": "Draft a notice",
+   "facet": "P",
+   "text": "Draft a notice for the front door about the water being cut on Tuesday morning.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "clear-choir-01",
+   "kind": "clear",
+   "title": "Rehearsal tonight at",
+   "facet": "",
+   "text": "Rehearsal tonight at 8 and we are doing the Fauré again.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-02",
+   "kind": "clear",
+   "title": "Henrique moved me",
+   "facet": "",
+   "text": "Maestro Henrique moved me to second altos.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-03",
+   "kind": "clear",
+   "title": "Our Christmas concert",
+   "facet": "",
+   "text": "Our Christmas concert is in the old church on the 20th.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-04",
+   "kind": "clear",
+   "title": "I can't hit",
+   "facet": "",
+   "text": "I can't hit the high note in the Magnificat.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-05",
+   "kind": "clear",
+   "title": "Alto part bars",
+   "facet": "F",
+   "text": "Alto part, bars 30 to 52, tonight.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-06",
+   "kind": "clear",
+   "title": "Lost my folder",
+   "facet": "",
+   "text": "Lost my folder of scores somewhere between the car and the hall.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-07",
+   "kind": "clear",
+   "title": "I didn't make",
+   "facet": "N",
+   "text": "I didn't make rehearsal last week and now I'm behind on the Latin.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-08",
+   "kind": "clear",
+   "title": "O ensaio de",
+   "facet": "X",
+   "text": "O ensaio de sábado foi cancelado por causa do órgão.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-choir-09",
+   "kind": "clear",
+   "title": "Give me a",
+   "facet": "P",
+   "text": "Give me a way to learn the alto line of Ave Verum faster on my own.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "clear-marta-01",
+   "kind": "clear",
+   "title": "got 16 in",
+   "facet": "",
+   "text": "Marta got 16 in maths on the test.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-02",
+   "kind": "clear",
+   "title": "The parents meeting",
+   "facet": "",
+   "text": "The parents meeting at Marta's school is on Wednesday at 6.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-03",
+   "kind": "clear",
+   "title": "wants to quit",
+   "facet": "",
+   "text": "Marta wants to quit volleyball and I think she is just tired.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-04",
+   "kind": "clear",
+   "title": "Her teacher says",
+   "facet": "",
+   "text": "Her teacher says Marta talks too much in biology.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-05",
+   "kind": "clear",
+   "title": "trip form 25",
+   "facet": "L",
+   "text": "Marta: trip form, 25 euros, signature.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-06",
+   "kind": "clear",
+   "title": "stayed over at",
+   "facet": "",
+   "text": "Marta stayed over at Beatriz's house last night.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-07",
+   "kind": "clear",
+   "title": "did not hand",
+   "facet": "N",
+   "text": "Marta did not hand in her history project on time.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-08",
+   "kind": "clear",
+   "title": "chegou tarde da",
+   "facet": "X",
+   "text": "A Marta chegou tarde da escola e nem disse olá.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-marta-09",
+   "kind": "clear",
+   "title": "Suggest some birthday",
+   "facet": "P",
+   "text": "Suggest some birthday present ideas for Marta, she turns 15 in April.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "clear-rui-01",
+   "kind": "clear",
+   "title": "cooked dinner tonight",
+   "facet": "",
+   "text": "Rui cooked dinner tonight and it was actually good.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-02",
+   "kind": "clear",
+   "title": "and I had",
+   "facet": "",
+   "text": "Rui and I had a silly fight about the dishwasher.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-03",
+   "kind": "clear",
+   "title": "Anniversary on Saturday",
+   "facet": "",
+   "text": "Anniversary on Saturday, Rui booked a table at the river place.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-04",
+   "kind": "clear",
+   "title": "drives the early",
+   "facet": "",
+   "text": "Rui drives the early bus so he leaves at 5.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-05",
+   "kind": "clear",
+   "title": "night shift again",
+   "facet": "F",
+   "text": "Rui, night shift again, back Sunday.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-06",
+   "kind": "clear",
+   "title": "snores so much",
+   "facet": "",
+   "text": "Rui snores so much I moved to the sofa.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-07",
+   "kind": "clear",
+   "title": "We haven't had",
+   "facet": "N",
+   "text": "We haven't had a proper date night since September.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-08",
+   "kind": "clear",
+   "title": "quer ver o",
+   "facet": "X",
+   "text": "O Rui quer ver o jogo e eu quero ver a série.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-rui-09",
+   "kind": "clear",
+   "title": "Write a short",
+   "facet": "P",
+   "text": "Write a short love note I can leave in Rui's lunchbox.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "clear-cabin-01",
+   "kind": "clear",
+   "title": "We cleared half",
+   "facet": "",
+   "text": "We cleared half the brambles around the cabin today.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-02",
+   "kind": "clear",
+   "title": "still has no",
+   "facet": "",
+   "text": "The Gerês cabin still has no running water.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-03",
+   "kind": "clear",
+   "title": "The stone mason",
+   "facet": "",
+   "text": "The stone mason quoted 5400 euros to rebuild the cabin's back wall.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-04",
+   "kind": "clear",
+   "title": "Roof tiles for",
+   "facet": "",
+   "text": "Roof tiles for the cabin arrive Saturday morning.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-05",
+   "kind": "clear",
+   "title": "roof tiles sand",
+   "facet": "L",
+   "text": "Cabin: roof tiles, sand, new door.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-06",
+   "kind": "clear",
+   "title": "We slept at",
+   "facet": "",
+   "text": "We slept at the cabin for the first time and it was freezing.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-07",
+   "kind": "clear",
+   "title": "No electricity at",
+   "facet": "N",
+   "text": "No electricity at the cabin before spring, the utility says.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-08",
+   "kind": "clear",
+   "title": "A cabana em",
+   "facet": "X",
+   "text": "A cabana em Gerês precisa de uma porta nova.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "clear-cabin-09",
+   "kind": "clear",
+   "title": "List the materials",
+   "facet": "P",
+   "text": "List the materials needed to build a wood stove chimney through a stone wall for our cabin.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "subtle-01",
+   "kind": "subtle",
+   "title": "Woke at 3",
+   "facet": "",
+   "text": "Woke at 3 again and stared at the ceiling until the alarm.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "subtle-02",
+   "kind": "subtle",
+   "title": "Had to sit",
+   "facet": "F",
+   "text": "Had to sit down twice on the stairs this morning.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "subtle-03",
+   "kind": "subtle",
+   "title": "The pharmacist said",
+   "facet": "",
+   "text": "The pharmacist said I should cut the salt.",
+   "tags": [
+    "myhealth"
+   ]
+  },
+  {
+   "id": "subtle-04",
+   "kind": "subtle",
+   "title": "Called at midnight",
+   "facet": "",
+   "text": "Called at midnight asking where Pai was, Mãe did.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "subtle-05",
+   "kind": "subtle",
+   "title": "Dona Fátima says",
+   "facet": "",
+   "text": "Dona Fátima says the handrail by the bath has to go in this week.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "subtle-06",
+   "kind": "subtle",
+   "title": "hands shook so",
+   "facet": "",
+   "text": "Mãe's hands shook so much the tea went all over the table.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "subtle-07",
+   "kind": "subtle",
+   "title": "Our monthly outgoings",
+   "facet": "",
+   "text": "Our monthly outgoings to the bank went up by 36 euros.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "subtle-08",
+   "kind": "subtle",
+   "title": "Signed up to",
+   "facet": "",
+   "text": "Signed up to a cheaper power tariff at last.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "subtle-09",
+   "kind": "subtle",
+   "title": "That letter with",
+   "facet": "",
+   "text": "That letter with the new rate table is still unopened.",
+   "tags": [
+    "mortgage"
+   ]
+  },
+  {
+   "id": "subtle-10",
+   "kind": "subtle",
+   "title": "The little cushion",
+   "facet": "",
+   "text": "The little cushion keeps growing, slowly, 50 at a time.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "subtle-11",
+   "kind": "subtle",
+   "title": "Nothing leaves the",
+   "facet": "N",
+   "text": "Nothing leaves the orange account unless the car dies.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "subtle-12",
+   "kind": "subtle",
+   "title": "The pot for",
+   "facet": "",
+   "text": "The pot for Marta's studies hit 4000.",
+   "tags": [
+    "savings"
+   ]
+  },
+  {
+   "id": "subtle-13",
+   "kind": "subtle",
+   "title": "Teixeira wants every",
+   "facet": "",
+   "text": "Teixeira wants every receipt for the Lisbon fair in one folder.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "subtle-14",
+   "kind": "subtle",
+   "title": "Closing the books",
+   "facet": "",
+   "text": "Closing the books again with half the team away.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "subtle-15",
+   "kind": "subtle",
+   "title": "Nobody has told",
+   "facet": "N",
+   "text": "Nobody has told us whether the second shift survives.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "subtle-16",
+   "kind": "subtle",
+   "title": "Number 14 finally",
+   "facet": "",
+   "text": "Number 14 finally agreed on a new cleaner.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "subtle-17",
+   "kind": "subtle",
+   "title": "The elevator man",
+   "facet": "",
+   "text": "The elevator man came and left without fixing anything again.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "subtle-18",
+   "kind": "subtle",
+   "title": "Sent the quotes",
+   "facet": "",
+   "text": "Sent the quotes for the roof gutters to all twelve flats.",
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "subtle-19",
+   "kind": "subtle",
+   "title": "Henrique says the",
+   "facet": "",
+   "text": "Henrique says the tenors rushed the entry in bar 40 again.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "subtle-20",
+   "kind": "subtle",
+   "title": "Practised breathing from",
+   "facet": "F",
+   "text": "Practised breathing from the diaphragm in the car park.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "subtle-21",
+   "kind": "subtle",
+   "title": "The sopranos have",
+   "facet": "",
+   "text": "The sopranos have taken my seat in the third row.",
+   "tags": [
+    "choir"
+   ]
+  },
+  {
+   "id": "subtle-22",
+   "kind": "subtle",
+   "title": "Beatriz's mum drove",
+   "facet": "",
+   "text": "Beatriz's mum drove her home from the match.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "subtle-23",
+   "kind": "subtle",
+   "title": "Fourteen going on",
+   "facet": "",
+   "text": "Fourteen going on thirty, she slammed the door when I asked about homework.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "subtle-24",
+   "kind": "subtle",
+   "title": "The science fair",
+   "facet": "",
+   "text": "The science fair is Friday and the volcano still looks like a pancake.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "subtle-25",
+   "kind": "subtle",
+   "title": "He left a",
+   "facet": "",
+   "text": "He left a note by the kettle saying see you at 3.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "subtle-26",
+   "kind": "subtle",
+   "title": "Twenty years next",
+   "facet": "",
+   "text": "Twenty years next month and he still leaves the cupboard doors open.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "subtle-27",
+   "kind": "subtle",
+   "title": "We watched the",
+   "facet": "",
+   "text": "We watched the whole series together and fell asleep on the sofa.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "subtle-28",
+   "kind": "subtle",
+   "title": "The old stone",
+   "facet": "",
+   "text": "The old stone walls up in the hills are finally dry.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "subtle-29",
+   "kind": "subtle",
+   "title": "Wood for the",
+   "facet": "",
+   "text": "Wood for the stove is stacked under the tarp up in Gerês.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "subtle-30",
+   "kind": "subtle",
+   "title": "Last weekend we",
+   "facet": "",
+   "text": "Last weekend we hauled sand up the track by wheelbarrow.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "multi-01",
+   "kind": "multi",
+   "title": "Physio at 6",
+   "facet": "",
+   "text": "Physio at 6 on Thursday.\nBuy oat milk and batteries.\nRehearsal at 8 in the parish hall.",
+   "tags": [
+    "myhealth",
+    "choir"
+   ],
+   "sentences": [
+    {
+     "text": "Physio at 6 on Thursday.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Buy oat milk and batteries.",
+     "tags": []
+    },
+    {
+     "text": "Rehearsal at 8 in the parish hall.",
+     "tags": [
+      "choir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-02",
+   "kind": "multi",
+   "title": "Month end closing",
+   "facet": "",
+   "text": "Month end closing is Friday so I will stay late.\nThe bus was packed and nobody said sorry.\nDona Fátima arrives at 9 on Monday to sit with Mãe.",
+   "tags": [
+    "factory",
+    "momcare"
+   ],
+   "sentences": [
+    {
+     "text": "Month end closing is Friday so I will stay late.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "The bus was packed and nobody said sorry.",
+     "tags": []
+    },
+    {
+     "text": "Dona Fátima arrives at 9 on Monday to sit with Mãe.",
+     "tags": [
+      "momcare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-03",
+   "kind": "multi",
+   "title": "It drizzled from",
+   "facet": "",
+   "text": "It drizzled from noon until dark.\nRui grilled sardines on the balcony.\nMarta read in her room all afternoon.",
+   "tags": [
+    "rui",
+    "marta"
+   ],
+   "sentences": [
+    {
+     "text": "It drizzled from noon until dark.",
+     "tags": []
+    },
+    {
+     "text": "Rui grilled sardines on the balcony.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Marta read in her room all afternoon.",
+     "tags": [
+      "marta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-04",
+   "kind": "multi",
+   "title": "Paid the water",
+   "facet": "",
+   "text": "Paid the water and power bills tonight.\nMoved 100 to the emergency fund.\nThen I watched half a documentary about owls.",
+   "tags": [
+    "mortgage",
+    "savings"
+   ],
+   "sentences": [
+    {
+     "text": "Paid the water and power bills tonight.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Moved 100 to the emergency fund.",
+     "tags": [
+      "savings"
+     ]
+    },
+    {
+     "text": "Then I watched half a documentary about owls.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-05",
+   "kind": "multi",
+   "title": "is on the",
+   "facet": "C",
+   "text": "Rui is on the early route again.\nHe says the roof tiles reach the cabin on Saturday.\nWe stopped for coffee at a place with a parrot.",
+   "tags": [
+    "rui",
+    "cabin"
+   ],
+   "sentences": [
+    {
+     "text": "Rui is on the early route again.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "He says the roof tiles reach the cabin on Saturday.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "We stopped for coffee at a place with a parrot.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-06",
+   "kind": "multi",
+   "title": "My blood pressure",
+   "facet": "",
+   "text": "My blood pressure tablets are nearly finished.\nNeed stamps and a birthday card.\nThe lift inspector comes Tuesday.",
+   "tags": [
+    "myhealth",
+    "building"
+   ],
+   "sentences": [
+    {
+     "text": "My blood pressure tablets are nearly finished.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Need stamps and a birthday card.",
+     "tags": []
+    },
+    {
+     "text": "The lift inspector comes Tuesday.",
+     "tags": [
+      "building"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-07",
+   "kind": "multi",
+   "title": "Windows need cleaning",
+   "facet": "",
+   "text": "Windows need cleaning before the rain returns.\nMaestro Henrique gave us the new Latin text.\nMãe's scan results come back on the 22nd.",
+   "tags": [
+    "choir",
+    "momcare"
+   ],
+   "sentences": [
+    {
+     "text": "Windows need cleaning before the rain returns.",
+     "tags": []
+    },
+    {
+     "text": "Maestro Henrique gave us the new Latin text.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "Mãe's scan results come back on the 22nd.",
+     "tags": [
+      "momcare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-08",
+   "kind": "multi",
+   "title": "The bank letter",
+   "facet": "",
+   "text": "The bank letter says the rate goes up in April.\nNo parking near the school as usual.\nMarta has a maths test on Monday.",
+   "tags": [
+    "mortgage",
+    "marta"
+   ],
+   "sentences": [
+    {
+     "text": "The bank letter says the rate goes up in April.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "No parking near the school as usual.",
+     "tags": []
+    },
+    {
+     "text": "Marta has a maths test on Monday.",
+     "tags": [
+      "marta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-09",
+   "kind": "multi",
+   "title": "A dog barked",
+   "facet": "",
+   "text": "A dog barked at the postman for ten minutes.\nSenhor Teixeira moved the meeting to 8.\nMy knee clicked all the way down the hill.",
+   "tags": [
+    "factory",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "A dog barked at the postman for ten minutes.",
+     "tags": []
+    },
+    {
+     "text": "Senhor Teixeira moved the meeting to 8.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "My knee clicked all the way down the hill.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-10",
+   "kind": "multi",
+   "title": "rang from the",
+   "facet": "C",
+   "text": "Rui rang from the depot.\nHe says the cabin gutters can wait until May.\nDinner was pasta again.",
+   "tags": [
+    "rui",
+    "cabin"
+   ],
+   "sentences": [
+    {
+     "text": "Rui rang from the depot.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "He says the cabin gutters can wait until May.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "Dinner was pasta again.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-11",
+   "kind": "multi",
+   "title": "Anniversary dinner on",
+   "facet": "",
+   "text": "Anniversary dinner on Saturday with Rui.\nCheck the savings statement on Monday.\nWash the car before then.",
+   "tags": [
+    "rui",
+    "savings"
+   ],
+   "sentences": [
+    {
+     "text": "Anniversary dinner on Saturday with Rui.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Check the savings statement on Monday.",
+     "tags": [
+      "savings"
+     ]
+    },
+    {
+     "text": "Wash the car before then.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-12",
+   "kind": "multi",
+   "title": "Condo assembly agenda",
+   "facet": "",
+   "text": "Condo assembly agenda is still not printed.\nAsk the neighbour about the ladder.\nSing through the alto line twice before bed.",
+   "tags": [
+    "building",
+    "choir"
+   ],
+   "sentences": [
+    {
+     "text": "Condo assembly agenda is still not printed.",
+     "tags": [
+      "building"
+     ]
+    },
+    {
+     "text": "Ask the neighbour about the ladder.",
+     "tags": []
+    },
+    {
+     "text": "Sing through the alto line twice before bed.",
+     "tags": [
+      "choir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-13",
+   "kind": "multi",
+   "title": "Rain stopped finally",
+   "facet": "F",
+   "text": "Rain stopped, finally.\nFinished the payroll run before lunch.\nMarta needs a new gym bag for Friday.",
+   "tags": [
+    "factory",
+    "marta"
+   ],
+   "sentences": [
+    {
+     "text": "Rain stopped, finally.",
+     "tags": []
+    },
+    {
+     "text": "Finished the payroll run before lunch.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "Marta needs a new gym bag for Friday.",
+     "tags": [
+      "marta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-14",
+   "kind": "multi",
+   "title": "promised to fix",
+   "facet": "N",
+   "text": "Rui promised to fix the shelf and has not.\nSoup is on the stove and smells good.\nSlept badly and my neck is stiff.",
+   "tags": [
+    "rui",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Rui promised to fix the shelf and has not.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Soup is on the stove and smells good.",
+     "tags": []
+    },
+    {
+     "text": "Slept badly and my neck is stiff.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-15",
+   "kind": "multi",
+   "title": "The term deposit",
+   "facet": "",
+   "text": "The term deposit matures in June.\nDra Pinto wants a blood test before then.\nBuy bread on the way home.",
+   "tags": [
+    "savings",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "The term deposit matures in June.",
+     "tags": [
+      "savings"
+     ]
+    },
+    {
+     "text": "Dra Pinto wants a blood test before then.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Buy bread on the way home.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-16",
+   "kind": "multi",
+   "title": "Petrol is cheaper",
+   "facet": "",
+   "text": "Petrol is cheaper in Barcelos.\nDriving to Viseu on Saturday to see Mãe.\nThe tiles for the cabin still need paying for.",
+   "tags": [
+    "momcare",
+    "cabin"
+   ],
+   "sentences": [
+    {
+     "text": "Petrol is cheaper in Barcelos.",
+     "tags": []
+    },
+    {
+     "text": "Driving to Viseu on Saturday to see Mãe.",
+     "tags": [
+      "momcare"
+     ]
+    },
+    {
+     "text": "The tiles for the cabin still need paying for.",
+     "tags": [
+      "cabin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-17",
+   "kind": "multi",
+   "title": "The sopranos are",
+   "facet": "",
+   "text": "The sopranos are flat in the Gloria.\nRain tapped the window all evening.\nRui is asleep on the sofa already.",
+   "tags": [
+    "choir",
+    "rui"
+   ],
+   "sentences": [
+    {
+     "text": "The sopranos are flat in the Gloria.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "Rain tapped the window all evening.",
+     "tags": []
+    },
+    {
+     "text": "Rui is asleep on the sofa already.",
+     "tags": [
+      "rui"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-18",
+   "kind": "multi",
+   "title": "The cat next",
+   "facet": "",
+   "text": "The cat next door sat on my car.\nPaid the lift contractor from the condo account.\nElectricity went up 11 euros this month.",
+   "tags": [
+    "building",
+    "mortgage"
+   ],
+   "sentences": [
+    {
+     "text": "The cat next door sat on my car.",
+     "tags": []
+    },
+    {
+     "text": "Paid the lift contractor from the condo account.",
+     "tags": [
+      "building"
+     ]
+    },
+    {
+     "text": "Electricity went up 11 euros this month.",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-19",
+   "kind": "multi",
+   "title": "Closing numbers are",
+   "facet": "",
+   "text": "Closing numbers are out by 200 euros.\nNice sunset though.\nMarta's teacher emailed about the trip money.",
+   "tags": [
+    "factory",
+    "marta"
+   ],
+   "sentences": [
+    {
+     "text": "Closing numbers are out by 200 euros.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "Nice sunset though.",
+     "tags": []
+    },
+    {
+     "text": "Marta's teacher emailed about the trip money.",
+     "tags": [
+      "marta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-20",
+   "kind": "multi",
+   "title": "Pasta night at",
+   "facet": "",
+   "text": "Pasta night at 7.\nWe need a mason before October.\nThe loan statement shows 10 years and 11 months left.",
+   "tags": [
+    "cabin",
+    "mortgage"
+   ],
+   "sentences": [
+    {
+     "text": "Pasta night at 7.",
+     "tags": []
+    },
+    {
+     "text": "We need a mason before October.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "The loan statement shows 10 years and 11 months left.",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-21",
+   "kind": "multi",
+   "title": "Cannot stop coughing",
+   "facet": "",
+   "text": "Cannot stop coughing at night.\nMãe's patches arrived at the pharmacy.\nHenrique cancelled the Sunday rehearsal.",
+   "tags": [
+    "myhealth",
+    "momcare",
+    "choir"
+   ],
+   "sentences": [
+    {
+     "text": "Cannot stop coughing at night.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Mãe's patches arrived at the pharmacy.",
+     "tags": [
+      "momcare"
+     ]
+    },
+    {
+     "text": "Henrique cancelled the Sunday rehearsal.",
+     "tags": [
+      "choir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-22",
+   "kind": "multi",
+   "title": "The concert programme",
+   "facet": "",
+   "text": "The concert programme is final.\nPaulo sent the stock list late.\nThe sums on the condo fees finally add up.",
+   "tags": [
+    "choir",
+    "factory",
+    "building"
+   ],
+   "sentences": [
+    {
+     "text": "The concert programme is final.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "Paulo sent the stock list late.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "The sums on the condo fees finally add up.",
+     "tags": [
+      "building"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-23",
+   "kind": "multi",
+   "title": "The fund for",
+   "facet": "",
+   "text": "The fund for Marta's studies now has 4100.\nRui and I are skipping the party.\nMãe's carer is off on Friday.",
+   "tags": [
+    "savings",
+    "rui",
+    "momcare"
+   ],
+   "sentences": [
+    {
+     "text": "The fund for Marta's studies now has 4100.",
+     "tags": [
+      "savings"
+     ]
+    },
+    {
+     "text": "Rui and I are skipping the party.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Mãe's carer is off on Friday.",
+     "tags": [
+      "momcare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-24",
+   "kind": "multi",
+   "title": "Water off Tuesday",
+   "facet": "",
+   "text": "Water off Tuesday according to the notice I posted at the entrance.\nMarta has volleyball at 5.\nMy eye check is booked for the 3rd.",
+   "tags": [
+    "building",
+    "marta",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Water off Tuesday according to the notice I posted at the entrance.",
+     "tags": [
+      "building"
+     ]
+    },
+    {
+     "text": "Marta has volleyball at 5.",
+     "tags": [
+      "marta"
+     ]
+    },
+    {
+     "text": "My eye check is booked for the 3rd.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-25",
+   "kind": "multi",
+   "title": "The physio gave",
+   "facet": "",
+   "text": "The physio gave me new stretches for the shoulder.\nTeixeira said no promotions this year.\nThe instalment goes out on Friday.",
+   "tags": [
+    "myhealth",
+    "factory",
+    "mortgage"
+   ],
+   "sentences": [
+    {
+     "text": "The physio gave me new stretches for the shoulder.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Teixeira said no promotions this year.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "The instalment goes out on Friday.",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-26",
+   "kind": "multi",
+   "title": "door arrived and",
+   "facet": "",
+   "text": "The cabin door arrived and it is too small.\nMãe wants to come up for Easter.\nMarta found a job ad for a summer camp.",
+   "tags": [
+    "cabin",
+    "momcare",
+    "marta"
+   ],
+   "sentences": [
+    {
+     "text": "The cabin door arrived and it is too small.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "Mãe wants to come up for Easter.",
+     "tags": [
+      "momcare"
+     ]
+    },
+    {
+     "text": "Marta found a job ad for a summer camp.",
+     "tags": [
+      "marta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-27",
+   "kind": "multi",
+   "title": "Rate fixed for",
+   "facet": "",
+   "text": "Rate fixed for three years, signed today.\nSinging tonight, Latin only.\nRui is cooking so I get an hour free.",
+   "tags": [
+    "mortgage",
+    "choir",
+    "rui"
+   ],
+   "sentences": [
+    {
+     "text": "Rate fixed for three years, signed today.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Singing tonight, Latin only.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "Rui is cooking so I get an hour free.",
+     "tags": [
+      "rui"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-28",
+   "kind": "multi",
+   "title": "is working a",
+   "facet": "",
+   "text": "Rui is working a double on Saturday.\nMarta lost her bus pass.\nPut 60 in the rainy day fund.",
+   "tags": [
+    "rui",
+    "marta",
+    "savings"
+   ],
+   "sentences": [
+    {
+     "text": "Rui is working a double on Saturday.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Marta lost her bus pass.",
+     "tags": [
+      "marta"
+     ]
+    },
+    {
+     "text": "Put 60 in the rainy day fund.",
+     "tags": [
+      "savings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-29",
+   "kind": "multi",
+   "title": "Sent the accounts",
+   "facet": "",
+   "text": "Sent the accounts to all owners.\nMãe has a new tremor in the left hand.\nFiscal year end is at the factory next week.",
+   "tags": [
+    "building",
+    "momcare",
+    "factory"
+   ],
+   "sentences": [
+    {
+     "text": "Sent the accounts to all owners.",
+     "tags": [
+      "building"
+     ]
+    },
+    {
+     "text": "Mãe has a new tremor in the left hand.",
+     "tags": [
+      "momcare"
+     ]
+    },
+    {
+     "text": "Fiscal year end is at the factory next week.",
+     "tags": [
+      "factory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-30",
+   "kind": "multi",
+   "title": "Cleaned the stove",
+   "facet": "",
+   "text": "Cleaned the stove pipe at the cabin.\nMoved 200 to savings.\nDra Pinto says the cough is nothing serious.",
+   "tags": [
+    "cabin",
+    "savings",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Cleaned the stove pipe at the cabin.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "Moved 200 to savings.",
+     "tags": [
+      "savings"
+     ]
+    },
+    {
+     "text": "Dra Pinto says the cough is nothing serious.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-31",
+   "kind": "multi",
+   "title": "Pressure was 140",
+   "facet": "",
+   "text": "Pressure was 140 over 90 today.\nMarta wants lasagna for her birthday.\nMãe's carer says her appetite is better.",
+   "tags": [
+    "myhealth",
+    "marta",
+    "momcare"
+   ],
+   "sentences": [
+    {
+     "text": "Pressure was 140 over 90 today.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Marta wants lasagna for her birthday.",
+     "tags": [
+      "marta"
+     ]
+    },
+    {
+     "text": "Mãe's carer says her appetite is better.",
+     "tags": [
+      "momcare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-32",
+   "kind": "multi",
+   "title": "Month end done",
+   "facet": "",
+   "text": "Month end done at last.\nRui brought flowers for no reason.\nChoir tickets sold out in two days.",
+   "tags": [
+    "factory",
+    "rui",
+    "choir"
+   ],
+   "sentences": [
+    {
+     "text": "Month end done at last.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "Rui brought flowers for no reason.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Choir tickets sold out in two days.",
+     "tags": [
+      "choir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-33",
+   "kind": "multi",
+   "title": "Alto sectional on",
+   "facet": "",
+   "text": "Alto sectional on Sunday morning.\nMortgage instalment leaves on the 5th.\nThe cabin keys are with Rui's brother.",
+   "tags": [
+    "choir",
+    "mortgage",
+    "cabin"
+   ],
+   "sentences": [
+    {
+     "text": "Alto sectional on Sunday morning.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "Mortgage instalment leaves on the 5th.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "The cabin keys are with Rui's brother.",
+     "tags": [
+      "cabin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-34",
+   "kind": "multi",
+   "title": "reads under the",
+   "facet": "F",
+   "text": "Teacher says Marta reads under the desk.\nSr Abílio paid his fees in cash.\nDra Pinto's nurse rang about my results.",
+   "tags": [
+    "marta",
+    "building",
+    "myhealth"
+   ],
+   "sentences": [
+    {
+     "text": "Teacher says Marta reads under the desk.",
+     "tags": [
+      "marta"
+     ]
+    },
+    {
+     "text": "Sr Abílio paid his fees in cash.",
+     "tags": [
+      "building"
+     ]
+    },
+    {
+     "text": "Dra Pinto's nurse rang about my results.",
+     "tags": [
+      "myhealth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-35",
+   "kind": "multi",
+   "title": "Concrete mixer is",
+   "facet": "F",
+   "text": "Concrete mixer is rented for Saturday at the cabin.\nTook the evening pill with water.\nMarta's friend is sleeping over tonight.",
+   "tags": [
+    "cabin",
+    "myhealth",
+    "marta"
+   ],
+   "sentences": [
+    {
+     "text": "Concrete mixer is rented for Saturday at the cabin.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "Took the evening pill with water.",
+     "tags": [
+      "myhealth"
+     ]
+    },
+    {
+     "text": "Marta's friend is sleeping over tonight.",
+     "tags": [
+      "marta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-36",
+   "kind": "multi",
+   "title": "fell asleep during",
+   "facet": "",
+   "text": "Mãe fell asleep during the call.\nRumour says half the night shift goes.\nPut 80 in the emergency fund.",
+   "tags": [
+    "momcare",
+    "factory",
+    "savings"
+   ],
+   "sentences": [
+    {
+     "text": "Mãe fell asleep during the call.",
+     "tags": [
+      "momcare"
+     ]
+    },
+    {
+     "text": "Rumour says half the night shift goes.",
+     "tags": [
+      "factory"
+     ]
+    },
+    {
+     "text": "Put 80 in the emergency fund.",
+     "tags": [
+      "savings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-37",
+   "kind": "multi",
+   "title": "Opened a second",
+   "facet": "",
+   "text": "Opened a second pot for emergencies.\nHenrique handed out the new scores.\nRui is on the night route this week.",
+   "tags": [
+    "savings",
+    "choir",
+    "rui"
+   ],
+   "sentences": [
+    {
+     "text": "Opened a second pot for emergencies.",
+     "tags": [
+      "savings"
+     ]
+    },
+    {
+     "text": "Henrique handed out the new scores.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "Rui is on the night route this week.",
+     "tags": [
+      "rui"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-38",
+   "kind": "multi",
+   "title": "Ainda faltam duas",
+   "facet": "X",
+   "text": "Ainda faltam duas assinaturas para o condomínio.\nO Rui anda muito cansado.\nQue frio hoje.",
+   "tags": [
+    "building",
+    "rui"
+   ],
+   "sentences": [
+    {
+     "text": "Ainda faltam duas assinaturas para o condomínio.",
+     "tags": [
+      "building"
+     ]
+    },
+    {
+     "text": "O Rui anda muito cansado.",
+     "tags": [
+      "rui"
+     ]
+    },
+    {
+     "text": "Que frio hoje.",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "multi-39",
+   "kind": "multi",
+   "title": "wants a phone",
+   "facet": "",
+   "text": "Marta wants a phone upgrade.\nThe gas bill came and it is 78 euros.\nClosing at the factory is Thursday.",
+   "tags": [
+    "marta",
+    "mortgage",
+    "factory"
+   ],
+   "sentences": [
+    {
+     "text": "Marta wants a phone upgrade.",
+     "tags": [
+      "marta"
+     ]
+    },
+    {
+     "text": "The gas bill came and it is 78 euros.",
+     "tags": [
+      "mortgage"
+     ]
+    },
+    {
+     "text": "Closing at the factory is Thursday.",
+     "tags": [
+      "factory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-40",
+   "kind": "multi",
+   "title": "brother is bringing",
+   "facet": "",
+   "text": "Rui's brother is bringing the trailer to the cabin.\nChoir lunch next week at Café Lago.\nThe instalment leaves on Monday.",
+   "tags": [
+    "cabin",
+    "choir",
+    "mortgage"
+   ],
+   "sentences": [
+    {
+     "text": "Rui's brother is bringing the trailer to the cabin.",
+     "tags": [
+      "cabin"
+     ]
+    },
+    {
+     "text": "Choir lunch next week at Café Lago.",
+     "tags": [
+      "choir"
+     ]
+    },
+    {
+     "text": "The instalment leaves on Monday.",
+     "tags": [
+      "mortgage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "kind": "overlap",
+   "title": "out of the",
+   "facet": "",
+   "text": "Helping Mãe out of the bath wrecked my back again.",
+   "tags": [
+    "myhealth",
+    "momcare"
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "kind": "overlap",
+   "title": "My blood pressure",
+   "facet": "",
+   "text": "My blood pressure is up and the neurologist visit for Mãe is making it worse.",
+   "tags": [
+    "myhealth",
+    "momcare"
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "kind": "overlap",
+   "title": "I have not",
+   "facet": "N",
+   "text": "I have not slept since Mãe's fall and my head is pounding.",
+   "tags": [
+    "myhealth",
+    "momcare"
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "kind": "overlap",
+   "title": "Dra Pinto says",
+   "facet": "",
+   "text": "Dra Pinto says I should stop lifting Mãe, but who else will do it?",
+   "tags": [
+    "myhealth",
+    "momcare"
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "kind": "overlap",
+   "title": "Took 300 from",
+   "facet": "",
+   "text": "Took 300 from the emergency fund to cover the extra mortgage instalment.",
+   "tags": [
+    "mortgage",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "kind": "overlap",
+   "title": "If the rate",
+   "facet": "",
+   "text": "If the rate climbs again we eat into savings just to pay the bank.",
+   "tags": [
+    "mortgage",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "kind": "overlap",
+   "title": "and then moved",
+   "facet": "",
+   "text": "Paid the bills and then moved the leftover 90 into the savings pot.",
+   "tags": [
+    "mortgage",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "kind": "overlap",
+   "title": "transfer this month",
+   "facet": "",
+   "text": "Skipped the savings transfer this month because the electricity bill was huge.",
+   "tags": [
+    "mortgage",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "kind": "overlap",
+   "title": "Did the condo",
+   "facet": "",
+   "text": "Did the condo accounts at my desk at the factory during lunch.",
+   "tags": [
+    "factory",
+    "building"
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "kind": "overlap",
+   "title": "Senhor Teixeira saw",
+   "facet": "",
+   "text": "Senhor Teixeira saw the building invoices on my screen and was not happy.",
+   "tags": [
+    "factory",
+    "building"
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "kind": "overlap",
+   "title": "Missed the condo",
+   "facet": "",
+   "text": "Missed the condo assembly because month end at work ran until 9.",
+   "tags": [
+    "factory",
+    "building"
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "kind": "overlap",
+   "title": "Help me find",
+   "facet": "P",
+   "text": "Help me find time to do the condo accounts on my lunch break at the factory.",
+   "tags": [
+    "factory",
+    "building"
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "kind": "overlap",
+   "title": "had a shouting",
+   "facet": "",
+   "text": "Rui and Marta had a shouting match about her phone.",
+   "tags": [
+    "marta",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "kind": "overlap",
+   "title": "to drive the",
+   "facet": "",
+   "text": "Rui is teaching Marta to drive the little Fiat in the car park.",
+   "tags": [
+    "marta",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-15",
+   "kind": "overlap",
+   "title": "volleyball final because",
+   "facet": "",
+   "text": "Rui missed Marta's volleyball final because of his shift.",
+   "tags": [
+    "marta",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-16",
+   "kind": "overlap",
+   "title": "and I never",
+   "facet": "",
+   "text": "Marta says Rui and I never stop bickering.",
+   "tags": [
+    "marta",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-17",
+   "kind": "overlap",
+   "title": "We took 2000",
+   "facet": "",
+   "text": "We took 2000 out of savings for the mason at the cabin.",
+   "tags": [
+    "cabin",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-18",
+   "kind": "overlap",
+   "title": "eats everything we",
+   "facet": "",
+   "text": "The cabin eats everything we put in the fund.",
+   "tags": [
+    "cabin",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-19",
+   "kind": "overlap",
+   "title": "left for the",
+   "facet": "N",
+   "text": "No more savings left for the cabin windows before the autumn.",
+   "tags": [
+    "cabin",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-20",
+   "kind": "overlap",
+   "title": "Put aside 120",
+   "facet": "",
+   "text": "Put aside 120 this month just for cabin materials.",
+   "tags": [
+    "cabin",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-21",
+   "kind": "overlap",
+   "title": "My throat is",
+   "facet": "",
+   "text": "My throat is raw and I cannot sing the Gloria.",
+   "tags": [
+    "choir",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-22",
+   "kind": "overlap",
+   "title": "Henrique says my",
+   "facet": "",
+   "text": "Henrique says my breathing is shallow and Dra Pinto agreed.",
+   "tags": [
+    "choir",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-23",
+   "kind": "overlap",
+   "title": "Had to leave",
+   "facet": "",
+   "text": "Had to leave rehearsal early because of the dizziness.",
+   "tags": [
+    "choir",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-24",
+   "kind": "overlap",
+   "title": "Singing seems to",
+   "facet": "",
+   "text": "Singing seems to help my back more than the physio.",
+   "tags": [
+    "choir",
+    "myhealth"
+   ]
+  },
+  {
+   "id": "overlap-25",
+   "kind": "overlap",
+   "title": "cuts a shift",
+   "facet": "",
+   "text": "If the factory cuts a shift I cannot see how we pay the loan.",
+   "tags": [
+    "factory",
+    "mortgage"
+   ]
+  },
+  {
+   "id": "overlap-26",
+   "kind": "overlap",
+   "title": "Teixeira refused the",
+   "facet": "",
+   "text": "Teixeira refused the raise and the bank wants more every month.",
+   "tags": [
+    "factory",
+    "mortgage"
+   ]
+  },
+  {
+   "id": "overlap-27",
+   "kind": "overlap",
+   "title": "The bonus at",
+   "facet": "",
+   "text": "The bonus at the factory is the only reason the instalment is safe this year.",
+   "tags": [
+    "factory",
+    "mortgage"
+   ]
+  },
+  {
+   "id": "overlap-28",
+   "kind": "overlap",
+   "title": "Worried that a",
+   "facet": "",
+   "text": "Worried that a layoff would mean we lose the flat payments.",
+   "tags": [
+    "factory",
+    "mortgage"
+   ]
+  },
+  {
+   "id": "overlap-29",
+   "kind": "overlap",
+   "title": "to the neurologist",
+   "facet": "",
+   "text": "Rui drove Mãe to the neurologist and waited three hours.",
+   "tags": [
+    "momcare",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-30",
+   "kind": "overlap",
+   "title": "diz que a",
+   "facet": "X",
+   "text": "Rui diz que a Mãe devia vir morar connosco.",
+   "tags": [
+    "momcare",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-31",
+   "kind": "overlap",
+   "title": "fixed the ramp",
+   "facet": "",
+   "text": "Rui fixed the ramp at Mãe's door on Sunday.",
+   "tags": [
+    "momcare",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-32",
+   "kind": "overlap",
+   "title": "and asks for",
+   "facet": "",
+   "text": "Mãe adores Rui and asks for him whenever she is confused.",
+   "tags": [
+    "momcare",
+    "rui"
+   ]
+  },
+  {
+   "id": "overlap-33",
+   "kind": "overlap",
+   "title": "Another 200 went",
+   "facet": "",
+   "text": "Another 200 went into Marta's university fund this month.",
+   "tags": [
+    "marta",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-34",
+   "kind": "overlap",
+   "title": "found out about",
+   "facet": "",
+   "text": "Marta found out about her fund and now wants a gap year.",
+   "tags": [
+    "marta",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-35",
+   "kind": "overlap",
+   "title": "university fund is",
+   "facet": "",
+   "text": "Marta's university fund is short so she is picking cheaper subjects.",
+   "tags": [
+    "marta",
+    "savings"
+   ]
+  },
+  {
+   "id": "overlap-36",
+   "kind": "overlap",
+   "title": "Birthday money from",
+   "facet": "",
+   "text": "Birthday money from the aunts went into Marta's studies pot.",
+   "tags": [
+    "marta",
+    "savings"
+   ]
+  },
+  {
+   "id": "distractor-001",
+   "kind": "distractor",
+   "title": "Rain is forecast",
+   "facet": "",
+   "text": "Rain is forecast for the whole weekend.",
+   "tags": []
+  },
+  {
+   "id": "distractor-002",
+   "kind": "distractor",
+   "title": "The bakery on",
+   "facet": "",
+   "text": "The bakery on the corner ran out of rolls by 8.",
+   "tags": []
+  },
+  {
+   "id": "distractor-003",
+   "kind": "distractor",
+   "title": "Milk eggs sponges",
+   "facet": "L",
+   "text": "Milk, eggs, sponges, washing powder.",
+   "tags": []
+  },
+  {
+   "id": "distractor-004",
+   "kind": "distractor",
+   "title": "The man at",
+   "facet": "",
+   "text": "The man at the fish counter had a great hat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-005",
+   "kind": "distractor",
+   "title": "Tomato prices are",
+   "facet": "",
+   "text": "Tomato prices are crazy this week.",
+   "tags": []
+  },
+  {
+   "id": "distractor-006",
+   "kind": "distractor",
+   "title": "Our street smells",
+   "facet": "",
+   "text": "Our street smells of fresh bread on Sundays.",
+   "tags": []
+  },
+  {
+   "id": "distractor-007",
+   "kind": "distractor",
+   "title": "Found a euro",
+   "facet": "",
+   "text": "Found a euro coin under the sofa.",
+   "tags": []
+  },
+  {
+   "id": "distractor-008",
+   "kind": "distractor",
+   "title": "The neighbour's dog",
+   "facet": "",
+   "text": "The neighbour's dog barked at the mailman again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-009",
+   "kind": "distractor",
+   "title": "Cloudy and cold",
+   "facet": "F",
+   "text": "Cloudy and cold, took a scarf.",
+   "tags": []
+  },
+  {
+   "id": "distractor-010",
+   "kind": "distractor",
+   "title": "Which tea is",
+   "facet": "",
+   "text": "Which tea is better, green or black?",
+   "tags": []
+  },
+  {
+   "id": "distractor-011",
+   "kind": "distractor",
+   "title": "Translate this sentence",
+   "facet": "P",
+   "text": "Translate this sentence into French for me, the cat sat on the mat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-012",
+   "kind": "distractor",
+   "title": "Tell me a",
+   "facet": "P",
+   "text": "Tell me a recipe for lentil stew with no meat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-013",
+   "kind": "distractor",
+   "title": "Que dia lindo",
+   "facet": "X",
+   "text": "Que dia lindo hoje.",
+   "tags": []
+  },
+  {
+   "id": "distractor-014",
+   "kind": "distractor",
+   "title": "O café estava",
+   "facet": "X",
+   "text": "O café estava fechado à hora do almoço.",
+   "tags": []
+  },
+  {
+   "id": "distractor-015",
+   "kind": "distractor",
+   "title": "Ran out of",
+   "facet": "",
+   "text": "Ran out of printer ink again.",
+   "tags": []
+  },
+  {
+   "id": "distractor-016",
+   "kind": "distractor",
+   "title": "My phone screen",
+   "facet": "",
+   "text": "My phone screen has a new crack.",
+   "tags": []
+  },
+  {
+   "id": "distractor-017",
+   "kind": "distractor",
+   "title": "The shop assistant",
+   "facet": "",
+   "text": "The shop assistant spoke too softly to hear.",
+   "tags": []
+  },
+  {
+   "id": "distractor-018",
+   "kind": "distractor",
+   "title": "Trains to Porto",
+   "facet": "",
+   "text": "Trains to Porto were delayed by twenty minutes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-019",
+   "kind": "distractor",
+   "title": "Windows are foggy",
+   "facet": "",
+   "text": "Windows are foggy this morning.",
+   "tags": []
+  },
+  {
+   "id": "distractor-020",
+   "kind": "distractor",
+   "title": "Fixing the kitchen",
+   "facet": "",
+   "text": "Fixing the kitchen tap with a spare washer took five minutes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-021",
+   "kind": "distractor",
+   "title": "No parking anywhere",
+   "facet": "N",
+   "text": "No parking anywhere near the market today.",
+   "tags": []
+  },
+  {
+   "id": "distractor-022",
+   "kind": "distractor",
+   "title": "The sunset over",
+   "facet": "",
+   "text": "The sunset over the river was orange and pink.",
+   "tags": []
+  },
+  {
+   "id": "distractor-023",
+   "kind": "distractor",
+   "title": "The postman left",
+   "facet": "",
+   "text": "The postman left a parcel with the neighbour.",
+   "tags": []
+  },
+  {
+   "id": "distractor-024",
+   "kind": "distractor",
+   "title": "Looked for my",
+   "facet": "",
+   "text": "Looked for my keys for ten minutes, they were in my coat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-025",
+   "kind": "distractor",
+   "title": "Long queue at",
+   "facet": "F",
+   "text": "Long queue at the post office.",
+   "tags": []
+  },
+  {
+   "id": "distractor-026",
+   "kind": "distractor",
+   "title": "Found a good",
+   "facet": "",
+   "text": "Found a good podcast about volcanoes.",
+   "tags": []
+  },
+  {
+   "id": "distractor-027",
+   "kind": "distractor",
+   "title": "The new bookshop",
+   "facet": "",
+   "text": "The new bookshop on the square smells of wood.",
+   "tags": []
+  },
+  {
+   "id": "distractor-028",
+   "kind": "distractor",
+   "title": "Frozen peas rice",
+   "facet": "L",
+   "text": "Frozen peas, rice, olive oil.",
+   "tags": []
+  },
+  {
+   "id": "distractor-029",
+   "kind": "distractor",
+   "title": "It is trash",
+   "facet": "",
+   "text": "It is trash day tomorrow.",
+   "tags": []
+  },
+  {
+   "id": "distractor-030",
+   "kind": "distractor",
+   "title": "I bought three",
+   "facet": "",
+   "text": "I bought three lemons and only needed one.",
+   "tags": []
+  },
+  {
+   "id": "distractor-031",
+   "kind": "distractor",
+   "title": "Wipe the stove",
+   "facet": "L",
+   "text": "Wipe the stove and take out the recycling.",
+   "tags": []
+  },
+  {
+   "id": "distractor-032",
+   "kind": "distractor",
+   "title": "What is the",
+   "facet": "P",
+   "text": "What is the capital of Australia?",
+   "tags": []
+  },
+  {
+   "id": "distractor-033",
+   "kind": "distractor",
+   "title": "Summarise the plot",
+   "facet": "P",
+   "text": "Summarise the plot of Don Quixote in five lines.",
+   "tags": []
+  },
+  {
+   "id": "distractor-034",
+   "kind": "distractor",
+   "title": "The old woman",
+   "facet": "",
+   "text": "The old woman at the café feeds the pigeons every morning.",
+   "tags": []
+  },
+  {
+   "id": "distractor-035",
+   "kind": "distractor",
+   "title": "A stranger on",
+   "facet": "",
+   "text": "A stranger on the tram dropped his glove and I ran after him.",
+   "tags": []
+  },
+  {
+   "id": "distractor-036",
+   "kind": "distractor",
+   "title": "Hot chocolate tastes",
+   "facet": "",
+   "text": "Hot chocolate tastes better in a thick mug.",
+   "tags": []
+  },
+  {
+   "id": "distractor-037",
+   "kind": "distractor",
+   "title": "Some days the",
+   "facet": "",
+   "text": "Some days the sky looks like wet cement.",
+   "tags": []
+  },
+  {
+   "id": "distractor-038",
+   "kind": "distractor",
+   "title": "My umbrella flipped",
+   "facet": "",
+   "text": "My umbrella flipped inside out in the wind.",
+   "tags": []
+  },
+  {
+   "id": "distractor-039",
+   "kind": "distractor",
+   "title": "Not a single",
+   "facet": "N",
+   "text": "Not a single cloud today.",
+   "tags": []
+  },
+  {
+   "id": "distractor-040",
+   "kind": "distractor",
+   "title": "Quase esqueci o",
+   "facet": "X",
+   "text": "Quase esqueci o chapéu em casa.",
+   "tags": []
+  },
+  {
+   "id": "distractor-041",
+   "kind": "distractor",
+   "title": "Pão com queijo",
+   "facet": "X",
+   "text": "Pão com queijo e um galão para o pequeno-almoço.",
+   "tags": []
+  },
+  {
+   "id": "distractor-042",
+   "kind": "distractor",
+   "title": "The street lights",
+   "facet": "",
+   "text": "The street lights came on before six.",
+   "tags": []
+  },
+  {
+   "id": "distractor-043",
+   "kind": "distractor",
+   "title": "The ironing pile",
+   "facet": "",
+   "text": "The ironing pile is almost as tall as me.",
+   "tags": []
+  },
+  {
+   "id": "distractor-044",
+   "kind": "distractor",
+   "title": "Spent ten minutes",
+   "facet": "",
+   "text": "Spent ten minutes trying to open a jar.",
+   "tags": []
+  },
+  {
+   "id": "distractor-045",
+   "kind": "distractor",
+   "title": "Our plant on",
+   "facet": "",
+   "text": "Our plant on the window finally flowered.",
+   "tags": []
+  },
+  {
+   "id": "distractor-046",
+   "kind": "distractor",
+   "title": "An hour on",
+   "facet": "",
+   "text": "An hour on the sofa with a blanket and nothing else.",
+   "tags": []
+  },
+  {
+   "id": "distractor-047",
+   "kind": "distractor",
+   "title": "The sales at",
+   "facet": "",
+   "text": "The sales at the shoe shop end Friday.",
+   "tags": []
+  },
+  {
+   "id": "distractor-048",
+   "kind": "distractor",
+   "title": "The ice cream",
+   "facet": "",
+   "text": "The ice cream van plays the same tune every afternoon.",
+   "tags": []
+  },
+  {
+   "id": "distractor-049",
+   "kind": "distractor",
+   "title": "Why does the",
+   "facet": "",
+   "text": "Why does the wifi drop whenever it rains?",
+   "tags": []
+  },
+  {
+   "id": "distractor-050",
+   "kind": "distractor",
+   "title": "Might repaint the",
+   "facet": "",
+   "text": "Might repaint the hallway yellow one day.",
+   "tags": []
+  },
+  {
+   "id": "distractor-051",
+   "kind": "distractor",
+   "title": "Is it ok",
+   "facet": "P",
+   "text": "Is it ok to freeze cooked rice?",
+   "tags": []
+  },
+  {
+   "id": "distractor-052",
+   "kind": "distractor",
+   "title": "Write a haiku",
+   "facet": "P",
+   "text": "Write a haiku about autumn leaves.",
+   "tags": []
+  },
+  {
+   "id": "distractor-053",
+   "kind": "distractor",
+   "title": "Sunday football on",
+   "facet": "",
+   "text": "Sunday football on the radio in the café.",
+   "tags": []
+  },
+  {
+   "id": "distractor-054",
+   "kind": "distractor",
+   "title": "Crossed the old",
+   "facet": "",
+   "text": "Crossed the old bridge twice by mistake.",
+   "tags": []
+  },
+  {
+   "id": "distractor-055",
+   "kind": "distractor",
+   "title": "Stars were clear",
+   "facet": "",
+   "text": "Stars were clear above the hills.",
+   "tags": []
+  },
+  {
+   "id": "distractor-056",
+   "kind": "distractor",
+   "title": "The waiter remembered",
+   "facet": "",
+   "text": "The waiter remembered my order from last week.",
+   "tags": []
+  },
+  {
+   "id": "distractor-057",
+   "kind": "distractor",
+   "title": "A fox ran",
+   "facet": "",
+   "text": "A fox ran across the road near the roundabout.",
+   "tags": []
+  },
+  {
+   "id": "distractor-058",
+   "kind": "distractor",
+   "title": "Fresh paint smell",
+   "facet": "",
+   "text": "Fresh paint smell at the café next door.",
+   "tags": []
+  },
+  {
+   "id": "distractor-059",
+   "kind": "distractor",
+   "title": "New sneakers are",
+   "facet": "",
+   "text": "New sneakers are bright white.",
+   "tags": []
+  },
+  {
+   "id": "distractor-060",
+   "kind": "distractor",
+   "title": "There was a",
+   "facet": "",
+   "text": "There was a big crowd at the street fair.",
+   "tags": []
+  },
+  {
+   "id": "distractor-061",
+   "kind": "distractor",
+   "title": "Burnt the toast",
+   "facet": "",
+   "text": "Burnt the toast, opened the window.",
+   "tags": []
+  },
+  {
+   "id": "distractor-062",
+   "kind": "distractor",
+   "title": "The radio played",
+   "facet": "",
+   "text": "The radio played the same song four times.",
+   "tags": []
+  },
+  {
+   "id": "distractor-063",
+   "kind": "distractor",
+   "title": "Have not seen",
+   "facet": "N",
+   "text": "Have not seen a single swallow this spring.",
+   "tags": []
+  },
+  {
+   "id": "distractor-064",
+   "kind": "distractor",
+   "title": "Cousin Zé sent",
+   "facet": "",
+   "text": "Cousin Zé sent a photo of his new boat.",
+   "tags": []
+  },
+  {
+   "id": "distractor-065",
+   "kind": "distractor",
+   "title": "Autumn light makes",
+   "facet": "",
+   "text": "Autumn light makes the river look like tin.",
+   "tags": []
+  },
+  {
+   "id": "distractor-066",
+   "kind": "distractor",
+   "title": "The cat from",
+   "facet": "",
+   "text": "The cat from across the road sleeps on our bins.",
+   "tags": []
+  },
+  {
+   "id": "distractor-067",
+   "kind": "distractor",
+   "title": "The tailor shortened",
+   "facet": "",
+   "text": "The tailor shortened my coat sleeves by two fingers.",
+   "tags": []
+  },
+  {
+   "id": "distractor-068",
+   "kind": "distractor",
+   "title": "Got the wrong",
+   "facet": "",
+   "text": "Got the wrong change at the kiosk but said nothing.",
+   "tags": []
+  },
+  {
+   "id": "distractor-069",
+   "kind": "distractor",
+   "title": "Wind blew the",
+   "facet": "",
+   "text": "Wind blew the plastic chairs over on the terrace.",
+   "tags": []
+  },
+  {
+   "id": "distractor-070",
+   "kind": "distractor",
+   "title": "The film started",
+   "facet": "",
+   "text": "The film started late and ended early.",
+   "tags": []
+  },
+  {
+   "id": "distractor-071",
+   "kind": "distractor",
+   "title": "Walked home the",
+   "facet": "",
+   "text": "Walked home the long way past the fountain.",
+   "tags": []
+  },
+  {
+   "id": "distractor-072",
+   "kind": "distractor",
+   "title": "A boy in",
+   "facet": "",
+   "text": "A boy in the park taught his grandad to play marbles.",
+   "tags": []
+  },
+  {
+   "id": "distractor-073",
+   "kind": "distractor",
+   "title": "Ate an orange",
+   "facet": "",
+   "text": "Ate an orange on the bench in the sun.",
+   "tags": []
+  },
+  {
+   "id": "distractor-074",
+   "kind": "distractor",
+   "title": "Late bus again",
+   "facet": "F",
+   "text": "Late bus again, got soaked.",
+   "tags": []
+  },
+  {
+   "id": "distractor-075",
+   "kind": "distractor",
+   "title": "Bom dia vizinha",
+   "facet": "X",
+   "text": "Bom dia vizinha, tudo bem?",
+   "tags": []
+  },
+  {
+   "id": "distractor-076",
+   "kind": "distractor",
+   "title": "Nada de novo",
+   "facet": "X",
+   "text": "Nada de novo por aqui.",
+   "tags": []
+  },
+  {
+   "id": "distractor-077",
+   "kind": "distractor",
+   "title": "Compare two prices",
+   "facet": "P",
+   "text": "Compare two prices for a kettle, 25 euros against 32.",
+   "tags": []
+  },
+  {
+   "id": "distractor-078",
+   "kind": "distractor",
+   "title": "My cousin's wedding",
+   "facet": "",
+   "text": "My cousin's wedding photos finally arrived.",
+   "tags": []
+  },
+  {
+   "id": "distractor-079",
+   "kind": "distractor",
+   "title": "Lent my umbrella",
+   "facet": "",
+   "text": "Lent my umbrella and never got it back.",
+   "tags": []
+  },
+  {
+   "id": "distractor-080",
+   "kind": "distractor",
+   "title": "Waiting for the",
+   "facet": "F",
+   "text": "Waiting for the oven to heat up.",
+   "tags": []
+  },
+  {
+   "id": "distractor-081",
+   "kind": "distractor",
+   "title": "Envelope glue tastes",
+   "facet": "",
+   "text": "Envelope glue tastes awful.",
+   "tags": []
+  },
+  {
+   "id": "distractor-082",
+   "kind": "distractor",
+   "title": "Almond cake is",
+   "facet": "",
+   "text": "Almond cake is on special in the bakery.",
+   "tags": []
+  },
+  {
+   "id": "distractor-083",
+   "kind": "distractor",
+   "title": "The garden centre",
+   "facet": "",
+   "text": "The garden centre has rosemary for two euros.",
+   "tags": []
+  },
+  {
+   "id": "distractor-084",
+   "kind": "distractor",
+   "title": "Streets were empty",
+   "facet": "",
+   "text": "Streets were empty at noon during the match.",
+   "tags": []
+  },
+  {
+   "id": "distractor-085",
+   "kind": "distractor",
+   "title": "Saw a heron",
+   "facet": "",
+   "text": "Saw a heron standing in the shallow river.",
+   "tags": []
+  },
+  {
+   "id": "distractor-086",
+   "kind": "distractor",
+   "title": "Cannot find the",
+   "facet": "N",
+   "text": "Cannot find the matching sock.",
+   "tags": []
+  },
+  {
+   "id": "distractor-087",
+   "kind": "distractor",
+   "title": "New neighbours across",
+   "facet": "",
+   "text": "New neighbours across the street painted their door green.",
+   "tags": []
+  },
+  {
+   "id": "distractor-088",
+   "kind": "distractor",
+   "title": "Teach me three",
+   "facet": "P",
+   "text": "Teach me three basic words in Italian.",
+   "tags": []
+  },
+  {
+   "id": "distractor-089",
+   "kind": "distractor",
+   "title": "Waited ten minutes",
+   "facet": "",
+   "text": "Waited ten minutes for a table, then left.",
+   "tags": []
+  },
+  {
+   "id": "distractor-090",
+   "kind": "distractor",
+   "title": "The kiosk man",
+   "facet": "",
+   "text": "The kiosk man says it will snow in the mountains.",
+   "tags": []
+  },
+  {
+   "id": "distractor-091",
+   "kind": "distractor",
+   "title": "Tuesday market has",
+   "facet": "",
+   "text": "Tuesday market has the best chestnuts.",
+   "tags": []
+  },
+  {
+   "id": "distractor-092",
+   "kind": "distractor",
+   "title": "Scraped the ice",
+   "facet": "",
+   "text": "Scraped the ice off the windscreen with a card.",
+   "tags": []
+  },
+  {
+   "id": "distractor-093",
+   "kind": "distractor",
+   "title": "The washing machine",
+   "facet": "",
+   "text": "The washing machine makes a funny noise on spin.",
+   "tags": []
+  },
+  {
+   "id": "distractor-094",
+   "kind": "distractor",
+   "title": "Bought wool socks",
+   "facet": "",
+   "text": "Bought wool socks for the cold nights.",
+   "tags": []
+  },
+  {
+   "id": "distractor-095",
+   "kind": "distractor",
+   "title": "The library closes",
+   "facet": "",
+   "text": "The library closes at 7 on Fridays.",
+   "tags": []
+  },
+  {
+   "id": "distractor-096",
+   "kind": "distractor",
+   "title": "Pigeons on the",
+   "facet": "",
+   "text": "Pigeons on the roof across the way never sleep.",
+   "tags": []
+  },
+  {
+   "id": "trap-01",
+   "kind": "trap",
+   "title": "My colleague Sónia",
+   "facet": "",
+   "text": "My colleague Sónia says her mother has a tremor too.",
+   "tags": []
+  },
+  {
+   "id": "trap-02",
+   "kind": "trap",
+   "title": "The news said",
+   "facet": "",
+   "text": "The news said the bank rate will rise in spring across Europe.",
+   "tags": []
+  },
+  {
+   "id": "trap-03",
+   "kind": "trap",
+   "title": "A neighbour in",
+   "facet": "",
+   "text": "A neighbour in the next street lost her roof in the storm and had to use her savings.",
+   "tags": []
+  },
+  {
+   "id": "trap-04",
+   "kind": "trap",
+   "title": "Costa scored twice",
+   "facet": "",
+   "text": "Rui Costa scored twice last night.",
+   "tags": []
+  },
+  {
+   "id": "trap-05",
+   "kind": "trap",
+   "title": "Fado is sung",
+   "facet": "",
+   "text": "Fado is sung in a particular style with a Portuguese guitar.",
+   "tags": []
+  },
+  {
+   "id": "trap-06",
+   "kind": "trap",
+   "title": "Blood pressure is",
+   "facet": "",
+   "text": "Blood pressure is the force of blood against artery walls.",
+   "tags": []
+  },
+  {
+   "id": "trap-07",
+   "kind": "trap",
+   "title": "Sr Abílio told",
+   "facet": "",
+   "text": "Sr Abílio told me his wife's mortgage is almost paid off.",
+   "tags": []
+  },
+  {
+   "id": "trap-08",
+   "kind": "trap",
+   "title": "Paulo's brother lost",
+   "facet": "",
+   "text": "Paulo's brother lost his job at a furniture factory in Guimarães last year.",
+   "tags": []
+  },
+  {
+   "id": "trap-09",
+   "kind": "trap",
+   "title": "from the bakery",
+   "facet": "",
+   "text": "Marta from the bakery got engaged.",
+   "tags": []
+  },
+  {
+   "id": "trap-10",
+   "kind": "trap",
+   "title": "next door was",
+   "facet": "",
+   "text": "The choir next door was singing so loudly the cat ran off.",
+   "tags": []
+  },
+  {
+   "id": "trap-11",
+   "kind": "trap",
+   "title": "My friend Lena",
+   "facet": "",
+   "text": "My friend Lena says cabin fever hits her every February.",
+   "tags": []
+  },
+  {
+   "id": "trap-12",
+   "kind": "trap",
+   "title": "The article said",
+   "facet": "",
+   "text": "The article said condo fees in Lisbon rose 10 percent.",
+   "tags": []
+  },
+  {
+   "id": "trap-13",
+   "kind": "trap",
+   "title": "In the film",
+   "facet": "",
+   "text": "In the film the daughter looks after her ailing mother in a village.",
+   "tags": []
+  },
+  {
+   "id": "trap-14",
+   "kind": "trap",
+   "title": "Dr Okoro on",
+   "facet": "",
+   "text": "Dr Okoro on the radio said back pain is very common after 40.",
+   "tags": []
+  },
+  {
+   "id": "trap-15",
+   "kind": "trap",
+   "title": "Someone on the",
+   "facet": "",
+   "text": "Someone on the forum asked if you can save 500 euros a month on one salary.",
+   "tags": []
+  },
+  {
+   "id": "trap-16",
+   "kind": "trap",
+   "title": "Ana na farmácia",
+   "facet": "X",
+   "text": "Ana na farmácia disse que a mãe dela em Viseu está melhor.",
+   "tags": []
+  },
+  {
+   "id": "trap-17",
+   "kind": "trap",
+   "title": "in that travel",
+   "facet": "",
+   "text": "The stone cabin in that travel programme had no electricity either.",
+   "tags": []
+  },
+  {
+   "id": "trap-18",
+   "kind": "trap",
+   "title": "Sónia says her",
+   "facet": "N",
+   "text": "Sónia says her husband does not do a single thing around the house.",
+   "tags": []
+  },
+  {
+   "id": "trap-19",
+   "kind": "trap",
+   "title": "Explain in two",
+   "facet": "P",
+   "text": "Explain in two lines how variable rate mortgages work for a beginner.",
+   "tags": []
+  },
+  {
+   "id": "trap-20",
+   "kind": "trap",
+   "title": "has a fever",
+   "facet": "",
+   "text": "Marta has a fever and is home from school today.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "trap-21",
+   "kind": "trap",
+   "title": "back pain kept",
+   "facet": "",
+   "text": "Rui's back pain kept him on the sofa all Sunday.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "trap-22",
+   "kind": "trap",
+   "title": "Took out a",
+   "facet": "",
+   "text": "Took out a small loan from the credit union for the cabin roof.",
+   "tags": [
+    "cabin"
+   ]
+  },
+  {
+   "id": "trap-23",
+   "kind": "trap",
+   "title": "The lift in",
+   "facet": "",
+   "text": "The lift in the hospital where Mãe had her scan was broken, so I carried her bag up four floors.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "trap-24",
+   "kind": "trap",
+   "title": "electricity bill online",
+   "facet": "",
+   "text": "Paid Mãe's electricity bill online for her.",
+   "tags": [
+    "momcare"
+   ]
+  },
+  {
+   "id": "trap-25",
+   "kind": "trap",
+   "title": "physio for her",
+   "facet": "",
+   "text": "Marta's physio for her ankle starts on Tuesday.",
+   "tags": [
+    "marta"
+   ]
+  },
+  {
+   "id": "trap-26",
+   "kind": "trap",
+   "title": "hummed the Fauré",
+   "facet": "",
+   "text": "Rui hummed the Fauré tune all through breakfast.",
+   "tags": [
+    "rui"
+   ]
+  },
+  {
+   "id": "trap-27",
+   "kind": "trap",
+   "title": "Stairwell paint at",
+   "facet": "",
+   "text": "Stairwell paint at the factory is peeling, I told Paulo.",
+   "tags": [
+    "factory"
+   ]
+  },
+  {
+   "id": "trap-28",
+   "kind": "trap",
+   "title": "school asked me",
+   "facet": "F",
+   "text": "Marta's school asked me to be treasurer of the parents association.",
+   "tags": [
+    "marta"
+   ]
+  }
+ ]
+}

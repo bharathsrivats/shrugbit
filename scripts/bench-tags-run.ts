@@ -11,7 +11,7 @@
  *   set    v1 | v2 | v3 | v4 | v5 | v6 | v7 | v8 (each of v4 to v8 was written code-blind and fixed by SHA-256 before its first run; their first runs are in bench/results, and v3 to v8 are now development sets)
  *   mode   mixed: v1 tags that exist as starters are used as starters, the rest are made (v1 only) | custom: every tag is made
  *   flow   first: tags made before the notes arrive | later: notes sorted first, tags made after, then the re-sort
- *   area   shipped: typed-only tags go under "other" | auto: filed under the area the person's own examples land in (the Tags page does this
+ *   area   shipped: typed-only tags go under "other" | votes: the rule before 3 December 2026 | auto: filed under the area the person's own examples land in (the Tags page does this
  *          when the examples come from the vault) | a silo name
  *   taps   also answer every other waiting sentence as the person would, re-sort, and score the untouched half
  *   quiet  print no sentences (use on blind sets: numbers only)
@@ -30,12 +30,13 @@ import { addItem } from '../src/context/vault.js';
 import { analyzeVault, type FileAnalysis, type SpanView } from '../src/sentinel/analyze.js';
 import { sweep } from '../src/sentinel/sweep.js';
 import * as state from '../src/sentinel/state.js';
-import { STRICTNESS_MARGIN, compileWhitelist, createTag, listTags, setStrictness, type Strictness } from '../src/context/tags.js';
+import { STRICTNESS_MARGIN, chooseTagArea, compileWhitelist, createTag, listTags, setStrictness, type Strictness } from '../src/context/tags.js';
 import { createGrant, loadGrants, updateGrantScope } from '../src/connect/grants.js';
 import { createTag as makeTag, teachTag } from '../src/context/tags.js';
 import { viewFor } from '../src/sentinel/policy.js';
+import { helperCandidates } from '../src/connect/helper.js';
 import { TAG_THRESHOLDS } from '../src/sentinel/tagger.js';
-import { SILOS, SUBS, bucketMatches, isSilo, type Silo } from '../src/context/silo.js';
+import { SILOS, SILO_INFO, SUBS, bucketMatches, isSilo, ruleSilos, type Silo } from '../src/context/silo.js';
 import { adjudicateTags, settle, type RawAnswer } from '../src/sentinel/adjudicate.js';
 import { spanGate } from '../src/sentinel/policy.js';
 import { Tagger, fitRidge, tagPrefix, type TrainExample } from '../src/sentinel/tagger.js';
@@ -46,6 +47,10 @@ import { embed } from '../src/understand/ollama.js';
 import { contextText } from '../src/sentinel/embed-sort.js';
 import { modelPiece } from '../src/sentinel/analyze.js';
 import { splitClauses } from './bench-tags-mech-lib.js';
+import { leansOnBefore } from '../src/sentinel/follow-on.js';
+import { sortSentences } from '../src/sentinel/sweep.js';
+import { endpoint } from '../src/understand/ollama.js';
+import { SILO_INFO } from '../src/context/silo.js';
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
 const MODEL = arg('--embed', 'embeddinggemma:300m-qat-q8_0');
@@ -64,6 +69,10 @@ const ADJUDICATE = arg('--adjudicate', '');
 /** --dump FILE: every sentence's tag evidence (best tags in order, margin, runner-up score) with its true tags, for an offline search of the delivery rule (development sets only: a rule found this way is claimed on a set it never saw). */
 const DUMP = arg('--dump', '');
 const PROBE = arg('--probe', '');
+/** --areas FILE: every sentence's final areas, state and deliveries, with the areas of its true tags (development sets only). */
+const AREAS = arg('--areas', '');
+/** --context FILE: the neighbour-context experiment for sentences that lean on the one before (bench/results/follow-on-context-2026-12-03/RESULT.md). */
+const CONTEXT = arg('--context', '');
 const PROBE_CLAUSES = process.argv.includes('--probe-clauses');
 const CACHE_ONLY = process.argv.includes('--embed-cache-only');
 // Every adjudicated sentence with its labels, the tagger's evidence and the model's raw answer, so rules can be compared offline.
@@ -105,6 +114,11 @@ async function loadSet(): Promise<{ items: Item[]; tags: UserTag[]; errors: stri
   if (SET === 'v7') { const m = await import('./bench-tags-v7.js'); return { items: m.TAG_ITEMS_V7 as Item[], tags: m.USER_TAGS_V7, errors: m.validateTagsV7() }; }
   if (SET === 'v8') { const m = await import('./bench-tags-v8.js'); return { items: m.TAG_ITEMS_V8 as Item[], tags: m.USER_TAGS_V8, errors: m.validateTagsV8() }; }
   if (SET === 'v9a') { const m = await import('./bench-tags-v9a.js'); return { items: m.TAG_ITEMS_V9A as Item[], tags: m.USER_TAGS_V9A, errors: m.validateTagsV9A() }; }
+  if (SET === 'v10') { const m = await import('./bench-tags-v10.js'); return { items: m.TAG_ITEMS_V10 as Item[], tags: m.USER_TAGS_V10, errors: m.validateTagsV10() }; }
+  if (SET === 'v11') { const m = await import('./bench-tags-v11.js'); return { items: m.TAG_ITEMS_V11 as Item[], tags: m.USER_TAGS_V11, errors: m.validateTagsV11() }; }
+  if (SET === 'v12a') { const m = await import('./bench-tags-v12a.js'); return { items: m.TAG_ITEMS_V12A as Item[], tags: m.USER_TAGS_V12A, errors: m.validateTagsV12A() }; }
+  if (SET === 'v12b') { const m = await import('./bench-tags-v12b.js'); return { items: m.TAG_ITEMS_V12B as Item[], tags: m.USER_TAGS_V12B, errors: m.validateTagsV12B() }; }
+  if (SET === 'v12c') { const m = await import('./bench-tags-v12c.js'); return { items: m.TAG_ITEMS_V12C as Item[], tags: m.USER_TAGS_V12C, errors: m.validateTagsV12C() }; }
   if (SET === 'v9b') { const m = await import('./bench-tags-v9b.js'); return { items: m.TAG_ITEMS_V9B as Item[], tags: m.USER_TAGS_V9B, errors: m.validateTagsV9B() }; }
   if (SET === 'v9c') { const m = await import('./bench-tags-v9c.js'); return { items: m.TAG_ITEMS_V9C as Item[], tags: m.USER_TAGS_V9C, errors: m.validateTagsV9C() }; }
   if (SET === 'v6') { const m = await import('./bench-tags-v6.js'); return { items: m.TAG_ITEMS_V6 as Item[], tags: m.USER_TAGS_V6, errors: m.validateTagsV6() }; }
@@ -189,10 +203,16 @@ function score(rows: Row[], label: string): void {
 function areaFor(root: string, t: UserTag, starterKeys: Map<string, string[]>): Silo {
   if (AREA === 'shipped') return 'other';
   if (isSilo(AREA)) return AREA;
-  // auto: the area most of the tag's own examples were filed in, as /api/tags/create does with ticked sentences
-  const votes = new Map<Silo, number>();
-  for (const a of analyzeVault(root)) for (const s of a.spans) if (starterKeys.get(t.id)?.includes(s.key) && s.silo !== 'other') votes.set(s.silo, (votes.get(s.silo) ?? 0) + 1);
-  return [...votes.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] ?? 'other';
+  const sorted: Silo[] = [];
+  for (const a of analyzeVault(root)) for (const s of a.spans) if (starterKeys.get(t.id)?.includes(s.key)) sorted.push(s.silo);
+  // votes: the rule before 3 December 2026 (the area most of the tag's own examples were filed in)
+  if (AREA === 'votes') {
+    const votes = new Map<Silo, number>();
+    for (const s of sorted) if (s !== 'other') votes.set(s, (votes.get(s) ?? 0) + 1);
+    return [...votes.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] ?? 'other';
+  }
+  // auto: what /api/tags/create does with ticked sentences (context/tags.ts, chooseTagArea)
+  return chooseTagArea({ name: t.name, description: t.description, examples: t.starters, exampleAreas: sorted, lockedSign: x => ruleSilos(x).silos }).silo;
 }
 
 async function main() {
@@ -205,7 +225,7 @@ async function main() {
     for (const it of set.items) files.set(addItem({ kind: 'note', title: it.title, text: it.text, share: 'personal' }, root).id, it);
     // The tag's own examples enter the vault as notes when the area is chosen by them; scoring ignores them.
     const starterFiles = new Map<string, Array<{ fileId: string; text: string }>>();
-    if (AREA === 'auto') for (const t of set.tags) starterFiles.set(t.id, t.starters.map(text => ({ fileId: addItem({ kind: 'note', title: `${t.name} example`, text, share: 'personal' }, root).id, text })));
+    if (AREA === 'auto' || AREA === 'votes') for (const t of set.tags) starterFiles.set(t.id, t.starters.map(text => ({ fileId: addItem({ kind: 'note', title: `${t.name} example`, text, share: 'personal' }, root).id, text })));
     const unmatched = { n: 0 };
     let ids = new Map<string, string>();
     const make = (starterKeys: Map<string, string[]>) => {
@@ -261,6 +281,14 @@ async function main() {
         adjScore(after, root, ids);
       }
     }
+    if (AREAS) {
+      // Every sentence's final areas and state at the last strictness scored, with the areas its true tags stand for (control 292's cost).
+      const areaOf = new Map([...ids.entries()].map(([u, p]) => [u, listTags(root).find(t => t.id === p)?.buckets[0]?.split('/')[0] ?? 'other'] as const));
+      const rows = rowsOf(root, files, apps, unmatched).map(r => ({ id: r.item.id, kind: r.item.kind, note: r.file.id, text: r.text, truth: [...r.truth], truthAreas: [...new Set([...r.truth].map(t => areaOf.get(t) ?? 'other'))], silos: r.span.silos, state: r.span.state, source: r.span.source, byModelOnly: r.span.byModelOnly, to: r.to, held: r.held }));
+      fs.writeFileSync(AREAS, JSON.stringify(rows));
+      console.log(`areas of ${rows.length} sentences written to ${AREAS}`);
+    }
+    if (CONTEXT) await contextArm(root, files, apps, ids, unmatched);
     if (PROBE) await probe(root, files, apps, ids, unmatched);
     if (unmatched.n) console.log(`\nnote: ${unmatched.n} sentence(s) could not be matched to a per-sentence label; the note's labels were used`);
     if (TAPS) await taps(root, files, apps, ids, unmatched);
@@ -329,6 +357,94 @@ function adjScore(rows: Row[], root: string, ids: Map<string, string>): void {
 }
 
 /**
+ * The neighbour-context experiment (RESULT.md in bench/results/follow-on-context-2026-12-03). For every sentence that leans on the one
+ * before and has an eligible earlier piece in its paragraph, the area sorter and the tag model (first embedder, rebuilt as the probe
+ * does) read it with at most the two pieces before it, marked. The verdicts combine as the bar says; deliveries are recomputed with the
+ * real gate. Nothing here changes the product.
+ */
+async function contextArm(root: string, files: Map<string, Item>, apps: Parameters<typeof rowsOf>[2], ids: Map<string, string>, unmatched: { n: number }) {
+  setStrictness('strict', root);
+  const ep = endpoint();
+  if (!ep.local) throw new Error('context: runs only with a model server on this computer');
+  const tags = listTags(root);
+  const classes = tags.map(t => t.id);
+  const at = new Map(classes.map((c, i) => [c, i]));
+  const onehot = (id: string) => { const y = new Float32Array(classes.length); const i = at.get(id); if (i !== undefined) y[i] = 1; return y; };
+  const prefix = tagPrefix(MODEL);
+  const emb = async (texts: string[]) => { const out: Float32Array[] = []; for (let i = 0; i < texts.length; i += 32) out.push(...await embed(MODEL, texts.slice(i, i + 32).map(t => `${prefix}${t}`))); return out; };
+  const stock = stockExamples().sort;
+  const yours = withoutChest(tagExamples(root), e => e.text, 'tag examples', root);
+  const lv = await emb([...stock.map(e => e[0]), ...yours.map(e => e.text)]);
+  const examples: TrainExample[] = [];
+  stock.forEach((e, i) => examples.push({ v: lv[i], y: onehot(starterTagOfBucket(e[1])), w: 1 }));
+  yours.forEach((e, i) => examples.push({ v: lv[stock.length + i], y: onehot(e.tag), w: e.weight }));
+  const tagger = new Tagger(classes, fitRidge(examples, classes.length, 1));
+  const back = new Map([...ids.entries()].map(([u, p]) => [p, u] as const));
+  const name = (p: string) => back.get(p) ?? `starter:${p}`;
+  const areaOfTag = new Map([...ids.entries()].map(([u, p]) => [u, tags.find(t => t.id === p)?.buckets[0]?.split('/')[0] ?? 'other'] as const));
+  const rows = rowsOf(root, files, apps, unmatched);
+  const byKey = new Map<string, { a: FileAnalysis; s: SpanView; i: number }>();
+  for (const a of analyzeVault(root)) a.spans.forEach((s, i) => byKey.set(s.key, { a, s, i }));
+  const eligible = (x: SpanView) => (x.unit === 'sentence' || x.unit === 'item' || x.unit === 'row') && !x.user?.hold && !x.secret && x.state !== 'secret' && !x.injection && !x.junk && x.state !== 'quarantined' && x.state !== 'dropped';
+  const cases: Array<{ r: Row; a: FileAnalysis; s: SpanView; base: string; ctx: string }> = [];
+  for (const r of rows) {
+    const { a, s, i } = byKey.get(r.key)!;
+    if (s.unit === 'heading' || s.user || s.state === 'secret' || !leansOnBefore(s.text)) continue;
+    const prev: string[] = [];
+    for (let j = i - 1; j >= 0 && prev.length < 2; j--) {
+      const x = a.spans[j];
+      if (!(x.unit === 'sentence' || x.unit === 'item' || x.unit === 'row')) break; // never across a heading, code or rule
+      if (/\n[^\S\n]*\n/.test(a.file.body.slice(x.end, a.spans[j + 1].start))) break; // same paragraph only
+      if (!eligible(x)) break; // a held, secret, chest, instruction or noise line ends the context: nothing past it is read either
+      prev.unshift(x.text);
+    }
+    if (!prev.length) continue;
+    const p = modelPiece(a, s);
+    cases.push({ r, a, s, base: contextText(p.title, p.path, p.text), ctx: contextText(p.title, p.path, `Before: ${prev.join(' ')}\nSentence: ${p.text}`) });
+  }
+  const safe = withoutChest(cases, c => c.ctx, 'context', root);
+  if (safe.length !== cases.length) throw new Error('context: a context text held an Iron Chest value');
+  const areaV = await sortSentences(root, ep, MODEL, safe.flatMap(c => [c.base, c.ctx]));
+  const tagV = await emb(safe.flatMap(c => [c.base, c.ctx]));
+  const locked = (x: string) => SILO_INFO[x as Silo]?.posture === 'locked';
+  const score = { leaning: safe.length, withTruth: 0, areaRight0: 0, areaRight1: 0, tagRight0: 0, tagRight1: 0, lockAdded: 0, lockAddedTrue: 0, wrong0: 0, wrong1: 0, loosened: 0 };
+  const out = [];
+  for (let k = 0; k < safe.length; k++) {
+    const { r, s } = safe[k];
+    const v0 = areaV[2 * k].verdict, v1 = areaV[2 * k + 1].verdict;
+    const silo0 = s.silo; // what the build decided (stored verdict, rules and control 292 included)
+    const c1 = v1.bucket.split('/')[0] as Silo;
+    // Combination: a locked area stands; a locked context verdict adds its lock; otherwise the card is the context's.
+    const addLock = !locked(silo0) && locked(c1) && !s.silos.includes(c1);
+    const card = locked(silo0) ? silo0 : c1;
+    const silos1 = addLock ? [...s.silos, c1] : s.silos;
+    const t0 = tagger.verdict(tagger.scores(tagV[2 * k])).top.map(t => name(t.tag));
+    const t1 = tagger.verdict(tagger.scores(tagV[2 * k + 1])).top.map(t => name(t.tag));
+    const truth = [...r.truth];
+    const truthAreas = truth.map(t => areaOfTag.get(t) ?? 'other');
+    if (truth.length) {
+      score.withTruth++;
+      if (truthAreas.includes(silo0)) score.areaRight0++;
+      if (truthAreas.includes(card)) score.areaRight1++;
+      if (truth.includes(t0[0])) score.tagRight0++;
+      if (truth.includes(t1[0])) score.tagRight1++;
+    }
+    if (addLock) { score.lockAdded++; if (truthAreas.some(locked)) score.lockAddedTrue++; }
+    // Deliveries with the real gate: before, and with the added lock (tags unchanged by construction).
+    const to1 = apps.filter(x => spanGate(x.grant, { ...s, silos: silos1 }) === null).map(x => x.tag);
+    const to0 = apps.filter(x => spanGate(x.grant, s) === null).map(x => x.tag);
+    // The bench's rule: an app may receive a sentence only if every tag the sentence truly carries is the app's tag.
+    const wrongOf = (to: string[]) => to.filter(t => !(truth.length > 0 && truth.every(u => u === t))).length;
+    score.wrong0 += wrongOf(to0);
+    score.wrong1 += wrongOf(to1);
+    if (to1.some(t => !to0.includes(t)) || (s.state !== 'shareable' && to1.length > to0.length)) score.loosened++;
+    out.push({ id: r.item.id, text: r.text, truth, truthAreas, silo0, v0: v0.bucket, v1: v1.bucket, card, addLock, t0: t0.slice(0, 3), t1: t1.slice(0, 3), to0, to1 });
+  }
+  fs.writeFileSync(CONTEXT, JSON.stringify({ set: SET, model: MODEL, score, rows: out }));
+  console.log(`\ncontext ${SET}: ${JSON.stringify(score)}; written to ${CONTEXT}`);
+}
+
+/**
  * The tag model rebuilt from exactly the inputs the sweep's tag stage uses (built-in examples, the tags' own examples; no answers in
  * this flow), every sentence's full score vector, and the area gate per app and per pair of tags with the tag check taken out. The
  * rebuilt model must reproduce every stored verdict (best tags, margin, runner-up), or the probe stops: a replay on a different model
@@ -366,6 +482,28 @@ async function probe(root: string, files: Map<string, Item>, apps: Parameters<ty
   const texts = rows.map(r => { const { a, s } = byKey.get(r.key)!; const p = modelPiece(a, s); return contextText(p.title, p.path, p.text); });
   const vs = await emb(texts);
   let mismatch = 0, checked = 0;
+  // The sentences the helper (src/connect/helper.ts) may ask its model about, by the product's own rule, with the guesses it would ask about.
+  const cands = new Map((helperCandidates(root, false) ?? []).map(c => [c.key, c]));
+  // Why a sentence is not one of them: the first of the caretaker's and the helper's checks it fails, in their order (connect/caretaker.ts
+  // listable, connect/helper.ts helperCandidates), rebuilt here for the count only. The product's own list above decides; this explains it.
+  const everydayAreas = SILOS.filter(x => SILO_INFO[x].posture !== 'locked');
+  const helperScope = { id: 'helper', vendor: 'helper', tokenHash: '', tokenHint: '', scope: { kinds: ['note'], shares: ['public', 'personal'], silos: [...everydayAreas] }, mode: 'answers', terms: { noTraining: true, retentionDays: 0, noResale: true }, allowProposals: false, maxTokens: 0, created: '', expires: null, revoked: null, origin: 'manual' } as unknown as Parameters<typeof spanGate>[0];
+  const sensitiveTags = new Set(tags.filter(t => t.sensitive).map(t => t.id));
+  const everydayOwn = new Set(tags.filter(t => t.custom && !t.sensitive).map(t => t.id));
+  const helperWhy = (s: SpanView): string | null => {
+    if (s.secret || s.hidden || s.injection || s.state === 'secret' || s.state === 'quarantined' || s.state === 'dropped') return 'held or secret';
+    if (s.user) return 'already answered';
+    if (s.state === 'pending') return s.areaUnsure ? 'area unsure' : 'waits on its area';
+    if (s.state !== 'shareable') return `state ${s.state}`;
+    const gate = spanGate(helperScope, { ...s, state: 'shareable' });
+    if (gate !== null) return `gate: ${gate}`;
+    const alts = (s.model?.alts ?? []).map(x => x.split('/')[0]);
+    if (![s.silo, ...s.silos, ...s.detections.map(d => d.silo), ...alts].every(x => (everydayAreas as string[]).includes(x))) return 'a locked area among the area sorter\'s guesses';
+    if (s.tags === null || s.tags.length !== 0) return 'the tag layer is sure or has not judged it';
+    if (!s.tagTop[0] || !everydayOwn.has(s.tagTop[0])) return sensitiveTags.has(s.tagTop[0] ?? '') ? 'first guess is a locked-area tag' : 'first guess is a built-in tag';
+    if (s.tagTop.slice(0, 3).some(t => sensitiveTags.has(t))) return 'a locked-area tag among the three best guesses';
+    return null;
+  };
   const out = [];
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
@@ -395,6 +533,10 @@ async function probe(root: string, files: Map<string, Item>, apps: Parameters<ty
       s: Array.from(sc, x => Math.round(x * 1e6) / 1e6), clauses,
       areaHeld: s.state === 'pending' && !s.areaUnsure, okSingle, okPair,
       shipped: { to: r.to, held: r.held, tags: s.tags === null ? null : s.tags.map(name) },
+      // Where the area sorter filed it, and for each single-tag app the gate's own reason when the tag alone would not let it through.
+      silo: s.silo, silos: s.silos, areaSource: s.source, gate: Object.fromEntries(apps.map(x => [x.tag, spanGate(x.grant, { ...s, tags: [ids.get(x.tag)!] })])),
+      helperWhy: helperWhy(s),
+      helper: cands.has(r.key) ? { first: name(cands.get(r.key)!.first), second: cands.get(r.key)!.second ? name(cands.get(r.key)!.second!) : null } : null,
     });
   }
   if (mismatch) throw new Error(`probe: the rebuilt tag model disagrees with ${mismatch} of ${checked} stored verdicts`);

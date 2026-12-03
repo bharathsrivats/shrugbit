@@ -130,8 +130,8 @@ function example() {
     arrow(288, y + 46, 312, y + 46),
     rect(318, y, 418, 92, cls), text(336, y + 26, head, cls === 'ok' ? 'okt' : 'heldt', 13, { weight: 700 }), text(336, y + 53, a1, 't', 14.5), text(336, y + 74, a2, 't', 14.5),
   ].join('');
-  return svg(322, 'A recorded run: an everyday question and a locked one', 'For a made-up matatu driver, a search for who takes over as conductor on Thursdays returns the Route 36 note first. A search about money owed to her savings group returns other notes but not the note about that debt, because money is a locked area.', [
-    heading('A RECORDED RUN ON A MADE-UP PERSON'),
+  return svg(322, 'A recorded run: an everyday question and a locked one', 'For a simulated matatu driver, a search for who takes over as conductor on Thursdays returns the Route 36 note first. A search about money owed to her savings group returns other notes but not the note about that debt, because money is a locked area.', [
+    heading('A RECORDED RUN ON A SIMULATED PERSON'),
     row(70, 'Question 1, everyday', '"Who takes over as', 'conductor on Thursdays?"', 'ok', 'First result: the note "Route 36"', '"Dennis is conductor Mon to Wed and Fri,', 'Thursday its Kiptoo the relief."'),
     row(174, 'Question 2, locked (money)', '"How much do I still', 'owe the sacco?"', 'held', 'The debt note was not returned', 'Money is a locked area, so that note is not among', 'the results. Same for all four such questions.'),
     text(380, 298, 'Development data, not an accuracy result.', 's', 12.5, { middle: true }),

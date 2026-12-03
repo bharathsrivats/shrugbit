@@ -7,6 +7,21 @@
 import path from 'node:path';
 import { guardOptionProblem } from './guard/guard-args.js';
 
+/** The subcommands of `shrugbit helper` that do not collide with the caretaker's own (`caretaker on|off` is the agent's switch). */
+const HELPER_ONLY = new Set(['locked', 'status', 'model', 'run', 'forget', 'rule']);
+
+/**
+ * One name in the command line (2026-12-03): `shrugbit caretaker suggest <sub>` is `shrugbit helper <sub>`, and so is
+ * `shrugbit caretaker <sub>` for a helper subcommand the caretaker does not have. `helper` stays as the older name. Applied once, before
+ * every check, so the new name gets exactly the checks and the handler of the old one. Nothing else is rewritten.
+ */
+export function canonicalArgs(args: string[]): string[] {
+  if (args[0] !== 'caretaker') return args;
+  if (args[1] === 'suggest') return ['helper', ...args.slice(2)];
+  if (args[1] !== undefined && HELPER_ONLY.has(args[1])) return ['helper', ...args.slice(1)];
+  return args;
+}
+
 /** A mistake in what the person typed: one plain sentence, nothing changed, exit code 1. */
 export class UsageError extends Error { constructor(m: string) { super(m); this.name = 'UsageError'; } }
 
@@ -28,7 +43,14 @@ export const COMMANDS: CommandInfo[] = [
     'shrugbit guard holds   what was held',
     'shrugbit guard reset-guesses [--name <server>]   let a server held for guessing continue'] },
   { name: 'grant', usage: 'shrugbit grant add --vendor <name> [--kinds a,b] [--shares personal,public] [--days N] [--proposals] | grant list | grant revoke <id>', summary: 'Make, list or end a connection by hand.' },
-  { name: 'caretaker', usage: 'shrugbit caretaker on | off | add --vendor <name> [--shares public,personal] [--silos learning,interests] [--days N] | preferences "<text>" | changes | undo <id> | keep <id> | accept <id> <code> | dismiss <id>', summary: 'Caretaker (experimental): let your own private agent help sort notes. It can only make things more private by itself; anything else waits for you.' },
+  { name: 'caretaker', usage: 'shrugbit caretaker suggest on | off | locked on|off | status | model <name> | run [--limit N] | forget | rule on|off <tag>', summary: 'Caretaker: a model on this computer suggests one of your own tags for a waiting sentence, shown only when the sorter agrees. It only suggests; nothing reaches an app without your answer.', more: [
+    'status, model, run, forget, locked and rule also work right after "caretaker" (shrugbit caretaker status).',
+    'Your own sorting agent as an extra caretaker (off by default): it can only make things more private by itself; anything else waits for you.',
+    'shrugbit caretaker on | off   the switch for your own sorting agent (not the suggestions above: those are "caretaker suggest on|off")',
+    'shrugbit caretaker add --vendor <name> [--shares public,personal] [--silos learning,interests] [--days N]',
+    'shrugbit caretaker preferences "<text>" | changes | undo <id> | keep <id> | accept <id> <code> | dismiss <id>'] },
+  { name: 'helper', usage: 'shrugbit helper on | off | locked on|off | status | model <name> | run [--limit N] | forget | rule on|off <tag>', summary: 'The older name for "shrugbit caretaker suggest": the same subcommands, the same checks.' },
+  { name: 'models', usage: 'shrugbit models status | install [NAME...]', summary: 'Which models Shrugbit uses, with size and licence, and which are on this computer. install downloads through Ollama only after you type yes; it never installs Ollama.' },
   { name: 'export', usage: 'shrugbit export [--preset device|shareable|public] [--budget <tokens>] [--for <who>] [--out <file>]', summary: 'Write a summary of what you chose to share, to the screen or to a file.' },
   { name: 'backup', usage: 'shrugbit backup [--out <file.sbv>] [--out-dir <folder> --keep <n>] [--with-connections] | backup verify <file.sbv>', summary: 'One sealed backup of the whole vault, or check one without writing anything.' },
   { name: 'backup-server', usage: 'shrugbit backup-server connect [--location <name>] | push <file.sbv> | list | restore <name> [--to <new folder>] [--out <file>] | forget', summary: 'Keep a sealed copy of your backups on a small Hetzner server you rent with your own token (asked for on the keyboard, never as an argument).', more: ['connect rents the smallest server (prices come from Hetzner and are shown before you type the server name to confirm); push sends a sealed backup and checks the copy by its hash; list shows what it holds; restore brings one back, checks its hash and opens it on this Mac only; forget deletes the server.', 'Runs only when you type it. The server holds sealed files only; it cannot run Shrugbit, and phone mode needs this Mac on.'] },
@@ -124,6 +146,7 @@ const VALUE_OPTIONS: Record<string, string[]> = {
   export: ['--preset', '--budget', '--for', '--out'],
   connect: ['--app'],
   grant: ['--vendor', '--kinds', '--shares', '--days'],
+  helper: ['--limit'],
   backup: ['--out', '--out-dir', '--keep'],
   restore: ['--to'],
   'backup-server': ['--location', '--to', '--out'],
@@ -134,7 +157,7 @@ const VALUE_OPTIONS: Record<string, string[]> = {
   'guard allow': ['--name'],
   'guard reset-guesses': ['--name'],
 };
-const WHAT: Record<string, string> = { '--out': 'a file name', '--out-dir': 'a folder', '--to': 'a folder', '--config': 'a settings file', '--app': 'an app name', '--name': 'a name', '--workspace': 'a workspace name', '--mcp-port': 'a port number', '--port': 'a port number', '--keep': 'a number', '--days': 'a number', '--budget': 'a number', '--preset': 'device, shareable or public', '--for': 'a value', '--color': 'a color such as #2563eb', '--host': 'an address', '--vendor': 'a name', '--kinds': 'a list', '--shares': 'a list' };
+const WHAT: Record<string, string> = { '--out': 'a file name', '--out-dir': 'a folder', '--to': 'a folder', '--config': 'a settings file', '--app': 'an app name', '--name': 'a name', '--workspace': 'a workspace name', '--mcp-port': 'a port number', '--port': 'a port number', '--keep': 'a number', '--days': 'a number', '--limit': 'a number', '--budget': 'a number', '--preset': 'device, shareable or public', '--for': 'a value', '--color': 'a color such as #2563eb', '--host': 'an address', '--vendor': 'a name', '--kinds': 'a list', '--shares': 'a list' };
 
 function valueOptionsFor(args: string[]): string[] {
   const c = args[0];
@@ -192,6 +215,20 @@ const TAKES: Record<string, Takes> = {
   'grant list': {},
   'grant add': { values: VALUE_OPTIONS.grant, switches: ['--proposals'] },
   'grant revoke': { words: 1 },
+  helper: {},
+  'helper on': {},
+  'helper off': {},
+  'helper locked': { words: 1 },
+  'helper status': {},
+  'helper model': { words: 1 },
+  'helper run': { values: ['--limit'] },
+  models: {},
+  'models status': {},
+  'models install': { words: ANY },
+  'helper forget': {},
+  // A standing rule for one everyday tag (connect/helper-rule.ts): on or off, then the tag. Until 2026-12-03 this key was missing, so the
+  // argument check refused every `helper rule` command before it ran.
+  'helper rule': { words: 2 },
   'guard wrap': { values: VALUE_OPTIONS['guard wrap'], switches: ['--yes'] },
   'guard unwrap': { values: VALUE_OPTIONS['guard unwrap'] },
   'guard allow': { values: ['--name'], switches: ['--domain'], words: 1 },

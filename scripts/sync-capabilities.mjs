@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['README.md', 'docs/START-HERE.md', 'docs/BRIEF-TECHNICAL.md', 'docs/LAUNCH-POST.md', 'CHANGELOG.md', 'site/index.html'];
+export const PAGES = ['docs/TECHNICAL.md', 'docs/START-HERE.md', 'docs/BRIEF-TECHNICAL.md', 'docs/launch/LAUNCH-POST.md', 'CHANGELOG.md', 'site/index.html'];
 const CAP = /<!--cap:([a-z0-9-]+):(md|li|p)-->([\s\S]*?)<!--\/cap-->/g;
 const SW = /<!--sw:([a-z0-9-]+)-->([\s\S]*?)<!--\/sw-->/g;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

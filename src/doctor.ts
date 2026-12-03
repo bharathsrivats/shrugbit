@@ -3,6 +3,7 @@
  * fix. It changes nothing (no downloads, no writes): it reports. Exit code 0 when everything needed is in place, 1 when
  * something that blocks everyday use is missing, so a launcher can stop and show the report.
  */
+import { localFetch } from './net/local-fetch.js';
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -61,7 +62,7 @@ async function isShrugbit(port: number): Promise<boolean> {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 2000);
   try {
-    const r = await fetch(`http://127.0.0.1:${port}/`, { signal: ctl.signal, redirect: 'manual' });
+    const r = await localFetch(`http://127.0.0.1:${port}/`, { signal: ctl.signal, redirect: 'manual' });
     const text = await r.text();
     return /Shrugbit/.test(text) || String(r.headers.get('location') ?? '').includes('/login');
   } catch { return false; } finally { clearTimeout(t); }

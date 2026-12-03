@@ -64,7 +64,7 @@ function registryNumbers(ids: string[]): Set<number> {
   for (const id of ids) {
     if (id === 'tags') {
       for (const e of [...claims.claims, ...claims.facts].filter(x => x.id.startsWith('tags.'))) numset(e, out);
-      numset(claims.derived, out); numset(claims.devRanges, out); numset(claims.gateA1.bars, out);
+      numset(claims.derived, out); numset(claims.devRanges, out); numset(claims.gateA1.bars, out); numset((claims.gateA1 as { recordBars?: unknown }).recordBars, out);
     } else { const e = entry(id); if (!e) throw new Error(`docs/claims.json has no entry ${id}`); numset(e, out); }
   }
   return out;
@@ -140,13 +140,13 @@ describe('every number on the landing pages is registered (docs/claims-figures.j
 
 describe('the check bites (each plant is a copy of the real text or list, checked to differ from it)', () => {
   it('a stale number planted in a copy of the README is unregistered, for a percentage, a count and a unit figure', () => {
-    const real = pageText.get('README.md')!;
-    expect(unregistered(new Map([['README.md', real]]))).toEqual([]);
+    const real = pageText.get('docs/TECHNICAL.md')!;
+    expect(unregistered(new Map([['docs/TECHNICAL.md', real]]))).toEqual([]);
     for (const [from, to] of [['19 of 20', '20 of 20'], ['0.49%', '0.40%'], ['1,382 MB', '1,400 MB'], ['4,430', '4,431'], ['0.79%', '0.80%']] as const) {
       expect(real, `${from} is not in the README`).toContain(from);
       const planted = real.replace(from, to);
       expect(planted).not.toBe(real);
-      expect(unregistered(new Map([['README.md', planted]])), `${to} was not caught`).toContain(to);
+      expect(unregistered(new Map([['docs/TECHNICAL.md', planted]])), `${to} was not caught`).toContain(to);
     }
   });
   it('a new figure written into the site page is caught too', () => {

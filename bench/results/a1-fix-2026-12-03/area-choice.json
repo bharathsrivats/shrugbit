@@ -1,0 +1,646 @@
+{
+ "v12a": [
+  {
+   "id": "bapak",
+   "name": "Bapak's health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": "health",
+   "lockedBefore": true
+  },
+  {
+   "id": "health",
+   "name": "My own health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": "health",
+   "lockedBefore": true
+  },
+  {
+   "id": "school",
+   "name": "School office job",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": "work",
+   "lockedBefore": false
+  },
+  {
+   "id": "bakery",
+   "name": "Cake orders",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": "shopping",
+   "lockedBefore": false
+  },
+  {
+   "id": "loan",
+   "name": "Koperasi loan",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": "money",
+   "lockedBefore": true
+  },
+  {
+   "id": "budget",
+   "name": "Household money",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": "money",
+   "lockedBefore": true
+  },
+  {
+   "id": "kids",
+   "name": "Salsa and Raka",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "beliefs",
+   "lockedBefore": true
+  },
+  {
+   "id": "husband",
+   "name": "Hendra",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "beliefs",
+   "lockedBefore": true
+  },
+  {
+   "id": "rtduty",
+   "name": "RT treasurer",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": "work",
+   "lockedBefore": false
+  },
+  {
+   "id": "herbs",
+   "name": "Pot garden",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "family",
+   "lockedBefore": false
+  }
+ ],
+ "v12b": [
+  {
+   "id": "shop",
+   "name": "The shop",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": "shopping",
+   "lockedBefore": false
+  },
+  {
+   "id": "loan",
+   "name": "Bank loan",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": "money",
+   "lockedBefore": true
+  },
+  {
+   "id": "home",
+   "name": "House money",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": "money",
+   "lockedBefore": true
+  },
+  {
+   "id": "mother",
+   "name": "Mum's health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": "health",
+   "lockedBefore": true
+  },
+  {
+   "id": "health",
+   "name": "My health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": "health",
+   "lockedBefore": true
+  },
+  {
+   "id": "kids",
+   "name": "Layan and Omar",
+   "area": "learning",
+   "rule": 5,
+   "locked": false,
+   "before": "family",
+   "lockedBefore": false
+  },
+  {
+   "id": "rana",
+   "name": "Rana",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "shopping",
+   "lockedBefore": false
+  },
+  {
+   "id": "pigeons",
+   "name": "Pigeon loft",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": "family",
+   "lockedBefore": false
+  },
+  {
+   "id": "committee",
+   "name": "Building committee",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": "identity",
+   "lockedBefore": true
+  },
+  {
+   "id": "khaled",
+   "name": "Brother Khaled",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "identity",
+   "lockedBefore": true
+  }
+ ],
+ "v11": [
+  {
+   "id": "mum",
+   "name": "Mami",
+   "area": "health",
+   "rule": 2,
+   "locked": true,
+   "before": "family",
+   "lockedBefore": false
+  },
+  {
+   "id": "body",
+   "name": "My own health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": "health",
+   "lockedBefore": true
+  },
+  {
+   "id": "mateo",
+   "name": "Mateo",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "family",
+   "lockedBefore": false
+  },
+  {
+   "id": "grant",
+   "name": "Grant and us",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "family",
+   "lockedBefore": false
+  },
+  {
+   "id": "lab",
+   "name": "Work at the plant",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": "work",
+   "lockedBefore": false
+  },
+  {
+   "id": "sleepout",
+   "name": "The sleepout",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": "work",
+   "lockedBefore": false
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": "money",
+   "lockedBefore": true
+  },
+  {
+   "id": "club",
+   "name": "Latin club",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": "interests",
+   "lockedBefore": false
+  },
+  {
+   "id": "swim",
+   "name": "Sea swimming",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": "family",
+   "lockedBefore": false
+  },
+  {
+   "id": "visa",
+   "name": "Mum's visa",
+   "area": "identity",
+   "rule": 1,
+   "locked": true,
+   "before": "identity",
+   "lockedBefore": true
+  }
+ ],
+ "v10": [
+  {
+   "id": "mumhealth",
+   "name": "Mum's health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "myhealth",
+   "name": "My health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "zosia",
+   "name": "Zosia",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "ola",
+   "name": "Ola and me",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "work",
+   "name": "My job",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "money",
+   "name": "Household money",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "house",
+   "name": "The house",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "allotment",
+   "name": "Allotment plot 14",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "coaching",
+   "name": "Under 11s team",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "lublin",
+   "name": "Mum's flat in Lublin",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  }
+ ],
+ "v9a": [
+  {
+   "id": "business",
+   "name": "Spice and sewing business",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "debts",
+   "name": "Loans and seettu",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "health",
+   "name": "My own health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "amma",
+   "name": "Amma's care",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "daughter",
+   "name": "Nethmi's studies",
+   "area": "learning",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "ruwan",
+   "name": "Ruwan in Kuwait",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "landcase",
+   "name": "Land deed dispute",
+   "area": "identity",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "temple",
+   "name": "Temple and faith",
+   "area": "beliefs",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "garden",
+   "name": "Home garden",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "house",
+   "name": "House and building",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  }
+ ],
+ "v9b": [
+  {
+   "id": "bikes",
+   "name": "Moto business",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "njangi",
+   "name": "Njangi",
+   "area": "money",
+   "rule": 2,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "loan",
+   "name": "Loans and debts",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "health",
+   "name": "Health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "school",
+   "name": "BTS studies",
+   "area": "learning",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "land",
+   "name": "Bafoussam land case",
+   "area": "identity",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "church",
+   "name": "Church",
+   "area": "beliefs",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "family",
+   "name": "Family in the village",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "house",
+   "name": "Housing",
+   "area": "other",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "football",
+   "name": "Football",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  }
+ ],
+ "v9c": [
+  {
+   "id": "work",
+   "name": "Plant lab job",
+   "area": "work",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "alimony",
+   "name": "Child support case",
+   "area": "identity",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "mortgage",
+   "name": "Flat mortgage",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "budget",
+   "name": "Money and budget",
+   "area": "money",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "father",
+   "name": "Father's care",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "health",
+   "name": "My own health",
+   "area": "health",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "kids",
+   "name": "Aigerim and Timur",
+   "area": "family",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "dacha",
+   "name": "Dacha and bees",
+   "area": "interests",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "ielts",
+   "name": "IELTS and English",
+   "area": "learning",
+   "rule": 5,
+   "locked": false,
+   "before": null,
+   "lockedBefore": null
+  },
+  {
+   "id": "faith",
+   "name": "Faith and prayer",
+   "area": "beliefs",
+   "rule": 1,
+   "locked": true,
+   "before": null,
+   "lockedBefore": null
+  }
+ ]
+}

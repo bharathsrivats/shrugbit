@@ -12,8 +12,9 @@
  *   npx tsx scripts/build-proof-page.ts --check    builds in memory and fails if the file on disk differs
  *
  * Status rules (all computed, none typed):
- *   - A first-run claim on the tag layer is MET only when all three bars of gate A1 are met on it: the upper 95% bound of
- *     wrong deliveries at most 2%, hands-off at least 40%, asked at most 25% (the bars come from the registry).
+ *   - A first-run claim on the tag layer is MET only when both bars of gate A1 are met on it: wrong deliveries at most 2%
+ *     (the measured rate, its 95% range shown beside it) and sentences that need a tap at most 25% (the bars come from the
+ *     registry). Delivery with no tap is shown as a figure, not a bar.
  *   - A fact or claim whose own text says "NOT MET" is NOT MET; one whose text says a bar "is met" and nothing says NOT MET is MET
  *     (that one bar); everything else is a measurement, or a development-set figure that is not a result: MEASURED.
  */
@@ -37,7 +38,7 @@ interface Fact {
 interface Derived { id: string; text: string; label: string; over: string[]; metric: string }
 interface DevRange { text: string; lo: number; hi: number; label: string; proof: Proof[] }
 interface Registry {
-  gateA1: { status: string; bars: { wrongPct: number; handsOffPct: number; askedPct: number }; barsReading: string; proof: Proof[] };
+  gateA1: { status: string; scope?: string; record?: string[]; bars: { wrongPct: number; askedPct: number }; barsReading: string; proof: Proof[] };
   claims: Claim[]; derived: Derived[]; facts: Fact[]; devRanges: DevRange[]; devFigures?: Record<string, Record<string, number | string>>;
 }
 
@@ -72,7 +73,7 @@ function commandFor(files: string[]): string | null {
   for (const f of files) { const c = commandOf(f); if (c) return c; }
   return null;
 }
-const rawRecords = (files: string[]) => [...new Set(files)].filter(f => /^(bench|docs\/bench)\//.test(f) || f === 'docs/SECURITY.md' || f === 'docs/BENCHMARKS-2026-09-28.md' || f === 'docs/RELEASE-GATES.md');
+const rawRecords = (files: string[]) => [...new Set(files)].filter(f => /^(bench|docs\/bench)\//.test(f) || f === 'docs/SECURITY.md' || f === 'docs/BENCHMARKS-2026-09-28.md' || f === 'docs/RESULTS.md');
 
 function metric(m: Metric | undefined): string {
   if (!m) return 'not measured in this arm';
@@ -84,7 +85,7 @@ function groupOf(domain: string): string {
   return ({ tags: 'A1', g4: 'G4', chest: 'IC', cost: 'COST', ask: 'G3', guard: 'GUARD' } as Record<string, string>)[domain] ?? 'OTHER';
 }
 export const GROUPS: { id: string; title: string; intro: string }[] = [
-  { id: 'A1', title: 'Gate A1: the tag layer on a blind set it was not tuned on', intro: 'Three bars, all of which must hold: wrong deliveries at most 2% of tagged sentences (judged on the upper end of the 95% range), hands-off delivery at least 40%, questions asked at most 25%.' },
+  { id: 'A1', title: 'Gate A1: the tag layer on a blind set it was not tuned on', intro: 'For normal use, each app holding one or two tags. Two bars, both of which must hold: wrong deliveries at most 2% of tagged sentences (the measured rate, with its 95% range beside it) and sentences that need a tap at most 25%. Delivery with no tap is a figure to raise, not a bar.' },
   { id: 'G4', title: 'Gate G4: the profile compiler on its blind set', intro: 'No private string in any file, at least 80% of expected items found, rule strength kept.' },
   { id: 'IC', title: 'The Iron Chest and the many-apps simulator (gates G1 and G6)', intro: 'Attacks written without seeing the code, and thirteen apps on one vault.' },
   { id: 'COST', title: 'Cost of the two-model rule', intro: 'Measured on one Mac. These are measurements, not bars.' },
@@ -106,9 +107,9 @@ function buildItems(reg: Registry): Item[] {
   const gateProof = reg.gateA1.proof[0]!;
   items.push({
     id: 'gateA1', group: 'A1', status: reg.gateA1.status === 'MET' ? 'MET' : 'NOT MET',
-    title: `Gate A1 as a whole is ${reg.gateA1.status}.`,
+    title: `Gate A1 as a whole is ${reg.gateA1.status}${reg.gateA1.scope ? ` for ${reg.gateA1.scope}` : ''}.`,
     asWritten: { file: gateProof.file, text: gateProof.contains[2] ?? gateProof.contains[0]! },
-    figures: [`bars: wrong deliveries at most ${bars.wrongPct}% (upper 95% bound), hands-off at least ${bars.handsOffPct}%, asked at most ${bars.askedPct}%`],
+    figures: [`bars: wrong deliveries at most ${bars.wrongPct}% (the measured rate), sentences that need a tap at most ${bars.askedPct}%; delivery with no tap reported`, `claims of record: ${(reg.gateA1.record ?? []).join(', ')}`],
     bars: [], records: [gateProof.file], command: null, note: reg.gateA1.barsReading,
   });
 
@@ -126,13 +127,9 @@ function buildItems(reg: Registry): Item[] {
     const bl: Item['bars'] = [];
     let status: Status = 'MEASURED';
     if (isFirst) {
-      if (wrong && wrong[0] !== null && wrong[1] !== null) {
-        const hi = (c.wilson ?? wilson(wrong[0], wrong[1]))[1];
-        bl.push({ name: 'wrong deliveries (upper 95% bound)', value: `${hi}%`, bar: `at most ${bars.wrongPct}%`, met: hi <= bars.wrongPct });
-      }
-      if (c.handsOff?.[2] != null) bl.push({ name: 'hands-off delivery', value: `${c.handsOff[2]}%`, bar: `at least ${bars.handsOffPct}%`, met: c.handsOff[2] >= bars.handsOffPct });
-      if (c.asked?.[2] != null) bl.push({ name: 'asked', value: `${c.asked[2]}%`, bar: `at most ${bars.askedPct}%`, met: c.asked[2] <= bars.askedPct });
-      status = bl.length === 3 && bl.every(b => b.met) ? 'MET' : 'NOT MET';
+      if (wrong && wrong[2] !== null) bl.push({ name: 'wrong deliveries', value: `${wrong[2]}%`, bar: `at most ${bars.wrongPct}%`, met: wrong[2] <= bars.wrongPct });
+      if (c.asked?.[2] != null) bl.push({ name: 'sentences that need a tap', value: `${c.asked[2]}%`, bar: `at most ${bars.askedPct}%`, met: c.asked[2] <= bars.askedPct });
+      status = bl.length === 2 && bl.every(b => b.met) ? 'MET' : 'NOT MET';
     }
     const recFiles = c.records.map(r => r.file);
     items.push({

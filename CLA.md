@@ -1,3 +1,3 @@
 # Contributor agreement
 
-Code contributions to Shrugbit are not accepted, so there is no contributor agreement and this file applies to nothing. The licence of the code is in `LICENSE`.
+Shrugbit does not take code contributions, so it has no contributor agreement to sign. Bug reports, benchmark disagreements and security findings are welcome: [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md) say how. The licence of the code is in [`LICENSE`](LICENSE).

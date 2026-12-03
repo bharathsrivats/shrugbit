@@ -257,7 +257,9 @@ describe('through the real MCP handler (gates/quick-b07/real-model.md S1)', () =
     expect(!!n.isError || !o.isError).toBe(true);
   });
   it('a locked vault: analysis refuses, as before', () => {
-    lock(OLD.root);
-    expect(() => analyzeVault(OLD.root)).toThrow();
+    // Its own vault: locking a shared one made the other tests depend on running first.
+    const v = small('locked');
+    lock(v.root);
+    expect(() => analyzeVault(v.root)).toThrow(/locked/i);
   });
 });

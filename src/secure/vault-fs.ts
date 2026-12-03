@@ -263,7 +263,7 @@ function freshMeta(v: Vault, waysIn: boolean): void {
   v.meta = meta; v.metaMtime = mtime;
   // As in registerRoot: a record that fails its check closes the vault here, and nothing is written over it.
   if (meta.encrypted && v.keys) { try { checkMeta(v, v.keys); } catch (e) { lockHere(v); throw e; } }
-  if (waysIn && waysInOf(meta) !== waysInOf(was)) throw changed();
+  if (waysIn && waysInOf(v.meta!) !== waysInOf(was)) throw changed();
 }
 const SWITCHING = 'Encryption is being turned off, or that was stopped part-way. Nothing new is written until it is finished or undone: unlock Shrugbit again in a moment.';
 
@@ -272,6 +272,21 @@ const SWITCHING = 'Encryption is being turned off, or that was stopped part-way.
  * it. A record from before signatures (no signature, no copy) is accepted once and signed now. Throws 'damaged' otherwise.
  */
 function checkMeta(v: Vault, keys: VaultKeys): void {
+  // The record and its copy are two files, read one after the other without the change lock (opening never takes it). Another window
+  // saving between the two reads made a good vault read as an older copy and lock (CI, 2026-12-02). So a refusal stands only if
+  // vault.json still says what was checked; if it has moved on, the record there now is checked in full instead. A record put back
+  // or edited does not move between the reads, so it is refused as before; so is one that keeps changing.
+  for (let tries = 0; ; tries++) {
+    try { checkMetaOnce(v, keys); v.damaged = null; return; } catch (e) {
+      if (!(e instanceof VaultError) || e.code !== 'damaged' || tries >= 20) throw e;
+      const { meta, mtime } = readMeta(v.root);
+      const was = v.meta!;
+      if (!meta || !meta.encrypted || meta.id !== was.id || meta.keyCheck !== was.keyCheck || waysInOf(meta) !== waysInOf(was) || JSON.stringify(meta) === JSON.stringify(was)) throw e;
+      v.meta = meta; v.metaMtime = mtime;
+    }
+  }
+}
+function checkMetaOnce(v: Vault, keys: VaultKeys): void {
   const meta = v.meta!;
   const copy = readMetaCopy(v.root, meta.id, keys);
   const bad = (why: string) => {

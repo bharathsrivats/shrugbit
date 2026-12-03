@@ -31,12 +31,12 @@ describe('the five-person figures on every page are the registry\'s', () => {
   });
   it('the check bites: one registry number changed makes every page that states it drift, and a page edited by hand drifts too', () => {
     const moved = JSON.parse(JSON.stringify(figures)); moved.small.right += 1; moved.strong.right -= 1;
-    const readme = syncText(read('README.md'), moved);
+    const readme = syncText(read('docs/TECHNICAL.md'), moved);
     expect(readme.drift.some((d: string) => d.startsWith('small.right'))).toBe(true);
     expect(readme.drift.some((d: string) => d.startsWith('strong.right'))).toBe(true);
     expect(syncText(readme.text, moved).drift).toEqual([]); // the script's own output is in step
-    const edited = read('README.md').replace(`<!--fig:small.right-->${figures.small.right}<!--/fig-->`, `<!--fig:small.right-->${figures.small.right + 5}<!--/fig-->`);
-    expect(edited).not.toBe(read('README.md'));
+    const edited = read('docs/TECHNICAL.md').replace(`<!--fig:small.right-->${figures.small.right}<!--/fig-->`, `<!--fig:small.right-->${figures.small.right + 5}<!--/fig-->`);
+    expect(edited).not.toBe(read('docs/TECHNICAL.md'));
     expect(syncText(edited, figures).drift.length).toBeGreaterThan(0);
     const movedReg = JSON.stringify({ ...JSON.parse(raw), devFigures: moved }, null, 1);
     expect(movedReg).not.toBe(raw);

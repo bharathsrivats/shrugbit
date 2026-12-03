@@ -21,7 +21,9 @@ function personal(): Array<{ what: string; re: RegExp; value: string }> {
   const out: Array<{ what: string; re: RegExp; value: string }> = [];
   const add = (what: string, value: string, word = true) => { if (value && value.length >= 4) out.push({ what, value, re: new RegExp(word ? `(?<![A-Za-z0-9])${esc(value)}(?![A-Za-z0-9])` : esc(value), 'gi') }); };
   add('home folder path', os.homedir(), false);
-  add('account name (id -un)', run('id', ['-un']));
+  // A GitHub runner's account is the ordinary word "runner", which names nobody and stands in many files.
+  const account = run('id', ['-un']);
+  if (!(process.env.GITHUB_ACTIONS && account === 'runner')) add('account name (id -un)', account);
   const host = os.hostname();
   add('host name', host);
   const short = host.replace(/\.(local|lan|home)$/i, '').split('.')[0];
@@ -92,7 +94,7 @@ describe('5. personal data in what would be published', () => {
     const kinds = values.map(v => v.what);
     console.log(`area 5: looking for ${values.length} values: ${values.map(v => `${v.what} ${masked(v.value)}`).join('; ')}`);
     expect(kinds).toContain('home folder path');
-    expect(kinds).toContain('account name (id -un)');
+    if (!process.env.GITHUB_ACTIONS) expect(kinds).toContain('account name (id -un)');
     expect(kinds.some(k => k.startsWith('host name') || k.includes('computer name'))).toBe(true);
   });
 

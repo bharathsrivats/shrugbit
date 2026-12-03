@@ -84,7 +84,8 @@ describe.each(['plain', 'encrypted'] as const)('backup and restore of a %s vault
     const r = restoreBackup(blob, PASS, target, { passphrase: kind === 'encrypted' ? 'new vault passphrase' : undefined });
     expect(r.encrypted).toBe(kind === 'encrypted');
     expect(r.recoveryKey !== null).toBe(kind === 'encrypted');
-    expect(r.written).toBe(manifest.files.length);
+    // Plus the helper's switch, saved as off when the backup holds no choice: a restore never turns it on (connect/helper.ts).
+    expect(r.written).toBe(manifest.files.length + (manifest.files.some((f: { path: string }) => f.path === 'helper.json') ? 0 : 1));
 
     const after = snapshot(target);
     expect(after.notes).toEqual(before.notes);
@@ -206,7 +207,8 @@ describe('an empty vault', () => {
     expect(c.counts.notes).toBe(0);
     expect(c.manifest.files).toEqual([]);
     const r = restoreBackup(blob, PASS, newFolder('empty'));
-    expect(r.written).toBe(0);
+    // Only the helper's switch, saved as off (a restore never turns it on).
+    expect(r.written).toBe(1);
     forgetRoot(root);
   });
 });

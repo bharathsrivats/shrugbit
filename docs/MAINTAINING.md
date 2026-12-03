@@ -70,4 +70,4 @@ Your personal and company matters, the label-tool answer keys, real notes and an
 
 ## What is still open
 
-`docs/RELEASE-GATES.md` lists every gate, met or open, with its measurement. Open gates may stay open: nothing here promises they will be closed.
+`docs/RESULTS.md` lists every gate, met or open, with its measurement. Open gates may stay open: nothing here promises they will be closed.

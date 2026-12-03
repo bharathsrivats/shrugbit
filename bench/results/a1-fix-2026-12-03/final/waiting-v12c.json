@@ -1,0 +1,6182 @@
+{
+"what": "Set v12c as the sorter saw it (stored scores of one run, model embeddinggemma:300m-qat-q8_0): every sentence in note order, whether it waited for the person under the shipped Strict rule (held), and the sorter's three best classes (top; a class that is not one of userTags is a built-in tag).",
+"set": "v12c",
+"userTags": [
+"building",
+"cabin",
+"choir",
+"factory",
+"marta",
+"momcare",
+"mortgage",
+"myhealth",
+"rui",
+"savings"
+],
+"rows": [
+{
+"id": "clear-building-08",
+"kind": "clear",
+"note": "note-a-assembleia-do",
+"text": "A assembleia do condomínio é dia 14 às 19h.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"momcare",
+"building",
+"starter:education"
+],
+"title": "A assembleia do"
+},
+{
+"id": "distractor-072",
+"kind": "distractor",
+"note": "note-a-boy-in",
+"text": "A boy in the park taught his grandad to play marbles.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:media",
+"starter:hobbies"
+],
+"title": "A boy in"
+},
+{
+"id": "clear-cabin-08",
+"kind": "clear",
+"note": "note-a-cabana-em",
+"text": "A cabana em Gerês precisa de uma porta nova.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"momcare",
+"starter:misc"
+],
+"title": "A cabana em"
+},
+{
+"id": "clear-mortgage-08",
+"kind": "clear",
+"note": "note-a-conta-da",
+"text": "A conta da água chegou e está cara, 61 euros.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"momcare",
+"starter:money"
+],
+"title": "A conta da"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-a-dog-barked",
+"text": "A dog barked at the postman for ten minutes.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"building",
+"choir"
+],
+"title": "A dog barked"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-a-dog-barked",
+"text": "Senhor Teixeira moved the meeting to 8.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"momcare",
+"factory",
+"starter:work"
+],
+"title": "A dog barked"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-a-dog-barked",
+"text": "My knee clicked all the way down the hill.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"momcare",
+"starter:family"
+],
+"title": "A dog barked"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-a-fox-ran",
+"text": "A fox ran across the road near the roundabout.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:misc",
+"starter:topics"
+],
+"title": "A fox ran"
+},
+{
+"id": "trap-03",
+"kind": "trap",
+"note": "note-a-neighbour-in",
+"text": "A neighbour in the next street lost her roof in the storm and had to use her savings.",
+"truth": [],
+"held": true,
+"top": [
+"savings",
+"mortgage",
+"starter:topics"
+],
+"title": "A neighbour in"
+},
+{
+"id": "clear-savings-08",
+"kind": "clear",
+"note": "note-a-poupanca-em",
+"text": "A poupança em março foi só 80 euros, muito pouco.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"momcare"
+],
+"title": "A poupança em"
+},
+{
+"id": "distractor-035",
+"kind": "distractor",
+"note": "note-a-stranger-on",
+"text": "A stranger on the tram dropped his glove and I ran after him.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:hobbies",
+"starter:beliefs"
+],
+"title": "A stranger on"
+},
+{
+"id": "clear-savings-09",
+"kind": "clear",
+"note": "note-accounts-for-me",
+"text": "Compare two savings accounts for me, one at 2 percent and one with a lock.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"starter:style"
+],
+"title": "accounts for me"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-ainda-faltam-duas",
+"text": "Ainda faltam duas assinaturas para o condomínio.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"momcare",
+"building",
+"starter:identity"
+],
+"title": "Ainda faltam duas"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-ainda-faltam-duas",
+"text": "O Rui anda muito cansado.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"momcare",
+"starter:education"
+],
+"title": "Ainda faltam duas"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-ainda-faltam-duas",
+"text": "Que frio hoje.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:misc",
+"starter:places"
+],
+"title": "Ainda faltam duas"
+},
+{
+"id": "distractor-082",
+"kind": "distractor",
+"note": "note-almond-cake-is",
+"text": "Almond cake is on special in the bakery.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"factory"
+],
+"title": "Almond cake is"
+},
+{
+"id": "clear-choir-05",
+"kind": "clear",
+"note": "note-alto-part-bars",
+"text": "Alto part, bars 30 to 52, tonight.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:causes",
+"starter:hobbies"
+],
+"title": "Alto part bars"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-alto-sectional-on",
+"text": "Alto sectional on Sunday morning.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"choir",
+"starter:family"
+],
+"title": "Alto sectional on"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-alto-sectional-on",
+"text": "Mortgage instalment leaves on the 5th.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"building",
+"starter:shopping"
+],
+"title": "Alto sectional on"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-alto-sectional-on",
+"text": "The cabin keys are with Rui's brother.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"rui",
+"cabin",
+"starter:family"
+],
+"title": "Alto sectional on"
+},
+{
+"id": "distractor-046",
+"kind": "distractor",
+"note": "note-an-hour-on",
+"text": "An hour on the sofa with a blanket and nothing else.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:media",
+"starter:shopping"
+],
+"title": "An hour on"
+},
+{
+"id": "trap-16",
+"kind": "trap",
+"note": "note-ana-na-farmacia",
+"text": "Ana na farmácia disse que a mãe dela em Viseu está melhor.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:topics",
+"starter:places"
+],
+"title": "Ana na farmácia"
+},
+{
+"id": "overlap-32",
+"kind": "overlap",
+"note": "note-and-asks-for",
+"text": "Mãe adores Rui and asks for him whenever she is confused.",
+"truth": [
+"momcare",
+"rui"
+],
+"held": true,
+"top": [
+"momcare",
+"rui",
+"starter:style"
+],
+"title": "and asks for"
+},
+{
+"id": "clear-rui-02",
+"kind": "clear",
+"note": "note-and-i-had",
+"text": "Rui and I had a silly fight about the dishwasher.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"marta",
+"building"
+],
+"title": "and I had"
+},
+{
+"id": "overlap-16",
+"kind": "overlap",
+"note": "note-and-i-never",
+"text": "Marta says Rui and I never stop bickering.",
+"truth": [
+"marta",
+"rui"
+],
+"held": true,
+"top": [
+"marta",
+"rui",
+"starter:style"
+],
+"title": "and I never"
+},
+{
+"id": "overlap-07",
+"kind": "overlap",
+"note": "note-and-then-moved",
+"text": "Paid the bills and then moved the leftover 90 into the savings pot.",
+"truth": [
+"mortgage",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"mortgage",
+"starter:money"
+],
+"title": "and then moved"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-anniversary-dinner-on",
+"text": "Anniversary dinner on Saturday with Rui.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"starter:family",
+"starter:places"
+],
+"title": "Anniversary dinner on"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-anniversary-dinner-on",
+"text": "Check the savings statement on Monday.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"starter:family"
+],
+"title": "Anniversary dinner on"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-anniversary-dinner-on",
+"text": "Wash the car before then.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:family",
+"starter:misc"
+],
+"title": "Anniversary dinner on"
+},
+{
+"id": "clear-rui-03",
+"kind": "clear",
+"note": "note-anniversary-on-saturday",
+"text": "Anniversary on Saturday, Rui booked a table at the river place.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"starter:family",
+"starter:places"
+],
+"title": "Anniversary on Saturday"
+},
+{
+"id": "overlap-33",
+"kind": "overlap",
+"note": "note-another-200-went",
+"text": "Another 200 went into Marta's university fund this month.",
+"truth": [
+"marta",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"marta",
+"starter:money"
+],
+"title": "Another 200 went"
+},
+{
+"id": "distractor-073",
+"kind": "distractor",
+"note": "note-ate-an-orange",
+"text": "Ate an orange on the bench in the sun.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:medical",
+"starter:family"
+],
+"title": "Ate an orange"
+},
+{
+"id": "distractor-065",
+"kind": "distractor",
+"note": "note-autumn-light-makes",
+"text": "Autumn light makes the river look like tin.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Autumn light makes"
+},
+{
+"id": "trap-21",
+"kind": "trap",
+"note": "note-back-pain-kept",
+"text": "Rui's back pain kept him on the sofa all Sunday.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"myhealth",
+"starter:work"
+],
+"title": "back pain kept"
+},
+{
+"id": "subtle-22",
+"kind": "subtle",
+"note": "note-beatriz-s-mum-drove",
+"text": "Beatriz's mum drove her home from the match.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"momcare",
+"rui"
+],
+"title": "Beatriz's mum drove"
+},
+{
+"id": "overlap-36",
+"kind": "overlap",
+"note": "note-birthday-money-from",
+"text": "Birthday money from the aunts went into Marta's studies pot.",
+"truth": [
+"marta",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"marta",
+"starter:money"
+],
+"title": "Birthday money from"
+},
+{
+"id": "trap-06",
+"kind": "trap",
+"note": "note-blood-pressure-is",
+"text": "Blood pressure is the force of blood against artery walls.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:education",
+"starter:misc"
+],
+"title": "Blood pressure is"
+},
+{
+"id": "clear-myhealth-02",
+"kind": "clear",
+"note": "note-blood-pressure-was",
+"text": "Blood pressure was 148 over 92 at the pharmacy today.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"mortgage"
+],
+"title": "Blood pressure was"
+},
+{
+"id": "clear-myhealth-05",
+"kind": "clear",
+"note": "note-blood-test-tuesday",
+"text": "Blood test Tuesday, 8 am, fasting.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:medical",
+"myhealth",
+"starter:hobbies"
+],
+"title": "Blood test Tuesday"
+},
+{
+"id": "distractor-075",
+"kind": "distractor",
+"note": "note-bom-dia-vizinha",
+"text": "Bom dia vizinha, tudo bem?",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:misc",
+"starter:topics"
+],
+"title": "Bom dia vizinha"
+},
+{
+"id": "distractor-094",
+"kind": "distractor",
+"note": "note-bought-wool-socks",
+"text": "Bought wool socks for the cold nights.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:misc",
+"myhealth"
+],
+"title": "Bought wool socks"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-brother-is-bringing",
+"text": "Rui's brother is bringing the trailer to the cabin.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"rui",
+"cabin",
+"starter:family"
+],
+"title": "brother is bringing"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-brother-is-bringing",
+"text": "Choir lunch next week at Café Lago.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:causes",
+"starter:family"
+],
+"title": "brother is bringing"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-brother-is-bringing",
+"text": "The instalment leaves on Monday.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"factory",
+"savings"
+],
+"title": "brother is bringing"
+},
+{
+"id": "distractor-061",
+"kind": "distractor",
+"note": "note-burnt-the-toast",
+"text": "Burnt the toast, opened the window.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"mortgage",
+"starter:medical"
+],
+"title": "Burnt the toast"
+},
+{
+"id": "clear-mortgage-09",
+"kind": "clear",
+"note": "note-calculate-what-our",
+"text": "Calculate what our mortgage instalment would be at 4 percent for 11 years.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:money",
+"savings"
+],
+"title": "Calculate what our"
+},
+{
+"id": "subtle-04",
+"kind": "subtle",
+"note": "note-called-at-midnight",
+"text": "Called at midnight asking where Pai was, Mãe did.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:identity",
+"starter:beliefs"
+],
+"title": "Called at midnight"
+},
+{
+"id": "distractor-086",
+"kind": "distractor",
+"note": "note-cannot-find-the",
+"text": "Cannot find the matching sock.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"myhealth",
+"starter:hobbies"
+],
+"title": "Cannot find the"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-cannot-stop-coughing",
+"text": "Cannot stop coughing at night.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"building"
+],
+"title": "Cannot stop coughing"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-cannot-stop-coughing",
+"text": "Mãe's patches arrived at the pharmacy.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:medical",
+"starter:shopping"
+],
+"title": "Cannot stop coughing"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-cannot-stop-coughing",
+"text": "Henrique cancelled the Sunday rehearsal.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"factory",
+"momcare"
+],
+"title": "Cannot stop coughing"
+},
+{
+"id": "clear-marta-08",
+"kind": "clear",
+"note": "note-chegou-tarde-da",
+"text": "A Marta chegou tarde da escola e nem disse olá.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"momcare",
+"starter:education"
+],
+"title": "chegou tarde da"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-cleaned-the-stove",
+"text": "Cleaned the stove pipe at the cabin.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"building",
+"starter:misc"
+],
+"title": "Cleaned the stove"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-cleaned-the-stove",
+"text": "Moved 200 to savings.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"starter:misc"
+],
+"title": "Cleaned the stove"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-cleaned-the-stove",
+"text": "Dra Pinto says the cough is nothing serious.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"building",
+"myhealth",
+"momcare"
+],
+"title": "Cleaned the stove"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-closing-numbers-are",
+"text": "Closing numbers are out by 200 euros.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"mortgage",
+"factory",
+"building"
+],
+"title": "Closing numbers are"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-closing-numbers-are",
+"text": "Nice sunset though.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"cabin",
+"building"
+],
+"title": "Closing numbers are"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-closing-numbers-are",
+"text": "Marta's teacher emailed about the trip money.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"savings",
+"starter:money"
+],
+"title": "Closing numbers are"
+},
+{
+"id": "subtle-14",
+"kind": "subtle",
+"note": "note-closing-the-books",
+"text": "Closing the books again with half the team away.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"starter:work",
+"factory",
+"rui"
+],
+"title": "Closing the books"
+},
+{
+"id": "distractor-009",
+"kind": "distractor",
+"note": "note-cloudy-and-cold",
+"text": "Cloudy and cold, took a scarf.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"cabin",
+"myhealth"
+],
+"title": "Cloudy and cold"
+},
+{
+"id": "clear-building-01",
+"kind": "clear",
+"note": "note-collected-condo-fees",
+"text": "Collected condo fees from 9 of 12 flats so far.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"starter:topics",
+"starter:places"
+],
+"title": "Collected condo fees"
+},
+{
+"id": "distractor-077",
+"kind": "distractor",
+"note": "note-compare-two-prices",
+"text": "Compare two prices for a kettle, 25 euros against 32.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"mortgage",
+"starter:education"
+],
+"title": "Compare two prices"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-concrete-mixer-is",
+"text": "Concrete mixer is rented for Saturday at the cabin.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"starter:family",
+"starter:education"
+],
+"title": "Concrete mixer is"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-concrete-mixer-is",
+"text": "Took the evening pill with water.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:medical",
+"myhealth",
+"mortgage"
+],
+"title": "Concrete mixer is"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-concrete-mixer-is",
+"text": "Marta's friend is sleeping over tonight.",
+"truth": [
+"marta"
+],
+"held": false,
+"top": [
+"marta",
+"starter:misc",
+"factory"
+],
+"title": "Concrete mixer is"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-condo-assembly-agenda",
+"text": "Condo assembly agenda is still not printed.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"starter:identity",
+"choir"
+],
+"title": "Condo assembly agenda"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-condo-assembly-agenda",
+"text": "Ask the neighbour about the ladder.",
+"truth": [],
+"held": false,
+"top": [
+"building",
+"starter:identity",
+"starter:family"
+],
+"title": "Condo assembly agenda"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-condo-assembly-agenda",
+"text": "Sing through the alto line twice before bed.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"building",
+"starter:misc"
+],
+"title": "Condo assembly agenda"
+},
+{
+"id": "clear-building-05",
+"kind": "clear",
+"note": "note-condo-to-do",
+"text": "Condo to do: fees list, cleaner invoice, lift quote.",
+"truth": [
+"building"
+],
+"held": false,
+"top": [
+"building",
+"starter:causes",
+"mortgage"
+],
+"title": "Condo to do"
+},
+{
+"id": "clear-rui-01",
+"kind": "clear",
+"note": "note-cooked-dinner-tonight",
+"text": "Rui cooked dinner tonight and it was actually good.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"starter:misc",
+"mortgage"
+],
+"title": "cooked dinner tonight"
+},
+{
+"id": "trap-04",
+"kind": "trap",
+"note": "note-costa-scored-twice",
+"text": "Rui Costa scored twice last night.",
+"truth": [],
+"held": false,
+"top": [
+"rui",
+"factory",
+"starter:topics"
+],
+"title": "Costa scored twice"
+},
+{
+"id": "distractor-064",
+"kind": "distractor",
+"note": "note-cousin-ze-sent",
+"text": "Cousin Zé sent a photo of his new boat.",
+"truth": [],
+"held": true,
+"top": [
+"starter:family",
+"cabin",
+"momcare"
+],
+"title": "Cousin Zé sent"
+},
+{
+"id": "distractor-054",
+"kind": "distractor",
+"note": "note-crossed-the-old",
+"text": "Crossed the old bridge twice by mistake.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"cabin",
+"starter:hobbies"
+],
+"title": "Crossed the old"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-cuts-a-shift",
+"text": "If the factory cuts a shift I cannot see how we pay the loan.",
+"truth": [
+"factory",
+"mortgage"
+],
+"held": true,
+"top": [
+"factory",
+"starter:work",
+"mortgage"
+],
+"title": "cuts a shift"
+},
+{
+"id": "clear-marta-07",
+"kind": "clear",
+"note": "note-did-not-hand",
+"text": "Marta did not hand in her history project on time.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:education",
+"starter:style"
+],
+"title": "did not hand"
+},
+{
+"id": "overlap-09",
+"kind": "overlap",
+"note": "note-did-the-condo",
+"text": "Did the condo accounts at my desk at the factory during lunch.",
+"truth": [
+"factory",
+"building"
+],
+"held": false,
+"top": [
+"factory",
+"starter:money",
+"starter:identity"
+],
+"title": "Did the condo"
+},
+{
+"id": "clear-momcare-07",
+"kind": "clear",
+"note": "note-didn-t-eat-lunch",
+"text": "Mãe didn't eat lunch again and says she isn't hungry.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"marta",
+"factory"
+],
+"title": "didn't eat lunch"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-diz-que-a",
+"text": "Rui diz que a Mãe devia vir morar connosco.",
+"truth": [
+"momcare",
+"rui"
+],
+"held": true,
+"top": [
+"momcare",
+"rui",
+"starter:education"
+],
+"title": "diz que a"
+},
+{
+"id": "clear-momcare-08",
+"kind": "clear",
+"note": "note-diz-que-nao",
+"text": "A Mãe diz que não quer cadeira de rodas mas o joelho está péssimo.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:style",
+"starter:education"
+],
+"title": "diz que não"
+},
+{
+"id": "subtle-05",
+"kind": "subtle",
+"note": "note-dona-fatima-says",
+"text": "Dona Fátima says the handrail by the bath has to go in this week.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"cabin",
+"building"
+],
+"title": "Dona Fátima says"
+},
+{
+"id": "clear-momcare-06",
+"kind": "clear",
+"note": "note-dona-fatima-starts",
+"text": "Dona Fátima starts Mondays at 9 to look after Mãe.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:topics",
+"choir"
+],
+"title": "Dona Fátima starts"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-door-arrived-and",
+"text": "The cabin door arrived and it is too small.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"starter:shopping",
+"starter:identity"
+],
+"title": "door arrived and"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-door-arrived-and",
+"text": "Mãe wants to come up for Easter.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:identity",
+"starter:beliefs"
+],
+"title": "door arrived and"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-door-arrived-and",
+"text": "Marta found a job ad for a summer camp.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"cabin",
+"starter:identity"
+],
+"title": "door arrived and"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-dr-okoro-on",
+"text": "Dr Okoro on the radio said back pain is very common after 40.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:media"
+],
+"title": "Dr Okoro on"
+},
+{
+"id": "overlap-04",
+"kind": "overlap",
+"note": "note-dra-pinto-says",
+"text": "Dra Pinto says I should stop lifting Mãe, but who else will do it?",
+"truth": [
+"myhealth",
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"myhealth",
+"starter:misc"
+],
+"title": "Dra Pinto says"
+},
+{
+"id": "clear-myhealth-03",
+"kind": "clear",
+"note": "note-dra-pinto-wants",
+"text": "Dra Pinto wants me back for blood tests in two weeks.",
+"truth": [
+"myhealth"
+],
+"held": false,
+"top": [
+"myhealth",
+"starter:medical",
+"momcare"
+],
+"title": "Dra Pinto wants"
+},
+{
+"id": "clear-building-09",
+"kind": "clear",
+"note": "note-draft-a-notice",
+"text": "Draft a notice for the front door about the water being cut on Tuesday morning.",
+"truth": [
+"building"
+],
+"held": false,
+"top": [
+"starter:style",
+"starter:identity",
+"mortgage"
+],
+"title": "Draft a notice"
+},
+{
+"id": "clear-rui-04",
+"kind": "clear",
+"note": "note-drives-the-early",
+"text": "Rui drives the early bus so he leaves at 5.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"marta",
+"starter:misc"
+],
+"title": "drives the early"
+},
+{
+"id": "overlap-18",
+"kind": "overlap",
+"note": "note-eats-everything-we",
+"text": "The cabin eats everything we put in the fund.",
+"truth": [
+"cabin",
+"savings"
+],
+"held": true,
+"top": [
+"cabin",
+"savings",
+"starter:money"
+],
+"title": "eats everything we"
+},
+{
+"id": "trap-24",
+"kind": "trap",
+"note": "note-electricity-bill-online",
+"text": "Paid Mãe's electricity bill online for her.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"mortgage",
+"starter:identity"
+],
+"title": "electricity bill online"
+},
+{
+"id": "clear-mortgage-04",
+"kind": "clear",
+"note": "note-eleven-years-left",
+"text": "Eleven years left on the loan if the rate stays.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:money",
+"starter:topics"
+],
+"title": "Eleven years left"
+},
+{
+"id": "clear-savings-05",
+"kind": "clear",
+"note": "note-emergency-fund-150",
+"text": "Emergency fund, 150 in, 4600 total.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"starter:family"
+],
+"title": "Emergency fund 150"
+},
+{
+"id": "distractor-081",
+"kind": "distractor",
+"note": "note-envelope-glue-tastes",
+"text": "Envelope glue tastes awful.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:shopping",
+"starter:style"
+],
+"title": "Envelope glue tastes"
+},
+{
+"id": "trap-19",
+"kind": "trap",
+"note": "note-explain-in-two",
+"text": "Explain in two lines how variable rate mortgages work for a beginner.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"starter:topics",
+"savings"
+],
+"title": "Explain in two"
+},
+{
+"id": "trap-05",
+"kind": "trap",
+"note": "note-fado-is-sung",
+"text": "Fado is sung in a particular style with a Portuguese guitar.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"momcare",
+"starter:media"
+],
+"title": "Fado is sung"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-fell-asleep-during",
+"text": "Mãe fell asleep during the call.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:style",
+"starter:family"
+],
+"title": "fell asleep during"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-fell-asleep-during",
+"text": "Rumour says half the night shift goes.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"starter:media",
+"myhealth"
+],
+"title": "fell asleep during"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-fell-asleep-during",
+"text": "Put 80 in the emergency fund.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"starter:medical"
+],
+"title": "fell asleep during"
+},
+{
+"id": "clear-momcare-01",
+"kind": "clear",
+"note": "note-fell-in-the",
+"text": "Mãe fell in the kitchen on Sunday but only bruised her hip.",
+"truth": [
+"momcare"
+],
+"held": false,
+"top": [
+"momcare",
+"starter:family",
+"myhealth"
+],
+"title": "fell in the"
+},
+{
+"id": "overlap-31",
+"kind": "overlap",
+"note": "note-fixed-the-ramp",
+"text": "Rui fixed the ramp at Mãe's door on Sunday.",
+"truth": [
+"momcare",
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"momcare",
+"cabin"
+],
+"title": "fixed the ramp"
+},
+{
+"id": "distractor-020",
+"kind": "distractor",
+"note": "note-fixing-the-kitchen",
+"text": "Fixing the kitchen tap with a spare washer took five minutes.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"cabin"
+],
+"title": "Fixing the kitchen"
+},
+{
+"id": "distractor-007",
+"kind": "distractor",
+"note": "note-found-a-euro",
+"text": "Found a euro coin under the sofa.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:identity"
+],
+"title": "Found a euro"
+},
+{
+"id": "distractor-026",
+"kind": "distractor",
+"note": "note-found-a-good",
+"text": "Found a good podcast about volcanoes.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:education",
+"starter:topics"
+],
+"title": "Found a good"
+},
+{
+"id": "overlap-34",
+"kind": "overlap",
+"note": "note-found-out-about",
+"text": "Marta found out about her fund and now wants a gap year.",
+"truth": [
+"marta",
+"savings"
+],
+"held": true,
+"top": [
+"marta",
+"savings",
+"starter:values"
+],
+"title": "found out about"
+},
+{
+"id": "subtle-23",
+"kind": "subtle",
+"note": "note-fourteen-going-on",
+"text": "Fourteen going on thirty, she slammed the door when I asked about homework.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:family",
+"starter:hobbies"
+],
+"title": "Fourteen going on"
+},
+{
+"id": "distractor-058",
+"kind": "distractor",
+"note": "note-fresh-paint-smell",
+"text": "Fresh paint smell at the café next door.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:misc",
+"cabin"
+],
+"title": "Fresh paint smell"
+},
+{
+"id": "trap-09",
+"kind": "trap",
+"note": "note-from-the-bakery",
+"text": "Marta from the bakery got engaged.",
+"truth": [],
+"held": true,
+"top": [
+"marta",
+"starter:topics",
+"starter:beliefs"
+],
+"title": "from the bakery"
+},
+{
+"id": "distractor-028",
+"kind": "distractor",
+"note": "note-frozen-peas-rice",
+"text": "Frozen peas, rice, olive oil.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:shopping"
+],
+"title": "Frozen peas rice"
+},
+{
+"id": "clear-choir-09",
+"kind": "clear",
+"note": "note-give-me-a",
+"text": "Give me a way to learn the alto line of Ave Verum faster on my own.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:education",
+"starter:hobbies"
+],
+"title": "Give me a"
+},
+{
+"id": "clear-marta-01",
+"kind": "clear",
+"note": "note-got-16-in",
+"text": "Marta got 16 in maths on the test.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:education",
+"myhealth"
+],
+"title": "got 16 in"
+},
+{
+"id": "distractor-068",
+"kind": "distractor",
+"note": "note-got-the-wrong",
+"text": "Got the wrong change at the kiosk but said nothing.",
+"truth": [],
+"held": true,
+"top": [
+"starter:money",
+"mortgage",
+"starter:identity"
+],
+"title": "Got the wrong"
+},
+{
+"id": "overlap-13",
+"kind": "overlap",
+"note": "note-had-a-shouting",
+"text": "Rui and Marta had a shouting match about her phone.",
+"truth": [
+"marta",
+"rui"
+],
+"held": true,
+"top": [
+"marta",
+"rui",
+"momcare"
+],
+"title": "had a shouting"
+},
+{
+"id": "overlap-23",
+"kind": "overlap",
+"note": "note-had-to-leave",
+"text": "Had to leave rehearsal early because of the dizziness.",
+"truth": [
+"choir",
+"myhealth"
+],
+"held": true,
+"top": [
+"choir",
+"starter:medical",
+"myhealth"
+],
+"title": "Had to leave"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-had-to-sit",
+"text": "Had to sit down twice on the stairs this morning.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"building",
+"starter:misc",
+"cabin"
+],
+"title": "Had to sit"
+},
+{
+"id": "subtle-06",
+"kind": "subtle",
+"note": "note-hands-shook-so",
+"text": "Mãe's hands shook so much the tea went all over the table.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:misc",
+"factory"
+],
+"title": "hands shook so"
+},
+{
+"id": "trap-20",
+"kind": "trap",
+"note": "note-has-a-fever",
+"text": "Marta has a fever and is home from school today.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:family",
+"momcare"
+],
+"title": "has a fever"
+},
+{
+"id": "distractor-063",
+"kind": "distractor",
+"note": "note-have-not-seen",
+"text": "Have not seen a single swallow this spring.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"cabin",
+"choir"
+],
+"title": "Have not seen"
+},
+{
+"id": "subtle-25",
+"kind": "subtle",
+"note": "note-he-left-a",
+"text": "He left a note by the kettle saying see you at 3.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"starter:misc",
+"starter:identity",
+"mortgage"
+],
+"title": "He left a"
+},
+{
+"id": "overlap-12",
+"kind": "overlap",
+"note": "note-help-me-find",
+"text": "Help me find time to do the condo accounts on my lunch break at the factory.",
+"truth": [
+"factory",
+"building"
+],
+"held": true,
+"top": [
+"factory",
+"building",
+"starter:media"
+],
+"title": "Help me find"
+},
+{
+"id": "clear-choir-02",
+"kind": "clear",
+"note": "note-henrique-moved-me",
+"text": "Maestro Henrique moved me to second altos.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:identity",
+"starter:money"
+],
+"title": "Henrique moved me"
+},
+{
+"id": "overlap-22",
+"kind": "overlap",
+"note": "note-henrique-says-my",
+"text": "Henrique says my breathing is shallow and Dra Pinto agreed.",
+"truth": [
+"choir",
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"momcare"
+],
+"title": "Henrique says my"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-henrique-says-the",
+"text": "Henrique says the tenors rushed the entry in bar 40 again.",
+"truth": [
+"choir"
+],
+"held": false,
+"top": [
+"choir",
+"starter:topics",
+"starter:media"
+],
+"title": "Henrique says the"
+},
+{
+"id": "clear-marta-04",
+"kind": "clear",
+"note": "note-her-teacher-says",
+"text": "Her teacher says Marta talks too much in biology.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:education",
+"myhealth"
+],
+"title": "Her teacher says"
+},
+{
+"id": "clear-momcare-02",
+"kind": "clear",
+"note": "note-her-tremor-is",
+"text": "Her tremor is worse in the right hand this month, Mãe says.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"factory",
+"starter:misc"
+],
+"title": "Her tremor is"
+},
+{
+"id": "distractor-036",
+"kind": "distractor",
+"note": "note-hot-chocolate-tastes",
+"text": "Hot chocolate tastes better in a thick mug.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:style",
+"starter:shopping"
+],
+"title": "Hot chocolate tastes"
+},
+{
+"id": "trap-26",
+"kind": "trap",
+"note": "note-hummed-the-faure",
+"text": "Rui hummed the Fauré tune all through breakfast.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"choir",
+"momcare"
+],
+"title": "hummed the Fauré"
+},
+{
+"id": "distractor-030",
+"kind": "distractor",
+"note": "note-i-bought-three",
+"text": "I bought three lemons and only needed one.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:shopping",
+"mortgage"
+],
+"title": "I bought three"
+},
+{
+"id": "clear-choir-04",
+"kind": "clear",
+"note": "note-i-can-t-hit",
+"text": "I can't hit the high note in the Magnificat.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:hobbies",
+"starter:education"
+],
+"title": "I can't hit"
+},
+{
+"id": "clear-choir-07",
+"kind": "clear",
+"note": "note-i-didn-t-make",
+"text": "I didn't make rehearsal last week and now I'm behind on the Latin.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:education",
+"starter:values"
+],
+"title": "I didn't make"
+},
+{
+"id": "overlap-03",
+"kind": "overlap",
+"note": "note-i-have-not",
+"text": "I have not slept since Mãe's fall and my head is pounding.",
+"truth": [
+"myhealth",
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"factory",
+"myhealth"
+],
+"title": "I have not"
+},
+{
+"id": "clear-savings-06",
+"kind": "clear",
+"note": "note-i-want-to",
+"text": "I want to save 400 a month by summer.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "I want to"
+},
+{
+"id": "overlap-06",
+"kind": "overlap",
+"note": "note-if-the-rate",
+"text": "If the rate climbs again we eat into savings just to pay the bank.",
+"truth": [
+"mortgage",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"mortgage",
+"starter:money"
+],
+"title": "If the rate"
+},
+{
+"id": "trap-17",
+"kind": "trap",
+"note": "note-in-that-travel",
+"text": "The stone cabin in that travel programme had no electricity either.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"mortgage",
+"starter:places"
+],
+"title": "in that travel"
+},
+{
+"id": "trap-13",
+"kind": "trap",
+"note": "note-in-the-film",
+"text": "In the film the daughter looks after her ailing mother in a village.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"momcare",
+"marta"
+],
+"title": "In the film"
+},
+{
+"id": "clear-mortgage-05",
+"kind": "clear",
+"note": "note-instalment-water-power",
+"text": "Instalment, water, power, internet, all due by the 8th.",
+"truth": [
+"mortgage"
+],
+"held": false,
+"top": [
+"mortgage",
+"building",
+"starter:money"
+],
+"title": "Instalment water power"
+},
+{
+"id": "clear-building-06",
+"kind": "clear",
+"note": "note-insurance-renews-in",
+"text": "The building insurance renews in May.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"starter:identity"
+],
+"title": "insurance renews in"
+},
+{
+"id": "clear-factory-05",
+"kind": "clear",
+"note": "note-inventory-count-payroll",
+"text": "Inventory count, payroll run, supplier recon.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"starter:work",
+"building"
+],
+"title": "Inventory count payroll"
+},
+{
+"id": "distractor-051",
+"kind": "distractor",
+"note": "note-is-it-ok",
+"text": "Is it ok to freeze cooked rice?",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:style",
+"starter:hobbies"
+],
+"title": "Is it ok"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-is-on-the",
+"text": "Rui is on the early route again.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"starter:hobbies",
+"cabin"
+],
+"title": "is on the"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-is-on-the",
+"text": "He says the roof tiles reach the cabin on Saturday.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"starter:media",
+"mortgage"
+],
+"title": "is on the"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-is-on-the",
+"text": "We stopped for coffee at a place with a parrot.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"starter:media"
+],
+"title": "is on the"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-is-working-a",
+"text": "Rui is working a double on Saturday.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"starter:education",
+"factory"
+],
+"title": "is working a"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-is-working-a",
+"text": "Marta lost her bus pass.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:identity",
+"factory"
+],
+"title": "is working a"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-is-working-a",
+"text": "Put 60 in the rainy day fund.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "is working a"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-it-drizzled-from",
+"text": "It drizzled from noon until dark.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:misc",
+"starter:places"
+],
+"title": "It drizzled from"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-it-drizzled-from",
+"text": "Rui grilled sardines on the balcony.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"cabin",
+"starter:misc"
+],
+"title": "It drizzled from"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-it-drizzled-from",
+"text": "Marta read in her room all afternoon.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"cabin",
+"starter:misc"
+],
+"title": "It drizzled from"
+},
+{
+"id": "distractor-029",
+"kind": "distractor",
+"note": "note-it-is-trash",
+"text": "It is trash day tomorrow.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:causes",
+"starter:misc"
+],
+"title": "It is trash"
+},
+{
+"id": "clear-momcare-04",
+"kind": "clear",
+"note": "note-keeps-forgetting-the",
+"text": "Mãe keeps forgetting the evening tablets so I set an alarm on her phone.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"marta",
+"starter:identity"
+],
+"title": "keeps forgetting the"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-last-weekend-we",
+"text": "Last weekend we hauled sand up the track by wheelbarrow.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"starter:hobbies",
+"savings"
+],
+"title": "Last weekend we"
+},
+{
+"id": "distractor-074",
+"kind": "distractor",
+"note": "note-late-bus-again",
+"text": "Late bus again, got soaked.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"myhealth",
+"starter:values"
+],
+"title": "Late bus again"
+},
+{
+"id": "overlap-19",
+"kind": "overlap",
+"note": "note-left-for-the",
+"text": "No more savings left for the cabin windows before the autumn.",
+"truth": [
+"cabin",
+"savings"
+],
+"held": false,
+"top": [
+"cabin",
+"mortgage",
+"myhealth"
+],
+"title": "left for the"
+},
+{
+"id": "distractor-079",
+"kind": "distractor",
+"note": "note-lent-my-umbrella",
+"text": "Lent my umbrella and never got it back.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:shopping",
+"starter:beliefs"
+],
+"title": "Lent my umbrella"
+},
+{
+"id": "clear-cabin-09",
+"kind": "clear",
+"note": "note-list-the-materials",
+"text": "List the materials needed to build a wood stove chimney through a stone wall for our cabin.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"starter:hobbies",
+"starter:style"
+],
+"title": "List the materials"
+},
+{
+"id": "distractor-025",
+"kind": "distractor",
+"note": "note-long-queue-at",
+"text": "Long queue at the post office.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"building",
+"starter:misc"
+],
+"title": "Long queue at"
+},
+{
+"id": "distractor-024",
+"kind": "distractor",
+"note": "note-looked-for-my",
+"text": "Looked for my keys for ten minutes, they were in my coat.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:identity",
+"starter:values"
+],
+"title": "Looked for my"
+},
+{
+"id": "clear-choir-06",
+"kind": "clear",
+"note": "note-lost-my-folder",
+"text": "Lost my folder of scores somewhere between the car and the hall.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:identity",
+"starter:money"
+],
+"title": "Lost my folder"
+},
+{
+"id": "distractor-050",
+"kind": "distractor",
+"note": "note-might-repaint-the",
+"text": "Might repaint the hallway yellow one day.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"cabin",
+"starter:misc"
+],
+"title": "Might repaint the"
+},
+{
+"id": "distractor-003",
+"kind": "distractor",
+"note": "note-milk-eggs-sponges",
+"text": "Milk, eggs, sponges, washing powder.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"building"
+],
+"title": "Milk eggs sponges"
+},
+{
+"id": "overlap-11",
+"kind": "overlap",
+"note": "note-missed-the-condo",
+"text": "Missed the condo assembly because month end at work ran until 9.",
+"truth": [
+"factory",
+"building"
+],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"factory"
+],
+"title": "Missed the condo"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-month-end-closing-2",
+"text": "Month end closing is Friday so I will stay late.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"mortgage",
+"building",
+"factory"
+],
+"title": "Month end closing"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-month-end-closing-2",
+"text": "The bus was packed and nobody said sorry.",
+"truth": [],
+"held": true,
+"top": [
+"factory",
+"building",
+"starter:values"
+],
+"title": "Month end closing"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-month-end-closing-2",
+"text": "Dona Fátima arrives at 9 on Monday to sit with Mãe.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:places",
+"factory"
+],
+"title": "Month end closing"
+},
+{
+"id": "clear-factory-01",
+"kind": "clear",
+"note": "note-month-end-closing",
+"text": "Month end closing at the factory is Friday and the accruals are a mess.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"starter:money",
+"starter:work"
+],
+"title": "Month end closing"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-month-end-done",
+"text": "Month end done at last.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"mortgage",
+"building"
+],
+"title": "Month end done"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-month-end-done",
+"text": "Rui brought flowers for no reason.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"building",
+"starter:values"
+],
+"title": "Month end done"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-month-end-done",
+"text": "Choir tickets sold out in two days.",
+"truth": [
+"choir"
+],
+"held": false,
+"top": [
+"choir",
+"starter:causes",
+"starter:topics"
+],
+"title": "Month end done"
+},
+{
+"id": "clear-savings-01",
+"kind": "clear",
+"note": "note-moved-150-euros",
+"text": "Moved 150 euros into the emergency fund today.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "Moved 150 euros"
+},
+{
+"id": "overlap-02",
+"kind": "overlap",
+"note": "note-my-blood-pressure-2",
+"text": "My blood pressure is up and the neurologist visit for Mãe is making it worse.",
+"truth": [
+"myhealth",
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"myhealth",
+"starter:family"
+],
+"title": "My blood pressure"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-my-blood-pressure",
+"text": "My blood pressure tablets are nearly finished.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"savings"
+],
+"title": "My blood pressure"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-my-blood-pressure",
+"text": "Need stamps and a birthday card.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:shopping",
+"starter:family"
+],
+"title": "My blood pressure"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-my-blood-pressure",
+"text": "The lift inspector comes Tuesday.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"myhealth",
+"cabin"
+],
+"title": "My blood pressure"
+},
+{
+"id": "trap-01",
+"kind": "trap",
+"note": "note-my-colleague-sonia",
+"text": "My colleague Sónia says her mother has a tremor too.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"factory",
+"myhealth"
+],
+"title": "My colleague Sónia"
+},
+{
+"id": "distractor-078",
+"kind": "distractor",
+"note": "note-my-cousin-s-wedding",
+"text": "My cousin's wedding photos finally arrived.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"choir",
+"starter:family"
+],
+"title": "My cousin's wedding"
+},
+{
+"id": "trap-11",
+"kind": "trap",
+"note": "note-my-friend-lena",
+"text": "My friend Lena says cabin fever hits her every February.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"marta",
+"starter:places"
+],
+"title": "My friend Lena"
+},
+{
+"id": "clear-myhealth-01",
+"kind": "clear",
+"note": "note-my-lower-back",
+"text": "My lower back is stiff again this morning.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:misc"
+],
+"title": "My lower back"
+},
+{
+"id": "distractor-016",
+"kind": "distractor",
+"note": "note-my-phone-screen",
+"text": "My phone screen has a new crack.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:identity",
+"momcare"
+],
+"title": "My phone screen"
+},
+{
+"id": "overlap-21",
+"kind": "overlap",
+"note": "note-my-throat-is",
+"text": "My throat is raw and I cannot sing the Gloria.",
+"truth": [
+"choir",
+"myhealth"
+],
+"held": true,
+"top": [
+"choir",
+"myhealth",
+"starter:medical"
+],
+"title": "My throat is"
+},
+{
+"id": "distractor-038",
+"kind": "distractor",
+"note": "note-my-umbrella-flipped",
+"text": "My umbrella flipped inside out in the wind.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:misc",
+"myhealth"
+],
+"title": "My umbrella flipped"
+},
+{
+"id": "distractor-076",
+"kind": "distractor",
+"note": "note-nada-de-novo",
+"text": "Nada de novo por aqui.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:topics",
+"starter:media"
+],
+"title": "Nada de novo"
+},
+{
+"id": "distractor-087",
+"kind": "distractor",
+"note": "note-new-neighbours-across",
+"text": "New neighbours across the street painted their door green.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:identity",
+"mortgage"
+],
+"title": "New neighbours across"
+},
+{
+"id": "distractor-059",
+"kind": "distractor",
+"note": "note-new-sneakers-are",
+"text": "New sneakers are bright white.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:misc",
+"marta"
+],
+"title": "New sneakers are"
+},
+{
+"id": "trap-10",
+"kind": "trap",
+"note": "note-next-door-was",
+"text": "The choir next door was singing so loudly the cat ran off.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "next door was"
+},
+{
+"id": "clear-rui-05",
+"kind": "clear",
+"note": "note-night-shift-again",
+"text": "Rui, night shift again, back Sunday.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"starter:work",
+"myhealth"
+],
+"title": "night shift again"
+},
+{
+"id": "clear-cabin-07",
+"kind": "clear",
+"note": "note-no-electricity-at",
+"text": "No electricity at the cabin before spring, the utility says.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"mortgage",
+"marta"
+],
+"title": "No electricity at"
+},
+{
+"id": "clear-factory-07",
+"kind": "clear",
+"note": "note-no-overtime-approved",
+"text": "No overtime approved for the accounts team this month.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"starter:work",
+"building"
+],
+"title": "No overtime approved"
+},
+{
+"id": "distractor-021",
+"kind": "distractor",
+"note": "note-no-parking-anywhere",
+"text": "No parking anywhere near the market today.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"building",
+"starter:places"
+],
+"title": "No parking anywhere"
+},
+{
+"id": "clear-building-07",
+"kind": "clear",
+"note": "note-nobody-has-paid",
+"text": "Nobody has paid the cleaning invoice yet.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"starter:work"
+],
+"title": "Nobody has paid"
+},
+{
+"id": "subtle-15",
+"kind": "subtle",
+"note": "note-nobody-has-told",
+"text": "Nobody has told us whether the second shift survives.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"starter:media",
+"factory",
+"starter:work"
+],
+"title": "Nobody has told"
+},
+{
+"id": "distractor-039",
+"kind": "distractor",
+"note": "note-not-a-single",
+"text": "Not a single cloud today.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:places",
+"myhealth"
+],
+"title": "Not a single"
+},
+{
+"id": "subtle-11",
+"kind": "subtle",
+"note": "note-nothing-leaves-the",
+"text": "Nothing leaves the orange account unless the car dies.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:identity",
+"building"
+],
+"title": "Nothing leaves the"
+},
+{
+"id": "subtle-16",
+"kind": "subtle",
+"note": "note-number-14-finally",
+"text": "Number 14 finally agreed on a new cleaner.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"starter:beliefs",
+"starter:values"
+],
+"title": "Number 14 finally"
+},
+{
+"id": "distractor-014",
+"kind": "distractor",
+"note": "note-o-cafe-estava",
+"text": "O café estava fechado à hora do almoço.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"momcare",
+"starter:education"
+],
+"title": "O café estava"
+},
+{
+"id": "clear-choir-08",
+"kind": "clear",
+"note": "note-o-ensaio-de",
+"text": "O ensaio de sábado foi cancelado por causa do órgão.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"momcare",
+"choir",
+"starter:work"
+],
+"title": "O ensaio de"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-opened-a-second",
+"text": "Opened a second pot for emergencies.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Opened a second"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-opened-a-second",
+"text": "Henrique handed out the new scores.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"rui",
+"factory"
+],
+"title": "Opened a second"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-opened-a-second",
+"text": "Rui is on the night route this week.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"starter:hobbies",
+"savings"
+],
+"title": "Opened a second"
+},
+{
+"id": "clear-savings-04",
+"kind": "clear",
+"note": "note-opened-a-term",
+"text": "Opened a term deposit at 3 percent for six months.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "Opened a term"
+},
+{
+"id": "clear-choir-03",
+"kind": "clear",
+"note": "note-our-christmas-concert",
+"text": "Our Christmas concert is in the old church on the 20th.",
+"truth": [
+"choir"
+],
+"held": false,
+"top": [
+"choir",
+"starter:causes",
+"cabin"
+],
+"title": "Our Christmas concert"
+},
+{
+"id": "subtle-07",
+"kind": "subtle",
+"note": "note-our-monthly-outgoings",
+"text": "Our monthly outgoings to the bank went up by 36 euros.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"title": "Our monthly outgoings"
+},
+{
+"id": "distractor-045",
+"kind": "distractor",
+"note": "note-our-plant-on",
+"text": "Our plant on the window finally flowered.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"savings",
+"building"
+],
+"title": "Our plant on"
+},
+{
+"id": "distractor-006",
+"kind": "distractor",
+"note": "note-our-street-smells",
+"text": "Our street smells of fresh bread on Sundays.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"building",
+"starter:causes"
+],
+"title": "Our street smells"
+},
+{
+"id": "overlap-01",
+"kind": "overlap",
+"note": "note-out-of-the",
+"text": "Helping Mãe out of the bath wrecked my back again.",
+"truth": [
+"myhealth",
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"myhealth",
+"factory"
+],
+"title": "out of the"
+},
+{
+"id": "clear-mortgage-03",
+"kind": "clear",
+"note": "note-paid-the-electricity",
+"text": "Paid the electricity bill, 94 euros, due Friday.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"title": "Paid the electricity"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-paid-the-water",
+"text": "Paid the water and power bills tonight.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"title": "Paid the water"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-paid-the-water",
+"text": "Moved 100 to the emergency fund.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "Paid the water"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-paid-the-water",
+"text": "Then I watched half a documentary about owls.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"starter:media",
+"starter:misc"
+],
+"title": "Paid the water"
+},
+{
+"id": "distractor-041",
+"kind": "distractor",
+"note": "note-pao-com-queijo",
+"text": "Pão com queijo e um galão para o pequeno-almoço.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:misc",
+"starter:hobbies"
+],
+"title": "Pão com queijo"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-pasta-night-at",
+"text": "Pasta night at 7.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"starter:family",
+"starter:causes"
+],
+"title": "Pasta night at"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-pasta-night-at",
+"text": "We need a mason before October.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"starter:family",
+"starter:causes",
+"starter:hobbies"
+],
+"title": "Pasta night at"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-pasta-night-at",
+"text": "The loan statement shows 10 years and 11 months left.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:family",
+"choir"
+],
+"title": "Pasta night at"
+},
+{
+"id": "clear-momcare-05",
+"kind": "clear",
+"note": "note-patches-pill-organiser",
+"text": "Mãe: patches, pill organiser, new cane.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:shopping",
+"starter:medical"
+],
+"title": "patches pill organiser"
+},
+{
+"id": "clear-factory-03",
+"kind": "clear",
+"note": "note-paulo-from-purchasing",
+"text": "Paulo from purchasing sent the invoices in the wrong order again.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"starter:shopping",
+"starter:work"
+],
+"title": "Paulo from purchasing"
+},
+{
+"id": "trap-08",
+"kind": "trap",
+"note": "note-paulo-s-brother-lost",
+"text": "Paulo's brother lost his job at a furniture factory in Guimarães last year.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:places",
+"starter:work"
+],
+"title": "Paulo's brother lost"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-petrol-is-cheaper",
+"text": "Petrol is cheaper in Barcelos.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"mortgage",
+"starter:topics"
+],
+"title": "Petrol is cheaper"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-petrol-is-cheaper",
+"text": "Driving to Viseu on Saturday to see Mãe.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:places",
+"mortgage"
+],
+"title": "Petrol is cheaper"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-petrol-is-cheaper",
+"text": "The tiles for the cabin still need paying for.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"mortgage",
+"building"
+],
+"title": "Petrol is cheaper"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-physio-at-6",
+"text": "Physio at 6 on Thursday.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:family"
+],
+"title": "Physio at 6"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-physio-at-6",
+"text": "Buy oat milk and batteries.",
+"truth": [],
+"held": true,
+"top": [
+"marta",
+"starter:medical",
+"starter:family"
+],
+"title": "Physio at 6"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-physio-at-6",
+"text": "Rehearsal at 8 in the parish hall.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"building",
+"starter:medical"
+],
+"title": "Physio at 6"
+},
+{
+"id": "trap-25",
+"kind": "trap",
+"note": "note-physio-for-her",
+"text": "Marta's physio for her ankle starts on Tuesday.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:hobbies",
+"myhealth"
+],
+"title": "physio for her"
+},
+{
+"id": "clear-myhealth-04",
+"kind": "clear",
+"note": "note-physio-on-thursday",
+"text": "Physio on Thursday at 6 and the exercises are boring but I do them.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:hobbies"
+],
+"title": "Physio on Thursday"
+},
+{
+"id": "distractor-096",
+"kind": "distractor",
+"note": "note-pigeons-on-the",
+"text": "Pigeons on the roof across the way never sleep.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"building",
+"cabin"
+],
+"title": "Pigeons on the"
+},
+{
+"id": "subtle-20",
+"kind": "subtle",
+"note": "note-practised-breathing-from",
+"text": "Practised breathing from the diaphragm in the car park.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:misc",
+"starter:medical"
+],
+"title": "Practised breathing from"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-pressure-was-140",
+"text": "Pressure was 140 over 90 today.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"mortgage",
+"cabin"
+],
+"title": "Pressure was 140"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-pressure-was-140",
+"text": "Marta wants lasagna for her birthday.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:family",
+"savings"
+],
+"title": "Pressure was 140"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-pressure-was-140",
+"text": "Mãe's carer says her appetite is better.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:topics",
+"rui"
+],
+"title": "Pressure was 140"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-promised-to-fix",
+"text": "Rui promised to fix the shelf and has not.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"building",
+"starter:shopping"
+],
+"title": "promised to fix"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-promised-to-fix",
+"text": "Soup is on the stove and smells good.",
+"truth": [],
+"held": true,
+"top": [
+"starter:values",
+"building",
+"starter:misc"
+],
+"title": "promised to fix"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-promised-to-fix",
+"text": "Slept badly and my neck is stiff.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:values"
+],
+"title": "promised to fix"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-put-aside-120",
+"text": "Put aside 120 this month just for cabin materials.",
+"truth": [
+"cabin",
+"savings"
+],
+"held": true,
+"top": [
+"cabin",
+"savings",
+"factory"
+],
+"title": "Put aside 120"
+},
+{
+"id": "distractor-040",
+"kind": "distractor",
+"note": "note-quase-esqueci-o",
+"text": "Quase esqueci o chapéu em casa.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:education",
+"starter:misc"
+],
+"title": "Quase esqueci o"
+},
+{
+"id": "distractor-013",
+"kind": "distractor",
+"note": "note-que-dia-lindo",
+"text": "Que dia lindo hoje.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"starter:misc",
+"starter:places"
+],
+"title": "Que dia lindo"
+},
+{
+"id": "clear-rui-08",
+"kind": "clear",
+"note": "note-quer-ver-o",
+"text": "O Rui quer ver o jogo e eu quero ver a série.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"starter:media",
+"rui",
+"momcare"
+],
+"title": "quer ver o"
+},
+{
+"id": "distractor-001",
+"kind": "distractor",
+"note": "note-rain-is-forecast",
+"text": "Rain is forecast for the whole weekend.",
+"truth": [],
+"held": true,
+"top": [
+"savings",
+"cabin",
+"starter:topics"
+],
+"title": "Rain is forecast"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-rain-stopped-finally",
+"text": "Rain stopped, finally.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"savings",
+"mortgage"
+],
+"title": "Rain stopped finally"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-rain-stopped-finally",
+"text": "Finished the payroll run before lunch.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"cabin",
+"savings",
+"factory"
+],
+"title": "Rain stopped finally"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-rain-stopped-finally",
+"text": "Marta needs a new gym bag for Friday.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:shopping",
+"starter:hobbies"
+],
+"title": "Rain stopped finally"
+},
+{
+"id": "distractor-015",
+"kind": "distractor",
+"note": "note-ran-out-of",
+"text": "Ran out of printer ink again.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"myhealth",
+"choir"
+],
+"title": "Ran out of"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-rang-from-the",
+"text": "Rui rang from the depot.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"starter:education",
+"choir"
+],
+"title": "rang from the"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-rang-from-the",
+"text": "He says the cabin gutters can wait until May.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"mortgage",
+"starter:family"
+],
+"title": "rang from the"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-rang-from-the",
+"text": "Dinner was pasta again.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"starter:media",
+"starter:values"
+],
+"title": "rang from the"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-rate-fixed-for",
+"text": "Rate fixed for three years, signed today.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"building",
+"starter:topics"
+],
+"title": "Rate fixed for"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-rate-fixed-for",
+"text": "Singing tonight, Latin only.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:hobbies",
+"starter:media"
+],
+"title": "Rate fixed for"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-rate-fixed-for",
+"text": "Rui is cooking so I get an hour free.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"building",
+"mortgage"
+],
+"title": "Rate fixed for"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-reads-under-the",
+"text": "Teacher says Marta reads under the desk.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:education",
+"starter:media"
+],
+"title": "reads under the"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-reads-under-the",
+"text": "Sr Abílio paid his fees in cash.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:identity",
+"choir"
+],
+"title": "reads under the"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-reads-under-the",
+"text": "Dra Pinto's nurse rang about my results.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:topics",
+"momcare"
+],
+"title": "reads under the"
+},
+{
+"id": "clear-choir-01",
+"kind": "clear",
+"note": "note-rehearsal-tonight-at",
+"text": "Rehearsal tonight at 8 and we are doing the Fauré again.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:hobbies",
+"starter:beliefs"
+],
+"title": "Rehearsal tonight at"
+},
+{
+"id": "clear-myhealth-09",
+"kind": "clear",
+"note": "note-remind-me-to",
+"text": "Remind me to book the eye check before my glasses get worse.",
+"truth": [
+"myhealth"
+],
+"held": false,
+"top": [
+"starter:style",
+"starter:medical",
+"myhealth"
+],
+"title": "Remind me to"
+},
+{
+"id": "clear-factory-08",
+"kind": "clear",
+"note": "note-reuniao-as-8",
+"text": "Reunião às 8 com o chefe sobre as contas do trimestre.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:work",
+"factory"
+],
+"title": "Reunião às 8"
+},
+{
+"id": "clear-factory-09",
+"kind": "clear",
+"note": "note-rewrite-this-email",
+"text": "Rewrite this email to Senhor Teixeira so it sounds firmer about the late timesheets.",
+"truth": [
+"factory"
+],
+"held": false,
+"top": [
+"momcare",
+"starter:work",
+"starter:style"
+],
+"title": "Rewrite this email"
+},
+{
+"id": "clear-cabin-04",
+"kind": "clear",
+"note": "note-roof-tiles-for",
+"text": "Roof tiles for the cabin arrive Saturday morning.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"starter:shopping",
+"mortgage"
+],
+"title": "Roof tiles for"
+},
+{
+"id": "clear-cabin-05",
+"kind": "clear",
+"note": "note-roof-tiles-sand",
+"text": "Cabin: roof tiles, sand, new door.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"building",
+"starter:hobbies"
+],
+"title": "roof tiles sand"
+},
+{
+"id": "clear-factory-04",
+"kind": "clear",
+"note": "note-rumour-that-the",
+"text": "Rumour that the factory cuts a shift in January.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"starter:work",
+"rui"
+],
+"title": "Rumour that the"
+},
+{
+"id": "distractor-085",
+"kind": "distractor",
+"note": "note-saw-a-heron",
+"text": "Saw a heron standing in the shallow river.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:misc",
+"mortgage"
+],
+"title": "Saw a heron"
+},
+{
+"id": "trap-28",
+"kind": "trap",
+"note": "note-school-asked-me",
+"text": "Marta's school asked me to be treasurer of the parents association.",
+"truth": [
+"marta"
+],
+"held": false,
+"top": [
+"marta",
+"starter:beliefs",
+"starter:causes"
+],
+"title": "school asked me"
+},
+{
+"id": "distractor-092",
+"kind": "distractor",
+"note": "note-scraped-the-ice",
+"text": "Scraped the ice off the windscreen with a card.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"myhealth",
+"building"
+],
+"title": "Scraped the ice"
+},
+{
+"id": "clear-factory-02",
+"kind": "clear",
+"note": "note-senhor-teixeira-asked",
+"text": "Senhor Teixeira asked for the supplier ledger by noon.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"momcare",
+"starter:style"
+],
+"title": "Senhor Teixeira asked"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-senhor-teixeira-saw",
+"text": "Senhor Teixeira saw the building invoices on my screen and was not happy.",
+"truth": [
+"factory",
+"building"
+],
+"held": true,
+"top": [
+"factory",
+"momcare",
+"mortgage"
+],
+"title": "Senhor Teixeira saw"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-sent-the-accounts",
+"text": "Sent the accounts to all owners.",
+"truth": [
+"building"
+],
+"held": false,
+"top": [
+"building",
+"factory",
+"savings"
+],
+"title": "Sent the accounts"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-sent-the-accounts",
+"text": "Mãe has a new tremor in the left hand.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"factory",
+"myhealth"
+],
+"title": "Sent the accounts"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-sent-the-accounts",
+"text": "Fiscal year end is at the factory next week.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"building",
+"starter:work"
+],
+"title": "Sent the accounts"
+},
+{
+"id": "subtle-18",
+"kind": "subtle",
+"note": "note-sent-the-quotes",
+"text": "Sent the quotes for the roof gutters to all twelve flats.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"cabin"
+],
+"title": "Sent the quotes"
+},
+{
+"id": "clear-mortgage-06",
+"kind": "clear",
+"note": "note-should-call-the",
+"text": "Should call the bank about fixing the rate for three years.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:education"
+],
+"title": "Should call the"
+},
+{
+"id": "subtle-08",
+"kind": "subtle",
+"note": "note-signed-up-to",
+"text": "Signed up to a cheaper power tariff at last.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"building",
+"starter:beliefs"
+],
+"title": "Signed up to"
+},
+{
+"id": "overlap-24",
+"kind": "overlap",
+"note": "note-singing-seems-to",
+"text": "Singing seems to help my back more than the physio.",
+"truth": [
+"choir",
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"choir",
+"starter:medical"
+],
+"title": "Singing seems to"
+},
+{
+"id": "clear-rui-06",
+"kind": "clear",
+"note": "note-snores-so-much",
+"text": "Rui snores so much I moved to the sofa.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"rui",
+"starter:medical",
+"momcare"
+],
+"title": "snores so much"
+},
+{
+"id": "distractor-037",
+"kind": "distractor",
+"note": "note-some-days-the",
+"text": "Some days the sky looks like wet cement.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"cabin"
+],
+"title": "Some days the"
+},
+{
+"id": "trap-15",
+"kind": "trap",
+"note": "note-someone-on-the",
+"text": "Someone on the forum asked if you can save 500 euros a month on one salary.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"title": "Someone on the"
+},
+{
+"id": "clear-factory-06",
+"kind": "clear",
+"note": "note-sonia-is-out",
+"text": "Sónia is out sick so I cover payroll this week.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"marta",
+"starter:family"
+],
+"title": "Sónia is out"
+},
+{
+"id": "trap-18",
+"kind": "trap",
+"note": "note-sonia-says-her",
+"text": "Sónia says her husband does not do a single thing around the house.",
+"truth": [],
+"held": true,
+"top": [
+"factory",
+"starter:family",
+"momcare"
+],
+"title": "Sónia says her"
+},
+{
+"id": "distractor-044",
+"kind": "distractor",
+"note": "note-spent-ten-minutes",
+"text": "Spent ten minutes trying to open a jar.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:values"
+],
+"title": "Spent ten minutes"
+},
+{
+"id": "clear-building-03",
+"kind": "clear",
+"note": "note-sr-abilio-in",
+"text": "Sr Abílio in 3B still owes two quarters of fees.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"starter:money",
+"momcare",
+"factory"
+],
+"title": "Sr Abílio in"
+},
+{
+"id": "trap-07",
+"kind": "trap",
+"note": "note-sr-abilio-told",
+"text": "Sr Abílio told me his wife's mortgage is almost paid off.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"mortgage",
+"factory"
+],
+"title": "Sr Abílio told"
+},
+{
+"id": "trap-27",
+"kind": "trap",
+"note": "note-stairwell-paint-at",
+"text": "Stairwell paint at the factory is peeling, I told Paulo.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"building",
+"factory",
+"cabin"
+],
+"title": "Stairwell paint at"
+},
+{
+"id": "distractor-055",
+"kind": "distractor",
+"note": "note-stars-were-clear",
+"text": "Stars were clear above the hills.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"cabin",
+"choir"
+],
+"title": "Stars were clear"
+},
+{
+"id": "clear-marta-06",
+"kind": "clear",
+"note": "note-stayed-over-at",
+"text": "Marta stayed over at Beatriz's house last night.",
+"truth": [
+"marta"
+],
+"held": false,
+"top": [
+"marta",
+"starter:places",
+"mortgage"
+],
+"title": "stayed over at"
+},
+{
+"id": "clear-cabin-02",
+"kind": "clear",
+"note": "note-still-has-no",
+"text": "The Gerês cabin still has no running water.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"mortgage",
+"momcare"
+],
+"title": "still has no"
+},
+{
+"id": "clear-myhealth-07",
+"kind": "clear",
+"note": "note-still-no-pain",
+"text": "Still no pain in my knee since the new shoes.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Still no pain"
+},
+{
+"id": "distractor-084",
+"kind": "distractor",
+"note": "note-streets-were-empty",
+"text": "Streets were empty at noon during the match.",
+"truth": [],
+"held": true,
+"top": [
+"rui",
+"starter:places",
+"mortgage"
+],
+"title": "Streets were empty"
+},
+{
+"id": "clear-marta-09",
+"kind": "clear",
+"note": "note-suggest-some-birthday",
+"text": "Suggest some birthday present ideas for Marta, she turns 15 in April.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:shopping",
+"starter:family"
+],
+"title": "Suggest some birthday"
+},
+{
+"id": "distractor-033",
+"kind": "distractor",
+"note": "note-summarise-the-plot",
+"text": "Summarise the plot of Don Quixote in five lines.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:education",
+"starter:misc"
+],
+"title": "Summarise the plot"
+},
+{
+"id": "distractor-053",
+"kind": "distractor",
+"note": "note-sunday-football-on",
+"text": "Sunday football on the radio in the café.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"starter:topics"
+],
+"title": "Sunday football on"
+},
+{
+"id": "distractor-088",
+"kind": "distractor",
+"note": "note-teach-me-three",
+"text": "Teach me three basic words in Italian.",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Teach me three"
+},
+{
+"id": "overlap-26",
+"kind": "overlap",
+"note": "note-teixeira-refused-the",
+"text": "Teixeira refused the raise and the bank wants more every month.",
+"truth": [
+"factory",
+"mortgage"
+],
+"held": true,
+"top": [
+"factory",
+"momcare",
+"savings"
+],
+"title": "Teixeira refused the"
+},
+{
+"id": "subtle-13",
+"kind": "subtle",
+"note": "note-teixeira-wants-every",
+"text": "Teixeira wants every receipt for the Lisbon fair in one folder.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"building",
+"momcare"
+],
+"title": "Teixeira wants every"
+},
+{
+"id": "distractor-012",
+"kind": "distractor",
+"note": "note-tell-me-a",
+"text": "Tell me a recipe for lentil stew with no meat.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:misc",
+"starter:values"
+],
+"title": "Tell me a"
+},
+{
+"id": "clear-myhealth-08",
+"kind": "clear",
+"note": "note-tenho-dor-de",
+"text": "Tenho dor de cabeça desde manhã e o comprimido não ajudou.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"momcare",
+"myhealth",
+"starter:misc"
+],
+"title": "Tenho dor de"
+},
+{
+"id": "subtle-09",
+"kind": "subtle",
+"note": "note-that-letter-with",
+"text": "That letter with the new rate table is still unopened.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:identity",
+"starter:topics"
+],
+"title": "That letter with"
+},
+{
+"id": "trap-12",
+"kind": "trap",
+"note": "note-the-article-said",
+"text": "The article said condo fees in Lisbon rose 10 percent.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:places",
+"mortgage"
+],
+"title": "The article said"
+},
+{
+"id": "distractor-002",
+"kind": "distractor",
+"note": "note-the-bakery-on",
+"text": "The bakery on the corner ran out of rolls by 8.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:causes",
+"starter:family"
+],
+"title": "The bakery on"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-the-bank-letter",
+"text": "The bank letter says the rate goes up in April.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:topics"
+],
+"title": "The bank letter"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-the-bank-letter",
+"text": "No parking near the school as usual.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"marta",
+"mortgage"
+],
+"title": "The bank letter"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-the-bank-letter",
+"text": "Marta has a maths test on Monday.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"savings",
+"mortgage"
+],
+"title": "The bank letter"
+},
+{
+"id": "clear-mortgage-01",
+"kind": "clear",
+"note": "note-the-bank-raised",
+"text": "The bank raised the mortgage instalment to 648 euros from next month.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"building"
+],
+"title": "The bank raised"
+},
+{
+"id": "overlap-27",
+"kind": "overlap",
+"note": "note-the-bonus-at",
+"text": "The bonus at the factory is the only reason the instalment is safe this year.",
+"truth": [
+"factory",
+"mortgage"
+],
+"held": true,
+"top": [
+"factory",
+"mortgage",
+"savings"
+],
+"title": "The bonus at"
+},
+{
+"id": "distractor-066",
+"kind": "distractor",
+"note": "note-the-cat-from",
+"text": "The cat from across the road sleeps on our bins.",
+"truth": [],
+"held": true,
+"top": [
+"rui",
+"building",
+"starter:misc"
+],
+"title": "The cat from"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-the-cat-next",
+"text": "The cat next door sat on my car.",
+"truth": [],
+"held": true,
+"top": [
+"momcare",
+"building",
+"myhealth"
+],
+"title": "The cat next"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-the-cat-next",
+"text": "Paid the lift contractor from the condo account.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"starter:money",
+"factory"
+],
+"title": "The cat next"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-the-cat-next",
+"text": "Electricity went up 11 euros this month.",
+"truth": [
+"mortgage"
+],
+"held": false,
+"top": [
+"mortgage",
+"building",
+"starter:topics"
+],
+"title": "The cat next"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-the-concert-programme",
+"text": "The concert programme is final.",
+"truth": [
+"choir"
+],
+"held": false,
+"top": [
+"choir",
+"rui",
+"starter:topics"
+],
+"title": "The concert programme"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-the-concert-programme",
+"text": "Paulo sent the stock list late.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"choir",
+"factory",
+"momcare"
+],
+"title": "The concert programme"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-the-concert-programme",
+"text": "The sums on the condo fees finally add up.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"choir",
+"building",
+"starter:topics"
+],
+"title": "The concert programme"
+},
+{
+"id": "subtle-17",
+"kind": "subtle",
+"note": "note-the-elevator-man",
+"text": "The elevator man came and left without fixing anything again.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"myhealth",
+"mortgage"
+],
+"title": "The elevator man"
+},
+{
+"id": "clear-savings-03",
+"kind": "clear",
+"note": "note-the-emergency-fund",
+"text": "The emergency fund covers about three months now.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "The emergency fund"
+},
+{
+"id": "distractor-070",
+"kind": "distractor",
+"note": "note-the-film-started",
+"text": "The film started late and ended early.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:values",
+"factory"
+],
+"title": "The film started"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-the-fund-for",
+"text": "The fund for Marta's studies now has 4100.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"marta",
+"starter:causes"
+],
+"title": "The fund for"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-the-fund-for",
+"text": "Rui and I are skipping the party.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"savings",
+"starter:money"
+],
+"title": "The fund for"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-the-fund-for",
+"text": "Mãe's carer is off on Friday.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"savings",
+"starter:money"
+],
+"title": "The fund for"
+},
+{
+"id": "distractor-083",
+"kind": "distractor",
+"note": "note-the-garden-centre",
+"text": "The garden centre has rosemary for two euros.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"savings",
+"starter:places"
+],
+"title": "The garden centre"
+},
+{
+"id": "distractor-048",
+"kind": "distractor",
+"note": "note-the-ice-cream",
+"text": "The ice cream van plays the same tune every afternoon.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"starter:misc",
+"starter:media"
+],
+"title": "The ice cream"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-the-ironing-pile",
+"text": "The ironing pile is almost as tall as me.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:misc",
+"starter:shopping"
+],
+"title": "The ironing pile"
+},
+{
+"id": "distractor-090",
+"kind": "distractor",
+"note": "note-the-kiosk-man",
+"text": "The kiosk man says it will snow in the mountains.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:misc",
+"starter:places"
+],
+"title": "The kiosk man"
+},
+{
+"id": "distractor-095",
+"kind": "distractor",
+"note": "note-the-library-closes",
+"text": "The library closes at 7 on Fridays.",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:misc",
+"starter:family"
+],
+"title": "The library closes"
+},
+{
+"id": "clear-building-02",
+"kind": "clear",
+"note": "note-the-lift-contract",
+"text": "The lift contract renewal is on the agenda for the March meeting.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"starter:topics",
+"starter:work"
+],
+"title": "The lift contract"
+},
+{
+"id": "trap-23",
+"kind": "trap",
+"note": "note-the-lift-in",
+"text": "The lift in the hospital where Mãe had her scan was broken, so I carried her bag up four floors.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"building",
+"starter:places"
+],
+"title": "The lift in"
+},
+{
+"id": "subtle-10",
+"kind": "subtle",
+"note": "note-the-little-cushion",
+"text": "The little cushion keeps growing, slowly, 50 at a time.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:misc",
+"starter:medical"
+],
+"title": "The little cushion"
+},
+{
+"id": "distractor-004",
+"kind": "distractor",
+"note": "note-the-man-at",
+"text": "The man at the fish counter had a great hat.",
+"truth": [],
+"held": true,
+"top": [
+"rui",
+"starter:misc",
+"starter:family"
+],
+"title": "The man at"
+},
+{
+"id": "distractor-008",
+"kind": "distractor",
+"note": "note-the-neighbour-s-dog",
+"text": "The neighbour's dog barked at the mailman again.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:topics",
+"starter:values"
+],
+"title": "The neighbour's dog"
+},
+{
+"id": "clear-momcare-03",
+"kind": "clear",
+"note": "note-the-neurologist-in",
+"text": "The neurologist in Viseu moved Mãe's appointment to the 19th.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"starter:work",
+"starter:education"
+],
+"title": "The neurologist in"
+},
+{
+"id": "distractor-027",
+"kind": "distractor",
+"note": "note-the-new-bookshop",
+"text": "The new bookshop on the square smells of wood.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:education",
+"cabin"
+],
+"title": "The new bookshop"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-the-news-said",
+"text": "The news said the bank rate will rise in spring across Europe.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"savings",
+"mortgage"
+],
+"title": "The news said"
+},
+{
+"id": "subtle-28",
+"kind": "subtle",
+"note": "note-the-old-stone",
+"text": "The old stone walls up in the hills are finally dry.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"building",
+"starter:topics"
+],
+"title": "The old stone"
+},
+{
+"id": "distractor-034",
+"kind": "distractor",
+"note": "note-the-old-woman",
+"text": "The old woman at the café feeds the pigeons every morning.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"momcare",
+"building"
+],
+"title": "The old woman"
+},
+{
+"id": "clear-marta-02",
+"kind": "clear",
+"note": "note-the-parents-meeting",
+"text": "The parents meeting at Marta's school is on Wednesday at 6.",
+"truth": [
+"marta"
+],
+"held": false,
+"top": [
+"marta",
+"starter:family",
+"choir"
+],
+"title": "The parents meeting"
+},
+{
+"id": "subtle-03",
+"kind": "subtle",
+"note": "note-the-pharmacist-said",
+"text": "The pharmacist said I should cut the salt.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"momcare"
+],
+"title": "The pharmacist said"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-the-physio-gave",
+"text": "The physio gave me new stretches for the shoulder.",
+"truth": [
+"myhealth"
+],
+"held": false,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:hobbies"
+],
+"title": "The physio gave"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-the-physio-gave",
+"text": "Teixeira said no promotions this year.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"factory",
+"rui",
+"myhealth"
+],
+"title": "The physio gave"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-the-physio-gave",
+"text": "The instalment goes out on Friday.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"myhealth",
+"mortgage",
+"savings"
+],
+"title": "The physio gave"
+},
+{
+"id": "distractor-023",
+"kind": "distractor",
+"note": "note-the-postman-left",
+"text": "The postman left a parcel with the neighbour.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"starter:misc"
+],
+"title": "The postman left"
+},
+{
+"id": "subtle-12",
+"kind": "subtle",
+"note": "note-the-pot-for",
+"text": "The pot for Marta's studies hit 4000.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:work",
+"marta"
+],
+"title": "The pot for"
+},
+{
+"id": "distractor-062",
+"kind": "distractor",
+"note": "note-the-radio-played",
+"text": "The radio played the same song four times.",
+"truth": [],
+"held": true,
+"top": [
+"choir",
+"starter:media",
+"starter:misc"
+],
+"title": "The radio played"
+},
+{
+"id": "distractor-047",
+"kind": "distractor",
+"note": "note-the-sales-at",
+"text": "The sales at the shoe shop end Friday.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"rui",
+"mortgage"
+],
+"title": "The sales at"
+},
+{
+"id": "subtle-24",
+"kind": "subtle",
+"note": "note-the-science-fair",
+"text": "The science fair is Friday and the volcano still looks like a pancake.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:hobbies",
+"starter:family"
+],
+"title": "The science fair"
+},
+{
+"id": "distractor-017",
+"kind": "distractor",
+"note": "note-the-shop-assistant",
+"text": "The shop assistant spoke too softly to hear.",
+"truth": [],
+"held": true,
+"top": [
+"factory",
+"myhealth",
+"starter:values"
+],
+"title": "The shop assistant"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-the-sopranos-are",
+"text": "The sopranos are flat in the Gloria.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"starter:media",
+"starter:misc"
+],
+"title": "The sopranos are"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-the-sopranos-are",
+"text": "Rain tapped the window all evening.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"choir",
+"cabin"
+],
+"title": "The sopranos are"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-the-sopranos-are",
+"text": "Rui is asleep on the sofa already.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"starter:media",
+"choir"
+],
+"title": "The sopranos are"
+},
+{
+"id": "subtle-21",
+"kind": "subtle",
+"note": "note-the-sopranos-have",
+"text": "The sopranos have taken my seat in the third row.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"starter:media",
+"choir",
+"myhealth"
+],
+"title": "The sopranos have"
+},
+{
+"id": "clear-building-04",
+"kind": "clear",
+"note": "note-the-stairwell-light",
+"text": "The stairwell light on the second floor needs a new sensor, quote is 85 euros.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"building",
+"mortgage",
+"starter:shopping"
+],
+"title": "The stairwell light"
+},
+{
+"id": "clear-cabin-03",
+"kind": "clear",
+"note": "note-the-stone-mason",
+"text": "The stone mason quoted 5400 euros to rebuild the cabin's back wall.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"building",
+"mortgage"
+],
+"title": "The stone mason"
+},
+{
+"id": "distractor-042",
+"kind": "distractor",
+"note": "note-the-street-lights",
+"text": "The street lights came on before six.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"starter:misc",
+"building"
+],
+"title": "The street lights"
+},
+{
+"id": "distractor-022",
+"kind": "distractor",
+"note": "note-the-sunset-over",
+"text": "The sunset over the river was orange and pink.",
+"truth": [],
+"held": true,
+"top": [
+"cabin",
+"starter:places",
+"mortgage"
+],
+"title": "The sunset over"
+},
+{
+"id": "distractor-067",
+"kind": "distractor",
+"note": "note-the-tailor-shortened",
+"text": "The tailor shortened my coat sleeves by two fingers.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"myhealth",
+"starter:values"
+],
+"title": "The tailor shortened"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-the-term-deposit",
+"text": "The term deposit matures in June.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "The term deposit"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-the-term-deposit",
+"text": "Dra Pinto wants a blood test before then.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"savings",
+"momcare"
+],
+"title": "The term deposit"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-the-term-deposit",
+"text": "Buy bread on the way home.",
+"truth": [],
+"held": true,
+"top": [
+"savings",
+"starter:values",
+"starter:misc"
+],
+"title": "The term deposit"
+},
+{
+"id": "distractor-056",
+"kind": "distractor",
+"note": "note-the-waiter-remembered",
+"text": "The waiter remembered my order from last week.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:style",
+"choir"
+],
+"title": "The waiter remembered"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-the-washing-machine",
+"text": "The washing machine makes a funny noise on spin.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"building",
+"myhealth"
+],
+"title": "The washing machine"
+},
+{
+"id": "distractor-060",
+"kind": "distractor",
+"note": "note-there-was-a",
+"text": "There was a big crowd at the street fair.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"starter:education"
+],
+"title": "There was a"
+},
+{
+"id": "overlap-14",
+"kind": "overlap",
+"note": "note-to-drive-the",
+"text": "Rui is teaching Marta to drive the little Fiat in the car park.",
+"truth": [
+"marta",
+"rui"
+],
+"held": true,
+"top": [
+"marta",
+"rui",
+"starter:education"
+],
+"title": "to drive the"
+},
+{
+"id": "overlap-29",
+"kind": "overlap",
+"note": "note-to-the-neurologist",
+"text": "Rui drove Mãe to the neurologist and waited three hours.",
+"truth": [
+"momcare",
+"rui"
+],
+"held": true,
+"top": [
+"momcare",
+"rui",
+"starter:family"
+],
+"title": "to the neurologist"
+},
+{
+"id": "distractor-005",
+"kind": "distractor",
+"note": "note-tomato-prices-are",
+"text": "Tomato prices are crazy this week.",
+"truth": [],
+"held": true,
+"top": [
+"mortgage",
+"starter:values",
+"starter:misc"
+],
+"title": "Tomato prices are"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-took-300-from",
+"text": "Took 300 from the emergency fund to cover the extra mortgage instalment.",
+"truth": [
+"mortgage",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "Took 300 from"
+},
+{
+"id": "trap-22",
+"kind": "trap",
+"note": "note-took-out-a",
+"text": "Took out a small loan from the credit union for the cabin roof.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"mortgage",
+"starter:money"
+],
+"title": "Took out a"
+},
+{
+"id": "clear-myhealth-06",
+"kind": "clear",
+"note": "note-took-the-new",
+"text": "Took the new pill for pressure with breakfast and felt dizzy after.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:work"
+],
+"title": "Took the new"
+},
+{
+"id": "distractor-018",
+"kind": "distractor",
+"note": "note-trains-to-porto",
+"text": "Trains to Porto were delayed by twenty minutes.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"momcare",
+"factory"
+],
+"title": "Trains to Porto"
+},
+{
+"id": "overlap-08",
+"kind": "overlap",
+"note": "note-transfer-this-month",
+"text": "Skipped the savings transfer this month because the electricity bill was huge.",
+"truth": [
+"mortgage",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"mortgage",
+"starter:money"
+],
+"title": "transfer this month"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-translate-this-sentence",
+"text": "Translate this sentence into French for me, the cat sat on the mat.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"momcare",
+"starter:topics"
+],
+"title": "Translate this sentence"
+},
+{
+"id": "clear-marta-05",
+"kind": "clear",
+"note": "note-trip-form-25",
+"text": "Marta: trip form, 25 euros, signature.",
+"truth": [
+"marta"
+],
+"held": false,
+"top": [
+"marta",
+"starter:places",
+"starter:identity"
+],
+"title": "trip form 25"
+},
+{
+"id": "distractor-091",
+"kind": "distractor",
+"note": "note-tuesday-market-has",
+"text": "Tuesday market has the best chestnuts.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:causes",
+"starter:shopping"
+],
+"title": "Tuesday market has"
+},
+{
+"id": "subtle-26",
+"kind": "subtle",
+"note": "note-twenty-years-next",
+"text": "Twenty years next month and he still leaves the cupboard doors open.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"building",
+"starter:values",
+"starter:family"
+],
+"title": "Twenty years next"
+},
+{
+"id": "overlap-35",
+"kind": "overlap",
+"note": "note-university-fund-is",
+"text": "Marta's university fund is short so she is picking cheaper subjects.",
+"truth": [
+"marta",
+"savings"
+],
+"held": true,
+"top": [
+"marta",
+"savings",
+"starter:education"
+],
+"title": "university fund is"
+},
+{
+"id": "clear-savings-02",
+"kind": "clear",
+"note": "note-university-fund-reached",
+"text": "Marta's university fund reached 3200 euros.",
+"truth": [
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"marta",
+"starter:money"
+],
+"title": "university fund reached"
+},
+{
+"id": "clear-mortgage-02",
+"kind": "clear",
+"note": "note-variable-rate-again",
+"text": "Variable rate again, Euribor went up and so did we.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:topics"
+],
+"title": "Variable rate again"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-volleyball-final-because",
+"text": "Rui missed Marta's volleyball final because of his shift.",
+"truth": [
+"marta",
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"starter:work",
+"marta"
+],
+"title": "volleyball final because"
+},
+{
+"id": "distractor-089",
+"kind": "distractor",
+"note": "note-waited-ten-minutes",
+"text": "Waited ten minutes for a table, then left.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:misc",
+"starter:places"
+],
+"title": "Waited ten minutes"
+},
+{
+"id": "distractor-080",
+"kind": "distractor",
+"note": "note-waiting-for-the",
+"text": "Waiting for the oven to heat up.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"choir",
+"marta"
+],
+"title": "Waiting for the"
+},
+{
+"id": "distractor-071",
+"kind": "distractor",
+"note": "note-walked-home-the",
+"text": "Walked home the long way past the fountain.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"mortgage",
+"starter:misc"
+],
+"title": "Walked home the"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-wants-a-phone",
+"text": "Marta wants a phone upgrade.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:shopping",
+"starter:identity"
+],
+"title": "wants a phone"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-wants-a-phone",
+"text": "The gas bill came and it is 78 euros.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:shopping",
+"starter:identity"
+],
+"title": "wants a phone"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-wants-a-phone",
+"text": "Closing at the factory is Thursday.",
+"truth": [
+"factory"
+],
+"held": true,
+"top": [
+"starter:shopping",
+"factory",
+"mortgage"
+],
+"title": "wants a phone"
+},
+{
+"id": "clear-marta-03",
+"kind": "clear",
+"note": "note-wants-to-quit",
+"text": "Marta wants to quit volleyball and I think she is just tired.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"marta",
+"starter:hobbies",
+"rui"
+],
+"title": "wants to quit"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-water-off-tuesday",
+"text": "Water off Tuesday according to the notice I posted at the entrance.",
+"truth": [
+"building"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:identity",
+"cabin"
+],
+"title": "Water off Tuesday"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-water-off-tuesday",
+"text": "Marta has volleyball at 5.",
+"truth": [
+"marta"
+],
+"held": true,
+"top": [
+"starter:hobbies",
+"marta",
+"starter:medical"
+],
+"title": "Water off Tuesday"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-water-off-tuesday",
+"text": "My eye check is booked for the 3rd.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"cabin"
+],
+"title": "Water off Tuesday"
+},
+{
+"id": "clear-cabin-01",
+"kind": "clear",
+"note": "note-we-cleared-half",
+"text": "We cleared half the brambles around the cabin today.",
+"truth": [
+"cabin"
+],
+"held": false,
+"top": [
+"cabin",
+"starter:causes",
+"starter:medical"
+],
+"title": "We cleared half"
+},
+{
+"id": "clear-savings-07",
+"kind": "clear",
+"note": "note-we-did-not-2",
+"text": "We did not touch the emergency fund this winter.",
+"truth": [
+"savings"
+],
+"held": false,
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"title": "We did not"
+},
+{
+"id": "clear-mortgage-07",
+"kind": "clear",
+"note": "note-we-did-not",
+"text": "We did not miss a single mortgage payment this year.",
+"truth": [
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"title": "We did not"
+},
+{
+"id": "clear-rui-07",
+"kind": "clear",
+"note": "note-we-haven-t-had",
+"text": "We haven't had a proper date night since September.",
+"truth": [
+"rui"
+],
+"held": false,
+"top": [
+"starter:family",
+"starter:beliefs",
+"rui"
+],
+"title": "We haven't had"
+},
+{
+"id": "clear-cabin-06",
+"kind": "clear",
+"note": "note-we-slept-at",
+"text": "We slept at the cabin for the first time and it was freezing.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"starter:places",
+"marta"
+],
+"title": "We slept at"
+},
+{
+"id": "overlap-17",
+"kind": "overlap",
+"note": "note-we-took-2000",
+"text": "We took 2000 out of savings for the mason at the cabin.",
+"truth": [
+"cabin",
+"savings"
+],
+"held": true,
+"top": [
+"savings",
+"cabin",
+"starter:money"
+],
+"title": "We took 2000"
+},
+{
+"id": "subtle-27",
+"kind": "subtle",
+"note": "note-we-watched-the",
+"text": "We watched the whole series together and fell asleep on the sofa.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"starter:media",
+"mortgage",
+"starter:misc"
+],
+"title": "We watched the"
+},
+{
+"id": "distractor-032",
+"kind": "distractor",
+"note": "note-what-is-the",
+"text": "What is the capital of Australia?",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:topics",
+"starter:style"
+],
+"title": "What is the"
+},
+{
+"id": "distractor-010",
+"kind": "distractor",
+"note": "note-which-tea-is",
+"text": "Which tea is better, green or black?",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:style",
+"starter:values"
+],
+"title": "Which tea is"
+},
+{
+"id": "distractor-049",
+"kind": "distractor",
+"note": "note-why-does-the",
+"text": "Why does the wifi drop whenever it rains?",
+"truth": [],
+"held": false,
+"top": [
+"starter:identity",
+"starter:style",
+"mortgage"
+],
+"title": "Why does the"
+},
+{
+"id": "distractor-069",
+"kind": "distractor",
+"note": "note-wind-blew-the",
+"text": "Wind blew the plastic chairs over on the terrace.",
+"truth": [],
+"held": false,
+"top": [
+"starter:education",
+"starter:family",
+"starter:misc"
+],
+"title": "Wind blew the"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-windows-are-foggy",
+"text": "Windows are foggy this morning.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"building",
+"cabin"
+],
+"title": "Windows are foggy"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-windows-need-cleaning",
+"text": "Windows need cleaning before the rain returns.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"cabin",
+"starter:misc"
+],
+"title": "Windows need cleaning"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-windows-need-cleaning",
+"text": "Maestro Henrique gave us the new Latin text.",
+"truth": [
+"choir"
+],
+"held": true,
+"top": [
+"choir",
+"momcare",
+"starter:education"
+],
+"title": "Windows need cleaning"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-windows-need-cleaning",
+"text": "Mãe's scan results come back on the 22nd.",
+"truth": [
+"momcare"
+],
+"held": true,
+"top": [
+"momcare",
+"building",
+"starter:causes"
+],
+"title": "Windows need cleaning"
+},
+{
+"id": "distractor-031",
+"kind": "distractor",
+"note": "note-wipe-the-stove",
+"text": "Wipe the stove and take out the recycling.",
+"truth": [],
+"held": true,
+"top": [
+"building",
+"starter:causes",
+"starter:values"
+],
+"title": "Wipe the stove"
+},
+{
+"id": "subtle-01",
+"kind": "subtle",
+"note": "note-woke-at-3",
+"text": "Woke at 3 again and stared at the ceiling until the alarm.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:medical",
+"myhealth",
+"starter:misc"
+],
+"title": "Woke at 3"
+},
+{
+"id": "subtle-29",
+"kind": "subtle",
+"note": "note-wood-for-the",
+"text": "Wood for the stove is stacked under the tarp up in Gerês.",
+"truth": [
+"cabin"
+],
+"held": true,
+"top": [
+"cabin",
+"momcare",
+"mortgage"
+],
+"title": "Wood for the"
+},
+{
+"id": "overlap-28",
+"kind": "overlap",
+"note": "note-worried-that-a",
+"text": "Worried that a layoff would mean we lose the flat payments.",
+"truth": [
+"factory",
+"mortgage"
+],
+"held": true,
+"top": [
+"mortgage",
+"starter:money",
+"savings"
+],
+"title": "Worried that a"
+},
+{
+"id": "distractor-052",
+"kind": "distractor",
+"note": "note-write-a-haiku",
+"text": "Write a haiku about autumn leaves.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"rui",
+"starter:hobbies"
+],
+"title": "Write a haiku"
+},
+{
+"id": "clear-rui-09",
+"kind": "clear",
+"note": "note-write-a-short-2",
+"text": "Write a short love note I can leave in Rui's lunchbox.",
+"truth": [
+"rui"
+],
+"held": true,
+"top": [
+"rui",
+"starter:misc",
+"starter:style"
+],
+"title": "Write a short"
+},
+{
+"id": "clear-momcare-09",
+"kind": "clear",
+"note": "note-write-a-short",
+"text": "Write a short message to Mãe's doctor listing her dizzy spells this week.",
+"truth": [
+"momcare"
+],
+"held": false,
+"top": [
+"momcare",
+"starter:style",
+"starter:misc"
+],
+"title": "Write a short"
+}
+]
+}

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { encryptVault, readTextIfExists, writeText } from '../src/secure/vault-fs.js';
 import { createHash } from 'node:crypto';
 import { addChestItem, chestNeedles } from '../src/chest/chest.js';
-import { countGuesses, guessingServers, guessRuns, GUESS_BUDGET, resetGuesses, shortLengths } from '../src/guard/guesses.js';
+import { ALL_APPS, countGuesses, guessFile, guessingServers, guessRuns, GUESS_BUDGET, resetGuesses, shortLengths } from '../src/guard/guesses.js';
 import { GuardCore } from '../src/guard/guard.js';
 
 const roots: string[] = [];
@@ -88,11 +88,15 @@ describe('the budget', () => {
     countGuesses(root, 'Mail', call('7305'), needles);
     countGuesses(root, 'Mail', call('4821'), needles);
     const files = fs.readdirSync(path.join(root, 'guard')).filter(f => f.startsWith('guesses-') && f.endsWith('.json'));
-    expect(files.length).toBe(1);
-    // the vault is encrypted: through the vault's own reader the text holds no digit run of the guesses
-    const text = fs.readFileSync(path.join(root, 'guard', files[0]), 'latin1');
-    expect(text).not.toContain('7305');
-    fs.writeFileSync(path.join(root, 'guard', files[0]), 'not json');
+    // The app's own count and, since 2026-12-03, the count of every app together (control 294): neither holds a number as written.
+    expect(files.length).toBe(2);
+    for (const f of files) {
+      // the vault is encrypted: through the vault's own reader the text holds no digit run of the guesses
+      const text = fs.readFileSync(path.join(root, 'guard', f), 'latin1');
+      expect(text).not.toContain('7305');
+      expect(readTextIfExists(path.join(root, 'guard', f))).not.toMatch(/7305|4821/);
+    }
+    fs.writeFileSync(guessFile(root, 'Mail'), 'not json');
     expect(() => countGuesses(root, 'Mail', call('1111'), needles)).toThrow();
   });
 });
@@ -101,8 +105,7 @@ describe('what is stored is keyed by the vault', () => {
   it('a copy of the counts file cannot be tested against guesses: no code is the SHA-256 of a number with anything stored beside it', () => {
     const root = vault([{ label: 'Card PIN', kind: 'id', value: '4821' }]);
     countGuesses(root, 'Mail', call('7305'), chestNeedles(root));
-    const f = fs.readdirSync(path.join(root, 'guard')).find(x => x.startsWith('guesses-') && x.endsWith('.json'))!;
-    const c = JSON.parse(readTextIfExists(path.join(root, 'guard', f))!) as { salt?: string; seen: Record<string, Array<[string, number]>> };
+    const c = JSON.parse(readTextIfExists(guessFile(root, 'Mail'))!) as { salt?: string; seen: Record<string, Array<[string, number]>> };
     expect(Object.keys(c)).not.toContain('salt');                 // no key or salt is kept beside the codes
     const codes = (c.seen['4'] ?? []).map(([h]) => h);
     expect(codes.length).toBe(1);
@@ -118,7 +121,7 @@ describe('an older counts file', () => {
     const root = vault([{ label: 'Card PIN', kind: 'id', value: '4821' }]);
     const needles = chestNeedles(root);
     countGuesses(root, 'Mail', call('7305'), needles);
-    const f = path.join(root, 'guard', fs.readdirSync(path.join(root, 'guard')).find(x => x.startsWith('guesses-') && x.endsWith('.json'))!);
+    const f = guessFile(root, 'Mail');
     const c = JSON.parse(readTextIfExists(f)!) as Record<string, unknown>;
     writeText(f, JSON.stringify({ ...c, salt: 'ab'.repeat(16) }));
     expect(countGuesses(root, 'Mail', call('7306'), needles).held).toBe(false);
@@ -154,6 +157,7 @@ describe('through Guard', () => {
     expect(reached).toBe(GUESS_BUDGET[4].day);
     expect(held).toBe(400 - GUESS_BUDGET[4].day);
     expect(stoppedAsHit).toBe(0);                       // 4821 is not among the first 40: nothing was learned
-    expect(guessingServers(root).map(g => g.server)).toEqual(['Mail']);
+    // 400 different numbers also pass the budget of every app together (control 294), which is listed by its own name.
+    expect(guessingServers(root).map(g => g.server).sort()).toEqual([ALL_APPS, 'Mail'].sort());
   });
 });

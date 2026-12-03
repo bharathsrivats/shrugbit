@@ -19,7 +19,19 @@ Page names: the simple view of the sidebar uses shorter names. This guide uses t
 | **What you can ignore** | Tags, Guard, proofs, the market, and the command line once it is installed | Nothing. Each part has a page or a command |
 | **The honest catch** | It asks you about a lot of lines at first. Your AI app answers better from what you shared than Shrugbit's own small model does alone | Guard is not a prompt-injection stopper. Proofs and the private market are previews with sample issuers and sellers. The board sees your network address, so do not rely on the anonymity yet. |
 
-**Scope of the results.** Results of record are English, on sample people: every needed note in one search's top five for 158 of 160 questions, and 0 of 32 locked notes returned. Three of the four bars set before the run were met ([record](../bench/results/ask-english2-2026-11-26.md)). The bar of zero keyword-fallback searches is missed (3). Other languages are experimental; older runs are development data. A stricter build, where the model on this Mac saw only words already in the notes, read 128 of 160. The maintainer chose the current, less strict rule after seeing totals only (D-LIFT-1126, security control 255).
+**Scope of the results.** Results of record are English, on sample people: every needed note in one search's top five for 158 of 160 questions, and 0 of 32 locked notes returned. Three of the four bars set before the run were met ([record](../bench/results/ask-english2-2026-11-26.md)). The bar of zero keyword-fallback searches is missed (3). Re-run on 3 December 2026 on the release build 0.1.0 and the current build, on the same set already used: the same result, question by question ([re-run](../bench/results/ask-english2-rerun-2026-12-03.md)). Other languages are experimental; older runs are development data. A stricter build, where the model on this Mac saw only words already in the notes, read 128 of 160. The maintainer chose the current, less strict rule after seeing totals only (D-LIFT-1126, security control 255).
+
+## The fewest steps
+
+On a Mac. Each step says what success looks like.
+
+1. **Node.js 20.19 or newer.** In Terminal, `node -v` prints `v20.19` or higher. If it prints nothing, install it from [nodejs.org](https://nodejs.org) (or `brew install node`).
+2. **Ollama.** Download it from [ollama.com](https://ollama.com) and open it once; its icon appears in the menu bar. Shrugbit never installs it for you.
+3. **Shrugbit.** `git clone https://github.com/bharathsrivats/shrugbit.git shrugbit && cd shrugbit && sh install.sh`. It ends with its own check and a `Shrugbit` folder in your home folder.
+4. **Its models.** `~/Shrugbit/bin/shrugbit models install`. It lists each model with its size and licence; type `yes` and it downloads them through Ollama. For the caretaker (command: `shrugbit helper`), run `~/Shrugbit/bin/shrugbit models install qwen3:14b` too (or the smaller `qwen3:8b`). `~/Shrugbit/bin/shrugbit models status` shows what is there.
+5. **Open it.** Double-click `Start Shrugbit demo.command` in the `Shrugbit` folder: your browser opens on a practice vault with a sample person. For your own vault, `Start Shrugbit.command` in the same folder.
+
+If something is missing, `~/Shrugbit/bin/shrugbit doctor` names it and prints the fix.
 
 ## Before either path: try it with nothing installed
 
@@ -31,7 +43,7 @@ Three pages run in your browser and can reach nothing. Turn off Wi-Fi first if y
 
 ## Path one: "I just want it to work"
 
-1. **Install it.** Follow Quick start in the [README](../README.md). One script builds Shrugbit into a folder called `Shrugbit` in your home folder and changes nothing else on your Mac.
+1. **Install it.** Do [the fewest steps](#the-fewest-steps) above. One script builds Shrugbit into a folder called `Shrugbit` in your home folder and changes nothing else on your Mac.
 2. **Run the demo.** Double-click `Start Shrugbit demo.command`. Your browser opens on a practice vault with a sample person and four sample apps. Nothing in it is yours, and nothing leaves your computer. The practice vault is deleted when you close the demo, so do not put your own words into it.
 3. **Open your own vault.** Close the demo, then double-click `Start Shrugbit.command` (the one without "demo" in its name) in the same folder. That is your real vault. On its Import page, drop in a ChatGPT, Claude or Gemini export, or your notes. Shrugbit keeps the words you wrote and shows you a report before anything is saved.
 4. **Answer what it asks.** Health, money, identity and beliefs start locked. For the lines it is unsure about, "Keep private" comes first. Until you answer, a line stays private.
@@ -58,7 +70,7 @@ That run read the shared document only, with no search. One person, one Mac, one
 
 Shrugbit decides what an AI may see, hands it the right notes and withholds the rest; the AI app you already use writes the answers. A connected app reads with `get_context`, `search` and `fetch`, and no connection is offered an `ask` tool by default.
 
-- **What Shrugbit does, measured.** On a first run on ten sample people (the same ten had already been used once, for the on-device answer run), one search with the question as written, no model in the loop, returned every needed note in its first five results for 183 of 201 everyday questions (91.0%; 95% range 86.3% to 94.3%). The bar written beforehand was 95% and is not met.
+- **What Shrugbit does, measured.** On an earlier build (22 November 2026), in a first run on ten sample people (the same ten had already been used once, for the on-device answer run), one search with the question as written, no model in the loop, returned every needed note in its first five results for 183 of 201 everyday questions (91.0%; 95% range 86.3% to 94.3%). The bar written beforehand was 95% and is not met.
 - **What the AI writes is its own work.** It is not measured on ten people yet. On one blind person, on earlier code, a stand-in AI app reading the shared document answered 19 of 20 everyday questions (95% range 76 to 99%); the ten-person run has not been run.
 - **On-device answers (experimental).** A switch in Advanced settings lets a small model on your Mac write answers. It is off by default, because it was right on 90 of 201 questions (45%; 95% range 38% to 52%) with 16 of 201 answered wrongly by fact (8.0%) in the first blind run on ten persons, and 9, 11 and 9 of 20 on three persons before. With it off, the Ask page shows the matching notes.
 - Development numbers, which are not results and not blind (five sample persons the code was changed while looking at): a stand-in AI app reading with search answered <!--fig:app.right-->95<!--/fig--> of 100 everyday questions (code <!--fig:app.code-->13c9096<!--/fig-->); the on-device model alone answered <!--fig:small.right-->66<!--/fig--> of 100 (code <!--fig:small.code-->11f95e5<!--/fig-->), and with a stronger model standing in for it, <!--fig:strong.right-->80<!--/fig--> of 100.
@@ -111,7 +123,7 @@ Each item below names its page or its command. Commands use the file the install
 - **From your phone:** `~/Shrugbit/bin/shrugbit phone start`. The phone is a remote for the Mac, so the Mac must be on, and phone access ends by itself at the time you choose. You can approve a new app with Face ID instead of typing your passphrase, and the Phone page shows a QR of the connector address (the address only, never the pairing code) to get the long address onto your phone ([PHONE.md](PHONE.md)).
 - **A backup and a standby on a server you rent (experimental: tested against stand-ins, not yet on the real Hetzner interface and a real server):** `~/Shrugbit/bin/shrugbit backup-server connect` keeps a sealed backup. `~/Shrugbit/bin/shrugbit standby on` also keeps a sealed read-only copy of what the apps you choose may read, so they can still read it while your Mac is off. The server cannot open or run your vault and cannot answer questions; those wait for your Mac ([STANDBY.md](STANDBY.md), [deploy/README.md](../deploy/README.md)).
 - **The rules, written down:** [SPEC.md](SPEC.md) is the open draft specification, and [CONFORMANCE.md](CONFORMANCE.md) lists the test behind every rule it marks MUST.
-- **The numbers, with their records:** [BENCHMARK-BOOK.md](BENCHMARK-BOOK.md) for a ten-minute read, [RELEASE-GATES.md](RELEASE-GATES.md) for what is not met.
+- **The numbers, with their records:** [BENCHMARK-BOOK.md](BENCHMARK-BOOK.md) for a ten-minute read, [RESULTS.md](RESULTS.md) for what is not met.
 
 ## What both paths rest on
 
@@ -119,6 +131,7 @@ Each item below names its page or its command. Commands use the file the install
 - No account, no cloud service, no tracking. The only places it talks to are the ones you set up.
 - Code and models may only make a sentence stricter. Only you loosen.
 - A check that cannot run refuses. It never shares by default.
+- A caretaker card suggests one tag; check a sentence that is about two things before you approve it.
 - Shrugbit writes no answers with a local model unless you turn that on in Advanced settings. Its first blind runs were 9, 11 and 9 of 20 on three persons and 90 of 201 on ten persons (45%), with 16 of 201 answered wrongly by fact (8.0%), so the setting is experimental and off. When that model does not find the answer it says "not in my notes".
 - Standby was tested against stand-ins and has not been run on a real server. Face ID approval worked once on one real iPhone with the Claude app (2026-11-27, build 5d4d4a2, a practice vault; PHONE.md).
 

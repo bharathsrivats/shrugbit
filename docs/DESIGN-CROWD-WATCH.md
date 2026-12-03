@@ -116,7 +116,7 @@ What it shows:
 1. ~~Split the watch's verdicts into request-only and vault-dependent (finding 1) before any report exists.~~ Done 2026-10-21 in `watch.ts`, `mcp.ts` and `crowd.ts`. Still open: whether a flag that depends on the person's grant (finding 2) should also be left out of reports.
 2. Apply the minimum to the noisy count rather than the exact one, so whether a cell appears is covered by the noise too. The demand board's report uses the same rule, so this would change it as well.
 3. Who keeps the app directory, and what fixes an app's identity (its sign-in registration, a signing key, a web domain) so a renamed app keeps its record.
-4. The registration-age rule (4 weeks?), and whether the rings move to Semaphore v4 first (`docs/ZERO-KNOWLEDGE-ROADMAP-2026-09-30.md` item 1), which would grow each report's crowd from 64 to everyone registered.
+4. The registration-age rule (4 weeks?), and whether the rings move to Semaphore v4 first (`docs/history/ZERO-KNOWLEDGE-ROADMAP-2026-09-30.md` item 1), which would grow each report's crowd from 64 to everyone registered.
 5. What the reader page shows: shares, counts of unusual reports (which fake "ordinary" reports cannot dilute), or both; and whether to offer a 4-week view, which needs its own budget (one person can be in it 4 times).
 6. Adopt the cap of 3 reports a person a week?
 7. Small apps: wait for users, or pool them under a category ("other coding tools"), which loses the per-app answer.

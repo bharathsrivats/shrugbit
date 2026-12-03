@@ -12,7 +12,7 @@ const read = (p: string) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const reg = JSON.parse(read('docs/claims.json')) as { devFigures: { app: { right: number }; small: { right: number; prevRight: number; firstRight: number }; strong: { right: number; prevRight: number } }; facts: { id: string; domain: string; pairs?: (number | null)[][]; proof: { file: string; contains: string[] }[] }[] };
 const askFacts = reg.facts.filter(f => f.domain === 'ask' && f.id.startsWith('ask.dev5.'));
 const registered = new Set(askFacts.flatMap(f => (f.pairs ?? []).filter(p => p[1] === 100).map(p => p[0] as number)));
-const PAGES = ['README.md', 'docs/START-HERE.md', 'docs/WHITEPAPER.md', 'docs/FOR-APP-MAKERS.md', 'site/index.html'];
+const PAGES = ['README.md', 'docs/TECHNICAL.md', 'docs/START-HERE.md', 'docs/WHITEPAPER.md', 'docs/FOR-APP-MAKERS.md', 'site/index.html'];
 const norm = (s: string) => s.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 
 /** Every "N of 100" (or "N/100") in a text, with a little context. */
@@ -65,7 +65,7 @@ describe('the five-person accuracy figures a page states are registered, with a 
     for (const page of PAGES) expect(norm(read(page)), page).not.toMatch(/stronger (?:model|reader)[^.]{0,120}\b(?:at least|from|above|over) \d+ ?(?:b\b|billion)/i);
   });
   it('the scanner bites: a planted 94 of 100, a 96 of 100, or a figure with no registry entry each fail on a copy of the real text', () => {
-    const real = norm(read('README.md'));
+    const real = norm(read('docs/TECHNICAL.md'));
     expect(unregistered(real)).toEqual([]);
     for (const [from, to] of [[`${reg.devFigures.app.right} of 100`, '94 of 100'], [`${reg.devFigures.small.right} of 100`, '71 of 100'], [`${reg.devFigures.strong.right} of 100`, '99 of 100']] as const) {
       expect(real, `${from} is not in the README`).toContain(from);

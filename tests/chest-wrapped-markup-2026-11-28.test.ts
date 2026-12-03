@@ -18,7 +18,7 @@ import { SILOS, SUBS } from '../src/context/silo.js';
 import { composeExport } from '../src/sentinel/policy.js';
 import { screenText } from '../src/guard/guard-checks.js';
 import { createGrant, loadGrants, type Grant } from '../src/connect/grants.js';
-import { handleMcp, resetRateLimits } from '../src/connect/mcp.js';
+import { handleMcp, publicId, resetRateLimits } from '../src/connect/mcp.js';
 import { KINDS } from '../src/context/doc.js';
 
 const root = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-wrapped-')), 'vault');
@@ -88,9 +88,13 @@ beforeAll(() => {
 const noteOf = (body: string) => analyzeVault(root).find(a => a.file.body === body)!;
 const ALL_PARTS = [...new Set(Object.values(CASES).flatMap(c => c.parts))];
 const leaked = (text: string) => ALL_PARTS.filter(p => text.includes(p));
-const call = async (name: string, args: Record<string, unknown>) => {
+// A note's id for an app is 20 random-looking hex characters, so now and then it holds "4320" or "4417" by chance (CI, 2026-12-02).
+// Only this connection's own ids, whole, are set aside before looking for parts; every other character of a reply is still read.
+const withoutIds = (g: Grant, text: string) => analyzeVault(root).reduce((t, a) => t.split(publicId(g, a.file.id, root)).join('n_id'), text);
+const leakedOut = (text: string, g: Grant = G) => leaked(withoutIds(g, text));
+const call = async (name: string, args: Record<string, unknown>, grant: Grant = G) => {
   resetRateLimits();
-  const r = (await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { root, grant: loadGrants(root).find(g => g.id === G.id)!, surface: 'mcp-stdio' })) as { result?: any; error?: any };
+  const r = (await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { root, grant: loadGrants(root).find(g => g.id === grant.id)!, surface: 'mcp-stdio' })) as { result?: any; error?: any };
   return JSON.stringify(r.result ?? r.error);
 };
 
@@ -120,20 +124,35 @@ describe('what leaves', () => {
   }
   it('get_context: no part of any value, the ordinary line still there', async () => {
     const text = await call('get_context', { max_tokens: 200000 });
-    expect(leaked(text)).toEqual([]);
+    expect(leakedOut(text)).toEqual([]);
     expect(text).toContain(CONTROL_ORDINARY);
   });
   it('search and fetch: no part of any value in results or fetched notes; the ordinary note is found', async () => {
     const s = await call('search', { query: '' });
     const words = await call('search', { query: 'backup locker continues rest staple' });
-    expect(leaked(s + words)).toEqual([]);
+    expect(leakedOut(s + words)).toEqual([]);
     const ids = [...new Set([...s.matchAll(/\\"id\\":\\"([^"\\]+)\\"/g)].map(m => m[1]))];
     expect(ids.length).toBeGreaterThan(0);
     let all = '';
     for (const id of ids) all += await call('fetch', { id });
-    expect(leaked(all)).toEqual([]);
+    expect(leakedOut(all)).toEqual([]);
     expect(s + all).toContain('weekly review');
   });
+  it('a connection whose note ids happen to hold the digits of a part is not a leak; the same digits anywhere else are', async () => {
+    const files = analyzeVault(root).map(a => a.file.id);
+    let g: Grant | undefined; let s = '';
+    // Not every note is on the first page of a search, so the reply itself decides.
+    for (let i = 0; i < 1500 && !g; i++) {
+      const c = createGrant({ vendor: `Chance reader ${i}`, kinds: [...KINDS], shares: ['personal'], silos: [...SILOS], days: null }, root).grant;
+      if (!files.some(f => /4320|4417/.test(publicId(c, f, root)))) continue;
+      const reply = await call('search', { query: '' }, c);
+      if (leaked(reply).length) { g = c; s = reply; }
+    }
+    expect(g, 'a connection whose search reply holds the digits inside an id').toBeTruthy();
+    expect(leaked(s).every(p => p === '4320' || p === '4417'), String(leaked(s))).toBe(true);
+    expect(leakedOut(s, g)).toEqual([]);
+    expect(leakedOut(`${s} the rest is 4320`, g)).toEqual(['4320']);
+  }, 150_000);
 });
 
 describe('Shrugbit Guard reads them the same way', () => {

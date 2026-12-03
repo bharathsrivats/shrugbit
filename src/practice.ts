@@ -52,7 +52,7 @@ export function practiceWorkspace(env: NodeJS.ProcessEnv = process.env): Workspa
 /** Whether a server answers on this port of this computer. */
 function answers(port: number, timeoutMs = 1500): Promise<boolean> {
   return new Promise(resolve => {
-    const req = http.get({ host: '127.0.0.1', port, path: '/', headers: { Host: `127.0.0.1:${port}` }, timeout: timeoutMs }, r => { r.resume(); resolve(true); });
+    const req = http.get({ host: '127.0.0.1', port, path: '/', headers: { Host: `127.0.0.1:${port}` }, timeout: timeoutMs, agent: false }, r => { r.resume(); resolve(true); });
     req.on('timeout', () => { req.destroy(); resolve(false); });
     req.on('error', () => resolve(false));
   });

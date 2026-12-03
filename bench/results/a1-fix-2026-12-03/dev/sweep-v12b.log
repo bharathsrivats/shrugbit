@@ -1,0 +1,18 @@
+set v12b: sweep of 460 sentences in 20.1 s (embed:embeddinggemma:300m-qat-q8_0 + granite4:tiny-h), failed 0
+re-sort after making tags: 460 sentences in 49.3 s, moved 335
+320 notes; tags: shop=work/t-the-shop loan=money/t-bank-loan home=money/t-house-money mother=health/t-mum-s-health health=health/t-my-health kids=learning/t-layan-and-omar rana=family/t-rana pigeons=interests/t-pigeon-loft committee=work/t-building-committee khaled=family/t-brother-khaled
+
+embeddinggemma:300m-qat-q8_0 | set v12b | mode custom | flow later | area auto | strict (tag rule: second tag under 0.2, best score at least 0.35)
+  400 sentences. Of 24 deliveries to apps, 21 right (87.5%), 3 wrong
+  tagged sentences that reached an app they should not: 3/262 (1.1%); untagged sentences that reached some app: 0/138 (0.0%)
+  one-tag sentences that reached their own app: 21/226 (9.3%); waiting for your tap: 328/400 (82.0%); handled exactly right: 192/400 (48.0%)
+  kind         sentences  exact  leaked  held  reached no app
+  clear              90      8       0    74      8
+  subtle             30      3       0    25      2
+  multi             120     32       0    98     13
+  distractor         96     96       0    74     22
+  trap               28     20       0    26      1
+  overlap            36     33       3    31      2
+  wrong deliveries by type: part of a multi-tag sentence 3
+
+probe: 400 sentences, rebuilt model reproduces all 398 stored verdicts; written to bench/results/a1-fix-2026-12-03/dev/probe-v12b.json

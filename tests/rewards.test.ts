@@ -99,6 +99,9 @@ describe('unlinkable: the seller cannot tie a code to the claim or the signal it
     const coupons = codes.map(c => parseCouponCode(c)!);
     // Used in a shuffled order, as people would, days apart or not.
     const order = [5, 2, 7, 0, 3, 6, 1, 4];
+    // The pinned clock moves in steps (about 20 ms), so the first use could carry the very time of the last claim and read as a join
+    // (CI, 2026-12-03: "ts joined with at"). The uses come a minute later; a claim's time copied into a use would still be equal.
+    vi.setSystemTime(Date.now() + 60_000);
     for (const k of order) expect((await checkout(codes[k])).text).toContain('Code accepted');
 
     const claims = board.s.claims.filter(c => c.reward === r.id);

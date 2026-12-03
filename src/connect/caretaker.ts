@@ -181,11 +181,13 @@ function readingView(g: Grant, root?: string): Grant | null {
 const UNSORTED = 'waiting for the local AI to sort it; not shared until then';
 
 /** May this caretaker see this sentence? Fail closed on anything unexpected. */
-function listable(g: Grant, a: FileAnalysis, s: SpanView, root?: string): boolean {
+function listable(g: Grant, a: FileAnalysis, s: SpanView, root?: string, decidedToo = false): boolean {
   if (fileGate(g, a.file, true) !== null) return false;
   if (s.secret || s.hidden || s.injection || s.state === 'secret' || s.state === 'quarantined' || s.state === 'dropped') return false;
   // Anything the person said about the line, "Looks right" included, or the whole note's area: theirs, not the caretaker's.
-  if (s.user || a.file.siloBy === 'user') return false;
+  // (`decidedToo`: asked only by the helper for a neighbouring sentence it shows its local model as context; never to list or sort one.)
+  if (!decidedToo && (s.user || a.file.siloBy === 'user')) return false;
+  if (decidedToo && (s.user?.hold || s.junk)) return false;
   if (s.state === 'pending' ? s.areaUnsure || s.why !== UNSORTED : s.state !== 'shareable') return false;
   // Every other check an ordinary read makes: areas, closed areas, tags, buckets, lanes, model-placed.
   if (spanGate(g, { ...s, state: 'shareable' }) !== null) return false;
@@ -211,6 +213,28 @@ function listableAll(g: Grant, root?: string): Found[] | null {
   if (!view) return null;
   const out: Found[] = [];
   for (const a of snapshotVault(root).analyses) for (const s of a.spans) if (s.unit !== 'heading' && listable(view, a, s, root)) out.push({ a, s });
+  return out;
+}
+
+/**
+ * For the helper (connect/helper.ts), which runs a model on this computer over the same sentences a caretaker may sort: every sentence
+ * that waits and passes the checks above for this scope, each with the sentences of its own note that may be shown beside it as
+ * context (they pass the same checks, except that the person may already have filed them). Null when the sorting decisions or the
+ * closed areas cannot be read: nothing then.
+ */
+export function sortableWithContext(g: Grant, root?: string): Array<{ a: FileAnalysis; s: SpanView; before: SpanView | null; after: SpanView | null }> | null {
+  try { if (loadState(root).damaged) return null; } catch { return null; }
+  const view = readingView(g, root);
+  if (!view) return null;
+  const out: Array<{ a: FileAnalysis; s: SpanView; before: SpanView | null; after: SpanView | null }> = [];
+  for (const a of snapshotVault(root).analyses) {
+    const body = a.spans.filter(s => s.unit !== 'heading');
+    body.forEach((s, i) => {
+      if (!needsSorting(s) || !listable(view, a, s, root)) return;
+      const near = (x: SpanView | undefined) => (x && listable(view, a, x, root, true) ? x : null);
+      out.push({ a, s, before: near(body[i - 1]), after: near(body[i + 1]) });
+    });
+  }
   return out;
 }
 

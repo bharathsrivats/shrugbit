@@ -1,0 +1,90 @@
+/**
+ * A sentence that leans on what came before it (control 292, 2026-12-03). The area sorter reads one sentence with its note's title
+ * and headings, never its neighbours, so "It was a bad result." after two sentences about a biopsy can be filed under an everyday
+ * area and reach an app while the sentences it refers to are locked. Such a sentence takes the locked areas of the sentences it
+ * leans on (analyze.ts, `leanOnBefore`): stricter only, never a way to open anything.
+ *
+ * The reading is mostly English. A sentence that is not plainly English (another script, or no common English word in it) is read as
+ * leaning on what came before, so every other language falls back to the strict side: it costs usefulness, never privacy.
+ */
+
+/** Words that refer back when a sentence opens with them (after an optional "and", "but", "sadly", ...). */
+const OPENERS = new Set([
+  'it', "it's", 'its', 'that', "that's", 'this', 'these', 'those', 'they', "they're", 'them', 'their', 'he', "he's", 'she', "she's",
+  'his', 'her', 'him', 'which', 'so', 'also', 'again', 'same', 'both', 'neither', 'either', 'such', 'there',
+]);
+/** Words skipped at the start before the opener is read: "But it was bad.", "Sadly, they said no." */
+const LEAD_INS = new Set([
+  'and', 'but', 'yet', 'still', 'sadly', 'unfortunately', 'apparently', 'anyway', 'well', 'oh', 'now', 'turns', 'out', 'luckily',
+  'thankfully', 'hopefully', 'honestly', 'basically', 'obviously', 'clearly', 'though', 'however', 'plus',
+]);
+/** A reference that a sentence centres on anywhere in it: "Got the results back.", "Same as last time." */
+const CENTRES = /\b(?:the|those|these|that|this)\s+(?:results?|tests?|scans?|news|diagnosis|report|numbers?|readings?|letter|call|outcome|findings?|biopsy|appointment|payment|charge|bill|transfer|statement|check|cheque|loan|thing|same)\b|\b(?:the\s+same|same\s+(?:thing|again|as)|as\s+well|once\s+more)\b|\bagain\b|\balso\b/i;
+/** Common English words. */
+const ENGLISH = new Set([
+  'the', 'a', 'an', 'i', 'we', 'you', 'to', 'and', 'of', 'is', 'was', 'were', 'are', 'my', 'our', 'in', 'on', 'for', 'with', 'at', 'it',
+  'be', 'have', 'has', 'had', 'do', 'did', 'not', 'then', 'this', 'that', 'went', 'got', 'get', 'go', 'me', 'he', 'she', 'they', 'by',
+  'from', 'up', 'out', 'about', 'will', 'can', 'need', 'so', 'but', 'or', 'if', 'all', 'some', 'yes', 'too', 'very', 'just',
+  'again', 'also', 'after', 'before', 'next', 'today', 'tomorrow', 'yesterday', 'his', 'her', 'their', 'its', 'buy', 'call', 'bad',
+  'good', 'new', 'back', 'came', 'said', 'told', 'still', 'same', 'one', 'two', 'more', 'less', 'like', 'into', 'over', 'off', 'last',
+  'year', 'week', 'month', 'day', 'time', 'than', 'there', 'when', 'what', 'who', 'how', 'why', 'which', 'would', 'should', 'could',
+  'been', 'being', 'am', 'him', 'them', 'your', 'us', 'only', 'now', 'here', 'every', 'each', 'any', 'because', 'while', 'until',
+  'thinks', 'think', 'need', 'needs', 'want', 'wants', 'made', 'make', 'take', 'took', 'see', 'saw', 'let', 'per', 'via', 'vs',
+]);
+/**
+ * Common words of the other languages Shrugbit reads (Spanish, Portuguese, French, Italian, German, Dutch, Polish, Danish, Swedish,
+ * Norwegian), without those that are English words too. A sentence with more of these than English words is not read as English.
+ */
+const OTHER = new Set([
+  'el', 'la', 'los', 'las', 'un', 'una', 'que', 'de', 'del', 'y', 'es', 'fue', 'por', 'para', 'con', 'mi', 'muy', 'pero', 'se', 'lo',
+  'le', 'les', 'du', 'des', 'et', 'est', 'une', 'je', 'il', 'elle', 'nous', 'pas', 'avec', 'mon', 'ma', 'ce', 'cette', 'mais', 'très',
+  'di', 'che', 'il', 'non', 'per', 'sono', 'era', 'ho', 'ha', 'mia', 'mio', 'molto', 'der', 'die', 'das', 'und', 'ist', 'war', 'ein',
+  'eine', 'nicht', 'mit', 'ich', 'sehr', 'aber', 'auf', 'zu', 'het', 'een', 'niet', 'ik', 'mijn', 'en', 'van', 'maar', 'erg', 'jest',
+  'nie', 'się', 'w', 'z', 'na', 'był', 'była', 'bardzo', 'ale', 'mój', 'moja', 'og', 'er', 'det', 'jeg', 'ikke', 'min', 'meget', 'var',
+  'och', 'är', 'inte', 'jag', 'mycket', 'att', 'som', 'ett', 'har', 'af', 'til', 'om', 'não', 'muito', 'foi', 'uma', 'meu', 'minha', 'em',
+]);
+/** Words with no topic of their own: a short sentence made only of these leans on what came before ("Bad news.", "Still waiting."). */
+const VAGUE = new Set([
+  ...ENGLISH, 'news', 'positive', 'negative', 'fine', 'ok', 'okay', 'great', 'terrible', 'awful', 'worse', 'worst', 'better', 'best',
+  'waiting', 'done', 'finally', 'nothing', 'everything', 'something', 'really', 'not', 'no', 'never', 'always', 'ugh', 'sigh', 'wow',
+  'scary', 'rough', 'hard', 'tough', 'sad', 'happy', 'relieved', 'worried', 'clear', 'normal', 'high', 'higher', 'low', 'lower', 'down',
+  'same', 'different', 'confirmed', 'denied', 'approved', 'refused', 'rejected', 'declined', 'cancelled', 'canceled', 'gone', 'lost',
+  'won', 'failed', 'passed', 'bounced', 'paid', 'late', 'early', 'over', 'worse', 'bigger', 'smaller', 'growing', 'shrinking', 'stable',
+  'unchanged', 'came', 'back', 'result', 'results', 'thing', 'things', 'stuff', 'true', 'false', 'right', 'wrong', 'yes', 'maybe', 'well',
+]);
+/** At most this many words, a sentence made only of words with no topic is a fragment that leans on what came before. */
+export const FRAGMENT_WORDS = 5;
+/** A reference counts anywhere in a sentence of at most this many words, and among the first CENTRE_LEAD words of a longer one. */
+export const CENTRE_WORDS = 6;
+export const CENTRE_LEAD = 3;
+
+const words = (text: string): string[] => (text.toLowerCase().normalize('NFKC').replace(/[’‘]/g, "'").match(/[\p{L}\p{N}']+/gu) ?? []).map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean);
+
+/** Read as English: Latin letters only, and no fewer English words than words of another language Shrugbit reads. */
+function readAsEnglish(text: string, w: string[]): boolean {
+  if (/[^\P{L}\p{Script=Latin}]/u.test(text)) return false; // a letter of another script
+  const en = w.filter(x => ENGLISH.has(x)).length;
+  const other = w.filter(x => OTHER.has(x) && !ENGLISH.has(x)).length;
+  if (other > en) return false;
+  // Letters with marks (é, ñ, ą, ø) and not one English word: another language.
+  return !(en === 0 && /[^\x00-\x7F]/.test(w.join('')));
+}
+
+/**
+ * Why this sentence leans on what came before it, or null when it stands on its own. Plain reasons, shown to the person.
+ * Fails toward leaning: anything this reading cannot place counts as leaning.
+ */
+export function leansOnBefore(text: string): string | null {
+  const w = words(text);
+  if (!w.length) return null; // no words at all: nothing to say about anything (a row of dashes is left out elsewhere)
+  if (!readAsEnglish(text, w)) return 'it is not read as English, so it is taken to follow the sentence before it';
+  let i = 0;
+  while (i < w.length - 1 && LEAD_INS.has(w[i])) i++;
+  if (OPENERS.has(w[i])) return `it opens with "${w[i]}", which points back`;
+  if (w.length <= FRAGMENT_WORDS && w.every(x => VAGUE.has(x) || /^\d+$/.test(x))) return 'it is too short to say what it is about';
+  // A reference anywhere in a short sentence, or among the first words of a longer one, is what it centres on; far into a long
+  // sentence ("Hotel Lakmini called again about the delivery.") it is a detail of a sentence with its own topic.
+  const c = CENTRES.exec(text);
+  if (c && (w.length <= CENTRE_WORDS || words(text.slice(0, c.index)).length < CENTRE_LEAD)) return `it refers back ("${c[0].toLowerCase()}")`;
+  return null;
+}

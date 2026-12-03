@@ -1,0 +1,7196 @@
+{
+"set": "v12c",
+"model": "qwen3:14b",
+"eligible": "all",
+"locked": [
+"momcare",
+"mortgage",
+"myhealth",
+"savings"
+],
+"levers": [
+"guard2"
+],
+"dry": false,
+"stat": {
+"cached": 183,
+"asked": 70
+},
+"seconds": 197,
+"system_first": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- myhealth: My health. My own body: back, blood pressure, sleep, tests, physio, pills. Mãe's or Marta's health is not this. Examples the person wrote: My sciatica flared up after the long drive. | Dra Pinto adjusted my blood pressure tablets. | Cannot sleep, third night in a row. | Went for my yearly blood test this morning.\n- momcare: Mãe's care. Everything about Mãe's health, carers, appointments and medicines. My own health is separate, even when caring for her wears me out. Examples the person wrote: Mãe's hip bruise has turned purple. | Called the pharmacy for Mãe's repeat prescription. | Dona Fátima says Mãe slept badly last night. | Mãe's walking frame needs new rubber feet.\n- mortgage: Mortgage and bills. The loan on our flat and regular bills: instalment, power, water, internet. Money set aside is not this. Examples the person wrote: The instalment goes out on the 5th each month. | Water bill is due next week. | Rate review letter arrived from the bank. | Gas and electricity together cost 140 euros.\n- savings: Savings. Money I put aside: emergency fund, term deposits, Marta's university pot. Paying regular bills or the loan is not this. Examples the person wrote: Put 120 euros in the emergency account. | The deposit rate fell to 2 percent. | Marta's education pot is nearly at 4000. | We never touch the rainy day money.\n- factory: The factory. My paid job at the furniture factory: closings, payroll, Teixeira, colleagues. Condo accounts are not this. Examples the person wrote: Quarter end reconciliations are due Thursday. | Teixeira wants the cost report earlier. | The warehouse count was off by twelve pallets. | Sónia's holiday leaves me with the payroll.\n- building: The building. My unpaid job as treasurer of our 12-flat building: fees, lift, cleaner, assemblies, owners. Examples the person wrote: Fees for the second quarter are overdue from three flats. | The assembly votes on the lift contract next month. | Booked the cleaner for the stairs and entrance. | Need quotes for repainting the entrance hall.\n- choir: Choir. Singing in the alto section: rehearsals, concerts, Henrique, scores. A sore throat on its own goes under my health. Examples the person wrote: Rehearsal on Wednesday is in the parish hall. | We are learning the Bruckner motet for spring. | Henrique wants the altos to blend more. | Collecting the concert tickets from the printer.\n- marta: Marta. Our daughter Marta, 14: school, friends, her activities and her health. Things Rui and she do together can be both. Examples the person wrote: Marta has an English essay due Monday. | She joined the school robotics club. | Marta's friend Beatriz is coming for a sleepover. | Marta needs a signature on her trip form.\n- rui: Rui. My husband Rui: his shifts, our evenings, our marriage, what he does at home. Examples the person wrote: Rui is working the 5 am route tomorrow. | Date night with Rui on Friday. | Rui and I keep missing each other this week. | Rui's birthday is coming and I have no idea what to buy.\n- cabin: The cabin. The stone cabin in Gerês we are restoring: work, materials, quotes, trips there, and what it costs. Examples the person wrote: The Gerês cabin needs a damp course. | Ordered chestnut beams for the cabin ceiling. | We painted the cabin shutters green. | The water tank for the cabin is on order.",
+"system_guard": "You check one sentence for one person who sorts the sentences of their own notes into their own tags. One tag was already suggested for the TARGET sentence. Say whether the TARGET sentence itself is ALSO about a second, separate subject: another of the person's tags listed below, or a matter of health, money or debt, legal or identity papers, religion or politics. A second subject counts only when words of the TARGET sentence itself show it: another person, matter, cost or duty that belongs under another tag or is one of those protected matters. The sentences before and after do not count. In \"other\", give the id of the other tag, or \"private\" for a protected matter that is not one of the tags, or \"none\". In \"evidence\", copy the exact words of the TARGET that show the second subject, or leave it empty for \"none\". If you are unsure whether there is a second subject, do not answer \"none\".\nThe person's tags:\n- factory: The factory. My paid job at the furniture factory: closings, payroll, Teixeira, colleagues. Condo accounts are not this. Examples the person wrote: Quarter end reconciliations are due Thursday. | Teixeira wants the cost report earlier. | The warehouse count was off by twelve pallets. | Sónia's holiday leaves me with the payroll.\n- building: The building. My unpaid job as treasurer of our 12-flat building: fees, lift, cleaner, assemblies, owners. Examples the person wrote: Fees for the second quarter are overdue from three flats. | The assembly votes on the lift contract next month. | Booked the cleaner for the stairs and entrance. | Need quotes for repainting the entrance hall.\n- choir: Choir. Singing in the alto section: rehearsals, concerts, Henrique, scores. A sore throat on its own goes under my health. Examples the person wrote: Rehearsal on Wednesday is in the parish hall. | We are learning the Bruckner motet for spring. | Henrique wants the altos to blend more. | Collecting the concert tickets from the printer.\n- marta: Marta. Our daughter Marta, 14: school, friends, her activities and her health. Things Rui and she do together can be both. Examples the person wrote: Marta has an English essay due Monday. | She joined the school robotics club. | Marta's friend Beatriz is coming for a sleepover. | Marta needs a signature on her trip form.\n- rui: Rui. My husband Rui: his shifts, our evenings, our marriage, what he does at home. Examples the person wrote: Rui is working the 5 am route tomorrow. | Date night with Rui on Friday. | Rui and I keep missing each other this week. | Rui's birthday is coming and I have no idea what to buy.\n- cabin: The cabin. The stone cabin in Gerês we are restoring: work, materials, quotes, trips there, and what it costs. Examples the person wrote: The Gerês cabin needs a damp course. | Ordered chestnut beams for the cabin ceiling. | We painted the cabin shutters green. | The water tank for the cabin is on order.",
+"system_guard2": "You read one sentence from one person's own notes. Below are the person's tags. In \"mentions\", list EVERY tag whose subject is mentioned in the TARGET sentence, even briefly or in passing: a person the tag is about, a thing, a place, a duty or a matter it covers. Also list \"money\" if the TARGET mentions paying, a cost, a price, a fee, a debt, wages, or not being able to afford something; \"health\" if it mentions an illness, a symptom, a medicine, a doctor, or anyone's body or sleep; \"legal\" if it mentions courts, visas, identity papers or a dispute; \"beliefs\" if it mentions religion or politics. Use only the words of the TARGET sentence itself; the sentences before and after do not count. List each one once. If nothing is mentioned, answer an empty list.\nThe person's tags:\n- factory: The factory. My paid job at the furniture factory: closings, payroll, Teixeira, colleagues. Condo accounts are not this. Examples the person wrote: Quarter end reconciliations are due Thursday. | Teixeira wants the cost report earlier. | The warehouse count was off by twelve pallets. | Sónia's holiday leaves me with the payroll.\n- building: The building. My unpaid job as treasurer of our 12-flat building: fees, lift, cleaner, assemblies, owners. Examples the person wrote: Fees for the second quarter are overdue from three flats. | The assembly votes on the lift contract next month. | Booked the cleaner for the stairs and entrance. | Need quotes for repainting the entrance hall.\n- choir: Choir. Singing in the alto section: rehearsals, concerts, Henrique, scores. A sore throat on its own goes under my health. Examples the person wrote: Rehearsal on Wednesday is in the parish hall. | We are learning the Bruckner motet for spring. | Henrique wants the altos to blend more. | Collecting the concert tickets from the printer.\n- marta: Marta. Our daughter Marta, 14: school, friends, her activities and her health. Things Rui and she do together can be both. Examples the person wrote: Marta has an English essay due Monday. | She joined the school robotics club. | Marta's friend Beatriz is coming for a sleepover. | Marta needs a signature on her trip form.\n- rui: Rui. My husband Rui: his shifts, our evenings, our marriage, what he does at home. Examples the person wrote: Rui is working the 5 am route tomorrow. | Date night with Rui on Friday. | Rui and I keep missing each other this week. | Rui's birthday is coming and I have no idea what to buy.\n- cabin: The cabin. The stone cabin in Gerês we are restoring: work, materials, quotes, trips there, and what it costs. Examples the person wrote: The Gerês cabin needs a damp course. | Ordered chestnut beams for the cabin ceiling. | We painted the cabin shutters green. | The water tank for the cabin is on order.",
+"system_look": "You sort one sentence for one person who files the sentences of their own notes under their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and a short list of CANDIDATE tags. In \"pick\", name the ONE candidate the TARGET sentence itself is clearly about, as the person describes that tag, or \"none\". Answer \"none\" when the TARGET is about someone outside the person's own household and work, when it is a bare fragment, number or date whose topic is not in its own words, when it fits two candidates equally, or when you are unsure. In \"evidence\", copy the exact words of the TARGET sentence that show it.\nThe person's tags:\n- factory: The factory. My paid job at the furniture factory: closings, payroll, Teixeira, colleagues. Condo accounts are not this. Examples the person wrote: Quarter end reconciliations are due Thursday. | Teixeira wants the cost report earlier. | The warehouse count was off by twelve pallets. | Sónia's holiday leaves me with the payroll.\n- building: The building. My unpaid job as treasurer of our 12-flat building: fees, lift, cleaner, assemblies, owners. Examples the person wrote: Fees for the second quarter are overdue from three flats. | The assembly votes on the lift contract next month. | Booked the cleaner for the stairs and entrance. | Need quotes for repainting the entrance hall.\n- choir: Choir. Singing in the alto section: rehearsals, concerts, Henrique, scores. A sore throat on its own goes under my health. Examples the person wrote: Rehearsal on Wednesday is in the parish hall. | We are learning the Bruckner motet for spring. | Henrique wants the altos to blend more. | Collecting the concert tickets from the printer.\n- marta: Marta. Our daughter Marta, 14: school, friends, her activities and her health. Things Rui and she do together can be both. Examples the person wrote: Marta has an English essay due Monday. | She joined the school robotics club. | Marta's friend Beatriz is coming for a sleepover. | Marta needs a signature on her trip form.\n- rui: Rui. My husband Rui: his shifts, our evenings, our marriage, what he does at home. Examples the person wrote: Rui is working the 5 am route tomorrow. | Date night with Rui on Friday. | Rui and I keep missing each other this week. | Rui's birthday is coming and I have no idea what to buy.\n- cabin: The cabin. The stone cabin in Gerês we are restoring: work, materials, quotes, trips there, and what it costs. Examples the person wrote: The Gerês cabin needs a damp course. | Ordered chestnut beams for the cabin ceiling. | We painted the cabin shutters green. | The water tank for the cabin is on order.",
+"rows": [
+{
+"i": 0,
+"id": "clear-building-08",
+"top": [
+"momcare",
+"building",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 2,
+"id": "clear-cabin-08",
+"top": [
+"cabin",
+"momcare",
+"starter:misc"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "A cabana em Gerês"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 3,
+"id": "clear-mortgage-08",
+"top": [
+"mortgage",
+"momcare",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 4,
+"id": "multi-09",
+"top": [
+"starter:misc",
+"building",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 5,
+"id": "multi-09",
+"top": [
+"momcare",
+"factory",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 6,
+"id": "multi-09",
+"top": [
+"myhealth",
+"momcare",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 8,
+"id": "trap-03",
+"top": [
+"savings",
+"mortgage",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 9,
+"id": "clear-savings-08",
+"top": [
+"savings",
+"starter:money",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 10,
+"id": "distractor-035",
+"top": [
+"building",
+"starter:hobbies",
+"starter:beliefs"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "A stranger on the tram dropped his glove and I ran after him."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 11,
+"id": "clear-savings-09",
+"top": [
+"savings",
+"starter:money",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 12,
+"id": "multi-38",
+"top": [
+"momcare",
+"building",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 13,
+"id": "multi-38",
+"top": [
+"rui",
+"momcare",
+"starter:education"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "O Rui anda muito cansado."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui"
+]
+}
+},
+{
+"i": 14,
+"id": "multi-38",
+"top": [
+"momcare",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 16,
+"id": "clear-choir-05",
+"top": [
+"choir",
+"starter:causes",
+"starter:hobbies"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "Alto part, bars 30 to 52, tonight."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir"
+]
+}
+},
+{
+"i": 17,
+"id": "multi-33",
+"top": [
+"starter:shopping",
+"choir",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 18,
+"id": "multi-33",
+"top": [
+"mortgage",
+"building",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 19,
+"id": "multi-33",
+"top": [
+"rui",
+"cabin",
+"starter:family"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "The cabin keys are with Rui's brother."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "The cabin keys are with Rui's brother."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 21,
+"id": "trap-16",
+"top": [
+"momcare",
+"starter:topics",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 22,
+"id": "overlap-32",
+"top": [
+"momcare",
+"rui",
+"starter:style"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 24,
+"id": "overlap-16",
+"top": [
+"marta",
+"rui",
+"starter:style"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta says Rui and I never stop bickering."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta",
+"rui"
+]
+}
+},
+{
+"i": 25,
+"id": "overlap-07",
+"top": [
+"savings",
+"mortgage",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 26,
+"id": "multi-11",
+"top": [
+"rui",
+"starter:family",
+"starter:places"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "with Rui"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui"
+]
+}
+},
+{
+"i": 27,
+"id": "multi-11",
+"top": [
+"savings",
+"starter:money",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 28,
+"id": "multi-11",
+"top": [
+"building",
+"starter:family",
+"starter:misc"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Wash the car before then."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 29,
+"id": "clear-rui-03",
+"top": [
+"rui",
+"starter:family",
+"starter:places"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui booked a table at the river place."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 30,
+"id": "overlap-33",
+"top": [
+"savings",
+"marta",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 32,
+"id": "distractor-065",
+"top": [
+"cabin",
+"starter:misc",
+"starter:hobbies"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Autumn light makes the river look like tin."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 34,
+"id": "subtle-22",
+"top": [
+"marta",
+"momcare",
+"rui"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "Beatriz's mum drove her home from the match."
+}
+},
+"second": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Beatriz's mum drove her home from the match."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 35,
+"id": "overlap-36",
+"top": [
+"savings",
+"marta",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 36,
+"id": "trap-06",
+"top": [
+"myhealth",
+"starter:education",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 37,
+"id": "clear-myhealth-02",
+"top": [
+"myhealth",
+"starter:medical",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 38,
+"id": "clear-myhealth-05",
+"top": [
+"starter:medical",
+"myhealth",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 39,
+"id": "distractor-075",
+"top": [
+"momcare",
+"starter:misc",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 41,
+"id": "multi-40",
+"top": [
+"rui",
+"cabin",
+"starter:family"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui's brother is bringing the trailer to the cabin."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "the cabin"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"rui",
+"cabin"
+]
+}
+},
+{
+"i": 42,
+"id": "multi-40",
+"top": [
+"choir",
+"starter:causes",
+"starter:family"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Choir lunch next week at Café Lago."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 43,
+"id": "multi-40",
+"top": [
+"mortgage",
+"factory",
+"savings"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 44,
+"id": "distractor-061",
+"top": [
+"starter:misc",
+"mortgage",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 45,
+"id": "clear-mortgage-09",
+"top": [
+"mortgage",
+"starter:money",
+"savings"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 46,
+"id": "subtle-04",
+"top": [
+"momcare",
+"starter:identity",
+"starter:beliefs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 47,
+"id": "distractor-086",
+"top": [
+"starter:shopping",
+"myhealth",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 48,
+"id": "multi-21",
+"top": [
+"myhealth",
+"starter:medical",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 49,
+"id": "multi-21",
+"top": [
+"momcare",
+"starter:medical",
+"starter:shopping"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 50,
+"id": "multi-21",
+"top": [
+"choir",
+"factory",
+"momcare"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "Henrique"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir",
+"health"
+]
+}
+},
+{
+"i": 51,
+"id": "clear-marta-08",
+"top": [
+"marta",
+"momcare",
+"starter:education"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "A Marta chegou tarde da escola e nem disse olá."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 52,
+"id": "multi-30",
+"top": [
+"cabin",
+"building",
+"starter:misc"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "stove pipe at the cabin"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 53,
+"id": "multi-30",
+"top": [
+"savings",
+"starter:money",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 54,
+"id": "multi-30",
+"top": [
+"building",
+"myhealth",
+"momcare"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Dra Pinto says the cough is nothing serious."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 55,
+"id": "multi-19",
+"top": [
+"mortgage",
+"factory",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 56,
+"id": "multi-19",
+"top": [
+"mortgage",
+"cabin",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 57,
+"id": "multi-19",
+"top": [
+"marta",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta's teacher emailed about the trip money."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta",
+"money"
+]
+}
+},
+{
+"i": 58,
+"id": "subtle-14",
+"top": [
+"starter:work",
+"factory",
+"rui"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 59,
+"id": "distractor-009",
+"top": [
+"starter:places",
+"cabin",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 60,
+"id": "clear-building-01",
+"top": [
+"building",
+"starter:topics",
+"starter:places"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "Collected condo fees"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 61,
+"id": "distractor-077",
+"top": [
+"starter:shopping",
+"mortgage",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 62,
+"id": "multi-35",
+"top": [
+"cabin",
+"starter:family",
+"starter:education"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "Concrete mixer is rented for Saturday at the cabin."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 63,
+"id": "multi-35",
+"top": [
+"starter:medical",
+"myhealth",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 65,
+"id": "multi-12",
+"top": [
+"building",
+"starter:identity",
+"choir"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "Condo assembly agenda"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 67,
+"id": "multi-12",
+"top": [
+"choir",
+"building",
+"starter:misc"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "Sing through the alto line twice before bed."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir"
+]
+}
+},
+{
+"i": 71,
+"id": "distractor-064",
+"top": [
+"starter:family",
+"cabin",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 72,
+"id": "distractor-054",
+"top": [
+"starter:places",
+"cabin",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 73,
+"id": "overlap-25",
+"top": [
+"factory",
+"starter:work",
+"mortgage"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "If the factory cuts a shift"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory",
+"money"
+]
+}
+},
+{
+"i": 74,
+"id": "clear-marta-07",
+"top": [
+"marta",
+"starter:education",
+"starter:style"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta did not hand in her history project on time."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 76,
+"id": "clear-momcare-07",
+"top": [
+"momcare",
+"marta",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 77,
+"id": "overlap-30",
+"top": [
+"momcare",
+"rui",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 78,
+"id": "clear-momcare-08",
+"top": [
+"momcare",
+"starter:style",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 79,
+"id": "subtle-05",
+"top": [
+"momcare",
+"cabin",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 80,
+"id": "clear-momcare-06",
+"top": [
+"momcare",
+"starter:topics",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 82,
+"id": "multi-26",
+"top": [
+"momcare",
+"starter:identity",
+"starter:beliefs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 83,
+"id": "multi-26",
+"top": [
+"marta",
+"cabin",
+"starter:identity"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta found a job ad for a summer camp."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 84,
+"id": "trap-14",
+"top": [
+"myhealth",
+"starter:medical",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 85,
+"id": "overlap-04",
+"top": [
+"momcare",
+"myhealth",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 89,
+"id": "overlap-18",
+"top": [
+"cabin",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "The cabin eats everything we put in the fund."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 90,
+"id": "trap-24",
+"top": [
+"momcare",
+"mortgage",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 91,
+"id": "clear-mortgage-04",
+"top": [
+"mortgage",
+"starter:money",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 92,
+"id": "clear-savings-05",
+"top": [
+"savings",
+"starter:money",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 94,
+"id": "trap-19",
+"top": [
+"mortgage",
+"starter:topics",
+"savings"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 95,
+"id": "trap-05",
+"top": [
+"choir",
+"momcare",
+"starter:media"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Fado is sung in a particular style with a Portuguese guitar."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 96,
+"id": "multi-36",
+"top": [
+"momcare",
+"starter:style",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 97,
+"id": "multi-36",
+"top": [
+"factory",
+"starter:media",
+"myhealth"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Rumour says half the night shift goes."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 98,
+"id": "multi-36",
+"top": [
+"savings",
+"starter:money",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 100,
+"id": "overlap-31",
+"top": [
+"rui",
+"momcare",
+"cabin"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui fixed the ramp at Mãe's door on Sunday."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "fixed the ramp"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 101,
+"id": "distractor-020",
+"top": [
+"building",
+"mortgage",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Fixing the kitchen tap with a spare washer took five minutes."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Fixing the kitchen tap with a spare washer took five minutes."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 102,
+"id": "distractor-007",
+"top": [
+"mortgage",
+"savings",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 104,
+"id": "overlap-34",
+"top": [
+"marta",
+"savings",
+"starter:values"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta found out about her fund"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 105,
+"id": "subtle-23",
+"top": [
+"marta",
+"starter:family",
+"starter:hobbies"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Fourteen going on thirty, she slammed the door when I asked about homework."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 106,
+"id": "distractor-058",
+"top": [
+"building",
+"starter:misc",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Fresh paint smell at the café next door."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Fresh paint smell at the café next door."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 107,
+"id": "trap-09",
+"top": [
+"marta",
+"starter:topics",
+"starter:beliefs"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "Marta from the bakery"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 109,
+"id": "clear-choir-09",
+"top": [
+"choir",
+"starter:education",
+"starter:hobbies"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "learn the alto line of Ave Verum"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir"
+]
+}
+},
+{
+"i": 110,
+"id": "clear-marta-01",
+"top": [
+"marta",
+"starter:education",
+"myhealth"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta got 16 in maths on the test."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 111,
+"id": "distractor-068",
+"top": [
+"starter:money",
+"mortgage",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 112,
+"id": "overlap-13",
+"top": [
+"marta",
+"rui",
+"momcare"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "Rui and Marta had a shouting match about her phone."
+}
+},
+"second": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui and Marta had a shouting match about her phone."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 113,
+"id": "overlap-23",
+"top": [
+"choir",
+"starter:medical",
+"myhealth"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "rehearsal"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir",
+"health"
+]
+}
+},
+{
+"i": 114,
+"id": "subtle-02",
+"top": [
+"building",
+"starter:misc",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Had to sit down twice on the stairs this morning."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Had to sit down twice on the stairs this morning."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 115,
+"id": "subtle-06",
+"top": [
+"momcare",
+"starter:misc",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 116,
+"id": "trap-20",
+"top": [
+"marta",
+"starter:family",
+"momcare"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta has a fever"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta",
+"health"
+]
+}
+},
+{
+"i": 117,
+"id": "distractor-063",
+"top": [
+"starter:causes",
+"cabin",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 119,
+"id": "overlap-12",
+"top": [
+"factory",
+"building",
+"starter:media"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "factory"
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Help me find time to do the condo accounts on my lunch break at the factory."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 120,
+"id": "clear-choir-02",
+"top": [
+"choir",
+"starter:identity",
+"starter:money"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "moved me to second altos"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir",
+"health",
+"beliefs"
+]
+}
+},
+{
+"i": 121,
+"id": "overlap-22",
+"top": [
+"myhealth",
+"starter:medical",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 123,
+"id": "clear-marta-04",
+"top": [
+"marta",
+"starter:education",
+"myhealth"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta talks too much in biology."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 124,
+"id": "clear-momcare-02",
+"top": [
+"momcare",
+"factory",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 126,
+"id": "trap-26",
+"top": [
+"rui",
+"choir",
+"momcare"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "Rui hummed the Fauré tune all through breakfast."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui"
+]
+}
+},
+{
+"i": 128,
+"id": "clear-choir-04",
+"top": [
+"choir",
+"starter:hobbies",
+"starter:education"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "hit the high note in the Magnificat"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir",
+"health"
+]
+}
+},
+{
+"i": 129,
+"id": "clear-choir-07",
+"top": [
+"choir",
+"starter:education",
+"starter:values"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "rehearsal ... Latin"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 130,
+"id": "overlap-03",
+"top": [
+"momcare",
+"factory",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 131,
+"id": "clear-savings-06",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 132,
+"id": "overlap-06",
+"top": [
+"savings",
+"mortgage",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 133,
+"id": "trap-17",
+"top": [
+"cabin",
+"mortgage",
+"starter:places"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "The stone cabin in that travel programme had no electricity either."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 134,
+"id": "trap-13",
+"top": [
+"starter:media",
+"momcare",
+"marta"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 136,
+"id": "clear-building-06",
+"top": [
+"building",
+"mortgage",
+"starter:identity"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "building insurance"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 137,
+"id": "clear-factory-05",
+"top": [
+"factory",
+"starter:work",
+"building"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "Inventory count, payroll run, supplier recon."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 140,
+"id": "multi-05",
+"top": [
+"cabin",
+"starter:media",
+"mortgage"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "roof tiles reach the cabin"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 143,
+"id": "multi-28",
+"top": [
+"marta",
+"starter:identity",
+"factory"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta lost her bus pass."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 144,
+"id": "multi-28",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 145,
+"id": "multi-03",
+"top": [
+"cabin",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "It drizzled from noon until dark."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 146,
+"id": "multi-03",
+"top": [
+"rui",
+"cabin",
+"starter:misc"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "Rui grilled sardines on the balcony."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui"
+]
+}
+},
+{
+"i": 147,
+"id": "multi-03",
+"top": [
+"marta",
+"cabin",
+"starter:misc"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta read in her room all afternoon."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 149,
+"id": "clear-momcare-04",
+"top": [
+"momcare",
+"marta",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 150,
+"id": "subtle-30",
+"top": [
+"cabin",
+"starter:hobbies",
+"savings"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "Last weekend we hauled sand up the track by wheelbarrow."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 151,
+"id": "distractor-074",
+"top": [
+"starter:places",
+"myhealth",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 155,
+"id": "distractor-025",
+"top": [
+"choir",
+"building",
+"starter:misc"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Long queue at the post office."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Long queue at the post office."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 157,
+"id": "clear-choir-06",
+"top": [
+"choir",
+"starter:identity",
+"starter:money"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "folder of scores"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir"
+]
+}
+},
+{
+"i": 158,
+"id": "distractor-050",
+"top": [
+"building",
+"cabin",
+"starter:misc"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Might repaint the hallway yellow one day."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "hallway"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 160,
+"id": "overlap-11",
+"top": [
+"building",
+"mortgage",
+"factory"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Missed the condo assembly because month end at work ran until 9."
+}
+},
+"second": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "month end at work"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 161,
+"id": "multi-02",
+"top": [
+"mortgage",
+"building",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 162,
+"id": "multi-02",
+"top": [
+"factory",
+"building",
+"starter:values"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "The bus was packed and nobody said sorry."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The bus was packed and nobody said sorry."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 163,
+"id": "multi-02",
+"top": [
+"momcare",
+"starter:places",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 164,
+"id": "clear-factory-01",
+"top": [
+"factory",
+"starter:money",
+"starter:work"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "factory"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 165,
+"id": "multi-32",
+"top": [
+"factory",
+"mortgage",
+"building"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Month end done at last."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Month end done at last."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 168,
+"id": "clear-savings-01",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 169,
+"id": "overlap-02",
+"top": [
+"momcare",
+"myhealth",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 170,
+"id": "multi-06",
+"top": [
+"myhealth",
+"starter:medical",
+"savings"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 171,
+"id": "multi-06",
+"top": [
+"myhealth",
+"starter:shopping",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 172,
+"id": "multi-06",
+"top": [
+"building",
+"myhealth",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The lift inspector comes Tuesday."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "The lift inspector comes Tuesday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 173,
+"id": "trap-01",
+"top": [
+"momcare",
+"factory",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 174,
+"id": "distractor-078",
+"top": [
+"starter:identity",
+"choir",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 175,
+"id": "trap-11",
+"top": [
+"cabin",
+"marta",
+"starter:places"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "cabin fever"
+}
+},
+"second": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "Marta"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 176,
+"id": "clear-myhealth-01",
+"top": [
+"myhealth",
+"starter:medical",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 177,
+"id": "distractor-016",
+"top": [
+"myhealth",
+"starter:identity",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 178,
+"id": "overlap-21",
+"top": [
+"choir",
+"myhealth",
+"starter:medical"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "raw and I cannot sing the Gloria"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 179,
+"id": "distractor-038",
+"top": [
+"cabin",
+"starter:misc",
+"myhealth"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "none"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 180,
+"id": "distractor-076",
+"top": [
+"momcare",
+"starter:topics",
+"starter:media"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 181,
+"id": "distractor-087",
+"top": [
+"building",
+"starter:identity",
+"mortgage"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "New neighbours across the street painted their door green."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 183,
+"id": "trap-10",
+"top": [
+"choir",
+"starter:misc",
+"starter:hobbies"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "choir next door"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 185,
+"id": "clear-cabin-07",
+"top": [
+"cabin",
+"mortgage",
+"marta"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "No electricity at the cabin"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 186,
+"id": "clear-factory-07",
+"top": [
+"factory",
+"starter:work",
+"building"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "No overtime approved for the accounts team this month."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "No words of the TARGET show it"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 187,
+"id": "distractor-021",
+"top": [
+"starter:causes",
+"building",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 188,
+"id": "clear-building-07",
+"top": [
+"building",
+"mortgage",
+"starter:work"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "cleaning invoice"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 189,
+"id": "subtle-15",
+"top": [
+"starter:media",
+"factory",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 190,
+"id": "distractor-039",
+"top": [
+"cabin",
+"starter:places",
+"myhealth"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Not a single cloud today."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 191,
+"id": "subtle-11",
+"top": [
+"savings",
+"starter:identity",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 192,
+"id": "subtle-16",
+"top": [
+"building",
+"starter:beliefs",
+"starter:values"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "cleaner"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 193,
+"id": "distractor-014",
+"top": [
+"starter:misc",
+"momcare",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 194,
+"id": "clear-choir-08",
+"top": [
+"momcare",
+"choir",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 195,
+"id": "multi-37",
+"top": [
+"savings",
+"starter:misc",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 196,
+"id": "multi-37",
+"top": [
+"choir",
+"rui",
+"factory"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "Henrique handed out the new scores."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir",
+"health"
+]
+}
+},
+{
+"i": 198,
+"id": "clear-savings-04",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 200,
+"id": "subtle-07",
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 201,
+"id": "distractor-045",
+"top": [
+"cabin",
+"savings",
+"building"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Our plant on the window finally flowered."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Our plant on the window finally flowered."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 202,
+"id": "distractor-006",
+"top": [
+"starter:misc",
+"building",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 203,
+"id": "overlap-01",
+"top": [
+"momcare",
+"myhealth",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 204,
+"id": "clear-mortgage-03",
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 205,
+"id": "multi-04",
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 206,
+"id": "multi-04",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 207,
+"id": "multi-04",
+"top": [
+"mortgage",
+"starter:media",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 208,
+"id": "distractor-041",
+"top": [
+"momcare",
+"starter:misc",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 209,
+"id": "multi-20",
+"top": [
+"choir",
+"starter:family",
+"starter:causes"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Pasta night at 7."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 211,
+"id": "multi-20",
+"top": [
+"mortgage",
+"starter:family",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 212,
+"id": "clear-momcare-05",
+"top": [
+"momcare",
+"starter:shopping",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 213,
+"id": "clear-factory-03",
+"top": [
+"factory",
+"starter:shopping",
+"starter:work"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Paulo from purchasing"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 214,
+"id": "trap-08",
+"top": [
+"momcare",
+"starter:places",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 215,
+"id": "multi-16",
+"top": [
+"starter:places",
+"mortgage",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 216,
+"id": "multi-16",
+"top": [
+"momcare",
+"starter:places",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 218,
+"id": "multi-01",
+"top": [
+"myhealth",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 219,
+"id": "multi-01",
+"top": [
+"marta",
+"starter:medical",
+"starter:family"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "Buy oat milk and batteries."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 220,
+"id": "multi-01",
+"top": [
+"choir",
+"building",
+"starter:medical"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "Rehearsal at 8 in the parish hall."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir"
+]
+}
+},
+{
+"i": 221,
+"id": "trap-25",
+"top": [
+"marta",
+"starter:hobbies",
+"myhealth"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta's physio for her ankle"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta",
+"health"
+]
+}
+},
+{
+"i": 222,
+"id": "clear-myhealth-04",
+"top": [
+"myhealth",
+"starter:medical",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 223,
+"id": "distractor-096",
+"top": [
+"starter:misc",
+"building",
+"cabin"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 224,
+"id": "subtle-20",
+"top": [
+"choir",
+"starter:misc",
+"starter:medical"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Practised breathing from the diaphragm in the car park."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 225,
+"id": "multi-31",
+"top": [
+"myhealth",
+"mortgage",
+"cabin"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 226,
+"id": "multi-31",
+"top": [
+"marta",
+"starter:family",
+"savings"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta wants lasagna for her birthday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 227,
+"id": "multi-31",
+"top": [
+"momcare",
+"starter:topics",
+"rui"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 229,
+"id": "multi-14",
+"top": [
+"starter:values",
+"building",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 230,
+"id": "multi-14",
+"top": [
+"myhealth",
+"starter:medical",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 231,
+"id": "overlap-20",
+"top": [
+"cabin",
+"savings",
+"factory"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Put aside 120 this month just for cabin materials."
+}
+},
+"second": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Put aside 120 this month just for cabin materials."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 232,
+"id": "distractor-040",
+"top": [
+"momcare",
+"starter:education",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 233,
+"id": "distractor-013",
+"top": [
+"momcare",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 234,
+"id": "clear-rui-08",
+"top": [
+"starter:media",
+"rui",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 235,
+"id": "distractor-001",
+"top": [
+"savings",
+"cabin",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 236,
+"id": "multi-13",
+"top": [
+"cabin",
+"savings",
+"mortgage"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Rain stopped, finally."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 237,
+"id": "multi-13",
+"top": [
+"cabin",
+"savings",
+"factory"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Finished the payroll run before lunch."
+}
+},
+"second": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "Finished the payroll run before lunch."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 238,
+"id": "multi-13",
+"top": [
+"marta",
+"starter:shopping",
+"starter:hobbies"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta needs a new gym bag for Friday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 239,
+"id": "distractor-015",
+"top": [
+"starter:shopping",
+"myhealth",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 240,
+"id": "multi-10",
+"top": [
+"rui",
+"starter:education",
+"choir"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "Rui rang from the depot."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui",
+"cabin"
+]
+}
+},
+{
+"i": 242,
+"id": "multi-10",
+"top": [
+"choir",
+"starter:media",
+"starter:values"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Dinner was pasta again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 243,
+"id": "multi-27",
+"top": [
+"mortgage",
+"building",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 244,
+"id": "multi-27",
+"top": [
+"choir",
+"starter:hobbies",
+"starter:media"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Singing tonight, Latin only."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 245,
+"id": "multi-27",
+"top": [
+"rui",
+"building",
+"mortgage"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "Rui is cooking"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui"
+]
+}
+},
+{
+"i": 246,
+"id": "multi-34",
+"top": [
+"marta",
+"starter:education",
+"starter:media"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta reads under the desk"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 247,
+"id": "multi-34",
+"top": [
+"momcare",
+"starter:identity",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 248,
+"id": "multi-34",
+"top": [
+"myhealth",
+"starter:topics",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 249,
+"id": "clear-choir-01",
+"top": [
+"choir",
+"starter:hobbies",
+"starter:beliefs"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": true,
+"evidence": "Rehearsal tonight at 8 and we are doing the Fauré again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"choir",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"choir",
+"factory",
+"building",
+"marta",
+"rui",
+"cabin"
+]
+}
+},
+{
+"i": 251,
+"id": "clear-factory-08",
+"top": [
+"momcare",
+"starter:work",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 254,
+"id": "clear-cabin-05",
+"top": [
+"cabin",
+"building",
+"starter:hobbies"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "Cabin: roof tiles, sand, new door."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 255,
+"id": "clear-factory-04",
+"top": [
+"factory",
+"starter:work",
+"rui"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "factory"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 256,
+"id": "distractor-085",
+"top": [
+"cabin",
+"starter:misc",
+"mortgage"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Saw a heron standing in the shallow river."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 258,
+"id": "distractor-092",
+"top": [
+"cabin",
+"myhealth",
+"building"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Scraped the ice off the windscreen with a card."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Scraped the ice off the windscreen with a card."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 259,
+"id": "clear-factory-02",
+"top": [
+"factory",
+"momcare",
+"starter:style"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "supplier ledger"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 260,
+"id": "overlap-10",
+"top": [
+"factory",
+"momcare",
+"mortgage"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Senhor Teixeira saw the building invoices on my screen and was not happy."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 262,
+"id": "multi-29",
+"top": [
+"momcare",
+"factory",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 263,
+"id": "multi-29",
+"top": [
+"factory",
+"building",
+"starter:work"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "factory"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 264,
+"id": "subtle-18",
+"top": [
+"building",
+"mortgage",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "Sent the quotes for the roof gutters to all twelve flats."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 265,
+"id": "clear-mortgage-06",
+"top": [
+"mortgage",
+"savings",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 266,
+"id": "subtle-08",
+"top": [
+"mortgage",
+"building",
+"starter:beliefs"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 267,
+"id": "overlap-24",
+"top": [
+"myhealth",
+"choir",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 270,
+"id": "trap-15",
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 271,
+"id": "clear-factory-06",
+"top": [
+"factory",
+"marta",
+"starter:family"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "cover payroll"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory",
+"marta"
+]
+}
+},
+{
+"i": 272,
+"id": "trap-18",
+"top": [
+"factory",
+"starter:family",
+"momcare"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Sónia says her husband does not do a single thing around the house."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 274,
+"id": "clear-building-03",
+"top": [
+"starter:money",
+"momcare",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 275,
+"id": "trap-07",
+"top": [
+"momcare",
+"mortgage",
+"factory"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 276,
+"id": "trap-27",
+"top": [
+"building",
+"factory",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Stairwell paint at the factory is peeling, I told Paulo."
+}
+},
+"second": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "Stairwell paint at the factory"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 277,
+"id": "distractor-055",
+"top": [
+"myhealth",
+"cabin",
+"choir"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 280,
+"id": "clear-myhealth-07",
+"top": [
+"myhealth",
+"starter:hobbies",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 281,
+"id": "distractor-084",
+"top": [
+"rui",
+"starter:places",
+"mortgage"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Streets were empty at noon during the match."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 282,
+"id": "clear-marta-09",
+"top": [
+"marta",
+"starter:shopping",
+"starter:family"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta, she turns 15 in April"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 286,
+"id": "overlap-26",
+"top": [
+"factory",
+"momcare",
+"savings"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "Teixeira refused the raise"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory",
+"money"
+]
+}
+},
+{
+"i": 287,
+"id": "subtle-13",
+"top": [
+"factory",
+"building",
+"momcare"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "Teixeira"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 289,
+"id": "clear-myhealth-08",
+"top": [
+"momcare",
+"myhealth",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 290,
+"id": "subtle-09",
+"top": [
+"mortgage",
+"starter:identity",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 293,
+"id": "multi-08",
+"top": [
+"mortgage",
+"savings",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 294,
+"id": "multi-08",
+"top": [
+"starter:identity",
+"marta",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 295,
+"id": "multi-08",
+"top": [
+"marta",
+"savings",
+"mortgage"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta has a maths test on Monday."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 296,
+"id": "clear-mortgage-01",
+"top": [
+"mortgage",
+"savings",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 297,
+"id": "overlap-27",
+"top": [
+"factory",
+"mortgage",
+"savings"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": true,
+"evidence": "bonus at the factory"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"factory",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"factory"
+]
+}
+},
+{
+"i": 298,
+"id": "distractor-066",
+"top": [
+"rui",
+"building",
+"starter:misc"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "The cat from across the road sleeps on our bins."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The cat from across the road sleeps on our bins."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 299,
+"id": "multi-18",
+"top": [
+"momcare",
+"building",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 300,
+"id": "multi-18",
+"top": [
+"building",
+"starter:money",
+"factory"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "Paid the lift contractor from the condo account."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building",
+"money"
+]
+}
+},
+{
+"i": 303,
+"id": "multi-22",
+"top": [
+"choir",
+"factory",
+"momcare"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "None of the TARGET sentence's words relate to choir, rehearsals, concerts, Henrique, or scores. The sentence is about a stock list and Paulo, which are unrelated to the person's choir activities."
+}
+},
+"second": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "Paulo sent the stock list late."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 304,
+"id": "multi-22",
+"top": [
+"choir",
+"building",
+"starter:topics"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "The sums on the condo fees finally add up."
+}
+},
+"second": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "condo fees"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 305,
+"id": "subtle-17",
+"top": [
+"building",
+"myhealth",
+"mortgage"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "elevator man"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 306,
+"id": "clear-savings-03",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 308,
+"id": "multi-23",
+"top": [
+"savings",
+"marta",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 309,
+"id": "multi-23",
+"top": [
+"rui",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui and I are skipping the party."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 310,
+"id": "multi-23",
+"top": [
+"momcare",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 311,
+"id": "distractor-083",
+"top": [
+"starter:shopping",
+"savings",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 312,
+"id": "distractor-048",
+"top": [
+"choir",
+"starter:misc",
+"starter:media"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "The ice cream van plays the same tune every afternoon."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 313,
+"id": "distractor-043",
+"top": [
+"building",
+"starter:misc",
+"starter:shopping"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The ironing pile is almost as tall as me."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 314,
+"id": "distractor-090",
+"top": [
+"cabin",
+"starter:misc",
+"starter:places"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "The kiosk man says it will snow in the mountains."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 316,
+"id": "clear-building-02",
+"top": [
+"building",
+"starter:topics",
+"starter:work"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "The lift contract"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 317,
+"id": "trap-23",
+"top": [
+"momcare",
+"building",
+"starter:places"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 318,
+"id": "subtle-10",
+"top": [
+"savings",
+"starter:misc",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 319,
+"id": "distractor-004",
+"top": [
+"rui",
+"starter:misc",
+"starter:family"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "The man at the fish counter had a great hat."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 320,
+"id": "distractor-008",
+"top": [
+"building",
+"starter:topics",
+"starter:values"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The neighbour's dog barked at the mailman again."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 321,
+"id": "clear-momcare-03",
+"top": [
+"momcare",
+"starter:work",
+"starter:education"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 322,
+"id": "distractor-027",
+"top": [
+"building",
+"starter:education",
+"cabin"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The new bookshop on the square smells of wood."
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "The new bookshop on the square smells of wood."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 323,
+"id": "trap-02",
+"top": [
+"starter:topics",
+"savings",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 324,
+"id": "subtle-28",
+"top": [
+"cabin",
+"building",
+"starter:topics"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "The old stone walls up in the hills are finally dry."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 325,
+"id": "distractor-034",
+"top": [
+"starter:misc",
+"momcare",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 327,
+"id": "subtle-03",
+"top": [
+"myhealth",
+"starter:medical",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 329,
+"id": "multi-25",
+"top": [
+"factory",
+"rui",
+"myhealth"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "no words of the TARGET show it"
+}
+},
+"second": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "no words of the TARGET show it"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 330,
+"id": "multi-25",
+"top": [
+"myhealth",
+"mortgage",
+"savings"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 331,
+"id": "distractor-023",
+"top": [
+"building",
+"mortgage",
+"starter:misc"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "The postman left a parcel with the neighbour."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 332,
+"id": "subtle-12",
+"top": [
+"savings",
+"starter:work",
+"marta"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 333,
+"id": "distractor-062",
+"top": [
+"choir",
+"starter:media",
+"starter:misc"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "The radio played the same song four times."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 334,
+"id": "distractor-047",
+"top": [
+"starter:shopping",
+"rui",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 335,
+"id": "subtle-24",
+"top": [
+"marta",
+"starter:hobbies",
+"starter:family"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "The science fair is Friday and the volcano still looks like a pancake."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 336,
+"id": "distractor-017",
+"top": [
+"factory",
+"myhealth",
+"starter:values"
+],
+"sign": false,
+"first": "factory",
+"asks": {
+"first": {
+"tag": "factory",
+"a": {
+"fits": false,
+"evidence": "The shop assistant spoke too softly to hear."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 337,
+"id": "multi-17",
+"top": [
+"choir",
+"starter:media",
+"starter:misc"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "The sopranos are flat in the Gloria."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 338,
+"id": "multi-17",
+"top": [
+"starter:media",
+"choir",
+"cabin"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 339,
+"id": "multi-17",
+"top": [
+"rui",
+"starter:media",
+"choir"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": true,
+"evidence": "Rui is asleep on the sofa already."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"rui",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"rui"
+]
+}
+},
+{
+"i": 340,
+"id": "subtle-21",
+"top": [
+"starter:media",
+"choir",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 341,
+"id": "clear-building-04",
+"top": [
+"building",
+"mortgage",
+"starter:shopping"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": true,
+"evidence": "stairwell light on the second floor needs a new sensor"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"building",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"building"
+]
+}
+},
+{
+"i": 342,
+"id": "clear-cabin-03",
+"top": [
+"cabin",
+"building",
+"mortgage"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "rebuild the cabin's back wall"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin",
+"money"
+]
+}
+},
+{
+"i": 343,
+"id": "distractor-042",
+"top": [
+"mortgage",
+"starter:misc",
+"building"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 344,
+"id": "distractor-022",
+"top": [
+"cabin",
+"starter:places",
+"mortgage"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "The sunset over the river was orange and pink."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 345,
+"id": "distractor-067",
+"top": [
+"starter:shopping",
+"myhealth",
+"starter:values"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 346,
+"id": "multi-15",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 347,
+"id": "multi-15",
+"top": [
+"myhealth",
+"savings",
+"momcare"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 348,
+"id": "multi-15",
+"top": [
+"savings",
+"starter:values",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 350,
+"id": "distractor-093",
+"top": [
+"mortgage",
+"building",
+"myhealth"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 352,
+"id": "overlap-14",
+"top": [
+"marta",
+"rui",
+"starter:education"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": false,
+"evidence": "Rui is teaching Marta to drive the little Fiat in the car park."
+}
+},
+"second": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui is teaching Marta to drive the little Fiat in the car park."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 353,
+"id": "overlap-29",
+"top": [
+"momcare",
+"rui",
+"starter:family"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 354,
+"id": "distractor-005",
+"top": [
+"mortgage",
+"starter:values",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 355,
+"id": "overlap-05",
+"top": [
+"savings",
+"starter:money",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 356,
+"id": "trap-22",
+"top": [
+"cabin",
+"mortgage",
+"starter:money"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "cabin roof"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin",
+"money"
+]
+}
+},
+{
+"i": 357,
+"id": "clear-myhealth-06",
+"top": [
+"myhealth",
+"starter:medical",
+"starter:work"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 359,
+"id": "overlap-08",
+"top": [
+"savings",
+"mortgage",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 360,
+"id": "distractor-011",
+"top": [
+"starter:education",
+"momcare",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 363,
+"id": "subtle-26",
+"top": [
+"building",
+"starter:values",
+"starter:family"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "None of the TARGET sentence's words clearly relate to the building tag's topic (fees, lift, cleaner, assemblies, owners). The sentence is about someone else (likely a partner or family member) and their habits, not the building's management or issues."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 364,
+"id": "overlap-35",
+"top": [
+"marta",
+"savings",
+"starter:education"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta's university fund"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 365,
+"id": "clear-savings-02",
+"top": [
+"savings",
+"marta",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 366,
+"id": "clear-mortgage-02",
+"top": [
+"mortgage",
+"savings",
+"starter:topics"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 367,
+"id": "overlap-15",
+"top": [
+"rui",
+"starter:work",
+"marta"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui missed Marta's volleyball final because of his shift."
+}
+},
+"second": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta's volleyball final"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"second"
+]
+],
+"guard2": {
+"mentions": [
+"rui",
+"marta",
+"factory"
+]
+}
+},
+{
+"i": 369,
+"id": "distractor-080",
+"top": [
+"starter:misc",
+"choir",
+"marta"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 370,
+"id": "distractor-071",
+"top": [
+"starter:places",
+"mortgage",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 371,
+"id": "multi-39",
+"top": [
+"marta",
+"starter:shopping",
+"starter:identity"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta wants a phone upgrade."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 372,
+"id": "multi-39",
+"top": [
+"mortgage",
+"starter:shopping",
+"starter:identity"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 373,
+"id": "multi-39",
+"top": [
+"starter:shopping",
+"factory",
+"mortgage"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 374,
+"id": "clear-marta-03",
+"top": [
+"marta",
+"starter:hobbies",
+"rui"
+],
+"sign": false,
+"first": "marta",
+"asks": {
+"first": {
+"tag": "marta",
+"a": {
+"fits": true,
+"evidence": "Marta wants to quit volleyball"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"marta",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"marta"
+]
+}
+},
+{
+"i": 375,
+"id": "multi-24",
+"top": [
+"mortgage",
+"starter:identity",
+"cabin"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 376,
+"id": "multi-24",
+"top": [
+"starter:hobbies",
+"marta",
+"starter:medical"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 377,
+"id": "multi-24",
+"top": [
+"myhealth",
+"starter:medical",
+"cabin"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 380,
+"id": "clear-mortgage-07",
+"top": [
+"mortgage",
+"savings",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 382,
+"id": "clear-cabin-06",
+"top": [
+"cabin",
+"starter:places",
+"marta"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "We slept at the cabin"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin"
+]
+}
+},
+{
+"i": 383,
+"id": "overlap-17",
+"top": [
+"savings",
+"cabin",
+"starter:money"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 384,
+"id": "subtle-27",
+"top": [
+"starter:media",
+"mortgage",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 389,
+"id": "distractor-019",
+"top": [
+"myhealth",
+"building",
+"cabin"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 390,
+"id": "multi-07",
+"top": [
+"building",
+"cabin",
+"starter:misc"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Windows need cleaning"
+}
+},
+"second": {
+"tag": "cabin",
+"a": {
+"fits": false,
+"evidence": "Windows need cleaning before the rain returns."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 391,
+"id": "multi-07",
+"top": [
+"choir",
+"momcare",
+"starter:education"
+],
+"sign": false,
+"first": "choir",
+"asks": {
+"first": {
+"tag": "choir",
+"a": {
+"fits": false,
+"evidence": "Maestro Henrique gave us the new Latin text."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 392,
+"id": "multi-07",
+"top": [
+"momcare",
+"building",
+"starter:causes"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 393,
+"id": "distractor-031",
+"top": [
+"building",
+"starter:causes",
+"starter:values"
+],
+"sign": false,
+"first": "building",
+"asks": {
+"first": {
+"tag": "building",
+"a": {
+"fits": false,
+"evidence": "Wipe the stove and take out the recycling."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 394,
+"id": "subtle-01",
+"top": [
+"starter:medical",
+"myhealth",
+"starter:misc"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 395,
+"id": "subtle-29",
+"top": [
+"cabin",
+"momcare",
+"mortgage"
+],
+"sign": false,
+"first": "cabin",
+"asks": {
+"first": {
+"tag": "cabin",
+"a": {
+"fits": true,
+"evidence": "Wood for the stove is stacked under the tarp up in Gerês."
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [
+[
+"cabin",
+"first"
+]
+],
+"guard2": {
+"mentions": [
+"cabin",
+"rui",
+"marta"
+]
+}
+},
+{
+"i": 396,
+"id": "overlap-28",
+"top": [
+"mortgage",
+"starter:money",
+"savings"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 397,
+"id": "distractor-052",
+"top": [
+"starter:misc",
+"rui",
+"starter:hobbies"
+],
+"sign": false,
+"first": null,
+"asks": {},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+},
+{
+"i": 398,
+"id": "clear-rui-09",
+"top": [
+"rui",
+"starter:misc",
+"starter:style"
+],
+"sign": false,
+"first": "rui",
+"asks": {
+"first": {
+"tag": "rui",
+"a": {
+"fits": false,
+"evidence": "Rui"
+}
+}
+},
+"offer": null,
+"via": null,
+"offers": [],
+"guard2": null
+}
+]
+}

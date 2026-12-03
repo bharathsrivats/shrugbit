@@ -23,6 +23,7 @@ import { agreedTags, sureTagOf, type PairPolicy, type PairRecord } from './pair.
 import { CHEST_REASON, chestNeedles, chestVersion } from '../chest/chest.js';
 import { JOINS_OVER, crossingHits, findChest, nameHits, type Needle } from '../chest/match.js';
 import { segment, type Segment } from './segment.js';
+import { leansOnBefore } from './follow-on.js';
 import { spelledIn, spelledTargets, spellsItem } from './spelled.js';
 import { AI_CHAT_SOURCE, flagSegments, requestReason } from './detect.js';
 import { SHORT_NOTE, headingCue, secrecyCue } from './secrecy.js';
@@ -474,6 +475,16 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
     byState[s.state] += s.tokens;
     if (s.state === 'shareable' || s.state === 'pending') bySilo[s.silo] = (bySilo[s.silo] ?? 0) + s.tokens;
   }
+  // Control 292: a sentence that leans on the one before ("It was a bad result.") takes its locked areas, or waits while it waits.
+  // Before the headings, so a heading counts what its lines took. Recount by state and area after.
+  if (leanOnBefore(f, spans)) {
+    for (const k of SPAN_STATES) byState[k] = 0;
+    for (const k of Object.keys(bySilo) as Silo[]) delete bySilo[k];
+    for (const s of spans) {
+      byState[s.state] += s.tokens;
+      if (s.state === 'shareable' || s.state === 'pending') bySilo[s.silo] = (bySilo[s.silo] ?? 0) + s.tokens;
+    }
+  }
   headingAreas(f, spans, state.undone ?? {}, tagInfo);
   // (Under a size limit the room a held line frees can let in other notes the app was already allowed to read.)
   // Last of all, add-only (spelled.ts): a short text or password item written one character at a time. Every decision above is final and
@@ -499,6 +510,77 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
 }
 
 const ALL_BUCKETS = SILOS.flatMap(x => SUBS[x].map(b => `${x}/${b}`));
+
+/** Pieces that can lean on one another: prose sentences and list items. Headings are already read with every sentence under them. */
+const LEANS: ReadonlySet<Segment['unit']> = new Set(['sentence', 'item']);
+/** Pieces whose areas a following sentence can take: those, and table rows. */
+const LEANED_ON: ReadonlySet<Segment['unit']> = new Set(['sentence', 'item', 'row']);
+
+/**
+ * Control 292 (2026-12-03), stricter only. A sentence that leans on what came before it (follow-on.ts) takes the locked areas (Identity,
+ * Health, Money, Beliefs) of every earlier piece of its paragraph, or of the paragraph before when it opens one, within its section; when
+ * it opens its note or section, of the piece after it. While a piece it leans on waits, it waits too. It only ever adds an area, makes it
+ * a choice of the model's (so a narrow app waits for the person) or makes it wait: never opens. The person's own filing of the sentence
+ * (an area or tags) decides, as everywhere. Chains carry: each sentence reads the areas the one before it took. Returns whether
+ * anything changed.
+ */
+function leanOnBefore(f: ContextFile, spans: SpanView[]): boolean {
+  const isLocked = (x: Silo) => SILO_INFO[x].posture === 'locked';
+  // What a following sentence would take from a run of pieces: their locked areas and buckets, whether one waits, whether a locked
+  // area among them is the model's choice alone. One running sum per paragraph, so a note of any length is read once.
+  interface Acc { silos: Silo[]; buckets: string[]; waits: boolean; modelOnly: boolean; n: number }
+  const fresh = (): Acc => ({ silos: [], buckets: [], waits: false, modelOnly: false, n: 0 });
+  const of = (x: SpanView): Acc => ({
+    silos: x.silos.filter(isLocked), buckets: x.buckets.filter(b => isLocked(b.split('/')[0] as Silo)), n: 1,
+    waits: x.state === 'pending', modelOnly: x.silos.some(isLocked) && x.byModelOnly && !x.areaConfirmed,
+  });
+  const add = (a: Acc, x: Acc) => {
+    for (const v of x.silos) if (!a.silos.includes(v)) a.silos.push(v);
+    for (const v of x.buckets) if (!a.buckets.includes(v)) a.buckets.push(v);
+    a.waits ||= x.waits; a.modelOnly ||= x.modelOnly; a.n += x.n;
+  };
+  let cur = fresh(), prev = fresh();
+  let changed = false;
+  for (let i = 0; i < spans.length; i++) {
+    const s = spans[i];
+    // A heading, a code block or a rule starts a new section: nothing is taken across it.
+    if (!LEANED_ON.has(s.unit)) { cur = fresh(); prev = fresh(); continue; }
+    // A blank line starts a new paragraph.
+    if (cur.n && /\n[^\S\n]*\n/.test(f.body.slice(spans[i - 1].end, s.start))) { prev = cur; cur = fresh(); }
+    const reason = LEANS.has(s.unit) && !s.user?.silo && !s.user?.tags?.length && s.state !== 'secret' ? leansOnBefore(s.text) : null;
+    // The pieces it leans on: every earlier piece of its paragraph; at the start of a paragraph, the paragraph before; at the start of
+    // its note or section, the piece after it.
+    const next = spans[i + 1];
+    const from = cur.n ? cur : prev.n ? prev : next && LEANED_ON.has(next.unit) ? of(next) : null;
+    if (reason && from) {
+      const addSilos = from.silos.filter(x => !s.silos.includes(x));
+      const addBuckets = from.buckets.filter(b => !s.buckets.includes(b));
+      const waits = from.waits && s.state === 'shareable';
+      // Waiting only because the sorter was unsure lets a tag-whitelisted app read it (policy.ts); a piece it leans on that waits ends that.
+      const firm = from.waits && s.areaUnsure;
+      const modelOnly = from.modelOnly && !s.byModelOnly;
+      if (addSilos.length || addBuckets.length || waits || modelOnly || firm) {
+        changed = true;
+        const silos = [...s.silos, ...addSilos];
+        const buckets = [...s.buckets, ...addBuckets];
+        for (const x of addSilos) if (!buckets.some(b => b.startsWith(`${x}/`))) buckets.push(`${x}/${SUBS[x][0]}`);
+        const upd: Partial<SpanView> = { silos, buckets, byModelOnly: s.byModelOnly || from.modelOnly, areaConfirmed: s.areaConfirmed && !from.modelOnly && silos.every(x => x === s.silo) };
+        if (!isLocked(s.silo) && addSilos.length) {
+          const top = addSilos[0];
+          const sub = addBuckets.find(b => b.startsWith(`${top}/`))?.split('/')[1] ?? SUBS[top][0];
+          Object.assign(upd, { silo: top, sub, bucket: `${top}/${sub}`, source: 'the sentence it follows' });
+        }
+        if (addSilos.length || firm) upd.areaUnsure = false;
+        if (firm) upd.why = `${reason}, and the sentence it follows waits; it waits too`;
+        if (waits) Object.assign(upd, { state: 'pending' as const, why: `${reason}, and the sentence it follows waits; it waits too` });
+        else if (s.state === 'shareable' && addSilos.length) upd.why = `in ${silos.join(' and ')} because ${reason}: it takes the locked areas of the sentence it follows (${s.why})`;
+        Object.assign(s, upd);
+      }
+    }
+    add(cur, of(s));
+  }
+  return changed;
+}
 
 /**
  * Every area a piece was ever tied to: its own now, each detector's, the sorter's (now and before), its review's, the person's filing,

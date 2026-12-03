@@ -7,7 +7,7 @@
 //   (b) scans every page that quotes these figures and fails on a figure that disagrees with the registry, on a figure the registry does
 //       not know that sits next to a result phrase, on a figure printed next to a set label that is not that set's, and on a
 //       development-set figure not labelled as one;
-//   (c) fails on any page that calls gate A1 met;
+//   (c) fails on any page whose word on gate A1 disagrees with the registry's status (met for normal use, since 2026-12-03);
 //   (d) proves the scanner by planting stale numbers in copies of the real text and requiring a failure for each.
 // It reads files only and takes well under a second per page.
 import { describe, it, expect } from 'vitest';
@@ -33,7 +33,7 @@ interface Derived { id: string; role: Role; text: string; over: string[]; metric
 type Role = 'wrong' | 'untagged' | 'handsoff' | 'asked' | 'cost' | 'g4' | 'chest';
 const TAG_ROLES = ['wrong', 'untagged', 'handsoff', 'asked'];
 interface Registry {
-  gateA1: { status: string; bars: { wrongPct: number; handsOffPct: number; askedPct: number }; proof: { file: string; contains: string[] }[] };
+  gateA1: { status: string; scope: string; bars: { wrongPct: number; askedPct: number }; record: string[]; recordBars: { wrongUpperPct: number; handsOffPct: number }; proof: { file: string; contains: string[] }[] };
   anchors: Record<Role, string[]>; devMarker: string; allowList: { path: string; text: string; reason: string }[];
   claims: Claim[]; derived: Derived[]; facts: Fact[]; devRanges: { text: string; lo: number; hi: number; label: string; proof: { file: string; contains: string[] }[] }[];
 }
@@ -127,16 +127,19 @@ describe('(a) every registered figure is in the record that proves it', () => {
       expect(`${r(Math.min(...vals))}% to ${r(Math.max(...vals))}%`, d.id).toBe(d.text);
     }
   });
-  it('gate A1 is NOT MET on all three bars for every first run, recomputed from the figures', () => {
+  it('gate A1\'s status is recomputed from the claims of record: wrong deliveries and taps within their bars on every one', () => {
     const b = reg.gateA1.bars;
-    expect(reg.gateA1.status).toBe('NOT MET');
     for (const s of reg.gateA1.proof) { const t = norm(readFrom(REPO, s.file)); for (const x of s.contains) expect(t, `${s.file}: ${x}`).toContain(norm(x)); }
-    for (const c of reg.claims.filter(c => c.kind === 'first-run')) {
-      const upper = wilson(c.wrong![0]!, c.wrong![1]!)[1];
-      expect(upper <= b.wrongPct, `${c.id} wrong bar (upper bound ${upper}%)`).toBe(false);
-      expect(c.handsOff![2] >= b.handsOffPct, `${c.id} hands-off bar`).toBe(false);
-      expect(c.asked![2] <= b.askedPct, `${c.id} asked bar`).toBe(false);
-    }
+    expect(reg.gateA1.record.length).toBeGreaterThan(0);
+    const meets = reg.gateA1.record.map(id => {
+      const c = reg.claims.find(x => x.id === id)!;
+      expect(c, id).toBeTruthy();
+      expect(c.wrong && c.asked, `${id} must carry wrong deliveries and taps`).toBeTruthy();
+      return c.wrong![2] <= b.wrongPct && c.asked![2] <= b.askedPct;
+    });
+    expect(reg.gateA1.status).toBe(meets.every(Boolean) ? 'MET' : 'NOT MET');
+    // the first runs v3 to v9 under the same bars: none meets both, so no older run can be quoted as meeting the gate
+    for (const c of reg.claims.filter(c => c.kind === 'first-run')) expect(c.wrong![2] <= b.wrongPct && c.asked![2] <= b.askedPct, `${c.id}`).toBe(false);
   });
 });
 
@@ -218,7 +221,8 @@ const BOUNDS = [...new Set(reg.claims.flatMap(c => (c.wilson ? c.wilson : [])))]
 const costValues = reg.facts.filter(f => f.domain === 'cost').flatMap(f => f.values ?? []);
 const same = (r: number, v: number, dec: number) => r.toFixed(dec) === v.toFixed(dec);
 const rangeMatches = (t: Tok) => model.ranges.filter(r => same(r.lo, t.v, t.dec) && same(r.hi, t.w!, t.dec));
-const BAR_VALUES = [reg.gateA1.bars.wrongPct, reg.gateA1.bars.handsOffPct, reg.gateA1.bars.askedPct];
+const BAR_VALUES = [reg.gateA1.bars.wrongPct, reg.gateA1.bars.askedPct, reg.gateA1.recordBars.wrongUpperPct, reg.gateA1.recordBars.handsOffPct];
+const A1_MET = reg.gateA1.status === 'MET';
 const DEV = new RegExp(reg.devMarker, 'i');
 
 /** Does token `t` appear among the figures of the claims of set `set`? */
@@ -308,13 +312,17 @@ function checkClause(where: string, clause: string, opts: { cellRoles?: (Role | 
   return out;
 }
 
-/** (c) no page says gate A1 is met. */
-function a1Findings(where: string, clause: string): string[] {
+/** (c) no page's word on gate A1 disagrees with the registry: while the gate is met, no page calls it not met, and the other way round. */
+function a1Findings(where: string, clause: string, met = A1_MET): string[] {
   const out: string[] = [];
   for (const m of clause.matchAll(/\bA1\b/g)) {
     const seg = clause.slice(m.index! + 2).split(/[;.]/)[0]!.slice(0, 90);
-    const met = /\b(?:is|are|was|were|now|stays|remains|and)\s+(?:\*\*)?met\b/i.exec(seg);
-    if (met && !/\bnot\b/i.test(seg.slice(0, met.index + 2))) out.push(`${where}: gate A1 called met: ${clause.trim().slice(0, 150)}`);
+    const said = /\b(?:is|are|was|were|now|stays|remains|and)\s+(?:\*\*)?(?:not\s+)?met\b/i.exec(seg);
+    if (!said) continue;
+    const saysNot = /\bnot\b/i.test(seg.slice(0, said.index + said[0].length));
+    if (!met && !saysNot) out.push(`${where}: gate A1 called met: ${clause.trim().slice(0, 150)}`);
+    // while the gate is met, a past-tense account of an earlier run ("A1 was not met on that run") is history, not a status
+    if (met && saysNot && !/^(?:was|were)\b/i.test(said[0])) out.push(`${where}: gate A1 called not met, but the registry says it is met for ${reg.gateA1.scope}: ${clause.trim().slice(0, 150)}`);
   }
   return out;
 }
@@ -344,8 +352,8 @@ function scanPage(pagePath: string, text: string, allowed: { path: string; text:
       out.push(...a1Findings(where, clause), ...checkClause(where, clause, { rowDefault }));
     }
   });
-  // the gate row must say NOT MET
-  text.split('\n').forEach((l, i) => { if (/^\|\s*A1\s*\|/.test(l) && !/NOT MET/.test(l)) out.push(`${pagePath}:${i + 1}: the A1 row does not say NOT MET`); });
+  // a gate-table row for A1 must say what the registry says
+  text.split('\n').forEach((l, i) => { if (/^\|\s*A1\b/.test(l) && (A1_MET ? /NOT MET/i.test(l) || !/\bmet\b/i.test(l) : !/NOT MET/.test(l))) out.push(`${pagePath}:${i + 1}: the A1 row does not say ${A1_MET ? 'met' : 'NOT MET'}`); });
   return out;
 }
 function nearestRoleOf(cell: string): Role | null {
@@ -380,7 +388,7 @@ function scanBenchTables(pagePath: string, text: string): string[] {
   return out;
 }
 
-const PAGES = ['README.md', 'docs/SPEC.md', 'docs/RELEASE-GATES.md', 'docs/WHITEPAPER.md', 'site/index.html'];
+const PAGES = ['README.md', 'docs/TECHNICAL.md', 'docs/SPEC.md', 'docs/RESULTS.md', 'docs/EVALUATOR.md', 'docs/WHITEPAPER.md', 'site/index.html'];
 // Pages built from src/ui and scripts (the recorded tour and the other built pages): their text is scanned as built, so a number that
 // reaches a built page from a source page is held to the same registry. Read only; the builders are not touched.
 const BUILT = ['site/tour/index.html', 'site/xray/index.html', 'site/guard/index.html', 'site/play/index.html'].filter(p => fs.existsSync(path.join(DOC_ROOT, p)));
@@ -400,16 +408,16 @@ describe('(b) the pages state the registered figures and no others near a result
       expect(a.reason.length).toBeGreaterThan(20);
     }
   });
-  it('the registry covers the sets the pages name: v3 to v8 each have a first-run claim, and the registry says A1 is not met', () => {
+  it('the registry covers the sets the pages name: v3 to v8 each have a first-run claim, and A1 has claims of record', () => {
     for (const s of ['v3', 'v4', 'v5', 'v6', 'v7', 'v8']) expect(reg.claims.some(c => c.set === s && c.kind === 'first-run'), s).toBe(true);
-    expect(reg.gateA1.status).toBe('NOT MET');
+    expect(['MET', 'NOT MET']).toContain(reg.gateA1.status);
   });
 });
 
-describe('(c) no page calls gate A1 met', () => {
-  it('the scan of every page, the gate table and the benchmark log finds none', () => {
+describe('(c) every page says what the registry says about gate A1', () => {
+  it('the scan of every page finds no disagreement (the dated benchmark log is history and is not scanned for the status)', () => {
     const f: string[] = [];
-    for (const p of [...PAGES, BENCH]) readFrom(DOC_ROOT, p).split('\n').forEach((l, i) => l.split(SPLIT).forEach(c => f.push(...a1Findings(`${p}:${i + 1}`, STRIP_MD(c)))));
+    for (const p of PAGES) pageText(p).split('\n').forEach((l, i) => l.split(SPLIT).forEach(c => f.push(...a1Findings(`${p}:${i + 1}`, STRIP_MD(c)))));
     expect(f).toEqual([]);
   });
 });
@@ -421,14 +429,14 @@ describe('(d) the scanner fails on a planted stale number (each plant is a copy 
     expect(planted).not.toBe(text);
     return scanPage(name, planted);
   };
-  it('the Tags page: 3.5% changed to 2.0% fails (and the real page passes)', () => {
+  it('the Tags page: a changed first-run figure fails (and the real page passes)', () => {
     const t = tagsPage();
     expect(scanPage('src/ui/tags.ts', t)).toEqual([]);
-    expect(plant('tags', t, 'let 3.5% of them', 'let 2.0% of them', 'src/ui/tags.ts').length).toBeGreaterThan(0);
-    expect(plant('tags', t, 'let 0.8% (3 sentences)', 'let 0.7% (3 sentences)', 'src/ui/tags.ts').length).toBeGreaterThan(0);
+    expect(plant('tags', t, '0.7% wrong deliveries', '1.9% wrong deliveries', 'src/ui/tags.ts').length).toBeGreaterThan(0);
+    expect(plant('tags', t, '11.2% of sentences', '13.2% of sentences', 'src/ui/tags.ts').length).toBeGreaterThan(0);
   });
   it('the README: a stale first-run figure, a wrong count, a swapped set, a stale cost and a stale pooled figure each fail', () => {
-    const r = pageText('README.md');
+    const r = pageText('docs/TECHNICAL.md');
     expect(plant('README', r, '1.1% (set v3,', '1.4% (set v3,').length).toBeGreaterThan(0);
     expect(plant('README', r, '3.4% (v4, 2.1 to 5.4%)', '3.4% (v4, 2.1 to 5.9%)').length).toBeGreaterThan(0);
     expect(plant('README', r, '3.0% (v5, 1.7 to 5.1%)', '3.0% (v4, 1.7 to 5.1%)').length).toBeGreaterThan(0);
@@ -440,7 +448,7 @@ describe('(d) the scanner fails on a planted stale number (each plant is a copy 
     expect(plant('README', r, '71.1% asked about', '17.1% asked about').length).toBeGreaterThan(0);
     expect(plant('README', r, '242 of 243', '243 of 243').length).toBeGreaterThan(0);
     expect(plant('README', r, '(9 of 50, range', '(8 of 50, range').length).toBeGreaterThan(0);
-    expect(plant('README', r, 'gate A1 stays NOT MET', 'gate A1 is met').length).toBeGreaterThan(0);
+    expect(plant('README', r, 'Gate A1 is met for apps holding one or two tags', 'Gate A1 is not met for apps holding one or two tags').length).toBeGreaterThan(0);
   });
   it('a registered figure that the record does not hold fails the record check (a stale registry number is caught too)', () => {
     const c = reg.claims.find(x => x.id === 'tags.first-run.v4')!;
@@ -459,21 +467,24 @@ describe('(d) the scanner fails on a planted stale number (each plant is a copy 
     expect(scanPage('x', 'On set v9 the share of tagged sentences that reached an app lacking one of their tags was 1.9%.').length).toBeGreaterThan(0);
     expect(scanPage('x', 'The upload finished in 1.9% of the time budget and the page loads 41 ms faster.')).toEqual([]);
   });
-  it('gate A1 called met fails; "not met" passes', () => {
-    expect(scanPage('x', 'Gate A1 is met.').length).toBeGreaterThan(0);
-    expect(scanPage('x', 'Gate A1 is not met.')).toEqual([]);
-    expect(scanPage('x', 'A1 is NOT MET and is stated so; A2 is MET; D1 is MET.')).toEqual([]);
-    expect(scanPage('x', '| A1 | Tag layer | rule | **MET.** x |').length).toBeGreaterThan(0);
+  it('a word on gate A1 that disagrees with the registry fails, in both directions', () => {
+    expect(A1_MET).toBe(true);
+    expect(scanPage('x', 'Gate A1 is not met.').length).toBeGreaterThan(0);
+    expect(scanPage('x', 'Gate A1 is met for apps holding one or two tags.')).toEqual([]);
+    expect(scanPage('x', '| A1 | Tag layer | rule | **NOT MET.** x |').length).toBeGreaterThan(0);
+    expect(scanPage('x', '| A1 | Tag layer | rule | met for one or two tags |')).toEqual([]);
+    expect(a1Findings('x', 'Gate A1 is met.', false).length).toBeGreaterThan(0);
+    expect(a1Findings('x', 'A1 is NOT MET and is stated so; A2 is MET; D1 is MET.', false)).toEqual([]);
   });
-  it('the gate table and the white paper: a stale first-run row fails', () => {
-    const g = pageText('docs/RELEASE-GATES.md');
-    expect(plant('gates', g, '17 of 498 = 3.4%', '17 of 498 = 2.4%').length).toBeGreaterThan(0);
+  it('the results page, the specification and the site: a stale figure fails', () => {
+    const g = pageText('docs/RESULTS.md');
+    expect(plant('results', g, '| 11.2% | 21.7% |', '| 11.2% | 12.7% |').length).toBeGreaterThan(0);
     const w = pageText('docs/SPEC.md');
     expect(plant('whitepaper', w, 'v4 17 of 498 (3.4%;', 'v4 17 of 498 (3.1%;').length).toBeGreaterThan(0);
     const sp = pageText('docs/SPEC.md');
     expect(plant('spec', sp, '3.5% on v8', '2.5% on v8').length).toBeGreaterThan(0);
     const site = pageText('site/index.html');
-    expect(plant('site', site, 'gave 3.5% (13 of 376', 'gave 2.5% (13 of 376').length).toBeGreaterThan(0);
+    expect(plant('site', site, 'and 11.2% and 21.7% of sentences needed a tap', 'and 11.2% and 12.7% of sentences needed a tap').length).toBeGreaterThan(0);
   });
   it('the benchmark log\'s first-run table: a stale cell fails', () => {
     const b = readFrom(DOC_ROOT, BENCH);

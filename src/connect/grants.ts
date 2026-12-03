@@ -24,7 +24,7 @@ export interface Grant {
   vendor: string;
   tokenHash: string;
   tokenHint: string;
-  /** silos: absent on older connections, which then get every silo except the locked ones. */
+  /** silos: the areas this connection reads. Absent (a hand-edited or very old file) or empty reads no area: fail closed (2026-12-03). */
   /** buckets: optional finer rule inside the silos, as silo/sub or silo/*. Absent means every bucket of the allowed silos. */
   /** tags: the person's own tags this app may read. When present, a sentence goes to the app only if every tag it carries is listed; locked silos stay closed unless a listed tag lives there. */
   scope: { kinds: ContextKind[]; shares: Share[]; silos?: Silo[]; buckets?: string[]; tags?: string[]; /** Areas the person closed, read at load, never stored here (context/closed.ts). */ closed?: Silo[] };
@@ -635,12 +635,13 @@ export function grantBuckets(g: ScopeLike): string[] | undefined {
 }
 
 /**
- * The silos a connection may see. A connection made before silos existed never sees the locked ones. A lane never sees
+ * The silos a connection may see. A connection with no area list on disk sees none (fail closed; before 2026-12-03 it saw every
+ * everyday area, so a hand-edited or very old file widened what an app read). A lane never sees
  * beyond its template's areas (lanes.ts), whatever the connection file says: the ceiling is applied here, where every rule
  * reads it, so an edited file or a later change of scope cannot carry a shopping lane into work or health.
  */
 export const grantSilos = (g: ScopeLike): Silo[] => {
-  const stored = g.scope.silos ?? DEFAULT_SILOS;
+  const stored = g.scope.silos ?? [];
   const leased = activeLeases(g);
   const opened = leased.length ? [...new Set([...stored, ...leased.map(l => l.silo)])] : stored;
   // What the person closed stays closed, whatever this connection's boxes or lease say.
@@ -670,7 +671,7 @@ function removeLaneNow(id: string, lane: string, root?: string, now = new Date()
   if (rest.length < 2) { revokeGrant(id, root, now, { keepNotebook: true }); return 'revoked'; }
   const ceiling = new Set(rest.flatMap(laneCeiling));
   g.lanes = rest;
-  g.scope = { ...g.scope, silos: (g.scope.silos ?? DEFAULT_SILOS).filter(s => ceiling.has(s)) };
+  g.scope = { ...g.scope, silos: (g.scope.silos ?? []).filter(s => ceiling.has(s)) };
   saveGrants(grants, root);
   return 'removed';
 }

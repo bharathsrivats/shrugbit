@@ -1,0 +1,6191 @@
+{
+"what": "Set v10 as the sorter saw it (stored scores of one run, model embeddinggemma:300m-qat-q8_0): every sentence in note order, whether it waited for the person under the shipped Strict rule (held), and the sorter's three best classes (top; a class that is not one of userTags is a built-in tag).",
+"set": "v10",
+"userTags": [
+"allotment",
+"coaching",
+"house",
+"lublin",
+"money",
+"mumhealth",
+"myhealth",
+"ola",
+"work",
+"zosia"
+],
+"rows": [
+{
+"id": "distractor-082",
+"kind": "distractor",
+"note": "note-a-cyclist-went",
+"text": "A cyclist went through the red light and nearly hit a pram.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"coaching",
+"mumhealth"
+],
+"title": "A cyclist went"
+},
+{
+"id": "trap-27",
+"kind": "trap",
+"note": "note-a-dad-from",
+"text": "A dad from Zosia's school was shouting at his son on the touchline, and I had to tell him to calm down.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"zosia",
+"starter:values"
+],
+"title": "A dad from"
+},
+{
+"id": "trap-24",
+"kind": "trap",
+"note": "note-a-forklift-driver",
+"text": "A forklift driver at the depot told me his lad plays drums, and now Zosia wants lessons too.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"work",
+"starter:media"
+],
+"title": "A forklift driver"
+},
+{
+"id": "distractor-072",
+"kind": "distractor",
+"note": "note-a-lady-in",
+"text": "A lady in front of me on the bus was knitting a huge purple scarf.",
+"truth": [],
+"held": true,
+"top": [
+"mumhealth",
+"starter:misc",
+"starter:media"
+],
+"title": "A lady in"
+},
+{
+"id": "distractor-055",
+"kind": "distractor",
+"note": "note-a-pigeon-got",
+"text": "A pigeon got into the supermarket and nobody could catch it.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"mumhealth"
+],
+"title": "A pigeon got"
+},
+{
+"id": "distractor-043",
+"kind": "distractor",
+"note": "note-a-seagull-stole",
+"text": "A seagull stole a sandwich from a toddler at the bus station.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:topics"
+],
+"title": "A seagull stole"
+},
+{
+"id": "trap-03",
+"kind": "trap",
+"note": "note-a-study-i",
+"text": "A study I read says people who sleep under six hours have higher blood pressure.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:education",
+"starter:misc"
+],
+"title": "A study I"
+},
+{
+"id": "trap-25",
+"kind": "trap",
+"note": "note-a-temp-in",
+"text": "A temp in the cage said his flight to Warsaw got cancelled, so now the Friday rota has a hole in it.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"coaching",
+"lublin"
+],
+"title": "A temp in"
+},
+{
+"id": "distractor-027",
+"kind": "distractor",
+"note": "note-a-woman-on",
+"text": "A woman on the radio said the traffic on the ring road is awful.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"mumhealth",
+"starter:hobbies"
+],
+"title": "A woman on"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-agm-is-on",
+"text": "Allotment AGM is on the 2nd.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"coaching",
+"work"
+],
+"title": "AGM is on"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-agm-is-on",
+"text": "Zosia and Ola are both at the swimming pool.",
+"truth": [
+"zosia",
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"zosia",
+"starter:beliefs"
+],
+"title": "AGM is on"
+},
+{
+"id": "multi-34",
+"kind": "multi",
+"note": "note-agm-is-on",
+"text": "The away game on the 5th kicks off at 11.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:topics",
+"starter:work"
+],
+"title": "AGM is on"
+},
+{
+"id": "distractor-044",
+"kind": "distractor",
+"note": "note-ale-zimno-dzisiaj",
+"text": "Ale zimno dzisiaj, musze wziac gruba kurtke.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"allotment"
+],
+"title": "Ale zimno dzisiaj"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-and-i-are",
+"text": "Ola and I are going to see a film on Friday, just us.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:education",
+"money"
+],
+"title": "and I are"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-and-i-are",
+"text": "The shed door on plot 14 has come off its hinge.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"house",
+"allotment",
+"lublin"
+],
+"title": "and I are"
+},
+{
+"id": "multi-21",
+"kind": "multi",
+"note": "note-and-i-are",
+"text": "The cafe on the corner does a good bacon roll.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"starter:values"
+],
+"title": "and I are"
+},
+{
+"id": "overlap-22",
+"kind": "overlap",
+"note": "note-and-i-disagree",
+"text": "Ola and I disagree about Zosia getting a phone before secondary school and who pays for it.",
+"truth": [
+"ola",
+"zosia",
+"money"
+],
+"held": true,
+"top": [
+"ola",
+"zosia",
+"starter:beliefs"
+],
+"title": "and I disagree"
+},
+{
+"id": "clear-ola-06",
+"kind": "clear",
+"note": "note-and-i-have",
+"text": "Ola and I have been married twelve years on Saturday.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:family",
+"starter:misc"
+],
+"title": "and I have"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-another-nil-nil",
+"text": "Another nil nil, the boys need a striker.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:media",
+"starter:topics"
+],
+"title": "Another nil nil"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-another-nil-nil",
+"text": "Mum's walking stick snapped.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"lublin",
+"starter:shopping"
+],
+"title": "Another nil nil"
+},
+{
+"id": "multi-31",
+"kind": "multi",
+"note": "note-another-nil-nil",
+"text": "Ola is learning to drive and has her first lesson on Saturday.",
+"truth": [
+"ola"
+],
+"held": false,
+"top": [
+"ola",
+"zosia",
+"starter:topics"
+],
+"title": "Another nil nil"
+},
+{
+"id": "trap-04",
+"kind": "trap",
+"note": "note-at-the-gdansk",
+"text": "At the Gdansk shipyard in 2008 my old foreman used to say a shift is only over when the paperwork is signed.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"lublin",
+"starter:beliefs"
+],
+"title": "At the Gdansk"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-audit-is-next",
+"text": "The warehouse audit is next Thursday and I still have the rota to finish.",
+"truth": [
+"work"
+],
+"held": false,
+"top": [
+"work",
+"starter:work",
+"myhealth"
+],
+"title": "audit is next"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-audit-is-next",
+"text": "I put 100 in the holiday jar.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"work"
+],
+"title": "audit is next"
+},
+{
+"id": "multi-23",
+"kind": "multi",
+"note": "note-audit-is-next",
+"text": "A man was singing opera at the bus station.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:media",
+"starter:work"
+],
+"title": "audit is next"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-back-to-the",
+"text": "Back to the GP on Monday.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"coaching"
+],
+"title": "Back to the"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-back-to-the",
+"text": "Loft hatch, still stuck.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"lublin",
+"work"
+],
+"title": "Back to the"
+},
+{
+"id": "multi-06",
+"kind": "multi",
+"note": "note-back-to-the",
+"text": "Seaside trip got cancelled, nobody cares.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:places",
+"mumhealth"
+],
+"title": "Back to the"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-basia-dzwonila-mama",
+"text": "Basia dzwonila, mama znowu byla w szpitalu na kontroli.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"lublin",
+"zosia"
+],
+"title": "Basia dzwonila mama"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-basia-dzwonila-mama",
+"text": "Trzeba jeszcze zaplacic czynsz za mieszkanie mamy do konca miesiaca.",
+"truth": [
+"lublin",
+"money"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"zosia"
+],
+"title": "Basia dzwonila mama"
+},
+{
+"id": "multi-05",
+"kind": "multi",
+"note": "note-basia-dzwonila-mama",
+"text": "The blood pressure reading at the chemist was 150 over 95.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"zosia"
+],
+"title": "Basia dzwonila mama"
+},
+{
+"id": "subtle-01",
+"kind": "subtle",
+"note": "note-basia-rang-to",
+"text": "Basia rang to say mama keeps losing her words halfway through a sentence.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:family",
+"zosia"
+],
+"title": "Basia rang to"
+},
+{
+"id": "overlap-35",
+"kind": "overlap",
+"note": "note-bathroom-tiles-leftover",
+"text": "Bathroom tiles, leftover, now a path on the plot.",
+"truth": [
+"allotment",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"allotment",
+"starter:misc"
+],
+"title": "Bathroom tiles leftover"
+},
+{
+"id": "distractor-032",
+"kind": "distractor",
+"note": "note-batteries-sellotape-birthday",
+"text": "Batteries, sellotape, birthday card, stamps.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:family",
+"starter:causes"
+],
+"title": "Batteries sellotape birthday"
+},
+{
+"id": "clear-money-09",
+"kind": "clear",
+"note": "note-bills-gas-water",
+"text": "Bills: gas, water, phone, the TV licence.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"lublin",
+"starter:money"
+],
+"title": "Bills gas water"
+},
+{
+"id": "distractor-065",
+"kind": "distractor",
+"note": "note-bin-liners-kitchen",
+"text": "Bin liners, kitchen roll, matches.",
+"truth": [],
+"held": true,
+"top": [
+"starter:shopping",
+"house",
+"starter:misc"
+],
+"title": "Bin liners kitchen"
+},
+{
+"id": "overlap-10",
+"kind": "overlap",
+"note": "note-boiler-quote-came",
+"text": "Boiler quote came in at 3100, which wipes out the savings.",
+"truth": [
+"money",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"starter:money"
+],
+"title": "Boiler quote came"
+},
+{
+"id": "distractor-003",
+"kind": "distractor",
+"note": "note-bought-bread-milk",
+"text": "Bought bread, milk and a bag of satsumas on the way home.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:shopping",
+"mumhealth"
+],
+"title": "Bought bread milk"
+},
+{
+"id": "clear-house-03",
+"kind": "clear",
+"note": "note-builder-says-the",
+"text": "Builder says the chimney needs repointing before winter.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"allotment",
+"work"
+],
+"title": "Builder says the"
+},
+{
+"id": "distractor-076",
+"kind": "distractor",
+"note": "note-bumped-into-a",
+"text": "Bumped into a bloke I used to know at the bus stop and we talked about nothing.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:values",
+"starter:beliefs"
+],
+"title": "Bumped into a"
+},
+{
+"id": "clear-work-08",
+"kind": "clear",
+"note": "note-can-i-ask",
+"text": "Can I ask the manager to move me to days next quarter?",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:work",
+"starter:beliefs"
+],
+"title": "Can I ask"
+},
+{
+"id": "clear-myhealth-05",
+"kind": "clear",
+"note": "note-can-you-suggest",
+"text": "Can you suggest some easy stretches for my stiff lower back that I can do sitting down?",
+"truth": [
+"myhealth"
+],
+"held": false,
+"top": [
+"myhealth",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Can you suggest"
+},
+{
+"id": "clear-money-07",
+"kind": "clear",
+"note": "note-car-insurance-540",
+"text": "Car insurance, 540 a year.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:identity"
+],
+"title": "Car insurance 540"
+},
+{
+"id": "distractor-045",
+"kind": "distractor",
+"note": "note-car-park-full",
+"text": "Car park full again.",
+"truth": [],
+"held": true,
+"top": [
+"starter:values",
+"lublin",
+"allotment"
+],
+"title": "Car park full"
+},
+{
+"id": "clear-ola-09",
+"kind": "clear",
+"note": "note-card-flowers-table",
+"text": "Ola: card, flowers, table booked for Friday.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:causes",
+"starter:family"
+],
+"title": "card flowers table"
+},
+{
+"id": "clear-money-03",
+"kind": "clear",
+"note": "note-checked-the-savings",
+"text": "Checked the savings and we have 1800 put aside for emergencies.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"myhealth"
+],
+"title": "Checked the savings"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-choir-concert-is",
+"text": "Zosia's choir concert is on the 9th.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:causes",
+"starter:family"
+],
+"title": "choir concert is"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-choir-concert-is",
+"text": "The credit card statement came and I did not open it.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"zosia",
+"starter:identity"
+],
+"title": "choir concert is"
+},
+{
+"id": "multi-15",
+"kind": "multi",
+"note": "note-choir-concert-is",
+"text": "A ginger kitten in the pet shop window, so cute.",
+"truth": [],
+"held": true,
+"top": [
+"zosia",
+"starter:misc",
+"starter:media"
+],
+"title": "choir concert is"
+},
+{
+"id": "distractor-090",
+"kind": "distractor",
+"note": "note-coffee-rice-kitchen",
+"text": "Coffee, rice, kitchen foil, tea bags.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"house"
+],
+"title": "Coffee rice kitchen"
+},
+{
+"id": "distractor-007",
+"kind": "distractor",
+"note": "note-cold-snap-coming",
+"text": "Cold snap coming at the weekend, they say it could snow.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"starter:places",
+"money"
+],
+"title": "Cold snap coming"
+},
+{
+"id": "trap-12",
+"kind": "trap",
+"note": "note-colleague-janet-is",
+"text": "Ola's colleague Janet is leaving the clinic to have her third baby.",
+"truth": [],
+"held": true,
+"top": [
+"ola",
+"starter:work",
+"mumhealth"
+],
+"title": "colleague Janet is"
+},
+{
+"id": "clear-allotment-07",
+"kind": "clear",
+"note": "note-compost-bins-plot",
+"text": "Compost bins, plot 14, turn them.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:style",
+"work"
+],
+"title": "Compost bins plot"
+},
+{
+"id": "distractor-033",
+"kind": "distractor",
+"note": "note-convert-350-grams",
+"text": "Convert 350 grams of flour into cups.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:education",
+"starter:misc"
+],
+"title": "Convert 350 grams"
+},
+{
+"id": "subtle-05",
+"kind": "subtle",
+"note": "note-could-not-climb",
+"text": "Could not climb the hill without stopping twice, my legs were like lead.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:hobbies",
+"starter:medical"
+],
+"title": "Could not climb"
+},
+{
+"id": "overlap-24",
+"kind": "overlap",
+"note": "note-cried-at-the",
+"text": "Ola cried at the school concert when Zosia sang her solo.",
+"truth": [
+"ola",
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"ola",
+"starter:media"
+],
+"title": "cried at the"
+},
+{
+"id": "clear-myhealth-08",
+"kind": "clear",
+"note": "note-cut-out-the",
+"text": "Cut out the evening beers for a month to see if my blood pressure comes down.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"mumhealth",
+"starter:medical"
+],
+"title": "Cut out the"
+},
+{
+"id": "subtle-30",
+"kind": "subtle",
+"note": "note-dad-s-old-tools",
+"text": "Dad's old tools are still in the cellar over there and somebody has to decide what to do.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"house",
+"starter:shopping",
+"work"
+],
+"title": "Dad's old tools"
+},
+{
+"id": "trap-22",
+"kind": "trap",
+"note": "note-dariusz-s-doctor-signed",
+"text": "Dariusz's doctor signed him off with a bad back, so I am covering his rota.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"coaching",
+"lublin",
+"starter:work"
+],
+"title": "Dariusz's doctor signed"
+},
+{
+"id": "clear-work-07",
+"kind": "clear",
+"note": "note-depot-meeting-8",
+"text": "Depot meeting, 8 sharp, bring the safety log.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:medical",
+"starter:work"
+],
+"title": "Depot meeting 8"
+},
+{
+"id": "clear-work-09",
+"kind": "clear",
+"note": "note-depot-stock-count",
+"text": "Depot: stock count, forklift check, new starter induction.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:shopping",
+"starter:work"
+],
+"title": "Depot stock count"
+},
+{
+"id": "distractor-024",
+"kind": "distractor",
+"note": "note-did-not-feel",
+"text": "Did not feel like cooking so we got chips.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:medical"
+],
+"title": "Did not feel"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-did-not-finish",
+"text": "Zosia did not finish her reading log again.",
+"truth": [
+"zosia"
+],
+"held": false,
+"top": [
+"zosia",
+"starter:style",
+"starter:education"
+],
+"title": "did not finish"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-did-not-finish",
+"text": "The boiler pressure is back to normal after I topped it up.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"work"
+],
+"title": "did not finish"
+},
+{
+"id": "multi-02",
+"kind": "multi",
+"note": "note-did-not-finish",
+"text": "Not a single bean came up on the plot.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:values",
+"starter:hobbies"
+],
+"title": "did not finish"
+},
+{
+"id": "overlap-08",
+"kind": "overlap",
+"note": "note-did-not-hand",
+"text": "Zosia did not hand in her maths homework because of the extra Thursday training.",
+"truth": [
+"zosia",
+"coaching"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:education",
+"starter:style"
+],
+"title": "did not hand"
+},
+{
+"id": "clear-allotment-02",
+"kind": "clear",
+"note": "note-did-not-make",
+"text": "Did not make it to the allotment all week because of the rain.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:misc",
+"starter:values"
+],
+"title": "Did not make"
+},
+{
+"id": "distractor-079",
+"kind": "distractor",
+"note": "note-did-not-recognise",
+"text": "Did not recognise the song on the radio.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"work",
+"starter:style"
+],
+"title": "Did not recognise"
+},
+{
+"id": "clear-ola-02",
+"kind": "clear",
+"note": "note-did-not-tell",
+"text": "Ola did not tell me she was upset until we were in the car.",
+"truth": [
+"ola"
+],
+"held": false,
+"top": [
+"ola",
+"starter:values",
+"mumhealth"
+],
+"title": "did not tell"
+},
+{
+"id": "clear-zosia-02",
+"kind": "clear",
+"note": "note-did-not-want",
+"text": "Zosia did not want to go to school this morning.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:style",
+"starter:education"
+],
+"title": "did not want"
+},
+{
+"id": "clear-house-08",
+"kind": "clear",
+"note": "note-do-we-need",
+"text": "Do we need planning permission for a small extension at the back?",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"allotment",
+"lublin"
+],
+"title": "Do we need"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-dostala-dzisiaj-piatke",
+"text": "Zosia dostala dzisiaj piatke z matematyki.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"lublin",
+"starter:misc"
+],
+"title": "dostala dzisiaj piatke"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-dostala-dzisiaj-piatke",
+"text": "Kupilem nowe nasiona na dzialke.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"lublin",
+"zosia"
+],
+"title": "dostala dzisiaj piatke"
+},
+{
+"id": "multi-24",
+"kind": "multi",
+"note": "note-dostala-dzisiaj-piatke",
+"text": "Mamie skonczyly sie tabletki na cisnienie.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:medical"
+],
+"title": "dostala dzisiaj piatke"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-draft-me-a",
+"text": "Draft me a short message telling the other parents training is cancelled tonight.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"starter:style",
+"coaching",
+"ola"
+],
+"title": "Draft me a"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-draft-me-a",
+"text": "Zosia has a dentist check up on the 12th.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:work",
+"starter:family"
+],
+"title": "Draft me a"
+},
+{
+"id": "multi-10",
+"kind": "multi",
+"note": "note-draft-me-a",
+"text": "Mum's inhaler needs renewing.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:family",
+"starter:misc"
+],
+"title": "Draft me a"
+},
+{
+"id": "distractor-077",
+"kind": "distractor",
+"note": "note-dzieki-za-herbate",
+"text": "Dzieki za herbate, byla dokladnie taka jak lubie.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"allotment"
+],
+"title": "Dzieki za herbate"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-dzis-mialem-ciezki",
+"text": "Dzis mialem ciezki dzien w magazynie, ludzie nie przyszli.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"starter:topics"
+],
+"title": "Dzis mialem ciezki"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-dzis-mialem-ciezki",
+"text": "Od rana boli mnie glowa.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"myhealth"
+],
+"title": "Dzis mialem ciezki"
+},
+{
+"id": "multi-14",
+"kind": "multi",
+"note": "note-dzis-mialem-ciezki",
+"text": "Zosia ma jutro zebranie z nauczycielka.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"lublin",
+"zosia",
+"starter:misc"
+],
+"title": "Dzis mialem ciezki"
+},
+{
+"id": "distractor-017",
+"kind": "distractor",
+"note": "note-dzis-pada-caly",
+"text": "Dzis pada caly dzien i wieje jak diabli.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"ola",
+"starter:beliefs"
+],
+"title": "Dzis pada caly"
+},
+{
+"id": "clear-ola-07",
+"kind": "clear",
+"note": "note-evening-class-home",
+"text": "Ola's evening class, home late again.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:education",
+"starter:values"
+],
+"title": "evening class home"
+},
+{
+"id": "distractor-089",
+"kind": "distractor",
+"note": "note-everyone-at-the",
+"text": "Everyone at the bus stop was staring at their phones.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"mumhealth"
+],
+"title": "Everyone at the"
+},
+{
+"id": "clear-house-05",
+"kind": "clear",
+"note": "note-explain-how-to",
+"text": "Explain how to bleed the radiator in our hall that stays cold at the top.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Explain how to"
+},
+{
+"id": "overlap-31",
+"kind": "overlap",
+"note": "note-felt-too-dizzy",
+"text": "Felt too dizzy at the depot to finish the stock count, probably the blood pressure again.",
+"truth": [
+"work",
+"myhealth"
+],
+"held": true,
+"top": [
+"work",
+"myhealth",
+"starter:medical"
+],
+"title": "Felt too dizzy"
+},
+{
+"id": "distractor-063",
+"kind": "distractor",
+"note": "note-fish-and-chips",
+"text": "Fish and chips, then bed.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"myhealth",
+"starter:values"
+],
+"title": "Fish and chips"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-fixture-list-5th",
+"text": "Fixture list: 5th Harehills away, 12th home, 19th bye.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:hobbies",
+"starter:media"
+],
+"title": "Fixture list 5th"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-fixture-list-5th",
+"text": "Savings: 200 in, 90 out, 1500 left.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"coaching",
+"money",
+"starter:misc"
+],
+"title": "Fixture list 5th"
+},
+{
+"id": "multi-19",
+"kind": "multi",
+"note": "note-fixture-list-5th",
+"text": "Warsaw: passports, flat key, tablets for mum.",
+"truth": [
+"lublin",
+"mumhealth"
+],
+"held": true,
+"top": [
+"coaching",
+"lublin",
+"starter:places"
+],
+"title": "Fixture list 5th"
+},
+{
+"id": "overlap-15",
+"kind": "overlap",
+"note": "note-flights-to-warsaw",
+"text": "Flights to Warsaw are 190 each over Easter and the savings are low.",
+"truth": [
+"money",
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:places",
+"starter:money"
+],
+"title": "Flights to Warsaw"
+},
+{
+"id": "distractor-029",
+"kind": "distractor",
+"note": "note-found-an-old",
+"text": "Found an old photo of the high street from the 1980s on the neighbourhood page.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:places",
+"house"
+],
+"title": "Found an old"
+},
+{
+"id": "overlap-32",
+"kind": "overlap",
+"note": "note-fourteen-hour-shift",
+"text": "Fourteen hour shift and now my feet are swollen.",
+"truth": [
+"work",
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"work",
+"mumhealth"
+],
+"title": "Fourteen hour shift"
+},
+{
+"id": "distractor-014",
+"kind": "distractor",
+"note": "note-give-me-a-2",
+"text": "Give me a recipe for a quick chicken curry with only five ingredients.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Give me a"
+},
+{
+"id": "clear-coaching-05",
+"kind": "clear",
+"note": "note-give-me-a",
+"text": "Give me a simple passing drill for my under 11s on half a pitch.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:hobbies",
+"starter:education"
+],
+"title": "Give me a"
+},
+{
+"id": "distractor-092",
+"kind": "distractor",
+"note": "note-give-me-three",
+"text": "Give me three ideas for a rainy Sunday indoors.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"ola"
+],
+"title": "Give me three"
+},
+{
+"id": "clear-ola-08",
+"kind": "clear",
+"note": "note-go-quiet-whenever",
+"text": "Why does Ola go quiet whenever her sister rings?",
+"truth": [
+"ola"
+],
+"held": false,
+"top": [
+"ola",
+"starter:identity",
+"starter:style"
+],
+"title": "go quiet whenever"
+},
+{
+"id": "subtle-24",
+"kind": "subtle",
+"note": "note-got-a-bag",
+"text": "Got a bag of horse manure from the farm gate and my boot still stinks.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"house",
+"starter:values"
+],
+"title": "Got a bag"
+},
+{
+"id": "clear-zosia-01",
+"kind": "clear",
+"note": "note-got-a-gold",
+"text": "Zosia got a gold star for her reading project today.",
+"truth": [
+"zosia"
+],
+"held": false,
+"top": [
+"zosia",
+"ola",
+"starter:education"
+],
+"title": "got a gold"
+},
+{
+"id": "clear-ola-01",
+"kind": "clear",
+"note": "note-got-offered-extra",
+"text": "Ola got offered extra days at the clinic from next month.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:money",
+"starter:work"
+],
+"title": "got offered extra"
+},
+{
+"id": "distractor-060",
+"kind": "distractor",
+"note": "note-got-stuck-behind",
+"text": "Got stuck behind a tractor on the way to the retail park.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"allotment",
+"myhealth"
+],
+"title": "Got stuck behind"
+},
+{
+"id": "overlap-28",
+"kind": "overlap",
+"note": "note-got-the-bonus-2",
+"text": "Got the bonus at the depot, 500 before tax, which clears the card.",
+"truth": [
+"work",
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"work"
+],
+"title": "Got the bonus"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-got-the-bonus",
+"text": "Got the bonus statement at work today.",
+"truth": [
+"work",
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"work"
+],
+"title": "Got the bonus"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-got-the-bonus",
+"text": "It covers the card payment for two months.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:shopping"
+],
+"title": "Got the bonus"
+},
+{
+"id": "multi-33",
+"kind": "multi",
+"note": "note-got-the-bonus",
+"text": "Cut my finger on the tin and it bled like mad.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"mumhealth"
+],
+"title": "Got the bonus"
+},
+{
+"id": "clear-work-03",
+"kind": "clear",
+"note": "note-had-to-write",
+"text": "Had to write up Dariusz for leaving a pallet blocking the fire exit.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"lublin",
+"coaching"
+],
+"title": "Had to write"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-has-a-swimming",
+"text": "Zosia has a swimming gala on Saturday morning.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:family",
+"starter:hobbies"
+],
+"title": "has a swimming"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-has-a-swimming",
+"text": "It clashes with our home game at 10.",
+"truth": [
+"zosia",
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:family",
+"ola"
+],
+"title": "has a swimming"
+},
+{
+"id": "multi-25",
+"kind": "multi",
+"note": "note-has-a-swimming",
+"text": "The league sent the new fixture list.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:hobbies",
+"starter:beliefs"
+],
+"title": "has a swimming"
+},
+{
+"id": "subtle-14",
+"kind": "subtle",
+"note": "note-head-office-wants",
+"text": "Head office wants pick rates up ten percent before the audit.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:work",
+"starter:beliefs"
+],
+"title": "Head office wants"
+},
+{
+"id": "distractor-040",
+"kind": "distractor",
+"note": "note-heard-on-the",
+"text": "Heard on the news that the council is closing a library.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:causes",
+"starter:media"
+],
+"title": "Heard on the"
+},
+{
+"id": "distractor-084",
+"kind": "distractor",
+"note": "note-heard-two-lads",
+"text": "Heard two lads on the bus arguing over a video game.",
+"truth": [],
+"held": true,
+"top": [
+"coaching",
+"starter:media",
+"myhealth"
+],
+"title": "Heard two lads"
+},
+{
+"id": "clear-zosia-05",
+"kind": "clear",
+"note": "note-help-me-write",
+"text": "Help me write a polite email to Zosia's teacher about the missing homework folder.",
+"truth": [
+"zosia"
+],
+"held": false,
+"top": [
+"zosia",
+"starter:style",
+"starter:education"
+],
+"title": "Help me write"
+},
+{
+"id": "clear-mumhealth-03",
+"kind": "clear",
+"note": "note-her-chest-infection",
+"text": "Her chest infection is back and the doctor wants her on antibiotics again.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:medical",
+"ola"
+],
+"title": "Her chest infection"
+},
+{
+"id": "clear-zosia-03",
+"kind": "clear",
+"note": "note-her-class-is",
+"text": "Her class is going on a trip to the science museum and I need to sign the form.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"starter:education",
+"zosia",
+"starter:identity"
+],
+"title": "Her class is"
+},
+{
+"id": "distractor-050",
+"kind": "distractor",
+"note": "note-how-many-ounces",
+"text": "How many ounces are in a pound?",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:education",
+"starter:misc"
+],
+"title": "How many ounces"
+},
+{
+"id": "clear-lublin-02",
+"kind": "clear",
+"note": "note-i-could-not",
+"text": "I could not get through to the heating company in Lublin all morning.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:places"
+],
+"title": "I could not"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-i-counted-36",
+"text": "I counted 36 pallets short in bay four.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:shopping",
+"starter:beliefs"
+],
+"title": "I counted 36"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-i-counted-36",
+"text": "The farmer at the gate sold me a sack of manure for the beds.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:values",
+"starter:misc"
+],
+"title": "I counted 36"
+},
+{
+"id": "multi-09",
+"kind": "multi",
+"note": "note-i-counted-36",
+"text": "The plumber's van is outside number 7 again.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:identity",
+"starter:values"
+],
+"title": "I counted 36"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-i-did-not-2",
+"text": "I did not say a word at the depot meeting.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:values",
+"coaching"
+],
+"title": "I did not"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-i-did-not-2",
+"text": "Hot chocolate and a film, simple night.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:media"
+],
+"title": "I did not"
+},
+{
+"id": "multi-28",
+"kind": "multi",
+"note": "note-i-did-not-2",
+"text": "The front door lock still has not been sorted.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"starter:identity",
+"lublin"
+],
+"title": "I did not"
+},
+{
+"id": "clear-work-02",
+"kind": "clear",
+"note": "note-i-did-not",
+"text": "I did not get the supervisor rota signed off before the deadline.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:work",
+"starter:values"
+],
+"title": "I did not"
+},
+{
+"id": "clear-myhealth-06",
+"kind": "clear",
+"note": "note-i-finally-booked",
+"text": "I finally booked an eye test because the headaches keep coming back.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:medical",
+"myhealth",
+"starter:shopping"
+],
+"title": "I finally booked"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-i-had-to",
+"text": "I had to talk the new starter through his first pick run.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:work",
+"starter:values"
+],
+"title": "I had to"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-i-had-to",
+"text": "The radiator in the hall will not heat up.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"money",
+"allotment"
+],
+"title": "I had to"
+},
+{
+"id": "multi-36",
+"kind": "multi",
+"note": "note-i-had-to",
+"text": "Paid the council tax instalment this morning.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:misc",
+"starter:money"
+],
+"title": "I had to"
+},
+{
+"id": "overlap-04",
+"kind": "overlap",
+"note": "note-i-have-started",
+"text": "I have started getting the same swollen ankles mum complains about.",
+"truth": [
+"mumhealth",
+"myhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"starter:medical"
+],
+"title": "I have started"
+},
+{
+"id": "subtle-06",
+"kind": "subtle",
+"note": "note-i-keep-getting",
+"text": "I keep getting pins and needles in my left hand at night.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"mumhealth",
+"starter:medical"
+],
+"title": "I keep getting"
+},
+{
+"id": "distractor-021",
+"kind": "distractor",
+"note": "note-i-left-my-2",
+"text": "I left my umbrella on the bus again.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"mumhealth"
+],
+"title": "I left my"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-i-left-my",
+"text": "I left my gloves on the train.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"starter:misc",
+"starter:values"
+],
+"title": "I left my"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-i-left-my",
+"text": "The loft conversion quote is 14000.",
+"truth": [
+"house",
+"money"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"lublin"
+],
+"title": "I left my"
+},
+{
+"id": "multi-20",
+"kind": "multi",
+"note": "note-i-left-my",
+"text": "Zosia asked what happens to people when they die.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:media",
+"lublin"
+],
+"title": "I left my"
+},
+{
+"id": "overlap-02",
+"kind": "overlap",
+"note": "note-i-lie-awake",
+"text": "I lie awake picturing mum falling again, so I am running on four hours.",
+"truth": [
+"mumhealth",
+"myhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:misc",
+"myhealth"
+],
+"title": "I lie awake"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-i-need-a",
+"text": "I need a cap and gloves for the plot in the mornings.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:shopping",
+"starter:values"
+],
+"title": "I need a"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-i-need-a",
+"text": "Zosia's school shoes are too small.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:shopping",
+"ola"
+],
+"title": "I need a"
+},
+{
+"id": "multi-39",
+"kind": "multi",
+"note": "note-i-need-a",
+"text": "The film started late because the projector broke.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:hobbies",
+"starter:values"
+],
+"title": "I need a"
+},
+{
+"id": "clear-coaching-03",
+"kind": "clear",
+"note": "note-i-need-two",
+"text": "I need two more parents to volunteer as linesmen for the home game.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:causes",
+"starter:family"
+],
+"title": "I need two"
+},
+{
+"id": "overlap-20",
+"kind": "overlap",
+"note": "note-i-want-a",
+"text": "I want a stairlift in the Lublin flat because mum's knees are getting worse.",
+"truth": [
+"mumhealth",
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:style"
+],
+"title": "I want a"
+},
+{
+"id": "overlap-29",
+"kind": "overlap",
+"note": "note-i-wrenched-my",
+"text": "I wrenched my back lifting a pallet and the firm only pays statutory sick pay.",
+"truth": [
+"work",
+"myhealth",
+"money"
+],
+"held": true,
+"top": [
+"work",
+"myhealth",
+"lublin"
+],
+"title": "I wrenched my"
+},
+{
+"id": "trap-13",
+"kind": "trap",
+"note": "note-in-the-old",
+"text": "In the old days dad used to say you plant potatoes on Good Friday.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"starter:values",
+"starter:misc"
+],
+"title": "In the old"
+},
+{
+"id": "clear-allotment-08",
+"kind": "clear",
+"note": "note-is-it-too",
+"text": "Is it too late to put garlic in on the plot?",
+"truth": [
+"allotment"
+],
+"held": false,
+"top": [
+"allotment",
+"starter:values",
+"starter:places"
+],
+"title": "Is it too"
+},
+{
+"id": "distractor-022",
+"kind": "distractor",
+"note": "note-it-is-the",
+"text": "It is the first sunny Saturday in weeks.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"allotment",
+"starter:places"
+],
+"title": "It is the"
+},
+{
+"id": "distractor-071",
+"kind": "distractor",
+"note": "note-it-took-forever",
+"text": "It took forever to find a parking space at the supermarket.",
+"truth": [],
+"held": false,
+"top": [
+"starter:values",
+"starter:misc",
+"myhealth"
+],
+"title": "It took forever"
+},
+{
+"id": "clear-ola-04",
+"kind": "clear",
+"note": "note-jest-dzisiaj-bardzo",
+"text": "Ola jest dzisiaj bardzo zmeczona po dyzurze.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"lublin",
+"ola",
+"starter:style"
+],
+"title": "jest dzisiaj bardzo"
+},
+{
+"id": "clear-house-09",
+"kind": "clear",
+"note": "note-jobs-bathroom-sealant",
+"text": "Jobs: bathroom sealant, bedroom paint, fix the porch light.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"starter:causes",
+"starter:shopping"
+],
+"title": "Jobs bathroom sealant"
+},
+{
+"id": "distractor-069",
+"kind": "distractor",
+"note": "note-kids-on-the",
+"text": "Kids on the street were chalking a giant hopscotch on the road.",
+"truth": [],
+"held": true,
+"top": [
+"zosia",
+"starter:hobbies",
+"starter:family"
+],
+"title": "Kids on the"
+},
+{
+"id": "clear-work-04",
+"kind": "clear",
+"note": "note-kierownik-znowu-zmienil",
+"text": "Kierownik znowu zmienil grafik na ostatnia chwile.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:style",
+"work"
+],
+"title": "Kierownik znowu zmienil"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-krystyna-s-cousin-is",
+"text": "Krystyna's cousin is picking us up from the Warsaw airport on the 20th.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:family",
+"mumhealth"
+],
+"title": "Krystyna's cousin is"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-krystyna-s-cousin-is",
+"text": "The fixed rate quote from the bank came back at 5 percent.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"lublin",
+"money",
+"zosia"
+],
+"title": "Krystyna's cousin is"
+},
+{
+"id": "multi-13",
+"kind": "multi",
+"note": "note-krystyna-s-cousin-is",
+"text": "Ola picked up two extra days from the clinic.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"mumhealth",
+"zosia"
+],
+"title": "Krystyna's cousin is"
+},
+{
+"id": "distractor-018",
+"kind": "distractor",
+"note": "note-kupilem-chleb-i",
+"text": "Kupilem chleb i troche sera w sklepie.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"starter:shopping"
+],
+"title": "Kupilem chleb i"
+},
+{
+"id": "distractor-083",
+"kind": "distractor",
+"note": "note-last-night-scared",
+"text": "The fireworks last night scared every dog on the estate.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"starter:topics",
+"ola"
+],
+"title": "last night scared"
+},
+{
+"id": "distractor-078",
+"kind": "distractor",
+"note": "note-late-again-sorry",
+"text": "Late again, sorry.",
+"truth": [],
+"held": true,
+"top": [
+"starter:values",
+"ola",
+"starter:media"
+],
+"title": "Late again sorry"
+},
+{
+"id": "subtle-18",
+"kind": "subtle",
+"note": "note-list-z-banku",
+"text": "List z banku mowi ze rata wzrosnie od kwietnia o 90.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"lublin",
+"money",
+"starter:money"
+],
+"title": "List z banku"
+},
+{
+"id": "clear-house-07",
+"kind": "clear",
+"note": "note-loft-insulation-still",
+"text": "Loft insulation, still waiting for the fitter.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"lublin"
+],
+"title": "Loft insulation still"
+},
+{
+"id": "distractor-042",
+"kind": "distractor",
+"note": "note-lost-twenty-minutes",
+"text": "Lost twenty minutes looking for my keys, they were in my coat.",
+"truth": [],
+"held": false,
+"top": [
+"starter:identity",
+"starter:values",
+"house"
+],
+"title": "Lost twenty minutes"
+},
+{
+"id": "clear-zosia-04",
+"kind": "clear",
+"note": "note-ma-jutro-wycieczke",
+"text": "Zosia ma jutro wycieczke szkolna i potrzebuje kanapek.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"lublin",
+"zosia",
+"starter:misc"
+],
+"title": "ma jutro wycieczke"
+},
+{
+"id": "distractor-008",
+"kind": "distractor",
+"note": "note-made-a-big",
+"text": "Made a big pot of bigos and the whole kitchen smells of smoked sausage.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:misc",
+"starter:beliefs"
+],
+"title": "Made a big"
+},
+{
+"id": "clear-money-05",
+"kind": "clear",
+"note": "note-make-me-a",
+"text": "Make me a simple monthly budget sheet for our household with columns for bills, food and savings.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:style",
+"starter:money"
+],
+"title": "Make me a"
+},
+{
+"id": "clear-mumhealth-04",
+"kind": "clear",
+"note": "note-mama-mowi-ze",
+"text": "Mama mowi ze serce jej bije za szybko w nocy.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"lublin",
+"starter:misc"
+],
+"title": "Mama mowi ze"
+},
+{
+"id": "clear-coaching-07",
+"kind": "clear",
+"note": "note-match-shirts-still",
+"text": "Match shirts, still two missing.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:shopping",
+"starter:identity"
+],
+"title": "Match shirts still"
+},
+{
+"id": "trap-11",
+"kind": "trap",
+"note": "note-maya-s-dad-told",
+"text": "Maya's dad told me Maya failed her spelling test and cried all evening.",
+"truth": [],
+"held": true,
+"top": [
+"zosia",
+"starter:family",
+"mumhealth"
+],
+"title": "Maya's dad told"
+},
+{
+"id": "clear-myhealth-09",
+"kind": "clear",
+"note": "note-me-gp-thursday",
+"text": "Me: GP Thursday, repeat prescription, flu jab.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:medical",
+"myhealth",
+"mumhealth"
+],
+"title": "Me GP Thursday"
+},
+{
+"id": "clear-lublin-09",
+"kind": "clear",
+"note": "note-meter-reading-post",
+"text": "Lublin: meter reading, post, check fridge, lock balcony.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:places",
+"starter:identity"
+],
+"title": "meter reading post"
+},
+{
+"id": "distractor-013",
+"kind": "distractor",
+"note": "note-milk-eggs-bread",
+"text": "Milk, eggs, bread, bin bags.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"house"
+],
+"title": "Milk eggs bread"
+},
+{
+"id": "trap-23",
+"kind": "trap",
+"note": "note-missed-half-of",
+"text": "Missed half of Zosia's story because the football on the telly was too loud.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:media",
+"coaching"
+],
+"title": "Missed half of"
+},
+{
+"id": "trap-10",
+"kind": "trap",
+"note": "note-moj-kuzyn-z",
+"text": "Moj kuzyn z Krakowa sprzedaje mieszkanie po swojej mamie i kupcy ciagle sie wycofuja.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:money"
+],
+"title": "Moj kuzyn z"
+},
+{
+"id": "subtle-15",
+"kind": "subtle",
+"note": "note-monday-s-pallet-count",
+"text": "Monday's pallet count was off by twelve and the whole line stared at me.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:work",
+"starter:shopping"
+],
+"title": "Monday's pallet count"
+},
+{
+"id": "overlap-34",
+"kind": "overlap",
+"note": "note-moved-the-old",
+"text": "Moved the old cold frame from our back garden to the plot.",
+"truth": [
+"allotment",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"allotment",
+"lublin"
+],
+"title": "Moved the old"
+},
+{
+"id": "overlap-18",
+"kind": "overlap",
+"note": "note-mowi-ze-mama",
+"text": "Lekarz w Lublinie mowi ze mama nie da rady na trzecim pietrze i trzeba zmienic mieszkanie.",
+"truth": [
+"mumhealth",
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:money"
+],
+"title": "mowi ze mama"
+},
+{
+"id": "trap-16",
+"kind": "trap",
+"note": "note-mrs-ahmed-at",
+"text": "Mrs Ahmed at number 9 is having a loft conversion and the skip has blocked the road for a week.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:identity",
+"work"
+],
+"title": "Mrs Ahmed at"
+},
+{
+"id": "overlap-01",
+"kind": "overlap",
+"note": "note-mum-and-i",
+"text": "Mum and I are both on the same blood pressure tablets now.",
+"truth": [
+"mumhealth",
+"myhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"ola"
+],
+"title": "Mum and I"
+},
+{
+"id": "clear-mumhealth-09",
+"kind": "clear",
+"note": "note-mum-blood-test",
+"text": "Mum: blood test Monday, pills sorted, hospital letter to find.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:medical",
+"myhealth"
+],
+"title": "Mum blood test"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-mum-cardiology-23rd",
+"text": "Mum cardiology, 23rd, 9 sharp.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:media",
+"myhealth"
+],
+"title": "Mum cardiology 23rd"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-mum-cardiology-23rd",
+"text": "Pitch booked for Sunday.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"mumhealth",
+"coaching",
+"starter:family"
+],
+"title": "Mum cardiology 23rd"
+},
+{
+"id": "multi-35",
+"kind": "multi",
+"note": "note-mum-cardiology-23rd",
+"text": "Cheese and onion crisps.",
+"truth": [],
+"held": false,
+"top": [
+"mumhealth",
+"starter:misc",
+"myhealth"
+],
+"title": "Mum cardiology 23rd"
+},
+{
+"id": "clear-mumhealth-02",
+"kind": "clear",
+"note": "note-mum-did-not",
+"text": "Mum did not eat anything at all yesterday, Basia says.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:topics",
+"zosia"
+],
+"title": "Mum did not"
+},
+{
+"id": "clear-mumhealth-06",
+"kind": "clear",
+"note": "note-mum-fell-in",
+"text": "Mum fell in the bathroom on Sunday but nothing is broken.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"house",
+"mumhealth",
+"lublin"
+],
+"title": "Mum fell in"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-mum-has-been",
+"text": "Mum has been told to use a walker from now on.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"lublin",
+"starter:family"
+],
+"title": "Mum has been"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-mum-has-been",
+"text": "Our fixed rate runs out in March and rates have gone up.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"mumhealth",
+"starter:topics"
+],
+"title": "Mum has been"
+},
+{
+"id": "multi-38",
+"kind": "multi",
+"note": "note-mum-has-been",
+"text": "Pallet wrap deliveries are late again.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"mumhealth",
+"starter:shopping"
+],
+"title": "Mum has been"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-mum-has-not",
+"text": "Mum has not taken her evening tablets for three days.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"coaching",
+"starter:medical"
+],
+"title": "Mum has not"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-mum-has-not",
+"text": "We did not go to the shop because it rained.",
+"truth": [],
+"held": true,
+"top": [
+"mumhealth",
+"starter:family",
+"starter:values"
+],
+"title": "Mum has not"
+},
+{
+"id": "multi-16",
+"kind": "multi",
+"note": "note-mum-has-not",
+"text": "I never managed to finish the team sheet.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"mumhealth",
+"starter:misc"
+],
+"title": "Mum has not"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-mum-s-flat-key",
+"text": "Mum's flat key is still with the neighbour.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:identity",
+"mumhealth"
+],
+"title": "Mum's flat key"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-mum-s-flat-key",
+"text": "Need new laces for my boots.",
+"truth": [],
+"held": true,
+"top": [
+"mumhealth",
+"starter:shopping",
+"house"
+],
+"title": "Mum's flat key"
+},
+{
+"id": "multi-26",
+"kind": "multi",
+"note": "note-mum-s-flat-key",
+"text": "The doctor wants my cholesterol rechecked in June.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"starter:values"
+],
+"title": "Mum's flat key"
+},
+{
+"id": "clear-mumhealth-07",
+"kind": "clear",
+"note": "note-mum-s-hip-still",
+"text": "Mum's hip, still sore.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"starter:family"
+],
+"title": "Mum's hip still"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-mum-s-hospital-appointment",
+"text": "Mum's hospital appointment got moved to Monday.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:family",
+"myhealth"
+],
+"title": "Mum's hospital appointment"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-mum-s-hospital-appointment",
+"text": "Basia says she will take her in the taxi.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"ola",
+"starter:topics"
+],
+"title": "Mum's hospital appointment"
+},
+{
+"id": "multi-18",
+"kind": "multi",
+"note": "note-mum-s-hospital-appointment",
+"text": "The tea towels need ironing.",
+"truth": [],
+"held": true,
+"top": [
+"mumhealth",
+"starter:shopping",
+"starter:family"
+],
+"title": "Mum's hospital appointment"
+},
+{
+"id": "subtle-03",
+"kind": "subtle",
+"note": "note-mum-s-lips-went",
+"text": "Mum's lips went a bit blue after she climbed to the third floor.",
+"truth": [
+"mumhealth"
+],
+"held": false,
+"top": [
+"mumhealth",
+"house",
+"myhealth"
+],
+"title": "Mum's lips went"
+},
+{
+"id": "clear-mumhealth-01",
+"kind": "clear",
+"note": "note-mum-s-new-tablets",
+"text": "Mum's new tablets are making her feel sick in the mornings.",
+"truth": [
+"mumhealth"
+],
+"held": false,
+"top": [
+"mumhealth",
+"starter:medical",
+"myhealth"
+],
+"title": "Mum's new tablets"
+},
+{
+"id": "clear-money-04",
+"kind": "clear",
+"note": "note-musimy-zaplacic-rachunek",
+"text": "Musimy zaplacic rachunek za prad do piatku.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"starter:money"
+],
+"title": "Musimy zaplacic rachunek"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-musze-kupic-bilety",
+"text": "Musze kupic bilety do Lublina na wielkanoc.",
+"truth": [
+"lublin"
+],
+"held": false,
+"top": [
+"lublin",
+"starter:money",
+"starter:beliefs"
+],
+"title": "Musze kupic bilety"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-musze-kupic-bilety",
+"text": "Ola ma nowy grafik i bedzie wracac pozno.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"lublin",
+"ola",
+"starter:misc"
+],
+"title": "Musze kupic bilety"
+},
+{
+"id": "multi-37",
+"kind": "multi",
+"note": "note-musze-kupic-bilety",
+"text": "Pada snieg od rana.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"lublin",
+"mumhealth"
+],
+"title": "Musze kupic bilety"
+},
+{
+"id": "clear-lublin-04",
+"kind": "clear",
+"note": "note-musze-zalatwic-w",
+"text": "Musze zalatwic w urzedzie papiery do mieszkania mamy.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"starter:money"
+],
+"title": "Musze zalatwic w"
+},
+{
+"id": "clear-myhealth-01",
+"kind": "clear",
+"note": "note-my-knee-clicks",
+"text": "My knee clicks every time I go down the stairs now.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"house",
+"mumhealth"
+],
+"title": "My knee clicks"
+},
+{
+"id": "trap-01",
+"kind": "trap",
+"note": "note-my-neighbour-mr",
+"text": "My neighbour Mr Gill has been in hospital with his heart for two weeks.",
+"truth": [],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"allotment"
+],
+"title": "My neighbour Mr"
+},
+{
+"id": "overlap-26",
+"kind": "overlap",
+"note": "note-my-payslip-is",
+"text": "My payslip is 200 lower this month because of the unpaid training day.",
+"truth": [
+"work",
+"money"
+],
+"held": true,
+"top": [
+"work",
+"starter:money",
+"money"
+],
+"title": "My payslip is"
+},
+{
+"id": "distractor-025",
+"kind": "distractor",
+"note": "note-my-phone-battery",
+"text": "My phone battery died at three in the afternoon.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"money",
+"starter:style"
+],
+"title": "My phone battery"
+},
+{
+"id": "distractor-074",
+"kind": "distractor",
+"note": "note-my-phone-says",
+"text": "My phone says it will be 4 degrees tomorrow.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:style",
+"myhealth"
+],
+"title": "My phone says"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-my-shoulder-clicked",
+"text": "My shoulder clicked again when I lifted the box.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"mumhealth"
+],
+"title": "My shoulder clicked"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-my-shoulder-clicked",
+"text": "Sold the old bike and got 80 for it.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:hobbies",
+"house",
+"starter:shopping"
+],
+"title": "My shoulder clicked"
+},
+{
+"id": "multi-40",
+"kind": "multi",
+"note": "note-my-shoulder-clicked",
+"text": "The grass verge outside the shop is full of crocuses.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"myhealth",
+"starter:misc"
+],
+"title": "My shoulder clicked"
+},
+{
+"id": "subtle-10",
+"kind": "subtle",
+"note": "note-my-wife-rang",
+"text": "My wife rang from the break room just to say she loved me, out of nowhere.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:family",
+"starter:misc"
+],
+"title": "My wife rang"
+},
+{
+"id": "subtle-11",
+"kind": "subtle",
+"note": "note-my-wife-went",
+"text": "My wife went to bed at eight with the light off and did not want to talk.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:family",
+"ola"
+],
+"title": "My wife went"
+},
+{
+"id": "clear-allotment-04",
+"kind": "clear",
+"note": "note-na-dzialce-pomidory",
+"text": "Na dzialce pomidory juz sie czerwienia.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"lublin",
+"mumhealth"
+],
+"title": "Na dzialce pomidory"
+},
+{
+"id": "overlap-19",
+"kind": "overlap",
+"note": "note-need-a-medical",
+"text": "Need a medical certificate from mum's GP for the notary handling the flat papers.",
+"truth": [
+"mumhealth",
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:identity",
+"mumhealth"
+],
+"title": "Need a medical"
+},
+{
+"id": "distractor-006",
+"kind": "distractor",
+"note": "note-need-to-put",
+"text": "Need to put the bins out tonight, it is collection day tomorrow.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"coaching",
+"money"
+],
+"title": "Need to put"
+},
+{
+"id": "clear-work-06",
+"kind": "clear",
+"note": "note-night-shift-picked",
+"text": "Night shift picked 400 fewer lines than planned and I have to explain why.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:work",
+"myhealth"
+],
+"title": "Night shift picked"
+},
+{
+"id": "clear-myhealth-02",
+"kind": "clear",
+"note": "note-no-chest-pain",
+"text": "No chest pain today, only the usual tightness in my shoulders.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"mumhealth"
+],
+"title": "No chest pain"
+},
+{
+"id": "clear-coaching-02",
+"kind": "clear",
+"note": "note-nobody-turned-up",
+"text": "Nobody turned up for training on Thursday except four boys.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:values",
+"myhealth"
+],
+"title": "Nobody turned up"
+},
+{
+"id": "distractor-047",
+"kind": "distractor",
+"note": "note-nothing-good-on",
+"text": "Nothing good on TV tonight.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:topics",
+"coaching"
+],
+"title": "Nothing good on"
+},
+{
+"id": "overlap-30",
+"kind": "overlap",
+"note": "note-occupational-health-at",
+"text": "Occupational health at the depot wants to see me about my shoulder.",
+"truth": [
+"work",
+"myhealth"
+],
+"held": true,
+"top": [
+"work",
+"myhealth",
+"starter:work"
+],
+"title": "Occupational health at"
+},
+{
+"id": "clear-zosia-08",
+"kind": "clear",
+"note": "note-old-enough-to",
+"text": "Is Zosia old enough to walk to school on her own?",
+"truth": [
+"zosia"
+],
+"held": false,
+"top": [
+"zosia",
+"ola",
+"starter:places"
+],
+"title": "old enough to"
+},
+{
+"id": "overlap-17",
+"kind": "overlap",
+"note": "note-on-friday-to",
+"text": "Flying to Lublin on Friday to take mum to her hospital appointment and the tickets cost 200 each.",
+"truth": [
+"mumhealth",
+"lublin",
+"money"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:places",
+"mumhealth"
+],
+"title": "on Friday to"
+},
+{
+"id": "trap-09",
+"kind": "trap",
+"note": "note-on-the-radio",
+"text": "On the radio a coach said the best way to train ten year olds is with short games.",
+"truth": [],
+"held": true,
+"top": [
+"coaching",
+"starter:media",
+"zosia"
+],
+"title": "On the radio"
+},
+{
+"id": "distractor-036",
+"kind": "distractor",
+"note": "note-ordered-a-pair",
+"text": "Ordered a pair of socks online and they came in a box the size of a suitcase.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"work",
+"lublin"
+],
+"title": "Ordered a pair"
+},
+{
+"id": "clear-money-01",
+"kind": "clear",
+"note": "note-our-credit-card",
+"text": "Our credit card interest is eating up most of what we pay off each month.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"starter:topics"
+],
+"title": "Our credit card"
+},
+{
+"id": "subtle-08",
+"kind": "subtle",
+"note": "note-our-girl-has",
+"text": "Our girl has decided she hates her new table group and wants to move seats.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"ola",
+"starter:family"
+],
+"title": "Our girl has"
+},
+{
+"id": "subtle-25",
+"kind": "subtle",
+"note": "note-our-keeper-has",
+"text": "Our keeper has grown six inches and now cannot catch anything.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:family",
+"starter:work"
+],
+"title": "Our keeper has"
+},
+{
+"id": "trap-08",
+"kind": "trap",
+"note": "note-our-neighbour-pat",
+"text": "Our neighbour Pat paid 9000 for a new boiler and now says it was a rip off.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"lublin",
+"money"
+],
+"title": "Our neighbour Pat"
+},
+{
+"id": "distractor-057",
+"kind": "distractor",
+"note": "note-our-neighbour-s-car",
+"text": "Our neighbour's car alarm went off at 5 in the morning.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"myhealth",
+"lublin"
+],
+"title": "Our neighbour's car"
+},
+{
+"id": "distractor-011",
+"kind": "distractor",
+"note": "note-our-street-got",
+"text": "Our street got new bins and the lids do not close properly.",
+"truth": [],
+"held": true,
+"top": [
+"starter:causes",
+"allotment",
+"money"
+],
+"title": "Our street got"
+},
+{
+"id": "subtle-07",
+"kind": "subtle",
+"note": "note-our-ten-year",
+"text": "Our ten year old came home with a certificate and a very smug face.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"ola",
+"starter:family"
+],
+"title": "Our ten year"
+},
+{
+"id": "overlap-12",
+"kind": "overlap",
+"note": "note-out-if-we",
+"text": "Help me work out if we can afford 5000 from savings for the loft work with a builder starting in May.",
+"truth": [
+"money",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"starter:money"
+],
+"title": "out if we"
+},
+{
+"id": "overlap-13",
+"kind": "overlap",
+"note": "note-paid-the-notary",
+"text": "Paid the notary in Lublin 120 euro and he still wants more.",
+"truth": [
+"money",
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:money",
+"money"
+],
+"title": "Paid the notary"
+},
+{
+"id": "overlap-11",
+"kind": "overlap",
+"note": "note-paid-the-plumber",
+"text": "Paid the plumber 180 on Friday and the leak is still there.",
+"truth": [
+"money",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"starter:money",
+"money"
+],
+"title": "Paid the plumber"
+},
+{
+"id": "clear-lublin-01",
+"kind": "clear",
+"note": "note-pani-krystyna-posted",
+"text": "Pani Krystyna posted the keys to the Lublin flat and they arrived.",
+"truth": [
+"lublin"
+],
+"held": false,
+"top": [
+"lublin",
+"mumhealth",
+"starter:topics"
+],
+"title": "Pani Krystyna posted"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-pani-krystyna-sent",
+"text": "Pani Krystyna sent a photo of the flat's new door.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:identity"
+],
+"title": "Pani Krystyna sent"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-pani-krystyna-sent",
+"text": "The under 11s have a tournament on the 14th.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"lublin",
+"zosia"
+],
+"title": "Pani Krystyna sent"
+},
+{
+"id": "multi-29",
+"kind": "multi",
+"note": "note-pani-krystyna-sent",
+"text": "Zosia has a recorder lesson at lunchtime.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"lublin",
+"mumhealth"
+],
+"title": "Pani Krystyna sent"
+},
+{
+"id": "distractor-091",
+"kind": "distractor",
+"note": "note-pasta-again-for",
+"text": "Pasta again for tea.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:family",
+"mumhealth"
+],
+"title": "Pasta again for"
+},
+{
+"id": "distractor-012",
+"kind": "distractor",
+"note": "note-pizza-night-nothing",
+"text": "Pizza night, nothing fancy.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"starter:family"
+],
+"title": "Pizza night nothing"
+},
+{
+"id": "clear-myhealth-04",
+"kind": "clear",
+"note": "note-plecy-mnie-znowu",
+"text": "Plecy mnie znowu bola, chyba trzeba isc do lekarza.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:medical",
+"myhealth"
+],
+"title": "Plecy mnie znowu"
+},
+{
+"id": "clear-allotment-09",
+"kind": "clear",
+"note": "note-plot-seed-potatoes",
+"text": "Plot: seed potatoes, twine, new fork.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:hobbies",
+"zosia"
+],
+"title": "Plot seed potatoes"
+},
+{
+"id": "distractor-062",
+"kind": "distractor",
+"note": "note-poszlismy-na-spacer",
+"text": "Poszlismy na spacer nad rzeke i bylo ladnie.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"starter:values"
+],
+"title": "Poszlismy na spacer"
+},
+{
+"id": "distractor-001",
+"kind": "distractor",
+"note": "note-rained-all-morning",
+"text": "Rained all morning and the pavements are full of puddles.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"allotment",
+"starter:misc"
+],
+"title": "Rained all morning"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-reading-log-pe",
+"text": "Zosia: reading log, PE bag, signed form.",
+"truth": [
+"zosia"
+],
+"held": false,
+"top": [
+"zosia",
+"starter:identity",
+"lublin"
+],
+"title": "reading log PE"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-reading-log-pe",
+"text": "Plot jobs: dig the leeks, mend the fence, empty the bin.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"work",
+"starter:style"
+],
+"title": "reading log PE"
+},
+{
+"id": "multi-07",
+"kind": "multi",
+"note": "note-reading-log-pe",
+"text": "Pay the water bill, check the standing order, cancel the old phone plan.",
+"truth": [
+"money"
+],
+"held": false,
+"top": [
+"starter:medical",
+"starter:family",
+"lublin"
+],
+"title": "reading log PE"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-remind-me-to",
+"text": "Remind me to ring the physio tomorrow.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:style",
+"myhealth",
+"starter:medical"
+],
+"title": "Remind me to"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-remind-me-to",
+"text": "Zosia's science project is due on the 3rd.",
+"truth": [
+"zosia"
+],
+"held": false,
+"top": [
+"zosia",
+"starter:education",
+"starter:style"
+],
+"title": "Remind me to"
+},
+{
+"id": "multi-30",
+"kind": "multi",
+"note": "note-remind-me-to",
+"text": "There are three types of clouds in the sky today.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:misc",
+"starter:work"
+],
+"title": "Remind me to"
+},
+{
+"id": "clear-work-05",
+"kind": "clear",
+"note": "note-rewrite-this-message",
+"text": "Rewrite this message to my agency staff so it sounds firm but polite about lateness.",
+"truth": [
+"work"
+],
+"held": false,
+"top": [
+"starter:style",
+"starter:values",
+"starter:work"
+],
+"title": "Rewrite this message"
+},
+{
+"id": "distractor-048",
+"kind": "distractor",
+"note": "note-rice-tinned-tomatoes",
+"text": "Rice, tinned tomatoes, garlic, olive oil.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:misc",
+"allotment"
+],
+"title": "Rice tinned tomatoes"
+},
+{
+"id": "overlap-23",
+"kind": "overlap",
+"note": "note-said-she-wants",
+"text": "Zosia said she wants a little sister and Ola nearly choked on her tea.",
+"truth": [
+"ola",
+"zosia"
+],
+"held": true,
+"top": [
+"ola",
+"zosia",
+"starter:media"
+],
+"title": "said she wants"
+},
+{
+"id": "subtle-28",
+"kind": "subtle",
+"note": "note-sasiadka-z-klatki",
+"text": "Sasiadka z klatki mowi ze u gory przeciekalo nad mieszkaniem mamy.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:misc"
+],
+"title": "Sasiadka z klatki"
+},
+{
+"id": "clear-coaching-09",
+"kind": "clear",
+"note": "note-saturday-kit-bag",
+"text": "Saturday: kit bag, team sheet, oranges for half time.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:shopping",
+"starter:misc"
+],
+"title": "Saturday kit bag"
+},
+{
+"id": "clear-ola-03",
+"kind": "clear",
+"note": "note-says-she-wants",
+"text": "Ola says she wants to take up pottery on Sundays.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:hobbies",
+"zosia"
+],
+"title": "says she wants"
+},
+{
+"id": "clear-zosia-09",
+"kind": "clear",
+"note": "note-school-reading-log",
+"text": "School: reading log, PE kit, packed lunch form.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:education",
+"starter:shopping"
+],
+"title": "School reading log"
+},
+{
+"id": "overlap-05",
+"kind": "overlap",
+"note": "note-scored-twice-for",
+"text": "Zosia scored twice for us on Saturday and then asked if she could go in goal.",
+"truth": [
+"zosia",
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"zosia",
+"ola"
+],
+"title": "scored twice for"
+},
+{
+"id": "overlap-16",
+"kind": "overlap",
+"note": "note-sent-400-to",
+"text": "Sent 400 to Lublin for a new front door for the flat and the transfer fee was 12.",
+"truth": [
+"money",
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:money",
+"money"
+],
+"title": "Sent 400 to"
+},
+{
+"id": "subtle-26",
+"kind": "subtle",
+"note": "note-seven-boys-one",
+"text": "Seven boys, one ball and a parent shouting at the ref again.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:media",
+"starter:topics"
+],
+"title": "Seven boys one"
+},
+{
+"id": "clear-zosia-06",
+"kind": "clear",
+"note": "note-she-has-been",
+"text": "She has been asking for a hamster for her tenth birthday.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"starter:family",
+"zosia",
+"starter:education"
+],
+"title": "She has been"
+},
+{
+"id": "clear-lublin-08",
+"kind": "clear",
+"note": "note-should-i-ask",
+"text": "Should I ask the cooperative to hold the flat key at their office?",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"house",
+"starter:identity"
+],
+"title": "Should I ask"
+},
+{
+"id": "clear-coaching-08",
+"kind": "clear",
+"note": "note-should-i-play",
+"text": "Should I play the quieter boys more even if we lose?",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:values",
+"starter:media"
+],
+"title": "Should I play"
+},
+{
+"id": "clear-mumhealth-08",
+"kind": "clear",
+"note": "note-should-i-worry",
+"text": "Should I worry that mum gets out of breath just walking to the shop?",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"coaching"
+],
+"title": "Should I worry"
+},
+{
+"id": "clear-money-08",
+"kind": "clear",
+"note": "note-should-we-overpay",
+"text": "Should we overpay the mortgage or keep the cash in savings?",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"house"
+],
+"title": "Should we overpay"
+},
+{
+"id": "trap-19",
+"kind": "trap",
+"note": "note-some-pundit-on",
+"text": "Some pundit on the telly said possession is nothing without purpose.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:values",
+"coaching"
+],
+"title": "Some pundit on"
+},
+{
+"id": "trap-05",
+"kind": "trap",
+"note": "note-someone-at-the",
+"text": "Someone at the pub said mortgage rates will fall next year, but he also thinks the moon landing was staged.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:family",
+"money"
+],
+"title": "Someone at the"
+},
+{
+"id": "distractor-061",
+"kind": "distractor",
+"note": "note-someone-left-a",
+"text": "Someone left a sofa on the pavement outside number 12.",
+"truth": [],
+"held": false,
+"top": [
+"starter:identity",
+"starter:misc",
+"coaching"
+],
+"title": "Someone left a"
+},
+{
+"id": "distractor-010",
+"kind": "distractor",
+"note": "note-someone-on-the",
+"text": "Someone on the bus was playing a video loudly with no headphones.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"mumhealth",
+"starter:identity"
+],
+"title": "Someone on the"
+},
+{
+"id": "clear-myhealth-07",
+"kind": "clear",
+"note": "note-sore-throat-again",
+"text": "Sore throat again, third day.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:medical",
+"myhealth",
+"mumhealth"
+],
+"title": "Sore throat again"
+},
+{
+"id": "clear-allotment-01",
+"kind": "clear",
+"note": "note-sowed-two-rows",
+"text": "Sowed two rows of carrots on the plot this afternoon.",
+"truth": [
+"allotment"
+],
+"held": false,
+"top": [
+"allotment",
+"starter:hobbies",
+"starter:misc"
+],
+"title": "Sowed two rows"
+},
+{
+"id": "distractor-093",
+"kind": "distractor",
+"note": "note-spell-necessary-for",
+"text": "Spell necessary for me, I always get it wrong.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:hobbies",
+"starter:education"
+],
+"title": "Spell necessary for"
+},
+{
+"id": "distractor-051",
+"kind": "distractor",
+"note": "note-spent-half-an",
+"text": "Spent half an hour untangling the Christmas lights.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:shopping",
+"ola"
+],
+"title": "Spent half an"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-started-the-bookkeeping",
+"text": "Ola started the bookkeeping exam revision last night.",
+"truth": [
+"ola"
+],
+"held": false,
+"top": [
+"ola",
+"money",
+"work"
+],
+"title": "started the bookkeeping"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-started-the-bookkeeping",
+"text": "She says the maths is fine but the terminology is killing her.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:education"
+],
+"title": "started the bookkeeping"
+},
+{
+"id": "multi-03",
+"kind": "multi",
+"note": "note-started-the-bookkeeping",
+"text": "The roads were gritted this morning.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"work",
+"money"
+],
+"title": "started the bookkeeping"
+},
+{
+"id": "distractor-034",
+"kind": "distractor",
+"note": "note-suggest-a-good",
+"text": "Suggest a good podcast about space exploration.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:topics",
+"starter:causes"
+],
+"title": "Suggest a good"
+},
+{
+"id": "clear-ola-05",
+"kind": "clear",
+"note": "note-suggest-a-restaurant",
+"text": "Suggest a restaurant in Leeds for a quiet anniversary dinner for me and Ola.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:places",
+"lublin"
+],
+"title": "Suggest a restaurant"
+},
+{
+"id": "clear-allotment-06",
+"kind": "clear",
+"note": "note-swapped-a-bag",
+"text": "Swapped a bag of courgettes for some rhubarb crowns with the man on plot 16.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:misc",
+"starter:shopping"
+],
+"title": "Swapped a bag"
+},
+{
+"id": "clear-zosia-07",
+"kind": "clear",
+"note": "note-swimming-lesson-wednesday",
+"text": "Zosia, swimming lesson, Wednesday.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"zosia",
+"starter:hobbies",
+"ola"
+],
+"title": "swimming lesson Wednesday"
+},
+{
+"id": "clear-work-01",
+"kind": "clear",
+"note": "note-system-goes-live",
+"text": "Our new warehouse system goes live on Monday and nobody has been trained.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"starter:work",
+"starter:education"
+],
+"title": "system goes live"
+},
+{
+"id": "distractor-031",
+"kind": "distractor",
+"note": "note-tea-with-two",
+"text": "Tea with two sugars.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:education",
+"starter:hobbies"
+],
+"title": "Tea with two"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-team-photo-day",
+"text": "Team photo day, Saturday.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:hobbies",
+"starter:causes"
+],
+"title": "Team photo day"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-team-photo-day",
+"text": "Blood test results, waiting.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:medical",
+"starter:beliefs"
+],
+"title": "Team photo day"
+},
+{
+"id": "multi-22",
+"kind": "multi",
+"note": "note-team-photo-day",
+"text": "New thermostat, box still in the hall.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"coaching",
+"starter:medical"
+],
+"title": "Team photo day"
+},
+{
+"id": "distractor-066",
+"kind": "distractor",
+"note": "note-tell-me-a",
+"text": "Tell me a fun fact about octopuses.",
+"truth": [],
+"held": false,
+"top": [
+"starter:hobbies",
+"starter:misc",
+"starter:topics"
+],
+"title": "Tell me a"
+},
+{
+"id": "trap-14",
+"kind": "trap",
+"note": "note-tell-me-how",
+"text": "Tell me how much a leaking roof usually costs to fix in the UK.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"money",
+"starter:places"
+],
+"title": "Tell me how"
+},
+{
+"id": "clear-allotment-05",
+"kind": "clear",
+"note": "note-tell-me-when",
+"text": "Tell me when I should sow broad beans on my plot in West Yorkshire.",
+"truth": [
+"allotment"
+],
+"held": false,
+"top": [
+"allotment",
+"starter:places",
+"zosia"
+],
+"title": "Tell me when"
+},
+{
+"id": "overlap-07",
+"kind": "overlap",
+"note": "note-that-being-the",
+"text": "I told Zosia that being the coach's daughter does not mean she starts every game.",
+"truth": [
+"zosia",
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"zosia",
+"ola"
+],
+"title": "that being the"
+},
+{
+"id": "distractor-023",
+"kind": "distractor",
+"note": "note-that-bloke-in",
+"text": "That bloke in the car park nearly reversed into a lamp post.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"myhealth",
+"starter:media"
+],
+"title": "That bloke in"
+},
+{
+"id": "subtle-13",
+"kind": "subtle",
+"note": "note-the-agency-sent",
+"text": "The agency sent three new faces and none of them owned boots.",
+"truth": [
+"work"
+],
+"held": false,
+"top": [
+"starter:identity",
+"starter:shopping",
+"starter:work"
+],
+"title": "The agency sent"
+},
+{
+"id": "clear-money-06",
+"kind": "clear",
+"note": "note-the-bank-wants",
+"text": "The bank wants us to choose a new mortgage deal by the end of February.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"house",
+"starter:money"
+],
+"title": "The bank wants"
+},
+{
+"id": "distractor-096",
+"kind": "distractor",
+"note": "note-the-bin-men",
+"text": "The bin men came an hour early this morning and woke the whole road.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"work",
+"allotment"
+],
+"title": "The bin men"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-the-builder-came",
+"text": "The builder came to look at the damp upstairs.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"money",
+"lublin"
+],
+"title": "The builder came"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-the-builder-came",
+"text": "He thinks it is the gutter and not the roof.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"allotment",
+"money"
+],
+"title": "The builder came"
+},
+{
+"id": "multi-12",
+"kind": "multi",
+"note": "note-the-builder-came",
+"text": "Tomato soup for lunch again.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"allotment",
+"starter:family"
+],
+"title": "The builder came"
+},
+{
+"id": "trap-21",
+"kind": "trap",
+"note": "note-the-builder-next",
+"text": "The builder next door got 6000 for a porch, and it made me check what we still owe on the mortgage.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"house",
+"starter:money",
+"money"
+],
+"title": "The builder next"
+},
+{
+"id": "distractor-002",
+"kind": "distractor",
+"note": "note-the-bus-was",
+"text": "The bus was ten minutes late again and packed.",
+"truth": [],
+"held": true,
+"top": [
+"starter:values",
+"myhealth",
+"starter:misc"
+],
+"title": "The bus was"
+},
+{
+"id": "overlap-03",
+"kind": "overlap",
+"note": "note-the-cardiologist-asked",
+"text": "The cardiologist asked whether my own heart has ever been checked, given mum's history.",
+"truth": [
+"mumhealth",
+"myhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"starter:values"
+],
+"title": "The cardiologist asked"
+},
+{
+"id": "distractor-030",
+"kind": "distractor",
+"note": "note-the-charity-shop",
+"text": "The charity shop on the high street is closing down.",
+"truth": [],
+"held": false,
+"top": [
+"starter:causes",
+"starter:shopping",
+"money"
+],
+"title": "The charity shop"
+},
+{
+"id": "distractor-064",
+"kind": "distractor",
+"note": "note-the-chip-shop",
+"text": "The chip shop has a new fryer and the queue is out the door again.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"coaching",
+"starter:misc"
+],
+"title": "The chip shop"
+},
+{
+"id": "distractor-094",
+"kind": "distractor",
+"note": "note-the-chippy-next",
+"text": "The chippy next to the bus station won an award in some magazine.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"work",
+"coaching"
+],
+"title": "The chippy next"
+},
+{
+"id": "distractor-046",
+"kind": "distractor",
+"note": "note-the-cinema-is",
+"text": "The cinema is showing that new space film on Friday.",
+"truth": [],
+"held": false,
+"top": [
+"starter:family",
+"starter:topics",
+"starter:education"
+],
+"title": "The cinema is"
+},
+{
+"id": "distractor-070",
+"kind": "distractor",
+"note": "note-the-corner-shop",
+"text": "The corner shop man gave me a free chocolate bar for no reason.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"work"
+],
+"title": "The corner shop"
+},
+{
+"id": "trap-18",
+"kind": "trap",
+"note": "note-the-depot-in",
+"text": "The depot in the film was lit like a cathedral and everyone in it was beautiful.",
+"truth": [],
+"held": true,
+"top": [
+"starter:media",
+"work",
+"starter:places"
+],
+"title": "The depot in"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-the-depot-meeting",
+"text": "The depot meeting got moved to Tuesday.",
+"truth": [
+"work"
+],
+"held": false,
+"top": [
+"work",
+"starter:work",
+"coaching"
+],
+"title": "The depot meeting"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-the-depot-meeting",
+"text": "The bus stop smelt of fried onions.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"starter:misc",
+"coaching"
+],
+"title": "The depot meeting"
+},
+{
+"id": "multi-01",
+"kind": "multi",
+"note": "note-the-depot-meeting",
+"text": "Mama's cardiology letter finally arrived.",
+"truth": [
+"mumhealth"
+],
+"held": false,
+"top": [
+"mumhealth",
+"starter:medical",
+"starter:beliefs"
+],
+"title": "The depot meeting"
+},
+{
+"id": "subtle-16",
+"kind": "subtle",
+"note": "note-the-direct-debit",
+"text": "The direct debit for the car bounced and the bank charged us a fee.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"starter:money",
+"money",
+"starter:identity"
+],
+"title": "The direct debit"
+},
+{
+"id": "clear-myhealth-03",
+"kind": "clear",
+"note": "note-the-doctor-says",
+"text": "The doctor says my cholesterol is a bit high and wants a retest in three months.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"mumhealth",
+"starter:medical"
+],
+"title": "The doctor says"
+},
+{
+"id": "overlap-27",
+"kind": "overlap",
+"note": "note-the-firm-says",
+"text": "The firm says no pay rise again this year, so the household budget stays tight.",
+"truth": [
+"work",
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"starter:work"
+],
+"title": "The firm says"
+},
+{
+"id": "distractor-086",
+"kind": "distractor",
+"note": "note-the-first-daffodils",
+"text": "The first daffodils are out on the verge by the roundabout.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"money",
+"starter:places"
+],
+"title": "The first daffodils"
+},
+{
+"id": "subtle-09",
+"kind": "subtle",
+"note": "note-the-head-stopped",
+"text": "The head stopped me at the gate to say our girl had been kind to the new boy all week.",
+"truth": [
+"zosia"
+],
+"held": true,
+"top": [
+"ola",
+"zosia",
+"starter:family"
+],
+"title": "The head stopped"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-the-hose-on",
+"text": "The hose on the plot has split in two places.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"starter:family",
+"starter:hobbies"
+],
+"title": "The hose on"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-the-hose-on",
+"text": "The energy company took 140 on the first.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"allotment",
+"house"
+],
+"title": "The hose on"
+},
+{
+"id": "multi-27",
+"kind": "multi",
+"note": "note-the-hose-on",
+"text": "Ola got her course results and passed.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"allotment",
+"zosia"
+],
+"title": "The hose on"
+},
+{
+"id": "subtle-29",
+"kind": "subtle",
+"note": "note-the-housing-cooperative",
+"text": "The housing cooperative wrote that the stairwell is being repainted in May and we may need to be there.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"house",
+"starter:causes",
+"lublin"
+],
+"title": "The housing cooperative"
+},
+{
+"id": "distractor-088",
+"kind": "distractor",
+"note": "note-the-ice-cream",
+"text": "The ice cream van came by in October, which seems a bit mad.",
+"truth": [],
+"held": true,
+"top": [
+"ola",
+"allotment",
+"lublin"
+],
+"title": "The ice cream"
+},
+{
+"id": "clear-house-01",
+"kind": "clear",
+"note": "note-the-kitchen-tap",
+"text": "The kitchen tap has been dripping for a week and I keep forgetting to fix it.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"starter:shopping",
+"starter:family"
+],
+"title": "The kitchen tap"
+},
+{
+"id": "distractor-039",
+"kind": "distractor",
+"note": "note-the-lad-next",
+"text": "The lad next door got into university in Bristol.",
+"truth": [],
+"held": true,
+"top": [
+"coaching",
+"starter:places",
+"starter:media"
+],
+"title": "The lad next"
+},
+{
+"id": "clear-coaching-06",
+"kind": "clear",
+"note": "note-the-league-wants",
+"text": "The league wants all coaches to finish the safeguarding course by March.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:work",
+"starter:values"
+],
+"title": "The league wants"
+},
+{
+"id": "distractor-080",
+"kind": "distractor",
+"note": "note-the-library-had",
+"text": "The library had no copy of the book I wanted.",
+"truth": [],
+"held": true,
+"top": [
+"starter:education",
+"work",
+"starter:misc"
+],
+"title": "The library had"
+},
+{
+"id": "distractor-026",
+"kind": "distractor",
+"note": "note-the-lift-in",
+"text": "The lift in the shopping centre is broken again.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"work",
+"myhealth"
+],
+"title": "The lift in"
+},
+{
+"id": "trap-02",
+"kind": "trap",
+"note": "note-the-man-in",
+"text": "The man in the queue said his back has been killing him since the weekend.",
+"truth": [],
+"held": true,
+"top": [
+"myhealth",
+"starter:media",
+"starter:misc"
+],
+"title": "The man in"
+},
+{
+"id": "distractor-037",
+"kind": "distractor",
+"note": "note-the-man-next",
+"text": "The man next door is learning the trumpet and it is not going well.",
+"truth": [],
+"held": true,
+"top": [
+"starter:hobbies",
+"zosia",
+"starter:media"
+],
+"title": "The man next"
+},
+{
+"id": "trap-15",
+"kind": "trap",
+"note": "note-the-man-on",
+"text": "The man on the news said inflation is down to three percent.",
+"truth": [],
+"held": false,
+"top": [
+"starter:topics",
+"starter:media",
+"money"
+],
+"title": "The man on"
+},
+{
+"id": "subtle-20",
+"kind": "subtle",
+"note": "note-the-man-with",
+"text": "The man with the ladder said the slates at the back are loose.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"work",
+"starter:work"
+],
+"title": "The man with"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-the-mortgage-broker",
+"text": "The mortgage broker emailed with three options.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"starter:money"
+],
+"title": "The mortgage broker"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-the-mortgage-broker",
+"text": "A pigeon landed on the cafe table next to us.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"starter:misc",
+"lublin"
+],
+"title": "The mortgage broker"
+},
+{
+"id": "multi-11",
+"kind": "multi",
+"note": "note-the-mortgage-broker",
+"text": "I have a physio session Thursday evening.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"lublin",
+"money"
+],
+"title": "The mortgage broker"
+},
+{
+"id": "distractor-004",
+"kind": "distractor",
+"note": "note-the-neighbour-s-cat",
+"text": "The neighbour's cat sat on our wall for an hour.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"lublin",
+"allotment"
+],
+"title": "The neighbour's cat"
+},
+{
+"id": "distractor-054",
+"kind": "distractor",
+"note": "note-the-new-bakery",
+"text": "The new bakery sells proper rye bread at last.",
+"truth": [],
+"held": false,
+"top": [
+"starter:shopping",
+"starter:topics",
+"starter:misc"
+],
+"title": "The new bakery"
+},
+{
+"id": "distractor-058",
+"kind": "distractor",
+"note": "note-the-new-bus",
+"text": "The new bus timetable starts on Sunday.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"money",
+"coaching"
+],
+"title": "The new bus"
+},
+{
+"id": "distractor-016",
+"kind": "distractor",
+"note": "note-the-new-coffee",
+"text": "The new coffee place on the corner has a long wait.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"starter:shopping"
+],
+"title": "The new coffee"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-the-new-kit",
+"text": "The new kit order for the under 11s has arrived.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:shopping",
+"starter:topics"
+],
+"title": "The new kit"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-the-new-kit",
+"text": "Ola has her appraisal at the clinic on Thursday.",
+"truth": [
+"ola"
+],
+"held": false,
+"top": [
+"ola",
+"coaching",
+"starter:medical"
+],
+"title": "The new kit"
+},
+{
+"id": "multi-08",
+"kind": "multi",
+"note": "note-the-new-kit",
+"text": "The new pallet jack came in and nobody knows how to use it.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"work",
+"house",
+"allotment"
+],
+"title": "The new kit"
+},
+{
+"id": "trap-06",
+"kind": "trap",
+"note": "note-the-new-lad",
+"text": "The new lad on the early shift told me he was sacked from his last warehouse for being late.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"starter:values",
+"coaching"
+],
+"title": "The new lad"
+},
+{
+"id": "clear-house-02",
+"kind": "clear",
+"note": "note-the-new-window",
+"text": "The new window seals did not stop the draught in the front room.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"allotment",
+"lublin"
+],
+"title": "The new window"
+},
+{
+"id": "clear-lublin-06",
+"kind": "clear",
+"note": "note-the-notary-in",
+"text": "The notary in Lublin wants original documents for mum's flat, not copies.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"mumhealth",
+"starter:identity"
+],
+"title": "The notary in"
+},
+{
+"id": "trap-28",
+"kind": "trap",
+"note": "note-the-nurse-on",
+"text": "The nurse on the telly said normal blood pressure is about 120 over 80, and mum's last reading was 170 over 100.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"myhealth",
+"starter:media"
+],
+"title": "The nurse on"
+},
+{
+"id": "overlap-36",
+"kind": "overlap",
+"note": "note-the-old-kitchen",
+"text": "The old kitchen door from the renovation is now the shed door on plot 14.",
+"truth": [
+"allotment",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"allotment",
+"lublin"
+],
+"title": "The old kitchen"
+},
+{
+"id": "distractor-081",
+"kind": "distractor",
+"note": "note-the-old-man",
+"text": "The old man across the road sweeps his path every single morning.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:media",
+"starter:hobbies"
+],
+"title": "The old man"
+},
+{
+"id": "subtle-02",
+"kind": "subtle",
+"note": "note-the-pharmacist-sorted",
+"text": "The pharmacist sorted mum's pills into a box with the days on it.",
+"truth": [
+"mumhealth"
+],
+"held": false,
+"top": [
+"mumhealth",
+"starter:misc",
+"starter:family"
+],
+"title": "The pharmacist sorted"
+},
+{
+"id": "subtle-22",
+"kind": "subtle",
+"note": "note-the-pigeons-stripped",
+"text": "The pigeons stripped every cabbage leaf down to the ribs again, so I need netting.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"house",
+"coaching"
+],
+"title": "The pigeons stripped"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-the-postcode-on",
+"text": "The postcode on the council letter was wrong.",
+"truth": [],
+"held": true,
+"top": [
+"starter:identity",
+"lublin",
+"money"
+],
+"title": "The postcode on"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-the-postcode-on",
+"text": "I have a hearing test on Friday.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"starter:identity",
+"lublin",
+"work"
+],
+"title": "The postcode on"
+},
+{
+"id": "multi-32",
+"kind": "multi",
+"note": "note-the-postcode-on",
+"text": "Loft insulation fitter turned up late.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"lublin",
+"starter:identity"
+],
+"title": "The postcode on"
+},
+{
+"id": "distractor-052",
+"kind": "distractor",
+"note": "note-the-postman-delivered",
+"text": "The postman delivered a parcel to the wrong door.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"work"
+],
+"title": "The postman delivered"
+},
+{
+"id": "distractor-009",
+"kind": "distractor",
+"note": "note-the-queue-at",
+"text": "The queue at the post office went out the door.",
+"truth": [],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"myhealth"
+],
+"title": "The queue at"
+},
+{
+"id": "distractor-059",
+"kind": "distractor",
+"note": "note-the-radio-keeps",
+"text": "The radio keeps playing the same three songs.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:misc",
+"work"
+],
+"title": "The radio keeps"
+},
+{
+"id": "subtle-27",
+"kind": "subtle",
+"note": "note-the-ref-gave",
+"text": "The ref gave us a penalty in the last minute and I nearly hugged him.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:values",
+"mumhealth"
+],
+"title": "The ref gave"
+},
+{
+"id": "subtle-23",
+"kind": "subtle",
+"note": "note-the-rhubarb-is",
+"text": "The rhubarb is going mad and I have nobody left to give it to.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"allotment",
+"mumhealth",
+"ola"
+],
+"title": "The rhubarb is"
+},
+{
+"id": "overlap-09",
+"kind": "overlap",
+"note": "note-the-roofer-wants",
+"text": "The roofer wants 2400 to fix the chimney and we have not got it.",
+"truth": [
+"money",
+"house"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"starter:money"
+],
+"title": "The roofer wants"
+},
+{
+"id": "trap-20",
+"kind": "trap",
+"note": "note-the-roofer-was",
+"text": "The roofer was telling me about his mother's hip operation, and it reminded me to chase mum's referral.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:family",
+"house"
+],
+"title": "The roofer was"
+},
+{
+"id": "overlap-14",
+"kind": "overlap",
+"note": "note-the-service-charge",
+"text": "The service charge on mum's flat went up again to 300 a quarter.",
+"truth": [
+"money",
+"lublin"
+],
+"held": true,
+"top": [
+"money",
+"lublin",
+"mumhealth"
+],
+"title": "The service charge"
+},
+{
+"id": "clear-allotment-03",
+"kind": "clear",
+"note": "note-the-shed-roof",
+"text": "The shed roof on plot 14 is leaking and the felt needs replacing.",
+"truth": [
+"allotment"
+],
+"held": true,
+"top": [
+"house",
+"allotment",
+"coaching"
+],
+"title": "The shed roof"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-the-skip-arrives",
+"text": "The skip arrives at 8 tomorrow for the bathroom rubble.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"work",
+"lublin"
+],
+"title": "The skip arrives"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-the-skip-arrives",
+"text": "Dariusz is off again, so I am on the loading bay.",
+"truth": [
+"work"
+],
+"held": true,
+"top": [
+"lublin",
+"work",
+"starter:medical"
+],
+"title": "The skip arrives"
+},
+{
+"id": "multi-17",
+"kind": "multi",
+"note": "note-the-skip-arrives",
+"text": "Basia's phone call said mama's blood sugar was high again.",
+"truth": [
+"mumhealth"
+],
+"held": false,
+"top": [
+"mumhealth",
+"starter:medical",
+"starter:family"
+],
+"title": "The skip arrives"
+},
+{
+"id": "distractor-041",
+"kind": "distractor",
+"note": "note-the-sky-was",
+"text": "The sky was orange over the car park at sunset.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:places",
+"starter:family"
+],
+"title": "The sky was"
+},
+{
+"id": "distractor-019",
+"kind": "distractor",
+"note": "note-the-stranger-at",
+"text": "The stranger at the till argued with the cashier about a coupon.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:media",
+"ola"
+],
+"title": "The stranger at"
+},
+{
+"id": "distractor-095",
+"kind": "distractor",
+"note": "note-the-street-lamp",
+"text": "The street lamp on the corner flickers every night and the whole road looks like a disco.",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:hobbies",
+"money"
+],
+"title": "The street lamp"
+},
+{
+"id": "distractor-085",
+"kind": "distractor",
+"note": "note-the-sun-came",
+"text": "The sun came out just as I locked the car.",
+"truth": [],
+"held": true,
+"top": [
+"house",
+"myhealth",
+"starter:identity"
+],
+"title": "The sun came"
+},
+{
+"id": "distractor-053",
+"kind": "distractor",
+"note": "note-the-traffic-lights",
+"text": "The traffic lights on the main road were out and everyone was just guessing.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"mumhealth"
+],
+"title": "The traffic lights"
+},
+{
+"id": "distractor-020",
+"kind": "distractor",
+"note": "note-the-train-to",
+"text": "The train to Manchester got cancelled so the whole platform moved to the next one.",
+"truth": [],
+"held": true,
+"top": [
+"starter:places",
+"work",
+"coaching"
+],
+"title": "The train to"
+},
+{
+"id": "distractor-035",
+"kind": "distractor",
+"note": "note-the-wind-blew",
+"text": "The wind blew the recycling box halfway down the road.",
+"truth": [],
+"held": true,
+"top": [
+"starter:misc",
+"mumhealth",
+"starter:family"
+],
+"title": "The wind blew"
+},
+{
+"id": "trap-07",
+"kind": "trap",
+"note": "note-the-woman-at",
+"text": "The woman at the allotment gate told me her sister's plot flooded last spring.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"mumhealth",
+"starter:misc"
+],
+"title": "The woman at"
+},
+{
+"id": "trap-26",
+"kind": "trap",
+"note": "note-the-woman-on",
+"text": "The woman on the bus was moaning about her energy bill, so I texted Ola to ask if she fancies a curry tonight.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"ola",
+"starter:misc",
+"starter:style"
+],
+"title": "The woman on"
+},
+{
+"id": "subtle-21",
+"kind": "subtle",
+"note": "note-there-is-a",
+"text": "There is a draught under the front door you could fly a kite in.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"starter:misc",
+"house",
+"starter:hobbies"
+],
+"title": "There is a"
+},
+{
+"id": "distractor-073",
+"kind": "distractor",
+"note": "note-they-are-digging",
+"text": "They are digging up the road outside the library again.",
+"truth": [],
+"held": true,
+"top": [
+"allotment",
+"starter:education",
+"starter:causes"
+],
+"title": "They are digging"
+},
+{
+"id": "overlap-25",
+"kind": "overlap",
+"note": "note-they-cut-the",
+"text": "They cut the overtime at the depot from double to time and a half.",
+"truth": [
+"work",
+"money"
+],
+"held": false,
+"top": [
+"work",
+"starter:beliefs",
+"money"
+],
+"title": "They cut the"
+},
+{
+"id": "overlap-21",
+"kind": "overlap",
+"note": "note-to-the-dentist",
+"text": "Ola took Zosia to the dentist and I only found out when they got home.",
+"truth": [
+"ola",
+"zosia"
+],
+"held": true,
+"top": [
+"ola",
+"zosia",
+"myhealth"
+],
+"title": "to the dentist"
+},
+{
+"id": "distractor-056",
+"kind": "distractor",
+"note": "note-today-is-the",
+"text": "Today is the shortest day of the year.",
+"truth": [],
+"held": true,
+"top": [
+"starter:topics",
+"myhealth",
+"starter:misc"
+],
+"title": "Today is the"
+},
+{
+"id": "trap-17",
+"kind": "trap",
+"note": "note-tomek-says-his",
+"text": "Tomek says his mum's new tablets knocked her out for a week.",
+"truth": [],
+"held": true,
+"top": [
+"mumhealth",
+"coaching",
+"starter:topics"
+],
+"title": "Tomek says his"
+},
+{
+"id": "overlap-33",
+"kind": "overlap",
+"note": "note-took-the-spare",
+"text": "Took the spare paving slabs from the back garden down to the plot for the shed base.",
+"truth": [
+"allotment",
+"house"
+],
+"held": true,
+"top": [
+"allotment",
+"house",
+"work"
+],
+"title": "Took the spare"
+},
+{
+"id": "distractor-067",
+"kind": "distractor",
+"note": "note-translate-good-morning",
+"text": "Translate good morning into Italian.",
+"truth": [],
+"held": false,
+"top": [
+"starter:style",
+"starter:education",
+"starter:misc"
+],
+"title": "Translate good morning"
+},
+{
+"id": "clear-lublin-05",
+"kind": "clear",
+"note": "note-translate-this-notice",
+"text": "Translate this notice from the Lublin housing cooperative into plain English for me.",
+"truth": [
+"lublin"
+],
+"held": false,
+"top": [
+"lublin",
+"starter:education",
+"starter:identity"
+],
+"title": "Translate this notice"
+},
+{
+"id": "clear-coaching-04",
+"kind": "clear",
+"note": "note-trening-dzieci-jutro",
+"text": "Trening dzieci jutro o szostej, trzeba zabrac pilki.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"zosia",
+"coaching",
+"starter:misc"
+],
+"title": "Trening dzieci jutro"
+},
+{
+"id": "clear-coaching-01",
+"kind": "clear",
+"note": "note-under-11s-have",
+"text": "Under 11s have a cup semi final against Roundhay this Sunday.",
+"truth": [
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"starter:hobbies",
+"zosia"
+],
+"title": "Under 11s have"
+},
+{
+"id": "distractor-038",
+"kind": "distractor",
+"note": "note-used-the-self",
+"text": "Used the self checkout and it said unexpected item in the bagging area three times.",
+"truth": [],
+"held": true,
+"top": [
+"work",
+"starter:shopping",
+"starter:money"
+],
+"title": "Used the self"
+},
+{
+"id": "clear-house-04",
+"kind": "clear",
+"note": "note-w-lazience-znowu",
+"text": "W lazience znowu cieknie rura pod umywalka.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:misc",
+"allotment"
+],
+"title": "W lazience znowu"
+},
+{
+"id": "overlap-06",
+"kind": "overlap",
+"note": "note-wants-to-quit",
+"text": "Zosia wants to quit the team because the boys keep passing past her.",
+"truth": [
+"zosia",
+"coaching"
+],
+"held": true,
+"top": [
+"coaching",
+"zosia",
+"starter:hobbies"
+],
+"title": "wants to quit"
+},
+{
+"id": "clear-lublin-07",
+"kind": "clear",
+"note": "note-warsaw-flight-friday",
+"text": "Warsaw flight, Friday 6am, check bags.",
+"truth": [
+"lublin"
+],
+"held": true,
+"top": [
+"lublin",
+"starter:places",
+"starter:identity"
+],
+"title": "Warsaw flight Friday"
+},
+{
+"id": "distractor-075",
+"kind": "distractor",
+"note": "note-watched-a-documentary",
+"text": "Watched a documentary about volcanoes while the kettle boiled.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:values",
+"starter:misc"
+],
+"title": "Watched a documentary"
+},
+{
+"id": "distractor-005",
+"kind": "distractor",
+"note": "note-watched-the-last",
+"text": "Watched the last episode of that Scandinavian detective series and the ending was rubbish.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:values",
+"ola"
+],
+"title": "Watched the last"
+},
+{
+"id": "subtle-19",
+"kind": "subtle",
+"note": "note-water-came-through",
+"text": "Water came through the ceiling over the stairs after last night's storm.",
+"truth": [
+"house"
+],
+"held": false,
+"top": [
+"house",
+"lublin",
+"mumhealth"
+],
+"title": "Water came through"
+},
+{
+"id": "subtle-17",
+"kind": "subtle",
+"note": "note-we-are-about",
+"text": "We are about 150 short this month, again, so no takeaways.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"work",
+"starter:values"
+],
+"title": "We are about"
+},
+{
+"id": "clear-house-06",
+"kind": "clear",
+"note": "note-we-are-finally",
+"text": "We are finally knocking through the wall between the kitchen and the dining room.",
+"truth": [
+"house"
+],
+"held": true,
+"top": [
+"house",
+"money",
+"allotment"
+],
+"title": "We are finally"
+},
+{
+"id": "clear-money-02",
+"kind": "clear",
+"note": "note-we-did-not",
+"text": "We did not have enough in the account when the broadband payment went out.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"lublin"
+],
+"title": "We did not"
+},
+{
+"id": "subtle-12",
+"kind": "subtle",
+"note": "note-we-have-not",
+"text": "We have not been out together since her birthday dinner last summer.",
+"truth": [
+"ola"
+],
+"held": true,
+"top": [
+"starter:family",
+"mumhealth",
+"ola"
+],
+"title": "We have not"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-we-lost-5",
+"text": "We lost 5 nil and the boys looked shattered.",
+"truth": [
+"coaching"
+],
+"held": false,
+"top": [
+"coaching",
+"starter:values",
+"zosia"
+],
+"title": "We lost 5"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-we-lost-5",
+"text": "Our direct debit for the gym was taken twice.",
+"truth": [
+"money"
+],
+"held": true,
+"top": [
+"money",
+"starter:money",
+"starter:identity"
+],
+"title": "We lost 5"
+},
+{
+"id": "multi-04",
+"kind": "multi",
+"note": "note-we-lost-5",
+"text": "The tea at the garage was undrinkable.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:values",
+"coaching"
+],
+"title": "We lost 5"
+},
+{
+"id": "clear-lublin-03",
+"kind": "clear",
+"note": "note-we-need-to",
+"text": "We need to book the ferry or flights for the Easter visit to Poland.",
+"truth": [
+"lublin"
+],
+"held": false,
+"top": [
+"lublin",
+"starter:places",
+"money"
+],
+"title": "We need to"
+},
+{
+"id": "distractor-028",
+"kind": "distractor",
+"note": "note-we-ran-out",
+"text": "We ran out of washing up liquid.",
+"truth": [],
+"held": true,
+"top": [
+"money",
+"starter:shopping",
+"starter:values"
+],
+"title": "We ran out"
+},
+{
+"id": "distractor-087",
+"kind": "distractor",
+"note": "note-we-watched-a",
+"text": "We watched a quiz show and shouted wrong answers at the telly.",
+"truth": [],
+"held": false,
+"top": [
+"starter:media",
+"starter:education",
+"money"
+],
+"title": "We watched a"
+},
+{
+"id": "distractor-068",
+"kind": "distractor",
+"note": "note-what-is-a",
+"text": "What is a good name for a ginger kitten?",
+"truth": [],
+"held": true,
+"top": [
+"ola",
+"starter:style",
+"starter:topics"
+],
+"title": "What is a"
+},
+{
+"id": "distractor-015",
+"kind": "distractor",
+"note": "note-what-is-the",
+"text": "What is the capital of Australia?",
+"truth": [],
+"held": false,
+"top": [
+"starter:places",
+"starter:topics",
+"starter:style"
+],
+"title": "What is the"
+},
+{
+"id": "subtle-04",
+"kind": "subtle",
+"note": "note-woke-at-three",
+"text": "Woke at three again and could not get back off.",
+"truth": [
+"myhealth"
+],
+"held": true,
+"top": [
+"myhealth",
+"starter:medical",
+"starter:misc"
+],
+"title": "Woke at three"
+},
+{
+"id": "distractor-049",
+"kind": "distractor",
+"note": "note-write-a-limerick",
+"text": "Write a limerick about a very lazy cat.",
+"truth": [],
+"held": false,
+"top": [
+"starter:misc",
+"starter:hobbies",
+"starter:style"
+],
+"title": "Write a limerick"
+},
+{
+"id": "clear-mumhealth-05",
+"kind": "clear",
+"note": "note-write-me-a",
+"text": "Write me a short list of questions to ask mum's cardiologist about her new medication.",
+"truth": [
+"mumhealth"
+],
+"held": true,
+"top": [
+"mumhealth",
+"starter:style",
+"starter:medical"
+],
+"title": "Write me a"
+}
+]
+}

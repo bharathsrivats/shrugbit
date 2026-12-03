@@ -1,0 +1,1548 @@
+{
+"set": "v11",
+"model": "qwen3:14b",
+"variant": "second",
+"base": "v11-qwen3-14b-verify+strict+title.json",
+"seconds": 345,
+"asked": 101,
+"system_last": "You check one suggestion for one person who sorts the sentences of their own notes into their own tags. Use only the tag descriptions and the examples they wrote. You are given a TARGET sentence and ONE suggested tag. Answer \"fits\": true only if the TARGET sentence itself is clearly about that tag as the person describes it, and not better described by another of their tags. The tags are about this person's own life. Answer false when the TARGET is about someone outside the person's own household and work (a neighbour, a stranger, somebody else's trouble), when it is a bare fragment, number or date whose topic is not in its own words, or when it only borrows the tag's words for something else. In \"evidence\", copy the exact words of the TARGET sentence that show it. If you are unsure, or no words of the TARGET show it, answer false.\nThe person's tags:\n- mum: Mami. My mother Nilda in Mendoza: her health, memory, carers, house and our calls. Not my own health, and not visa forms unless her care or life is in it. Examples the person wrote: Mami sounded confused on the phone tonight. | The neighbour says my mother left the stove on again. | I need to ring Nilda before her lunchtime. | Ask Susana if she can stay over with mum on Fridays.\n- body: My own health. My thyroid, knee, sleep, teeth, doctor visits and medicines. Only my body, not mum's or anyone else's. Examples the person wrote: My thyroid dose might be too low again. | Knee was swollen after standing all day. | Book my smear test sometime this month. | I woke at three and could not get back to sleep.\n- mateo: Mateo. My son: school, hockey, learning to drive, friends, moods and what he needs. Not Grant's things unless Mateo is in them. Examples the person wrote: Mateo has a science internal due on Monday. | He needs a lift to hockey at six. | My son barely said a word at dinner. | Sign the school camp form for Mateo.\n- grant: Grant and us. My partner Grant: his job, family, health, plans and things between the two of us. Not Mateo's matters alone. Examples the person wrote: Grant is on call again this weekend. | We should have a proper night out, just us two. | His brother Shane is coming down from Nelson. | Grant forgot our anniversary until lunchtime.\n- lab: Work at the plant. My lab job at the milk powder plant: shifts, samples, instruments, workmates, boss, leave and training. Pay going into the budget is not this. Examples the person wrote: Night shift starts Wednesday for four in a row. | The moisture analyser failed calibration twice. | Priya wants to swap her early with my late. | Hold batch until the micro results come back.\n- sleepout: The sleepout. Turning our garage into a room for mum: builder, plumbing, council consent, materials, paint and layout. Not other house chores. Examples the person wrote: The builder can pour the new floor in March. | Council wants another drawing for the garage conversion. | Pick a paint colour for the sleepout walls. | Plumber still has not come about the little shower.\n- money: Money. Our household money: mortgage, car loan, bills, savings, tax, transfers and what we can afford. Club funds are not this. Examples the person wrote: Mortgage comes off fixed in April. | Car loan payment bounced because pay was late. | Send the usual transfer when the exchange rate is better. | We can only put 200 into savings this fortnight.\n- club: Latin club. The Latin American community club where I am treasurer: dues, books, events, committee, hall. Not our own household money. Examples the person wrote: Collect dues from the new families at the club. | Treasurer report is due before the committee meets. | Hall booking for the independence day pena is confirmed. | Ximena wants the club to pay for a sound system.\n- swim: Sea swimming. Weekend sea swims at Caroline Bay with the women: tides, water temperature, wetsuit, gear and the group. Not pool lessons for others. Examples the person wrote: Water was twelve degrees at the bay this morning. | Meet the swim girls by the steps at eight. | My neoprene gloves have split at the thumb. | High tide Sunday is too early for me.\n- visa: Mum's visa. Immigration paperwork to get mum here, and our own citizenship and passport papers: forms, proofs, fees, officials, waiting times. Examples the person wrote: Immigration still has not acknowledged the parent application. | Get mum's birth certificate translated and certified. | My Argentine passport expires next year. | The adviser says the income evidence needs two more years.",
+"schema": {
+"type": "object",
+"properties": {
+"fits": {
+"type": "boolean"
+},
+"evidence": {
+"type": "string"
+}
+},
+"required": [
+"fits",
+"evidence"
+]
+},
+"answers": [
+{
+"id": "multi-39",
+"skipped": true
+},
+{
+"id": "multi-39",
+"skipped": true
+},
+{
+"id": "multi-39",
+"skipped": true
+},
+{
+"id": "trap-17",
+"skipped": true
+},
+{
+"id": "overlap-18",
+"tag": "body",
+"fits": true,
+"evidence": "knee"
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "multi-03",
+"skipped": true
+},
+{
+"id": "overlap-34",
+"skipped": true
+},
+{
+"id": "distractor-084",
+"tag": "sleepout",
+"fits": false,
+"evidence": "Ants marching along the windowsill."
+},
+{
+"id": "clear-visa-04",
+"skipped": true
+},
+{
+"id": "clear-grant-06",
+"skipped": true
+},
+{
+"id": "clear-lab-02",
+"skipped": true
+},
+{
+"id": "overlap-01",
+"skipped": true
+},
+{
+"id": "overlap-13",
+"tag": "money",
+"fits": false,
+"evidence": "club cuotas"
+},
+{
+"id": "distractor-066",
+"skipped": true
+},
+{
+"id": "distractor-062",
+"tag": "body",
+"fits": false,
+"evidence": "Bakery ran out of cheese rolls by ten."
+},
+{
+"id": "multi-16",
+"skipped": true
+},
+{
+"id": "multi-16",
+"tag": "visa",
+"fits": false,
+"evidence": "They need an answer by the 3rd."
+},
+{
+"id": "overlap-35",
+"tag": "mum",
+"fits": true,
+"evidence": "mum"
+},
+{
+"id": "distractor-020",
+"skipped": true
+},
+{
+"id": "multi-36",
+"skipped": true
+},
+{
+"id": "multi-36",
+"tag": "money",
+"fits": false,
+"evidence": "Need to defrost the mince."
+},
+{
+"id": "subtle-19",
+"skipped": true
+},
+{
+"id": "overlap-20",
+"skipped": true
+},
+{
+"id": "clear-mum-08",
+"skipped": true
+},
+{
+"id": "distractor-055",
+"tag": "mum",
+"fits": false,
+"evidence": "Seagulls ripped open a rubbish bag on the corner."
+},
+{
+"id": "clear-grant-03",
+"skipped": true
+},
+{
+"id": "distractor-075",
+"skipped": true
+},
+{
+"id": "clear-body-01",
+"skipped": true
+},
+{
+"id": "subtle-10",
+"tag": "grant",
+"fits": false,
+"evidence": "He came in smelling of coolant and fell asleep on the couch before eight."
+},
+{
+"id": "clear-mateo-02",
+"skipped": true
+},
+{
+"id": "clear-money-01",
+"skipped": true
+},
+{
+"id": "clear-money-03",
+"skipped": true
+},
+{
+"id": "distractor-094",
+"skipped": true
+},
+{
+"id": "clear-grant-01",
+"skipped": true
+},
+{
+"id": "distractor-049",
+"skipped": true
+},
+{
+"id": "clear-money-08",
+"skipped": true
+},
+{
+"id": "overlap-07",
+"skipped": true
+},
+{
+"id": "multi-31",
+"skipped": true
+},
+{
+"id": "multi-31",
+"skipped": true
+},
+{
+"id": "multi-31",
+"skipped": true
+},
+{
+"id": "distractor-068",
+"skipped": true
+},
+{
+"id": "overlap-30",
+"tag": "mateo",
+"fits": false,
+"evidence": "Mateo's Argentine passport application needs the same certified copies as my renewal."
+},
+{
+"id": "distractor-072",
+"skipped": true
+},
+{
+"id": "distractor-004",
+"skipped": true
+},
+{
+"id": "overlap-03",
+"skipped": true
+},
+{
+"id": "distractor-086",
+"tag": "mum",
+"fits": false,
+"evidence": "Chimney sweep flyer on the door."
+},
+{
+"id": "distractor-017",
+"skipped": true
+},
+{
+"id": "overlap-27",
+"skipped": true
+},
+{
+"id": "distractor-070",
+"skipped": true
+},
+{
+"id": "subtle-06",
+"tag": "body",
+"fits": true,
+"evidence": "cannot get warm lately"
+},
+{
+"id": "overlap-24",
+"tag": "mateo",
+"fits": false,
+"evidence": "Mateo will not apologise to Grant and I am stuck in the middle."
+},
+{
+"id": "distractor-083",
+"tag": "swim",
+"fits": false,
+"evidence": "A stranger said she liked my yellow scarf."
+},
+{
+"id": "overlap-11",
+"skipped": true
+},
+{
+"id": "clear-sleepout-03",
+"skipped": true
+},
+{
+"id": "trap-20",
+"skipped": true
+},
+{
+"id": "clear-visa-03",
+"skipped": true
+},
+{
+"id": "subtle-09",
+"skipped": true
+},
+{
+"id": "overlap-33",
+"tag": "club",
+"fits": false,
+"evidence": "club children's party"
+},
+{
+"id": "subtle-08",
+"skipped": true
+},
+{
+"id": "clear-swim-05",
+"skipped": true
+},
+{
+"id": "clear-visa-06",
+"tag": "body",
+"fits": false,
+"evidence": "scan mum's old ID card both sides"
+},
+{
+"id": "distractor-036",
+"skipped": true
+},
+{
+"id": "clear-sleepout-09",
+"skipped": true
+},
+{
+"id": "overlap-26",
+"tag": "grant",
+"fits": true,
+"evidence": "Grant gave me a proper changing robe for the beach swims"
+},
+{
+"id": "clear-lab-09",
+"skipped": true
+},
+{
+"id": "overlap-19",
+"tag": "body",
+"fits": true,
+"evidence": "Doctor says no sea swimming until the ear infection clears."
+},
+{
+"id": "clear-swim-07",
+"skipped": true
+},
+{
+"id": "clear-lab-07",
+"skipped": true
+},
+{
+"id": "distractor-021",
+"skipped": true
+},
+{
+"id": "subtle-30",
+"skipped": true
+},
+{
+"id": "subtle-02",
+"skipped": true
+},
+{
+"id": "multi-40",
+"skipped": true
+},
+{
+"id": "multi-40",
+"skipped": true
+},
+{
+"id": "multi-40",
+"skipped": true
+},
+{
+"id": "distractor-029",
+"tag": "mum",
+"fits": false,
+"evidence": "drop the old curtains at the op shop"
+},
+{
+"id": "multi-02",
+"skipped": true
+},
+{
+"id": "multi-02",
+"skipped": true
+},
+{
+"id": "multi-02",
+"tag": "club",
+"fits": false,
+"evidence": "Council emailed about the drain plan for the back room."
+},
+{
+"id": "clear-club-06",
+"skipped": true
+},
+{
+"id": "clear-body-08",
+"skipped": true
+},
+{
+"id": "overlap-29",
+"skipped": true
+},
+{
+"id": "distractor-077",
+"tag": "sleepout",
+"fits": false,
+"evidence": "None of the TARGET sentence's words clearly show it is about the sleepout."
+},
+{
+"id": "clear-visa-08",
+"tag": "body",
+"fits": false,
+"evidence": "My citizenship certificate turned up in the filing box."
+},
+{
+"id": "trap-15",
+"skipped": true
+},
+{
+"id": "subtle-28",
+"skipped": true
+},
+{
+"id": "distractor-043",
+"skipped": true
+},
+{
+"id": "distractor-034",
+"tag": "lab",
+"fits": false,
+"evidence": "Clings film and foil"
+},
+{
+"id": "multi-18",
+"skipped": true
+},
+{
+"id": "multi-18",
+"tag": "body",
+"fits": true,
+"evidence": "I did not sleep before night shift."
+},
+{
+"id": "multi-18",
+"skipped": true
+},
+{
+"id": "subtle-15",
+"skipped": true
+},
+{
+"id": "distractor-053",
+"tag": "money",
+"fits": false,
+"evidence": "Defrosted the wrong container and it was soup."
+},
+{
+"id": "multi-32",
+"skipped": true
+},
+{
+"id": "multi-32",
+"tag": "grant",
+"fits": false,
+"evidence": "Mateo's mate slept on our couch again."
+},
+{
+"id": "multi-32",
+"skipped": true
+},
+{
+"id": "distractor-025",
+"tag": "lab",
+"fits": false,
+"evidence": "Something in the fridge smells like old cabbage."
+},
+{
+"id": "trap-26",
+"tag": "mum",
+"fits": false,
+"evidence": "Someone's auntie waited eight years for residency in Australia."
+},
+{
+"id": "overlap-12",
+"skipped": true
+},
+{
+"id": "distractor-080",
+"tag": "money",
+"fits": false,
+"evidence": "Thick frost on the grass today."
+},
+{
+"id": "overlap-25",
+"tag": "club",
+"fits": false,
+"evidence": "raise money for the Latin club"
+},
+{
+"id": "overlap-23",
+"tag": "sleepout",
+"fits": false,
+"evidence": "Grant and Mateo spent the evening taking an engine apart together."
+},
+{
+"id": "multi-09",
+"skipped": true
+},
+{
+"id": "multi-09",
+"tag": "grant",
+"fits": false,
+"evidence": "We have not booked anything for our anniversary."
+},
+{
+"id": "distractor-012",
+"skipped": true
+},
+{
+"id": "clear-swim-06",
+"skipped": true
+},
+{
+"id": "distractor-088",
+"tag": "mum",
+"fits": false,
+"evidence": "Dropped a glass and found bits for ages."
+},
+{
+"id": "trap-28",
+"skipped": true
+},
+{
+"id": "trap-25",
+"skipped": true
+},
+{
+"id": "distractor-045",
+"tag": "swim",
+"fits": false,
+"evidence": "Gutters full of leaves."
+},
+{
+"id": "distractor-061",
+"tag": "sleepout",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "distractor-035",
+"tag": "sleepout",
+"fits": false,
+"evidence": "The barber on the corner has closed down."
+},
+{
+"id": "subtle-13",
+"skipped": true
+},
+{
+"id": "clear-lab-04",
+"skipped": true
+},
+{
+"id": "clear-sleepout-06",
+"tag": "lab",
+"fits": false,
+"evidence": "No words of the TARGET show it"
+},
+{
+"id": "distractor-054",
+"tag": "lab",
+"fits": false,
+"evidence": "picture hooks"
+},
+{
+"id": "overlap-36",
+"skipped": true
+},
+{
+"id": "clear-body-09",
+"skipped": true
+},
+{
+"id": "trap-19",
+"tag": "money",
+"fits": false,
+"evidence": "Headline, rugby club treasurer charged in another town."
+},
+{
+"id": "trap-02",
+"skipped": true
+},
+{
+"id": "overlap-04",
+"skipped": true
+},
+{
+"id": "multi-19",
+"tag": "grant",
+"fits": true,
+"evidence": "Grant took Mateo out for a driving lesson."
+},
+{
+"id": "multi-19",
+"tag": "mateo",
+"fits": false,
+"evidence": "They came back not speaking to each other."
+},
+{
+"id": "multi-19",
+"tag": "mateo",
+"fits": false,
+"evidence": "The dishwasher is beeping again."
+},
+{
+"id": "clear-grant-02",
+"skipped": true
+},
+{
+"id": "trap-11",
+"skipped": true
+},
+{
+"id": "overlap-02",
+"tag": "body",
+"fits": false,
+"evidence": "My doctor wants me tested early for memory stuff porque mami has it."
+},
+{
+"id": "clear-sleepout-08",
+"tag": "lab",
+"fits": true,
+"evidence": "inspection"
+},
+{
+"id": "clear-sleepout-01",
+"skipped": true
+},
+{
+"id": "clear-money-02",
+"tag": "visa",
+"fits": false,
+"evidence": "House insurance renewal went up by 300 dollars."
+},
+{
+"id": "clear-grant-09",
+"tag": "sleepout",
+"fits": false,
+"evidence": "He is thinking of going out on his own as a contractor."
+},
+{
+"id": "distractor-047",
+"skipped": true
+},
+{
+"id": "multi-28",
+"skipped": true
+},
+{
+"id": "multi-28",
+"tag": "body",
+"fits": false,
+"evidence": "The printer is out of cyan."
+},
+{
+"id": "clear-club-07",
+"skipped": true
+},
+{
+"id": "clear-money-07",
+"skipped": true
+},
+{
+"id": "trap-16",
+"skipped": true
+},
+{
+"id": "distractor-050",
+"tag": "club",
+"fits": false,
+"evidence": "The new woman at number 12 bakes alfajores badly, pobrecita."
+},
+{
+"id": "clear-mum-05",
+"skipped": true
+},
+{
+"id": "multi-13",
+"skipped": true
+},
+{
+"id": "multi-13",
+"skipped": true
+},
+{
+"id": "multi-13",
+"skipped": true
+},
+{
+"id": "distractor-013",
+"skipped": true
+},
+{
+"id": "subtle-26",
+"tag": "money",
+"fits": false,
+"evidence": "Sunday 8, togs under my clothes."
+},
+{
+"id": "overlap-06",
+"skipped": true
+},
+{
+"id": "clear-mateo-05",
+"skipped": true
+},
+{
+"id": "distractor-022",
+"skipped": true
+},
+{
+"id": "overlap-15",
+"skipped": true
+},
+{
+"id": "distractor-005",
+"skipped": true
+},
+{
+"id": "multi-35",
+"tag": "lab",
+"fits": true,
+"evidence": "mixed up two sample codes at work"
+},
+{
+"id": "multi-35",
+"skipped": true
+},
+{
+"id": "multi-35",
+"tag": "body",
+"fits": false,
+"evidence": "My neighbour's daughter had her baby."
+},
+{
+"id": "clear-visa-07",
+"tag": "club",
+"fits": false,
+"evidence": "Los papeles got returned because one stamp was missing."
+},
+{
+"id": "distractor-027",
+"skipped": true
+},
+{
+"id": "clear-grant-05",
+"tag": "mum",
+"fits": false,
+"evidence": "Grant's mum, lunch sunday."
+},
+{
+"id": "trap-23",
+"skipped": true
+},
+{
+"id": "distractor-019",
+"skipped": true
+},
+{
+"id": "distractor-090",
+"skipped": true
+},
+{
+"id": "distractor-051",
+"skipped": true
+},
+{
+"id": "clear-club-02",
+"skipped": true
+},
+{
+"id": "clear-grant-08",
+"tag": "grant",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "clear-mateo-07",
+"skipped": true
+},
+{
+"id": "distractor-009",
+"tag": "mateo",
+"fits": false,
+"evidence": "There is no milk left for the morning."
+},
+{
+"id": "multi-12",
+"skipped": true
+},
+{
+"id": "multi-12",
+"tag": "club",
+"fits": false,
+"evidence": "Roster swap form"
+},
+{
+"id": "multi-01",
+"skipped": true
+},
+{
+"id": "multi-01",
+"skipped": true
+},
+{
+"id": "multi-01",
+"skipped": true
+},
+{
+"id": "distractor-096",
+"tag": "swim",
+"fits": false,
+"evidence": "New mop head."
+},
+{
+"id": "multi-34",
+"skipped": true
+},
+{
+"id": "multi-34",
+"skipped": true
+},
+{
+"id": "trap-03",
+"tag": "mum",
+"fits": false,
+"evidence": "The neighbour's knee operation"
+},
+{
+"id": "distractor-008",
+"tag": "sleepout",
+"fits": false,
+"evidence": "The man two doors down painted his fence purple."
+},
+{
+"id": "clear-mum-06",
+"skipped": true
+},
+{
+"id": "trap-18",
+"skipped": true
+},
+{
+"id": "distractor-078",
+"skipped": true
+},
+{
+"id": "multi-27",
+"skipped": true
+},
+{
+"id": "multi-27",
+"tag": "swim",
+"fits": false,
+"evidence": "The moon was huge on the drive in."
+},
+{
+"id": "overlap-21",
+"skipped": true
+},
+{
+"id": "overlap-05",
+"skipped": true
+},
+{
+"id": "distractor-028",
+"skipped": true
+},
+{
+"id": "trap-14",
+"tag": "visa",
+"fits": false,
+"evidence": "My workmate's son did not pass his driving test, third time."
+},
+{
+"id": "subtle-14",
+"skipped": true
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "multi-26",
+"skipped": true
+},
+{
+"id": "multi-38",
+"skipped": true
+},
+{
+"id": "multi-38",
+"tag": "swim",
+"fits": false,
+"evidence": "The shift bus was late again."
+},
+{
+"id": "trap-24",
+"tag": "mum",
+"fits": false,
+"evidence": "The old couple who lived here before us had a lodger in the garage."
+},
+{
+"id": "clear-lab-06",
+"skipped": true
+},
+{
+"id": "subtle-20",
+"skipped": true
+},
+{
+"id": "clear-money-04",
+"skipped": true
+},
+{
+"id": "multi-37",
+"skipped": true
+},
+{
+"id": "multi-37",
+"skipped": true
+},
+{
+"id": "multi-37",
+"tag": "grant",
+"fits": false,
+"evidence": "Fog was thick this morning."
+},
+{
+"id": "distractor-042",
+"skipped": true
+},
+{
+"id": "multi-06",
+"skipped": true
+},
+{
+"id": "multi-06",
+"skipped": true
+},
+{
+"id": "multi-06",
+"skipped": true
+},
+{
+"id": "multi-29",
+"skipped": true
+},
+{
+"id": "multi-29",
+"tag": "lab",
+"fits": false,
+"evidence": "It has to be uploaded before May."
+},
+{
+"id": "multi-20",
+"skipped": true
+},
+{
+"id": "multi-20",
+"tag": "money",
+"fits": false,
+"evidence": "Our own tax return still needs doing."
+},
+{
+"id": "multi-20",
+"tag": "visa",
+"fits": false,
+"evidence": "The fish and chip shop has new hours."
+},
+{
+"id": "distractor-006",
+"tag": "visa",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "clear-money-06",
+"skipped": true
+},
+{
+"id": "clear-visa-05",
+"skipped": true
+},
+{
+"id": "clear-body-05",
+"skipped": true
+},
+{
+"id": "overlap-28",
+"tag": "grant",
+"fits": false,
+"evidence": "Colin put me on lates the same week Mateo needs rides to trials."
+},
+{
+"id": "clear-body-04",
+"skipped": true
+},
+{
+"id": "subtle-25",
+"tag": "swim",
+"fits": false,
+"evidence": "Came out bright pink and grinning and could not work my zip."
+},
+{
+"id": "overlap-32",
+"tag": "mateo",
+"fits": true,
+"evidence": "Mateo me ayudo painting the new room for pocket money."
+},
+{
+"id": "distractor-041",
+"tag": "swim",
+"fits": false,
+"evidence": "Ordered too much garlic bread."
+},
+{
+"id": "multi-14",
+"skipped": true
+},
+{
+"id": "multi-14",
+"skipped": true
+},
+{
+"id": "multi-14",
+"skipped": true
+},
+{
+"id": "distractor-073",
+"skipped": true
+},
+{
+"id": "distractor-071",
+"tag": "mum",
+"fits": false,
+"evidence": "The fern in the lounge looks sad."
+},
+{
+"id": "distractor-040",
+"tag": "money",
+"fits": false,
+"evidence": "The sink will not drain properly."
+},
+{
+"id": "overlap-09",
+"skipped": true
+},
+{
+"id": "clear-visa-01",
+"skipped": true
+},
+{
+"id": "clear-club-03",
+"skipped": true
+},
+{
+"id": "distractor-039",
+"tag": "mateo",
+"fits": false,
+"evidence": "Our postie has a new electric buggy."
+},
+{
+"id": "trap-09",
+"tag": "visa",
+"fits": false,
+"evidence": "visa"
+},
+{
+"id": "clear-body-07",
+"skipped": true
+},
+{
+"id": "distractor-010",
+"skipped": true
+},
+{
+"id": "clear-body-03",
+"skipped": true
+},
+{
+"id": "distractor-048",
+"tag": "money",
+"fits": false,
+"evidence": "Queue at the petrol station went round the corner."
+},
+{
+"id": "multi-04",
+"skipped": true
+},
+{
+"id": "multi-04",
+"skipped": true
+},
+{
+"id": "multi-04",
+"tag": "swim",
+"fits": false,
+"evidence": "text Robyn about Sunday dip"
+},
+{
+"id": "overlap-17",
+"skipped": true
+},
+{
+"id": "subtle-23",
+"skipped": true
+},
+{
+"id": "multi-30",
+"skipped": true
+},
+{
+"id": "multi-30",
+"skipped": true
+},
+{
+"id": "multi-30",
+"skipped": true
+},
+{
+"id": "trap-06",
+"skipped": true
+},
+{
+"id": "trap-01",
+"skipped": true
+},
+{
+"id": "subtle-17",
+"tag": "swim",
+"fits": false,
+"evidence": "What height should a grab rail go beside a shower we are building?"
+},
+{
+"id": "clear-money-05",
+"tag": "visa",
+"fits": false,
+"evidence": "Council rates, due the 20th."
+},
+{
+"id": "clear-club-01",
+"skipped": true
+},
+{
+"id": "distractor-067",
+"skipped": true
+},
+{
+"id": "subtle-24",
+"tag": "club",
+"fits": true,
+"evidence": "Write a friendly nudge to the families who still owe this year's cuota."
+},
+{
+"id": "clear-mateo-06",
+"tag": "mateo",
+"fits": true,
+"evidence": "orthodontist for Mati"
+},
+{
+"id": "clear-mateo-01",
+"skipped": true
+},
+{
+"id": "clear-club-09",
+"skipped": true
+},
+{
+"id": "clear-money-09",
+"skipped": true
+},
+{
+"id": "clear-lab-05",
+"skipped": true
+},
+{
+"id": "distractor-031",
+"skipped": true
+},
+{
+"id": "subtle-03",
+"skipped": true
+},
+{
+"id": "clear-lab-01",
+"skipped": true
+},
+{
+"id": "multi-10",
+"tag": "club",
+"fits": true,
+"evidence": "club door"
+},
+{
+"id": "multi-10",
+"tag": "body",
+"fits": false,
+"evidence": "My feet were so sore after dancing."
+},
+{
+"id": "multi-10",
+"skipped": true
+},
+{
+"id": "multi-05",
+"tag": "mum",
+"fits": false,
+"evidence": "She also asked if I still have her spare cap."
+},
+{
+"id": "multi-23",
+"skipped": true
+},
+{
+"id": "multi-23",
+"skipped": true
+},
+{
+"id": "trap-13",
+"skipped": true
+},
+{
+"id": "subtle-22",
+"skipped": true
+},
+{
+"id": "distractor-038",
+"tag": "sleepout",
+"fits": false,
+"evidence": "Wiped the mud off the front mat."
+},
+{
+"id": "distractor-074",
+"skipped": true
+},
+{
+"id": "distractor-063",
+"skipped": true
+},
+{
+"id": "clear-club-08",
+"skipped": true
+},
+{
+"id": "subtle-29",
+"skipped": true
+},
+{
+"id": "clear-swim-04",
+"skipped": true
+},
+{
+"id": "subtle-16",
+"skipped": true
+},
+{
+"id": "subtle-12",
+"tag": "body",
+"fits": false,
+"evidence": "Someone beside me sawed logs all night and swears he did not."
+},
+{
+"id": "distractor-024",
+"skipped": true
+},
+{
+"id": "distractor-032",
+"tag": "swim",
+"fits": false,
+"evidence": "Huge spider in the bathtub this morning."
+},
+{
+"id": "clear-visa-02",
+"tag": "club",
+"fits": false,
+"evidence": "I have to sign the sponsorship undertaking in front of a witness."
+},
+{
+"id": "clear-body-02",
+"skipped": true
+},
+{
+"id": "trap-22",
+"tag": "mateo",
+"fits": false,
+"evidence": "Write a bedtime story about a little penguin who is scared of the sea."
+},
+{
+"id": "trap-04",
+"skipped": true
+},
+{
+"id": "trap-21",
+"tag": "swim",
+"fits": false,
+"evidence": "Some teenager did wheelies down the street without a helmet."
+},
+{
+"id": "distractor-023",
+"skipped": true
+},
+{
+"id": "clear-mateo-09",
+"skipped": true
+},
+{
+"id": "multi-17",
+"skipped": true
+},
+{
+"id": "multi-17",
+"skipped": true
+},
+{
+"id": "multi-17",
+"skipped": true
+},
+{
+"id": "distractor-092",
+"skipped": true
+},
+{
+"id": "multi-11",
+"skipped": true
+},
+{
+"id": "multi-11",
+"tag": "mateo",
+"fits": false,
+"evidence": "Mortgage papers need both signatures by Friday."
+},
+{
+"id": "clear-mum-09",
+"skipped": true
+},
+{
+"id": "subtle-21",
+"skipped": true
+},
+{
+"id": "subtle-01",
+"skipped": true
+},
+{
+"id": "trap-27",
+"skipped": true
+},
+{
+"id": "trap-12",
+"tag": "grant",
+"fits": false,
+"evidence": "The couple opposite are turning their garage into a gin bar."
+},
+{
+"id": "multi-08",
+"skipped": true
+},
+{
+"id": "multi-08",
+"tag": "mum",
+"fits": true,
+"evidence": "He thinks she should not be cooking alone."
+},
+{
+"id": "multi-08",
+"skipped": true
+},
+{
+"id": "subtle-07",
+"tag": "swim",
+"fits": false,
+"evidence": "He stalled twice on the hill and then blamed the clutch."
+},
+{
+"id": "multi-25",
+"skipped": true
+},
+{
+"id": "multi-25",
+"skipped": true
+},
+{
+"id": "multi-25",
+"skipped": true
+},
+{
+"id": "clear-body-06",
+"skipped": true
+},
+{
+"id": "distractor-095",
+"skipped": true
+},
+{
+"id": "overlap-10",
+"skipped": true
+},
+{
+"id": "overlap-14",
+"skipped": true
+},
+{
+"id": "distractor-016",
+"skipped": true
+},
+{
+"id": "clear-lab-08",
+"skipped": true
+},
+{
+"id": "overlap-08",
+"skipped": true
+},
+{
+"id": "distractor-030",
+"skipped": true
+},
+{
+"id": "clear-club-04",
+"skipped": true
+},
+{
+"id": "clear-mum-01",
+"skipped": true
+},
+{
+"id": "multi-07",
+"skipped": true
+},
+{
+"id": "multi-07",
+"skipped": true
+},
+{
+"id": "multi-07",
+"skipped": true
+},
+{
+"id": "distractor-052",
+"skipped": true
+},
+{
+"id": "multi-21",
+"skipped": true
+},
+{
+"id": "multi-21",
+"tag": "grant",
+"fits": false,
+"evidence": "He reckons it will be ready to paint in a week."
+},
+{
+"id": "multi-21",
+"skipped": true
+},
+{
+"id": "multi-33",
+"tag": "money",
+"fits": false,
+"evidence": "Shane rang wanting advice about selling his house."
+},
+{
+"id": "multi-33",
+"skipped": true
+},
+{
+"id": "distractor-065",
+"skipped": true
+},
+{
+"id": "clear-grant-07",
+"tag": "grant",
+"fits": false,
+"evidence": "We walked along the river path holding hands like teenagers."
+},
+{
+"id": "distractor-037",
+"skipped": true
+},
+{
+"id": "distractor-001",
+"tag": "grant",
+"fits": false,
+"evidence": "none"
+},
+{
+"id": "multi-15",
+"skipped": true
+},
+{
+"id": "multi-15",
+"skipped": true
+},
+{
+"id": "multi-15",
+"skipped": true
+},
+{
+"id": "overlap-31",
+"skipped": true
+},
+{
+"id": "multi-24",
+"skipped": true
+},
+{
+"id": "multi-24",
+"skipped": true
+},
+{
+"id": "multi-22",
+"tag": "body",
+"fits": false,
+"evidence": "Colin praised my write up of the contamination scare."
+},
+{
+"id": "multi-22",
+"skipped": true
+},
+{
+"id": "distractor-089",
+"skipped": true
+},
+{
+"id": "distractor-058",
+"tag": "sleepout",
+"fits": false,
+"evidence": "Window cleaner knocked right at teatime."
+},
+{
+"id": "clear-swim-09",
+"skipped": true
+},
+{
+"id": "distractor-093",
+"skipped": true
+}
+]
+}

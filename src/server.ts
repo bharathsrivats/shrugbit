@@ -568,20 +568,26 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       const first = sp.tagTop[0] ? byId.get(sp.tagTop[0]) : undefined;
       const ev = sp.tagEvidence;
       // The person's second switch (helper-locked, 2026-12-02): an agreement for one of their own tags is offered in a locked area too.
-      // It is still only offered: nothing is delivered without their own tap.
-      if (wide && first && ev && first.custom && agreed(sp)?.tag === first.id && choices.some(c => c.tag === first.id)) return { tag: first.id, name: first.name, reason: helperReason(first.name), helper: true };
+      // It is still only offered: nothing is delivered without their own tap. It loosens only for a tag filed in a locked area (or a
+      // sensitive one); an everyday tag keeps every rule below, so a line in or near a locked area keeps "Keep private" as its default
+      // (audit A5, 2 December).
+      // The helper's agreement: the sorter's first guess, or (3 December) its second guess when the first was turned down.
+      const ag = agreed(sp);
+      const pick = ag ? byId.get(ag.tag) : undefined;
+      const lockedKind = !!pick && (pick.sensitive || (!!pick.silo && SILO_INFO[pick.silo].posture === 'locked'));
+      if (wide && pick && lockedKind && ev && pick.custom && choices.some(c => c.tag === pick.id)) return { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true };
       if (!first || !ev || first.sensitive || lockDoubt || context.length) return undefined;
       // One eligibility rule for every page that offers a suggestion (pair.ts): with the second sorting model's evidence stored, both must put the same tag clearly ahead.
       const clear = suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) === first.id;
-      const helped = !clear && first.custom && agreed(sp)?.tag === first.id;
+      const helped = !clear && !!pick && pick.custom && !pick.sensitive;
       if (!clear && !helped) return undefined;
       if (SILO_INFO[sp.silo].posture === 'locked' || sp.detections.some(d => SILO_INFO[d.silo].posture === 'locked')) return undefined;
       if (sp.model && (SILO_INFO[sp.model.silo].posture === 'locked' || (sp.model.adj && SILO_INFO[sp.model.adj.silo].posture === 'locked'))) return undefined;
+      if (helped && pick) return choices.some(c => c.tag === pick.id) ? { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true } : undefined;
       if (!choices.some(c => c.tag === first.id)) return undefined;
       // Said from the person's own tag (its name and description) and a count, never from another sentence of their notes.
       const d = first.description.trim();
       const n = filed.get(first.id) ?? 0;
-      if (helped) return { tag: first.id, name: first.name, reason: helperReason(first.name), helper: true };
       const reason = `Best match among your tags: ${first.name}${d ? ` ("${d.length > 80 ? `${d.slice(0, 77)}...` : d}")` : ''}.${n ? ` You have filed ${n} sentence${n === 1 ? '' : 's'} under ${first.name}.` : ''}`;
       return { tag: first.id, name: first.name, reason };
     };

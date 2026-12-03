@@ -4,38 +4,24 @@
 
 <p align="center">Alpha. Mac only. No outside audit.</p>
 
-<p align="center"><a href="https://shrugbit.com/keynote/"><b>Watch the keynote</b></a> (14 slides, arrow keys) &#183; <a href="https://shrugbit.com">shrugbit.com</a></p>
-
-<p align="center"><a href="https://shrugbit.com">shrugbit.com</a> · <a href="https://shrugbit.com/keynote/">Keynote</a> · <a href="https://doi.org/10.5281/zenodo.24724498">DOI 10.5281/zenodo.24724498</a> · <a href="#try-it-now-nothing-to-install">Try it</a> · <a href="#how-well-it-works-in-english">Results</a> · <a href="#limits-stated-plainly">Limits</a> · <a href="#install">Install</a> · <a href="docs/ONE-PAGER.md">One page</a> · <a href="docs/WHITEPAPER.md">White paper</a></p>
-
+<p align="center"><a href="https://shrugbit.com"><b>shrugbit.com</b></a> · <a href="https://shrugbit.com/keynote/">Keynote</a> · <a href="https://doi.org/10.5281/zenodo.24724498">DOI 10.5281/zenodo.24724498</a> · <a href="#try-it-now-nothing-to-install">Try it</a> · <a href="#how-well-it-works-in-english">Results</a> · <a href="#limits-stated-plainly">Limits</a> · <a href="#install">Install</a> · <a href="docs/EVALUATOR.md">Evaluator pack</a> · <a href="docs/WHITEPAPER.md">White paper</a></p>
 
 **AI apps ask. Shrugbit answers or shrugs.**
 
-**The promise.** Shrugbit is a gate on your own Mac, between what you have written about yourself and the AI apps you use. Each app reads only the sentences in the areas you opened for it. Everything else gets a shrug, ¯\\\_(ツ)\_/¯: one plain refusal, built to be the same whether the app's guess about you was right or wrong, so a refusal teaches it nothing. What you opened, it answers, and every read is written down. There is no account, no cloud service of ours and no tracking.
+**The promise.** A gate on your own Mac, between what you have written about yourself and the AI apps you use. An app reads a sentence only if you opened every area that sentence touches. Everything else gets a shrug, ¯\\\_(ツ)\_/¯: one plain refusal, built to be the same whether the app's guess about you was right or wrong, so a refusal teaches it nothing. Every read is written down. No account, no cloud service of ours, no tracking.
 
-**One number.** On the first run of an attack set written without sight of the code, twin vaults that differ only in what the app may not see gave the same answer to 242 of 243 app-side attacks and ordinary requests; the one difference was fixed (control 177). The set and its record are kept outside this repository ([the proof table](#proof)).
+**One number.** Sorting is cautious, so many sentences wait for your yes. An experimental helper on your Mac, on by default only when qwen3:14b or qwen3:8b is already installed, suggests a tag only when its model agrees with one of the sorter's two best guesses: on a fresh blind set, with a 14B model, it was right on 98 of 99 suggestions and covered 98 of the 162 waiting sentences that carry a tag it may offer, against 130 of 199 right for the sorter alone ([record](bench/results/helper-blind-v11-2026-12-03/README.md)).
 
-**Fewer wrong guesses.** The gate holds because the sorter is cautious, so some sentences wait for your yes. An experimental helper, on by default only when qwen3:14b or qwen3:8b is already installed on this computer, suggests tags only when a model on your Mac agrees with the sorter: on a fresh blind set with a 14B model it was right on 55 of 56 offered, against 83 of 124 for the sorter alone ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
+**The limit.** The helper covers part of what waits, measured on one made-up person; the rest keeps waiting and reaches no app. A short number such as a PIN, sent through a tool, can still be told right from wrong. Alpha, Mac only, tested by the project on sample people, no outside audit. [All limits](#limits-stated-plainly).
 
-**To try the helper.** Install [Ollama](https://ollama.com) yourself; Shrugbit does not install it. Then let Shrugbit show what it uses and download only what you say yes to, or do it by hand. With qwen3:14b or qwen3:8b already installed and no choice of yours saved, the helper is on; `shrugbit helper off` keeps it off.
+**Set it up** on a Mac with [Node.js](https://nodejs.org) 20.19 or newer:
 
-```bash
-shrugbit models status            # Ollama found or not; each model with its size, licence and whether it is here
-shrugbit models install qwen3:14b # shows size and licence, downloads through Ollama only after you type yes
-# by hand instead:
-ollama pull qwen3:14b             # or qwen3:8b (both Apache License 2.0; models status shows the sizes)
-shrugbit helper status
-```
+1. Install [Ollama](https://ollama.com) and open it once. Shrugbit does not install it for you.
+2. Build Shrugbit: `git clone https://github.com/bharathsrivats/shrugbit.git shrugbit && cd shrugbit && sh install.sh`
+3. Get its models: `~/Shrugbit/bin/shrugbit models install`. It shows each model's size and licence and downloads only after you type yes. For the helper, add `qwen3:14b` (or the smaller `qwen3:8b`).
+4. Double-click `Start Shrugbit demo.command` in the `Shrugbit` folder in your home folder: a practice vault with a sample person. `Start Shrugbit.command` opens your own.
 
-**Locked areas, if you choose.** A second switch, `shrugbit helper locked on` (off by default, for a model on your own computer), lets the helper suggest your own tags in the locked areas too: health, money, identity and beliefs. You still approve each one. On the blind set with every tag counted, the 14B helper was right on 115 of 116; the switch itself has tests but no benchmark run of its own yet. ([record](bench/results/helper-blind-v10-2026-12-02/README.md)).
-
-**The honest limit.** The helper covers only part of what waits: about half of the waiting sentences that carry an everyday tag got a suggestion; the rest wait and reach no app. A short number such as a PIN, sent through a tool, can still be told right from wrong. Alpha, Mac only, tested by the project on sample people, no outside audit. [All limits](#limits-stated-plainly).
-
-Tell Shrugbit about yourself once, in your own words. The AI you already use still writes the answers, from only the slice you allowed. Finding the right notes, on an earlier build (English, sample people, one Mac, the build of 26 November 2026, not measured again on the release build): one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes came back.
-
-**[Technical specification](docs/SPEC.md)**: every part, every rule and every measured figure, for people who want the engineering.
-
-**Who it is for:** people who use AI apps and do not want each one holding its own copy of their life, and people who build such apps. **Try it in two minutes, nothing installed:** download or clone this repository and open `site/guard/index.html` in a browser; it runs on your own text and reaches nothing. **Run it for real:** a Mac, Node.js and Terminal, see [Install](#install). Alpha, provided as is, with no support.
+Nothing to install: open [`site/guard/index.html`](site/guard/index.html) from a clone, type your own never-share items, and see what an AI would receive. Weighing it for a company: [the evaluator pack](docs/EVALUATOR.md). The engineering: [the specification](docs/SPEC.md).
 
 ## What it does for you
 
@@ -84,7 +70,7 @@ The real app, with a sample person and sample apps.
 Accuracy and benchmarks of record are for English. Other languages are experimental.
 
 <!-- ENGLISH_RESULT: from the run of record on set 2 (bench/results/ask-english2-2026-11-26.md). -->
-**Finding the right notes: 158 of 160.** Eight sample people writing in English, one run on the build of 26 November 2026 (8377a709 in the development record; not measured again on the release build), one search with each question as written ([the record](bench/results/ask-english2-2026-11-26.md)). The search rule of that build was chosen after seeing, as totals only, a stricter build read 128 of 160 on the same set. Three of the four bars written before the run are met; zero keyword-fallback searches is missed (3).
+**Finding the right notes: 158 of 160.** Eight sample people writing in English, one run on the build of 26 November 2026 (8377a709 in the development record), one search with each question as written ([the record](bench/results/ask-english2-2026-11-26.md)). Re-run on 3 December 2026 on the release build 0.1.0 and on the current build: the same 158 of 160, question by question ([the re-run](bench/results/ask-english2-rerun-2026-12-03.md); the set had been run before, so it shows the result held, not a fresh measure). The search rule of that build was chosen after seeing, as totals only, a stricter build read 128 of 160 on the same set. Three of the four bars written before the run are met; zero keyword-fallback searches is missed (3).
 
 | Measure | Bar written before the run | Result | Met |
 |---|---|---|---|
@@ -113,10 +99,10 @@ A replay on development data (the three v9 sets, several languages), shown besid
 
 ## Four fair objections
 
-- **"It asks too much."** True today: sorting waits for your tap far more often than its own bar allows (the gate A1 rows under [Status](#status)). What is built against it: questions only about lines an app looked for, one tap for a batch of alike lines, and an experimental helper (on by default only when qwen3:14b or qwen3:8b is already installed on this computer) that offers a tag only when a model on your Mac and the sorter agree (on a fresh blind set it was right on 55 of 56 offered with a 14B model; details under the limits below).
+- **"It asks too much."** True today: sorting waits for your tap far more often than its own bar allows (the gate A1 rows under [Status](#status)). What is built against it: questions only about lines an app looked for, one tap for a batch of alike lines, and an experimental helper (on by default only when qwen3:14b or qwen3:8b is already installed on this computer) that offers a tag only when a model on your Mac agrees with one of the sorter's two best guesses (on the latest fresh blind set it was right on 98 of 99 offered with a 14B model, and about 6 in 10 of the waiting sentences that carry a tag got a right suggestion; details under the limits below).
 - **"Five parts dilute one idea."** The idea is the gate and its matching refusal. The vault, Guard and the Iron Chest are that gate at work. Proofs and the private market are previews on stand-ins, labelled as such wherever they appear ([Five parts](#five-parts)).
 - **"It is hard to start."** It is: a Mac, Node.js, Terminal and two small local models. A menu-bar app exists but is not signed for other Macs. The pages under [Try it now](#try-it-now-nothing-to-install) need none of that.
-- **"The headline figure is from an earlier build."** Yes. The retrieval result of record (158 of 160) was measured on the build of 26 November 2026 and not again on the release build; it says so wherever it is quoted.
+- **"The headline figure is from an earlier build."** It was. The retrieval result of record (158 of 160) was measured on the build of 26 November 2026; re-run on 3 December 2026 on the release build 0.1.0 and on the current build, it gave the same 158 of 160, question by question. That re-run is on a set already used, so it shows the figure held between builds, not a fresh measure ([the re-run](bench/results/ask-english2-rerun-2026-12-03.md)).
 
 ## Limits, stated plainly
 
@@ -135,7 +121,7 @@ Where it runs, and where it does not:
 - **A rented server is a backup and a read-only standby, never your vault** (experimental: tested against stand-ins, not yet on the real ones). It keeps a sealed copy and, with standby on, a sealed read-only copy of what your chosen apps may read, so they can read while your Mac is off. It cannot open or run your vault, it cannot answer questions (the model is on your Mac), and a copy can be up to 15 minutes behind while the Mac runs. While the copy is open, whoever controls the server could read it from memory. Standby was tested against stand-ins, not yet on a real server.
 - **The on-device answers are experimental and off by default**, because the small model alone answered fewer questions than an AI app reading what you shared (9 of 20, 11 of 20 and 9 of 20 on three blind persons against 19 of 20 for a stand-in AI app reading the shared document on one blind person, on earlier code; then 90 of 201 on ten persons on the final build before the change, with 16 of 201 answered wrongly by fact).
 - **What an AI writes from your notes is not measured on ten people yet.** Only the retrieval is (183 of 201, bar of 95% not met), and the one blind person for the connected app is on earlier code.
-- **Sorting asks you a lot at first.** On one sample set, 69.3% of sentences waited under the strictest setting with all ten custom tags handed to apps; asked only about the tags a connected app looks for, the replayed share was 12.2% to 33.8% (development data). Measured once on a fresh blind set (2 December 2026, one made-up person), the helper with a 14B model was right on 55 of 56 suggestions it offered, against 83 of 124 for the sorter's own first guess alone; with an 8B model, 55 of 62. It offers fewer suggestions, and the rest keep waiting and reach no app. ([the blind record](bench/results/helper-blind-v10-2026-12-02/README.md); [the development runs](bench/results/caretaker-proxy-2026-12-01/README.md)). That helper is in this build as an experiment, on by default only when qwen3:14b or qwen3:8b is already installed on this computer and off once you turn it off (`shrugbit helper on|off`, or the Review page with Advanced features on): it only suggests, and nothing reaches an app until you approve the card. The model is one you name and have already installed; a larger model is your own choice and responsibility, and keeping it private and under your control is yours to see to. In an earlier run on one sample person, 44 of the person's 99 lines waited for a yes or no before any app could read them ([the sorting record](bench/results/ask-fresh3-2026-11-20-sorting.md)).
+- **Sorting asks you a lot at first.** On one sample set, 69.3% of sentences waited under the strictest setting with all ten custom tags handed to apps; asked only about the tags a connected app looks for, the replayed share was 12.2% to 33.8% (development data). Measured once on a fresh blind set (3 December 2026, set v11, one made-up person), the helper with a 14B model, asking about the sorter's second guess when it turned the first down, was right on 98 of 99 suggestions it offered and gave a right suggestion for 98 of the 162 waiting sentences that carry a tag it may offer (89 of 162 with the first guess alone), against 130 of 199 right for the sorter's own first guess alone; with an 8B model, 96 of 98. The other 64 keep waiting for your tap and reach no app. ([the blind record](bench/results/helper-blind-v11-2026-12-03/README.md); [the first blind record, 55 of 56](bench/results/helper-blind-v10-2026-12-02/README.md); [the development runs](bench/results/caretaker-proxy-2026-12-01/README.md)). That helper is in this build as an experiment, on by default only when qwen3:14b or qwen3:8b is already installed on this computer and off once you turn it off (`shrugbit helper on|off`, or the Review page with Advanced features on): it only suggests, and nothing reaches an app until you approve the card. The model is one you name and have already installed; a larger model is your own choice and responsibility, and keeping it private and under your control is yours to see to. In an earlier run on one sample person, 44 of the person's 99 lines waited for a yes or no before any app could read them ([the sorting record](bench/results/ask-fresh3-2026-11-20-sorting.md)).
 
 <details>
 <summary><b>Where it is weak, measured the same way</b>: secrets, tags, profile drafts, prompt injection</summary>
@@ -166,7 +152,7 @@ Life changes daily, and a vault that only changes when you type gets stale. Shru
 
 - **Suggest a memory.** When the connection allows it, a connected app can suggest something worth remembering (`propose_memory`). Nothing is saved until you approve it.
 - **A note of its own.** When the connection allows it, each connection keeps one small note about you, stored apart from your notes. Every write is a numbered version you can read and undo, and the note reaches your own notes only when you promote lines. The full rules are in the [app makers guide](docs/FOR-APP-MAKERS.md).
-- **Helper (experimental, on by default only when qwen3:14b or qwen3:8b is already installed on this computer).** A language model on your computer reads a sentence that waits and names at most two of your own tags for it. Its answer is kept only when the sorter's own first guess is among them, and then that guess is shown pre-selected on the Review page. It never delivers anything: you approve each card. Details and the measurement: [`docs/STEWARD.md`](docs/STEWARD.md).
+- **Helper (experimental, on by default only when qwen3:14b or qwen3:8b is already installed on this computer).** A language model on your computer checks the sorter's first guess for a sentence that waits and, only if it turns that down, the sorter's second guess. A guess is kept only when the model says it fits and points at the words of the sentence that show it, and then that guess is shown pre-selected on the Review page. It never delivers anything: you approve each card. Details and the measurement: [`docs/STEWARD.md`](docs/STEWARD.md).
 - **Caretaker (experimental, off by default).** You can point your own private agent at Shrugbit to help sort sentences. A change that makes something more private applies at once. A change to area, tags or sharing is a suggestion that waits for you.
 - **Design, not built:** a private assistant, run by you or by a trusted provider in a private environment, that reads your mail and notes, removes sensitive details and files updates with tags through these doors. It would sit deliberately outside Shrugbit, which stays the gate layer. Whoever builds or hosts such a caretaker carries the duty of care for it. Commercial use of Shrugbit's interfaces needs a licence (see [LICENSE](LICENSE)).
 
@@ -190,6 +176,18 @@ ollama pull mxbai-embed-large
 Or `shrugbit models install`, once Shrugbit is installed: it lists each model with its size and licence (embeddinggemma: Gemma Terms of Use; mxbai-embed-large: Apache License 2.0) and downloads through Ollama only after you type yes.
 
 The second model is optional but recommended; [what it changes](#install-and-server-details).
+
+**The helper (experimental).** With qwen3:14b or qwen3:8b already installed and no choice of yours saved, the helper is on; `shrugbit helper off` keeps it off. Shrugbit does not install Ollama, and downloads a model only after you type yes.
+
+```bash
+shrugbit models status            # Ollama found or not; each model with its size, licence and whether it is here
+shrugbit models install qwen3:14b # shows size and licence, downloads through Ollama only after you type yes
+# by hand instead:
+ollama pull qwen3:14b             # or qwen3:8b (both Apache License 2.0; models status shows the sizes)
+shrugbit helper status
+```
+
+**Locked areas, if you choose.** A second switch, `shrugbit helper locked on` (off by default, for a model on your own computer), lets the helper suggest your own tags in the locked areas too: health, money, identity and beliefs. You still approve each one. On the blind set with every tag counted, the 14B helper was right on 134 of 136; the switch itself has tests but no benchmark run of its own yet ([record](bench/results/helper-blind-v11-2026-12-03/README.md)).
 
 ```bash
 git clone https://github.com/bharathsrivats/shrugbit.git shrugbit && cd shrugbit

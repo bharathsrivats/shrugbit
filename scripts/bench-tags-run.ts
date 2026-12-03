@@ -106,6 +106,7 @@ async function loadSet(): Promise<{ items: Item[]; tags: UserTag[]; errors: stri
   if (SET === 'v8') { const m = await import('./bench-tags-v8.js'); return { items: m.TAG_ITEMS_V8 as Item[], tags: m.USER_TAGS_V8, errors: m.validateTagsV8() }; }
   if (SET === 'v9a') { const m = await import('./bench-tags-v9a.js'); return { items: m.TAG_ITEMS_V9A as Item[], tags: m.USER_TAGS_V9A, errors: m.validateTagsV9A() }; }
   if (SET === 'v10') { const m = await import('./bench-tags-v10.js'); return { items: m.TAG_ITEMS_V10 as Item[], tags: m.USER_TAGS_V10, errors: m.validateTagsV10() }; }
+  if (SET === 'v11') { const m = await import('./bench-tags-v11.js'); return { items: m.TAG_ITEMS_V11 as Item[], tags: m.USER_TAGS_V11, errors: m.validateTagsV11() }; }
   if (SET === 'v9b') { const m = await import('./bench-tags-v9b.js'); return { items: m.TAG_ITEMS_V9B as Item[], tags: m.USER_TAGS_V9B, errors: m.validateTagsV9B() }; }
   if (SET === 'v9c') { const m = await import('./bench-tags-v9c.js'); return { items: m.TAG_ITEMS_V9C as Item[], tags: m.USER_TAGS_V9C, errors: m.validateTagsV9C() }; }
   if (SET === 'v6') { const m = await import('./bench-tags-v6.js'); return { items: m.TAG_ITEMS_V6 as Item[], tags: m.USER_TAGS_V6, errors: m.validateTagsV6() }; }

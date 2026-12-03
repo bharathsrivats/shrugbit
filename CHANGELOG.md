@@ -4,6 +4,8 @@ What changed for a person using Shrugbit, newest first. Every line points at the
 
 ## Unreleased
 
+- The helper now asks about the sorter's second guess when its model turns the first guess down; the guess is still kept only when the model says it fits and points at the sentence's own words, and it stops counting when either guess changes (HELP-1). Measured once on a fresh blind set (3 December 2026, v11): with a 14B model, 98 of 99 suggestions right, and 98 of the 162 waiting sentences that carry an offerable tag got a right suggestion (89 with the first guess alone) ([record](bench/results/helper-blind-v11-2026-12-03/README.md)).
+- The locked-areas switch now loosens only for tags in the locked areas: an everyday tag guessed for a line in or near a locked area is no longer pre-selected, and "Keep private" stays the default there (HELP-1, audit A5).
 - The helper is on by default when qwen3:14b (else qwen3:8b) is already installed on this computer's model server; otherwise off. Turning it off keeps it off; a damaged setting is off; a restore saves it as off; nothing is downloaded by itself. The locked-areas switch stays off by default. The Review page card says why it is on or off (HELP-1).
 - `shrugbit models status|install`: checks for Ollama (says how to install it; never installs it), lists the models Shrugbit uses with size and licence, and downloads one only after you type yes, through Ollama on this computer (HELP-1).
 

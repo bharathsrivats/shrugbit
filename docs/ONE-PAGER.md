@@ -37,7 +37,7 @@ People pay nothing. In the market it is built for, the askers pay, and they pay 
 
 ## Results of record
 
-On sample people writing in English, on the build of 26 November 2026, one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes were returned. The search rule was chosen after seeing, as totals only, a stricter build read 128 of 160 on the same set; the figures were not measured again on the release build. One bar set before that run is missed: 3 searches fell back to keywords, where the bar is none.[^english] Every number, method and limit is in the [specification](SPEC.md), Appendix C.
+On sample people writing in English, on the build of 26 November 2026, one search put every needed note in its top five for 158 of 160 questions, and 0 of 32 locked notes were returned. The search rule was chosen after seeing, as totals only, a stricter build read 128 of 160 on the same set; re-run on 3 December 2026 on the release build 0.1.0 and the current build, on the same set already used, the figures were the same, question by question. One bar set before that run is missed: 3 searches fell back to keywords, where the bar is none.[^english] Every number, method and limit is in the [specification](SPEC.md), Appendix C.
 
 ## Live, experimental, next
 

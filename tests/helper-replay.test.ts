@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { helperGate, helperQuestion, helperSystem, helperVerdict, type HelperAnswer } from '../src/connect/helper.js';
+import { helperGate, helperPlan, helperQuestion, helperSystem, helperVerdict, type HelperAnswer } from '../src/connect/helper.js';
 
 const DIR = path.join(__dirname, '..', 'bench', 'results', 'caretaker-proxy-2026-12-01');
 const read = <T>(f: string): T => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) as T;
@@ -87,3 +87,47 @@ describe('the product\'s question, replayed on its stored answers', () => {
   });
 });
 
+
+// The second guess (3 December 2026), replayed through the product's own order of questions (helperPlan) and verdict (helperVerdict)
+// on stored answers: the first-guess answers of the 2 December runs and the second-guess answers asked only where those turned the
+// first guess down. Development data: set v10 is spent (it was measured once, on 2 December).
+const SECOND_CASES = [
+  ['development data, set v10', 'helper-blind-v10-2026-12-02', 'helper-tune-2026-12-03', 'v10', [
+    ['qwen3:14b', { offered: 140, right: 139, wrong: 1 }], ['qwen3:8b', { offered: 143, right: 134, wrong: 9 }]]],
+  // The result of record (bench/results/helper-blind-v11-2026-12-03/README.md), all ten tags counted.
+  ['blind set v11, first run', 'helper-blind-v11-2026-12-03', 'helper-blind-v11-2026-12-03', 'v11', [
+    ['qwen3:14b', { offered: 136, right: 134, wrong: 2 }], ['qwen3:8b', { offered: 145, right: 141, wrong: 4 }]]],
+] as const;
+for (const [label, firstDir, secondDir, set, models] of SECOND_CASES) describe(`the second guess, replayed through the product's plan (${label})`, () => {
+  const BLIND = path.join(__dirname, '..', 'bench', 'results', firstDir);
+  const DEV = path.join(__dirname, '..', 'bench', 'results', secondDir);
+  type Ans = Partial<HelperAnswer> & { id: string; tag?: string; skipped?: boolean; error?: string };
+  const w = json<Waiting>(path.join(BLIND, `waiting-${set}.json`));
+  const rows = w.rows.filter(r => r.held);
+  const users = new Set(w.userTags);
+  it.each(models.map(([m, want]) => [m, `${set}-${m.replace(':', '-')}-verify+strict+title.json`, `${set}-${m.replace(':', '-')}-second.json`, want] as const))('%s', (model, firstFile, secondFile, want) => {
+    const one = json<{ answers: Ans[] }>(path.join(BLIND, 'raw', firstFile)).answers;
+    const two = json<{ model: string; answers: Ans[] }>(path.join(DEV, 'raw2', secondFile));
+    expect(two.model).toBe(model);
+    expect(one.map(a => a.id)).toEqual(rows.map(r => r.id));
+    expect(two.answers.map(a => a.id)).toEqual(rows.map(r => r.id));
+    const ok = (a: Ans | undefined): HelperAnswer | null => (!a || a.skipped || a.error || typeof a.fits !== 'boolean' || typeof a.evidence !== 'string' ? null : { fits: a.fits, evidence: a.evidence });
+    let asked2 = 0;
+    const offer = rows.map((r, k) => {
+      const first = users.has(r.top[0]) ? r.top[0] : null;
+      if (!first) return null;
+      const second = r.top.slice(1, 3).find(t => t !== first && users.has(t)) ?? null;
+      for (const step of helperPlan({ first, firstName: '', second, secondName: '' }, [model])) {
+        const a = step.second ? two.answers[k] : one[k];
+        if (step.second) { asked2++; expect(a.tag).toBe(step.tag); }
+        const t = helperVerdict(ok(a), r.text, step.tag);
+        if (t) return t;
+      }
+      return null;
+    });
+    // Every second-guess question the plan asks has a stored answer, and no other was asked.
+    expect(asked2).toBe(two.answers.filter(a => !a.skipped).length);
+    const s = score(offer, rows.map(r => r.truth));
+    expect({ offered: s.offered, right: s.right, wrong: s.wrong }).toEqual(want);
+  });
+});

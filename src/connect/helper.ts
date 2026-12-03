@@ -1,8 +1,8 @@
 /**
  * Helper (experimental, 2026-12-02): a language model on this computer is asked one question about a sentence that waits for the
  * person's tap: does the tag sorter's own first guess fit it, and which words of the sentence show that? The guess is kept as a
- * suggestion only when the model says yes and the words it points at are in the sentence. The Review page then shows the guess
- * pre-selected; nothing else changes.
+ * suggestion only when the model says yes and the words it points at are in the sentence. Only when it says no is the same question
+ * asked about the sorter's second guess (3 December 2026). The Review page then shows the kept guess pre-selected; nothing else changes.
  *
  * What it guarantees:
  *  - Behind its own switch. With no saved choice it is on only while a supported model (qwen3:14b, else qwen3:8b) is already installed
@@ -16,13 +16,14 @@
  *    never a line read as an instruction to an AI, never a locked or closed area, never a line the person already decided; and only one
  *    whose first guess is one of the person's own everyday tags (a made tag, not in a locked area).
  *  - The model is given the person's own everyday tags (name, description, up to four of the examples they wrote), the note's title and
- *    the sentence before and after in the same note, each only if it passes the same checks, and the sorter's first guess. Nothing else.
+ *    the sentence before and after in the same note, each only if it passes the same checks, and the sorter's guess to check. Nothing else.
  *  - The model runs through the model server on this computer. A server elsewhere is used only under the existing rule
  *    (SHRUGBIT_REMOTE_MODEL_OK=1, never for private notes), and a model that forwards to a cloud service is never used. The model is
  *    one the person names or a supported one already installed; Shrugbit downloads a model only when the person says yes
  *    (shrugbit models install), never by itself.
  *  - What is kept for an agreement: the tag, the model's name, the time, and a keyed code of the sentence's words (not the words). It
- *    stops counting when the words, the person's tags or the sorter's first guess change. No agreement, an empty or unreadable answer,
+ *    stops counting when the words, the person's tags or the sorter's first guess change (a second guess also when it leaves the sorter's
+ *    three best). No agreement, an empty or unreadable answer,
  *    a timeout: nothing is kept.
  *  - Every run is written to the decisions log as counts (how many sentences it looked at, how many it offered), never the words.
  */
@@ -44,10 +45,10 @@ import { GRANTABLE, type Grant } from './grants.js';
 import { sortableWithContext } from './caretaker.js';
 
 /** The words next to the switch. */
-export const HELPER_LABEL = 'Helper (experimental): a language model on this computer checks the sorter\'s first guess for a sentence that waits; the guess is suggested only when the model agrees and points at the words that show it; on when a supported model is already on this computer, unless you turn it off';
+export const HELPER_LABEL = 'Helper (experimental): a language model on this computer checks the sorter\'s first guess for a sentence that waits, and its second guess only if the first is turned down; a guess is suggested only when the model agrees and points at the words that show it; on when a supported model is already on this computer, unless you turn it off';
 export const HELPER_NOTE = 'It only suggests. Nothing reaches an app until you approve it, and a wrong suggestion you approve without reading files that sentence under the wrong tag. The model you name reads the waiting sentences it is allowed to see; choosing it, and keeping it private, is yours to see to.';
 /** The reason shown with a suggestion that came this way. */
-export const helperReason = (tagName: string): string => `Your helper model and the sorter agree: ${tagName}.`;
+export const helperReason = (tagName: string, second = false): string => (second ? `Your helper model chose the sorter's second guess: ${tagName}.` : `Your helper model and the sorter agree: ${tagName}.`);
 
 const SWITCH = 'helper.json';
 const MODEL = 'helper-model.json';
@@ -208,7 +209,9 @@ function scope(wide = false): Grant {
   };
 }
 
-export interface HelperCandidate { fileId: string; key: string; share: Grant['scope']['shares'][number]; text: string; first: string; firstName: string; title: string; before: string; after: string }
+export interface HelperCandidate { fileId: string; key: string; share: Grant['scope']['shares'][number]; text: string; first: string; firstName: string; title: string; before: string; after: string;
+  /** The sorter's next guess among its three best that is one of the same tags, asked about only when the first is turned down (3 December 2026). */
+  second: string | null; secondName: string }
 
 /** May these words be shown to the model as context? Nothing that holds a secret or an Iron Chest value. Fail closed. */
 function plain(text: string, root?: string): boolean {
@@ -234,7 +237,8 @@ export function helperCandidates(root?: string, wide = helperWide(root)): Helper
     const before = b0 && !sign(b0) ? b0 : null;
     const after = a0 && !sign(a0) ? a0 : null;
     const titleOk = !a.titleHeld && plain(a.file.title, root) && (wide || !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked'));
-    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)' });
+    const second = s.tagTop.slice(1, 3).find(t => t !== s.tagTop[0] && tags.has(t)) ?? null;
+    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)', second, secondName: second ? tags.get(second)!.name : '' });
   }
   return out;
 }
@@ -275,7 +279,8 @@ export function parseHelperReply(content: string): HelperAnswer | null {
   return typeof fits === 'boolean' && typeof evidence === 'string' ? { fits, evidence } : null;
 }
 
-export interface HelperEvidence { tag: string; model: string; at: string; text: string; tags: string }
+/** `first`: present when the tag is the sorter's second guess, and then the first guess it was asked after; the agreement counts only while both are unchanged. */
+export interface HelperEvidence { tag: string; model: string; at: string; text: string; tags: string; first?: string }
 interface Store { v: 1; items: Record<string, HelperEvidence> }
 
 const textCode = (root: string | undefined, text: string): string => vaultCode(root, 'helper-sentence', text).slice(0, 32);
@@ -316,8 +321,9 @@ export function helperAgreement(root?: string): (sp: Pick<SpanView, 'key' | 'tex
     try {
       const e = Object.prototype.hasOwnProperty.call(items, sp.key) ? items[sp.key] : null;
       if (!e || typeof e.tag !== 'string' || typeof e.text !== 'string' || e.tags !== version) return null;
-      if (sp.tagTop[0] !== e.tag || e.text !== textCode(root, sp.text)) return null;
-      return e;
+      if (e.text !== textCode(root, sp.text)) return null;
+      if (e.first === undefined) return sp.tagTop[0] === e.tag ? e : null;
+      return typeof e.first === 'string' && sp.tagTop[0] === e.first && e.tag !== e.first && sp.tagTop.slice(1, 3).includes(e.tag) ? e : null;
     } catch { return null; }
   };
 }
@@ -353,6 +359,23 @@ export function helperCounts(root?: string): { runs: number; looked: number; off
   } catch { return null; }
 }
 
+/** One question the helper asks: which tag, of which model, and whether it is the sorter's second guess. */
+export interface HelperStep { tag: string; name: string; model: string; second: boolean }
+/**
+ * The order of the questions about one sentence (3 December 2026): the sorter's first guess, of each model in turn; then, only if no
+ * model agreed, its second guess the same way. The first agreement ends it. The tag asked about is always one of the sorter's own
+ * guesses; a model never adds a tag.
+ */
+export function helperPlan(c: Pick<HelperCandidate, 'first' | 'firstName' | 'second' | 'secondName'>, models: readonly string[]): HelperStep[] {
+  const out: HelperStep[] = models.map(model => ({ tag: c.first, name: c.firstName, model, second: false }));
+  if (c.second && c.second !== c.first) for (const model of models) out.push({ tag: c.second, name: c.secondName, model, second: true });
+  return out;
+}
+/** The models asked, in order: the one named or found. */
+export function helperModels(model: string, _installed: readonly string[], _root?: string, _env: NodeJS.ProcessEnv = process.env): string[] {
+  return [model];
+}
+
 export interface HelperRun {
   /** False when nothing could be asked (off, no model, model server away or not allowed, decisions unreadable). */
   ok: boolean;
@@ -360,7 +383,7 @@ export interface HelperRun {
   looked: number;
   /** Agreements stored. */
   offered: number;
-  /** Calls that failed or timed out (no suggestion for them). */
+  /** Questions to the model that failed or timed out (no suggestion from them). */
   failed: number;
   /** Eligible sentences left for another run. */
   left: number;
@@ -400,12 +423,13 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
     if (!all) return none('Your sorting decisions or closed areas cannot be read, so the helper looked at nothing.');
     const version = tagsVersion(root);
     const agreed = helperAgreement(root);
-    const mark = (c: HelperCandidate) => `${c.key}\u0000${version}\u0000${c.first}\u0000${model}`;
-    const todo = all.filter(c => mayProcess(c.share, ep) && !opts.asked?.has(mark(c)) && !agreed({ key: c.key, text: c.text, tagTop: [c.first] }));
+    const mark = (c: HelperCandidate) => `${c.key}\u0000${version}\u0000${c.first}\u0000${c.second ?? ''}\u0000${model}`;
+    const todo = all.filter(c => mayProcess(c.share, ep) && !opts.asked?.has(mark(c)) && !agreed({ key: c.key, text: c.text, tagTop: [c.first, c.second ?? ''] }));
     if (!todo.length) return none('Nothing waits that the helper may look at.', true);
     const m = await discover(ep, env);
     if (!m.reachable) return none(`${m.busy ? 'The model server did not answer in time' : 'The model server is not running'}. Nothing was asked and nothing was stored.`);
     if (!m.installed.some(n => n === model || n === `${model}:latest`)) return none(`The model ${model} is not on this computer${ep.local ? '' : '\'s model server'}. Nothing is downloaded by itself; install it (shrugbit models install asks first) or name another. Nothing was asked.`);
+    const models = helperModels(model, m.installed, root, env);
     const limit = Math.max(1, Math.min(10_000, Math.floor(Number(opts.limit)) || 25));
     const batch = todo.slice(0, limit);
     const { system, schema } = helperPrompt(root);
@@ -417,16 +441,23 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
       // Switched off, or the tags changed, while it ran: stop; nothing more is asked or stored.
       if (!helperOn(root) || tagsVersion(root) !== version) break;
       looked++;
-      let answer: HelperAnswer | null = null;
-      try {
-        const r = await chat(model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion(c) }], { schema, timeoutMs, numPredict: 300, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
-        answer = parseHelperReply(r.content);
-        inARow = 0;
-      } catch { failed++; inARow++; }
+      // The sorter's first guess, then (only when it was turned down) its second guess; each asked of the models in turn until one
+      // agrees. The first agreement is kept and nothing more is asked about this sentence.
+      let got: { tag: string; model: string; second: boolean } | null = null;
+      for (const step of helperPlan(c, models)) {
+        if (inARow >= 3) break;
+        let answer: HelperAnswer | null = null;
+        try {
+          const r = await chat(step.model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion({ ...c, first: step.tag, firstName: step.name }) }], { schema, timeoutMs, numPredict: 300, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
+          answer = parseHelperReply(r.content);
+          inARow = 0;
+        } catch { failed++; inARow++; }
+        const tag = helperVerdict(answer, c.text, step.tag);
+        if (tag) { got = { tag, model: step.model, second: step.second }; break; }
+      }
       opts.asked?.add(mark(c));
-      const tag = helperVerdict(answer, c.text, c.first);
-      if (tag && helperOn(root)) {
-        keep(root, c.key, { tag, model, at: (opts.now?.() ?? new Date()).toISOString(), text: textCode(root, c.text), tags: version });
+      if (got && helperOn(root)) {
+        keep(root, c.key, { tag: got.tag, model: got.model, at: (opts.now?.() ?? new Date()).toISOString(), text: textCode(root, c.text), tags: version, ...(got.second ? { first: c.first } : {}) });
         kept.push(c.key);
         offered++;
       }
@@ -434,9 +465,9 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
       if (inARow >= 3) break;
     }
     // Counts and the keys of what was stored; never a sentence, a title or a tag's words.
-    if (looked) appendChained(sentinelPaths(root).decisions, HELPER_LOG_TYPE, { model, looked, offered, failed, keys: kept }, opts.now?.() ?? new Date());
+    if (looked) appendChained(sentinelPaths(root).decisions, HELPER_LOG_TYPE, { model: models.join(','), looked, offered, failed, keys: kept }, opts.now?.() ?? new Date());
     const left = Math.max(0, todo.length - looked);
-    const said = `The helper looked at ${looked} sentence${looked === 1 ? '' : 's'} and offered ${offered}${failed ? `; ${failed} got no answer from the model (no suggestion for ${failed === 1 ? 'it' : 'them'})` : ''}.${left ? ` ${left} more wait for another run.` : ''} Nothing reaches an app until you approve it on the Review page.`;
+    const said = `The helper looked at ${looked} sentence${looked === 1 ? '' : 's'} and offered ${offered}${failed ? `; ${failed} question${failed === 1 ? '' : 's'} got no answer from the model (no suggestion from ${failed === 1 ? 'it' : 'them'})` : ''}.${left ? ` ${left} more wait for another run.` : ''} Nothing reaches an app until you approve it on the Review page.`;
     return { ok: true, looked, offered, failed, left, message: said };
   } finally { running.delete(home); }
 }

@@ -323,12 +323,13 @@ describe('the agreement gate', () => {
 
   it('a model that fails or does not answer in time: no suggestion, and it stops asking after three in a row', async () => {
     setHelper(true, root);
-    note(['SLOW-1 one.', 'SLOW-2 two.', 'SLOW-3 three.', 'SLOW-4 four.', 'SLOW-5 five.']);
+    // One guess each (no second guess to ask about), so each sentence is one question.
+    note(['SLOW-1 one.', 'SLOW-2 two.', 'SLOW-3 three.', 'SLOW-4 four.', 'SLOW-5 five.'].map(text => ({ text, top: [T.garden] })));
     fake.helperTags = (user) => ({ fits: true, evidence: (/TARGET sentence: (\S+)/.exec(user)?.[1] ?? '') });
     fake.delay.chat = 1500;
     const slow = await helperRun(root, { limit: 100, timeoutMs: 120 });
     expect(slow).toMatchObject({ ok: true, looked: 3, offered: 0, failed: 3 });
-    expect(slow.message).toMatch(/3 got no answer/);
+    expect(slow.message).toMatch(/3 questions got no answer/);
     expect(helperStored(root)).toBe(0);
     fake.delay.chat = 0;
     fake.fail.chat = true;
@@ -339,7 +340,7 @@ describe('the agreement gate', () => {
 
   it('a sentence the model did not agree on is not asked about again in the same process, and nothing about it is written', async () => {
     setHelper(true, root);
-    note(['ASKED-1 Something vague.']);
+    note([{ text: 'ASKED-1 Something vague.', top: [T.garden] }]);
     answerWith({ 'ASKED-1': { fits: false, evidence: 'ASKED-1' } });
     const asked = new Set<string>();
     expect((await helperRun(root, { asked })).looked).toBe(1);
@@ -371,6 +372,59 @@ describe('a stored agreement stops counting', () => {
     createTag({ name: 'Bees', description: 'the hives', silo: 'interests', examples: ['Checked the brood box.'] }, root);
     expect(helperAgreement(root)(sp())).toBeNull();
     expect((await itemOf(n.at(0)))!.suggest).toBeUndefined();
+  });
+
+  // The second guess (3 December 2026): asked only after the first guess was turned down, and only a tag the helper may offer.
+  it('the second guess: asked only when the first is turned down; kept with the first guess it followed, and void when either changes', async () => {
+    setHelper(true, root);
+    const n = note([{ text: 'SEC-1 Altos sang the new piece.', top: [T.garden, T.choir] }]);
+    const n2 = note([{ text: 'SEC-2 Sowed the carrots.', top: [T.garden, T.choir] }], { title: 'Plot' });
+    // SEC-1: "no" to Allotment, "yes" to Choir. SEC-2: "yes" to Allotment, so Choir is never asked about.
+    fake.helperTags = (user) => {
+      const target = /TARGET sentence: (.*)/.exec(user)?.[1] ?? '';
+      const tag = /Suggested tag: (\S+)/.exec(user)?.[1];
+      if (target.includes('SEC-1')) return tag === T.choir ? { fits: true, evidence: 'Altos sang' } : { fits: false, evidence: '' };
+      return tag === T.garden ? { fits: true, evidence: 'Sowed the carrots' } : { fits: true, evidence: 'Sowed' };
+    };
+    const r = await helperRun(root, { limit: 10 });
+    expect(r).toMatchObject({ looked: 2, offered: 2, failed: 0 });
+    const asks = fake.requests.filter(q => q.url === '/api/chat').map(q => /TARGET sentence: (\S+)[\s\S]*Suggested tag: (\S+)/.exec(q.body)!.slice(1, 3).join(' '));
+    expect(asks.sort()).toEqual([`SEC-1 ${T.choir}`, `SEC-1 ${T.garden}`, `SEC-2 ${T.garden}`].sort());
+    const sp = () => spanOf(n.fileId, 'SEC-1');
+    expect(helperAgreement(root)(sp())).toMatchObject({ tag: T.choir, first: T.garden });
+    expect((await itemOf(n.at(0)))!.suggest).toMatchObject({ tag: T.choir, helper: true, reason: helperReason('Choir', true) });
+    expect(helperAgreement(root)(spanOf(n2.fileId, 'SEC-2'))).toMatchObject({ tag: T.garden });
+    expect(helperAgreement(root)(spanOf(n2.fileId, 'SEC-2'))!.first).toBeUndefined();
+    // Void when the first guess changes, when the second guess is no longer among the sorter's best, or when the words change.
+    expect(helperAgreement(root)({ ...sp(), tagTop: [T.choir, T.garden] })).toBeNull();
+    expect(helperAgreement(root)({ ...sp(), tagTop: [T.garden, T.debts, 'starter:topics'] })).toBeNull();
+    expect(helperAgreement(root)({ ...sp(), tagTop: ['starter:topics', T.choir, T.garden] })).toBeNull();
+    expect(helperAgreement(root)({ ...sp(), text: 'SEC-1 Altos sang the old piece.' })).toBeNull();
+    recordTags(root, n.fileId, [{ key: n.keys[0], tag: null, top: [T.choir, T.garden], margin: 0.01, second: 0.3 }], 'sig-moved');
+    expect((await itemOf(n.at(0)))!.suggest).toBeUndefined();
+  });
+
+  it('a second-guess agreement keeps every rule of the Review page: in a note that touches a locked area it is not offered, and nothing reaches an app before the tap', async () => {
+    setHelper(true, root);
+    const n = note([{ text: 'SEC-NEAR Altos met after work.', top: [T.garden, T.choir] }, { text: 'Rent is due on Friday.', area: ['money', 'debt'], top: null }]);
+    fake.helperTags = (user) => (/Suggested tag: (\S+)/.exec(user)?.[1] === T.choir ? { fits: true, evidence: 'Altos met' } : { fits: false, evidence: '' });
+    await helperRun(root, { limit: 10 });
+    expect(helperAgreement(root)(spanOf(n.fileId, 'SEC-NEAR'))).toMatchObject({ tag: T.choir, first: T.garden });
+    expect((await itemOf(n.at(0)))?.suggest).toBeUndefined();
+    const r = await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search', arguments: { query: 'Altos met after work' } } }, loadGrants(root).find(g => g.id === app.id)!, 'mcp-stdio', root);
+    expect(JSON.stringify(r)).not.toContain('Altos met');
+  });
+
+  it('the second guess is never a locked-area or sensitive tag, and a sentence with one among its guesses is not asked about at all', async () => {
+    setHelper(true, root);
+    note([{ text: 'SEC-LOCK Paid the seed bill.', top: [T.garden, T.debts] }, { text: 'SEC-THIRD Hummed the alto line.', top: [T.garden, 'starter:topics', T.choir] }]);
+    fake.helperTags = () => ({ fits: false, evidence: '' });
+    await helperRun(root, { limit: 10 });
+    expect(sent()).not.toContain('SEC-LOCK');
+    expect(sent()).not.toContain(`Suggested tag: ${T.debts}`);
+    // A built-in tag between them: the next of the person's own tags among the three best is asked about.
+    expect(sent()).toContain(`Suggested tag: ${T.choir} (Choir)`);
+    expect(helperStored(root)).toBe(0);
   });
 
   it('an edited sentence is a new sentence: the note written again with other words has no suggestion', async () => {
@@ -719,6 +773,30 @@ describe('locked areas: the second switch (2026-12-02), hostile', () => {
     expect(grid.filter(c => c.approve).flatMap(c => c.lines.map(l => l.key))).not.toContain(n.keys[0]);
     expect((await post('/api/review/decide-batch', { lines: [n.at(0)], suggested: T.debts })).json).toEqual({ filed: 0, skipped: 1 });
     expect(spanOf(n.fileId, 'WIDE-1').user).toBeNull();
+  });
+  // Audit A5 (2 December): the wide switch loosens only for tags in the locked areas. An everyday tag guessed for a line filed in a
+  // locked area, or in a note that touches one, keeps the narrow rules: "Keep private" stays the default and nothing is pre-selected.
+  it('only a locked-area tag is pre-selected by it: an everyday guess on a line in a locked area, or in a note that touches one, is not', async () => {
+    setHelper(true, root); setHelperLocked(true, root);
+    const inMoney = note([{ text: 'A5-IN The seed order came to forty.', top: [T.garden, T.debts] }]);
+    const nearMoney = note([{ text: 'A5-NEAR Weeded the plot by the shed.', top: [T.garden, T.choir] }, { text: 'Rent is due on Friday.', area: ['money', 'debt'], top: null }]);
+    answerWith({ 'A5-IN': YES, 'A5-NEAR': YES });
+    await helperRun(root, {});
+    // Agreed while it sat in an everyday area; then the sorter files it under Money on a close call (the agreement still counts).
+    const k = spanOf(inMoney.fileId, 'A5-IN').key;
+    recordModel(root, inMoney.fileId, [{ key: k, silo: 'money' as never, sub: 'spending', flag: 'ok' as const, margin: 0.001, alts: ['money/spending', 'interests/hobbies'] }], { model: 'embed:test', prompt: 'embed-v1' });
+    expect(spanOf(inMoney.fileId, 'A5-IN').silo).toBe('money');
+    expect(helperAgreement(root)(spanOf(inMoney.fileId, 'A5-IN'))?.tag).toBe(T.garden);
+    expect(helperAgreement(root)(spanOf(nearMoney.fileId, 'A5-NEAR'))?.tag).toBe(T.garden);
+    expect(await itemOf({ key: inMoney.keys[0] })).toBeDefined();
+    expect(await itemOf({ key: nearMoney.keys[0] })).toBeDefined();
+    expect((await itemOf({ key: inMoney.keys[0] }))?.suggest).toBeUndefined();
+    expect((await itemOf({ key: nearMoney.keys[0] }))?.suggest).toBeUndefined();
+    // The locked-area tag itself is still offered under the switch, as before.
+    const own = prep();
+    answerWith({ 'WIDE-1': YES });
+    await helperRun(root, {});
+    expect((await itemOf({ key: own.keys[0] }))?.suggest?.tag).toBe(T.debts);
   });
 });
 

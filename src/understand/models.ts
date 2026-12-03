@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { discover, endpoint, type Endpoint } from './ollama.js';
+import { modelFetch } from './direct.js';
 
 export interface ModelInfo { name: string; use: string; size: string; licence: string; need: 'needed' | 'recommended' | 'optional' }
 
@@ -100,7 +101,7 @@ export async function modelsInstall(names: string[], opts: InstallOptions): Prom
 /** One download through Ollama's own API, with its progress. Null when done, else what went wrong. */
 async function pull(ep: Endpoint, name: string, say: (line: string) => void): Promise<string | null> {
   try {
-    const r = await fetch(`${ep.url}/api/pull`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: name, stream: true }), redirect: 'error' });
+    const r = await modelFetch(`${ep.url}/api/pull`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: name, stream: true }), redirect: 'error' });
     if (!r.ok || !r.body) return `the model server answered ${r.status}`;
     const dec = new TextDecoder();
     let buf = '';

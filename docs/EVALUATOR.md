@@ -125,7 +125,7 @@ An estimate for a Mac with Homebrew and a normal connection; the model downloads
    sh install.sh
    ```
 
-4. The models it uses: `~/Shrugbit/bin/shrugbit models install`. It lists each model with its size and licence and downloads only after you type yes. Add `qwen3:14b` or `qwen3:8b` to that command for the helper.
+4. The models it uses: `~/Shrugbit/bin/shrugbit models install`. It lists each model with its size and licence and downloads only after you type yes. For the helper, then also run `~/Shrugbit/bin/shrugbit models install qwen3:14b` (or `qwen3:8b`); naming a model downloads only that one, so run the plain command first.
 5. Double-click `Start Shrugbit demo.command` in the `Shrugbit` folder in your home folder. A practice vault opens with a sample person and four sample apps. Nothing in it is yours, and it is deleted when you close the demo.
 6. In the demo: connect an app on the Share page and press "See what it can't get"; open the Iron Chest and the Ledger; pause all apps with one button.
 7. Check it: the page "Check Shrugbit yourself" runs seven checks on your own computer (nothing leaves, files encrypted, history intact, Iron Chest, strangers refused, Guard in front, a planted instruction caught). The same checks from Terminal, `~/Shrugbit/bin/shrugbit selftest`, need your own vault: start `Start Shrugbit.command` once first, or it says "No vault yet".
@@ -149,7 +149,7 @@ An app connects over MCP (local stdio, or HTTP bound to this computer; the exper
 
 **Who has to be trusted?** The person's own Mac and what runs on it: Shrugbit, the local models (through Ollama on the same computer) and the operating system's keychain. Nothing in Shrugbit sends notes to a service of the project's; there is none. A model server on another machine is used only under the remote-model rule, and then gets no app question while the Iron Chest holds anything (control 255).
 
-**Does the helper move the trust problem?** Partly, and that is stated rather than hidden. Whatever sorts reads the sentences it sorts. The helper is a model on the person's own computer, given only the waiting sentence, its neighbours in the same note, the note's title and the person's everyday tags. It never sees Iron Chest values, secrets, private notes, locked areas or lines read as instructions to an AI (`docs/SPEC.md` section 14). Its answer can only become a suggestion the person taps; it cannot deliver anything. A person who points a larger or remote model at it takes on keeping that model private.
+**Does the helper move the trust problem?** Partly, and that is stated rather than hidden. Whatever sorts reads the sentences it sorts. The helper is a model on the person's own computer, given only the waiting sentence, its neighbours in the same note, the note's title and the person's everyday tags. It never sees Iron Chest values, secrets, private notes or lines read as instructions to an AI, and never locked areas unless the person turns on `shrugbit helper locked on`, and then only for a model on this computer (`docs/SPEC.md` section 14). A model server elsewhere, allowed only with `SHRUGBIT_REMOTE_MODEL_OK=1`, is given only the waiting sentence, the tag names and checked descriptions: no examples, title or neighbours, and the published figures (measured with a local model and full context) do not describe it. Its answer can only become a suggestion the person taps; it cannot deliver anything. A person who points a larger or remote model at it takes on keeping that model private.
 
 **What happens when something breaks?** It refuses. An unreadable settings file, a chest that cannot be read, a closed-areas list that cannot be read, a check that errors: each holds back rather than shares (the fail-closed rows in `docs/SECURITY.md` and SPEC rule S3-2). The crash test (`scripts/crash-test.ts`, with a self-check) kills a worker inside writes and checks every vault afterwards.
 
@@ -175,7 +175,7 @@ Stated so an evaluator does not have to find them.
 - **Real users.** Every measurement is on made-up people written by code-blind authors. Results on real notes need real people.
 - **An outside audit.** The code and the hand-built cryptography have been reviewed only by the project's own reviewers and test agents.
 - **A signed and notarised Mac app.** The menu-bar app is signed only for the Mac that built it; signing for other Macs needs a paid Apple developer account (`docs/MAC-SIGNING.md`). Until then it is the Terminal path.
-- **Platforms.** Mac only. Windows and Android are not built; a Linux run exists in CI and one virtual machine.
+- **Platforms.** Mac only. Windows and Android are not built; a Linux run exists in one virtual machine. The CI workflow runs on every push and does not yet pass on every job.
 
 ## 11. Where to look in the source
 

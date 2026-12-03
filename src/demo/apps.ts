@@ -2,6 +2,7 @@
  * Four pretend AI apps that connect to Shrugbit over the real MCP endpoint with their own tokens, so the
  * demo shows exactly what each receives. They use nothing but the tools Shrugbit offers them.
  */
+import { localFetch } from '../net/local-fetch.js';
 import { createGrant, loadGrants, revokeGrant, type GrantInput } from '../connect/grants.js';
 import { presetInput } from '../connect/presets.js';
 import { listContext } from '../context/vault.js';
@@ -18,7 +19,7 @@ export const DEMO_APPS: Array<{ name: string; role: string; input: (vendor: stri
 ];
 
 async function rpc(url: string, token: string, method: string, params: Record<string, unknown> = {}): Promise<{ result?: any; error?: { message: string } }> {
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+  const r = await localFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
   return r.json() as Promise<{ result?: any; error?: { message: string } }>;
 }
 

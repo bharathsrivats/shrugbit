@@ -3,6 +3,7 @@
  * a real file write, the real composer, a real authenticated MCP read over HTTP,
  * and a real zero-knowledge proof. Only the app and the shop are pretend.
  */
+import { localFetch } from './net/local-fetch.js';
 import path from 'node:path';
 import { ensureHome } from './home.js';
 import { readText } from './secure/vault-fs.js';
@@ -76,7 +77,7 @@ export function tourPreview(root: string) {
 }
 
 async function mcpRead(mcpPort: number, token: string) {
-  const r = await fetch(`http://127.0.0.1:${mcpPort}/mcp`, {
+  const r = await localFetch(`http://127.0.0.1:${mcpPort}/mcp`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

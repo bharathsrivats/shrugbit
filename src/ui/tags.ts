@@ -282,7 +282,8 @@ function drawReview(items) {
   const keep = (it, first) => '<button type="button" class="' + (first ? 'primary' : 'link') + '" data-action="decide"' + attrs(it) + about(it) + ' data-hold="1">Keep private</button>';
   // A tick for a single line with a clear everyday suggestion only: never for a close call into a private area, never for a group of
   // lines, and never ticked by the page. "Approve N ticked" files only what the person ticked, each under its own suggestion.
-  const tick = (it) => { const s = suggested(it); return s && !it.lines ? '<label class="check review-tick"><input type="checkbox" data-review-tick data-file="' + esc(it.fileId) + '" data-key="' + esc(it.key) + '" data-tag="' + esc(s.tag) + '" data-name="' + esc(s.name) + '"' + about(it) + '> Tick to file as ' + esc(s.name) + '</label>' : ''; };
+  // Never for a suggestion marked noBulk (a locked-area or sensitive tag, or a line that shows a sign of one): it is approved on its own card only.
+  const tick = (it) => { const s = suggested(it); return s && !it.lines && !s.noBulk ? '<label class="check review-tick"><input type="checkbox" data-review-tick data-file="' + esc(it.fileId) + '" data-key="' + esc(it.key) + '" data-tag="' + esc(s.tag) + '" data-name="' + esc(s.name) + '"' + about(it) + '> Tick to file as ' + esc(s.name) + '</label>' : ''; };
   // Several lines of one note read alike: all of them shown, one answer for all, or one by one.
   const batch = (it) => '<p class="hint">These ' + it.lines.length + ' lines read alike. One answer covers all of them, or <button type="button" class="link" data-action="one-by-one"' + attrs(it) + '>answer them one by one</button>.</p><ul class="batch">' + it.lines.map(l => '<li>' + esc(l.text) + '</li>').join('') + '</ul>';
   // What an app looked for (2026-10-11): which app, and how often, so the person knows why this one comes first.

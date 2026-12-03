@@ -8,6 +8,7 @@
  * with a remote field) is not on this device and is never used (control 274, audit E-1).
  */
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { modelFetch } from './direct.js';
 import type { Share } from '../context/doc.js';
 
 export interface Endpoint {
@@ -200,7 +201,8 @@ async function call(url: string, init: RequestInit, timeoutMs: number): Promise<
       // Never follow a redirect (2026-11-28, audit F-ASK-3): a model server that answered 307 or 308 made fetch send the whole
       // prompt (question and excerpts) again to whatever address it named, one the person never configured (rule 6). Any 3xx
       // is an error; nothing is sent anywhere else.
-      const r = await fetch(url, { ...init, redirect: 'manual', signal: ctl.signal });
+      // A model server on this computer is reached directly, never through a proxy named in the environment (direct.ts).
+      const r = await modelFetch(url, { ...init, redirect: 'manual', signal: ctl.signal });
       if (r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)) {
         try { await r.body?.cancel(); } catch { /* the body is not read */ }
         throw new ModelRedirect(`the model server answered with a redirect (${r.status}); Shrugbit sends nothing to another address`);

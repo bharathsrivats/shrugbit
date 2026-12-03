@@ -71,12 +71,40 @@ const readline = require('node:readline');
 const raw = process.env.SHRUGBIT_URL || 'http://127.0.0.1:3457/mcp';
 const token = process.env.SHRUGBIT_TOKEN || '';
 let target = null;
+let direct = false;
 try {
   const u = new URL(raw);
   const loopback = ['127.0.0.1', 'localhost', '[::1]', '::1'].includes(u.hostname);
   // A token never travels unencrypted off this computer.
   if ((u.protocol === 'http:' && loopback) || u.protocol === 'https:') target = u.toString();
+  direct = loopback;
 } catch (e) { target = null; }
+
+// Shrugbit on this computer is reached with a connection of its own (agent: false), never through a proxy named in the environment
+// (NODE_USE_ENV_PROXY with HTTP_PROXY would otherwise carry the token and the notes to the proxy). Another address uses fetch.
+function post(url, headers, body, ms) {
+  if (!direct) return fetch(url, { method: 'POST', headers, body, signal: AbortSignal.timeout(ms) });
+  const u = new URL(url);
+  const lib = u.protocol === 'https:' ? require('node:https') : require('node:http');
+  const data = Buffer.from(body);
+  return new Promise((resolve, reject) => {
+    const req = lib.request(u, { method: 'POST', headers: Object.assign({}, headers, { 'Content-Length': String(data.length) }), agent: false, timeout: ms }, (res) => {
+      const parts = [];
+      res.on('data', (d) => parts.push(d));
+      res.on('error', reject);
+      res.on('end', () => {
+        const text = Buffer.concat(parts).toString('utf8');
+        resolve({ status: res.statusCode || 0, json: async () => JSON.parse(text) });
+      });
+    });
+    // One bound for the whole call, as before: an idle timer alone restarts with every byte, so an answer that trickles would never end.
+    const whole = setTimeout(() => req.destroy(new Error('timeout')), ms);
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('close', () => clearTimeout(whole));
+    req.on('error', reject);
+    req.end(data);
+  });
+}
 
 const out = (o) => process.stdout.write(JSON.stringify(o) + '\n');
 const fail = (id, message) => { if (id !== undefined && id !== null) out({ jsonrpc: '2.0', id, error: { code: -32003, message } }); };
@@ -91,7 +119,7 @@ async function relay(msg) {
   if (version) headers['MCP-Protocol-Version'] = version;
   let res;
   try {
-    res = await fetch(target, { method: 'POST', headers, body: JSON.stringify(msg), signal: AbortSignal.timeout(120000) });
+    res = await post(target, headers, JSON.stringify(msg), 120000);
   } catch (e) {
     return fail(id, 'Shrugbit is not running on this computer. Start it, then try again.');
   }

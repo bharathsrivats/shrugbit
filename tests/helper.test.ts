@@ -91,10 +91,10 @@ function note(lines: Array<string | { text: string; area?: [string, string]; top
 }
 /**
  * The stand-in model's answer for a TARGET sentence that contains a marker; "no" for the rest. YES: it fits, and the words it copies
- * are the marker, which is in the sentence.
+ * are the whole sentence (whole words of it: since 2026-12-03 a copy that starts or ends inside a word is not evidence).
  */
 const YES = Symbol('yes');
-const answerWith = (by: Record<string, unknown>) => { fake.helperTags = (user) => { const target = /TARGET sentence: (.*)/.exec(user)?.[1] ?? ''; const k = Object.keys(by).find(m => target.includes(m)); return !k ? { fits: false, evidence: '' } : by[k] === YES ? { fits: true, evidence: k } : by[k]; }; };
+const answerWith = (by: Record<string, unknown>) => { fake.helperTags = (user) => { const target = /TARGET sentence: (.*)/.exec(user)?.[1] ?? ''; const k = Object.keys(by).find(m => target.includes(m)); return !k ? { fits: false, evidence: '' } : by[k] === YES ? { fits: true, evidence: target } : by[k]; }; };
 
 describe('the switch', () => {
   it('is off by default, and off for a setting that is missing, damaged, not exactly what Shrugbit writes, a link or a folder', () => {
@@ -310,7 +310,7 @@ describe('the agreement gate', () => {
       expect(e.model).toBe(MODEL);
       expect(e.at).toMatch(/^\d{4}-\d\d-\d\dT/);
       expect(e.text).toMatch(/^[0-9a-f]{32}$/);
-      expect(Object.keys(e).sort()).toEqual(['at', 'model', 'tags', 'tag', 'text'].sort());
+      expect(Object.keys(e).sort()).toEqual(['at', 'model', 'tags', 'tag', 'text', 'wide'].sort());
     }
     // Counted in the log, with no words.
     const log = logged();

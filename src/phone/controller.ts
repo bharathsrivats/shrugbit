@@ -21,6 +21,7 @@
  * everything", turning encryption off, and Shrugbit quitting or dying all end the Funnel command; Tailscale then closes the
  * address. Afterwards Shrugbit asks Tailscale whether its port is still listed and, only then, turns it off by name.
  */
+import { localFetch } from '../net/local-fetch.js';
 import http from 'node:http';
 import os from 'node:os';
 import fs from 'node:fs';
@@ -134,7 +135,7 @@ export const markerFile = (root: string) => `${path.resolve(root)}.phone.json`;
 
 /** The real self-test: a GET to this Mac's public address, through Tailscale, with no redirects and a 10-second limit. */
 export const fetchProbe: Prober = async (url, headers) => {
-  const r = await fetch(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(10_000) });
+  const r = await localFetch(url, { method: 'GET', headers, redirect: 'manual', signal: AbortSignal.timeout(10_000) });
   const text = (await r.text()).slice(0, 65_536);
   return { status: r.status, header: n => r.headers.get(n), text };
 };

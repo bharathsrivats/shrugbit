@@ -348,6 +348,23 @@ function save(root: string | undefined, state: SentinelState, touched?: Touched,
   return underDecisionsLock(root, () => saveLocked(root, state, touched, check));
 }
 
+/**
+ * A record in the chained decisions log from outside the sorter (the helper's runs and "forget"). The log says decisions were saved,
+ * so a vault that has never saved any would read as damaged ("it is missing") from then on and refuse every save (2026-12-03: forget
+ * on such a vault did exactly that, seen after a restart). Such a vault saves its empty decisions first, under the decisions lock,
+ * so the record never stands alone. A vault already damaged is left as it is.
+ */
+export function appendDecisionRecord(root: string | undefined, type: string, data: Record<string, unknown>, now = new Date()): void {
+  const paths = sentinelPaths(root);
+  underDecisionsLock(root, () => {
+    // An empty journal alone is a first save that stopped part-way: the log record must not stand beside that either.
+    if (stat(paths.state).bytes >= 0 || stat(paths.journal).bytes > 0) return;
+    const e = loadEntry(root);
+    if (!e.damaged) saveLocked(root, e.state);
+  });
+  appendChained(paths.decisions, type, data, now);
+}
+
 /** A decision another process saved meanwhile would have been written over: nothing was saved (2026-11-29). */
 export class DecisionChanged extends Error { constructor() { super('This sentence was decided in another Shrugbit window or by an app just now. Nothing was changed: look at it and try again.'); this.name = 'DecisionChanged'; } }
 

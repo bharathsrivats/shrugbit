@@ -551,7 +551,18 @@ async function main() {
       const hp = await import('./connect/helper.js');
       const sub = args[1];
       if (sub === 'on' || sub === 'off') { hp.setHelper(sub === 'on'); console.log(`Helper (experimental) is ${hp.helperOn() ? 'on' : 'off'}.`); if (sub === 'on') console.error(hp.HELPER_NOTE); break; }
-      if (sub === 'locked' && (args[2] === 'on' || args[2] === 'off')) { hp.setHelperLocked(args[2] === 'on'); console.log(args[2] === 'on' ? `The helper may now suggest your own tags in locked areas too (health, money, identity, beliefs). The model on this computer reads those sentences; nothing reaches an app until you approve it.${hp.helperOn() ? '' : ' The helper itself is off, so nothing happens until it is on.'}` : 'The helper stays out of locked areas.'); break; }
+      if (sub === 'locked' && (args[2] === 'on' || args[2] === 'off')) {
+        // On loosens what the model reads: a person at a terminal types yes (connect/helper.ts commandHelperLocked). Off never asks.
+        const ask = async (q: string) => {
+          const { createInterface } = await import('node:readline/promises');
+          const rl = createInterface({ input: process.stdin, output: process.stdout });
+          try { return await rl.question(q); } finally { rl.close(); }
+        };
+        const r = await hp.commandHelperLocked(args[2] === 'on', { tty: !!process.stdin.isTTY && !!process.stdout.isTTY, ask });
+        (r.ok ? console.log : console.error)(r.message);
+        if (!r.ok) process.exitCode = 1;
+        break;
+      }
       if (sub === 'status') { await hp.refreshHelperDefault(process.env, true); console.log(hp.helperStatusText()); console.log(`Locked areas: ${hp.helperLockedOn() ? 'included (your switch)' : 'left alone'}.`); break; }
       if (sub === 'model') { hp.setHelperModel(String(args[2] ?? '')); console.log(`Helper model: ${hp.helperModel()}.`); break; }
       if (sub === 'forget') { const n = hp.forgetHelper(); console.log(`Forgot ${n} stored suggestion${n === 1 ? '' : 's'}.`); break; }
@@ -1003,7 +1014,7 @@ async function main() {
       // answers its /healthz, 1 otherwise. Asks this machine only; says nothing about the vault.
       let port = 3456;
       try { port = parsePort(positionals(args)[0] ?? process.env.SHRUGBIT_PORT ?? '3456', 'the port of the running Shrugbit'); } catch { process.exit(1); }
-      try { const r = await fetch(`http://127.0.0.1:${port}/healthz`, { signal: AbortSignal.timeout(4_000) }); process.exit(r.ok ? 0 : 1); } catch { process.exit(1); }
+      try { const { localFetch } = await import('./net/local-fetch.js'); const r = await localFetch(`http://127.0.0.1:${port}/healthz`, { signal: AbortSignal.timeout(4_000) }); process.exit(r.ok ? 0 : 1); } catch { process.exit(1); }
       break;
     }
 

@@ -10,7 +10,8 @@ let srv: http.Server;
 let url = '';
 const seen: Array<{ method: string; url: string; body: string }> = [];
 let installed: string[] = [];
-let pullReply: (name: string) => string[] = name => [JSON.stringify({ status: 'pulling manifest' }), JSON.stringify({ status: `downloading ${name}`, total: 200, completed: 100 }), JSON.stringify({ status: 'success' })];
+const pullOk = (name: string) => [JSON.stringify({ status: 'pulling manifest' }), JSON.stringify({ status: `downloading ${name}`, total: 200, completed: 100 }), JSON.stringify({ status: 'success' })];
+let pullReply: (name: string) => string[] = pullOk;
 
 beforeAll(async () => {
   srv = http.createServer((req, res) => {
@@ -30,7 +31,7 @@ beforeAll(async () => {
   url = `http://127.0.0.1:${(srv.address() as net.AddressInfo).port}`;
 });
 afterAll(async () => { await new Promise<void>(r => srv.close(() => r())); });
-beforeEach(() => { seen.length = 0; installed = []; });
+beforeEach(() => { seen.length = 0; installed = []; pullReply = pullOk; });
 
 const env = (more: Record<string, string> = {}) => ({ PATH: '', SHRUGBIT_OLLAMA_APP_CHECK: 'off', SHRUGBIT_OLLAMA_URL: url, ...more }) as NodeJS.ProcessEnv;
 const pulls = () => seen.filter(s => s.url === '/api/pull').map(s => JSON.parse(s.body).model);

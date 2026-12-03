@@ -1,4 +1,4 @@
-# Every push and pull request. Nothing reaches a release without passing all of it. The tests use a stand-in model
+# Runs on every push and pull request. It does not yet pass on every job. The tests use a stand-in model
 # server, so no model download and no network beyond npm.
 name: ci
 on:

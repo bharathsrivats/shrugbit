@@ -74,6 +74,8 @@ if (mode === 'hold') {
   }
   out({ saved, refused, values });
 }
+// One change to vault.json by another window (an Iron Chest save), then exit (2026-12-03, the unlock-during-a-write test).
+if (mode === 'add-one') { registerRoot(root); unlock(root, PP); addChestItem({ label: 'between', kind: 'account', value: `QB${process.env.ADD_N ?? '700001'}` }, root); out({ ok: true }); }
 if (mode === 'check') {
   registerRoot(root);
   const s0 = vaultStatus(root);

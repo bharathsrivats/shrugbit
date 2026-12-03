@@ -940,6 +940,34 @@
     ]
    },
    {
+    "id": "helper-remote-less",
+    "kind": "behaviour",
+    "match": "A model server elsewhere \\(only if you allow one\\) is sent only",
+    "claim": "a model server that is not on this computer gets only the waiting sentence, tag names and checked descriptions: no tag examples, title or neighbouring sentences",
+    "tests": [
+     {
+      "file": "tests/helper-audit-2026-12-03.test.ts",
+      "has": "a model server elsewhere (allowed with SHRUGBIT_REMOTE_MODEL_OK) gets no tag examples, no title and no neighbouring sentences"
+     }
+    ]
+   },
+   {
+    "id": "helper-locked-own-card",
+    "kind": "behaviour",
+    "match": "on its own card \\(never with a tick box",
+    "claim": "a locked-area helper suggestion has no tick box and is never in an approve-at-once column; turning the locked-areas switch off voids what was kept under it",
+    "tests": [
+     {
+      "file": "tests/helper-audit-2026-12-03.test.ts",
+      "has": "the Review page draws no tick box for a suggestion marked for its own card"
+     },
+     {
+      "file": "tests/helper-audit-2026-12-03.test.ts",
+      "has": "it is void once the switch is off"
+     }
+    ]
+   },
+   {
     "id": "chest-typed-word",
     "kind": "behaviour",
     "match": "from the Chest into|a guessed number your notes never say|that your notes never say is still refused",

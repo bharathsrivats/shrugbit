@@ -533,7 +533,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     const wanted = new Set(loadGrants(root).filter(g => grantActive(g)).flatMap(g => g.scope.tags ?? []));
     const tagApps = wanted.size > 0;
     const confident = STRICTNESS_MARGIN[getStrictness(root)];
-    type Suggest = { tag: string; name: string; reason: string; helper?: true };
+    // noBulk: offered on its own card only, never in a column approved at once and never with a tick box (2026-12-03, audit findings 4 and 11).
+    type Suggest = { tag: string; name: string; reason: string; helper?: true; noBulk?: true };
     type Item = { fileId: string; key: string; title: string; text: string; kind: 'tag' | 'area' | 'locked'; choices: Array<{ tag: string; name: string; sensitive: boolean }>; why?: string; rank: number; also?: Array<{ fileId: string; key: string; title: string }>; lines?: Array<{ key: string; text: string }>; wanted?: { count: number; apps: string[] }; suggest?: Suggest; rf?: string[] };
     const out: Item[] = [];
     // Ask on demand (review/refused.ts): a tag or area doubt is put forward as a question only when a connected app's read came back
@@ -575,7 +576,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       const ag = agreed(sp);
       const pick = ag ? byId.get(ag.tag) : undefined;
       const lockedKind = !!pick && (pick.sensitive || (!!pick.silo && SILO_INFO[pick.silo].posture === 'locked'));
-      if (wide && pick && lockedKind && ev && pick.custom && choices.some(c => c.tag === pick.id)) return { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true };
+      if (wide && pick && lockedKind && ev && pick.custom && choices.some(c => c.tag === pick.id)) return { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true, noBulk: true };
+      // A line whose guesses include a locked-area or sensitive tag shows a sign of a private area: a helper's everyday suggestion for it is never approved in bulk.
+      const signLocked = sp.tagTop.slice(0, 3).some(id => { const t = byId.get(id); return !!t && (t.sensitive || (!!t.silo && SILO_INFO[t.silo].posture === 'locked')); });
       if (!first || !ev || first.sensitive || lockDoubt || context.length) return undefined;
       // One eligibility rule for every page that offers a suggestion (pair.ts): with the second sorting model's evidence stored, both must put the same tag clearly ahead.
       const clear = suggestedTag({ top: sp.tagTop, margin: ev.margin, second: ev.second }, ev.pair, th) === first.id;
@@ -583,7 +586,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       if (!clear && !helped) return undefined;
       if (SILO_INFO[sp.silo].posture === 'locked' || sp.detections.some(d => SILO_INFO[d.silo].posture === 'locked')) return undefined;
       if (sp.model && (SILO_INFO[sp.model.silo].posture === 'locked' || (sp.model.adj && SILO_INFO[sp.model.adj.silo].posture === 'locked'))) return undefined;
-      if (helped && pick) return choices.some(c => c.tag === pick.id) ? { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true } : undefined;
+      if (helped && pick) return choices.some(c => c.tag === pick.id) ? { tag: pick.id, name: pick.name, reason: helperReason(pick.name, ag?.first !== undefined), helper: true, ...(signLocked ? { noBulk: true as const } : {}) } : undefined;
       if (!choices.some(c => c.tag === first.id)) return undefined;
       // Said from the person's own tag (its name and description) and a count, never from another sentence of their notes.
       const d = first.description.trim();
@@ -756,7 +759,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
   const helperPass = async (limit: number, background: boolean) => {
     if (helperBusy) return { ok: false, looked: 0, offered: 0, failed: 0, left: 0, message: 'The helper is already running.' };
     helperBusy = true;
-    try { return await helperRun(root, { limit, background, asked: helperAsked }); } finally { helperBusy = false; }
+    // A vault closed after the pass began (its time ran out, the computer slept, the panic code) stops it before the next question.
+    const closedAt = guardClosed;
+    try { return await helperRun(root, { limit, background, asked: helperAsked, allowed: () => guardClosed === closedAt }); } finally { helperBusy = false; }
   };
   /**
    * The lines still waiting for the sorting model (walk 2026-11-27, D1): Review said "Nothing waiting. Everything is either sorted or
@@ -808,7 +813,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       const first = it.choices[0];
       // A suggestion joins a column to approve at once only on an everyday card: never a close call into a locked area, never a line
       // whose note touches one, never a sensitive tag. The helper's locked-areas switch offers those on their own card only.
-      const everyday = !!it.suggest && it.kind !== 'locked' && !it.why && !it.choices.find(c => c.tag === it.suggest!.tag)?.sensitive && !sensitiveTags.has(it.suggest.tag);
+      const everyday = !!it.suggest && !it.suggest.noBulk && it.kind !== 'locked' && !it.why && !it.choices.find(c => c.tag === it.suggest!.tag)?.sensitive && !sensitiveTags.has(it.suggest.tag);
       const [id, tag, name, approve, priv] = everyday && it.suggest ? [`s:${it.suggest.tag}`, it.suggest.tag, it.suggest.name, true, false]
         // A close call into a locked area is named as one: its first choice may be an everyday tag (the sorter's next guess).
         : it.kind === 'locked' ? ['p:close-call', null, 'Close calls', false, true]

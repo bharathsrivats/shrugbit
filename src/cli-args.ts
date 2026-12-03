@@ -198,7 +198,7 @@ const TAKES: Record<string, Takes> = {
   helper: {},
   'helper on': {},
   'helper off': {},
-  'helper locked': {},
+  'helper locked': { words: 1 },
   'helper status': {},
   'helper model': { words: 1 },
   'helper run': { values: ['--limit'] },

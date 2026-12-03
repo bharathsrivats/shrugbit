@@ -15,10 +15,15 @@
  *  - It looks only at a sentence a caretaker could sort (caretaker.ts): never an Iron Chest value or a secret, never a private note,
  *    never a line read as an instruction to an AI, never a locked or closed area, never a line the person already decided; and only one
  *    whose first guess is one of the person's own everyday tags (a made tag, not in a locked area).
- *  - The model is given the person's own everyday tags (name, description, up to four of the examples they wrote), the note's title and
- *    the sentence before and after in the same note, each only if it passes the same checks, and the sorter's guess to check. Nothing else.
- *  - The model runs through the model server on this computer. A server elsewhere is used only under the existing rule
- *    (SHRUGBIT_REMOTE_MODEL_OK=1, never for private notes), and a model that forwards to a cloud service is never used. The model is
+ *  - A model on this computer is given the person's own everyday tags (name, description, up to four of the examples they wrote), the
+ *    note's title and the sentence before and after in the same note, each only if it passes the same checks, and the sorter's guess to
+ *    check. Nothing else. No line of a private note, line kept private, secret, Iron Chest value, quarantined line or instruction is ever
+ *    an example, and a title cut from one is not sent (3 December 2026, audit).
+ *  - The model runs through the model server on this computer, never through a proxy (understand/direct.ts). A server elsewhere is used
+ *    only under the existing rule (SHRUGBIT_REMOTE_MODEL_OK=1, never for private notes) and is given only the waiting sentence, the tag
+ *    names and checked descriptions: never the examples (the sorter's rule), the title or the neighbours. A model that forwards to a cloud
+ *    service is never used.
+ *  - Every question is checked again before it is asked and before anything is kept (both switches, the vault, the sentence itself). The model is
  *    one the person names or a supported one already installed; Shrugbit downloads a model only when the person says yes
  *    (shrugbit models install), never by itself.
  *  - What is kept for an agreement: the tag, the model's name, the time, and a keyed code of the sentence's words (not the words). It
@@ -30,11 +35,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { homePaths, writePrivate } from '../home.js';
-import { physicalPath, readTextIfExists, writeText } from '../secure/vault-fs.js';
+import { physicalPath, readTextIfExists, vaultStatus, writeText } from '../secure/vault-fs.js';
 import { SILOS, SILO_INFO, type Silo } from '../context/silo.js';
 import { listTags, tagsVersion, type Tag } from '../context/tags.js';
 import { appendChained, readChain, withFileLock } from '../sentinel/chain.js';
-import { sentinelPaths } from '../sentinel/state.js';
+import { appendDecisionRecord, sentinelPaths } from '../sentinel/state.js';
 import type { SpanView } from '../sentinel/analyze.js';
 import { ruleSilos } from '../context/silo.js';
 import { chestHits } from '../chest/chest.js';
@@ -43,6 +48,9 @@ import { vaultCode } from '../secure/vault-secret.js';
 import { chat, cloudRefusal, cloudTag, discover, endpoint, mayProcess, serverRun, yieldToInteractive, type Endpoint } from '../understand/ollama.js';
 import { GRANTABLE, type Grant } from './grants.js';
 import { sortableWithContext } from './caretaker.js';
+import { injectionReason } from '../sentinel/detect.js';
+import { snapshotVault } from '../understand/retrieve.js';
+import type { FileAnalysis } from '../sentinel/analyze.js';
 
 /** The words next to the switch. */
 export const HELPER_LABEL = 'Helper (experimental): a language model on this computer checks the sorter\'s first guess for a sentence that waits, and its second guess only if the first is turned down; a guess is suggested only when the model agrees and points at the words that show it; on when a supported model is already on this computer, unless you turn it off';
@@ -85,10 +93,15 @@ let lastLook = 0;
 export function noteInstalledModels(url: string, models: string[] | null): void {
   if (models === null) installedHere.delete(url); else installedHere.set(url, [...models]);
 }
-/** The supported model already installed on this computer's model server, or null. Never a server elsewhere; never when turned off by SHRUGBIT_HELPER_DEFAULT=off. */
+/**
+ * Whether the default may turn the helper on: SHRUGBIT_HELPER_DEFAULT unset or exactly "on". Any other value ("off", "OFF", "0", "no",
+ * a typo) is off (2026-12-03, audit finding 10): a value Shrugbit does not recognise never turns it on.
+ */
+const defaultAllowed = (env: NodeJS.ProcessEnv): boolean => env.SHRUGBIT_HELPER_DEFAULT === undefined || env.SHRUGBIT_HELPER_DEFAULT === 'on';
+/** The supported model already installed on this computer's model server, or null. Never a server elsewhere; never when turned off by SHRUGBIT_HELPER_DEFAULT (any value but "on"). */
 export function helperDefaultModel(env: NodeJS.ProcessEnv = process.env): string | null {
   try {
-    if (env.SHRUGBIT_HELPER_DEFAULT === 'off') return null;
+    if (!defaultAllowed(env)) return null;
     const ep = endpoint(env);
     if (!ep.local) return null;
     const have = installedHere.get(ep.url) ?? [];
@@ -98,7 +111,7 @@ export function helperDefaultModel(env: NodeJS.ProcessEnv = process.env): string
 /** Asks the model server on this computer which models it holds (a list request only; nothing is downloaded). At most once a minute unless forced. */
 export async function refreshHelperDefault(env: NodeJS.ProcessEnv = process.env, force = false): Promise<string | null> {
   try {
-    if (env.SHRUGBIT_HELPER_DEFAULT === 'off') return null;
+    if (!defaultAllowed(env)) return null;
     const ep = endpoint(env);
     if (!ep.local) return null;
     if (!force && Date.now() - lastLook < 60_000 && installedHere.has(ep.url)) return helperDefaultModel(env);
@@ -127,9 +140,11 @@ export function helperOn(root?: string, env: NodeJS.ProcessEnv = process.env): b
 }
 /** Saves the person's choice. Anything not exactly true is off. */
 export function setHelper(on: boolean, root?: string): void {
-  // Turning the helper off ends the locked-areas switch too: turning it on again starts narrow.
-  if (on !== true && readTextIfExists(at(root, 'helper-locked.json')) !== null) writePrivate(at(root, 'helper-locked.json'), `${JSON.stringify({ on: false, at: new Date().toISOString() })}\n`);
+  // The off is saved first, so a locked-areas switch file that cannot be read never keeps the helper on (2026-12-03, audit finding 8).
   writePrivate(at(root, SWITCH), `${JSON.stringify({ on: on === true, at: new Date().toISOString() })}\n`);
+  // Turning the helper off ends the locked-areas switch too: turning it on again starts narrow. A file that cannot be read or replaced
+  // already reads as off (helperLockedOn), and the helper itself is off now.
+  if (on !== true) { try { if (readTextIfExists(at(root, LOCKED_SWITCH)) !== null) setHelperLocked(false, root); } catch { /* off either way */ } }
 }
 
 const MODEL_NAME = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}$/;
@@ -176,7 +191,14 @@ const squash = (t: string): string => t.replace(/\s+/g, ' ').trim().toLowerCase(
 export function helperVerdict(answer: HelperAnswer | null | undefined, sentence: string, sorterFirst: string | null | undefined): string | null {
   if (!answer || !sorterFirst || answer.fits !== true || typeof answer.evidence !== 'string') return null;
   const words = squash(answer.evidence);
-  return words.length >= 3 && squash(sentence).includes(words) ? sorterFirst : null;
+  if (words.length < 3 || !/[\p{L}\p{N}]{3}/u.test(words)) return null;
+  // Real words of the sentence: the copy starts and ends on a word's edge, never inside one (2026-12-03, audit 7).
+  const text = squash(sentence);
+  const edge = (ch: string | undefined): boolean => ch === undefined || !/[\p{L}\p{N}]/u.test(ch);
+  for (let i = text.indexOf(words); i >= 0; i = text.indexOf(words, i + 1)) {
+    if ((edge(text[i - 1]) || !/[\p{L}\p{N}]/u.test(words[0])) && (edge(text[i + words.length]) || !/[\p{L}\p{N}]/u.test(words[words.length - 1]))) return sorterFirst;
+  }
+  return null;
 }
 
 /** The second switch (2026-12-02): tags in the locked areas too. The person's own loosening, off by default, off on any error. */
@@ -191,6 +213,21 @@ export function helperLockedOn(root?: string): boolean {
 }
 export function setHelperLocked(on: boolean, root?: string): void {
   writePrivate(at(root, LOCKED_SWITCH), `${JSON.stringify({ on: on === true, at: new Date().toISOString() })}\n`);
+  // Turned off: what was kept under it is removed too (it already counts for nothing; helperAgreement). Best effort: the switch is saved first.
+  if (on !== true) { try { locked(root, () => { const s = readStore(root); let n = 0; for (const [k, e] of Object.entries(s.items)) if (e.wide !== false) { delete s.items[k]; n++; } if (n) writeText(at(root, STORE), JSON.stringify(s)); }); } catch { /* void anyway */ } }
+}
+/**
+ * `shrugbit helper locked on|off` (2026-12-03, audit 3): turning locked areas on loosens what the model reads, so it needs a person
+ * at a terminal who types yes, as `shrugbit models install` and `shrugbit guard reset-guesses` do. Off never asks.
+ */
+export async function commandHelperLocked(on: boolean, io: { tty: boolean; ask: (prompt: string) => Promise<string> }, root?: string): Promise<{ ok: boolean; message: string }> {
+  if (!on) { setHelperLocked(false, root); return { ok: true, message: 'The helper stays out of locked areas.' }; }
+  if (helperLockedOn(root)) return { ok: true, message: 'Locked areas are already included. Nothing changed.' };
+  if (!io.tty) return { ok: false, message: 'Turning locked areas on needs your yes at a terminal. Nothing changed.' };
+  const answer = (await io.ask('The model on this computer would read sentences in your locked areas (health, money, identity, beliefs). Type yes to allow it, anything else to stop: ')).trim().toLowerCase();
+  if (answer !== 'yes') return { ok: false, message: 'Stopped. Nothing changed.' };
+  setHelperLocked(true, root);
+  return { ok: true, message: `The helper may now suggest your own tags in locked areas too (health, money, identity, beliefs). The model on this computer reads those sentences; nothing reaches an app until you approve it.${helperOn(root) ? '' : ' The helper itself is off, so nothing happens until it is on.'}` };
 }
 /** Whether locked-area tags are in play now: both switches on and the model server on this computer. Anything else, no. */
 export function helperWide(root?: string, ep?: Endpoint, env: NodeJS.ProcessEnv = process.env): boolean {
@@ -213,9 +250,20 @@ export interface HelperCandidate { fileId: string; key: string; share: Grant['sc
   /** The sorter's next guess among its three best that is one of the same tags, asked about only when the first is turned down (3 December 2026). */
   second: string | null; secondName: string }
 
-/** May these words be shown to the model as context? Nothing that holds a secret or an Iron Chest value. Fail closed. */
+/** May these words be shown to the model as context? Nothing that holds a secret or an Iron Chest value, nothing read as an instruction to an AI. Fail closed. */
 function plain(text: string, root?: string): boolean {
-  try { return !secretIn(text) && chestHits(text, root).length === 0; } catch { return false; }
+  try { return !secretIn(text) && chestHits(text, root).length === 0 && injectionReason(text) === null; } catch { return false; }
+}
+
+/** A sentence that is never an example or a title for the model: in a private note, kept private, a secret, quarantined or dropped, or read as an instruction (2026-12-03, audit). */
+const barredSpan = (a: FileAnalysis, s: SpanView): boolean => a.file.share === 'private' || s.secret || s.state === 'secret' || s.state === 'quarantined' || s.state === 'dropped' || !!s.injection || s.user?.hold === true;
+/** Two texts that are, or contain, one another: a title cut from a sentence, an example copied from one. A short barred line (3 characters or more) counts when it appears as whole words. */
+const words = (s: string): string => ` ${s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+const wordsIn = (short: string, long: string): boolean => { const w = words(short); return w.length >= 5 && words(long).includes(w); };
+const overlaps = (a: string, b: string): boolean => { const x = squash(a), y = squash(b); const [short, long] = x.length <= y.length ? [x, y] : [y, x]; return short.length > 0 && (short === long || ((short.length >= 8 && long.includes(short)) || wordsIn(a, b) || wordsIn(b, a))); };
+/** Every barred sentence of the vault, or null when the vault cannot be read (then: no examples, no titles). */
+function barredTexts(root?: string): string[] | null {
+  try { return snapshotVault(root).analyses.flatMap(a => a.spans.filter(s => barredSpan(a, s)).map(s => s.text)); } catch { return null; }
 }
 
 /**
@@ -236,9 +284,11 @@ export function helperCandidates(root?: string, wide = helperWide(root)): Helper
     if (s.tags === null || s.tags.length !== 0 || !s.tagTop[0] || !tags.has(s.tagTop[0]) || sign(s)) continue;
     const before = b0 && !sign(b0) ? b0 : null;
     const after = a0 && !sign(a0) ? a0 : null;
-    const titleOk = !a.titleHeld && plain(a.file.title, root) && (wide || !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked'));
+    // A title that is, or is cut from, a barred line of its note is never sent (2026-12-03, audit 6); nor one read as an instruction.
+    const titleOk = !a.titleHeld && plain(a.file.title, root) && (wide || !ruleSilos(a.file.title).silos.some(x => SILO_INFO[x].posture === 'locked'))
+      && !a.spans.some(x => barredSpan(a, x) && overlaps(x.text, a.file.title));
     const second = s.tagTop.slice(1, 3).find(t => t !== s.tagTop[0] && tags.has(t)) ?? null;
-    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)', second, secondName: second ? tags.get(second)!.name : '' });
+    out.push({ fileId: a.file.id, key: s.key, share: a.file.share, text: s.text, first: s.tagTop[0], firstName: tags.get(s.tagTop[0])!.name, title: titleOk ? a.file.title.replace(/\s+/g, ' ').trim() : '', before: before?.text ?? '(none)', after: after?.text ?? '(none)', second, secondName: second ? tags.get(second)!.name : '' });
   }
   return out;
 }
@@ -261,11 +311,21 @@ export function helperSystem(tags: readonly HelperTagLine[]): string {
 }
 export const HELPER_SCHEMA = { type: 'object', properties: { fits: { type: 'boolean' }, evidence: { type: 'string' } }, required: ['fits', 'evidence'] } as const;
 
-/** The instructions for this person's tags, and the answer form. Only the person's own everyday tags are listed; an example that holds a secret is left out. */
-export function helperPrompt(root?: string): { system: string; schema: object; ids: string[] } {
-  const tags = listTags(root).filter(t => offerable(t, helperWide(root)));
-  return { system: helperSystem(tags.map(t => ({ id: t.id, name: t.name, description: t.description, examples: (t.examples ?? []).filter(e => plain(e, root)) }))), ids: tags.map(t => t.id), schema: HELPER_SCHEMA };
+/**
+ * The instructions for this person's tags, and the answer form. Only the person's own everyday tags are listed (and locked-area ones with
+ * the second switch on). Every name, description and example passes the same checks (2026-12-03, audit 5): a tag whose name holds an
+ * Iron Chest value, a secret or an instruction is left out, and so is such a description. Examples go only to a model server on this
+ * computer (the sorter's rule, sentinel/sweep.ts: tag examples have no sharing level of their own), and never one that is, or holds, a
+ * line of a private note, a line kept private, a secret, a quarantined line or an instruction.
+ */
+export function helperPrompt(root?: string, ep: Pick<Endpoint, 'local'> = endpoint(), wide = helperWide(root)): { system: string; schema: object; ids: string[] } {
+  const barred = ep.local ? barredTexts(root) : null;
+  const tags = listTags(root).filter(t => offerable(t, wide) && plain(t.name, root));
+  const examples = (t: Tag): string[] => (ep.local && barred ? (t.examples ?? []).filter(e => plain(e, root) && !barred.some(b => overlaps(b, e))) : []);
+  return { system: helperSystem(tags.map(t => ({ id: t.id, name: t.name, description: plain(t.description, root) ? t.description : '', examples: examples(t) }))), ids: tags.map(t => t.id), schema: HELPER_SCHEMA };
 }
+/** What a model server elsewhere is given about a sentence: the sentence itself and the tag only; no title, no neighbouring sentences. */
+export const forModel = <C extends Pick<HelperCandidate, 'title' | 'before' | 'after'>>(c: C, ep: Pick<Endpoint, 'local'>): C => (ep.local ? c : { ...c, title: '', before: '(none)', after: '(none)' });
 /** The question about one sentence: its note's title, its neighbours, and the sorter's first guess to check. */
 export const helperQuestion = (c: Pick<HelperCandidate, 'title' | 'before' | 'after' | 'text' | 'first' | 'firstName'>): string =>
   `Note title: ${c.title}\nSentence before: ${c.before}\nTARGET sentence: ${c.text}\nSentence after: ${c.after}\nSuggested tag: ${c.first} (${c.firstName})`;
@@ -280,7 +340,9 @@ export function parseHelperReply(content: string): HelperAnswer | null {
 }
 
 /** `first`: present when the tag is the sorter's second guess, and then the first guess it was asked after; the agreement counts only while both are unchanged. */
-export interface HelperEvidence { tag: string; model: string; at: string; text: string; tags: string; first?: string }
+export interface HelperEvidence { tag: string; model: string; at: string; text: string; tags: string; first?: string;
+  /** Kept while the locked-areas switch was on: it counts only while that switch is still on (2026-12-03, audit finding 4). */
+  wide?: boolean }
 interface Store { v: 1; items: Record<string, HelperEvidence> }
 
 const textCode = (root: string | undefined, text: string): string => vaultCode(root, 'helper-sentence', text).slice(0, 32);
@@ -312,15 +374,19 @@ function keep(root: string | undefined, key: string, e: HelperEvidence): void {
 export function helperAgreement(root?: string): (sp: Pick<SpanView, 'key' | 'text' | 'tagTop'>) => HelperEvidence | null {
   let items: Record<string, HelperEvidence> = {};
   let version = '';
+  let wideNow = false;
   try {
     if (!helperOn(root)) return () => null;
     items = readStore(root).items;
     version = tagsVersion(root);
+    wideNow = helperWide(root);
   } catch { return () => null; }
   return sp => {
     try {
       const e = Object.prototype.hasOwnProperty.call(items, sp.key) ? items[sp.key] : null;
       if (!e || typeof e.tag !== 'string' || typeof e.text !== 'string' || e.tags !== version) return null;
+      // Anything kept under the locked-areas switch is void once it is off (audit finding 4); an unknown mark is treated the same.
+      if (e.wide !== false && (e.wide !== true || !wideNow)) return null;
       if (e.text !== textCode(root, sp.text)) return null;
       if (e.first === undefined) return sp.tagTop[0] === e.tag ? e : null;
       return typeof e.first === 'string' && sp.tagTop[0] === e.first && e.tag !== e.first && sp.tagTop.slice(1, 3).includes(e.tag) ? e : null;
@@ -341,7 +407,7 @@ export function forgetHelper(root?: string, now = new Date()): number {
     writeText(at(root, STORE), JSON.stringify({ v: 1, items: {} } satisfies Store));
     return had;
   });
-  appendChained(sentinelPaths(root).decisions, HELPER_FORGET_TYPE, { forgotten: n }, now);
+  appendDecisionRecord(root, HELPER_FORGET_TYPE, { forgotten: n }, now);
   return n;
 }
 
@@ -399,6 +465,8 @@ export interface HelperRunOptions {
   asked?: Set<string>;
   /** Step aside while a person or an app is waiting on the model. */
   background?: boolean;
+  /** Asked before every question: false (or an error) stops the run. The server says no once the vault was closed (lock, panic code) after the run began. */
+  allowed?: () => boolean;
 }
 
 const running = new Set<string>();
@@ -419,7 +487,8 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
   running.add(home);
   try {
     let all: HelperCandidate[] | null;
-    try { all = helperCandidates(root, helperWide(root, ep, env)); } catch { all = null; }
+    const wide = helperWide(root, ep, env);
+    try { all = helperCandidates(root, wide); } catch { all = null; }
     if (!all) return none('Your sorting decisions or closed areas cannot be read, so the helper looked at nothing.');
     const version = tagsVersion(root);
     const agreed = helperAgreement(root);
@@ -432,40 +501,68 @@ export async function helperRun(root?: string, opts: HelperRunOptions = {}): Pro
     const models = helperModels(model, m.installed, root, env);
     const limit = Math.max(1, Math.min(10_000, Math.floor(Number(opts.limit)) || 25));
     const batch = todo.slice(0, limit);
-    const { system, schema } = helperPrompt(root);
     const timeoutMs = opts.timeoutMs ?? (Number(env.SHRUGBIT_HELPER_TIMEOUT_MS) > 0 ? Number(env.SHRUGBIT_HELPER_TIMEOUT_MS) : 120_000);
+    /**
+     * Checked again before every question and before anything is kept (2026-12-03, audit findings 2 and 9): the run took one look at the
+     * start, and a switch turned off, the locked-areas switch turned off, the vault locked or closed by the panic code, or the tags
+     * changed meanwhile did not stop the questions already planned. Any of these, or a check that cannot run: stop.
+     */
+    const stillAllowed = (): boolean => {
+      try {
+        if (opts.allowed && opts.allowed() !== true) return false;
+        const vs = vaultStatus(home);
+        if (vs.damaged || (vs.encrypted && !vs.unlocked)) return false;
+        return helperOn(root, env) && helperWide(root, ep, env) === wide && tagsVersion(root) === version;
+      } catch { return false; }
+    };
+    /** The sentence as it may be asked about now, with its context as it may be sent now; null when it no longer may (an Iron Chest value added, the note made private, the line kept private or filed, its words or guesses changed). */
+    const now = (c: HelperCandidate): HelperCandidate | null => {
+      try {
+        const x = helperCandidates(root, wide)?.find(y => y.fileId === c.fileId && y.key === c.key && y.text === c.text && y.first === c.first) ?? null;
+        return x && mayProcess(x.share, ep) && plain(x.text, root) ? x : null;
+      } catch { return null; }
+    };
     let looked = 0, offered = 0, failed = 0, inARow = 0;
+    let stopped = false;
     const kept: string[] = [];
     for (const c of batch) {
       if (opts.background) await yieldToInteractive();
-      // Switched off, or the tags changed, while it ran: stop; nothing more is asked or stored.
-      if (!helperOn(root) || tagsVersion(root) !== version) break;
-      looked++;
+      if (!stillAllowed()) break;
+      let asked = false;
       // The sorter's first guess, then (only when it was turned down) its second guess; each asked of the models in turn until one
       // agrees. The first agreement is kept and nothing more is asked about this sentence.
       let got: { tag: string; model: string; second: boolean } | null = null;
       for (const step of helperPlan(c, models)) {
         if (inARow >= 3) break;
+        if (!stillAllowed()) { stopped = true; break; }
+        const cur = now(c);
+        // No longer one the helper may ask about, or its second guess changed: nothing more is asked about it.
+        if (!cur || (step.second && cur.second !== step.tag)) break;
+        // The instructions are built again too: an example or a description that became an Iron Chest value meanwhile is left out.
+        const { system, schema, ids } = helperPrompt(root, ep, wide);
+        if (!ids.includes(step.tag)) continue;
         let answer: HelperAnswer | null = null;
+        if (!asked) { asked = true; looked++; }
         try {
-          const r = await chat(step.model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion({ ...c, first: step.tag, firstName: step.name }) }], { schema, timeoutMs, numPredict: 300, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
+          const r = await chat(step.model, [{ role: 'system', content: system }, { role: 'user', content: helperQuestion({ ...forModel(cur, ep), first: step.tag, firstName: step.name }) }], { schema, timeoutMs, numPredict: 300, run: { ...(serverRun() ?? {}), num_ctx: 4096 } }, ep);
           answer = parseHelperReply(r.content);
           inARow = 0;
         } catch { failed++; inARow++; }
-        const tag = helperVerdict(answer, c.text, step.tag);
+        const tag = helperVerdict(answer, cur.text, step.tag);
         if (tag) { got = { tag, model: step.model, second: step.second }; break; }
       }
-      opts.asked?.add(mark(c));
-      if (got && helperOn(root)) {
-        keep(root, c.key, { tag: got.tag, model: got.model, at: (opts.now?.() ?? new Date()).toISOString(), text: textCode(root, c.text), tags: version, ...(got.second ? { first: c.first } : {}) });
+      if (asked) opts.asked?.add(mark(c));
+      if (got && stillAllowed() && now(c)) {
+        keep(root, c.key, { tag: got.tag, model: got.model, at: (opts.now?.() ?? new Date()).toISOString(), text: textCode(root, c.text), tags: version, ...(got.second ? { first: c.first } : {}), wide: wide === true });
         kept.push(c.key);
         offered++;
       }
-      // A model server that stopped answering is not asked for every remaining sentence.
-      if (inARow >= 3) break;
+      // Stopped, or a model server that stopped answering: not asked for every remaining sentence.
+      if (stopped || inARow >= 3) break;
     }
     // Counts and the keys of what was stored; never a sentence, a title or a tag's words.
-    if (looked) appendChained(sentinelPaths(root).decisions, HELPER_LOG_TYPE, { model: models.join(','), looked, offered, failed, keys: kept }, opts.now?.() ?? new Date());
+    // A vault locked during the run cannot take the record: the run still ends and says what it did.
+    if (looked) { try { appendDecisionRecord(root, HELPER_LOG_TYPE, { model: models.join(','), looked, offered, failed, keys: kept }, opts.now?.() ?? new Date()); } catch { /* the log is sealed with the vault */ } }
     const left = Math.max(0, todo.length - looked);
     const said = `The helper looked at ${looked} sentence${looked === 1 ? '' : 's'} and offered ${offered}${failed ? `; ${failed} question${failed === 1 ? '' : 's'} got no answer from the model (no suggestion from ${failed === 1 ? 'it' : 'them'})` : ''}.${left ? ` ${left} more wait for another run.` : ''} Nothing reaches an app until you approve it on the Review page.`;
     return { ok: true, looked, offered, failed, left, message: said };

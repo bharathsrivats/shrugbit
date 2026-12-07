@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bharathsrivats/shrugbit",
+  "title": "Shrugbit",
+  "description": "A local vault for what AI apps know about you: every read gated sentence by sentence and logged",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/bharathsrivats/shrugbit",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/bharathsrivats/shrugbit/releases/download/v0.1.0/shrugbit-0.1.0.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SHRUGBIT_TOKEN",
+          "description": "The connection token for this app, made on the Share page of Shrugbit running on your computer",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "SHRUGBIT_URL",
+          "description": "Where Shrugbit listens on your computer",
+          "default": "http://127.0.0.1:3457/mcp"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{host}/mcp",
+      "variables": {
+        "host": {
+          "description": "The name of your own Shrugbit server (deploy/README.md), for example 49-12-34-56.sslip.io. Apps sign in on a page your vault serves",
+          "isRequired": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Limits
+
+Read this before you rely on Shrugbit. It lowers the risk of telling an AI app more than you meant to. It does not remove that risk.
+
+## The three that matter most
+
+- **Alpha, for the Mac, no outside security audit.** Every test so far was run by the project, on one Mac. Test people are simulated. Nobody outside the project has reviewed the code, the cryptography or the results.
+- **The rule is exact; the sorting under it is statistical.** An app receives a sentence only if its connection holds every area and tag the sentence carries. That rule is code. Which area and tag a sentence carries is a judgement made by detectors and models, and a judgement can be wrong. A misfiled sentence goes where its wrong label allows. A reworded secret is a different sentence and can pass.
+- **What you open goes to the app you opened it to.** Shrugbit decides what leaves your Mac. Once a sentence reaches an app, that app and the model behind it, wherever it runs, have it. Shrugbit cannot call it back. Recorded terms (no training, no resale) bind an app by agreement, not by code.
+
+## Sorting and asking
+
+- **It asks.** A sentence Shrugbit is unsure of waits for your tap, and a waiting sentence reaches no app that reads by area. With strict filing on, which is the default, nothing is filed under an everyday tag in a fresh install until you tap it.
+- **Nothing to file can be wrong.** With automatic filing on, a waiting line in which Shrugbit finds none of your tags is listed under Nothing to file on the Review page; no app reads it, and one tap brings it back. A line that should carry a tag can be listed there.
+- **It files only a part by itself.** The share of lines filed with no tap, and how often the one-tap suggestion is right, are in [Results](RESULTS.md). They were measured with automatic filing on. Automatic filing is a switch on the Tags page, off in a fresh install, and it needs four models on your Mac.
+- **The figures describe a first day.** The sorting run starts from a new vault. Settled use was not measured.
+- **A new tag waits for its area.** When Shrugbit proposed a tag's area rather than you choosing it, the tag files nothing by itself until you confirm or change the area with one tap. Changing the area of a tag you already filed lines under keeps those lines private until you file each again.
+- **The automatic release is off.** An optional setting lets a held line pass some extra holds and file with no tap. In earlier runs on people the design was not tuned on it let protected lines reach an everyday app and private lines reach another subject's locked app. It is off, labelled experimental, recorded whenever it changes, and has no switch on any screen in this release. Turning automatic filing on keeps it off. Do not turn it on for notes that matter.
+- **It asks more with more tags.** The more tags an app holds, and the closer your tags are to each other, the more sentences need your answer.
+- **A caretaker card suggests one tag.** Check a sentence that is about two things before you approve it.
+- **A small local model is a helper, not the decision.** Language models can be persuaded by text in a sentence. Code checks before and after them, and a model's answer can only hold a sentence back or propose a filing that every other check still has to pass.
+- **English first.** Sorting and checks were built and tested for English. Other languages get partial protection.
+
+## Refusals and secrets
+
+- **A refusal hides what, and sometimes not whether.** The reply to a refused guess does not depend on the secret. A note's title and, for some note shapes, its line breaks can still show an app that something in that note was held back.
+- **The Iron Chest matches values, not meaning.** It recognises a value in many spellings and encodings. It does not recognise a description of the value. Short values are recognised in fewer forms.
+- **A short number can be guessed slowly.** A PIN has no shape that tells it from any other number. Through a tool behind Guard, a guess can be told right from wrong. Guard counts guesses and holds the app past a budget, which slows a guesser and does not stop one.
+- **Guard stops sends, not instructions.** It holds what leaves through your tools and withholds instructions in the shapes it recognises. It does not stop an AI from following a plainly worded instruction it reads.
+
+## Your Mac
+
+- **Encryption is a switch you turn on.** Until you do, your notes and logs are plain files readable by your Mac account.
+- **Malware running as you, while the vault is open, can read what Shrugbit can read.** Encryption protects copies of the files, not an open vault.
+- **The logs show tampering; they do not prevent it.** The access log shows edits and deletions. It does not stop someone who can rewrite the whole log on your Mac.
+- **Only the Mac is supported.** There is no Windows, Android or iOS app. The phone is a remote for the Mac.
+
+## Experimental parts
+
+- **On-device answers are off by default.** The Ask page shows matching notes. Your connected AI app writes its own answers from the notes you shared.
+- **Phone access needs the Mac on.** Approval with Face ID is experimental.
+- **Backup and standby are experimental.** They are tested mainly against stand-ins, not across a range of real servers. While a standby copy is open, whoever controls the server can read it from memory.
+- **Proofs, the private market, rewards and paid questions are previews.** Issuers, boards and sellers are simulated, no money moves, the cryptography has not had an outside review, and the board sees your network address. Do not rely on any of them.
+
+## Terms
+
+- **Provided as is.** No support, no warranty, no promised fixes. Commercial use needs a written licence (see [LICENSE](../LICENSE) and [NOTICE](../NOTICE)).
+
+Short answers to the first questions are in [Hard questions](FAQ.md). What was measured, and what was not, is in [Results](RESULTS.md). The full list of what Shrugbit does not protect is in [Security](SECURITY.md).

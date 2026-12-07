@@ -1,0 +1,84 @@
+# Shrugbit, its HTTPS front door (Caddy) and its local models (Ollama), on one Linux server.
+#
+# Host networking on purpose: Shrugbit and Ollama listen only on 127.0.0.1 of the server, so nothing but Caddy (ports 80
+# and 443) is reachable from the internet, and Shrugbit treats Ollama as local (same machine, same trust) and never as "the
+# cloud". Check after starting: `ss -ltnp` must show 3456, 3457 and 11434 on 127.0.0.1 only.
+#
+# Each service gets the least it can run with: no Linux capabilities it does not need, no way to gain more, no
+# core dumps (a dump of an open vault is the vault), and logs that cannot fill the disk. deploy/verify-server.sh checks all of it.
+x-tight: &tight
+  restart: unless-stopped
+  network_mode: host
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges=true]
+  ulimits:
+    core: 0
+  pids_limit: 512
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  shrugbit:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    <<: *tight
+    # Nothing outside /data and a small scratch space in memory can be written, so nothing can plant a file for later.
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    environment:
+      # Closing the vault, by hand, by its time running out or by the panic code, ends this process. Docker starts it again,
+      # locked, so what it read leaves memory with it. See src/secure/custody.ts.
+      SHRUGBIT_HARD_LOCK: "1"
+      # Two memory arenas: on a 70-day run with 12 vaults, memory outside the JavaScript heap grew 1.0 to 1.7 MB a day with the
+      # system default and 0.3 to 0.5 with this.
+      MALLOC_ARENA_MAX: "2"
+      SHRUGBIT_PUBLIC_URL: https://${SHRUGBIT_DOMAIN:?set SHRUGBIT_DOMAIN in deploy/.env}
+      SHRUGBIT_OLLAMA_URL: http://127.0.0.1:11434
+      # Empty: answers in the vault's own pages use the best installed model. qwen3:1.7b suits a 4 GB server.
+      SHRUGBIT_NOTES_MODEL: ${SHRUGBIT_NOTES_MODEL:-}
+      # The one-paste setup (cloud-init.yaml) puts the setup code's SHA-256 here, never the code: until a passphrase is
+      # set, Shrugbit serves only https://<domain>/setup. Empty (the manual route): no setup page; use vault-init.
+      SHRUGBIT_SETUP_CODE_SHA256: ${SHRUGBIT_SETUP_CODE_SHA256:-}
+    volumes:
+      - shrugbit-data:/data
+    depends_on: [ollama]
+
+  caddy:
+    image: caddy:2.11.7@sha256:36c24ad91a7ff7bc4c87fe22bfa8df3c4b18da0773d73fc12ee2c52b98c0bb7e
+    <<: *tight
+    # The one thing it needs: to listen on ports 80 and 443.
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    environment:
+      SHRUGBIT_DOMAIN: ${SHRUGBIT_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  ollama:
+    image: ollama/ollama:0.40.8@sha256:2b8eecdb85aa6ea67c381c8ecffec04b2658496cf2821a8f88b0485bdff198e8
+    <<: *tight
+    environment:
+      # Never 0.0.0.0 here: with host networking that would put the model server on the internet.
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NUM_PARALLEL: "1"
+      # The embedder (0.6 GB loaded) and a 1.7B model (1.7 GB) fit together in 4 GB; one at a time would swap on every answer.
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_CONTEXT_LENGTH: "4096"
+      OLLAMA_KEEP_ALIVE: 10m
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  shrugbit-data:
+  caddy-data:
+  caddy-config:
+  ollama-models:

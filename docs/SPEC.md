@@ -1,0 +1,266 @@
+# Shrugbit specification
+
+Shrugbit is a vault on a person's own Mac that decides, sentence by sentence, what each AI app may know. This document states the rules the code in this repository keeps.
+
+## The rules in one screen
+
+1. **Sorted on the Mac.** Every sentence of every note is sorted, on the person's computer, into areas of life and tags.
+2. **Every-area delivery.** An app receives a sentence only if its connection holds every area and tag the sentence carries.
+3. **Default deny.** A sentence that is unsorted, unsure, secret or aimed at an AI is delivered to no app that reads by area.
+4. **Stricter only.** Code, detectors and models may only make a sentence stricter. Only the person loosens.
+5. **Fail closed.** A check that cannot run refuses.
+6. **The matching refusal.** A refusal does not depend on whether the app guessed right.
+7. **On the record.** Every delivery is appended to a hash-chained log that never holds the text.
+
+MUST, SHOULD and MAY are used as in RFC 2119. Where this text and the code differ, the code is the truth and this text is wrong. The code lives in `src/`; paths below name where a rule is kept.
+
+Status: alpha, for the Mac. No outside security audit. Experimental parts are marked. What the rules do not cover is in [Limits](LIMITS.md); the threat model is in [Security](SECURITY.md).
+
+## What a vault is
+
+- A vault is a folder of notes (`context/`), one note per file, UTF-8, with optional YAML front matter. Files ending in `.md`, `.markdown` or `.txt` are read. New notes are written as `.md`.
+- The data folder is `~/.shrugbit` unless `SHRUGBIT_HOME` names another.
+- A note has a kind (`about`, `value`, `preference`, `skill`, `memory`, `note`) and a sharing level (`private`, `personal`, `public`). A note without a sharing level MUST be treated as `private`. A sharing level, area or area-source written inside an imported file MUST NOT be trusted.
+- Encryption at rest is a switch the person turns on. Until then notes and logs are plain files readable by the Mac account. When on, every file is sealed with XChaCha20-Poly1305 under a per-vault key derived with HKDF, with the vault and the file's stored name bound in as associated data, and file names are opaque (`src/secure/crypto.ts`). The passphrase wrap uses Argon2id. A recovery key is also made.
+- A locked vault answers every request with an error and no data.
+
+## Areas of life
+
+Eleven areas, each with fixed subtopics. A bucket is `area/subtopic`. A tag the person makes lives inside one area (`src/context/silo.ts`).
+
+- Locked: identity, health, money, beliefs.
+- Careful: family, work, shopping, other.
+- Open: learning, interests, style.
+
+A locked area MUST NOT be offered to an app unless the person selects it for that app. Health, money, identity and beliefs stay locked under every starting point until the person opens them.
+
+## Sentences
+
+A note body is split into units: headings, list items, table rows, code blocks, rules and sentences. A line break ends a unit unless the text is hard-wrapped prose. Each unit has a key derived from the note id and the unit's text (`spanKey`, `src/sentinel/state.ts`). Decisions attach to keys, so editing a sentence clears its decisions.
+
+Each unit has one state (`src/sentinel/analyze.ts`):
+
+- `shareable`: sorted into one or more buckets. An app receives it only if its connection allows every bucket the unit carries.
+- `pending`: not sorted yet, or held until the person acts. An app that reads by area never receives it. An app limited by tags may receive a sentence that waits only because its area was a close call, and only when the tag layer is sure of every tag the sentence carries and the app holds all of them. Locked-area, closed-area, secret and quarantine rules still hold.
+- `secret`: a password, key, card number, access code, recovery phrase or Iron Chest item. Never delivered.
+- `quarantined`: text aimed at an AI. Not delivered until the person releases it.
+- `dropped`: boilerplate with no lasting content. Not delivered.
+
+How a unit's buckets are decided, strongest first:
+
+- The person's own decision is final.
+- Deterministic detectors add every locked bucket they match.
+- A model on this computer MAY add buckets and MAY flag instructions or junk. It MUST NOT remove a bucket added by the person or a detector.
+
+When several buckets apply, the unit carries all of them and a connection MUST allow all of them. There is no majority vote. A heading is delivered only when some content under it is delivered. A line whose area was chosen only by the model, with no rule, filing or tag from the person, waits for the person before an app whose grant is narrower than everything shared may read it.
+
+A sentence that leans on a locked sentence before it ("It was a bad result." after a sentence about a biopsy) takes that sentence's locked areas. A sentence that is not plainly English is read as leaning on what came before (`src/sentinel/follow-on.ts`).
+
+## Tags
+
+Buckets say how carefully a sentence must be handled. Tags say what it is about, in the person's own words. Starter tags stand for the built-in buckets. The person can make more (a name, a one-line description, sentences that belong) and can teach any tag with their own sentences.
+
+- The tag layer runs on the person's computer. It embeds each sentence with a local embedding model and scores it with a linear model fitted from the built-in examples, the tags' own examples, practice sentences and the person's answers (`src/sentinel/tagger.ts`).
+- A tap on a Review card that files a line under a tag of an everyday area adds the line to that tag's examples. A line with a sign of a private area, a heading and a tag of a locked area add nothing (`src/server.ts`, `src/context/tags.ts`).
+- A sentence is never filed under an everyday tag without the person's tap when the area sorter's record of it holds a locked area, or cannot be read (`src/sentinel/hint-hold.ts`).
+- A waiting sentence for which the whole-note reader named no tag and the zero-question label is none is listed under Nothing to file. It stays unshared, and one tap brings it back as a card (`src/sentinel/nothing-to-file.ts`).
+- Practice sentences are written by a language model on this computer from a tag's name, description and examples, never from a note. They teach the layer and never decide a delivery. One that holds an Iron Chest value or looks like a secret is dropped. One sweep writes them for every tag that needs them, up to 40 tags, and starts no new question after 15 minutes; each tag's sentences are stored as soon as they are written, so the next sweep writes only the rest (`src/sentinel/practice.ts`).
+- A tag whose area was the product's proposal is unconfirmed until the person confirms or changes the area with one tap; only an explicit stored confirmation counts. While any tag a machine path would file a line under is unconfirmed, the line waits and is offered as a one-tap card. Changing the area of a tag the person already filed lines under is refused until the request names the count of those lines; they are then kept private before the area changes. Every confirmation and change is written to the decisions log (`src/sentinel/tag-area.ts`).
+- The tag layer is sure of a tag only when that tag leads the runner-up by at least 0.03, the runner-up scores under a limit (0.25 Strict, 0.27 Balanced, 0.30 Relaxed), the best tag's own score is at least 0.30 and the runner-up scores less than half of the best score. A sentence it is not sure of waits. The default is Strict (`TAG_THRESHOLDS`, `src/sentinel/tagger.ts`).
+- Strict filing, on by default: no sentence is filed under a tag of an everyday area without the person's tap, except by the whole-note reader's measured rule when the reader is on (next section). A filing the tag layer would have made by itself waits, and the Review page offers it as a one-tap card. Filings under tags of the four locked areas are decided by the other rules of this section. Strict filing can only turn a delivery into a wait. Turning it off is the person's choice, made on the Tags page and recorded in the decisions log; a setting that cannot be read counts as on (`src/sentinel/strict-filing.ts`).
+- A second embedding model, when installed, MUST agree on the same tag before a sentence is delivered without a tap (Second opinion, on by default; `src/sentinel/pair.ts`). If the second model is installed but does not answer, the sentence waits. With the setting off, a sentence in an everyday area is decided by the first model alone; tags in the four locked areas always keep the agreement rule.
+- A zero-question layer, on by default and switchable, lets a model on this computer label sentences so that the tag layer's embedders learn from them. The model never delivers a sentence. Verdicts of this layer use their own fixed cut (any lead, the runner-up under 0.35 and under 0.6 of the best score, the best score at least 0.30; `ZQ_THRESHOLDS`), and a sentence whose first guess is "none of my tags" is never delivered. It fails closed: unless every stored label is well formed and coverage is sufficient, the layer changes nothing (`src/sentinel/zero-question.ts`).
+- A subject check: before a sentence goes to an app without a tap, a language model on this computer MAY be asked to list every tag and protected subject the sentence itself mentions. The delivery stands only when the list names the tag and no other. An answer can only make a sentence wait, and an answer that cannot be read counts as a mismatch (`src/sentinel/subject-check.ts`).
+- A language model on this computer MAY be asked which of the person's tags a doubtful sentence belongs to. Its answer is taken only when it cannot loosen anything. No model's answer alone delivers a sentence (`src/sentinel/adjudicate.ts`).
+- The person's own answer (one or more tags, or none) replaces the verdict and decides the area: the strictest area among the tags. Answers are training examples.
+- A verdict is stale when the tags, examples, answers or embedder change, and is recomputed. A verdict naming a deleted tag counts as not yet checked.
+- The layer MUST NOT send tag examples or sentences to a model server that is not on the person's computer.
+
+## Whole-note reader
+
+The code contains a whole-note reader: a language model on this computer reads one whole note with every sentence numbered and names the tags and protected subjects each sentence touches (`src/sentinel/whole-note.ts`).
+
+- It runs only with the local model installed and its setting written as on. It is off in a fresh install. The one way a person turns it on is the Automatic filing switch on the Tags page (next section). A damaged or unknown setting reads as off.
+- When on, its measured rule can file a sentence under one of the person's tags without a tap, strict filing included. Every other rule it applies still passes through strict filing. It does so only when every further question it asks about that sentence, the protected-subject checks among them, is answered and its decision rule lets the sentence through. A missing or malformed answer holds the sentence.
+- Four further holds stay on a sentence the measured rule decided: the area sorter placed the sentence in a locked area the tag's app does not hold; the sorter's own area or a follow-on is still waiting; the area is unsure and a locked area is among the sorter's guesses; for an everyday tag, a tag of a locked area is among the tag layer's first three guesses. A sentence under any of them waits for the person.
+- The automatic release, experimental and off by default, waives those four holds. Only an explicit, readable "on" counts; unset, damaged or unknown reads as off. Every change is written to the decisions log with the experimental label, and a change that cannot be recorded is refused and the setting left off. Turning the reader on does not turn the release on. A restore keeps it on only when both the backup and the vault in use have it on. No screen or command in this release turns it on (`src/sentinel/rx-release.ts`).
+- It never files a sentence the person already answered, never runs on a remote model server or on a private note, and never sends a secret or an Iron Chest value to a model.
+- Its reader is a language model, and text in a note can persuade a model.
+
+## Automatic filing
+
+Automatic filing is one switch on the Tags page that turns on strict filing and the whole-note reader with its measured rule and keeps the automatic release off, and sets nothing else (`src/sentinel/automatic-filing.ts`).
+
+- It is off by default. A new vault, a damaged or odd setting, a missing file and a restore that does not find it on in both vaults all read as off.
+- Turning it on sets strict filing on, the whole-note reader on with its measured rule, and the automatic release off. It leaves every protected-subject check and every hold unchanged.
+- It turns on only after the person confirms, with the model server on this computer and all four models it needs installed on it: gemma4:12b, qwen3:14b, qwen3:8b and embeddinggemma:300m-qat-q8_0. `shrugbit models install automatic-filing` lists what it would download, also fetches mxbai-embed-large (used elsewhere), and prints the total download before asking. Otherwise it stays off and the page says why.
+- The switch shows "on" only while the zero-question layer, strictness and the second opinion are also at their measured values. When the reader is on but any of those differs, the page shows "on, not as measured", says so in plain words and offers one tap back to the measured settings.
+- Turning it off turns the reader off and leaves strict filing on, so every everyday line waits for a tap again. It cannot take back what an app has already read.
+- Every change is written to the decisions log. If turning it on cannot be recorded, the request is refused and the reader left off.
+
+## Connections
+
+A connection (grant) is a scoped, revocable key for one app (`src/connect/grants.ts`):
+
+- `silos`, `buckets`: the areas the app may read. An absent or empty list reads no area.
+- `tags`: optional. When present, the app receives a sentence only if every tag the sentence carries is on the list. A sentence that carries more than one tag reaches no app that holds only some of them. A sentence with no verdict, or an unsure one, is withheld. Locked areas stay closed unless a listed tag lives in one. Approved profile files are not filtered by tag.
+- `kinds`, `shares`: which kinds of note and sharing levels.
+- `mode`: `read` (receives sentences) or `answers` (receives only answers to its questions).
+- `maxTokens`: a per-request budget.
+- `terms`: recorded terms (no training, no resale, retention days). They bind an app by agreement, not by code.
+- `expires`, `revoked`, `paused`: checked on every request.
+
+Keys MUST be stored hashed and compared in constant time. Requests MUST be rate limited per connection. A connection may hold one versioned note of its own (a slice, at most 16 KB) that only that app and the person can read. Only the app writes it; the person can read every version, revert it and clear it.
+
+### Starting points
+
+A starting point (`src/connect/presets.ts`) fills in a grant; the person can change every field before it is made.
+
+- Personal AI assistant: style, interests, learning, work and other; may keep its own note and propose notes.
+- Coding tool: style, learning and work; may keep its own note.
+- Memory or notes app: style, interests, learning and other; may keep its own note and propose notes.
+- Shopping or recommendation app: shopping, style and interests; no note of its own.
+- Research or survey buyer: no notes; yes-or-no proof questions, each waiting for the person's yes.
+
+### Approval and sign-in
+
+A grant exists only after the person approves it: on the Share page, or on the vault's own approval page during an OAuth sign-in, where they confirm with the vault passphrase. Face ID on an enrolled phone can take the place of the passphrase (experimental). Refusing needs no passphrase.
+
+Apps that sign in remotely use OAuth with PKCE (S256 only), dynamic client registration, and discovery metadata (`src/connect/oauth.ts`). Access tokens last one hour; refresh tokens rotate and last thirty days; both are stored only as hashes. Reuse of a refresh token revokes the connection.
+
+### Revoking
+
+The person can end any connection at any time. "Pause all apps and lock" (`shrugbit panic`) pauses every connection at once and deletes nothing; `shrugbit resume` lifts the pause. A connection that has ended stays ended even if the clock is put back after Shrugbit has seen the end.
+
+## MCP surface
+
+The connector listens at `/mcp` on this computer (`src/connect/mcp.ts`). Which tools a connection is offered depends on its grant.
+
+- `get_offer`: the connection's own scope and terms, with a hash.
+- `get_context`: one Markdown document of the allowed sentences, within the budget, with approved profile files first.
+- `search`: ids, titles and addresses of matching notes and approved profile files. A title is cut from what the app may read.
+- `fetch`: the text the connection may read. A note's own title is shown only when nothing the app may not read was held back from that note.
+- `ask`: an answer written only from words copied from a cited passage and checked against them, or `NOT IN MY NOTES`. Off by default; offered only when the person turns on on-device answers.
+- `get_slice`, `update_slice`, `append_slice`: the app's own note.
+- `request_proof`, `get_proof`: a request for a proof and, if the person allows, the proof.
+- `request_access`: asks the person to open more areas, with a reason shown on their screen. The app is told the same thing whatever the person answers. Identity, health, money and beliefs cannot be asked for.
+- `propose_memory`: suggests a note; it waits in the person's inbox until approved.
+
+Rules:
+
+- A response MUST NOT reveal what was held back: no counts of withheld sentences, no reasons, no vault totals.
+- An answer to an app MUST be checked before delivery. A failed answer becomes `NOT IN MY NOTES`.
+- A reply that would carry an Iron Chest item is withheld whole.
+- A locked vault answers with a JSON-RPC error and no data.
+
+## The matching refusal
+
+A refusal to an app MUST NOT depend on whether the app's guess was right. The same request against twin vaults that differ only in a held secret MUST get the same reply, and this is tested on twin vaults. Known differences: a note's title, and for some note shapes its line breaks, can show that something in that note was held back. They show that something was held, not what.
+
+## Ledger and logs
+
+- Every delivery is appended to an egress log. Each line is a chain entry `{ seq, ts, type, data, prev, h }` where `h` is a SHA-256 over the canonical entry and `prev` is the previous entry's `h` (`src/sentinel/chain.ts`). An anchor beside each log records the newest entry so a log with its newest entries deleted is detected.
+- An egress record holds the connection and app name, the tool, the keys of delivered units, token counts delivered and withheld by reason, and a hash of the payload. It never holds the text.
+- The sorting decisions are kept on a hash chain. The access log of reads is on a chain too.
+- A verifier MUST report the first broken entry and why. A log entry that cannot be read is reported, never skipped.
+- A connected app's read that the access log cannot record is not served.
+
+## The Iron Chest
+
+The Iron Chest holds what the person never wants read from it into any app, model or export. It holds at most two hundred items, each with a label only the person sees (`src/chest/chest.ts`).
+
+- It exists only in an encrypted vault. A chest file that cannot be read MUST stop sharing, never become an empty chest.
+- Every sentence, title, heading and import is checked against every item (`src/chest/match.ts`). A match makes the sentence secret: never delivered, never sent to a model, never indexed. A value split across lines holds the whole note.
+- Forms recognised include changed separators, case, full-width and look-alike letters, digits of other scripts, invisible characters, digits as words, reversed text, common encodings (base64, hex, URL, HTML), rot13, leetspeak, a phone number without its country code, rounded amounts and pieces of long values. Short values are recognised in fewer forms. A paraphrase is a different sentence and can pass.
+- What an app types is not a copy. An app writes its own search words and questions, and a model on this computer reads them as typed.
+- The last check: every app response, export and board request is checked once more. A match withholds the whole response and logs an incident with the item id and surface, never the value.
+- An amount, number, date or phrase MAY be opened to yes-or-no questions with a public name and a monthly limit shared by all apps. Each needs the person's approval. IDs, accounts, phones, emails, addresses and passwords are never askable.
+
+## Guard
+
+Guard sits between an AI app and a tool server over stdio (`shrugbit guard --name Mail -- <command>`; `shrugbit guard wrap` edits an app's settings with a backup and an undo). It checks every message in both directions (`src/guard/guard.ts`).
+
+- What comes back: a sentence holding an Iron Chest item, a password or card or ID shape, a locked-area line (unless allowed), an instruction aimed at an AI, or invisible characters is withheld. The rest passes unchanged.
+- What the AI sends: a message holding an Iron Chest item never reaches the server. A send to a destination the person has not approved waits for their yes.
+- A locked vault, or a chest that cannot be read, refuses every call. Every question gets an answer or an error, never silence.
+- Every call is logged as counts, never text.
+- Guard is not a prompt-injection stopper. A plainly worded instruction inside a tool's answer passes.
+
+## The profile
+
+What the person says about themselves becomes files every approved app reads: `about.md`, `preferences.md`, `rules.md` and `skills/<name>/SKILL.md` (`src/profile/compile.ts`).
+
+- A model on this computer sorts the person's words; code checks every item. Iron Chest values and lines that loosen a protection are held before the model reads anything. A default-deny input gate keeps only plain statements by the person about themselves. A second pass can only hold more (`src/profile/clean.ts`, `src/profile/screen.ts`).
+- Nothing is served until the person approves each file, exactly as shown. The compiler is a drafting aid: the person reviews every file.
+- The profile is not filtered by tag, less Iron Chest values and lines that show a closed area. Answers-only connections and lane connections read no profile.
+
+## Notes for one app
+
+A person may write a note for one named AI app. It is served only to that app, only to a connection that reads notes. It refuses Iron Chest items, lines that loosen what is protected and hard secrets. A damaged notes file stops everything that reads it rather than becoming empty.
+
+## Import
+
+Import MUST refuse archives that would expand far beyond their size (archive bombs), MUST skip and report unsafe file names and links to other files, and SHOULD keep only the person's own words from AI chat exports. In chat imports only fixed rules for text aimed at an AI run; a new phrasing can pass.
+
+## Proofs (Verify; preview)
+
+A shop asks a yes-or-no question and receives a proof and a pseudonym unique to it, never the value. Credentials are issued by simulated issuers today. The cryptography is written for this project from published constructions and has not had an outside review (`src/verify/`).
+
+- A request is signed by the requester and carries one or a few statements: sign-in, a threshold on a balance or budget, a bound on a birth date, membership in a list of regions, or a question the person opened on an Iron Chest item.
+- A response carries a pseudonym unique to the requester, a proof of possession, and one presentation per statement: a credential over a commitment with a range or membership proof, bound to the requester, the nonce and the statement.
+- Verifiers MUST refuse replayed nonces and reused credentials, MUST trust each issuer only for the facts it is listed for, and MUST answer malformed input with a refusal.
+- Holders limit how many distinct questions about one fact are asked per period, across all requesters, refusals counted, so an app cannot narrow a value by asking repeatedly. A yes still tells the asker something, and a yes to a list can name a value exactly.
+
+## Wishes (private market; preview)
+
+The board and sellers are simulated. Nothing leaves until the person switches a wish on, and no money moves (`src/demand/`).
+
+- A wish is in the person's words. The words and details never leave the device. An Iron Chest item in them is refused.
+- Category and kind are matched on the device to a label from a fixed public list (`src/demand/taxonomy.ts`). A board refuses anything not on the list.
+- What leaves: the label, the city, a price band and the week. Not the wording, the details, the exact budget or the person.
+- The signal is signed with a linkable ring signature over a ring of registered verified people. A holder MUST send nothing when fewer than eight verified people could have sent it (`MIN_RING`, `src/demand/holder.ts`).
+- Offers are judged against the details on the person's computer. The board never learns which offers fit.
+- Shrugbit moves information, never money. A buyer pays the seller on the seller's own site.
+- The board sees the sender's network address, so do not rely on the anonymity.
+
+## Phone access (experimental)
+
+Phone mode opens one narrow door through Tailscale for a set time (`src/phone/`). The door is a separate listener that answers a short list of addresses and nothing else.
+
+- New apps connect only while the person allows it: a window of fifteen minutes, closed at once by one approval, a lock or Stop. Each window shows an eight-digit pairing code on the Mac only, checked before the passphrase.
+- Only OAuth keys issued for this address reach `/mcp`. A key made for an app on the Mac is refused from the internet.
+- Phone access ends by itself at the time the person chose. The Mac must be on.
+- Approving an app's request for more areas from a phone with Face ID is experimental and off by default. Locked areas and the Iron Chest cannot be granted this way.
+
+## Backup and standby (experimental)
+
+A sealed backup can be kept on a server the person rents in their own Hetzner project, with their own token (`shrugbit backup-server`). If the person turns standby on, chosen apps can read a sealed, read-only, gated copy of what each already reads while the Mac is off (`src/standby/`).
+
+- The server never holds the vault, the Iron Chest, a line kept private, a password-like line or any vault key, and runs no model.
+- Standby answers `get_offer`, `search` (by words), `fetch`, `get_context` and `get_proof` only. `ask` and every tool that saves are refused.
+- The copy opens only when the person types a separate standby passphrase on the server's own page, for between one and twelve hours; then the server forgets the key.
+- Every read is a chained, sealed log entry that the Mac takes back.
+- While open, whoever controls the server can read the copy from its memory.
+
+## The caretaker
+
+The caretaker is a model on this computer that suggests a tag for a waiting sentence (`shrugbit helper`; `src/connect/helper.ts`). It is on by default only while a supported model is already installed on the local model server. A stored suggestion changes nothing any connection receives; it only chooses which answer the review page offers first.
+
+- A suggestion is kept only when the model says the sorter's guess fits and copies evidence that is whole words of the sentence.
+- A sentence holding an Iron Chest value or a secret, a private note, an instruction to an AI, a closed or locked area, or a sentence the person already decided is not sent to the model.
+- A locked-area suggestion is offered on its own card only, never in a batch.
+- Every question is checked again just before it is asked and before anything is kept.
+- Each run is logged as counts, not words.
+- A card suggests one tag. Check a sentence that is about two things before you approve it.
+
+A private model of the person's own choice can be connected as an additional caretaker (`shrugbit caretaker`). It can only make something stricter or offer cards that wait for the person.
+
+## Models and where they run
+
+- Sorting, search by meaning, drafts and caretaker questions use models on this computer through a local model server (default `http://127.0.0.1:11434`).
+- A model whose tag names a cloud part, or whose listing names a remote host, is never used. A model server on another computer processes nothing unless the person sets both its address and an explicit permission, and never receives a note marked private.
+- A small local model is never the privacy decision. Code wraps it before and after.
+
+## Failure behaviour
+
+A check that cannot run, a file that cannot be read, a setting that is missing or damaged, or a model that does not answer means refuse or hold back. Nothing shares by default. Only the person loosens.

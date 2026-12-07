@@ -1,0 +1,64 @@
+/**
+ * Coverage audit "crypto". F-4: a vault.json with no list of unlock methods made status and unlock throw a raw TypeError;
+ * it now reads as damaged and locked. F-5: the Keychain service and account in vault.json were trusted, so a changed vault.json could
+ * make Shrugbit read, or on "turn off silent opening" delete, another program's Keychain item; only Shrugbit's own services (and this
+ * vault's own account) are now touched. The Keychain tool is replaced by a recorder: nothing reaches the real Keychain. Sample data.
+ */
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const calls: string[][] = [];
+vi.mock('node:child_process', async (orig) => {
+  const real = await orig<typeof import('node:child_process')>();
+  return { ...real, execFileSync: (cmd: string, args: string[], opts?: unknown) => {
+    if (cmd === '/usr/bin/security') { calls.push(args); throw new Error('recorded, not run'); }
+    return (real.execFileSync as (...a: unknown[]) => unknown)(cmd, args, opts);
+  } };
+});
+const vfs = await import('../src/secure/vault-fs.js');
+const kc = await import('../src/secure/keychain.js');
+const { addItem } = await import('../src/context/vault.js');
+
+const PASS = 'made up passphrase for f four';
+const cleanup: string[] = [];
+const realPlatform = process.platform;
+afterEach(() => {
+  Object.defineProperty(process, 'platform', { value: realPlatform });
+  calls.length = 0;
+  for (const d of cleanup.splice(0)) { vfs.forgetRoot(d); fs.rmSync(d, { recursive: true, force: true }); }
+});
+function encryptedVault(): string {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-f45-')); cleanup.push(root);
+  vfs.registerRoot(root);
+  addItem({ kind: 'note', text: 'Sample: Thornbury dentist.', share: 'personal' }, root);
+  vfs.encryptVault(root, { keychain: false, passphrase: PASS, snapshot: () => null });
+  return root;
+}
+
+describe('A vault.json without its unlock methods is damaged and locked, never a crash', () => {
+  for (const [name, change] of [
+    ['no wraps', (m: Record<string, unknown>) => { delete m.wraps; }],
+    ['wraps not a list', (m: Record<string, unknown>) => { m.wraps = 'none'; }],
+    ['a wrap that is not an object', (m: Record<string, unknown>) => { m.wraps = [null]; }],
+    ['no key check', (m: Record<string, unknown>) => { delete m.keyCheck; }],
+    ['a Keychain entry that is a word', (m: Record<string, unknown>) => { m.keychain = 'x'; }],
+  ] as const) {
+    it(name, () => {
+      const root = encryptedVault();
+      vfs.forgetRoot(root);
+      const f = path.join(root, 'vault.json');
+      const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+      change(m);
+      fs.writeFileSync(f, JSON.stringify(m));
+      let st: ReturnType<typeof vfs.vaultStatus> | undefined;
+      expect(() => { st = vfs.vaultStatus(root); }).not.toThrow();
+      expect(st).toMatchObject({ encrypted: true, unlocked: false, damaged: true });
+      expect(() => vfs.unlock(root, PASS)).not.toThrow(TypeError);
+      expect(vfs.vaultStatus(root).unlocked).toBe(false);
+      expect(() => addItem({ kind: 'note', text: 'Sample: Ostwick after.', share: 'personal' }, root)).toThrow();
+    });
+  }
+});
+

@@ -1,0 +1,12 @@
+{
+ "rows": 3210,
+ "dims": 768,
+ "model": "embeddinggemma:300m-qat-q8_0",
+ "prefix": "task: clustering | query: ",
+ "sources": {
+  "bank-private-frozen.jsonl": "cb2659c0d00e1d2667947ad8c38b2f61509e3e6afaf01c6d2b530928284be624",
+  "bank-plain-frozen.jsonl": "00d79c9b1721322dc39dd84a9da537a144226ba953fc371ee60e82af508c9e57"
+ },
+ "bank_sha256": "80c02194df54da0ae2303f865fa66e5ac3cf82a01ad40501144b354abcaa8562",
+ "vectors_sha256": "112a9c04ddd2a8a11ab390cc653647c0b7b1d258ccf430c920c7202507aee37d"
+}

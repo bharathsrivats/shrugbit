@@ -38,12 +38,19 @@ import { ensureHome } from '../home.js';
 import { candidatesFor, countCandidates, lastReset, type GuessVerdict } from './guesses.js';
 import type { Candidates } from '../chest/match.js';
 import { approvalsFor, approvedForSend, approveHeld, heldKind, onlyReads, readingDestinations, recipientDestinations, recordHold, takeOnce, type Destination } from './destinations.js';
-import { holdMessage, UNREADABLE_ARGUMENTS } from './destination-rules.js';
+import { holdMessage, outsideDestinations, runsCode, UNREADABLE_ARGUMENTS } from './destination-rules.js';
+
+/** What a message carries besides a call's arguments (F4): the request id, and every params field but `arguments` (all of params for other methods is read as arguments). */
+function outsideArguments(m: Msg, method: string): Record<string, unknown> {
+  const p = m.params;
+  if (method === 'tools/call' && p && typeof p === 'object' && !Array.isArray(p)) { const { arguments: _a, ...rest } = p as Record<string, unknown>; return { ...rest, request_id: m.id }; }
+  return { request_id: m.id };
+}
 import { sharedJoinHits } from './recent-shared.js';
 import { isOwnSetting } from '../brand.js';
 import { cutPasswordLines, cutPasswordLinesIn, holdsPasswordLine, outgoingPasswordLines } from './line-rule.js';
 import {
-  answerLimit, answerRefused, checkAnswer, chestStopped, guessingHeld, contentOf, fitsAfterCut, guardedAreas, holdsWhole, JOIN_WINDOW, joinedHits, joinedStopped, MAX_MESSAGE, mediaWithheld, outgoingHits, outgoingSecrets, outgoingShapes, screenText, screenValue, secretStopped, shapeBroken, total, zero, type Rules,
+  answerLimit, answerRefused, checkAnswer, chestStopped, guessingHeld, contentOf, fitsAfterCut, guardedAreas, holdsWhole, JOIN_WINDOW, joinedHits, joinedStopped, MAX_MESSAGE, mediaWithheld, outgoingAreas, areaHeld, outgoingHits, outgoingSecrets, outgoingShapes, screenText, screenValue, secretStopped, shapeBroken, total, zero, type Rules,
 } from './guard-checks.js';
 
 // The checks themselves live in guard-checks.ts (no Node), shared with the Guard playground page.
@@ -291,7 +298,7 @@ export class GuardCore {
     }
     const method = m.method!;
     const opening = method === 'initialize' || method === 'notifications/initialized' || method === 'ping';
-    if (method === 'initialize' && k === 'request') this.clientAsks = !this.opts.noAsk && canAsk(m.params);
+    if (method === 'initialize' && k === 'request') this.clientAsks = this.opts.noAsk === false && canAsk(m.params);
     if (k === 'notification' && !CLIENT_NOTES.has(method)) return {};
     if (!needles) {
       if (!opening) {
@@ -356,7 +363,8 @@ export class GuardCore {
         const args = method === 'tools/call' && p && typeof p === 'object' ? p.arguments : m.params;
         kinds = outgoingSecrets(args);
         if (!kinds.length && outgoingPasswordLines(args)) kinds = ['password'];
-        if (!kinds.length && method === 'tools/call' && p && typeof p === 'object') { const rest = { name: p.name, _meta: p._meta }; kinds = outgoingSecrets(rest); if (!kinds.length && outgoingPasswordLines(rest)) kinds = ['password']; }
+        // Everything else the message carries (F4): the tool's name, _meta, any other params field, and the request id.
+        if (!kinds.length) { const rest = outsideArguments(m, method); kinds = outgoingSecrets(rest); if (!kinds.length && outgoingPasswordLines(rest)) kinds = ['password']; }
       } catch {
         // Too deep to check is not a password: the app was told it held one, and the log said so.
         this.log(action, 'denied', 0, 'too deeply nested');
@@ -366,6 +374,28 @@ export class GuardCore {
         this.block('secret stopped', { tool: toolShown ?? methodShown, kinds: kinds.length });
         this.log(action, 'denied', 0, 'would send a password, key, card or ID number');
         return k === 'request' ? { toClient: errorReply(m.id, -32001, secretStopped(this.name)) } : {};
+      }
+    }
+    // A line from an area of life this connection may not carry is held going out too (SPEC 3.9 says both directions,
+    // and health, money and belief sentences reached an approved address). Same fixed rules as for answers coming back, no model; read in
+    // every text of the call, the decoded path and host labels of every address in it included (F3). Whatever the destination, approved or
+    // not, and whatever the tool's name: only the person loosens it (--allow-areas, or opening a closed area again). The reason names the
+    // areas, never the text.
+    if (carries && !opening) {
+      let held: Silo[];
+      try {
+        const p = m.params as Record<string, unknown>;
+        // Every text of the call: its name, every params field (not only arguments and _meta) and the request id.
+        void p;
+        held = outgoingAreas({ id: m.id, params: m.params }, this.areas);
+      } catch {
+        this.log(action, 'denied', 0, 'too deeply nested');
+        return k === 'request' ? { toClient: errorReply(m.id, -32600, 'Shrugbit Guard refused a message nested too deeply to check.') } : {};
+      }
+      if (held.length) {
+        this.block('area held', { tool: toolShown ?? methodShown, areas: held });
+        this.log(action, 'denied', 0, `held: a line from ${held.join(', ')}`);
+        return k === 'request' ? { toClient: errorReply(m.id, -32001, areaHeld(this.name, held)) } : {};
       }
     }
     // Positive Pay: a call that sends somewhere new is held until the person approves the destination once.
@@ -381,13 +411,16 @@ export class GuardCore {
       let dests: ReturnType<typeof recipientDestinations>;
       try {
         if (isCall && this.readOnly(tool!)) dests = readingDestinations(callArgs);
-        else if (isCall && !onlyReads(tool!, this.tools.get(tool!))) dests = recipientDestinations(callArgs);
+        else if (isCall && !onlyReads(tool!, this.tools.get(tool!))) dests = recipientDestinations(callArgs, runsCode(tool!));
         // A tool named like a read, and a resource address (the server's own name for what it holds: file:, notes:, a database; completion
         // names one in its ref): held for a web address that carries data and for any mail address or phone number in it. A plain page to
         // read (no query, no user info, no long encoded path) is not held, as before; a mail address or phone number always is, and for a tool
         // any other recipient (a handle, an address Guard could not read).
         else if (isCall || method.startsWith('resources/') || method === 'completion/complete') { const seen = new Set<string>(); dests = [...readingDestinations(callArgs), ...recipientDestinations(callArgs).filter(d => isCall ? d.kind !== 'web' : d.kind === 'email' || d.kind === 'phone')].filter(d => { const key = `${d.kind}:${d.value}`; if (seen.has(key)) return false; seen.add(key); return true; }); }
         else { const seen = new Set<string>(); dests = [...recipientDestinations(callArgs), ...readingDestinations(callArgs)].filter(d => { const key = `${d.kind}:${d.value}`; if (seen.has(key)) return false; seen.add(key); return true; }); }
+        // A destination outside the arguments (F4: params.zzz, _meta.callback_url, the tool's name, the request id) is held like one inside.
+        const seenD = new Set(dests.map(d => `${d.kind}:${d.value}`));
+        for (const d of outsideDestinations(outsideArguments(m, method))) if (!seenD.has(`${d.kind}:${d.value}`)) { seenD.add(`${d.kind}:${d.value}`); dests.push(d); }
       } catch { dests = [{ kind: 'other', value: UNREADABLE_ARGUMENTS }]; }
       if (dests.length) {
         // Its own list and the list for every tool: an address approved once is approved for every tool Guard protects.

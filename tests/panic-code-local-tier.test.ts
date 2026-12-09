@@ -11,6 +11,7 @@ import { addItem } from '../src/context/vault.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { readCustody } from '../src/secure/custody.js';
 import { freePort } from './helpers/ports.js';
 
@@ -30,7 +31,7 @@ describe('panic codes on this Mac', () => {
     await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
     const body = JSON.stringify({ secret: PASS });
     const res = await new Promise<{ status: number; text: string }>((resolve, reject) => {
-      const r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/custody/panic-new', headers: { Cookie: `${localCookieName(port)}=${readLocalKey(root)}`, Origin: `http://localhost:${port}`, 'Content-Type': 'application/json', 'Content-Length': String(Buffer.byteLength(body)) } }, x => { let t = ''; x.setEncoding('utf8'); x.on('data', c => { t += c; }); x.on('end', () => resolve({ status: x.statusCode ?? 0, text: t })); });
+      const r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/custody/panic-new', headers: { Host: ownHostOf(root, port), Cookie: `${localCookieName(port)}=${readLocalKey(root)}`, Origin: ownOriginOf(root, port), 'Content-Type': 'application/json', 'Content-Length': String(Buffer.byteLength(body)) } }, x => { let t = ''; x.setEncoding('utf8'); x.on('data', c => { t += c; }); x.on('end', () => resolve({ status: x.statusCode ?? 0, text: t })); });
       r.on('error', reject); r.write(body); r.end();
     });
     expect(res.status).toBe(400);

@@ -16,7 +16,7 @@ import path from 'node:path';
 import https from 'node:https';
 import dns from 'node:dns/promises';
 import net from 'node:net';
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { ensureHome } from '../home.js';
 import { readTextIfExists, writeText } from '../secure/vault-fs.js';
 import { withFileLock } from '../sentinel/chain.js';
@@ -26,15 +26,24 @@ import { steadyNow } from '../secure/steady-clock.js';
 import { presetInput, type PresetId } from './presets.js';
 import { laneInput, laneLabel, laneOfResource, laneResource, lanePath, laneTemplate, type LaneId } from './lanes.js';
 import type { Silo } from '../context/silo.js';
+import { REGISTRATION_WINDOW_MS } from './registration-limit.js';
 
 export const ACCESS_TTL_MS = 3600_000;
 export const REFRESH_TTL_MS = 30 * 24 * 3600_000;
 const CODE_TTL_MS = 60_000;
-const MAX_CLIENTS = 200;
+/**
+ * The most approved apps the sign-in file keeps. Since the review's second round a registration stores nothing
+ * (see registerClient): only an app the owner approved and that redeemed its code is written here, so a stranger cannot fill it.
+ * Room is made only from apps older than an hour with no code waiting; when there is none, the new one is refused (429).
+ */
+export const MAX_CLIENTS = 400;
+/** A registration this recent, or one with an approval code waiting to be redeemed, is never dropped to make room. */
+export const CLIENT_KEEP_MS = REGISTRATION_WINDOW_MS;
 
 export interface OAuthClient { client_id: string; client_name: string; redirect_uris: string[]; created: string; kind: 'dcr' | 'cimd'; used?: string; /** The name as sent held invisible or direction marks (removed from client_name). */ name_marks?: boolean }
 interface TokenRec { hash: string; kind: 'access' | 'refresh'; grantId: string; clientId: string; resource: string; exp: number; family: string; used?: boolean }
-interface Store { v: 1; clients: OAuthClient[]; tokens: TokenRec[] }
+/** `regKey`: the secret that signs registrations (hex), made on first use, kept in the vault with the rest of this file. */
+interface Store { v: 1; clients: OAuthClient[]; tokens: TokenRec[]; regKey?: string }
 
 const file = (root?: string) => path.join(ensureHome(root).root, 'connect', 'oauth.json');
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
@@ -122,14 +131,69 @@ export function cleanClientName(raw: string): string {
 }
 
 /** Dynamic Client Registration (RFC 7591): a public client (no secret), its name and redirect addresses. */
-export function registerClient(body: Record<string, unknown>, root?: string, now = new Date()): OAuthClient {
+/*
+ * Registration stores nothing. A stranger's flood first evicted the owner's registration, then,
+ * once eviction was stopped, filled the hourly count so the owner's app could not register at all. Now the client id is the
+ * registration itself, signed: `s.<payload>.<mac>`, payload = base64url(JSON [name, return addresses, name had marks, issued at ms]),
+ * mac = HMAC-SHA256 under a secret kept in this file (made once, sealed with the vault). Nothing is written and nothing is counted, so
+ * there is no store and no count for a stranger to fill. The id is checked at every later step (signature, at most 30 days old, at
+ * most SIGNED_ID_MAX characters, its fields read again by readRegistration); the app is written to the file only when the owner has
+ * approved it and its code is redeemed (tokenGrant). The same as the phone door's (phone/stateless-client.ts), with a key that lasts.
+ */
+export const SIGNED_PREFIX = 's.';
+export const SIGNED_ID_MAX = 4096;
+export const SIGNED_CLIENT_TTL_MS = 30 * 24 * 3600_000;
+const signedMac = (key: string, payload: string) => createHmac('sha256', Buffer.from(key, 'hex')).update(`shrugbit-client-v1\0${payload}`).digest();
+const goodKey = (k: unknown): k is string => typeof k === 'string' && /^[0-9a-f]{64}$/.test(k);
+function registrationKey(root?: string): string {
+  const s = load(root);
+  if (goodKey(s.regKey)) return s.regKey;
   return underLock(root, () => {
-    const r = readRegistration(body);
-    const s = load(root);
-    const client: OAuthClient = { client_id: `c_${b64url(randomBytes(18))}`, ...r, created: now.toISOString(), kind: 'dcr' };
-    rememberClientIn(s, client, root);
-    return client;
+    const now = load(root);
+    if (goodKey(now.regKey)) return now.regKey;
+    const regKey = randomBytes(32).toString('hex');
+    save(root, { ...now, regKey });
+    return regKey;
   });
+}
+
+/** Dynamic Client Registration (RFC 7591): a public client (no secret), its name and redirect addresses, as a signed id; nothing is stored. */
+export function registerClient(body: Record<string, unknown>, root?: string, now = new Date()): OAuthClient {
+  const r = readRegistration(body);
+  const payload = Buffer.from(JSON.stringify([r.client_name, r.redirect_uris, r.name_marks ? 1 : 0, now.getTime()]), 'utf8').toString('base64url');
+  if (payload.length > SIGNED_ID_MAX) throw new OAuthError('invalid_client_metadata', 'the registration is too large');
+  const clientId = `${SIGNED_PREFIX}${payload}.${signedMac(registrationKey(root), payload).toString('base64url')}`;
+  if (clientId.length > SIGNED_ID_MAX) throw new OAuthError('invalid_client_metadata', 'the registration is too large');
+  return { client_id: clientId, ...r, created: now.toISOString(), kind: 'dcr' };
+}
+
+/** The client a signed id stands for: right signature, not older than 30 days (nor from the future), fields that pass again; else null. */
+export function signedClient(clientId: string, root?: string, now = Date.now()): OAuthClient | null {
+  if (typeof clientId !== 'string' || clientId.length > SIGNED_ID_MAX || !clientId.startsWith(SIGNED_PREFIX)) return null;
+  const parts = clientId.slice(SIGNED_PREFIX.length).split('.');
+  if (parts.length !== 2 || !/^[A-Za-z0-9_-]+$/.test(parts[0]) || !/^[A-Za-z0-9_-]{43}$/.test(parts[1])) return null;
+  let key: string | undefined;
+  try { key = load(root).regKey; } catch { return null; }
+  if (!goodKey(key)) return null;
+  const want = signedMac(key, parts[0]);
+  const got = Buffer.from(parts[1], 'base64url');
+  if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
+  try {
+    const j: unknown = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
+    if (!Array.isArray(j) || j.length !== 4 || typeof j[0] !== 'string' || !Array.isArray(j[1]) || !Number.isSafeInteger(j[3])) return null;
+    const at = j[3] as number;
+    if (at > now + 60_000 || now - at > SIGNED_CLIENT_TTL_MS) return null;
+    const r = readRegistration({ client_name: j[0], redirect_uris: j[1] });
+    return { client_id: clientId, client_name: r.client_name, redirect_uris: r.redirect_uris, created: new Date(at).toISOString(), kind: 'dcr', ...(j[2] === 1 ? { name_marks: true } : {}) };
+  } catch { return null; }
+}
+
+/** Writes an approved app whose id is signed to the sign-in file, once its code is redeemed (no-op for any other id). */
+export function rememberApproved(clientId: string, root?: string): void {
+  if (!clientId.startsWith(SIGNED_PREFIX)) return;
+  if (load(root).clients.some(c => c.client_id === clientId)) return;
+  const c = signedClient(clientId, root);
+  if (c) rememberClient(c, root);
 }
 
 /**
@@ -149,10 +213,20 @@ export function readRegistration(body: Record<string, unknown>): { client_name: 
 /** Writes one client to the sign-in file (the phone door: only after a full approval). */
 export function rememberClient(client: OAuthClient, root?: string): void { underLock(root, () => rememberClientIn(load(root), client, root)); }
 
-function rememberClientIn(s: Store, client: OAuthClient, root?: string): void {
-  // Claude registers a new client on every fresh connection: keep the newest, drop registrations never used.
+function rememberClientIn(s: Store, client: OAuthClient, root?: string, now = Date.now()): void {
+  // Claude registers a new client on every fresh connection: room is made from the oldest registrations, never used ones first.
   let clients = [...s.clients.filter(c => c.client_id !== client.client_id), client];
-  if (clients.length > MAX_CLIENTS) clients = clients.filter(c => c.used || c === client).slice(-MAX_CLIENTS);
+  if (clients.length > MAX_CLIENTS) {
+    // Kept whatever happens (W6 F1): this one, any registered or used within the hour (a date that cannot be read, or one ahead of
+    // now, counts as recent), and any with an approval code waiting. A stranger's flood can then only be refused, never evict.
+    const recent = (iso: string | undefined) => { const t = iso === undefined ? NaN : Date.parse(iso); return Number.isNaN(t) ? iso !== undefined : now - t < CLIENT_KEEP_MS; };
+    const kept = (c: OAuthClient) => c === client || recent(c.created) || recent(c.used) || codeWaiting(c.client_id);
+    const room = clients.filter(c => !kept(c)).sort((a, b) => Number(!!a.used) - Number(!!b.used) || (Date.parse(a.created) || 0) - (Date.parse(b.created) || 0));
+    const over = clients.length - MAX_CLIENTS;
+    if (room.length < over) throw new OAuthError('temporarily_unavailable', 'too many apps registered in the last hour; try again later', 429);
+    const gone = new Set(room.slice(0, over));
+    clients = clients.filter(c => !gone.has(c));
+  }
   save(root, { ...s, clients });
 }
 
@@ -170,10 +244,12 @@ export const cimdCacheSize = () => cimdCache.size;
 // Every range that is not the public internet (IANA special-purpose registries): private networks, loopback, link-local
 // (including cloud metadata at 169.254.169.254), carrier-grade NAT, documentation, multicast, reserved, and the IPv6 forms
 // that carry an IPv4 address (NAT64, 6to4, Teredo, IPv4-compatible). IPv4-mapped IPv6 is checked against the IPv4 rules.
+// None of them serves a client
+// document; the last two already fell outside 2000::/3 and are listed so the table reads as the registry does.
 const NOT_PUBLIC = (() => {
   const b = new net.BlockList();
-  for (const [a, n] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.88.99.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 4], ['240.0.0.0', 4]] as const) b.addSubnet(a, n, 'ipv4');
-  for (const [a, n] of [['::', 96], ['64:ff9b::', 96], ['64:ff9b:1::', 48], ['100::', 64], ['2001::', 23], ['2001:db8::', 32], ['2002::', 16], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]] as const) b.addSubnet(a, n, 'ipv6');
+  for (const [a, n] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.31.196.0', 24], ['192.52.193.0', 24], ['192.88.99.0', 24], ['192.168.0.0', 16], ['192.175.48.0', 24], ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 4], ['240.0.0.0', 4]] as const) b.addSubnet(a, n, 'ipv4');
+  for (const [a, n] of [['::', 96], ['64:ff9b::', 96], ['64:ff9b:1::', 48], ['100::', 64], ['100:0:0:1::', 64], ['2001::', 23], ['2001:db8::', 32], ['2002::', 16], ['2620:4f:8000::', 48], ['3fff::', 20], ['5f00::', 16], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]] as const) b.addSubnet(a, n, 'ipv6');
   return b;
 })();
 
@@ -218,7 +294,7 @@ export async function fetchPublicJson(url: string): Promise<unknown> {
 
 /** A Client ID Metadata Document: the client_id is an https URL whose JSON names the client and its redirect addresses. */
 export async function resolveClient(clientId: string, root?: string, fetcher: (url: string) => Promise<unknown> = fetchPublicJson, now = Date.now()): Promise<OAuthClient | null> {
-  if (!clientId.startsWith('https://')) return load(root).clients.find(c => c.client_id === clientId) ?? null;
+  if (!clientId.startsWith('https://')) return load(root).clients.find(c => c.client_id === clientId) ?? signedClient(clientId, root, now);
   const hit = cimdCache.get(clientId);
   if (hit && now - hit.at < 10 * 60_000) return hit.client;
   let client: OAuthClient | null = null;
@@ -245,19 +321,64 @@ export async function resolveClient(clientId: string, root?: string, fetcher: (u
  */
 interface CodeRec { clientId: string; clientName: string; redirectUri: string; challenge: string; resource: string; preset: string; lane?: LaneId; open?: Silo[]; exp: number }
 
-/** Authorization codes: random, single use, one minute. Kept in memory: a restart means signing in again. */
+/**
+ * Apps with an approval code issued and not yet redeemed or expired, across every Codes of this process (W6 F1): the sign-in file
+ * never drops such an app's registration to make room, so the code the owner just approved can still be redeemed.
+ */
+const waitingCodes = new Map<string, number>();
+function codeWaiting(clientId: string, now = steadyNow()): boolean {
+  const exp = waitingCodes.get(clientId);
+  if (exp === undefined) return false;
+  if (exp > now) return true;
+  waitingCodes.delete(clientId);
+  return false;
+}
+
+/** How long a redeemed code is remembered, so a second use is seen as one (W6 F3), and the most remembered at once. */
+const USED_CODE_MS = 10 * 60_000;
+const USED_CODES_MAX = 10_000;
+
+/**
+ * Authorization codes: random, single use, one minute. Kept in memory: a restart means signing in again.
+ * A code presented again after it was redeemed (the server SHOULD revoke every token
+ * issued from it) is a copied code: `reused` names the connection its first redemption made, and the token endpoint revokes it.
+ */
 export class Codes {
   private m = new Map<string, CodeRec>();
+  private used = new Map<string, { until: number; grantId?: string }>();
   issue(rec: Omit<CodeRec, 'exp'>, now = steadyNow()): string {
     const code = b64url(randomBytes(32));
-    this.m.set(sha(code), { ...rec, exp: now + CODE_TTL_MS });
+    const exp = now + CODE_TTL_MS;
+    this.m.set(sha(code), { ...rec, exp });
+    waitingCodes.set(rec.clientId, Math.max(exp, waitingCodes.get(rec.clientId) ?? 0));
     return code;
   }
   redeem(code: string, now = steadyNow()): CodeRec | null {
     const k = sha(code);
     const r = this.m.get(k) ?? null;
     this.m.delete(k);
+    if (r) {
+      for (const [h, u] of this.used) if (u.until <= now) this.used.delete(h);
+      while (this.used.size >= USED_CODES_MAX) this.used.delete(this.used.keys().next().value as string);
+      this.used.set(k, { until: now + USED_CODE_MS });
+    }
     return r && r.exp > now ? r : null;
+  }
+  /** Records the connection a code's redemption made, so a second use of the code can end it. */
+  madeGrant(code: string, grantId: string): void {
+    const u = this.used.get(sha(code));
+    if (u) u.grantId = grantId;
+  }
+  /**
+   * Whether this code was already redeemed: null when not (or too long ago to tell), else the connection its first redemption
+   * made (undefined when that redemption failed and made none). The record is forgotten, so the revoke happens once.
+   */
+  reused(code: string, now = steadyNow()): { grantId?: string } | null {
+    const k = sha(code);
+    const u = this.used.get(k);
+    if (!u || u.until <= now) return null;
+    this.used.delete(k);
+    return { grantId: u.grantId };
   }
 }
 
@@ -437,7 +558,11 @@ export function readOAuthForm(raw: string, contentType: string): Record<string, 
     if (contentType.includes('application/json')) {
       const j: unknown = JSON.parse(raw || '{}');
       if (typeof j !== 'object' || j === null || Array.isArray(j)) throw new Error('not an object');
-      return Object.fromEntries(Object.entries(j).map(([k, v]) => [k, String(v)]));
+      // Every field is text, as in a form: `code_verifier: ["<verifier>"]` was read as its text and accepted.
+      // An array, object, number, true, false or null in any field refuses the whole request.
+      const entries = Object.entries(j);
+      if (entries.some(([, v]) => typeof v !== 'string')) throw new Error('a field is not text');
+      return Object.fromEntries(entries) as Record<string, string>;
     }
     return Object.fromEntries(new URLSearchParams(raw));
   } catch { throw new OAuthError('invalid_request', 'the request body could not be read'); }
@@ -451,6 +576,16 @@ export function readOAuthForm(raw: string, contentType: string): Record<string, 
 export function tokenGrant(f: Record<string, string>, ctx: { codes: Codes; root: string; mcpResource: string; vendor?: (clientName: string) => string; laneVendorExtra?: string }): ReturnType<typeof issueTokens> & { scope: 'shrugbit' } {
   if (f.grant_type === 'authorization_code') {
     const rec = f.code ? ctx.codes.redeem(f.code) : null;
+    if (!rec && f.code) {
+      // A code used a second time (W6 F3): whoever holds a copy is not the only holder, so the connection the first use made ends, with
+      // every token issued from it. As for a refresh token used twice, the notebook stays.
+      const again = ctx.codes.reused(f.code);
+      if (again?.grantId) {
+        dropGrantTokens(again.grantId, ctx.root);
+        try { revokeGrant(again.grantId, ctx.root, new Date(), { keepNotebook: true }); } catch (e) { if (!(e instanceof RevokeNotSaved && e.stopped)) throw e; }
+        throw new OAuthError('invalid_grant', 'the code was already used; the connection it made has been revoked');
+      }
+    }
     if (!rec || rec.clientId !== f.client_id || rec.redirectUri !== f.redirect_uri) throw new OAuthError('invalid_grant', 'the code is not valid for this app and address');
     if (!validVerifier(f.code_verifier) || s256(f.code_verifier) !== rec.challenge) throw new OAuthError('invalid_grant', 'the code verifier does not match');
     if (f.resource && !sameResource(f.resource, rec.resource)) throw new OAuthError('invalid_target', 'the code was issued for another server');
@@ -459,6 +594,9 @@ export function tokenGrant(f: Record<string, string>, ctx: { codes: Codes; root:
       ? laneInput(rec.lane, rec.clientName, { open: rec.open, vendorExtra: ctx.laneVendorExtra })
       : presetInput(rec.preset as PresetId, ctx.vendor ? ctx.vendor(rec.clientName) : rec.clientName);
     const { grant } = createGrant({ ...input, origin: 'manual', ...(rec.lane ? { agentHost: hostOf(rec.redirectUri) } : {}) }, ctx.root);
+    ctx.codes.madeGrant(f.code, grant.id);
+    // Approved and redeemed: only now is a signed registration written down (W6 F1), so the app stays known after its id's 30 days.
+    rememberApproved(rec.clientId, ctx.root);
     return { ...issueTokens(grant.id, rec.clientId, rec.resource, ctx.root), scope: 'shrugbit' };
   }
   // A refresh that names no address keeps the token's own: a lane's key renews as that lane's (unchanged for /mcp).

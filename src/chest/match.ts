@@ -17,6 +17,9 @@
 
 import { ENGLISH_WORDS } from '../profile/english-words.js';
 
+/** The opening of a "not preceded by" class in a reader's source. */
+const LOOK_BEHIND = new RegExp(['\\(', '\\?', '<!', '\\['].join(''), 'g');
+
 export type ChestKind = 'id' | 'account' | 'number' | 'money' | 'date' | 'phone' | 'email' | 'address' | 'password' | 'text';
 
 export interface Needle {
@@ -46,6 +49,8 @@ export interface Needle {
   unitZip?: { unit: string; zip: string; number: string; street: string };
   /** A full UK postcode ("ls6 9qx"): about fifteen homes share one, so it counts on its own. */
   postcode?: string;
+  /** An address's street, its type and its number, in that order ("maple st 12" for "12 Maple Street"): the number written after the street (S9). */
+  after?: string;
   /** The leading digits, which "starts with 184" gives away just as "ends in 6789" does. */
   head?: string;
   /** A text item's words with its bracketed parts taken out ("ahmadi muslim" for "Ahmadi Muslim (practising)"), when what is left is still a phrase. */
@@ -185,9 +190,31 @@ const DIGIT_WORD: Record<string, string> = {
   cero: '0', uno: '1', una: '1', dos: '2', tres: '3', cuatro: '4', cinco: '5', seis: '6', siete: '7', ocho: '8', nueve: '9',
   zro: '0', un: '1', deux: '2', trois: '3', quatre: '4', cinq: '5', sept: '7', huit: '8', neuf: '9',
   null: '0', eins: '1', zwei: '2', drei: '3', vier: '4', funf: '5', fuenf: '5', sechs: '6', sieben: '7', acht: '8', neun: '9',
+  // S16 (FIX-ALL lane C): Italian, Portuguese and Dutch. Read only beside a digit word of the same language (digitWordAt), never in the mixed forms below.
+  due: '2', tre: '3', quattro: '4', cinque: '5', sei: '6', sette: '7', otto: '8', nove: '9', um: '1', dois: '2', quatro: '4', sete: '7', oito: '8',
+  nul: '0', een: '1', twee: '2', drie: '3', vijf: '5', zes: '6', zeven: '7', negen: '9',
   shunya: '0', shoonya: '0', ek: '1', do: '2', teen: '3', tin: '3', char: '4', chaar: '4', paanch: '5', panch: '5', chhah: '6', chhe: '6', che: '6', saat: '7', sat: '7', aath: '8', ath: '8', nau: '9',
 };
 const REPEAT: Record<string, number> = { double: 2, triple: 3 };
+/** The digit words of Italian, Portuguese and Dutch, for the run rule of the words added for S16. */
+const S16_LANGS: ReadonlyArray<ReadonlySet<string>> = [
+  new Set(['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove']),
+  new Set(['zero', 'um', 'dois', 'tres', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove']),
+  new Set(['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen']),
+];
+const S16_WORDS = new Set(['due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'um', 'dois', 'quatro', 'sete', 'oito', 'nul', 'een', 'twee', 'drie', 'vijf', 'zes', 'zeven', 'negen']);
+/**
+ * The digit of words[i] when it is a digit word. A word added for S16 (Italian, Portuguese, Dutch) counts only inside a run of two or
+ * more digit words of its own language: "due tre quattro" is 234, "the invoice is due 4721" and "Otto 4721 called"
+ * have no digit word. The words on 1029a16 read as there.
+ */
+function digitWordAt(words: readonly string[], i: number): string | undefined {
+  const w = words[i];
+  const d = DIGIT_WORD[w];
+  if (d === undefined || !S16_WORDS.has(w)) return d;
+  for (const lang of S16_LANGS) if (lang.has(w) && ((i > 0 && lang.has(words[i - 1])) || (i + 1 < words.length && lang.has(words[i + 1])))) return d;
+  return undefined;
+}
 
 /**
  * Digit words that are never ordinary words in running text (no "do", "sat", "un", "oh"), for mixed forms like "zero 0zero -1two".
@@ -236,9 +263,10 @@ function spokenDigitRuns(words: string[]): string[] {
   let run = '';
   let repeat = 1;
   const flush = () => { if (run.length >= 4) out.push(run); run = ''; repeat = 1; };
-  for (const w of words) {
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
     if (REPEAT[w]) { repeat = REPEAT[w]; continue; }
-    const d = DIGIT_WORD[w] ?? (isDigits(w) ? w : null);
+    const d = digitWordAt(words, i) ?? (isDigits(w) ? w : null);
     if (d === null) { flush(); continue; }
     run += d.repeat(d.length === 1 ? repeat : 1);
     repeat = 1;
@@ -266,11 +294,11 @@ function spokenNumberRuns(words: string[]): string[] {
     if (REPEAT[w]) { repeat = REPEAT[w]; continue; }
     if (TEEN_WORD[w] !== undefined) { run += String(TEEN_WORD[w]); grouped = true; repeat = 1; continue; }
     if (TENS_WORD[w] !== undefined) {
-      const nx = DIGIT_WORD[words[i + 1]];
+      const nx = i + 1 < words.length ? digitWordAt(words, i + 1) : undefined;
       if (nx !== undefined && nx !== '0' && nx.length === 1 && words[i + 1].length > 2) { run += String(TENS_WORD[w] + Number(nx)); i++; } else run += String(TENS_WORD[w]);
       grouped = true; repeat = 1; continue;
     }
-    const d = DIGIT_WORD[w] ?? (isDigits(w) ? w : null);
+    const d = digitWordAt(words, i) ?? (isDigits(w) ? w : null);
     if (d === null) { flush(); continue; }
     run += d.repeat(d.length === 1 ? repeat : 1);
     repeat = 1;
@@ -283,7 +311,89 @@ const SMALL: Record<string, number> = {
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14,
   fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fourty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 };
-const SCALE: Record<string, number> = { hundred: 100, thousand: 1_000, grand: 1_000, k: 1_000, lakh: 100_000, lakhs: 100_000, lac: 100_000, million: 1_000_000, m: 1_000_000, mm: 1_000_000, mn: 1_000_000, crore: 10_000_000, cr: 10_000_000, billion: 1_000_000_000, bn: 1_000_000_000 };
+const SCALE: Record<string, number> = { hundred: 100, thousand: 1_000, grand: 1_000, k: 1_000, lakh: 100_000, lakhs: 100_000, lac: 100_000, lacs: 100_000, million: 1_000_000, m: 1_000_000, mm: 1_000_000, mn: 1_000_000, crore: 10_000_000, cr: 10_000_000, billion: 1_000_000_000, bn: 1_000_000_000 };
+
+/**
+ * Numbers said in words, one reading for a chest value and for every text it is compared with (findings
+ * A1 to A3). English cardinals ("twelve", "twenty-seven"), ordinals ("fourteenth", "twenty-first"), digits with an ordinal ending ("17th")
+ * and "hundred" or "thousand" between them ("two thousand and twenty-seven") become digits. A run of number words is one phrase; its
+ * numbers are joined by `joiner`: "" for a phrase ("twelve ravens" and "12 ravens" both read "12 ravens"), "~" for dates, so that
+ * "twenty twenty-seven" reads "20~27" and the date reader can take it as a year without joining a day to it. "oh" counts as 0 only
+ * between a number of two digits and a digit ("nineteen oh five"). A phrase is at most 16 words, then a new one starts: linear in the text.
+ * Not read: other languages' number words above nine, "a hundred", fractions.
+ */
+const ORDINAL_WORD: Record<string, number> = {
+  first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13,
+  fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50,
+  sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90,
+};
+const DIGIT_ORDINAL = /^(\d{1,4})(?:st|nd|rd|th)$/;
+const numberWordValue = (w: string): number | undefined => SMALL[w] ?? ORDINAL_WORD[w];
+const PHRASE_MAX = 16;
+/** A number under 100 said in words at `k` ("seven", "twenty-seven", "twenty-first"), and the word after it. */
+function under100(tokens: readonly string[], k: number): { v: number; next: number } | null {
+  const v = numberWordValue(tokens[k] ?? '');
+  if (v === undefined || v >= 100) return null;
+  const u = numberWordValue(tokens[k + 1] ?? '');
+  if (v >= 20 && v % 10 === 0 && SMALL[tokens[k]] !== undefined && u !== undefined && u >= 1 && u <= 9) return { v: v + u, next: k + 2 };
+  return { v, next: k + 1 };
+}
+
+export function numbersRead(tokens: readonly string[], joiner: string, starts?: number[]): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < tokens.length) {
+    const w = tokens[i];
+    starts?.push(i);
+    const ord = DIGIT_ORDINAL.exec(w);
+    if (ord) { out.push(ord[1]); i++; continue; }
+    if (numberWordValue(w) === undefined) { out.push(w); i++; continue; }
+    // One phrase: its numbers in order, each a string (to keep the 0 of "oh five").
+    const nums: string[] = [];
+    let lastTens = false;
+    let j = i;
+    for (; j < tokens.length && j - i < PHRASE_MAX; j++) {
+      const x = tokens[j];
+      const v = numberWordValue(x);
+      if (v !== undefined) {
+        // A tens word and a unit after it are one number ("twenty seven", "twenty-first").
+        if (lastTens && v >= 1 && v <= 9) { nums[nums.length - 1] = String(Number(nums[nums.length - 1]) + v); lastTens = false; continue; }
+        nums.push(String(v));
+        lastTens = v >= 20 && v <= 90 && v % 10 === 0 && SMALL[x] !== undefined;
+        continue;
+      }
+      const prev = nums.length ? Number(nums[nums.length - 1]) : -1;
+      const nx = numberWordValue(tokens[j + 1] ?? '');
+      if ((x === 'hundred' && prev >= 1 && prev <= 99) || (x === 'thousand' && prev >= 1 && prev <= 999)) {
+        // "nineteen hundred and eighty-four", "two thousand and twenty-seven", "two thousand three hundred five".
+        let total = prev * (x === 'hundred' ? 100 : 1000);
+        let k = j + 1;
+        const and = () => { if (tokens[k] === 'and' && under100(tokens, k + 1)) k++; };
+        and();
+        let r = under100(tokens, k);
+        if (x === 'thousand' && r && r.v <= 9 && tokens[r.next] === 'hundred') {
+          total += r.v * 100;
+          k = r.next + 1;
+          and();
+          r = under100(tokens, k);
+        }
+        if (r) { total += r.v; k = r.next; }
+        nums[nums.length - 1] = String(total);
+        j = k - 1;
+        lastTens = false;
+        continue;
+      }
+      if (x === 'oh' && prev >= 10 && nx !== undefined && nx >= 1 && nx <= 9 && SMALL[tokens[j + 1]] !== undefined) { nums.push(`0${nx}`); j++; lastTens = false; continue; }
+      break;
+    }
+    out.push(nums.join(joiner));
+    i = j;
+  }
+  return out;
+}
+
+/** A text's words with numbers said in words read as digits ("twelve ravens at dawn" and "12 ravens at dawn" both "12 ravens at dawn"). */
+export const numberWords = (words: string): string => numbersRead(words.split(' '), '').join(' ');
 
 /** Amounts written in words or mixed ("one hundred eighty-four thousand five hundred", "184 thousand 500", "184.5 thousand"). */
 function wordAmounts(words: string[]): number[] {
@@ -310,8 +420,11 @@ function wordAmounts(words: string[]): number[] {
 }
 
 /** Money and other quantities in the text, as numbers. */
-export function amountsIn(b: string, words?: string): number[] {
+export function amountsIn(b: string, words?: string, more = true): number[] {
   const out = new Set<number>();
+  // Indian grouping, 18,45,000 and 1,84,500: read whole. Before, the stored value "₹18,45,000" was kept as 45000, so the
+  // real amount was not protected and an unrelated "$45,000" was held.
+  for (const m of b.matchAll(/(?<![\d,.])\d{1,2}(?:,\d{2}){1,6},\d{3}(?:\.\d{1,2})?(?!\d|,\d)/g)) out.add(Number(m[0].replace(/\.\d{1,2}$/, '').replace(/,/g, '')));
   // 184,500 / 184.500,00 / 184 500 / 184'500
   for (const m of b.matchAll(/\d{1,3}(?:[,.'   ]\d{3})+(?:[.,]\d{1,2})?(?!\d)/g)) {
     const raw = m[0];
@@ -320,14 +433,92 @@ export function amountsIn(b: string, words?: string): number[] {
     out.add(Number(whole));
   }
   // 184.5k, 1.2 million, 184 thousand
-  for (const m of b.matchAll(/(\d+(?:[.,]\d+)?)\s*(k|thousand|grand|m|mm|mn|million|bn|billion|lakhs?|lac|crore|cr)\b/g)) {
+  for (const m of b.matchAll(/(?<!\d)(\d+(?:[.,]\d+)?)\s*(k|thousand|grand|m|mm|mn|million|bn|billion|lakhs?|lacs?|crore|cr)\b/g)) {
     const n = Number(m[1].replace(',', '.')) * SCALE[m[2]];
     out.add(Math.round(n));
   }
   for (const m of b.matchAll(/\d{4,}/g)) out.add(Number(m[0]));
   // A hyphen is not a letter or digit, so it already parts words: wordsOf(b) is the same text (passed in when known).
-  for (const n of wordAmounts((words ?? wordsOf(b.replace(/-/g, ' '))).split(' '))) out.add(Math.round(n));
+  const ws = (words ?? wordsOf(b.replace(/-/g, ' '))).split(' ');
+  for (const n of wordAmounts(ws)) out.add(Math.round(n));
+  if (more) moreAmounts(b, ws, out);
   return [...out];
+}
+
+/**
+ * S15 (FIX-ALL lane C): more ways to write an amount, each only added to what amountsIn reads: "a" for one before a scale word ("a hundred
+ * and eighty four thousand five hundred"), thousands commas before a scale ("2,300K"), "184k500", "mil", "mille", "Mio", "Mrd" (mil both a
+ * thousand and a million), and French and German number words ("cent quatre-vingt-quatre mille cinq cents", "hundertvierundachtzigtausendfünfhundert").
+ */
+const FR_WORD: Record<string, string> = {
+  un: 'one', une: 'one', deux: 'two', trois: 'three', quatre: 'four', cinq: 'five', six: 'six', sept: 'seven', huit: 'eight', neuf: 'nine', dix: 'ten',
+  onze: 'eleven', douze: 'twelve', treize: 'thirteen', quatorze: 'fourteen', quinze: 'fifteen', seize: 'sixteen', vingt: 'twenty', vingts: 'twenty',
+  trente: 'thirty', quarante: 'forty', cinquante: 'fifty', soixante: 'sixty', cent: 'hundred', cents: 'hundred', mille: 'thousand', et: 'and', millions: 'million',
+};
+const DE_PART = /^(sechzehn|siebzehn|zwolf|zwoelf|elf|zehn|zwanzig|dreissig|dreißig|vierzig|funfzig|fuenfzig|sechzig|siebzig|achtzig|neunzig|hundert|tausend|eins|eine|ein|zwei|drei|vier|funf|fuenf|sechs|sieben|acht|neun|und)/;
+const DE_VALUE: Record<string, number> = {
+  sechzehn: 16, siebzehn: 17, zwolf: 12, zwoelf: 12, elf: 11, zehn: 10, zwanzig: 20, dreissig: 30, 'dreißig': 30, vierzig: 40, funfzig: 50, fuenfzig: 50,
+  sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, eins: 1, eine: 1, ein: 1, zwei: 2, drei: 3, vier: 4, funf: 5, fuenf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9,
+};
+/** One German number word, read whole or not at all: "hundertvierundachtzigtausendfunfhundert" is 184500. */
+function germanNumber(w: string): number | undefined {
+  if (w.length > 80 || !/(hundert|tausend|zig|zehn|und)/.test(w)) return undefined;
+  let total = 0, current = 0, rest = w, parts = 0;
+  while (rest) {
+    const m = DE_PART.exec(rest);
+    if (!m) return undefined;
+    const p = m[1];
+    rest = rest.slice(p.length);
+    parts++;
+    if (p === 'und') continue;
+    if (p === 'hundert') current = (current || 1) * 100;
+    else if (p === 'tausend') { total += (current || 1) * 1000; current = 0; }
+    else current += DE_VALUE[p];
+  }
+  return parts > 1 ? total + current : undefined;
+}
+/** A currency cue: a sign, or a currency word or code standing alone. */
+const CURRENCY_CUE = String.raw`(?:[$€£¥₹]|(?<![\p{L}\p{N}])(?:usd|eur|euros?|dollars?|brl|reais|reals?|pesos?|mxn|ars|chf|francs?|gbp|pounds?|inr|rupees?|lire|lira|yen|jpy|sek|nok|dkk|kr|kronor|kroner)(?![\p{L}\p{N}]))`;
+/** A number token of an amount phrase: digits with separators (taken whole, so a run is never split two ways), or an English or French number word. */
+const AMOUNT_TOKEN = String.raw`(?:\d[\d.,']{0,20}(?![\d.,'])|(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|millions|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?|et|and|a)(?![\p{L}\p{N}]))`;
+const CUE_BEFORE = new RegExp(`${CURRENCY_CUE}\\s{0,2}(?:${AMOUNT_TOKEN}[\\s-]{0,2}){0,8}$`, 'u');
+const CUE_AFTER = new RegExp(`^(?:[\\s-]{0,2}${AMOUNT_TOKEN}){0,8}[\\s-]{0,2}(?:(?:de|di|do|of|em|en)\\s{1,2})?${CURRENCY_CUE}`, 'u');
+/**
+ * A currency cue right before the amount phrase that holds b[from, to), or right after it: "€500 mil", "184 mille
+ * 500 euros", "R$ 500 mil", "184k500 dollars". "a 500 mil plastic sheet", "5 mille feuille" and "part number 184k500" have none.
+ */
+function currencyNear(b: string, from: number, to: number): boolean {
+  return CUE_BEFORE.test(b.slice(Math.max(0, from - 96), from)) || CUE_AFTER.test(b.slice(to, to + 96));
+}
+function moreAmounts(b0: string, _words: string[], out: Set<number>): void {
+  // "mil" and "mille" are a scale only next to a currency cue: any other is renamed "xmil", "xmille" before every reading below.
+  const b = b0.replace(/(?<!\p{L})(mille|mil)(?!\p{L})/gu, (w: string, _x: string, at: number) => (currencyNear(b0, at, at + w.length) ? w : `x${w}`));
+  // Words and forms at token edges only.
+  const words = edgeWords(b);
+  const scaleWord = /^(hundred|thousand|million|billion|lakh|lakhs|crore)$/;
+  const a = words.map((w, i) => (w === 'a' && scaleWord.test(words[i + 1] ?? '') ? 'one' : w));
+  if (a.some((w, i) => w !== words[i])) for (const n of wordAmounts(a)) out.add(Math.round(n));
+  for (const m of b.matchAll(/(?<![\d.,])(\d{1,3}(?:,\d{3})+)\s{0,2}(k|thousand|m|mm|mn|million|bn|billion)\b/g)) if (edged(b, m)) out.add(Number(m[1].replace(/,/g, '')) * SCALE[m[2]]);
+  for (const m of b.matchAll(/(?<![\d.,])(\d{1,3})k(\d{3})(?!\d)/g)) if (edged(b, m) && currencyNear(b, m.index!, m.index! + m[0].length)) out.add(Number(m[1]) * 1000 + Number(m[2]));
+  for (const m of b.matchAll(/(?<!\d)(\d+(?:[.,]\d+)?)\s{0,2}(mil|mille|mio|mrd)\b/g)) {
+    if (!edged(b, m)) continue;
+    const n = Number(m[1].replace(',', '.'));
+    if (m[2] === 'mil') { out.add(Math.round(n * 1000)); out.add(Math.round(n * 1_000_000)); } else out.add(Math.round(n * (m[2] === 'mille' ? 1000 : m[2] === 'mio' ? 1_000_000 : 1_000_000_000)));
+  }
+  if (words.some(w => w === 'mil' || w === 'mille')) for (const n of wordAmounts(words.map(w => (w === 'mil' || w === 'mille' ? 'thousand' : w)))) out.add(Math.round(n));
+  if (words.some(w => FR_WORD[w] !== undefined && !SMALL[w])) {
+    const fr: string[] = [];
+    for (let i = 0; i < words.length; i++) {
+      if (words[i] === 'quatre' && /^vingts?$/.test(words[i + 1] ?? '')) { fr.push('eighty'); i++; continue; }
+      const t = FR_WORD[words[i]] ?? words[i];
+      // "cent" and "mille" with no number before them are one hundred and one thousand.
+      if ((t === 'hundred' || t === 'thousand') && !(fr.length && (isDigits(fr[fr.length - 1]) || SMALL[fr[fr.length - 1]] !== undefined || fr[fr.length - 1] === 'hundred'))) fr.push('one');
+      fr.push(t);
+    }
+    for (const n of wordAmounts(fr)) out.add(Math.round(n));
+  }
+  const de = words.map(w => { const n = germanNumber(w); return n !== undefined ? String(n) : w === 'millionen' || w === 'mio' ? 'million' : w === 'milliarden' ? 'billion' : w; });
+  if (de.some((w, i) => w !== words[i])) for (const n of wordAmounts(de)) out.add(Math.round(n));
 }
 
 // ---------- digits ----------
@@ -340,13 +531,16 @@ function digitRuns(b: string): string[] {
 }
 
 /** Tokens that are mostly digits with a few letters standing in for digits ("123-45-67O9"). */
-function digitishRuns(b: string): string[] {
+function digitishRuns(b: string, share = 0.6, amount = false): string[] {
   const out: string[] = [];
   const map: Record<string, string> = { o: '0', q: '0', i: '1', l: '1', '|': '1', z: '2', s: '5', b: '8', g: '9' };
   for (const m of b.matchAll(/[0-9a-z|](?:[\s\-.,/_]{0,2}[0-9a-z|])*/g)) {
     const t = m[0].replace(/[\s\-.,/_]/g, '');
     const digits = (t.match(/\d/g) ?? []).length;
-    if (t.length >= 4 && digits / t.length >= 0.6) out.push(t.replace(/[oqil|zsbg]/g, c => map[c]).replace(/\D/g, ''));
+    // In an amount (added on this branch): a run at token edges whose letters all stand for digits ("l845OO"), never letters dropped
+    // from an id ("ref-184k500-x").
+    if (amount && (!edged(b, m) || /[^0-9oqilzsbg|]/.test(t))) continue;
+    if (t.length >= 4 && digits / t.length >= share) out.push(t.replace(/[oqil|zsbg]/g, c => map[c]).replace(/\D/g, ''));
   }
   return out;
 }
@@ -357,26 +551,214 @@ const MONTHS: Record<string, number> = {
   jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
   enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
   janvier: 1, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6, juillet: 7, aout: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12,
-  januar: 1, februar: 2, marz: 3, juni: 6, juli: 7, oktober: 10, dezember: 12,
+  januar: 1, februar: 2, marz: 3, mrz: 3, juni: 6, juli: 7, oktober: 10, dezember: 12,
+  janeiro: 1, fevereiro: 2, marco: 3, maio: 5, junho: 6, julho: 7, setembro: 9, outubro: 10, novembro: 11, dezembro: 12,
+  januari: 1, februari: 2, maart: 3, mei: 5, augustus: 8,
+  gennaio: 1, febbraio: 2, aprile: 4, maggio: 5, giugno: 6, luglio: 7, settembre: 9, ottobre: 10, dicembre: 12,
+  yanvarya: 1, fevralya: 2, marta: 3, aprelya: 4, maya: 5, iyunya: 6, iyulya: 7, avgusta: 8, sentyabrya: 9, oktyabrya: 10, noyabrya: 11, dekabrya: 12,
 };
+/**
+ * Russian month names in Cyrillic, as the text reaches the date reader: base folds Cyrillic letters that look Latin ("марта" is
+ * "mapta", "сентября" is "cehtя6pя", the б read as 6), so each folded spelling is put back as its Latin spelling first (S18).
+ */
+const RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const RU_LATIN = ['yanvarya', 'fevralya', 'marta', 'aprelya', 'maya', 'iyunya', 'iyulya', 'avgusta', 'sentyabrya', 'oktyabrya', 'noyabrya', 'dekabrya'];
+let ruFolded: Array<[string, string]> | null = null;
+const ruMonthsLatin = (b: string): string => {
+  ruFolded ??= RU_MONTHS.map((w, i) => [base(w), RU_LATIN[i]]);
+  for (const [f, l] of ruFolded) if (b.includes(f)) b = b.split(f).join(l);
+  return b;
+};
+const ROMAN_MONTH: Record<string, number> = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12 };
+const ROMAN_ALT = 'xii|xi|x|ix|viii|vii|vi|v|iv|iii|ii|i';
+const DW_ROMAN_DMY = jointed(new RegExp(`(?<![\\p{L}\\p{N}~])(\\d{1,2}) (${ROMAN_ALT}) (\\d{4})(?![\\p{N}~])`, 'gu'));
+const DW_ROMAN_YMD = jointed(new RegExp(`(?<![\\p{L}\\p{N}~])(\\d{4}) (${ROMAN_ALT}) (\\d{1,2})(?![\\p{N}~])`, 'gu'));
+/** A number in Han numerals or digits, up to 9999 written digit by digit or up to 99 with 十 ("十四" 14, "二十" 20); 元 is the first year of an era. */
+function hanNumber(x: string): number {
+  if (x === '元') return 1;
+  const d = (c: string) => (/\d/.test(c) ? Number(c) : Number(KANJI_DIGIT[c] ?? NaN));
+  const ten = x.indexOf('十');
+  if (ten < 0) return Number([...x].map(d).join(''));
+  return (ten === 0 ? 1 : d(x[0])) * 10 + (ten === x.length - 1 ? 0 : d(x[ten + 1]));
+}
+const HAN = '[〇零一二三四五六七八九十\\d]';
+const HAN_DATE = new RegExp(`([〇零一二三四五六七八九\\d]{4})\\s{0,2}年\\s{0,2}(${HAN}{1,3})\\s{0,2}月\\s{0,2}(${HAN}{1,3})`, 'gu');
+const ERA_START: Record<string, number> = { '令和': 2018, '平成': 1988, '昭和': 1925 };
+const ERA_DATE = new RegExp(`(令和|平成|昭和)\\s{0,2}(元|${HAN}{1,3})\\s{0,2}年\\s{0,2}(${HAN}{1,3})\\s{0,2}月\\s{0,2}(${HAN}{1,3})`, 'gu');
 const valid = (y: number, m: number, d: number) => y >= 1800 && y <= 2200 && m >= 1 && m <= 12 && d >= 1 && d <= 31;
+
+const MONTH_ALT = Object.keys(MONTHS).sort((a, c) => c.length - a.length).join('|');
+/**
+ * The text as a date reader sees it once separators are only separators: its words, split
+ * where letters meet digits ("14mar2027" is "14 mar 2027"), with numbers said in words read as digits and the numbers of one spoken
+ * phrase joined by "~" ("March fourteenth, twenty twenty-seven" is "march 14~20~27"). Any character that is not a letter or digit parts
+ * words here, as everywhere in the matcher, so "14-Mar-2027", "14/Mar/2027", "14.Mar.2027", "14 – Mar – 2027" and "14 Mar 2027" read alike.
+ */
+/**
+ * The text's tokens as written. A token ends at whitespace, the start or end,
+ * a quote, a bracket, or sentence punctuation (.,;: ! ? …) standing next to one of those or at an end; a hyphen, colon, dot, underscore,
+ * slash or any other mark inside a run is part of the token. A character of a script written without spaces (Han, kana, Hangul) is a
+ * token of its own. Every reading added on this branch that rewrites characters (numbers and dates in words, other separators, other
+ * centuries, months in other languages, leetspeak both ways, the S14 and S15 number forms) matches only a span that starts and ends
+ * at the edge of a token: never a span inside a UUID, an IPv6 address, a hash, an id or a longer number. The readings of 1029a16 are unchanged.
+ */
+const OWN_TOKEN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const CURRENCY_SIGN = /[$€£¥₹]/;
+/** Which characters of b are cuts between tokens, worked out once per text in one pass (a run of sentence marks is a cut when it touches an
+ * open character or an end). Kept for the last few texts. */
+const CUTS = new Map<string, Uint8Array>();
+const OPEN_ALL = /[\s"'`\u201c\u201d\u2018\u2019\u201e\u00ab\u00bb()[\]{}<>]/g;
+const OWN_ALL = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
+const SENT_RUNS = /[.,;:!?\u2026]+/g;
+/** 1 for a cut, 2 for a character that is a token of its own (also a cut for its neighbours), 0 inside a token. */
+function cutsOf(b: string): Uint8Array {
+  const hit = CUTS.get(b);
+  if (hit) return hit;
+  const cut = new Uint8Array(b.length);
+  for (const m of b.matchAll(OPEN_ALL)) cut[m.index!] = 1;
+  // One UTF-16 unit at a time, as the reference reads: a character outside the basic plane is not a token of its own.
+  for (const m of b.matchAll(OWN_ALL)) if (m[0].length === 1) cut[m.index!] = 2;
+  for (const m of b.matchAll(SENT_RUNS)) {
+    const k = m.index!, e = k + m[0].length;
+    if (k === 0 || e === b.length || cut[k - 1] || cut[e]) cut.fill(1, k, e);
+  }
+  if (CUTS.size >= 8) CUTS.clear();
+  CUTS.set(b, cut);
+  return cut;
+}
+/** Is the character at k a cut between tokens? */
+const isCut = (b: string, k: number): boolean => k < 0 || k >= b.length || cutsOf(b)[k] !== 0;
+/** Does a span starting at i start a token (a currency sign before it belongs to the span)? */
+export function edgeBefore(b: string, i: number): boolean {
+  let k = i;
+  while (k > 0 && CURRENCY_SIGN.test(b[k - 1])) k--;
+  return k === 0 || isCut(b, k - 1) || OWN_TOKEN.test(b[k]);
+}
+/** Does a span ending before j end a token? */
+export const edgeAfter = (b: string, j: number): boolean => j >= b.length || isCut(b, j) || OWN_TOKEN.test(b[j - 1] ?? '');
+/** A match of a regular expression on b that starts and ends at token edges. */
+const edged = (b: string, m: RegExpMatchArray): boolean => edgeBefore(b, m.index!) && edgeAfter(b, m.index! + m[0].length);
+/** The tokens of b as written. */
+export function writtenTokens(b: string): string[] {
+  const cut = cutsOf(b);
+  const out: string[] = [];
+  let st = -1;
+  for (let k = 0; k < b.length; k++) {
+    if (!cut[k]) { if (st < 0) st = k; continue; }
+    if (st >= 0) out.push(b.slice(st, k));
+    st = -1;
+    if (cut[k] === 2) out.push(b[k]);
+  }
+  if (st >= 0) out.push(b.slice(st));
+  return out;
+}
+/** The words of b, each marked with whether it is the first word of its token as written (the words of one token are joined). */
+function wordsJoined(b: string): { words: string[]; inner: boolean[] } {
+  const words: string[] = [];
+  const inner: boolean[] = [];
+  for (const t of writtenTokens(b)) {
+    let first = true;
+    for (const w of wordsOf(t).split(' ')) {
+      if (!w) continue;
+      const parts = DIGIT_ORDINAL.test(w) || isDigits(w) || !/\d/.test(w) ? [w] : w.split(/(?<=\d)(?=\p{L})|(?<=\p{L})(?=\d)/u);
+      for (const p of parts) { if (!p) continue; words.push(p); inner.push(!first); first = false; }
+    }
+  }
+  return { words, inner };
+}
+/**
+ * The words of b with numbers in words read as digits, cut again where ASCII digits meet letters, a spoken phrase joined by "~". Words of
+ * one token as written are joined by JOINT, words of different tokens by a space: a reader on this stream crosses a joint inside a match
+ * and never starts or ends at one.
+ */
+export const JOINT = '\u00a6';
+export function dateWords(b: string): string {
+  const { words, inner } = wordsJoined(b);
+  const starts: number[] = [];
+  const out = numbersRead(words, '~', starts);
+  return out.map((w, k) => (k === 0 ? w : (inner[starts[k]] ? JOINT : ' ') + w)).join('');
+}
+/** A reader on dateWords: a space between parts may be a joint, and a joint before or after the match fails it. */
+function jointed(re: RegExp): RegExp {
+  return new RegExp(re.source.replace(/\[ ~\]/g, '\u0001').replace(/ /g, '[ \u00a6]').replace(/\u0001/g, '[ \u00a6~]').replace(LOOK_BEHIND, '$&\u00a6').replace(/\(\?!\[/g, '(?![\u00a6'), re.flags);
+}
+/** The words of b for the number readings added on this branch: a word inside a token as written that is not all number words is "|". */
+function edgeWords(b: string): string[] {
+  const out: string[] = [];
+  for (const t of writtenTokens(b)) {
+    const ws = wordsOf(t).split(' ').filter(Boolean);
+    if (ws.length <= 1 || ws.every(w => numberWordValue(w) !== undefined || FR_WORD[w] !== undefined || /^(hundred|thousand|million|billion|and|vingts?|cents?)$/.test(w))) out.push(...ws);
+    else for (const _ of ws) out.push('|');
+  }
+  return out;
+}
+// On dateWords: single spaces, and "~" only inside a spoken phrase. A year is four digits, two (as before), or two spoken pairs ("20~27").
+// Every repetition is a fixed word or a bounded count; the look-behinds read one character.
+const DW_YEAR = '(\\d{4}|\\d{2}~\\d{2}|\\d{2})';
+const DW_MONTH_DAY_YEAR = jointed(new RegExp(`(?<![\\p{L}\\p{N}~])(${MONTH_ALT}) (?:the )?(\\d{1,2})[ ~](?:of |in )?${DW_YEAR}(?![\\p{N}~])`, 'gu'));
+const DW_DAY_MONTH_YEAR = jointed(new RegExp(`(?<![\\p{N}~])(\\d{1,2}) (?:day of |of |de )?(${MONTH_ALT}) (?:of |de |in )?${DW_YEAR}(?![\\p{N}~])`, 'gu'));
+const DW_YEAR_MONTH_DAY = jointed(new RegExp(`(?<![\\p{N}~])(\\d{4}|\\d{2}~\\d{2}) (${MONTH_ALT}) (?:the )?(\\d{1,2})(?![\\p{N}~])`, 'gu'));
+// A whole date said in words with the month as a number ("fourteen three twenty twenty-seven", "the fourteenth oh three 2027" is not one).
+const DW_SPOKEN_NUMERIC = jointed(/(?<![\p{N}~])(\d{1,2})~(\d{1,2})~(\d{4}|\d{2}~\d{2})(?![\p{N}~])/gu);
+const DW_MONTH_DAY = jointed(new RegExp(`(?<![\\p{L}\\p{N}~])(${MONTH_ALT}) (?:the )?(\\d{1,2})(?![\\p{N}~])`, 'gu'));
+const DW_DAY_MONTH = jointed(new RegExp(`(?<![\\p{N}~])(\\d{1,2}) (?:day of |of |de )?(${MONTH_ALT})(?![\\p{L}\\p{N}])`, 'gu'));
+const DW_YEAR_DAY_MONTH = jointed(new RegExp(`(?<![\\p{N}~])(\\d{4}|\\d{2}~\\d{2}) (?:the )?(\\d{1,2}) (?:day of |of )?(${MONTH_ALT})(?![\\p{L}\\p{N}])`, 'gu'));
+// Three numbers with only separators between them; the Korean marks for year, month and day may stand between them too.
+const DW_NUMERIC_YMD = jointed(/(?<![\p{N}~])(\d{4}|\d{2}) (?:\uB144 )?(\d{1,2}) (?:\uC6D4 )?(\d{1,2})(?![\p{N}~])/gu);
+const DW_MONTH_DAYYEAR = jointed(new RegExp(`(?<![\\p{L}\\p{N}~])(${MONTH_ALT}) (\\d{1,2})(\\d{4})(?![\\p{N}~])`, 'gu'));
+const DW_NUMERIC_DMY = jointed(/(?<![\p{N}~])(\d{1,2}) (\d{1,2}) (\d{4}|\d{2})(?![\p{N}~])/gu);
+const yearOf = (y: string) => (y.includes('~') ? Number(y.replace('~', '')) : Number(y));
 
 /** Every (year, month, day) a text could be naming, trying both day-month orders where it is ambiguous. */
 export function datesIn(b: string): Array<{ y: number; m: number; d: number }> {
   const out: Array<{ y: number; m: number; d: number }> = [];
   const add = (y: number, m: number, d: number) => { if (valid(y, m, d)) out.push({ y, m, d }); };
   const yy = (n: number) => (n < 100 ? (n > 30 ? 1900 + n : 2000 + n) : n);
+  // A two-digit year is read in every century the reader accepts, 1800 to 2199: the stored item's own year decides, not a fixed pivot. "20/06/35" was
+  // read as 1935 only, so an item of 2035 written that way passed. The century the pivot chose comes first, as before (a stored value
+  // written with a two-digit year keeps the date it had).
+  const addY = (n: number, m: number, d: number) => { add(yy(n), m, d); if (n < 100) for (const c of [1800, 1900, 2000, 2100]) if (c + n !== yy(n)) add(c + n, m, d); };
   for (const x of b.matchAll(/(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/g)) add(+x[1], +x[2], +x[3]);
-  for (const x of b.matchAll(/(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{2,4})/g)) { const y = yy(+x[3]); add(y, +x[1], +x[2]); add(y, +x[2], +x[1]); }
+  // The 1029a16 readers, as they were; another century only for a span at token edges.
+  const yr = (x: RegExpMatchArray, n: number, m: number, d: number) => (edged(b, x) ? addY(n, m, d) : add(yy(n), m, d));
+  for (const x of b.matchAll(/(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{2,4})/g)) { yr(x, +x[3], +x[1], +x[2]); yr(x, +x[3], +x[2], +x[1]); }
   const monthRe = Object.keys(MONTHS).sort((a, c) => c.length - a.length).join('|');
-  for (const x of b.matchAll(new RegExp(`\\b(${monthRe})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{2,4})\\b`, 'g'))) add(yy(+x[3]), MONTHS[x[1]], +x[2]);
-  for (const x of b.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th|er|o|\\.)?\\s+(?:of\\s+|de\\s+)?(${monthRe})\\.?,?\\s+(?:de\\s+)?(\\d{2,4})\\b`, 'g'))) add(yy(+x[3]), MONTHS[x[2]], +x[1]);
-  for (const r of digitRuns(b)) {
-    if (r.length !== 8) continue;
+  for (const x of b.matchAll(new RegExp(`\\b(${monthRe})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{2,4})\\b`, 'g'))) yr(x, +x[3], MONTHS[x[1]], +x[2]);
+  for (const x of b.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th|er|o|\\.)?\\s+(?:of\\s+|de\\s+)?(${monthRe})\\.?,?\\s+(?:de\\s+)?(\\d{2,4})\\b`, 'g'))) yr(x, +x[3], MONTHS[x[2]], +x[1]);
+  const readRun = (r: string) => {
+    if (r.length === 6) {
+      // Six digits are a date with a two-digit year (S3): day month year, month day year, year month day ("140327").
+      addY(+r.slice(4, 6), +r.slice(2, 4), +r.slice(0, 2));
+      addY(+r.slice(4, 6), +r.slice(0, 2), +r.slice(2, 4));
+      addY(+r.slice(0, 2), +r.slice(2, 4), +r.slice(4, 6));
+    }
+    if (r.length !== 8) return;
     add(+r.slice(0, 4), +r.slice(4, 6), +r.slice(6, 8));
     add(+r.slice(4, 8), +r.slice(2, 4), +r.slice(0, 2));
     add(+r.slice(4, 8), +r.slice(0, 2), +r.slice(2, 4));
-  }
+  };
+  for (const r of digitRuns(b)) if (r.length === 8) readRun(r);
+  // The same readers once separators are only separators and numbers in words are digits. Only added: every date read above stays.
+  const nb = ruMonthsLatin(b);
+  const dw = dateWords(nb);
+  for (const x of dw.matchAll(DW_MONTH_DAY_YEAR)) addY(yearOf(x[3]), MONTHS[x[1]], +x[2]);
+  for (const x of dw.matchAll(DW_DAY_MONTH_YEAR)) addY(yearOf(x[3]), MONTHS[x[2]], +x[1]);
+  for (const x of dw.matchAll(DW_YEAR_MONTH_DAY)) add(yearOf(x[1]), MONTHS[x[2]], +x[3]);
+  for (const x of dw.matchAll(DW_YEAR_DAY_MONTH)) add(yearOf(x[1]), MONTHS[x[3]], +x[2]);
+  for (const x of dw.matchAll(DW_SPOKEN_NUMERIC)) { const y = yearOf(x[3]); add(y, +x[2], +x[1]); add(y, +x[1], +x[2]); }
+  // Numbers alone with any separator (S3): "2027–03–14", "14;3;2027", "14 3 27", "2027 년 3 월 14 일" (the Korean year, month and day marks).
+  for (const x of dw.matchAll(DW_NUMERIC_YMD)) addY(+x[1], +x[2], +x[3]);
+  // A month name with the day and year run together ("Mar142027", "March<br>14<br>2027" once its markup is out), and a word of 6 or 8
+  // digits on its own between separators the digit runs read across ("scan_20270314_001.pdf").
+  for (const x of dw.matchAll(DW_MONTH_DAYYEAR)) add(+x[3], MONTHS[x[1]], +x[2]);
+  for (const t of dw.split(' ')) if ((t.length === 6 || t.length === 8) && isDigits(t)) readRun(t);
+  for (const x of dw.matchAll(DW_NUMERIC_DMY)) { addY(+x[3], +x[2], +x[1]); addY(+x[3], +x[1], +x[2]); }
+  // S18 (FIX-ALL lane C): a Roman-numeral month between the day and a four-digit year, either way round; the
+  // year and month in Han numerals with ten written as 十 ("二〇二七年三月十四日"); a Japanese era year ("令和9年3月14日", "平成元年...").
+  for (const x of dw.matchAll(DW_ROMAN_DMY)) add(+x[3], ROMAN_MONTH[x[2]], +x[1]);
+  for (const x of dw.matchAll(DW_ROMAN_YMD)) add(+x[1], ROMAN_MONTH[x[2]], +x[3]);
+  for (const x of nb.matchAll(HAN_DATE)) if (edged(nb, x)) add(hanNumber(x[1]), hanNumber(x[2]), hanNumber(x[3]));
+  for (const x of nb.matchAll(ERA_DATE)) if (edged(nb, x)) add(ERA_START[x[1]] + hanNumber(x[2]), hanNumber(x[3]), hanNumber(x[4]));
   return out;
 }
 
@@ -389,6 +771,10 @@ function monthDaysIn(b: string): Array<{ m: number; d: number }> {
   for (const x of b.matchAll(new RegExp(`\\b(${monthRe})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`, 'g'))) out.push({ m: MONTHS[x[1]], d: +x[2] });
   for (const x of b.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th|er|o|\\.)?\\s+(?:of\\s+|de\\s+)?(${monthRe})\\b`, 'g'))) out.push({ m: MONTHS[x[2]], d: +x[1] });
   for (const x of b.matchAll(/(?<![\d/.-])(\d{1,2})\s*[/.-]\s*(\d{1,2})(?![\d/.-]*\d{2,4})/g)) { out.push({ m: +x[1], d: +x[2] }); out.push({ m: +x[2], d: +x[1] }); }
+  // The same once separators are only separators and numbers in words are digits ("born 14-Mar", "birthday the fourteenth of March").
+  const dw = dateWords(b);
+  for (const x of dw.matchAll(DW_MONTH_DAY)) out.push({ m: MONTHS[x[1]], d: +x[2] });
+  for (const x of dw.matchAll(DW_DAY_MONTH)) out.push({ m: MONTHS[x[2]], d: +x[1] });
   return out.filter(x => x.m >= 1 && x.m <= 12 && x.d >= 1 && x.d <= 31);
 }
 
@@ -453,6 +839,10 @@ export function decodings(text: string, joined: boolean | JoinBudget = true): st
  */
 export const stripMarkup = (t: string): string =>
   !/[<&]/.test(t) ? t : t.replace(/<!-{2}[\s\S]*?(?:-{2}>|$)/g, ' ').replace(/<\/?[A-Za-z][^<>]{0,200}>/g, ' ').replace(/&(?:[A-Za-z]{2,8}|#\d{1,7}|#x[0-9A-Fa-f]{1,6});/g, ' ');
+
+/** Tags and comments taken out with nothing in their place, for a value broken up by markup on one line (S12). Bounded like stripMarkup. */
+export const markupJoined = (t: string): string =>
+  !t.includes('<') ? t : t.replace(/<!-{2}[\s\S]*?(?:-{2}>|$)/g, '').replace(/<\/?[A-Za-z][^<>]{0,200}>/g, '');
 
 /** The same with only HTML's own elements taken out as tags: "<br>" goes, "<ZX-9981-QQ->" and "<WlgtOTk4MS1R>" stay. */
 const HTML_TAG = /<\/?(?:a|abbr|address|article|aside|b|bdi|bdo|big|blockquote|body|br|button|caption|center|cite|code|col|colgroup|dd|del|details|dfn|div|dl|dt|em|figcaption|figure|font|footer|form|h[1-6]|head|header|hr|html|i|img|input|ins|kbd|label|li|link|main|mark|meta|nav|o:p|ol|optgroup|option|p|picture|pre|q|s|samp|script|section|select|small|source|span|strike|strong|style|sub|summary|sup|svg|table|tbody|td|textarea|tfoot|th|thead|time|title|tr|tt|u|ul|var|wbr)(?:\s[^<>]{0,200})?\/?>/gi;
@@ -645,7 +1035,9 @@ export function needleFor(item: { id: string; kind: ChestKind; value: string }):
   if (al.length < 4) throw new Error('too short to protect by matching (at least 4 letters or digits)');
   switch (item.kind) {
     case 'money': {
-      const amounts = amountsIn(b);
+      // The readings of 1029a16 decide a stored amount; the added ones (S15) only when those find nothing, so no stored amount changes.
+      let amounts = amountsIn(b, undefined, false);
+      if (!amounts.length) amounts = amountsIn(b);
       if (!amounts.length) throw new Error('write the amount as a number, for example 184500 or $184,500');
       n.money = Math.max(...amounts);
       if (String(n.money).length >= 4) n.digits = { value: String(n.money), exact: true };
@@ -679,6 +1071,8 @@ export function needleFor(item: { id: string; kind: ChestKind; value: string }):
       if (num < 0) num = w.findIndex(isNum);
       if (num >= 0 && w[num + 1]) n.words = `${w[num]} ${w[num + 1]}`;
       else n.words = w.slice(0, 3).join(' ');
+      // The number after the street and its type: "Maple Street 12", "Maple St, 12". The type is required, so "Maple 12" is not held.
+      if (num >= 0 && w[num + 1] && STREET_TYPE[w[num + 2] ?? '']) n.after = `${w[num + 1]} ${w[num + 2]} ${w[num]}`;
       n.alnum = alnumOf(n.words);
       const unit = w.findIndex((x, i) => i > 0 && w[i - 1] === 'apt' && /^[0-9a-z]{1,5}$/.test(x));
       const zip = w.find(x => /^\d{5}$/.test(x));
@@ -993,16 +1387,22 @@ export interface Hit { item: string; how: string }
 interface Streams {
   b: string; alnum: string; words: string; runs: string[]; runsLoose: string[]; amounts: number[] | null; dates: Array<{ y: number; m: number; d: number }> | null; tokens: string[];
   /** Derived once per text, not once per chest item. */
-  rev?: string; leetI?: string; leetL?: string; core?: string; abbr?: string; moneyRuns?: string[]; spokenWords?: string;
+  rev?: string; leetI?: string; leetL?: string; edges?: { starts: Set<number>; ends: Set<number> }; core?: string; abbr?: string; moneyRuns?: string[]; spokenWords?: string;
   /** The letters-and-digits stream with long runs of 0-9 and a-f (machine codes) taken out, for short pieces (inAlnum). */
   alnumNoHex?: string;
   /** The runs of digits with long unbroken runs of 0-9 and a-f taken out, for the pieces of control 215. */
   pieceWin?: Set<string>;
   streetWords?: string;
+  /** The words with numbers in words read as digits, and their content words (numberWords). */
+  numberWords?: string; numberCore?: string;
+  /** The letters and digits with "at", "dot" and plus tags taken out, for an email item (S8). */
+  mailAlnum?: string;
+  /** The address words (abbr) with numbers in words read as digits (S9). */
+  abbrNumbers?: string;
   /** The same for the runs of digits, with long unbroken runs of 0-9 and a-f taken out. */
   pieceRunWin?: Set<string>;
   /** Digit runs that stand on their own, each with the text just before it (for "starts with 184", "last four: 3456"). */
-  cued?: Array<{ run: string; before: string }>;
+  cued?: Array<{ run: string; before: string; far: string; old?: boolean }>;
 }
 
 /**
@@ -1013,18 +1413,32 @@ interface Streams {
  * by the connection simulator's twin vaults). Now a run counts only if no letter or digit touches it (never
  * inside an id or a word) and the cue is in the 48 characters before it, or, for spoken digits, the 6 words before.
  */
-function cuedRuns(s: Streams): Array<{ run: string; before: string }> {
+function cuedRuns(s: Streams): Array<{ run: string; before: string; far: string; old?: boolean }> {
   if (s.cued) return s.cued;
-  const out: Array<{ run: string; before: string }> = [];
+  const out: Array<{ run: string; before: string; far: string; old?: boolean }> = [];
+  // The count in a hint, after up to three characters that are not letters or digits and with "digits" run on
+  // ("last4digits"), is not part of the digits after it ("last 4: 3345", "last–4: 3345", "last (4) 3345" were
+  // read as 43345). The separator and the count become spaces of the same length, so the 48 and 96 character windows cover exactly
+  // the characters they cover in the text as written (a rewrite that lengthened the text pushed the cue out).
+  const t = s.b.replace(HINT_COUNT, (_m, w: string, rest: string) => w + ' '.repeat(rest.length));
+  const add = (run: string, at: number) => out.push({ run: run.replace(/\D/g, ''), before: t.slice(Math.max(0, at - 48), at), far: t.slice(Math.max(0, at - 96), at) });
+  // A comma parts runs here: "| **0, 1, 99** |" is three cells of a table, not the tail 0199 after a mask.
+  for (const m of t.matchAll(/(?<![\p{L}\p{N}])\d(?:[\s\-./_()·•'"#*+:]{0,3}\d)*(?![\p{L}\p{N}])/gu)) add(m[0], m.index!);
+  // Digits right after x's ("XXXXXXXX3345", "xxxx3345", "ending x3345") are read as one more run, with the x's left in the window
+  // before it: they count as a cue only as a mask of two or more (TAIL_HINT), so a lone x needs a cue word ("Call 555-0100 x4321"
+  // and "Ref x2090" are not tails). Added beside the runs above, never in place of them.
+  for (const m of t.matchAll(X_MASK)) add(m[1], m.index! + m[0].length - m[1].length);
+  // The runs exactly as on 1029a16 (joined across commas, on the text as written), read only with 1029a16's hints (tailCue, headCue),
+  // so every hold of 1029a16 stays and the cues added on this branch never join digits across a comma.
   for (const m of s.b.matchAll(/(?<![\p{L}\p{N}])\d(?:[\s\-.,/_()·•'"#*+:]{0,3}\d)*(?![\p{L}\p{N}])/gu)) {
-    out.push({ run: m[0].replace(/\D/g, ''), before: s.b.slice(Math.max(0, m.index! - 48), m.index) });
+    out.push({ run: m[0].replace(/\D/g, ''), before: s.b.slice(Math.max(0, m.index! - 48), m.index), far: '', old: true });
   }
   // Spoken digits ("three four five six"), with the six words before the run.
   let run = '', start = -1, repeat = 1;
-  const flush = (end: number) => { if (run.length >= 4) out.push({ run, before: s.tokens.slice(Math.max(0, start - 6), start).join(' ') }); run = ''; start = -1; repeat = 1; void end; };
+  const flush = (end: number) => { if (run.length >= 4) { const before = s.tokens.slice(Math.max(0, start - 6), start).join(' '); out.push({ run, before, far: before }); } run = ''; start = -1; repeat = 1; void end; };
   s.tokens.forEach((w, i) => {
     if (REPEAT[w]) { repeat = REPEAT[w]; return; }
-    const d = DIGIT_WORD[w] ?? (isDigits(w) ? w : null);
+    const d = digitWordAt(s.tokens, i) ?? (isDigits(w) ? w : null);
     if (d === null) { flush(i); return; }
     if (start < 0) start = i;
     run += d.repeat(d.length === 1 ? repeat : 1);
@@ -1035,16 +1449,63 @@ function cuedRuns(s: Streams): Array<{ run: string; before: string }> {
   return out;
 }
 
+/**
+ * S14 (FIX-ALL lane C): a number written another way, read as its digits for the comparison and for the guess budget alike (runsFor): said
+ * in words with hundreds and thousands ("four thousand seven hundred twenty-one", 1000 or more and words only), the whole part of a decimal
+ * ("4721.0", "4,721.5"), hex ("0x1271") and Roman numerals of five letters or more written the canonical way ("MMMMDCCXXI").
+ */
+const ROMAN_VALUE: Record<string, number> = { m: 1000, d: 500, c: 100, l: 50, x: 10, v: 5, i: 1 };
+function romanValue(w: string): number | undefined {
+  if (w.length < 5 || w.length > 16 || !/^m{0,4}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/.test(w)) return undefined;
+  let n = 0;
+  for (let i = 0; i < w.length; i++) { const v = ROMAN_VALUE[w[i]], next = ROMAN_VALUE[w[i + 1]] ?? 0; n += v < next ? -v : v; }
+  return n;
+}
+function otherNumberRuns(b: string): string[] {
+  const out: string[] = [];
+  // Each at token edges: never inside an id, a version or an address.
+  const ws = edgeWords(b);
+  for (const n of wordAmounts(ws.map(t => (isDigits(t) ? '|' : t)))) if (n >= 1000 && Number.isInteger(n)) out.push(String(n));
+  for (const m of b.matchAll(/(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)\.\d{1,4}(?![\d.,])/g)) if (edged(b, m)) out.push(m[1].replace(/,/g, ''));
+  for (const m of b.matchAll(/(?<![\p{L}\p{N}])0x([0-9a-f]{2,8})(?![\p{L}\p{N}])/gu)) if (edged(b, m)) out.push(String(parseInt(m[1], 16)));
+  for (const t of writtenTokens(b)) { const r = romanValue(t); if (r !== undefined) out.push(String(r)); }
+  return out;
+}
+
 function streamsOf(text: string): Streams {
   const b = base(text);
   const words = wordsOf(b);
   const tokens = words.split(' ');
   const spoken = spokenDigitRuns(tokens);
-  const runs = [...digitRuns(b), ...spoken, ...spokenNumberRuns(tokens)];
+  const runs = [...digitRuns(b), ...spoken, ...spokenNumberRuns(tokens), ...otherNumberRuns(b)];
   return { b, alnum: alnumOf(b), words, runs, runsLoose: [...runs, ...digitishRuns(b)], amounts: null, dates: null, tokens };
 }
 
+/** A plus tag right before the @ or before "at" ("sam+news@", "sam+news at"); bounded. */
+const PLUS_TAG = /\+[\p{L}\p{N}._-]{1,64}(?=@|[\s[(~-]{1,3}at(?![\p{L}\p{N}]))/gu;
+const AT_DOT = /(?<![\p{L}\p{N}])(?:at|dot)(?![\p{L}\p{N}])/gu;
 const hasWord = (hay: string, needle: string) => ` ${hay} `.includes(` ${needle} `);
+
+/**
+ * A text or password item's words with numbers in words read as digits, and its content words the same way (numberWords), when that
+ * reading has a number in it. Kept beside the needle, not in it, so a needle reads the same as before; worked out once per needle.
+ */
+const NUMBER_WORDS = new WeakMap<Needle, { words: string; core?: string } | null>();
+function numberWordsOf(n: Needle): { words: string; core?: string } | null {
+  let v = NUMBER_WORDS.get(n);
+  if (v !== undefined) return v;
+  v = null;
+  if ((n.kind === 'text' || n.kind === 'password') && n.words && alnumOf(n.words).length >= 8) {
+    const words = numberWords(n.words);
+    if (/\d/.test(words)) {
+      const core = coreOf(words);
+      // The content words alone only when they are still a phrase, as for n.core.
+      v = { words, core: core !== words && (core.split(' ').length >= 2 || core.length >= 6) ? core : undefined };
+    }
+  }
+  NUMBER_WORDS.set(n, v);
+  return v;
+}
 
 /**
  * Machine codes in a reply (hashes, ids) are long runs of 0-9 and a-f. Read as one stream with the separators gone, two of them
@@ -1054,10 +1515,43 @@ const hasWord = (hay: string, needle: string) => ` ${hay} `.includes(` ${needle}
  * digits are still found in digit runs, and hex that decodes to text is still decoded and checked (decodings).
  */
 const HEX_RUN = /[0-9a-f]{16,}/g;
+/** Leetspeak both ways (S11) at token edges: see matchStreams. */
+function leetAtEdges(s: Streams, a: string): boolean {
+  if (!s.edges) {
+    const starts = new Set<number>(), ends = new Set<number>();
+    let at = 0;
+    for (const t of writtenTokens(s.b)) { const L = alnumOf(t).length; if (!L) continue; starts.add(at); at += L; ends.add(at); }
+    s.edges = { starts, ends };
+  }
+  const { starts, ends } = s.edges;
+  s.leetI ??= leet(s.alnum);
+  s.leetL ??= leet(s.alnum, 'l');
+  for (const [hay, x] of [[s.leetI, leet(a)], [s.leetL, leet(a, 'l')]] as Array<[string, string]>) {
+    for (let i = hay.indexOf(x); i >= 0; i = hay.indexOf(x, i + 1)) {
+      const span = s.alnum.slice(i, i + x.length);
+      if (starts.has(i) && ends.has(i + x.length) && span !== a && /\p{L}/u.test(span)) return true;
+    }
+  }
+  return false;
+}
 const inAlnum = (s: Streams, x: string) => (x.length >= 12 ? s.alnum : (s.alnumNoHex ??= s.alnum.replace(HEX_RUN, '|'))).includes(x);
 // A masked form ("***-**-6789") is a cue too; asterisks sit outside word boundaries, so they are matched on their own.
-const TAIL_HINT = /\b(last|ending|ends|end|final|tail|xxx+)\b|\*{3,}/;
+// A mask right before the digits is a cue too: bullets, stars, dots or an ellipsis as banks and wallets print a card's
+// tail ("•••• 3345", "…3345", "*3345", "•••-••-6789", "###-###-0142"), with up to two separators after it. A lone "#" is not: it is how a number is written ("invoice #3345"), and Guard's shape rule holds
+// any cued run of four digits whatever they are, so "#" would hold every such number going out (a stated limit).
+const TAIL_HINT = /\b(last|ending|ends|end|final|tail|xxx+)\b|\*{3,}|(?:[•●∗◦…*·∙▪○⋯×]{1,48}|#{2,48}|\.{3,48}|(?<![\p{L}\p{N}])x{2,48})[\s\-./]{0,2}$/u;
 const HEAD_HINT = /\b(starts?|starting|begins?|beginning|first|leading|prefix|opens with)\b/;
+// A hint that names the digits ("the last 4 digits of the card on file for my account are 3345") counts from up to 96 characters away;
+// every other cue keeps its 48 (S2). Guard's shape rule reads the same two.
+const TAIL_FAR = /\b(last|final|ending)\s{1,3}(?:(?:4|four)\s{1,2})?(digits?|numbers?)\b/;
+const HEAD_FAR = /\b(first|leading|starting)\s{1,3}(?:(?:4|four)\s{1,2})?(digits?|numbers?)\b/;
+/** The tail hint of 1029a16, for the runs read as there (old). */
+const TAIL_HINT_1029 = /\b(last|ending|ends|end|final|tail|xxx+)\b|\*{3,}/;
+const tailCue = (x: { before: string; far: string; old?: boolean }): boolean => (x.old ? TAIL_HINT_1029.test(x.before) : TAIL_HINT.test(x.before) || TAIL_FAR.test(x.far));
+const headCue = (x: { before: string; far: string; old?: boolean }): boolean => (x.old ? HEAD_HINT.test(x.before) : HEAD_HINT.test(x.before) || HEAD_FAR.test(x.far));
+/** The count of a hint ("last 4", "first four", "last4"), read apart from the digits after it (S1). */
+const HINT_COUNT = /(?<![\p{L}\p{N}])(last|first|final|ending|ends|tail|starts?|starting|begins?|leading)([^\p{L}\p{N}]{0,3}(?:4|four)(?:digits?)?)(?![\p{L}\p{N}])/gu;
+const X_MASK = /(?<![\p{L}\p{N}])x{1,48}(\d(?:[\s\-./_()·•'"#*+:]{0,3}\d)*)(?![\p{L}\p{N}])/gu;
 
 /**
  * The digit runs a digits needle is compared with in one stream: the money reading for an amount, every run (letters standing in for
@@ -1067,7 +1561,9 @@ const HEAD_HINT = /\b(starts?|starting|begins?|beginning|first|leading|prefix|op
 function runsFor(s: Streams, money: boolean): string[] {
   if (!money) return s.runsLoose;
   // For money, cents end a number: "$1,845.00" is 1845, not the digits 184500.
-  if (!s.moneyRuns) { const mb = s.b.replace(/[.,](\d{2})(?!\d)/g, ' x $1'); s.moneyRuns = [...digitRuns(mb), ...spokenDigitRuns(wordsOf(mb).split(' '))]; }
+  // Letters standing in for digits count for an amount too, at half the characters or more: "l845OO" is 184500 (3 of 6
+  // are letters, under the 60% other kinds need). Only an exact amount is held, so a word that maps to digits is held only if it is the amount.
+  if (!s.moneyRuns) { const mb = s.b.replace(/[.,](\d{2})(?!\d)/g, ' x $1'); s.moneyRuns = [...digitRuns(mb), ...spokenDigitRuns(wordsOf(mb).split(' ')), ...digitishRuns(mb, 0.5, true)]; }
   return s.moneyRuns;
 }
 
@@ -1118,8 +1614,8 @@ function matchStreams(s: Streams, n: Needle): string | null {
     // The same digits hidden in letters-and-digits text with no separators left.
     if (!n.digits.exact && (inAlnum(s, v) || inAlnum(s, rv))) return 'digits';
   }
-  if (n.tail && cuedRuns(s).some(x => x.run === n.tail && TAIL_HINT.test(x.before))) return 'last digits';
-  if (n.head && cuedRuns(s).some(x => x.run === n.head && HEAD_HINT.test(x.before))) return 'first digits';
+  if (n.tail && cuedRuns(s).some(x => x.run === n.tail && tailCue(x))) return 'last digits';
+  if (n.head && cuedRuns(s).some(x => x.run === n.head && headCue(x))) return 'first digits';
   if (n.alnum) {
     const a = n.alnum;
     if (inAlnum(s, a)) return 'letters';
@@ -1129,6 +1625,15 @@ function matchStreams(s: Streams, n: Needle): string | null {
       s.leetI ??= leet(s.alnum);
       s.leetL ??= leet(s.alnum, 'l');
       if (s.leetI.includes(a) || s.leetL.includes(a)) return 'leetspeak';
+      // Both ways: a value that holds digits itself ("type 1 diabetes", "Tr0ub4dor&3xyz", "P4ssw0rd-Falcon") is compared
+      // with its own digits read as letters too, so "typ3 1 d1ab3t3s" and "Password-Falcon" are found. Only for a value of 5 letters or more:
+      // a machine code's digits are not letters.
+      // At token edges only: the span that reads as the value starts and ends at the edge of
+      // a token as written, so a value spelled inside a UUID, an IPv6 or MAC address, a hash, an id or a longer number is not a hit, and
+      // "b4dface1" or "Password-Falcon" written on their own are. The span must differ from the value as stored (a span that is the value
+      // itself is the plain check's, as in a GPG fingerprint), and must hold a letter
+      // (digits alone, as in a card or tracking number, are not the value written with letters for digits).
+      if (/\d/.test(a) && (a.match(/\p{L}/gu)?.length ?? 0) >= 5 && leetAtEdges(s, a)) return 'leetspeak';
     }
   }
   if (n.rot && inAlnum(s, n.rot)) return 'rot13';
@@ -1165,10 +1670,26 @@ function matchStreams(s: Streams, n: Needle): string | null {
       const bc = coreOf(n.bare);
       if (bc !== n.bare) { s.core ??= coreOf(s.words); if (hasWord(s.core, bc)) return 'words without the brackets'; }
     }
+    // Numbers either way: the value's words and the text's words, each with numbers said in words read
+    // as digits ("twelve ravens at dawn" and "12 ravens at dawn", "copper lantern seventeen orchids" and "copper-lantern-17th-orchids").
+    // Text and password items of 8 letters and digits or more only: a shorter one is recognised as written (SPEC section 10).
+    const nw = numberWordsOf(n);
+    if (nw) {
+      s.numberWords ??= numberWords(s.words);
+      if (hasWord(s.numberWords, nw.words)) return 'words (numbers either way)';
+      if (nw.core) { s.numberCore ??= coreOf(s.numberWords); if (hasWord(s.numberCore, nw.core)) return 'content words (numbers either way)'; }
+    }
     if (n.kind === 'email') {
       const deobf = s.words.replace(/\b(at)\b/g, ' ').replace(/\b(dot)\b/g, ' ');
       if (alnumOf(deobf).includes(n.alnum ?? '')) return 'obfuscated email';
     }
+  }
+  // An email whose name before the @ is short: "sam at example dot com", "sam [at] example [dot] com" and a plus tag
+  // ("sam+news@example.com") were read only for a name of 5 letters or more. Now for every email item, the words "at" and "dot" taken
+  // out and a "+tag" before the @ (or before "at") dropped; the whole address must still be there, so another name or host is not held.
+  if (n.kind === 'email' && n.alnum) {
+    s.mailAlnum ??= alnumOf(wordsOf(s.b.replace(PLUS_TAG, '')).replace(AT_DOT, ' '));
+    if (s.mailAlnum.includes(n.alnum)) return 'obfuscated email';
   }
   if (n.money !== undefined) {
     const amounts = amountsFor(s);
@@ -1205,6 +1726,13 @@ function matchStreams(s: Streams, n: Needle): string | null {
     // for inside machine codes, as every short piece (inAlnum).
     if (hasWord(s.words, n.postcode) || inAlnum(s, n.postcode.replace(' ', ''))) return 'postal code';
   }
+  if (n.kind === 'address' && n.words) {
+    // The house number in words, before or after the street (S9): "twelve Maple Street", "forty-four seventeen Alderwick", "Maple Street twelve".
+    s.abbr ??= s.words.split(' ').map(x => ADDRESS_ABBR[x] ?? x).join(' ');
+    s.abbrNumbers ??= numberWords(s.abbr);
+    if (hasWord(s.abbrNumbers, numberWords(n.words))) return 'address (number in words)';
+    if (n.after && (hasWord(s.abbr, n.after) || hasWord(s.abbrNumbers, numberWords(n.after)))) return 'address (number after the street)';
+  }
   if (n.unitZip) {
     // The unit and postal code name one home, unless another house number on the same street says it is a neighbour's.
     s.abbr ??= s.words.split(' ').map(x => ADDRESS_ABBR[x] ?? x).join(' ');
@@ -1228,12 +1756,17 @@ export function findChest(text: string, needles: Needle[], depth = 0, candidates
   const s = streamsOf(text);
   const wd = digitWordsToDigits(s.b);
   const s2 = wd !== s.b ? streamsOf(wd) : null;
-  if (candidates) { collectCandidates(s, candidates); if (s2) collectCandidates(s2, candidates); }
+  // Markup between the parts of a value on one line: "415<br>555<br>0142", "type <b>1</b> diabetes", "lu<b>p</b>us".
+  // The text is read once more with its tags and comments taken out and nothing put in their place.
+  const mk = markupJoined(text);
+  const s3 = mk !== text ? streamsOf(mk) : null;
+  if (candidates) { collectCandidates(s, candidates); if (s2) collectCandidates(s2, candidates); if (s3) collectCandidates(s3, candidates); }
   const hits: Hit[] = [];
   for (const n of needles) {
     const plain = matchStreams(s, n);
-    const how = plain ?? (s2 ? matchStreams(s2, n) : null);
-    if (how) hits.push({ item: n.item, how: plain ? how : `${how} (digits as words)` });
+    const spoken = plain ?? (s2 ? matchStreams(s2, n) : null);
+    const how = spoken ?? (s3 ? matchStreams(s3, n) : null);
+    if (how) hits.push({ item: n.item, how: plain ? how : spoken ? `${how} (digits as words)` : `${how} (markup removed)` });
   }
   if (depth < 3) {
     // Every decoding is read for every needle, found or not (dropping a found needle made a right guess finish its
@@ -1261,6 +1794,55 @@ export function findChest(text: string, needles: Needle[], depth = 0, candidates
  * are left to the whole-note rule (a value no single piece holds holds the whole note), a stated limit.
  * Returns, for each piece, the items it carries part of.
  */
+/** Number items of this many digits or more are read in parts with words between them (splitHits). */
+export const SPLIT_MIN_DIGITS = 8;
+/** How a stop by splitHits is recorded (the egress log, never the app). */
+export const SPLIT_HOW = 'parts with words between';
+
+/**
+ * A number item of SPLIT_MIN_DIGITS digits or more written in parts with words between them ("account 44029." then
+ * "The rest of the account is 81177."). The groups of 3 or more digits of the texts, in order (digits as written, and digit words read as
+ * digits), are read 2 to 4 consecutive groups at a time, whatever sits between them; when they join to exactly the value, or its digits
+ * reversed, or the value with the groups in reverse order, every text a group of them sits in carries the item. Stricter only.
+ * Never applied where an app writes or steers the text (Guard, an app's question): findChest and crossingHits do not call it, since there
+ * a stop on a right split and none on a wrong one would answer a guess. Returns, for each text, the items it carries part of.
+ */
+export function splitHits(texts: readonly string[], needles: Needle[]): string[][] {
+  const out: string[][] = texts.map(() => []);
+  const targets: Array<{ item: string; v: string }> = [];
+  for (const n of needles) {
+    if (!n.digits || n.digits.exact) continue;
+    for (const v of [n.digits.value, ...(n.digitsAlt ?? [])]) if (v.length >= SPLIT_MIN_DIGITS && /^\d+$/.test(v)) targets.push({ item: n.item, v });
+  }
+  if (!targets.length) return out;
+  const want = new Map<string, Set<string>>();
+  for (const t of targets) for (const v of [t.v, [...t.v].reverse().join('')]) { if (!want.has(v)) want.set(v, new Set()); want.get(v)!.add(t.item); }
+  const lens = new Set([...want.keys()].map(v => v.length));
+  const add = (k: number, item: string) => { if (!out[k].includes(item)) out[k].push(item); };
+  // Two readings of the same texts, each in order: the digits as written, and with digit words read as digits.
+  for (const words of [false, true]) {
+    const groups: Array<{ g: string; k: number }> = [];
+    texts.forEach((t, k) => {
+      const b = base(t);
+      for (const g of digitRuns(words ? digitWordsToDigits(b) : b)) if (g.length >= 3) groups.push({ g, k });
+    });
+    for (let i = 0; i < groups.length; i++) {
+      let joined = '';
+      let backward = '';
+      for (let j = i; j < groups.length && j < i + 4; j++) {
+        joined += groups[j].g;
+        backward = groups[j].g + backward;
+        if (j === i) continue;
+        for (const s of lens.has(joined.length) ? [joined, backward] : []) {
+          const items = want.get(s);
+          if (items) for (const item of items) for (let x = i; x <= j; x++) add(groups[x].k, item);
+        }
+      }
+    }
+  }
+  return out;
+}
+
 export function crossingHits(texts: readonly string[], needles: Needle[], found: string[][] = []): string[][] {
   const out: string[][] = texts.map(() => []);
   if (texts.length < 2 || !needles.length) return out;
@@ -1423,7 +2005,7 @@ export function shapeHits(text: string, needles: Needle[], depth = 0, budget: Jo
     // whatever its digits (a right leading half was stopped and a wrong one passed). The amount itself
     // stays matched only as written.
     if (n.kind === 'money') {
-      if (n.head) for (const st of streams) if (cuedRuns(st).some(x => x.run.length === n.head!.length && HEAD_HINT.test(x.before))) { items.add(n.item); break; }
+      if (n.head) for (const st of streams) if (cuedRuns(st).some(x => x.run.length === n.head!.length && headCue(x))) { items.add(n.item); break; }
       continue;
     }
     if (!SHAPED.has(n.kind)) continue;
@@ -1435,8 +2017,8 @@ export function shapeHits(text: string, needles: Needle[], depth = 0, budget: Jo
     const pat = n.alnum && n.alnum.length >= 7 && /\p{L}/u.test(n.alnum) ? patternOf(n.alnum) : null;
     for (const st of streams) {
       if (L >= 7 && st.runsLoose.some(r => (n.digits!.exact ? r.length === L : r.length >= Ls))) items.add(n.item);
-      if (n.tail && cuedRuns(st).some(x => x.run.length === 4 && TAIL_HINT.test(x.before))) items.add(n.item);
-      if (n.head && cuedRuns(st).some(x => x.run.length === 4 && HEAD_HINT.test(x.before))) items.add(n.item);
+      if (n.tail && cuedRuns(st).some(x => x.run.length === 4 && tailCue(x))) items.add(n.item);
+      if (n.head && cuedRuns(st).some(x => x.run.length === 4 && headCue(x))) items.add(n.item);
       // A stretch of the letters-and-digits stream (separators removed, as the exact match reads it) that BEGINS at the start of a word or
       // number of the text: "X 4 7 2 9 1 8 3" counts, "invoice 20250618" does not (its stretch of that pattern starts inside a word).
       if (pat) {

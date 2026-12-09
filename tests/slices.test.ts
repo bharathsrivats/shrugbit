@@ -10,6 +10,7 @@ import {
 } from '../src/connect/slices.js';
 import { buildIndex } from '../src/understand/indexer.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-slice-'));
 let A: Grant;
@@ -29,7 +30,8 @@ beforeAll(async () => {
   fake = await startFakeOllama();
   process.env.SHRUGBIT_OLLAMA_URL = fake.url; // tests never talk to the real model
   const helix = addItem({ kind: 'about', text: 'Favorite editor is Helix.', share: 'personal' }, root);
-  updateItem(helix.id, { silo: 'style', siloBy: 'user' }, root); // filed by the person, so it is cleared for sharing
+  updateItem(helix.id, { silo: 'style', siloBy: 'user' }, root); // filed by the person
+  sortLikePlacement(root, helix.id); // And read by the sorter in the same area, which is what clears the line for sharing
   const base = { kinds: ['about', 'note', 'memory'] as Array<'about' | 'note' | 'memory'>, shares: ['personal'] as Array<'personal'> };
   const a = createGrant({ vendor: 'Assistant A', ...base, allowSlice: true }, root);
   A = a.grant; tokenA = a.token;

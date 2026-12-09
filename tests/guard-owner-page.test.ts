@@ -12,7 +12,7 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey } from '../src/secure/local-key.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { addChestItem, chestNeedles } from '../src/chest/chest.js';
 import { countGuesses, GUESS_BUDGET, guessingServers } from '../src/guard/guesses.js';
@@ -58,11 +58,11 @@ async function serve(root: string) {
   const port = await freePort();
   const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   servers.push(server); await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-  const origin = `http://localhost:${port}`;
+  const origin = ownOriginOf(root, port); const host = ownHostOf(root, port); // the key is taken on the own host only
   const key = readLocalKey(root);
   const cookie = await letBrowserIn(port, root, '/guard'); // own host only; plain localhost gets no cookie
-  const post = (p: string, body: unknown) => raw(port, 'POST', p, { Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin' }, body);
-  return { port, origin, key, cookie, post, page: () => raw(port, 'GET', '/guard', { Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' }) };
+  const post = (p: string, body: unknown) => raw(port, 'POST', p, { Host: host, Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin' }, body);
+  return { port, origin, key, cookie, post, page: () => raw(port, 'GET', '/guard', { Host: host, Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' }) };
 }
 
 describe('the Guard page asks for the passphrase and the server holds to it', () => {

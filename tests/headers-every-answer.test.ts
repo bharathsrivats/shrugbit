@@ -11,7 +11,7 @@ import http from 'node:http';
 import { createUiServer } from '../src/server.js';
 import { createMcpHttpServer } from '../src/connect/mcp-http.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
-import { openOnOwnHost, openOnPlainLocalhost } from './helpers/own-host-open.js';
+import { openOnOwnHost, openOnPlainLocalhost, ownHostOf } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
 
 const roots: string[] = [];
@@ -54,6 +54,7 @@ describe('on this computer', () => {
     cookie = `${localCookieName(port)}=${readLocalKey(vault)}`;
   });
   const host = () => `localhost:${port}`;
+  const own = () => ownHostOf(vault, port);
 
   it('another Host (421) gets the floor', async () => {
     const a = await ask(port, 'GET', '/', { Host: 'attacker.example' });
@@ -61,7 +62,7 @@ describe('on this computer', () => {
     floor(a);
   });
   it('another site embedding a page (403) gets the floor', async () => {
-    const a = await ask(port, 'GET', '/me', { Host: host(), Cookie: cookie, 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'no-cors', 'Sec-Fetch-Dest': 'image' });
+    const a = await ask(port, 'GET', '/me', { Host: own(), Cookie: cookie, 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'no-cors', 'Sec-Fetch-Dest': 'image' });
     expect(a.status).toBe(403);
     floor(a);
   });
@@ -83,13 +84,13 @@ describe('on this computer', () => {
     const plain = await openOnPlainLocalhost(port, vault);
     floor(plain);
     expect(plain.cookie).toBe('');
-    const zip = await ask(port, 'GET', '/connect/shrugbit.mcpb', { Host: host(), Cookie: cookie });
+    const zip = await ask(port, 'GET', '/connect/shrugbit.mcpb', { Host: own(), Cookie: cookie });
     expect(zip.status).toBe(200);
     expect(zip.headers['content-type']).toBe('application/zip');
     floor(zip);
   });
   it("a page keeps its own policy with a nonce, not the floor's", async () => {
-    const a = await ask(port, 'GET', '/me', { Host: host(), Cookie: cookie, Accept: 'text/html' });
+    const a = await ask(port, 'GET', '/me', { Host: own(), Cookie: cookie, Accept: 'text/html' });
     expect(a.status).toBe(200);
     floor(a);
     expect(String(a.headers['content-security-policy'])).toMatch(/script-src 'nonce-[A-Za-z0-9+/=]+'/);

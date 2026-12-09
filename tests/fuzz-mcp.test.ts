@@ -15,6 +15,7 @@ import { addChestItem } from '../src/chest/chest.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { startMcpHttp } from '../src/connect/mcp-http.js';
 import { resetRateLimits } from '../src/connect/mcp.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-fuzz-mcp-'));
 let server: http.Server;
@@ -35,6 +36,8 @@ beforeAll(async () => {
   addItem({ kind: 'note', text: `For the bank form the number is ${CHEST}, keep it handy.`, share: 'personal' }, root);
   addChestItem({ label: 'SSN', kind: 'id', value: CHEST }, root);
   for (const f of listContext(root)) updateItem(f.id, { silo: f.id === health.id ? 'health' : 'interests', siloBy: 'user' }, root);
+  // A placement alone shares no line; the sorter's filing of each line in the same area does, as it would.
+  sortAllLikePlacement(root);
   token = createGrant({ vendor: 'Fuzz app', kinds: ['about', 'note'], shares: ['personal'], allowAnswers: true, allowSlice: true, allowProposals: true }, root).token;
   const s = await startMcpHttp({ port: 0, root });
   server = s.server;

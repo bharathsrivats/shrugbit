@@ -43,18 +43,20 @@ function call(port: number, method: string, p: string, body?: unknown): Promise<
     r.on('error', rej); if (data) r.write(data); r.end();
   });
 }
-function getUrl(url: string, cookie?: string): Promise<{ status: number; text: string; location?: string; setCookie?: string }> {
+function getUrl(url: string, cookie?: string, host?: string): Promise<{ status: number; text: string; location?: string; setCookie?: string }> {
   const u = new URL(url);
-  return new Promise((res, rej) => http.get({ host: '127.0.0.1', port: Number(u.port), path: u.pathname + u.search, headers: { Host: `localhost:${u.port}`, ...(cookie ? { Cookie: cookie } : {}) } }, x => { let b = ''; x.on('data', d => { b += d; }); x.on('end', () => res({ status: x.statusCode ?? 0, text: b, location: x.headers.location, setCookie: (x.headers['set-cookie'] ?? [])[0] })); }).on('error', rej));
+  return new Promise((res, rej) => http.get({ host: '127.0.0.1', port: Number(u.port), path: u.pathname + u.search, headers: { Host: host ?? `localhost:${u.port}`, ...(cookie ? { Cookie: cookie } : {}) } }, x => { let b = ''; x.on('data', d => { b += d; }); x.on('end', () => res({ status: x.statusCode ?? 0, text: b, location: x.headers.location, setCookie: (x.headers['set-cookie'] ?? [])[0] })); }).on('error', rej));
 }
 /** As a browser does: the open link hands over the practice vault's key, then the page it names opens with it. */
 async function openAsBrowser(link: string): Promise<{ status: number; text: string }> {
   // The cookie is set on the practice vault's own host only: plain localhost, where the link starts, gets none, and the own
   // host's answer is a 200 page that moves on to the page the link names.
-  const { own, cookie } = await letBrowserInByLink(link);
+  const { plain, own, cookie } = await letBrowserInByLink(link);
   expect(own.status).toBe(200);
+  const ownHost = /data-host="([0-9a-f]{32}\.localhost:\d+)"/.exec(plain.body)?.[1];
+  expect(ownHost, 'the open link names the own host').toBeTruthy();
   const next = new URL(link).searchParams.get('next') ?? '/';
-  return getUrl(new URL(next, link).toString(), cookie);
+  return getUrl(new URL(next, link).toString(), cookie, ownHost);
 }
 const fresh = (marker = false) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-practice-'));

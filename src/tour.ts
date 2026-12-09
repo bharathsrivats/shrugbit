@@ -10,7 +10,9 @@ import { readText } from './secure/vault-fs.js';
 import { addItem, listContext, trashItem, updateItem } from './context/vault.js';
 import { inferKind, KINDS, KIND_LABEL } from './context/doc.js';
 import { closedAreas } from './context/closed.js';
-import { analyzeVault } from './sentinel/analyze.js';
+import { analyzeFile, analyzeVault } from './sentinel/analyze.js';
+import { recordAnswers } from './sentinel/one-answer.js';
+import { SUBS } from './context/silo.js';
 import { composeExport } from './sentinel/policy.js';
 import { createGrant, grantActive, loadGrants, revokeGrant, stoppedHere } from './connect/grants.js';
 import * as market from './market/market.js';
@@ -31,6 +33,39 @@ function tourFiles(root: string) {
   return listContext(root).filter(f => f.source === 'tour');
 }
 
+/**
+ * Since a note placed whole under an area shares no
+ * line by itself, so the untouched tour showed "Nothing is shared" in step 3 with no sorter running. A person's answer for a line
+ * overrides any later filing of the sorter (analyze.ts, `user.silo`), so it is recorded ONLY for the tour's own built-in sample line,
+ * byte for byte, a fixed sentence this code chose and knows to be everyday. A line the person typed themselves gets no answer: the normal
+ * rules apply (it waits for the sorter, and the sorter's locked filing or a detector holds it, exactly as in a real vault), and steps 3
+ * and 4 say in one sentence that it waits. The guard below stays: the sample line is answered only while nothing but the placement holds it.
+ */
+function answerSampleLine(fileId: string, root: string): number {
+  const f = listContext(root).find(x => x.id === fileId);
+  if (!f || f.body !== TOUR_DEFAULTS.fact) return 0;
+  const spans = analyzeFile(f, root).spans.filter(s => s.unit !== 'heading');
+  if (spans.length !== 1 || spans[0].text !== TOUR_DEFAULTS.fact) return 0;
+  const s = spans[0];
+  const onlyPlacement = s.state === 'pending' && !s.secret && !s.detections.length && !s.injection && !s.junk && !s.user && !s.model
+    && s.why.startsWith('waiting for the local AI to read this line');
+  if (!onlyPlacement) return 0;
+  return recordAnswers(root, [{ fileId, key: s.key, d: { silo: 'other' as const, sub: SUBS.other[0] } }], { refuse: 'skip' }).filed.length;
+}
+
+/** Lines of the tour's shareable notes that wait for the sorter (a line the person typed, read by the normal rules). */
+function tourWaiting(root: string): number {
+  let n = 0;
+  for (const a of analyzeVault(root)) {
+    if (a.file.source !== 'tour' || a.file.share === 'private') continue;
+    n += a.spans.filter(s => s.unit !== 'heading' && s.state === 'pending').length;
+  }
+  return n;
+}
+const waitingSentence = (n: number) => n
+  ? `${n === 1 ? 'A line you typed waits' : `${n} lines you typed wait`} for sorting on this Mac, so ${n === 1 ? 'it is' : 'they are'} not in this file yet; the tour's own sample line shows how a sorted line is shared.`
+  : null;
+
 /** Steps 1 and 2. Same text twice returns the same note instead of a copy. */
 export function tourAdd(step: 'fact' | 'private', text: string, root: string) {
   const clean = text.replace(/\s+/g, ' ').trim();
@@ -41,8 +76,10 @@ export function tourAdd(step: 'fact' | 'private', text: string, root: string) {
   if (!f) {
     const kind = inferKind('', {}, clean);
     f = addItem({ kind, text: clean, share, source: 'tour' }, root);
-    // You typed it to share it: filing it yourself clears it for sharing. Detectors still lock anything sensitive in it.
-    if (step === 'fact') f = updateItem(f.id, { silo: 'other', siloBy: 'user', siloReason: 'you added it in the tour' }, root);
+    if (step === 'fact') {
+      f = updateItem(f.id, { silo: 'other', siloBy: 'user', siloReason: 'you added it in the tour' }, root);
+      answerSampleLine(f.id, root);
+    }
   }
   const p = ensureHome(root);
   return {
@@ -71,6 +108,7 @@ export function tourPreview(root: string) {
     unreviewed: privateNotes.filter(f => !f.shareExplicit).length,
     privateAbsent: privateNotes.every(f => !markdown.includes(f.body.trim())),
     tokens: receipt.tokens,
+    waiting: waitingSentence(tourWaiting(root)),
   };
 }
 
@@ -112,6 +150,7 @@ export async function tourConnect(root: string, mcpPort: number, mem: TourMemory
     fingerprint: (read.body.result.structuredContent?.sha256 ?? '').slice(0, 16),
     privateLeaked: privateNotes.some(f => received.includes(f.body.trim())),
     received: received.split('\n').slice(0, 14).join('\n'),
+    waiting: waitingSentence(tourWaiting(root)),
   };
 }
 

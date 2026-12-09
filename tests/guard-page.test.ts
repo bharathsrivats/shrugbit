@@ -10,7 +10,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { GuardCore } from '../src/guard/guard.js';
 import { listId, approveDestination, approveHeld, approvedFor, approvedLists, heldKind, recordHold, removeApproval, wasHeld } from '../src/guard/destinations.js';
 import { KNOWN_CONFIGS, knownConfigs } from '../src/guard/wrap.js';
@@ -42,13 +42,14 @@ async function serve(root: string, appConfigs: Record<string, string> = {}) {
   const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true, appConfigs });
   servers.push(server);
   await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-  const origin = `http://localhost:${port}`;
+  const origin = ownOriginOf(root, port);
+  const host = ownHostOf(root, port);
   // The browser is let in the way Shrugbit lets one in: the open link, which sets the key's cookie.
   // The cookie is set on the own host only; the same link on plain localhost gets none.
   const cookie = await letBrowserIn(port, root, '/guard');
-  const page = () => raw(port, 'GET', '/guard', { Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
-  const post = (p: string, body: unknown, headers: Record<string, string> = {}) => raw(port, 'POST', p, { Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin', ...headers }, body);
-  return { port, origin, cookie, page, post };
+  const page = () => raw(port, 'GET', '/guard', { Host: host, Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
+  const post = (p: string, body: unknown, headers: Record<string, string> = {}) => raw(port, 'POST', p, { Host: host, Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin', ...headers }, body);
+  return { port, origin, host, cookie, page, post };
 }
 
 /** The real Guard for a tool server called Mail, which can send email. Returns whether a send reached the server. */
@@ -160,12 +161,12 @@ describe('the Guard page and its calls', () => {
   });
   for (const [route, body] of [['/api/guard/approve', { server: 'Mail', value: 'drop@evil.example' }], ['/api/guard/remove', { list: listId('Mail'), entry: 'email:drop@evil.example' }], ['/api/guard/protect', { app: 'Claude Desktop' }], ['/api/guard/undo', { app: 'Claude Desktop' }]] as const) {
     it(`${route} is refused without the browser key, from another site, and as a GET`, async () => {
-      expect((await raw(s.port, 'POST', route, { Origin: s.origin }, body)).status).toBe(401);
-      expect((await raw(s.port, 'POST', route, { Cookie: s.cookie, Origin: 'http://evil.example' }, body)).status).toBe(403);
-      expect((await raw(s.port, 'POST', route, { Cookie: s.cookie }, body)).status).toBe(403);
-      expect((await raw(s.port, 'POST', route, { Cookie: s.cookie, Origin: s.origin, 'Sec-Fetch-Site': 'cross-site' }, body)).status).toBe(403);
+      expect((await raw(s.port, 'POST', route, { Host: s.host, Origin: s.origin }, body)).status).toBe(401);
+      expect((await raw(s.port, 'POST', route, { Host: s.host, Cookie: s.cookie, Origin: 'http://evil.example' }, body)).status).toBe(403);
+      expect((await raw(s.port, 'POST', route, { Host: s.host, Cookie: s.cookie }, body)).status).toBe(403);
+      expect((await raw(s.port, 'POST', route, { Host: s.host, Cookie: s.cookie, Origin: s.origin, 'Sec-Fetch-Site': 'cross-site' }, body)).status).toBe(403);
       const q = new URLSearchParams(Object.entries(body)).toString();
-      expect((await raw(s.port, 'GET', `${route}?${q}`, { Cookie: s.cookie })).status).toBe(404);
+      expect((await raw(s.port, 'GET', `${route}?${q}`, { Host: s.host, Cookie: s.cookie })).status).toBe(404);
       expect(approvals(root)).toEqual([]);
     });
   }

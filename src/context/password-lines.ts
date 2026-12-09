@@ -18,6 +18,7 @@
  * Over-holding is limited to lines that mention a password word ("رمز عبور از سال ۱۴۰۲ عوض نشده" is held). Every finding is a secret, so this only
  * makes a sentence stricter. Each part reads the text once.
  */
+import { withView } from './text-view.js';
 import type { Detection } from './silo.js';
 
 const DROP = /[\u0300-\u036f\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u093c\u09bc\u0a3c\u0abc\u0b3c\u0cbc\u200b-\u200f\u2060\ufeff\u00ad]/;
@@ -148,7 +149,38 @@ function credentialIn(seg: string): boolean {
 const at = (start: number, end: number): Detection => ({ start, end, silo: 'identity', sub: 'account', reason: 'password', secret: true });
 const WORD_IN_CELL = new RegExp(WORD_RE.source, 'u');
 
+/**
+ * A value written before its password word: "483920 is the passcode", "Kestrel!Moor is the wifi
+ * password", "hunter2x is my password". The word must end the clause (or be followed by for, to, of, on, at, here), so "1234 is
+ * the year I changed my password" and "This is my password manager" stay open. The value must look like one: 4 to 12 digits, or
+ * six or more characters mixing letters with digits or symbols that are not a version, size or address. Part of the line rule, so
+ * Shrugbit Guard's outgoing and answer checks (guard/line-rule.ts) hold it too.
+ */
+const PW_NOUN = String.raw`(?:pass ?words?|passcodes?|passphrases?|pwd|pins?|pin codes?|pin numbers?|(?:door|gate|garage|alarm|access|entry|lockbox|keypad|security|unlock|wi-?fi|safe|locker)[ \t]codes?|passwort|kennwort|contraseñas?|senhas?|mot de passe|mots de passe|wachtwoord|пароль)`;
+const PW_QUAL = String.raw`(?:new|old|current|temporary|temp|default|admin|guest|master|main|home|work|wi-?fi|router|door|garage|gate|alarm|phone|laptop|bank|banking|email|e-mail|account|atm|card|debit|credit|safe|lock|locker|building|front|back|entry|network|computer|login|netflix|icloud|apple|google|instagram|facebook|bike|lock|real|actual|only|usual|one-time)`;
+const VALUE_FIRST = new RegExp(String.raw`(?<![^\s:(\[{"'|>])([^\s"'()\[\]{}<>|]{4,64})[ \t]{1,4}(?:is|was|=|are|is still|was always|ist|es|est|é)[ \t]{1,4}(?:(?:my|the|our|his|her|their|your|mein|meine|das|mi|el|la|mon|le|o|a)[ \t]{1,4})?(?:${PW_QUAL}[ \t]{1,4}){0,2}${PW_NOUN}(?=[ \t]{0,4}(?:[.!,;:)\]]|$|\n|[ \t](?:for|to|of|on|at|here|now|again)\b))`, 'giu');
+/** A version, an address, a size or an ordinal: not a password even with letters and digits. */
+const EVERYDAY_VALUE = /^v?\d+(?:\.\d+)+|:\/\/|^www\.|@.+\.|^\d+(?:[.,]\d+)?[a-zµ]{1,4}$|^\d+(?:st|nd|rd|th)$/i;
+function valueBeforeWord(text: string, out: Detection[]): void {
+  if (!/pass|pwd|pin|code|kennwort|contrase|senha|mot de|wachtwoord|пароль/i.test(text)) return;
+  for (const m of text.matchAll(VALUE_FIRST)) {
+    if (m.index === undefined) continue;
+    const tok = m[1].replace(/[.,;:!?]+$/, '');
+    const digits = /^\d{4,12}$/.test(tok);
+    const letter = /\p{L}/u.test(tok), digit = /\p{Nd}/u.test(tok), symbol = /[!@#$%^&*_+=~?.\-]/.test(tok);
+    const mixed = tok.length >= 6 && letter && (digit || symbol) && !EVERYDAY_VALUE.test(tok) && !/^\p{L}+[.\-]\p{L}+$/u.test(tok);
+    if (digits || mixed) out.push(at(m.index, m.index + m[0].length));
+  }
+}
+
+/** The password-line rule on the text and on its normalized view (text-view.ts), joined; offsets are the original's. */
 export function passwordLines(text: string, out: Detection[]): void {
+  // Line breaks kept: the rule holds whole lines, so a joined view would hold the ordinary lines around a password.
+  out.push(...withView(text, t => { const o: Detection[] = []; passwordLinesOne(t, o); return o; }, { joinLines: false }));
+}
+
+export function passwordLinesOne(text: string, out: Detection[]): void {
+  valueBeforeWord(text, out);
   const { s, at: map } = fold(text);
   const lines: Array<[number, number]> = [];
   for (let p = 0; p <= s.length;) { const n = s.indexOf('\n', p); const e = n < 0 ? s.length : n; lines.push([p, e]); p = e + 1; if (n < 0) break; }

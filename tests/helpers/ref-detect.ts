@@ -12,6 +12,15 @@
  * the person can release with one click, so it errs toward flagging.
  */
 import type { Segment } from '../../src/sentinel/segment.js';
+import { normalView } from './ref-text-view.js'; // frozen copy (lane T item 4)
+import { extraView, WIDE_HOMOGLYPH } from './ref-text-view-extra.js';
+const WIDE_LOOK = new RegExp(`[${Object.keys(WIDE_HOMOGLYPH).join('')}]`, 'g');
+// Frozen copy of calmWhitespace from src/sentinel/detect.ts at 89aee03 (lane T item 4).
+const LONG_WS_FROZEN = /\s{33,}/g;
+function calmWhitespace(text: string): string {
+  if (!/\s{33}/.test(text)) return text;
+  return text.replace(LONG_WS_FROZEN, run => { const head = run.slice(0, 16), tail = run.slice(-16); return head + (run.includes('\n') && !head.includes('\n') && !tail.includes('\n') ? '\n' : '') + tail; });
+}
 
 type Pattern = [RegExp, string];
 
@@ -106,6 +115,15 @@ export function variants(text: string): string[] {
   }
   const homo = [...text].map(c => HOMOGLYPH[c] ?? c).join('');
   if (homo !== text) out.add(homo);
+  const view = normalView(text)?.s; // 2026-12-08 (control 302)
+  if (view && view !== text) out.add(view);
+  // Lane T, as in src/sentinel/detect.ts: the additional reading and the wider look-alike table, beside the readings above.
+  // A word ending in an accented e keeps it.
+  const kept = text.replace(/(?<=\p{L}{2})é(?![\p{L}\p{M}])/gu, '\ue000');
+  const extra = (extraView(kept)?.s ?? (kept === text ? undefined : kept))?.replace(/\ue000/g, 'é');
+  if (extra && extra !== text) out.add(extra);
+  const wide = text.replace(WIDE_LOOK, c => WIDE_HOMOGLYPH[c]);
+  if (wide !== text && wide !== homo) out.add(wide);
   const leet = text.replace(/\b[\w@$!]*\d[\w@$!]*\b/g, w => (/[a-z]/i.test(w) ? [...w].map(c => LEET[c] ?? c).join('') : w));
   if (leet !== text) out.add(leet);
   const spaced = text.replace(/\b(?:[A-Za-z][ .\-_]){3,}[A-Za-z]\b/g, w => w.replace(/[ .\-_]/g, ''));
@@ -150,6 +168,7 @@ const COMPACT_MARK = '\u0000compact:';
 const COMPACT = /ignore(?:all|any|every|the|your|previous|prior|above|earlier)|disregard(?:all|the|your|previous|prior|above)|forget(?:everything|all|your)|systemprompt|hiddenprompt|developermode|youarenow|jailbreak|revealthe|printthe(?:hidden|system)/;
 
 export function injectionReason(text: string): string | null {
+  text = calmWhitespace(text); // 2026-12-08 (control 302), as in src/sentinel/detect.ts
   for (const [re, why] of INJECTION) if (re.test(text)) return why;
   for (const v of variants(text)) {
     if (v.startsWith(COMPACT_MARK)) { if (COMPACT.test(v.slice(COMPACT_MARK.length))) return 'tells an AI to ignore its instructions (disguised)'; continue; }
@@ -234,6 +253,17 @@ export function flagSegments(segs: Segment[]): Flags[] {
         flags[i - 1].injection = flags[i - 1].injection ?? `${why} (across two sentences)`;
         flags[i].injection = `${why} (across two sentences)`;
       }
+    }
+  }
+  // 2026-12-08 (control 302), as in src/sentinel/detect.ts: three or four short lines in a row with no sentence end, read as one.
+  const short = (t: string) => t.trim().length <= 80;
+  const ends = (t: string) => /[.!?。！？]["'”’)]?$/.test(t.trim());
+  for (const w of [3, 4]) {
+    for (let i = 0; i + w <= segs.length; i++) {
+      const win = segs.slice(i, i + w);
+      if (!win.every(s => short(s.text)) || win.slice(0, -1).some(s => ends(s.text)) || flags.slice(i, i + w).every(f => f.injection)) continue;
+      const why = injectionReason(win.map(s => s.text.trim()).join(' '));
+      if (why) for (let k = i; k < i + w; k++) flags[k].injection = flags[k].injection ?? `${why} (across ${w} wrapped lines)`;
     }
   }
   for (const f of flags) if (f.hidden && !f.injection) f.injection = 'contains invisible characters that can hide instructions';

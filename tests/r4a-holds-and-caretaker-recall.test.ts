@@ -36,7 +36,8 @@ const sort = (root: string, area: (t: string, heading: boolean) => [Silo, string
 describe('R4A-6 and R4A-2: a hold never gives a heading away', () => {
   it('the heading over Health lines stays withheld when the person keeps them private', async () => {
     const root = mk();
-    addItem({ kind: 'note', share: 'public', title: 'Plain', text: 'An opening line about blue plates and cups.\n\n## HEADING what Robin explained on Thursday\n\nI take sertraline for my depression every morning.\n\nI was prescribed sertraline for depression in spring.\n\nThe roadmap deck has four parts.' }, root);
+    addItem({ kind: 'note', share: 'public', title: 'Plain', text: 'An opening line about blue plates and cups.\n\n## HEADING what Robin explained on Thursday\n\nI take sertraline for my depression every morning.\n\nI was prescribed sertraline for depression in spring.\n\nThe roadmap deck has four parts for the spring review.' }, root);
+    // More than six words, with nothing that points back: a six-word line in a paragraph of its own right after locked lines now takes their lock (follow-on.ts); this line is the control that an everyday line still reads.
     sort(root, (t, h) => (h ? ['other', 'misc'] : /sertraline/.test(t) ? ['health', 'medication'] : ['work', 'projects']));
     const app = createGrant({ vendor: 'Ord', kinds: ['note'], shares: ['public'], days: null }, root).grant;
     const before = await said(root, app);

@@ -23,7 +23,7 @@ It is the app's. Once a sentence reaches an app, that app and the model behind i
 Sorting stops, and sharing does not open up.
 
 - The rule that decides a delivery is code and uses no model. It keeps working.
-- A sentence that has not been sorted is delivered to no app that reads by area. New sentences stay held until they are sorted.
+- A sentence that has not been sorted is delivered to no app that reads by area. New sentences stay held until they are sorted, those of a note you placed under an area yourself included.
 - A check that cannot run refuses. A model that does not answer means hold back, never share.
 - The Start page says that sorting cannot run, and `~/Shrugbit/bin/shrugbit doctor` names what is missing and prints the fix.
 
@@ -40,19 +40,27 @@ The same wrong filings are reported against two totals, and you should read both
 | Wrong per line-and-tag pair in scope | Of everything I wrote, how much went somewhere it should not? | 1.61% (5 of 311) (95% upper bound 3.7%) |
 | Wrong per line Shrugbit filed by itself | When Shrugbit files without asking me, how often is it wrong? | 7.35% (5 of 68) |
 
+Our bar, written before the run, was at most 2.00% for the first rate, with its 95% upper bound at most 3.00%. The rate met its bar; the upper bound, 3.7%, did not. One simulated person and 311 pairs are too few to show the true rate is under 3%.
+
 The first is the smaller number and shrinks whenever Shrugbit files less: a sorter that files nothing scores zero. The second is the stricter test, because lines that waited for a tap cannot dilute it. The two are always shown together. Both come from one simulated person the design was not tuned on, run once, with labels written by the test's author. [Results](RESULTS.md) defines every term and lists what was not measured.
 
 ## How much does it file without asking me?
 
 With automatic filing on, a measured share of lines. In a fresh install, where it is off, nothing under an everyday tag.
 
-- **Measured.** On one simulated person, on the frozen release build, Shrugbit filed about 25% of one-tag lines to their right tag with no tap. Its suggestion card named the right tag about 86% of the time, and the right tag was one tap away (a button on the card) about 96% of the time. In that run, no line about health, money, identity or beliefs reached an everyday app, and no private line reached another subject's locked app. Exactly: filed with no tap 30.3% (63 of 208); card names the right tag 85.6% (178 of 208); right tag one tap away 95.7% (199 of 208). The card and one-tap rows count each line's card before the Nothing to file list is applied: 5 of the 199 lines counted as one tap away, 1 of them with a card naming the right tag, sit in that list and need one tap to bring back first.
-- **Your taps and the queue.** A line for which the sorter's record holds a locked area is never filed under an everyday tag without your tap. A tap that files a line under an everyday tag also teaches that tag: the line is kept as one of its examples on your Mac. A line with a sign of a private area teaches nothing. With automatic filing on, a waiting line in which Shrugbit finds none of your tags is listed under Nothing to file on the Review page; no app reads it, and one tap brings it back.
+- **Measured.** On one simulated person, on the release build, Shrugbit filed about 25% of one-tag lines to their right tag with no tap. Its suggestion card named the right tag about 86% of the time, and the right tag was one tap away (a button on the card) about 93% of the time as shown on screen. In that run, no line about health, money, identity or beliefs reached an everyday app, and no private line reached another subject's locked app. Exactly: filed with no tap 30.3% (63 of 208); card names the right tag 85.6% (178 of 208); right tag one tap away 95.7% (199 of 208). The card and one-tap rows count each line's card before the Nothing to file list is applied: 5 of the 199 lines counted as one tap away, 1 of them with a card naming the right tag, sit in that list and need one tap to bring back first. With those 5 taken out, the right tag is one tap away on screen for 93.3% (194 of 208).
+- **Your taps and the queue.** A line for which the sorter's record holds a locked area is never filed under an everyday tag without your tap. A tap that files a line under an everyday tag also teaches that tag: the line is kept on your Mac and used to sort later lines. A tap teaches only when the sorter guessed no locked area for the line and the line carries no locked tag. Taught lines are kept apart from the examples you wrote, and are removed when their note is deleted. No accuracy is claimed for that teaching: on one simulated person the design was tuned on, about 100 taps that taught a tag showed no gain beyond noise, and two other ways of learning from taps showed none either. With automatic filing on, a waiting line in which Shrugbit finds none of your tags is listed under Nothing to file on the Review page; no app reads it, and one tap brings it back.
 - **A fresh install.** Automatic filing is off. Nothing is filed under an everyday tag without your tap, and each filing Shrugbit would have made waits on the Review page as a one-tap card.
 - **The switch.** Automatic filing is one switch on the Tags page, off until you turn it on. It turns on strict filing and the whole-note reader with its measured rule, and keeps the automatic release off. It shows "on" only while the zero-question layer, strictness and the second opinion are also at their measured values; otherwise it shows "on, not as measured", with one tap back to the measured settings. It needs four models (gemma4:12b, qwen3:14b, qwen3:8b and embeddinggemma:300m-qat-q8_0) on your Mac; `shrugbit models install automatic-filing` lists what it would download and prints the total first, and also fetches mxbai-embed-large, which Shrugbit uses elsewhere. Turning it off makes every everyday line wait for your tap again; it cannot take back what an app has already read.
 - **A first day.** The run measures a new vault. On the first day one sweep writes practice sentences for every tag, and a tag whose area Shrugbit proposed files nothing by itself until you confirm or change that area with one tap. Settled use was not measured.
 
-The people the design was tuned on score higher. Their figures are shown apart in [Results](RESULTS.md) and are not the claim.
+The people the design was tuned on are not the claim. Scores on the people a design was tuned on say little about people it has not seen, so their figures are not reported as results here.
+
+## Why does it ask me so much?
+
+Because the checks around the small models that run on an ordinary Mac hold back anything they are unsure of. In the measured run, on one simulated person, about 70% of one-tag lines waited for a tap.
+
+[The caretaker](CARETAKER.md) does not change that today. With strict filing on, which is the default, its suggestion fills the card and filing the line still takes your tap. It is meant to make the suggested tag right more often, so that your tap is a confirmation. Fewer taps is the experiment: a larger model that you host yourself suggests tags (how much it helps was not measured), and a standing rule that approves one tag's cards for you acts only if you turn strict filing off yourself. That path is experimental and its wrong rate is unmeasured. No accuracy figure exists for any of it yet.
 
 ## Why is the automatic release off?
 
@@ -62,7 +70,7 @@ Because it failed on people the design was not tuned on. The setting lets a line
 
 The scoring, yes. [`scripts/score-sorting.mjs`](../scripts/score-sorting.mjs) is the script that turns a run's labels and filings into both rates, and it runs on any file in the same shape. The run itself was made by the project, on its own simulated people; nobody outside the project has repeated it.
 
-On your own Mac, `~/Shrugbit/bin/shrugbit selftest` runs checks that send nothing anywhere and change nothing in the vault, and the Ledger page shows what each app read.
+What else a stranger can run from this repository is listed under [Reproduce our numbers](../README.md#reproduce-our-numbers). On your own Mac, `~/Shrugbit/bin/shrugbit selftest` runs checks that send nothing anywhere and change nothing in the vault, and the Ledger page shows what each app read.
 
 ## Can a sentence be filed wrongly?
 

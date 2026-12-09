@@ -21,7 +21,7 @@ import { appendChained, withFileLock } from '../sentinel/chain.js';
 import { sentinelPaths } from '../sentinel/state.js';
 import { FUNCTION_WORDS } from '../understand/vouch.js';
 import { forgetChestQuestions } from '../verify/holder.js';
-import { findChest, needleFor, withoutPieces, type ChestKind, type Hit, type Needle } from './match.js';
+import { SPLIT_HOW, findChest, needleFor, splitHits, withoutPieces, type ChestKind, type Hit, type Needle } from './match.js';
 
 /** A record that could not be written is said out loud (standard error, never the protocol's output), with nothing from the Chest in it. */
 const unrecorded = (): void => { try { process.stderr.write('Shrugbit: an Iron Chest record could not be written to the egress log. The block itself stands.\n'); } catch { /* no terminal */ } };
@@ -347,6 +347,9 @@ export function guardEgress(value: unknown, where: string, root?: string, appTex
   const keys = [...new Set(more)]; // a reply repeats the same few keys (text, type, id) many times: each is checked once
   const extra = keys.length ? [...keys, keys.join(' \n ')] : [];
   for (const p of [...parts, parts.join(' \n '), ...extra]) for (const h of findChest(p, needles)) hits.set(h.item, h);
+  // A number item of eight digits or more in parts with words between them (match.ts splitHits), in each string and all
+  // joined. No checked reply repeats what an app sent (connect/mcp.ts), so this reads only text from the vault. Stricter only.
+  for (const p of [...parts, parts.join(' \n ')]) for (const items of splitHits([p], needles)) for (const item of items) if (!hits.has(item)) hits.set(item, { item, how: SPLIT_HOW });
   if (!hits.size) return;
   try { write({ where, items: [...hits.keys()], how: [...new Set([...hits.values()].map(h => h.how))] }); } catch { unrecorded(); }
   throw new ChestBlocked();

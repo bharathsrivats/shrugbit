@@ -11,6 +11,7 @@ import { encryptVault, forgetRoot, markVaultHeld, readText, registerRoot, unlock
 import { analyzeVault } from '../src/sentinel/analyze.js';
 import { viewFor } from '../src/sentinel/policy.js';
 import { forgetDecisions, loadState, prune, recordModel, recordUser, sentinelPaths, spanKey } from '../src/sentinel/state.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const SCRATCH = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-mark-stops-'));
 afterAll(() => fs.rmSync(SCRATCH, { recursive: true, force: true }));
@@ -69,9 +70,12 @@ function remembered(root: string): () => void {
 }
 
 interface V { root: string; note: string; held: boolean }
-function fileNote(root: string): string {
+function fileNote(root: string, sorted = true): string {
   const f = addItem({ kind: 'note', title: 'Weekend', text: `${OPEN}\n\n${HELD}`, share: 'personal' }, root);
   updateItem(f.id, { silo: 'interests', siloBy: 'user', siloReason: 'chosen by the person' }, root, listContext(root).find(x => x.id === f.id));
+  // A placement alone shares no line; the sorter's filing of each line in the same area does, as it would. (Not in the test about
+  // vault.json: its first save would write the "state" record that test needs to be the one thing it adds itself.)
+  if (sorted) sortLikePlacement(root, f.id);
   return f.id;
 }
 function fresh(enc: boolean): string {
@@ -163,7 +167,7 @@ describe('a stop after every write of a save', () => {
 describe('vault.json put back under a running process', () => {
   it('is refused after a restart (locked, nothing readable), even when the file keeps the modified time the process remembers', () => {
     const root = fresh(true);
-    const noteId = fileNote(root);
+    const noteId = fileNote(root, false);
     const all = (fs.readdirSync(root, { recursive: true }) as string[]).map(f => path.join(root, f)).filter(f => fs.statSync(f).isFile());
     // The note's logical file (the name on disk is opaque in an encrypted vault): the open vault reads the sentence from it.
     const note = path.join(root, 'context', `${noteId}.md`);

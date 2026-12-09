@@ -191,7 +191,7 @@ function drawPhones(lines) {
     + lines.map(l => '<div class="review-item"><div>' + esc(l.text) + ' <span class="hint">(' + esc(l.where || l.area) + ')</span></div><div class="row"><button type="button" class="link" data-action="decide" data-file="' + esc(l.fileId) + '" data-key="' + esc(l.key) + '" data-hold="1">Keep private</button></div></div>').join('')
     + '<div class="row"><button type="button" class="primary" data-action="file-phones">File ' + (lines.length === 1 ? 'this line' : 'these ' + lines.length + ' lines') + '</button></div></div>';
 }
-// lines Shrugbit found nothing to file under (the local reader named no tag and the labeller said none of your tags). Their card
+// Lines Shrugbit found nothing to file under (the local reader named no tag and the labeller said none of your tags). Their card
 // left the queue; each stays unshared as a waiting line does, nothing is deleted, and one tap brings it back as a normal card.
 function drawNtf(lines) {
   const box = $('ntf');
@@ -493,7 +493,8 @@ handlers['approve-review-ticked'] = async (el) => {
       filed += r.filed; skipped += r.skipped;
     }
     toast('Filed ' + filed + (filed === 1 ? ' line.' : ' lines.') + (skipped ? ' ' + skipped + ' changed meanwhile and still wait for you.' : ''));
-  } catch (err) { toast(err.message, true); }
+  // The groups filed before a failure are said with the failure, never lost.
+  } catch (err) { let all = 0; for (const l of byTag.values()) all += l.length; toast((filed || skipped ? 'Filed ' + filed + ' of ' + all + ' lines before this stopped; the rest still wait for you. ' : '') + err.message, true); }
   await load();
 };
 handlers['show-quiet'] = () => { showQuiet = true; drawReview(lastItems); };

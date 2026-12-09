@@ -18,7 +18,7 @@ import { createTag, tagsVersion, tagExamples, listTags, teachTag, learnFromTap, 
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { addChestItem } from '../src/chest/chest.js';
 import { analyzeVault, type SpanView } from '../src/sentinel/analyze.js';
-import { loadState, recordModel, recordTags, recordWholeNote } from '../src/sentinel/state.js';
+import { loadState, recordModel, recordTags, recordUser, recordWholeNote, spanKey } from '../src/sentinel/state.js';
 import { WHOLE_NOTE_BY, enableWholeNote } from '../src/sentinel/whole-note.js';
 import { noteHash, wholeNoteGeneration } from '../src/sentinel/whole-note-config.js';
 import { createUiServer } from '../src/server.js';
@@ -120,8 +120,8 @@ describe('taps teach', () => {
     expect([200, 409]).toContain(r.status);
     expect(taughtFor(V.garden).join('\n')).not.toContain('turnip-4471-gate');
     // The lesson step on its own: a Chest value is refused without throwing and without a count, and the next clean tap still files and teaches.
-    expect(learnFromTap(V.garden, t, root, 'accepted')).toBe(false);
-    expect(learnFromTap(V.garden, 'Sowed the beans, gate code turnip-4471-gate.', root)).toBe(false);
+    expect(learnFromTap(V.garden, t, root, 'accepted', 'note-x')).toBe(false);
+    expect(learnFromTap(V.garden, 'Sowed the beans, gate code turnip-4471-gate.', root, 'picked', 'note-x')).toBe(false);
     expect(tapCounts(root)[V.garden]).toBeUndefined();
     expect(taughtFor(V.garden).join('\n')).not.toContain('turnip-4471-gate');
     // Control: a plain line tapped the same way is taught, so the refusals above are the guard and not a dead path.
@@ -130,14 +130,22 @@ describe('taps teach', () => {
     expect((await post('/api/review/decide', { fileId: c.id, key: c.span(tc).key, tags: [V.garden] })).status).toBe(200);
     expect(taughtFor(V.garden)).toContain(tc);
   });
-  it('(e) the 30 cap holds: the newest tap stays, the oldest example goes', async () => {
-    teachTag(V.garden, Array.from({ length: 30 }, (_, i) => `Old taught sentence number ${i}.`), root);
+  it('(e) the 30 cap holds on the taught lines: the newest tap stays, the oldest lesson goes, the person\'s own example stays', async () => {
+    // Each old lesson stands on a live note and the person's answer on that line (a lesson whose note or answer is gone is
+    // dropped at the next change, context/lessons.ts), so the cap is what removes the oldest here, not that rule.
+    for (let i = 0; i < 30; i++) {
+      const text = `Old taught sentence number ${i}.`;
+      const id = addItem({ kind: 'note', title: `Old ${i}`, text, share: 'personal' }, root).id;
+      recordUser(root, id, spanKey(id, text), { tags: [V.garden] });
+      expect(learnFromTap(V.garden, text, root, 'picked', id)).toBe(true);
+    }
     const t = 'Sowed the broad beans by the shed.';
     const a = V.note(t, { top: [V.garden, 'media'], pair: [V.garden, 'hobbies'] });
     await post('/api/review/decide', { fileId: a.id, key: a.span(t).key, tags: [V.garden] });
-    const have = listTags(root).find(x => x.id === V.garden)!.examples!;
-    expect(have).toHaveLength(30);
+    const have = taughtFor(V.garden);
+    expect(have.filter(x => x !== 'Sowed the beans in row three.')).toHaveLength(30);
     expect(have).toContain(t);
+    expect(have).toContain('Sowed the beans in row three.');
     expect(have).not.toContain('Old taught sentence number 0.');
   });
   it('(f) the tag keeps counts of suggestions accepted and corrected, shown on the tags list', async () => {

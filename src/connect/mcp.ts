@@ -13,9 +13,9 @@ import { askLinks } from '../phone/ask-link.js';
 import { askForAccess, doorOpenFor, DEFAULT_DAYS, MAX_AREAS, MAX_DAYS, REASON_MAX, REASON_MIN } from './ask-door.js';
 import { DEFAULT_SILOS, LOCKED_SILOS, SILOS, SUBS, ruleSilos, type Silo } from '../context/silo.js';
 import type { ContextFile } from '../context/doc.js';
-import { getSecondOpinion, getStrictness, tagsVersion } from '../context/tags.js';
+import { tagLookup, tagsVersion } from '../context/tags.js';
 import { listContext } from '../context/vault.js';
-import { analyzeVault, type FileAnalysis, type SpanView } from '../sentinel/analyze.js';
+import { analysisSettings, analyzeVault, type FileAnalysis, type SpanView } from '../sentinel/analyze.js';
 import { loadState } from '../sentinel/state.js';
 import { composeFor, fileGate, logEgress, egressRecord, appendEgress, appendHeldRead, spanGate, tagsSaid, viewFor, account, type EgressRecord, type GrantView } from '../sentinel/policy.js';
 import { canonical, sha256 } from '../sentinel/chain.js';
@@ -659,8 +659,12 @@ const started = (root: string | undefined, g: Grant, snap: VaultSnapshot) => ({
 });
 /** What the connection may do: its mode, and whether it may ask. */
 const termsOf = (g: Grant) => JSON.stringify([g.mode ?? 'read', g.allowAnswers === true]);
-/** The tags themselves (their ids, areas and examples), the strictness and the second opinion, as one string. */
-const tagSettings = (root: string | undefined) => JSON.stringify([tagsVersion(root), getStrictness(root), getSecondOpinion(root)]);
+/**
+ * The tags themselves (their ids, areas and examples, and which areas are confirmed) and every owner setting the analysis reads
+ * (analyze.ts analysisSettings: strictness, second opinion, zero-question, whole-note reader, strict filing, RX release), as one string.
+ * Strict filing turned on during a waiting search was not here, so that reply still carried the line.
+ */
+const tagSettings = (root: string | undefined) => JSON.stringify([tagsVersion(root), tagLookup(root).unconfirmed ?? '', analysisSettings(root)]);
 /** Is any note of before gone, or different in what decides who may read it or what it says? */
 function notesMoved(root: string | undefined, before: ContextFile[]): boolean {
   const now = new Map(listContext(root).map(f => [f.id, f]));
@@ -1541,7 +1545,9 @@ async function answer(msg: unknown, ctx: McpContext): Promise<RpcResponse | null
     }
     // A vault locked while the request was being answered is a locked vault, said in words like every other path (the read tools reach the vault after the request began, and a lock landing then gave apps "Internal error").
     if (e instanceof VaultError && e.code === 'locked') {
-      log(ctx, g, method, 'denied', [], 0, 'locked');
+      // The access log is sealed with the vault: once locked it cannot be written, and that must not turn the refusal into a thrown
+      // error with no reply (a lock during a model wait made handleMcp throw from this very line). Nothing was sent.
+      try { log(ctx, g, method, 'denied', [], 0, 'locked'); } catch { /* locked: the log cannot be written; the refusal still goes */ }
       return fail(id, -32003, 'Shrugbit is locked. Its owner opens it to continue.');
     }
     // A file lock not taken within its wait (another Shrugbit process held it throughout; most often the record of this read in

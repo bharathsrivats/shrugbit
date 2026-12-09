@@ -175,7 +175,9 @@ describe('registration', () => {
     const r = await req('POST', '/oauth/register', { body: { client_name: 'Claude', redirect_uris: [CB, 'http://127.0.0.1:33418/callback'] } });
     expect(r.status).toBe(201);
     const c = r.json();
-    expect(c.client_id).toMatch(/^c_[A-Za-z0-9_-]{24}$/);
+    // W6 F1 the id is the registration, signed (was a random c_ id with the app stored).
+    expect(c.client_id).toMatch(/^s\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/);
+    expect(c.client_id.length).toBeLessThanOrEqual(4096);
     expect(c.token_endpoint_auth_method).toBe('none');
     expect(c).not.toHaveProperty('client_secret');
   });
@@ -601,9 +603,13 @@ describe('restart', () => {
     cookie = String(again.headers['set-cookie']?.[0] ?? '').split(';')[0];
     expect((await rpc(s.tokens.access_token, 'ping')).status).toBe(200);
   });
-  it('registration is rate-limited (30 an hour)', async () => {
-    let last = 0;
-    for (let i = 0; i < 32; i++) last = (await req('POST', '/oauth/register', { body: { client_name: `x${i}`, redirect_uris: [CB] } })).status;
-    expect(last).toBe(429);
+  // W6 F1 registration stores nothing (a signed id), so it is not counted; the old 30-an-hour count let a
+  // stranger keep the owner's app out. A flood registers, and none of it is written to the sign-in file.
+  it('registration is not counted and stores nothing: 40 in a row are all made, each a signed id', async () => {
+    const statuses: number[] = [];
+    const ids: string[] = [];
+    for (let i = 0; i < 40; i++) { const r = await req('POST', '/oauth/register', { body: { client_name: `x${i}`, redirect_uris: [CB] } }); statuses.push(r.status); ids.push(r.json().client_id); }
+    expect(statuses).toEqual(Array(40).fill(201));
+    expect(ids.every(id => id.startsWith('s.'))).toBe(true);
   });
 });

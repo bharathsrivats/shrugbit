@@ -13,6 +13,7 @@ import { findChest, needleFor } from '../src/chest/match.js';
 import { listChest, shortInChest } from '../src/chest/chest.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-short-'));
 let ui: http.Server, origin = '', cookie = '';
@@ -24,7 +25,7 @@ beforeAll(async () => {
   const port = await freePort();
   ui = createUiServer({ port, mcpPort: await freePort(), root, localAuth: true });
   await new Promise<void>(r => ui.listen(port, '127.0.0.1', () => r()));
-  origin = `http://localhost:${port}`;
+  origin = ownOriginOf(root, port);
   cookie = `${localCookieName(port)}=${readLocalKey(root)}`;
 }, 60_000);
 afterAll(() => { ui.close(); fs.rmSync(root, { recursive: true, force: true }); });

@@ -12,6 +12,7 @@ import { recordUser, sentinelPaths, loadState } from '../src/sentinel/state.js';
 import { createGrant } from '../src/connect/grants.js';
 import { handleMcp, resetRateLimits } from '../src/connect/mcp.js';
 import { KINDS } from '../src/context/doc.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const SCRATCH = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-lost-'));
 afterAll(() => fs.rmSync(SCRATCH, { recursive: true, force: true }));
@@ -23,6 +24,8 @@ function vault(encrypted: boolean) {
   const f = addItem({ kind: 'note', title: 'Weekend', text: `${OPEN}\n\n${HELD}`, share: 'personal' }, root);
   updateItem(f.id, { silo: 'interests', siloBy: 'user', siloReason: 'chosen by the person' }, root, listContext(root).find((x: { id: string }) => x.id === f.id));
   if (encrypted) encryptVault(root, { keychain: false, passphrase: 'sample passphrase, long enough' });
+  // A placement alone shares no line; the sorter's filing of each line in the same area is what the open sentence flows on.
+  sortLikePlacement(root, f.id);
   const a = analyzeVault(root).find((x: { file: { id: string } }) => x.file.id === f.id)!;
   recordUser(root, f.id, a.spans.find((s: { text: string }) => s.text === HELD)!.key, { hold: true });
   return { root, grant: createGrant({ vendor: 'Sample app', kinds: [...KINDS], shares: ['personal'], silos: ['interests'] }, root).grant };

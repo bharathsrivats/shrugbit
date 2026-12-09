@@ -16,6 +16,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { addItem } from '../src/context/vault.js';
 import { encryptVault, forgetRoot, lock } from '../src/secure/vault-fs.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
 
 const REPO = path.resolve(import.meta.dirname, '..');
@@ -48,7 +49,8 @@ async function startServer() {
 }
 const api = async (p: string, body: unknown = {}) => {
   const key = readLocalKey(home) ?? '';
-  const r = await fetch(`http://localhost:${port}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: `http://localhost:${port}`, ...(key ? { Cookie: `${localCookieName(port)}=${key}` } : {}) }, body: JSON.stringify(body) });
+  const base = key ? ownOriginOf(home, port) : `http://localhost:${port}`; // the key is taken on the own host only
+  const r = await fetch(`${base}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base, ...(key ? { Cookie: `${localCookieName(port)}=${key}` } : {}) }, body: JSON.stringify(body) });
   return { status: r.status, json: await r.json().catch(() => ({})) as Record<string, unknown> };
 };
 const close = async () => expect((await api('/api/vault/lock')).status).toBe(200);
@@ -59,7 +61,7 @@ async function until(test: () => boolean, ms = 10_000): Promise<void> { for (con
 
 /** One Guard process, and the AI app's end of its pipe. `ask`: the app can be asked questions (elicitation). */
 function guard(name: string, ask: boolean) {
-  const g = spawn(process.execPath, ['--import', 'tsx', 'src/index.ts', 'guard', '--name', name, ...(ask ? [] : ['--no-ask']), '--', process.execPath, FAKE], { cwd: REPO, env: env(), stdio: ['pipe', 'pipe', 'inherit'] });
+  const g = spawn(process.execPath, ['--import', 'tsx', 'src/index.ts', 'guard', '--name', name, ...(ask ? ['--ask-in-app'] : ['--no-ask']), '--', process.execPath, FAKE], { cwd: REPO, env: env(), stdio: ['pipe', 'pipe', 'inherit'] });
   guards.push(g);
   const lines: Array<Record<string, unknown>> = [];
   readline.createInterface({ input: g.stdout! }).on('line', l => lines.push(JSON.parse(l)));

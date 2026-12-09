@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { encryptVault, forgetRoot, lock, readTextIfExists, registerRoot, writeText } from '../src/secure/vault-fs.js';
 import { addItem } from '../src/context/vault.js';
-import { addChestItem, listChest, setChestAsk } from '../src/chest/chest.js';
+import { addChestItem, deleteChestItem, listChest, setChestAsk } from '../src/chest/chest.js';
 import { closeAreas, closedAreas } from '../src/context/closed.js';
 import { authenticate, createGrant, grantActive, loadGrants, pauseAllAtNextOpening, pauseAllGrants, resumeGrants, revokeGrant, updateGrantScope } from '../src/connect/grants.js';
 import { approveHeld, approvalsFor, approvedForSend, everywhereList, recordHold, removeApproval, approveDestination, setGuardPerTool, guardPerTool, approvedFor, listId } from '../src/guard/destinations.js';
@@ -224,6 +224,16 @@ describe('the other protections a backup carries', () => {
     const items = listChest(to);
     expect(items.map(i => i.value).sort()).toEqual(['123457', 'Q7654321']);
     expect(items.find(i => i.id === old.id)?.ask).toBeUndefined();
+  });
+
+  it('Iron Chest: an item deleted after the backup comes back with questions off', () => {
+    const root = vault('chest-del', true);
+    const old = addChestItem({ label: 'Sample income', kind: 'money', value: '123457', ask: { name: 'annual income', limit: 3 } }, root);
+    const { blob } = makeBackup(root, PASS, { kdf: FAST });
+    deleteChestItem(old.id, root);
+    const to = target('chest-del');
+    restoreBackup(blob, PASS, to, { current: root, passphrase: VAULT });
+    expect(listChest(to).find(i => i.id === old.id)?.ask).toBeUndefined();
   });
 
   it('standby: a standby connection ended after the backup stays ended; standby turned off stays off', () => {

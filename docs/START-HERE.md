@@ -8,12 +8,12 @@ Alpha, for the Mac. No outside security audit. Tested by the project, on simulat
 
 ## Install
 
-You need three things first.
+You need these first.
 
 - **A Mac.**
 - **Node.js 20.19 or newer.** In Terminal, `node -v` should print `v20.19` or higher. If not, install it from nodejs.org.
 - **The Xcode command line tools, unless your Mac is Apple silicon with Node.js 22.** The installer checks its downloaded SQLite module against a recorded checksum only on that combination. Anywhere else it builds the module from source, which needs the tools: run `xcode-select --install`. With the tools, the installer also builds the Touch ID helper.
-- **The Ollama app.** Download it from ollama.com and open it once, so its model server is running. Use the download, not Homebrew's build: in the project's testing, Homebrew's Ollama 0.40.21 answered with an error when asked to load the sorting model. Shrugbit never installs Ollama for you.
+- **The Ollama app.** Download it from ollama.com and open it once, so its model server is running. Use the download, not Homebrew's build: in the project's testing, Homebrew's Ollama 0.40.21 failed to load the sorting model. Shrugbit never installs Ollama for you.
 
 Then, in Terminal:
 
@@ -25,7 +25,7 @@ sh install.sh
 ```
 
 - `sh install.sh` builds Shrugbit into a `Shrugbit` folder in your home folder, writes the two launchers and the `shrugbit` command, and runs its own check. It never asks for a password and never changes your PATH or shell files.
-- `shrugbit models install` lists the models it would download, with size and licence, and downloads only after you type yes; with nothing missing it says so. `shrugbit models install automatic-filing` asks for the four models the Automatic filing switch on the Tags page needs, also fetches mxbai-embed-large (used elsewhere), and prints the total download first. `shrugbit models status` lists every model. `~/Shrugbit/bin/shrugbit models status` shows what is installed.
+- `shrugbit models install` lists the models it would download, with size and licence, and downloads only after you type yes; with nothing missing it says so. `shrugbit models install automatic-filing` asks for the four models the Automatic filing switch on the Tags page needs, also fetches mxbai-embed-large (used elsewhere), and prints the total download first. `~/Shrugbit/bin/shrugbit models status` lists every model and shows which are installed.
 - If something is missing, `~/Shrugbit/bin/shrugbit doctor` names it and prints the fix.
 
 ## Try the practice vault first

@@ -22,6 +22,18 @@ import { SILO_INFO, isSilo, type Silo } from '../context/silo.js';
 import { analyzeVault } from './analyze.js';
 import { appendDecisionRecord, recordUserMany } from './state.js';
 import { grantActive, loadGrants } from '../connect/grants.js';
+import { listContext, trashedNotes } from '../context/vault.js';
+
+/**
+ * Every note a per-line hold must reach: the notes AND the Trash (a tag moved to Health or deleted while its note
+ * was in Trash held nothing, and Put back gave an app without Health the line). As the backup restore's tag rule reads them
+ * (vault/restore-tags.ts). A Trash that cannot be read throws: the change is refused, never made with lines left open.
+ */
+function notesAndTrash(root: string | undefined) {
+  const t = trashedNotes(root);
+  if (t.unreadable) throw new Error(`${t.unreadable} ${t.unreadable === 1 ? 'note' : 'notes'} in Trash cannot be read, so Shrugbit cannot keep their lines private. Nothing was changed.`);
+  return analyzeVault(root, [...listContext(root), ...t.notes]);
+}
 
 export type AreaChange =
   | { done: true; tag: string; from: Silo; to: Silo; held: number }
@@ -30,7 +42,7 @@ export type AreaChange =
 /** The person's own filings under the tag: lines whose answer names it, and lines ticked into it when it was made. */
 export function linesFiledUnder(root: string | undefined, id: string): Array<{ fileId: string; key: string }> {
   const out: Array<{ fileId: string; key: string }> = [];
-  for (const a of analyzeVault(root)) for (const s of a.spans) {
+  for (const a of notesAndTrash(root)) for (const s of a.spans) {
     const u = s.user;
     if (!u || u.hold) continue;
     if (u.tags?.includes(id) || u.sub === id) out.push({ fileId: a.file.id, key: s.key });
@@ -79,7 +91,7 @@ export function deleteOwnTag(root: string | undefined, id: string): { deleted: b
   const t = listTags(root).find(x => x.id === id && x.custom);
   if (!t) return { deleted: false, held: 0 };
   const pinned: Array<{ fileId: string; key: string }> = [];
-  for (const a of analyzeVault(root)) for (const s of a.spans) {
+  for (const a of notesAndTrash(root)) for (const s of a.spans) {
     const u = s.user;
     if (u && !u.hold && !u.tags?.length && u.sub === id) pinned.push({ fileId: a.file.id, key: s.key });
   }

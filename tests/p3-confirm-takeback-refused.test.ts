@@ -22,6 +22,7 @@ import { analyzeVault } from '../src/sentinel/analyze.js';
 import { loadState, recordModel } from '../src/sentinel/state.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { freePort } from './helpers/ports.js';
 
@@ -37,7 +38,7 @@ beforeAll(async () => {
   const port = await freePort();
   ui = createUiServer({ port, mcpPort: await freePort(), root, localAuth: true });
   await new Promise<void>(r => ui.listen(port, '127.0.0.1', () => r()));
-  origin = `http://localhost:${port}`;
+  origin = ownOriginOf(root, port);
   cookie = `${localCookieName(port)}=${readLocalKey(root)}`;
   const pv = await owner('/api/import/preview', { text: STYLE });
   expect(pv.status).toBe(200);

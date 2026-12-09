@@ -20,7 +20,7 @@ import { readAccess } from '../src/connect/ledger.js';
 import { readChain } from '../src/sentinel/chain.js';
 import { sentinelPaths } from '../src/sentinel/state.js';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { setOnDeviceAnswers } from '../src/connect/answers-setting.js';
 import { freePort } from './helpers/ports.js';
@@ -332,12 +332,12 @@ describe('the Guard page and the control that only the person can use', () => {
     port = await freePort();
     const server = createUiServer({ port, mcpPort: port + 1, root: v.root, localAuth: true });
     servers.push(server); await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-    origin = `http://localhost:${port}`;
+    origin = ownOriginOf(v.root, port); // the key is taken on the own host only
     cookie = await letBrowserIn(port, v.root, '/guard'); // own host only; plain localhost gets no cookie
   };
-  const get = (p: string) => raw(port, 'GET', p, { Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
+  const get = (p: string) => raw(port, 'GET', p, { Host: ownHostOf(v.root, port), Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
   // The release takes the owner (control 282): the vault passphrase, sent as the Guard page will send it.
-  const post = (headers: Record<string, string>, body: unknown) => raw(port, 'POST', '/api/guard/release-probe', headers, { ...(body as object), secret: PASS });
+  const post = (headers: Record<string, string>, body: unknown) => raw(port, 'POST', '/api/guard/release-probe', { Host: ownHostOf(v.root, port), ...headers }, { ...(body as object), secret: PASS });
 
   it('the page says in plain words which app and which question, with one button; every page has a status line', async () => {
     await boot();
@@ -360,7 +360,7 @@ describe('the Guard page and the control that only the person can use', () => {
     expect((await post({ Cookie: cookie, Origin: 'http://evil.example' }, body)).status).toBe(403);
     expect((await post({ Cookie: cookie }, body)).status).toBe(403);
     expect((await post({ Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'cross-site' }, body)).status).toBe(403);
-    expect((await raw(port, 'GET', `/api/guard/release-probe?grant=${v.a.id}&code=${code}`, { Cookie: cookie })).status).toBe(404);
+    expect((await raw(port, 'GET', `/api/guard/release-probe?grant=${v.a.id}&code=${code}`, { Host: ownHostOf(v.root, port), Cookie: cookie })).status).toBe(404);
     expect(probeHolds(v.root).length).toBe(1);
     // An app cannot release its own hold through its read path either: no tool of the app's takes it.
     const r = await v.rpc(v.a, 'release_probe', { grant: v.a.id, code });

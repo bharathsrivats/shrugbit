@@ -14,6 +14,7 @@ import { listProposals } from '../src/connect/inbox.js';
 import { startMcpHttp } from '../src/connect/mcp-http.js';
 import { resetRateLimits } from '../src/connect/mcp.js';
 import { setOnDeviceAnswers } from '../src/connect/answers-setting.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const PROJECT = path.resolve(__dirname, '..');
 const TSX = path.join(PROJECT, 'node_modules', '.bin', 'tsx');
@@ -40,6 +41,8 @@ beforeAll(async () => {
   importFiles([{ name: 'SKILL.md', data: new Uint8Array(fs.readFileSync(path.join(__dirname, 'fixtures', 'SKILL.md'))) }], {}, root);
   // These tests are about the transports, not sorting: the person files every note themselves, which clears it for sharing.
   for (const f of listContext(root)) updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+  // The placement alone no longer shares a line; the sorter's filing of each line in the same area does, as it would.
+  sortAllLikePlacement(root);
 
   const mainGrant = createGrant({ vendor: 'ChatGPT test', kinds: ['about', 'preference'], shares: ['personal', 'public'], allowProposals: true, allowAnswers: true }, root);
   tokens.main = mainGrant.token;

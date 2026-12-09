@@ -62,7 +62,7 @@ export const COMMANDS: CommandInfo[] = [
   { name: 'workspace', usage: 'shrugbit workspace [list] | workspace create <name> [--color #2563eb] | workspace forget <name>', summary: 'Separate vaults for separate clients or projects.' },
   { name: 'phone', usage: 'shrugbit phone start | status | stop | allow | extend [--for 1h|4h|8h|24h|never] [--workspace <name>]', summary: 'Phone access for the Shrugbit that is running.' },
   { name: 'vault-init', usage: 'shrugbit vault-init', summary: 'Encrypt a new vault with a passphrase before it is served (cloud servers).' },
-  { name: 'mcp', usage: 'shrugbit mcp [--http [--port <port>] [--host <host>]]', summary: 'The door an AI app starts itself (standard input and output, or HTTP with --http).' },
+  { name: 'mcp', usage: 'shrugbit mcp [--http [--port <port>] [--host <host>] [--allow-host <name,...>]]', summary: 'The door an AI app starts itself (standard input and output, or HTTP with --http).' },
   { name: 'health', usage: 'shrugbit health [port]', summary: 'Exit 0 when this computer\'s Shrugbit answers, 1 otherwise (for Docker and similar).' },
   { name: 'demo-shops', usage: 'shrugbit demo-shops', summary: 'Start the demo shops the demo talks to.' },
   { name: 'rewards', usage: 'shrugbit rewards verify <file>', summary: 'Experimental, simulated: check a saved rewards statement or ledger export offline.' },
@@ -142,7 +142,7 @@ const VALUE_OPTIONS: Record<string, string[]> = {
   serve: ['--workspace', '--mcp-port'],
   open: ['--workspace'],
   workspace: ['--color'],
-  mcp: ['--host', '--port'],
+  mcp: ['--host', '--port', '--allow-host'],
   export: ['--preset', '--budget', '--for', '--out'],
   connect: ['--app'],
   grant: ['--vendor', '--kinds', '--shares', '--days'],
@@ -157,7 +157,7 @@ const VALUE_OPTIONS: Record<string, string[]> = {
   'guard allow': ['--name'],
   'guard reset-guesses': ['--name'],
 };
-const WHAT: Record<string, string> = { '--out': 'a file name', '--out-dir': 'a folder', '--to': 'a folder', '--config': 'a settings file', '--app': 'an app name', '--name': 'a name', '--workspace': 'a workspace name', '--mcp-port': 'a port number', '--port': 'a port number', '--keep': 'a number', '--days': 'a number', '--limit': 'a number', '--budget': 'a number', '--preset': 'device, shareable or public', '--for': 'a value', '--color': 'a color such as #2563eb', '--host': 'an address', '--vendor': 'a name', '--kinds': 'a list', '--shares': 'a list' };
+const WHAT: Record<string, string> = { '--out': 'a file name', '--out-dir': 'a folder', '--to': 'a folder', '--config': 'a settings file', '--app': 'an app name', '--name': 'a name', '--workspace': 'a workspace name', '--mcp-port': 'a port number', '--port': 'a port number', '--keep': 'a number', '--days': 'a number', '--limit': 'a number', '--budget': 'a number', '--preset': 'device, shareable or public', '--for': 'a value', '--color': 'a color such as #2563eb', '--host': 'an address', '--allow-host': 'a host name', '--vendor': 'a name', '--kinds': 'a list', '--shares': 'a list' };
 
 function valueOptionsFor(args: string[]): string[] {
   const c = args[0];

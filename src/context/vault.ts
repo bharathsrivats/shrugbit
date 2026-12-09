@@ -5,11 +5,13 @@ import {
   KINDS, SHARES, STANCES, inferKind, parseDoc, serializeDoc, toContextFile,
   type ContextFile, type ContextKind, type Share, type Stance,
 } from './doc.js';
-import { isSilo, mayAssign, type Silo, type SiloBy } from './silo.js';
-import { carryDecisions, holdEarlierDecisions, holdLaterDecisions } from '../sentinel/state.js';
+import { SUBS, isSilo, mayAssign, type Silo, type SiloBy } from './silo.js';
+import { carryDecisions, holdEarlierDecisions, holdLaterDecisions, holdStaleTagFilings } from '../sentinel/state.js';
 import { segment } from '../sentinel/segment.js';
 import { newNoteId } from './note-ids.js';
 import { pruneIndexTo } from '../understand/store.js';
+import { forgetLessonsOf, listTags, retiredTags } from './tags.js';
+import { carryRuleApprovals } from '../connect/helper-rule.js';
 
 export const LIMITS = {
   fileBytes: 512 * 1024,
@@ -211,19 +213,43 @@ export function addItem(input: AddInput, root?: string): ContextFile {
 
 /** Split a pasted list (ChatGPT memories, bullet notes) into one item per line. */
 export function splitItems(text: string): string[] {
+  return splitReport(text).items;
+}
+
+/**
+ * The split with a count of every line it did not keep, so the person is told. Lines past the
+ * first LIMITS.splitItems items, repeats (the same words in any case), lines under 2 characters and heading lines ("#...").
+ */
+export function splitReport(text: string): { items: string[]; lines: number; overCap: number; repeats: number; short: number; headings: number } {
   const bullet = /^(?:[-*•+]|\d+[.)]|\[[ xX]\])\s+/;
   const seen = new Set<string>();
-  const out: string[] = [];
+  const items: string[] = [];
+  let lines = 0, overCap = 0, repeats = 0, short = 0, headings = 0;
   for (const raw of text.replace(/\r\n?/g, '\n').split('\n')) {
+    if (!raw.trim()) continue;
+    lines++;
     const line = raw.trim().replace(bullet, '').trim();
-    if (line.length < 2 || /^#+\s/.test(line)) continue;
+    if (/^#+\s/.test(line)) { headings++; continue; }
+    if (line.length < 2) { short++; continue; }
     const key = line.toLowerCase();
-    if (seen.has(key)) continue;
+    if (seen.has(key)) { repeats++; continue; }
     seen.add(key);
-    out.push(line);
-    if (out.length >= LIMITS.splitItems) break;
+    if (items.length >= LIMITS.splitItems) { overCap++; continue; }
+    items.push(line);
   }
-  return out;
+  return { items, lines, overCap, repeats, short, headings };
+}
+
+const n = (x: number) => x.toLocaleString('en-US');
+/** The one sentence a paste split into items answers with when it kept fewer lines than were pasted; null when it kept every one. */
+export function splitNotice(r: ReturnType<typeof splitReport>): string | null {
+  if (r.items.length === r.lines) return null;
+  const why: string[] = [];
+  if (r.overCap) why.push(`${n(r.overCap)} past the first ${n(LIMITS.splitItems)} (at most ${n(LIMITS.splitItems)} are saved at a time: paste the rest again)`);
+  if (r.repeats) why.push(`${n(r.repeats)} repeated ${r.repeats === 1 ? 'line' : 'lines'}`);
+  if (r.short) why.push(`${n(r.short)} ${r.short === 1 ? 'line' : 'lines'} under 2 characters`);
+  if (r.headings) why.push(`${n(r.headings)} heading ${r.headings === 1 ? 'line' : 'lines'}`);
+  return `Saved ${n(r.items.length)} of ${n(r.lines)} lines. Not saved: ${why.join('; ')}.`;
 }
 
 export interface PasteInput {
@@ -453,12 +479,31 @@ export function restoreItem(name: string, root?: string): string | null {
   // back where a sort or an app could reach it; if that cannot be done, it stays in the Trash.
   if (id !== base) {
     const f = toContextFile(`${base}.md`, readText(path.join(p.trash, name)));
-    carryDecisions(root, base, id, segment(f.body).map(s => s.text));
+    const texts = segment(f.body).map(s => s.text);
+    carryDecisions(root, base, id, texts);
+    // And the standing rule's approvals with them, so its Undo reaches the line where the filing now is.
+    carryRuleApprovals(root, base, id, texts);
   }
   // And what was decided under its name while it was away, about another note of that name, keeps its lines private.
   let away: string[] | null = null;
   try { away = sentencesOf(`${base}.md`, readText(path.join(p.trash, name))); } catch { /* unreadable: no app is given a note that cannot be read */ }
   if (away) holdLaterDecisions(root, base, id, away, stampTime(name));
+  // And Put back never returns a line more open than the tags allow now: a line filed under a tag deleted or
+  // moved to another area while the note was away is kept private. Tags that cannot be read: every filed line is (fail closed). If the
+  // hold cannot be saved, the note stays in Trash.
+  if (away) {
+    let stale: (tag: string, u: { silo?: string }) => boolean;
+    try {
+      const all = listTags(root);
+      const area = new Map(all.filter(t => t.custom).map(t => [t.id, t.silo as string]));
+      const known = new Set([...all.map(t => t.id), ...Object.values(SUBS).flat()]);
+      const gone = new Set(retiredTags(root));
+      // A tag deleted, one in another area than the line was filed in, or a name that is neither a tag nor a subtopic now (a damaged
+      // tags file reads as no tags of the person's own): stale.
+      stale = (t, u) => gone.has(t) || !known.has(t) || (area.has(t) && u.silo !== undefined && u.silo !== area.get(t));
+    } catch { stale = () => true; }
+    holdStaleTagFilings(root, id, away, stampTime(name), stale);
+  }
   move(path.join(p.trash, name), path.join(p.context, `${id}.md`));
   return id;
 }
@@ -478,6 +523,8 @@ export function trashItem(id: string, root?: string): boolean {
   if (!cf) return false;
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   move(path.join(p.context, cf.file), path.join(p.trash, `${stamp}-${cf.file}`));
+  // The lines a tap on this note taught the tag layer go with it. Restore does not bring them back.
+  try { forgetLessonsOf(id, root); } catch { /* the note is in Trash either way */ }
   // Its passages leave the search index now, with no model. If this cannot run (a locked vault, say), the note is
   // still in Trash, and the prune at the next start or background check removes them; nothing is served from them meanwhile
   // because every answer re-checks passages against the live notes.

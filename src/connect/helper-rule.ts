@@ -43,7 +43,8 @@ import { timingSafeEqual } from 'node:crypto';
 import { physicalPath, readTextIfExists, vaultStatus } from '../secure/vault-fs.js';
 import { vaultCode } from '../secure/vault-secret.js';
 import { listTags, type Tag } from '../context/tags.js';
-import { appendDecisionRecord, loadState, recordUser, recordUserMany } from '../sentinel/state.js';
+import { appendDecisionRecord, loadState, recordUser, spanKey } from '../sentinel/state.js';
+import { recordAnswers, refusedAnswers } from '../sentinel/one-answer.js';
 import { withFileLock } from '../sentinel/chain.js';
 import { endpoint } from '../understand/ollama.js';
 import { helperOn, offerable } from './helper.js';
@@ -57,7 +58,7 @@ export const RULE_PAUSE_WINDOW = 20;
 export const RULE_PAUSE_AT = 2;
 /** The most approvals remembered for the list and the pause; the oldest leave first. */
 export const RULE_KEPT = 500;
-export const RULE_LOG = { grant: 'helper-rule-grant', end: 'helper-rule-end', approve: 'helper-rule-approve', undo: 'helper-rule-undo', pause: 'helper-rule-pause' } as const;
+export const RULE_LOG = { grant: 'helper-rule-grant', end: 'helper-rule-end', approve: 'helper-rule-approve', undo: 'helper-rule-undo', pause: 'helper-rule-pause', carry: 'helper-rule-carry' } as const;
 /** The bounds a person may choose: at most this share of the rule's approvals wrong. The default is the second. */
 export const RULE_BOUNDS = [0.005, 0.01, 0.02] as const;
 export const RULE_DEFAULT_BOUND = 0.01;
@@ -289,7 +290,7 @@ export function approveByHelperRule(root: string | undefined, candidates: readon
     const never = new Set(s.never);
     const seen = new Set<string>();
     const user = loadState(root).state.user;
-    const picked = candidates.filter(c => {
+    let picked = candidates.filter(c => {
       const g = live(c.tag);
       if (!g || c.single !== true || !isDate(c.agreedAt) || !(Date.parse(c.agreedAt) > Date.parse(g.at))) return false;
       // Risk control: only at or above the level the person's own answers certify for the bound they chose. None certified: nothing.
@@ -301,12 +302,15 @@ export function approveByHelperRule(root: string | undefined, candidates: readon
       seen.add(c.key);
       return true;
     });
+    // Never a sentence whose words appear again in its note with a copy that may be private; the person answers it.
+    const dupOut = refusedAnswers(root, picked.map(c => ({ fileId: c.fileId, key: c.key, d: { tags: [c.tag] } })));
+    if (dupOut.size) picked = picked.filter((_, i) => !dupOut.has(i));
     if (!picked.length) return [];
     const done: RuleApproval[] = picked.map(c => ({ fileId: c.fileId, key: c.key, tag: c.tag, at: now.toISOString(), level: c.level, ...(c.unsure === false ? {} : { unsure: true as const }) }));
     // The list is saved first: an approval is never made that the person could not see and take back.
     s.recent.push(...done);
     write(root, s);
-    try { recordUserMany(root, picked.map(c => ({ fileId: c.fileId, key: c.key, d: { tags: [c.tag], rule: true as const } })), now); } catch (e) {
+    try { recordAnswers(root, picked.map(c => ({ fileId: c.fileId, key: c.key, d: { tags: [c.tag], rule: true as const } })), { refuse: 'all', now }); } catch (e) {
       const keys = new Set(done.map(d => d.key));
       s.recent = s.recent.filter(a => !(keys.has(a.key) && a.at === done[0].at));
       write(root, s);
@@ -314,6 +318,35 @@ export function approveByHelperRule(root: string | undefined, candidates: readon
     }
     for (const d of done) appendDecisionRecord(root, RULE_LOG.approve, { tag: d.tag, fileId: d.fileId, key: d.key }, now);
     return done;
+  });
+}
+
+/**
+ * A note put back from the Trash under another name (context/vault.ts restoreItem) carries its decisions to that name
+ * (sentinel/state.ts carryDecisions), the rule's own approvals among them. The rule's list follows them: an
+ * approval still standing now names the line where its filing lives, so Undo takes that filing back, and a sentence the rule must
+ * never approve again stays so under the new name. Only ever points an approval at the carried copy and adds to the never list.
+ * Throws when the rules cannot be saved: the caller keeps the note in the Trash.
+ */
+export function carryRuleApprovals(root: string | undefined, fromId: string, toId: string, texts: string[], now: Date = new Date()): number {
+  if (fromId === toId || !texts.length) return 0;
+  if (readTextIfExists(at(root)) === null) return 0;
+  return locked(root, () => {
+    const s = read(root);
+    const map = new Map<string, string>();
+    for (const t of new Set(texts)) map.set(spanKey(fromId, t), spanKey(toId, t));
+    let moved = 0;
+    for (const a of s.recent) {
+      const to = a.fileId === fromId ? map.get(a.key) : undefined;
+      if (!to) continue;
+      a.fileId = toId; a.key = to; moved++;
+    }
+    let held = 0;
+    for (const k of [...s.never]) { const to = map.get(k); if (to && !s.never.includes(to)) { s.never.push(to); held++; } }
+    if (!moved && !held) return 0;
+    write(root, s);
+    appendDecisionRecord(root, RULE_LOG.carry, { from: fromId, to: toId, approvals: moved, never: held }, now);
+    return moved;
   });
 }
 

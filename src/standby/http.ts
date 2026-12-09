@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import {
-  Codes, OAuthError, authorizationServerMetadata, checkAuthorizeRequest, protectedResourceMetadata, readOAuthForm, registerClient, s256, sameResource, validVerifier,
+  Codes, OAuthError, authorizationServerMetadata, checkAuthorizeRequest, protectedResourceMetadata, readOAuthForm, registerClient, rememberApproved, s256, sameResource, validVerifier,
 } from '../connect/oauth.js';
 import { DEFAULT_LEASE_HOURS, MAX_LEASE_HOURS, StandbyCore } from './core.js';
 import { addressKey } from '../secure/address-key.js';
@@ -24,9 +24,11 @@ import { addressKey } from '../secure/address-key.js';
 export const ACCESS_TTL_MS = 3600_000;
 export const REFRESH_TTL_MS = 30 * 24 * 3600_000;
 const MAX_BODY = 64 * 1024;
-/** App registrations per address per hour, and from all addresses together (AUD21-11: a flood pushed out a real app mid-approval). */
-export const REGISTER_PER_HOUR = 10;
-export const REGISTER_ALL_PER_HOUR = 60;
+/*
+ * App registrations are not counted. AUD21-11 once found a flood pushing out a real app
+ * mid-approval; registration now stores nothing (connect/oauth.ts registerClient returns a signed id), so there is nothing to push out,
+ * and an hourly count could only be filled by a stranger to keep the owner's app out. The app is written down at code redemption.
+ */
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 const b64url = (b: Buffer) => b.toString('base64url');
@@ -85,6 +87,8 @@ export class TokenStore {
     this.save(list.filter(x => !(x.family === t.family && x.kind === 'access')));
     return this.issue(t.slot, clientId, t.resource, t.family);
   }
+  /** Ends one sign-in: every token of the family a code's redemption started (W6 F3). */
+  dropFamily(family: string): void { const l = this.load(); if (l.some(x => x.family === family)) this.save(l.filter(x => x.family !== family)); }
   dropSlot(slot: string): void { const l = this.load(); if (l.some(x => x.slot === slot)) this.save(l.filter(x => x.slot !== slot)); }
   revoke(token: string): void {
     const l = this.load();
@@ -113,16 +117,6 @@ export function createStandbyHttp(o: StandbyHttpOptions): http.Server {
   const tokens = new TokenStore(path.join(o.stateDir, 'tokens.json'), now);
   const codes = new Codes();
   const tickets = new Map<string, { bound: string; exp: number }>();
-  const registrations = new Map<string, number[]>();
-  const mayRegister = (from: string): boolean => {
-    const t = now();
-    let all = 0;
-    for (const [k, v] of registrations) { const r = v.filter(x => x <= t && t - x < 3600_000); if (r.length) { registrations.set(k, r); all += r.length; } else registrations.delete(k); }
-    const mine = registrations.get(from) ?? [];
-    if (mine.length >= REGISTER_PER_HOUR || all >= REGISTER_ALL_PER_HOUR) return false;
-    registrations.set(from, [...mine, t]);
-    return true;
-  };
   // The address that tried a passphrase: the last X-Forwarded-For entry, which Caddy writes itself; else the connection's own.
   const who = (req: http.IncomingMessage): string => {
     const xff = String(req.headers['x-forwarded-for'] ?? '').split(',').map(x => x.trim()).filter(Boolean);
@@ -202,7 +196,6 @@ export function createStandbyHttp(o: StandbyHttpOptions): http.Server {
       }
 
       if (p === '/oauth/register' && req.method === 'POST') {
-        if (!mayRegister(who(req))) return json(res, 429, { error: 'invalid_client_metadata', error_description: 'Too many apps registered from here in the last hour. Try again later.' }, { 'Retry-After': '3600' });
         const raw = await readBody(req);
         if (raw === null) return json(res, 413, { error: 'invalid_client_metadata' });
         let body: Record<string, unknown>;
@@ -230,7 +223,7 @@ export function createStandbyHttp(o: StandbyHttpOptions): http.Server {
           const body = ticket
             ? `<input type="hidden" name="ticket" value="${esc(ticket)}"><label for="s">Which standby connection</label><select id="s" name="slot">${slots.map(s => `<option value="${esc(s.slot)}">${esc(s.label)} (follows your Mac connection for ${esc(s.vendor)})</option>`).join('')}</select>`
             : '<label for="p">Standby passphrase</label><input id="p" name="passphrase" type="password" autocomplete="current-password" required>';
-          return page(`Connect ${checked.client.client_name}`, `${STANDBY_NOTE}${msg ? `<p><strong>${esc(msg)}</strong></p>` : ''}<p>${esc(checked.client.client_name)} asks to read your standby copy. It gets exactly what the standby connection you choose gets on your Mac, read-only. Standby connections are made on your Mac only (shrugbit standby add).</p>`
+          return page(`Connect ${checked.client.client_name}`, `${STANDBY_NOTE}${msg ? `<p><strong>${esc(msg)}</strong></p>` : ''}<p>${esc(checked.client.client_name)} asks to read your standby copy. It gets exactly what the standby connection you choose gets on your Mac, read-only. Standby connections are made on your Mac only (shrugbit standby add).</p><p>If the copy is closed, typing the passphrase here also opens it for 8 hours. You can close it sooner on this server's /open page.</p>`
             + `<form method="post" action="/oauth/authorize">${hidden}${body}<button type="submit" name="decision" value="allow">${ticket ? 'Allow' : 'Continue'}</button><button type="submit" name="decision" value="deny">Deny</button></form>`);
         };
         if (req.method === 'GET') return html(res, 200, form('', null));
@@ -266,6 +259,11 @@ export function createStandbyHttp(o: StandbyHttpOptions): http.Server {
           const f = readOAuthForm(raw, String(req.headers['content-type'] ?? ''));
           if (f.grant_type === 'authorization_code') {
             const rec = f.code ? codes.redeem(f.code) : null;
+            // A code used a second time (W6 F3, OAuth 2.1 section 4.1.3): the sign-in its first use made ends, every token of it.
+            if (!rec && f.code) {
+              const again = codes.reused(f.code);
+              if (again?.grantId) { tokens.dropFamily(again.grantId); throw new OAuthError('invalid_grant', 'the code was already used; the sign-in it made has been ended'); }
+            }
             if (!rec || rec.clientId !== f.client_id || rec.redirectUri !== f.redirect_uri || !rec.preset.startsWith('standby:')) throw new OAuthError('invalid_grant', 'the code is not valid for this app and address');
             if (!validVerifier(f.code_verifier) || s256(f.code_verifier) !== rec.challenge) throw new OAuthError('invalid_grant', 'the code verifier does not match');
             if (f.resource && !sameResource(f.resource, rec.resource)) throw new OAuthError('invalid_target', 'the code was issued for another server');
@@ -273,7 +271,11 @@ export function createStandbyHttp(o: StandbyHttpOptions): http.Server {
             const st = o.core.slotState(slot);
             if (st === 'ended') throw new OAuthError('invalid_grant', 'this standby connection was ended by its owner');
             if (st === 'paused') throw new OAuthError('invalid_grant', 'this standby connection is paused on its owner\'s Mac');
-            return json(res, 200, tokens.issue(slot, rec.clientId, rec.resource));
+            // Approved and redeemed: only now is the signed registration written down (W6 F1; registration stores nothing).
+            rememberApproved(rec.clientId, oauthRoot);
+            const family = randomBytes(12).toString('base64url');
+            codes.madeGrant(f.code, family);
+            return json(res, 200, tokens.issue(slot, rec.clientId, rec.resource, family));
           }
           if (f.grant_type === 'refresh_token') return json(res, 200, tokens.refresh(f.refresh_token ?? '', f.client_id ?? '', s => o.core.slotState(s)));
           throw new OAuthError('unsupported_grant_type', 'use authorization_code or refresh_token');

@@ -350,7 +350,10 @@ async function main() {
       if (args.includes('--with-shops')) {
         const { startShops } = await import('./demo/store.js');
         const { shrugbitHome } = await import('./home.js');
-        startShops({ shrugbitUrl: `http://localhost:${port}`, dir: `${shrugbitHome()}-shops`, boardUrl: 'http://127.0.0.1:3472' });
+        // A shop sends the person back to this vault's own host, where the browser key is taken; plain localhost if it has none.
+        const { ownHostAt } = await import('./secure/owner-call.js');
+        const own = ownHostAt(shrugbitHome(), Number(port));
+        startShops({ shrugbitUrl: own ? `http://${own}` : `http://localhost:${port}`, dir: `${shrugbitHome()}-shops`, boardUrl: 'http://127.0.0.1:3472' });
         console.log('Demo shops at http://127.0.0.1:3470 and http://127.0.0.1:3471 (they only ever receive proofs, and reward codes at checkout)');
         const { startBoard } = await import('./demand/board.js');
         const { board, ready } = startBoard({ port: 3472, dir: `${shrugbitHome()}-board`, simulatedBuyers: 40 });
@@ -393,10 +396,14 @@ async function main() {
       if (args.includes('--http')) {
         const host = flag('--host') ?? '127.0.0.1';
         if (host !== '127.0.0.1' && host !== 'localhost') {
-          console.error('WARNING: listening beyond this machine. Put HTTPS in front (Caddy or a tunnel) before any AI app connects.');
+          console.error('WARNING: listening beyond this machine. Put HTTPS in front (Caddy or a tunnel) before any AI app connects, and name its public host with --allow-host <name> (other Hosts are refused).');
         }
         const { startMcpHttp } = await import('./connect/mcp-http.js');
-        const { port } = await startMcpHttp({ port: intFlag('--port', 3457), host });
+        // Behind Caddy or a tunnel the Host is the public name: the owner declares it (--allow-host a,b) or sets SHRUGBIT_PUBLIC_URL. Any
+        // other Host is refused with 421.
+        const pubHost = process.env.SHRUGBIT_PUBLIC_URL ? (() => { try { return new URL(process.env.SHRUGBIT_PUBLIC_URL!).host; } catch { return ''; } })() : '';
+        const allowHosts = [...(flag('--allow-host') ?? '').split(','), pubHost].map(h => h.trim()).filter(Boolean);
+        const { port } = await startMcpHttp({ port: intFlag('--port', 3457), host, allowHosts });
         console.error(`Shrugbit MCP over HTTP at http://${host}:${port}/mcp (bearer token required)`);
       } else {
         const { runMcpStdio } = await import('./connect/mcp-stdio.js');

@@ -1540,6 +1540,8 @@ function registerPresence(root: string): void {
       fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
       fs.writeFileSync(f, '', { mode: 0o600 });
     }
+    // At start, entries left by processes that died without their exit hook (SIGKILL, a crash) are pruned.
+    if (last === undefined) scanPresence(dir, 32);
     presentIn.set(root, Date.now());
   } catch { /* a folder that cannot be written: this process cannot write the vault either */ }
   if (!presenceExitHooked) {
@@ -1598,14 +1600,32 @@ export function describePresence(pid: number, command: string): string {
 /**
  * Other live Shrugbit processes with this vault open, described for the owner. A dead pid, or a live pid that started at another
  * time or is not a node or Shrugbit program, counts as gone (its entry is removed); one whose start cannot be told counts as live
- * (fail closed). Names Shrugbit never writes are ignored, so a planted file never blocks anything. At most 256 entries are read.
+ * (fail closed). Names Shrugbit never writes are ignored, so a planted file never blocks anything. Every entry is read; dead pids
+ * never block, and only live pids past the ps budget are reported unchecked (scanPresence).
  */
 function othersPresent(root: string): string[] {
   const dir = path.join(root, PRESENCE_DIR);
+  try { fs.readdirSync(dir); } catch (e) { return (e as NodeJS.ErrnoException).code === 'ENOENT' ? [] : ['a Shrugbit window this one cannot check (the presence folder presence.lock cannot be read or is not a folder; remove it once every Shrugbit window is closed)']; }
+  const { others, unchecked } = scanPresence(dir, PRESENCE_PS_MAX);
+  if (unchecked) others.push(`${unchecked} more Shrugbit presence entries of running processes that were not checked (close the other Shrugbit windows and apps, then try again)`);
+  return others;
+}
+
+/** At most this many live-pid entries are timed with `ps` in one check; past it the rest count as present (fail closed). */
+const PRESENCE_PS_MAX = 256;
+
+/**
+ * Walk every presence entry (connectors killed with SIGKILL left entries behind, and the old walk read only the
+ * first 256 names and then refused every switch, even when all were dead). A dead pid costs one signal-0 probe and is removed,
+ * however many there are; only entries whose pid is alive are timed with `ps` (pid reuse: another start time, a non-Shrugbit
+ * command, or a zombie is removed too), and at most `psMax` of them. Entries past that budget are counted, never assumed gone.
+ */
+function scanPresence(dir: string, psMax: number): { others: string[]; unchecked: number } {
   let names: string[];
-  try { names = fs.readdirSync(dir); } catch (e) { return (e as NodeJS.ErrnoException).code === 'ENOENT' ? [] : ['a Shrugbit window this one cannot check (the presence folder presence.lock cannot be read or is not a folder; remove it once every Shrugbit window is closed)']; }
-  const out: string[] = [];
-  for (const n of names.slice(0, 256)) {
+  try { names = fs.readdirSync(dir); } catch { return { others: [], unchecked: 0 }; }
+  const others: string[] = [];
+  let unchecked = 0; let timed = 0;
+  for (const n of names) {
     const m = /^(\d{1,10})-(\d{1,16})$/.exec(n);
     if (!m) continue;
     const pid = Number(m[1]); const started = Number(m[2]);
@@ -1613,14 +1633,15 @@ function othersPresent(root: string): string[] {
     const gone = () => { try { fs.rmSync(path.join(dir, n), { force: true }); } catch { /* checked again next time */ } };
     if (pid <= 1 || pid === process.pid) { gone(); continue; }
     try { process.kill(pid, 0); } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'EPERM') { gone(); continue; } }
+    if (timed >= psMax) { unchecked++; continue; }
+    timed++;
     const info = processInfo(pid);
-    if (!info) { out.push(`process ${pid} (cannot be checked)`); continue; }
+    if (!info) { others.push(`process ${pid} (cannot be checked)`); continue; }
     // A finished process (a zombie) can no longer read or write: it counts as gone.
     if (info.finished || Math.abs(info.started - started) >= 2000 || !/node|shrugbit|tsx/i.test(info.command)) { gone(); continue; }
-    out.push(describePresence(pid, info.command));
+    others.push(describePresence(pid, info.command));
   }
-  if (names.length > 256 && !out.length) out.push('too many Shrugbit presence entries to check');
-  return out;
+  return { others, unchecked };
 }
 
 /**

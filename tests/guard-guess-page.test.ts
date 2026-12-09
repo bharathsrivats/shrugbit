@@ -8,7 +8,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawnSync } from 'node:child_process';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { addChestItem, chestNeedles } from '../src/chest/chest.js';
 import type { Needle } from '../src/chest/match.js';
@@ -39,7 +39,7 @@ function heldVault(server: string, encrypted = true): string {
 }
 
 describe('the Guard page and the status line', () => {
-  let root: string; let port: number; let cookie: string; let origin: string;
+  let root: string; let port: number; let cookie: string; let origin: string; let host: string;
   const HOSTILE = 'Mail <img src=x onerror=alert(1)>';
   // A fresh held vault and server for every test: the last test resets the hold, so a shared one would leave the others nothing to see.
   beforeEach(async () => {
@@ -47,13 +47,13 @@ describe('the Guard page and the status line', () => {
     port = await freePort();
     const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
     servers.push(server); await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-    origin = `http://localhost:${port}`;
+    origin = ownOriginOf(root, port); host = ownHostOf(root, port); // the key is taken on the own host only
     cookie = await letBrowserIn(port, root, '/guard'); // own host only; plain localhost gets no cookie
   });
   afterEach(async () => { const s = servers.pop(); await new Promise<void>(r => s ? s.close(() => r()) : r()); });
-  const get = (p: string) => raw(port, 'GET', p, { Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
+  const get = (p: string) => raw(port, 'GET', p, { Host: host, Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
   // The reset takes the owner (control 282): the vault passphrase, sent as the Guard page will send it.
-  const post = (headers: Record<string, string>, body: unknown) => raw(port, 'POST', '/api/guard/reset-guesses', headers, { ...(body as object), secret: 'guess page test passphrase, long enough' });
+  const post = (headers: Record<string, string>, body: unknown) => raw(port, 'POST', '/api/guard/reset-guesses', { Host: host, ...headers }, { ...(body as object), secret: 'guess page test passphrase, long enough' });
 
   it('the Guard page names the held app, inert, with the one button', async () => {
     const html = (await get('/guard')).text;
@@ -81,7 +81,7 @@ describe('the Guard page and the status line', () => {
     expect((await post({ Cookie: cookie, Origin: 'http://evil.example' }, body)).status).toBe(403);
     expect((await post({ Cookie: cookie }, body)).status).toBe(403);
     expect((await post({ Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'cross-site' }, body)).status).toBe(403);
-    expect((await raw(port, 'GET', `/api/guard/reset-guesses?server=${encodeURIComponent(HOSTILE)}`, { Cookie: cookie })).status).toBe(404);
+    expect((await raw(port, 'GET', `/api/guard/reset-guesses?server=${encodeURIComponent(HOSTILE)}`, { Host: host, Cookie: cookie })).status).toBe(404);
     expect(guessingServers(root).map(g => g.server)).toEqual([HOSTILE]);
   });
   it('the person\'s own request clears the hold, the card and the status line', async () => {

@@ -7,6 +7,7 @@ import path from 'node:path';
 import type http from 'node:http';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-wishdown-'));
 const prev = process.env.SHRUGBIT_DEMAND_BOARD;
@@ -19,8 +20,8 @@ beforeAll(async () => {
   const port = await freePort();
   ui = createUiServer({ port, mcpPort: await freePort(), root, localAuth: true });
   await new Promise<void>(r => ui.listen(port, '127.0.0.1', () => r()));
-  origin = `http://localhost:${port}`;
   cookie = `${localCookieName(port)}=${readLocalKey(root)}`;
+  origin = ownOriginOf(root, port); // the key is taken on the own host only
 }, 60_000);
 afterAll(() => { ui.close(); if (prev === undefined) delete process.env.SHRUGBIT_DEMAND_BOARD; else process.env.SHRUGBIT_DEMAND_BOARD = prev; fs.rmSync(root, { recursive: true, force: true }); });
 

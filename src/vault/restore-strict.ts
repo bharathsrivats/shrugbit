@@ -23,7 +23,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { SILOS, isSilo, type Silo } from '../context/silo.js';
-import { listNames, readLines, readTextIfExists, vaultStatus } from '../secure/vault-fs.js';
+import { exists, listNames, readLines, readTextIfExists, vaultStatus } from '../secure/vault-fs.js';
 import { revokedHere } from '../connect/revoked-tokens.js';
 import { loadState, type SentinelState } from '../sentinel/state.js';
 import { listChest, type ChestItem } from '../chest/chest.js';
@@ -31,6 +31,7 @@ import { DESTROY_REL } from '../standby/destroy-file.js';
 import { PAUSE_ALL_MARK } from '../connect/grants.js';
 import { onDeviceAnswersOnIn } from '../connect/answers-setting.js';
 import { AGENT_REWARDS_FILE, agentRewardsOnIn } from '../demand/rewards-setting.js';
+import { AUTO_CLAIM_DEFAULT } from '../demand/holder.js';
 import { loadRulesIn, parseRules, PRICING_FILE } from '../demand/rewards-pricing.js';
 import { askLinkOn } from '../phone/ask-link.js';
 import { MAX_KEPT, caretakerOn } from '../connect/caretaker.js';
@@ -193,7 +194,15 @@ function tagTeaching(v: unknown): string | null {
   if (!isObj(v) || v.v !== 1 || !Array.isArray(v.tags)) return null;
   const tags = v.tags.map(t => (isObj(t) ? [t.id, t.name, t.description, t.silo, strs(t.examples)] : null));
   const teach = isObj(v.teach) ? Object.keys(v.teach).sort().flatMap(k => { const e = strs((v.teach as Record<string, unknown>)[k]); return e.length ? [[k, e]] : []; }) : [];
-  return JSON.stringify([tags, teach]);
+  // The lines taps taught (tags.ts `lessons`) teach the tag layer too, so a difference in them is a difference in teaching.
+  // A value that is there but not an object of lists cannot be compared: unreadable (the connections limited to tags come back paused).
+  if (v.lessons !== undefined && !isObj(v.lessons)) return null;
+  const lessons = isObj(v.lessons) ? Object.keys(v.lessons).sort().flatMap(k => {
+    const l = (v.lessons as Record<string, unknown>)[k];
+    const e = Array.isArray(l) ? l.flatMap(x => (isObj(x) && typeof x.t === 'string' && typeof x.n === 'string' ? [[x.t, x.n]] : [])) : [];
+    return e.length ? [[k, e]] : [];
+  }) : [];
+  return JSON.stringify(lessons.length ? [tags, teach, lessons] : [tags, teach]);
 }
 
 /**
@@ -532,7 +541,22 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
   if (out.has('helper-locked.json')) { out.set('helper-locked.json', toBytes({ on: false, at })); rep.tightened.push('Helper: locked areas off. A restore never turns them on.'); }
   if (out.has('helper-suggestions.json')) out.set('helper-suggestions.json', toBytes({ v: 1, items: {} }));
   // Its standing rules (connect/helper-rule.ts; a loosening the person grants per tag): a restore never brings one back, nor the list of what a rule approved.
-  if (out.has('helper-rule.json')) { out.set('helper-rule.json', toBytes({ v: 1, grants: {}, recent: [], never: [] })); rep.tightened.push('Helper: standing rules off. A restore never turns one on.'); }
+  // Its "never again" list (a restore emptied it, so a rule granted again could approve a sentence the person had
+  // taken back): it is a deny list, so the restored vault keeps every key either vault holds. Unsealed is fine: read keeps it as is.
+  if (out.has('helper-rule.json') || cur) {
+    const neverOf = (v: unknown): string[] => (isObj(v) && Array.isArray(v.never) ? v.never.filter((k): k is string => typeof k === 'string') : []);
+    const never = new Set(out.has('helper-rule.json') ? neverOf(asJson(out.get('helper-rule.json'))) : []);
+    const had = out.has('helper-rule.json');
+    let curNever = 0;
+    if (cur) {
+      const r = readCurJson(cur, 'helper-rule.json');
+      if (r.ok) { for (const k of neverOf(r.value)) { if (!never.has(k)) curNever++; never.add(k); } }
+      else rep.mayLoosen.push('Helper: the standing rules of the Shrugbit you use now could not be read, so sentences you took back from a rule since the backup are not known here. A rule granted again may suggest them.');
+    } else if (mode === 'locked') rep.mayLoosen.push('Helper: sentences you took back from a standing rule since the backup are not known here, because the Shrugbit you use now is locked.');
+    if (had || never.size) out.set('helper-rule.json', toBytes({ v: 1, grants: {}, recent: [], never: [...never] }));
+    if (had) rep.tightened.push('Helper: standing rules off. A restore never turns one on.');
+    if (curNever) rep.tightened.push(`Helper: ${plural(curNever, 'sentence')} you took back from a standing rule after the backup ${curNever === 1 ? 'is' : 'are'} never approved by a rule again.`);
+  }
   if (mode !== 'none' && cur) {
     let named: string | null = null;
     try { named = readCur(cur, 'helper-model.json'); } catch { named = null; }
@@ -590,6 +614,29 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
       if (said.length) rep.tightened.push(mode === 'compared' ? `Tags: ${said.join(' and ')}, as you have it now.` : `Tags: ${said.join(' and ')}: your current vault could not be read, so the stricter setting is kept; change it on the Tags page if you want.`);
     }
   }
+  // A line a tap taught comes back only with its note. A lesson whose note is not a live note of the restored vault (put
+  // in the Trash since the backup, so merged into the Trash above, or not in the backup at all) is dropped, so its text is not written back
+  // into the tag layer where trashing could no longer take it out. Every mode. Dropping one only takes the tag layer back toward what it
+  // knew before the tap; the connections limited to tags are paused whenever the teaching differs (pauseForTags).
+  if (out.has('tags.json')) {
+    const bj = asJson(out.get('tags.json'));
+    if (isObj(bj) && isObj(bj.lessons)) {
+      const live = new Set([...out.keys()].flatMap(rel => { const m = /^context\/([^/]+)\.(md|markdown|txt)$/i.exec(rel); return m && !m[1].startsWith('.') ? [m[1]] : []; }));
+      let dropped = 0;
+      const next: Record<string, unknown[]> = {};
+      for (const [k, l] of Object.entries(bj.lessons)) {
+        const keep = Array.isArray(l) ? l.filter(x => isObj(x) && typeof x.n === 'string' && live.has(x.n)) : [];
+        dropped += (Array.isArray(l) ? l.length : 0) - keep.length;
+        if (keep.length) next[k] = keep;
+      }
+      if (dropped) {
+        const { lessons: _l, ...rest } = bj;
+        out.set('tags.json', toBytes(Object.keys(next).length ? { ...rest, lessons: next } : rest, true));
+        rep.tightened.push(`Tags: ${dropped === 1 ? 'a line' : `${dropped} lines`} your taps taught came from notes that are not in the restored vault (in the Trash or gone), so ${dropped === 1 ? 'it is' : 'they are'} not restored.`);
+      }
+    }
+  }
+
   // The RX release: an experimental opt-in that a restore never turns on by itself. It
   // comes back on only when both the backup and the vault in use have it on by the person's own setting; a new computer, a vault in use
   // that is locked, damaged, or does not say on, and any odd value in the backup: off (the key is dropped, which reads as off). Every mode.
@@ -658,6 +705,8 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
         const stored = (isObj(bj) ? bj : { v: 1, items: [] }) as { v: 1; n?: number; items: ChestItem[] };
         const items = stored.items.map(i => ({ ...i }));
         let added = 0; let askTightened = 0;
+        // Deleted since the backup: kept in the chest (it only protects), but apps may not ask about it again (control 229).
+        for (const b of items) if (b.ask && !curItems.some(c => c.id === b.id)) { delete b.ask; askTightened++; }
         for (const c of curItems) {
           const b = items.find(i => i.id === c.id);
           if (!b) { items.push({ ...c }); added++; continue; }
@@ -772,6 +821,85 @@ export function planStrictRestore(files: Map<string, Buffer>, current: string | 
         if (cur) rep.tightened.push(`App notes: ${plural(gone, 'note for an app', 'notes for apps')} deleted or changed after the backup ${gone === 1 ? 'is' : 'are'} not served again until you save ${gone === 1 ? 'it' : 'them'} again.`);
         else rep.mayLoosen.push(`App notes: ${plural(gone, 'note for an app', 'notes for apps')} from the backup ${gone === 1 ? 'was' : 'were'} set aside, because the Shrugbit you use now could not be read to check them. Save ${gone === 1 ? 'it' : 'them'} again on the Profile page.`);
       }
+    }
+  }
+
+  // App notebooks: a notebook the person emptied or put back to an earlier version after the backup
+  // stays as they left it; one gone from the vault in use (its connection ended or removed) does not come back; one that cannot be
+  // read there is set aside (fail closed). Only the person's own changes count (versions written "by user" after the backup's last);
+  // an app's own later writes change nothing here, so the backup's notebook is kept as it was.
+  {
+    const ids = [...new Set([...out.keys()].map(r => /^slices\/(g_[0-9a-f]{12})\//.exec(r)?.[1]).filter((x): x is string => !!x))];
+    let kept = 0; let gone = 0; let aside = 0;
+    const drop = (gid: string) => { for (const k of [...out.keys()]) if (k.startsWith(`slices/${gid}/`)) out.delete(k); };
+    const versionsOf = (raw: string): Array<{ v: number; by: unknown }> => raw.split('\n').flatMap(l => { try { const e = JSON.parse(l) as { v?: unknown; by?: unknown }; return Number.isSafeInteger(e.v) ? [{ v: e.v as number, by: e.by }] : []; } catch { return []; } });
+    for (const gid of ids) {
+      if (!cur) {
+        // No vault to compare: the connections come back paused (above), and the person resumes each one knowingly.
+        if (mode === 'locked') { drop(gid); aside++; }
+        continue;
+      }
+      // A log of lines (sealed line by line in an encrypted vault): read as Shrugbit reads it (slices.ts readVersions).
+      let curRaw: string | null;
+      try {
+        const f = path.join(cur, 'slices', gid, 'versions.jsonl');
+        curRaw = exists(f) ? `${readLines(f).filter(l => l.trim()).join('\n')}\n` : null;
+      } catch { drop(gid); aside++; continue; }
+      if (curRaw === null) { drop(gid); gone++; continue; }
+      const bRaw = out.get(`slices/${gid}/versions.jsonl`);
+      const bMax = bRaw ? versionsOf(bRaw.toString('utf8')).reduce((m, e) => Math.max(m, e.v), 0) : 0;
+      if (!versionsOf(curRaw).some(e => e.v > bMax && e.by === 'user')) continue;
+      // The person's notebook as it is now, file for file.
+      let files: Array<[string, string]>;
+      try {
+        const vNames = listNames(path.join(cur, 'slices', gid, 'v')).names.filter(n => /^\d{6}\.md$/.test(n));
+        files = [['versions.jsonl', curRaw]];
+        const c = readCur(cur, `slices/${gid}/current.md`);
+        if (c !== null) files.push(['current.md', c]);
+        for (const n of vNames) { const t = readCur(cur, `slices/${gid}/v/${n}`); if (t !== null) files.push([`v/${n}`, t]); }
+      } catch { drop(gid); aside++; continue; }
+      drop(gid);
+      for (const [rel, t] of files) out.set(`slices/${gid}/${rel}`, Buffer.from(te.encode(t)));
+      kept++;
+    }
+    if (kept) rep.tightened.push(`App notebooks: ${plural(kept, 'notebook')} you emptied or put back to an earlier version after the backup ${kept === 1 ? 'stays' : 'stay'} as you left ${kept === 1 ? 'it' : 'them'}.`);
+    if (gone) rep.tightened.push(`App notebooks: ${plural(gone, 'notebook')} removed after the backup ${gone === 1 ? 'does' : 'do'} not come back.`);
+    if (aside) rep.mayLoosen.push(`App notebooks: ${plural(aside, 'notebook')} from the backup ${aside === 1 ? 'was' : 'were'} set aside, because the Shrugbit you use now could not be read to check ${aside === 1 ? 'it' : 'them'}. The app starts ${aside === 1 ? 'it' : 'them'} again empty.`);
+  }
+
+  // Wishes and rewards (it had no step, so "Claim rewards automatically" turned off after the backup came
+  // back on, and a wish withdrawn or switched off could be sent again). Compared: the switch is on only if both vaults have it on; a wish
+  // the vault in use no longer has does not come back; a wish is shared only if both share it. Not comparable (locked or unreadable): the
+  // switch is off and no wish is shared until the person turns them on. A fresh computer keeps the backup's (nothing to compare).
+  if (out.has('demand.json') && mode !== 'none') {
+    const bj = asJson(out.get('demand.json'));
+    if (isObj(bj)) {
+      const on = (v: unknown) => v !== false && (v === true || AUTO_CLAIM_DEFAULT);
+      const bw = Array.isArray(bj.wishes) ? (bj.wishes as Array<Record<string, unknown>>).filter(isObj) : [];
+      const r = cur ? readCurJson(cur, 'demand.json') : { ok: false as const };
+      let wishes: Array<Record<string, unknown>>;
+      let auto: boolean;
+      let dropped = 0; let unshared = 0;
+      if (r.ok && (r.value === undefined || isObj(r.value))) {
+        const cj = r.value as Record<string, unknown> | undefined;
+        const cw = new Map((cj && Array.isArray(cj.wishes) ? (cj.wishes as unknown[]).filter(isObj) as Array<Record<string, unknown>> : []).map(w => [w.id, w]));
+        auto = on(bj.autoClaim) && on(cj?.autoClaim);
+        wishes = bw.flatMap(w => {
+          const c = cw.get(w.id);
+          if (!c) { dropped++; return []; }
+          const share = w.share === true && c.share === true;
+          if (w.share === true && !share) unshared++;
+          return [{ ...w, share }];
+        });
+        if (on(bj.autoClaim) && !auto) rep.tightened.push('Rewards: "Claim rewards automatically" stays off, as you turned it off after the backup.');
+        if (dropped) rep.tightened.push(`Wishes: ${plural(dropped, 'wish', 'wishes')} you deleted after the backup ${dropped === 1 ? 'does' : 'do'} not come back.`);
+        if (unshared) rep.tightened.push(`Wishes: ${plural(unshared, 'wish', 'wishes')} you switched off after the backup ${unshared === 1 ? 'stays' : 'stay'} off.`);
+      } else {
+        auto = false;
+        wishes = bw.map(w => { if (w.share === true) unshared++; return { ...w, share: false }; });
+        rep.mayLoosen.push('Wishes and rewards: those of the Shrugbit you use now could not be read, so "Claim rewards automatically" and every wish come back switched off. Turn on the ones you want.');
+      }
+      out.set('demand.json', toBytes({ ...bj, wishes, autoClaim: auto }));
     }
   }
 

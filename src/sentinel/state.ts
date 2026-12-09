@@ -769,6 +769,34 @@ export function holdLaterDecisions(root: string | undefined, fromId: string, id:
   return addHolds(root, state, id, [...later].map(k => of.get(k)!), 'held-put-back', now);
 }
 
+/**
+ * Put back re-judges the person's filings: a line of a note back from Trash whose filing names a tag (`tags` or
+ * `sub`) that `stale` says no longer means what it meant (deleted, or now in another area than the line was filed in), or that a
+ * 'tag-area' change recorded since `since` (the moment it went to Trash) moved, is kept private until the person files it again.
+ * A decisions log that cannot be read counts as one that names every tag. Returns how many lines were held.
+ */
+export function holdStaleTagFilings(root: string | undefined, id: string, texts: string[], since: string, stale: (tag: string, u: UserDecision) => boolean, now = new Date()): number {
+  const { state, damaged } = loadState(root);
+  if (damaged) return 0;
+  const moved = new Set<string>();
+  let all = false;
+  try {
+    for (const l of readLines(sentinelPaths(root).decisions)) {
+      if (!l.includes('"tag-area"')) continue;
+      let e: { ts?: unknown; type?: unknown; data?: { tag?: unknown; from?: unknown; to?: unknown } };
+      try { e = JSON.parse(l) as typeof e; } catch { continue; }
+      if (e.type === 'tag-area' && typeof e.ts === 'string' && (!since || e.ts > since) && typeof e.data?.tag === 'string' && e.data.from !== e.data.to) moved.add(e.data.tag);
+    }
+  } catch { all = true; }
+  const keys = [...new Set(texts)].map(t => spanKey(id, t)).filter(k => {
+    const u = state.user[k];
+    if (!u || u.hold) return false;
+    const named = [...(u.tags ?? []), ...(u.sub ? [u.sub] : [])];
+    return named.some(t => all || moved.has(t) || stale(t, u));
+  });
+  return addHolds(root, state, id, keys, 'held-put-back-tag', now);
+}
+
 function addHolds(root: string | undefined, state: SentinelState, id: string, keys: string[], type: string, now: Date): number {
   const open = keys.filter(k => !state.user[k]?.hold);
   if (!open.length) return 0;

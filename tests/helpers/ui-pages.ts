@@ -9,6 +9,7 @@
  * points the product at a stand-in model server and an empty workspace list, so a page says the same thing on every computer.
  */
 import fs from 'node:fs';
+import { expect } from 'vitest';
 import os from 'node:os';
 import path from 'node:path';
 import { startWalkthrough } from '../../src/demo/walkthrough.js';
@@ -53,7 +54,9 @@ export async function openPractice(ports?: { ui: number; mcp: number; board: num
   const home = process.env.SHRUGBIT_HOME ?? '';
   // The practice pages ask for the browser key: arrive through the key link, as a browser does, and carry its cookie.
   const { cookie } = await letBrowserInByLink(w.openUrl);
+  // The key is taken only on the own host: the practice vault's address names it (src/demo/walkthrough.ts).
   const origin = new URL(w.url).origin;
+  expect(new URL(origin).hostname).toMatch(/^[0-9a-f]{32}\.localhost$/);
   const get = async (route: string) => { const r = await fetch(origin + route, { headers: { Cookie: cookie }, redirect: 'manual' }); return { status: r.status, text: await r.text() }; };
   const post = async (route: string, body: unknown, headers: Record<string, string> = {}) => {
     const r = await fetch(origin + route, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin, Cookie: cookie, ...headers }, body: JSON.stringify(body) });

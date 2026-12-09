@@ -40,6 +40,7 @@ import { Sessions, TrustedDevices } from '../../src/secure/session.js';
 import { ConnectionWindow } from '../../src/phone/window.js';
 import { createPublicEntry } from '../../src/phone/public-entry.js';
 import { freeIn, listenIn, outgoingTripwire, request, type Res } from './helpers.js';
+import { ownHostOf } from '../helpers/own-host-open.js';
 
 const METHODS = ['GET', 'POST', 'HEAD', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'];
 /** Routes run last: they lock the vault, pause every app, or remove what the pages show. */
@@ -110,8 +111,8 @@ describe('4. every answer of the vault server carries the floor', () => {
     const server = createUiServer({ port, mcpPort, root, localAuth: true, appConfigs: {} });
     servers.push(server);
     await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-    const host = `localhost:${port}`;
     const cookie = `${localCookieName(port)}=${readLocalKey(root)}`;
+    const host = ownHostOf(root, port); // the key is taken on the own host only
     const relock = async () => { await request(port, 'POST', '/api/vault/unlock', { headers: { Host: host, Cookie: cookie, Origin: `http://${host}` }, body: { secret: PASS } }); };
     const s = await sweep('local, with the key', port, { Host: host, Cookie: cookie, Accept: 'text/html' }, false, { origin: `http://${host}`, relock });
     expect(s.gaps, s.gaps.slice(0, 30).join('\n')).toEqual([]);

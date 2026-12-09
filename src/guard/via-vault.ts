@@ -61,7 +61,7 @@ export function runGuardViaVault(opts: GuardOptions & { command: string; args: s
     } catch { return null; }
   };
   const open = async (): Promise<boolean> => {
-    const o = await post('/api/guard/open', { name: opts.name, allowMedia: opts.allowMedia, allowAreas: opts.allowAreas, trustDestinations: opts.trustDestinations, allowSecretsOut: opts.allowSecretsOut, maxAnswerKb: opts.maxAnswerKb, noAsk: opts.noAsk });
+    const o = await post('/api/guard/open', { name: opts.name, allowMedia: opts.allowMedia, allowAreas: opts.allowAreas, trustDestinations: opts.trustDestinations, allowSecretsOut: opts.allowSecretsOut, maxAnswerKb: opts.maxAnswerKb, noAsk: opts.noAsk !== false });
     refusal = o && o.status === 503 ? 'Shrugbit cannot check its protections right now, so Shrugbit Guard passes nothing. The person can see why in Shrugbit.' : null;
     if (!o || o.status !== 200 || typeof o.json.session !== 'string') return false;
     const fresh = o.json.session;

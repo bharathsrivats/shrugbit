@@ -6,8 +6,8 @@
 #
 # To add a line for another computer: install there with a line missing (so the module is built from source), or take the
 # file from the package's own GitHub release, and print the line with these two commands, run in the built folder:
-# node -p 'let v; try { v = require("./node_modules/better-sqlite3/package.json").version } catch { v = require("./package-lock.json").packages["node_modules/better-sqlite3"].version }; [v, process.platform === "linux" && !process.report.getReport.header.glibcVersionRuntime ? "linuxmusl": process.platform, process.arch, process.versions.modules].join(" ")'
-# shasum -a 256 node_modules/better-sqlite3/build/Release/better_sqlite3.node
+#   node -p 'let v; try { v = require("./node_modules/better-sqlite3/package.json").version } catch { v = require("./package-lock.json").packages["node_modules/better-sqlite3"].version }; [v, process.platform === "linux" && !process.report.getReport().header.glibcVersionRuntime ? "linuxmusl" : process.platform, process.arch, process.versions.modules].join(" ")'
+#   shasum -a 256 node_modules/better-sqlite3/build/Release/better_sqlite3.node
 # A new better-sqlite3 version in package-lock.json needs new lines; until it has them, every computer builds from source.
 #
 # Recorded lines (where each one came from is said above it).

@@ -24,7 +24,7 @@ import { readChain } from '../src/sentinel/chain.js';
 import { sentinelPaths } from '../src/sentinel/state.js';
 import { readLines } from '../src/secure/vault-fs.js';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { guardView, renderGuard } from '../src/ui/guard.js';
 import { elements, find, read, viewText } from './helpers/html-view.js';
 import { freePort } from './helpers/ports.js';
@@ -229,14 +229,15 @@ describe('the cases the review found missing', () => {
     // The cookie is set on the own host only; the same link on plain localhost gets none.
     const cookie = await letBrowserIn(port, root, '/');
     expect(cookie).toMatch(/^shrugbit_local_\d+=[0-9a-f]{64}$/);
+    const own = { Host: ownHostOf(root, port), Cookie: cookie }; // the key is taken on the own host only
     for (const route of ['/api/guard/allow-once', '/api/guard/keep-blocked', '/api/guard/cancel-once']) {
       const body = { server: 'Mail', tool: 'send_email', value: ADDR };
       expect((await post(port, route, body)).status, `${route} without the key`).toBeGreaterThanOrEqual(400);
-      expect((await post(port, route, body, { Cookie: cookie, Origin: 'http://evil.example' })).status, `${route} from another site`).toBeGreaterThanOrEqual(400);
+      expect((await post(port, route, body, { ...own, Origin: 'http://evil.example' })).status, `${route} from another site`).toBeGreaterThanOrEqual(400);
     }
     expect(dest.openPasses(root)).toEqual([]);
     expect(fs.existsSync(path.join(root, 'guard', 'kept-blocked.jsonl'))).toBe(false);
     // The same call with the key and the app's own Origin is answered (the refusals above were not for another reason).
-    expect((await post(port, '/api/guard/allow-once', { server: 'Mail', tool: 'send_email', value: ADDR }, { Cookie: cookie })).status).toBe(200);
+    expect((await post(port, '/api/guard/allow-once', { server: 'Mail', tool: 'send_email', value: ADDR }, { ...own, Origin: ownOriginOf(root, port) })).status).toBe(200);
   });
 });

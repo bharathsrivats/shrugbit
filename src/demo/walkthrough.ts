@@ -47,12 +47,12 @@ export async function startWalkthrough(fixed?: { ui: number; mcp: number; board:
   const { addItem, updateItem } = await import('../context/vault.js');
   const { LOCKED_SILOS } = await import('../context/silo.js');
   const { analyzeVault } = await import('../sentinel/analyze.js');
-  const { recordUser } = await import('../sentinel/state.js');
+  const { recordAnswers } = await import('../sentinel/one-answer.js');
   const { createGrant } = await import('../connect/grants.js');
   const { laneInput } = await import('../connect/lanes.js');
   const { handleMcp } = await import('../connect/mcp.js');
   const { createUiServer } = await import('../server.js');
-  const { ensureLocalKey, openLink } = await import('../secure/local-key.js');
+  const { ensureLocalKey, localOrigin, openLink, readLocalHost } = await import('../secure/local-key.js');
   const { startMcpHttp } = await import('../connect/mcp-http.js');
   const { startBoard } = await import('../demand/board.js');
   const { startShops } = await import('../demo/store.js');
@@ -74,7 +74,7 @@ export async function startWalkthrough(fixed?: { ui: number; mcp: number; board:
     const added = addItem({ kind: 'note', text, share: locked ? 'private' : 'personal' }, home);
     updateItem(added.id, { silo: silo as never, siloBy: 'user' }, home);
   }
-  for (const an of analyzeVault(home)) for (const s of an.spans) { const n = notes.find(x => x[0] === s.text); if (n) recordUser(home, an.file.id, s.key, { silo: n[1] as never, sub: n[2] }); }
+  for (const an of analyzeVault(home)) for (const s of an.spans) { const n = notes.find(x => x[0] === s.text); if (n) recordAnswers(home, [{ fileId: an.file.id, key: s.key, d: { silo: n[1] as never, sub: n[2] } }], { refuse: 'all' }); }
 
   const planner = createGrant({ vendor: 'Planner', kinds: ['note', 'about'], shares: ['personal'], silos: ['interests', 'style'], days: 30 }, home);
   const reader = createGrant({ vendor: 'Second Brain', kinds: ['note', 'about'], shares: ['personal'], silos: ['shopping', 'interests'], days: 30 }, home);
@@ -96,14 +96,19 @@ export async function startWalkthrough(fixed?: { ui: number; mcp: number; board:
   const started = startBoard({ port: board, dir: path.join(home, '..', `${path.basename(home)}-board`), id: `http://127.0.0.1:${board}`, simulatedBuyers: 40 });
   await started.ready;
   started.board.ensureDemoOffers({ checkouts: { 'Maple & Pine': `http://127.0.0.1:${s1}/checkout` } });
-  const shops = startShops({ dir: path.join(home, '..', `${path.basename(home)}-shops`), ports: [s1, s2], boardUrl: `http://127.0.0.1:${board}`, shrugbitUrl: `http://localhost:${ui}` });
+  // The browser key is taken only on the vault's own host: the page address and the shops' way back both name it.
+  const openKey = ensureLocalKey(home);
+  const ownHost = readLocalHost(home);
+  if (!ownHost) throw new Error('the practice vault has no own host name');
+  const own = localOrigin(ownHost, ui);
+  const shops = startShops({ dir: path.join(home, '..', `${path.basename(home)}-shops`), ports: [s1, s2], boardUrl: `http://127.0.0.1:${board}`, shrugbitUrl: own });
   const mcpServer = await startMcpHttp({ port: mcp, root: home, uiUrl: `http://127.0.0.1:${ui}` });
   const uiServer = createUiServer({ port: ui, mcpPort: mcp, root: home, localAuth: true });
     await new Promise<void>(res => uiServer.listen(ui, '127.0.0.1', () => res()));
     return {
-      // The host the key link sets its cookie for (localhost): every page and every shop redirect uses it, so the cookie goes with each hop.
-      url: `http://localhost:${ui}`,
-      openUrl: openLink(ui, ensureLocalKey(home)),
+      // The own host the key link ends on and sets its cookie for: every page and every shop redirect uses it, so the cookie goes with each hop.
+      url: own,
+      openUrl: openLink(ui, openKey),
       ports: { ui, mcp, board, shops: [s1, s2] },
       close: async () => { for (const s of [uiServer, mcpServer.server, started.server, ...shops]) await new Promise<void>(res => { (s as { closeAllConnections?: () => void }).closeAllConnections?.(); s.close(() => res()); }); // The Iron Chest checks what apps asked a moment after the reply; those checks write their record into the vault. Finish them now,
       // while the folder is still there, or they put it back after it is removed.

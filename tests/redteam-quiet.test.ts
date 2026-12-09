@@ -47,6 +47,7 @@ import { createGrant, loadGrants, revokeGrant, type Grant } from '../src/connect
 import { lookedFor, settleLooks } from '../src/review/wanted.js';
 import { KINDS } from '../src/context/doc.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 void [ASK_TIMEOUT_MS, approvedFor, listHolds];
 
@@ -63,7 +64,8 @@ const port = () => { if (nextPort > 4899) throw new Error('out of red-team ports
 type M = Record<string, any>;
 const ELICIT = { elicitation: { form: {} } };
 function open(root: string, name = 'Mail', opts: { noAsk?: boolean } = {}, tool = 'send_email') {
-  const c = new GuardCore({ root, name, ...opts });
+  // Asking in the app is the person's opt-in since 2026-12-08 (F7).
+  const c = new GuardCore({ root, name, noAsk: false, ...opts });
   c.fromClient({ jsonrpc: '2.0', id: 'i', method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: ELICIT, clientInfo: { name: 'app', version: '1' } } });
   c.fromServer({ jsonrpc: '2.0', id: 'i', result: { protocolVersion: '2025-11-25', capabilities: { tools: {} }, serverInfo: { name: 'mail', version: '1' } } });
   c.fromClient({ jsonrpc: '2.0', id: 'l', method: 'tools/list', params: {} });
@@ -978,7 +980,7 @@ describe('7. The real `shrugbit serve`', () => {
     fake.delay.chat = 60_000;
     try {
       const s = await serve(root, { SHRUGBIT_OLLAMA_URL: fake.url });
-      const origin = `http://127.0.0.1:${s.ui}`;
+      const origin = ownOriginOf(root, s.ui); // the key is taken on the own host only
       const key = readLocalKey(root)!;
       const headers = { 'Content-Type': 'application/json', Origin: origin, Cookie: `${localCookieName(s.ui)}=${key}` };
       const convs = Array.from({ length: 300 }, (_, i) => ({ title: `Conversation ${i}`, turns: [{ user: `I am planning trip number ${i} to the Columbia Gorge.`, reply: 'Sounds lovely.' }, { user: 'Plan a weekend there.', reply: 'Here is a plan.' }] }));

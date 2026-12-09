@@ -1,6 +1,6 @@
 #!/bin/sh
 # Make the release archive that install.sh and deploy/cloud-init.yaml take, and print its SHA-256.
-# sh scripts/package-release.sh -> build/release/shrugbit-<version>.tar.gz
+#   sh scripts/package-release.sh -> build/release/shrugbit-<version>.tar.gz
 # The archive holds the source, the lockfile and the deploy kit; not node_modules, builds, demo data or test results
 # (scripts/export-rules.sh lists anything else kept out).
 # Reproducible: the same commit gives the same archive, byte for byte, on the same kind of system. Every entry carries the commit's

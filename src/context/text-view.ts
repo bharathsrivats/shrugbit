@@ -1,0 +1,266 @@
+/**
+ * One normalized view of a text, for the deterministic rules only. The rules read raw text, so
+ * ordinary written forms slipped past them: a typographic apostrophe ("I’m gay."), Markdown emphasis ("_metformin_",
+ * "**password**"), a hard line wrap, a double space or a tab inside a phrase or a card number, decomposed accents (NFD), soft
+ * hyphens and variation selectors, full-width or maths letters, one Cyrillic letter inside a Latin word.
+ *
+ * This file builds a copy of the text with those forms undone, and a map from every character of the copy back to the stretch of
+ * the original it came from. Every rule runs on the original AND on this copy, and the findings are joined (`withView`), so a
+ * form caught today is still caught: the view can only make a text stricter. The stored and delivered text is never changed;
+ * the view exists only while a rule reads it.
+ *
+ * What the view does, in order:
+ * 1. HTML that hides a word: comments are dropped, inline tags (<b>, <em>, <code>, <span>...) are dropped, block tags and
+ * <br> read as a space, a few named and every numeric entity are decoded.
+ * 2. Each character with its combining marks is put in NFKC form (NFC composition, then compatibility letters and digits:
+ * full-width, maths letters, ligatures).
+ * 3. Default-ignorable characters are dropped (soft hyphen, zero-width characters, joiners, variation selectors, U+034F,
+ * U+061C, fillers, tag characters).
+ * 4. Curly quotes and apostrophes become ' and ", every dash and the minus sign become -.
+ * 5. A run of whitespace becomes one space. A single line break counts as a wrap, and so becomes a space, only when the next
+ * line starts in lower case or a digit follows a digit, and never before a list item, quote, heading or table row; two or
+ * more line breaks stay a paragraph break.
+ * 6. Markdown markers are dropped: every * and `, runs of ~, and an _ that is not between two letters or digits (so snake_case,
+ * sk_live_ and AKIA keys with _ keep theirs).
+ * 7. In a word that mixes Latin letters with Cyrillic or Greek look-alikes, the look-alikes become Latin.
+ *
+ * Every regular expression here is bounded, and the whole build is one pass over the text.
+ */
+
+import { extraView } from './text-view-extra.js';
+export { extraView } from './text-view-extra.js';
+
+/** Cyrillic and Greek letters that look like Latin ones. The instruction rules (sentinel/detect.ts) use the same table. */
+export const HOMOGLYPH: Record<string, string> = {
+  'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'һ': 'h', 'к': 'k', 'м': 'm', 'т': 't', 'в': 'b', 'н': 'h',
+  'А': 'A', 'Е': 'E', 'О': 'O', 'Р': 'P', 'С': 'C', 'Х': 'X', 'І': 'I', 'К': 'K', 'М': 'M', 'Т': 'T', 'В': 'B', 'Н': 'H',
+  'ο': 'o', 'α': 'a', 'ε': 'e', 'ι': 'i', 'κ': 'k', 'ν': 'v', 'ρ': 'p', 'τ': 't', 'υ': 'u', 'χ': 'x', 'Ο': 'O', 'Α': 'A', 'Ε': 'E', 'Ι': 'I', 'Κ': 'K', 'Ρ': 'P', 'Τ': 'T',
+};
+
+const FOLD: Record<string, string> = {
+  '\u2018': "'", '\u2019': "'", '\u201A': "'", '\u201B': "'", '\u2032': "'", '\u02BC': "'", '\u00B4': "'", '`': '`',
+  '\u201C': '"', '\u201D': '"', '\u201E': '"', '\u201F': '"', '\u2033': '"', '\u00AB': '"', '\u00BB': '"',
+  '\u2010': '-', '\u2011': '-', '\u2012': '-', '\u2013': '-', '\u2014': '-', '\u2015': '-', '\u2212': '-', '\uFE58': '-', '\uFE63': '-', '\uFF0D': '-',
+};
+const ENTITY: Record<string, string> = { shy: '­', nbsp: ' ', zwj: '‍', zwnj: '‌', zwsp: '​', zerowidthspace: '​', nobreak: '⁠', wordjoiner: '⁠', invisibletimes: '⁢', invisiblecomma: '⁣', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hyphen: '‐', dash: '‐', thinsp: ' ', ensp: ' ', emsp: ' ', numsp: ' ', puncsp: ' ', hairsp: ' ' };
+
+/**
+ * Dropped from the view: default-ignorable and format characters, C0 and C1 controls other than tab, line
+ * feed, carriage return, vertical tab and form feed, the braille blank, and the interlinear annotation and object replacement marks.
+ */
+const DROP = /[\p{Default_Ignorable_Code_Point}\p{Cf}\u0000-\u0008\u000E-\u001F\u007F-\u009F⠀￹-￼]/u;
+const MARK = /\p{M}/u;
+/** A letter a combining mark inside a word is dropped after: Latin, Greek or Cyrillic (other scripts need their marks), or a digit. */
+const MARK_HOST = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}0-9]/u;
+/** A character that belongs to the one before it: a combining mark, or a Hangul vowel or final consonant written apart (NFD). */
+const JOINS = /[\p{M}ᅠ-ᇿ]/u;
+const HTML_BREAK = /<(?:br|\/?(?:p|div|li|tr|td|th|h[1-6]|blockquote))\b[^<>]{0,100}>/iy;
+const HTML_INLINE = /<\/?(?:b|i|u|s|q|em|strong|del|ins|mark|code|span|small|big|sup|sub|font|tt|kbd|var|samp|abbr|a|wbr|cite|label|bdi|bdo|ruby|rt|rp|dfn|time|data|nobr)\b[^<>]{0,200}>/iy;
+/** A numeric entity with or without its semicolon and with any leading zeros, or a named one with its semicolon. */
+const HTML_NUMERIC = /&#(?:[xX]0{0,20}([0-9a-fA-F]{1,6})|0{0,20}(\d{1,7}));?/y;
+const HTML_NAMED = /&([a-zA-Z]{2,20});/y;
+/**
+ * The HTML comment markers, joined at run time (lane T): esbuild prints an escaped literal, and folds a sum of strings, back into the
+ * characters themselves, and a page that inlines this code must not hold the comment opener (scripts/inline-page.ts refuses it).
+ */
+const COMMENT_OPEN = ['<', '!', '-', '-'].join('');
+const COMMENT_CLOSE = ['-', '-', '>'].join('');
+/** Nothing for the view to undo: printable ASCII with single spaces and no marker characters. */
+const PLAIN = /^[\x20-\x25\x27-\x29\x2b-\x3b\x3d\x3f-\x5e\x61-\x7d]*$/;
+
+export interface TextView {
+  /** The normalized copy. */
+  s: string;
+  /** For the copy's character i: where its stretch of the original starts and ends. */
+  from: number[];
+  to: number[];
+}
+
+/**
+ * The normalized view of a text, or null when it would be the text itself. `joinLines: false` keeps every line break as one: for
+ * the rules that read line by line (the password line rule, the credential shapes) and for the money rule, whose sentence ends at
+ * a short line by design (silo.ts `wrapsInto`).
+ */
+export function normalView(text: string, opts: { joinLines?: boolean } = {}): TextView | null {
+  const join = opts.joinLines !== false;
+  if (PLAIN.test(text) && !text.includes('  ')) return null;
+  // The rules of one note read the same text one after another, in both modes: the character stage is built once and each mode
+  // once.
+  if (cache.text !== text) { cache.text = text; cache.chars = undefined; cache.views = [undefined, undefined]; }
+  const slot = join ? 1 : 0;
+  const hit = cache.views[slot];
+  if (hit !== undefined) return hit;
+  if (cache.chars === undefined) cache.chars = characters(text);
+  const view = cache.chars === null ? null : finish(text, cache.chars, join);
+  cache.views[slot] = view;
+  return view;
+}
+type Chars = { ch: string[]; from: number[]; to: number[] };
+const cache: { text: string | null; chars: Chars | null | undefined; views: [TextView | null | undefined, TextView | null | undefined] } = { text: null, chars: undefined, views: [undefined, undefined] };
+/** A character this view could change, other than by NFKC: checked once over the whole text before anything is built. */
+const MAY_CHANGE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{M}\u0000-\u001F\u007F- ⠀￹-￼*_`~<&«´»ʼ‐-―‘-‟′″−﹘﹣－]|[^\S ]| {2}/u;
+const LOOK_ALIKE = new RegExp(`[${Object.keys(HOMOGLYPH).join('')}]`);
+
+/** Step 1 to 4: each character of the view with the stretch of the original it came from; null when nothing would change. */
+function characters(text: string): Chars | null {
+  if (!MAY_CHANGE.test(text) && !(LOOK_ALIKE.test(text) && /[A-Za-z]/.test(text)) && text.normalize('NFKC') === text) return null;
+  const ch: string[] = [], from: number[] = [], to: number[] = [];
+  const emit = (str: string, a: number, b: number) => {
+    if (str.length === 1) {
+      const x = str.charCodeAt(0);
+      if (x >= 0x20 && x < 0x7f) { ch.push(FOLD[str] ?? str); from.push(a); to.push(b); return; }
+    }
+    for (const c of str.normalize('NFKC')) {
+      if (DROP.test(c)) continue;
+      // A combining mark left after NFKC sits on a letter it does not form one character with: inside a Latin, Greek or Cyrillic
+      // word it hides the word ("metf́ormin"), so it is dropped there.
+      if (MARK.test(c) && ch.length > 0 && MARK_HOST.test(ch[ch.length - 1])) continue;
+      ch.push(FOLD[c] ?? c); from.push(a); to.push(b);
+    }
+  };
+  // Where the next comment closer is, found once and reused, so many unclosed openers cost one scan in all.
+  let closeAt = -2;
+  for (let i = 0; i < text.length;) {
+    const c0 = text[i];
+    if (c0 === '<') {
+      if (text.startsWith(COMMENT_OPEN, i)) {
+        if (closeAt !== -1 && closeAt < i + 4) closeAt = text.indexOf(COMMENT_CLOSE, i + 4);
+        if (closeAt !== -1) { i = closeAt + 3; continue; }
+      } else {
+        HTML_INLINE.lastIndex = i;
+        const m = HTML_INLINE.exec(text);
+        if (m) { i += m[0].length; continue; }
+        HTML_BREAK.lastIndex = i;
+        const br = HTML_BREAK.exec(text);
+        if (br) { ch.push(' '); from.push(i); to.push(i + br[0].length); i += br[0].length; continue; }
+      }
+    } else if (c0 === '&') {
+      HTML_NUMERIC.lastIndex = i;
+      const m = HTML_NUMERIC.exec(text);
+      let dec: string | undefined, len = 0;
+      if (m) {
+        const digits = m[2] ?? m[1], radix = m[2] ? 10 : 16, ok = (cp: number) => cp > 0 && cp <= 0x10ffff && !(cp >= 0xd800 && cp <= 0xdfff);
+        const cp = parseInt(digits, radix);
+        if (ok(cp)) { dec = String.fromCodePoint(cp); len = m[0].length; }
+        // No semicolon: the digits may run into the word ("&#x200Bformin"). The longest shorter reading that is invisible or a space wins.
+        const quiet = (x: string | undefined) => x !== undefined && (DROP.test(x) || /\s/u.test(x));
+        if (!m[0].endsWith(';') && !quiet(dec)) for (let k = digits.length - 1; k >= 1; k--) {
+          const c = parseInt(digits.slice(0, k), radix);
+          if (ok(c) && (DROP.test(String.fromCodePoint(c)) || /\s/u.test(String.fromCodePoint(c)))) { dec = String.fromCodePoint(c); len = m[0].length - (digits.length - k); break; }
+        }
+      }
+      else { HTML_NAMED.lastIndex = i; const n2 = HTML_NAMED.exec(text); if (n2) { dec = ENTITY[n2[1].toLowerCase()]; len = n2[0].length; } }
+      if (dec !== undefined) { emit(dec, i, i + len); i += len; continue; }
+    }
+    // One character with every combining mark after it (bounded: at most 32 marks are read with it).
+    const cp = text.codePointAt(i)!;
+    let j = i + (cp > 0xffff ? 2 : 1);
+    for (let k = 0; k < 32 && j < text.length; k++) {
+      const n = text.codePointAt(j)!;
+      if (n < 0x300) break;
+      if (!JOINS.test(String.fromCodePoint(n))) break;
+      j += n > 0xffff ? 2 : 1;
+    }
+    emit(text.slice(i, j), i, j);
+    i = j;
+  }
+  return { ch, from, to };
+}
+
+function finish(text: string, base: Chars, join: boolean): TextView | null {
+  const { ch, from, to } = base;
+  // Step 5: whitespace. A line that starts a list item, quote, heading or table row keeps its line break.
+  const n = ch.length;
+  const isWs = (c: string) => c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f' || c === '\v' || /\s/u.test(c);
+  const blockAt = (k: number) => {
+    const c = ch[k];
+    if (c === '-' || c === '*' || c === '+' || c === '•' || c === '>' || c === '#' || c === '|' || c === '`' || c === '~') return true;
+    if (c >= '0' && c <= '9') { let q = k; while (q < n && q - k < 3 && ch[q] >= '0' && ch[q] <= '9') q++; return q < n && (ch[q] === '.' || ch[q] === ')'); }
+    return false;
+  };
+  const c1: string[] = [], f1: number[] = [], t1: number[] = [];
+  let lineHasSpace = false;
+  for (let k = 0; k < n;) {
+    if (!isWs(ch[k])) { c1.push(ch[k]); f1.push(from[k]); t1.push(to[k]); k++; continue; }
+    let q = k, nl = 0;
+    while (q < n && isWs(ch[q])) { if (ch[q] === '\n') nl++; q++; }
+    const a = from[k], b = to[q - 1];
+    if (nl >= 2) { c1.push('\n', '\n'); f1.push(a, a); t1.push(b, b); lineHasSpace = false; }
+    // A single line break is a wrap only where a sentence or a number goes on: the next line starts in lower case, or a digit
+    // follows a digit. "Backup codes for the bank" over "Buy milk" stays two lines.
+    // A one-word line (a label such as "PIN") is never joined to the next.
+    else if (nl === 1 && (!join || q >= n || !lineHasSpace || blockAt(q) || (c1.length > 0 && c1[c1.length - 1] === '|') || !(/\p{Ll}/u.test(ch[q]) || (/\p{Nd}/u.test(ch[q]) && c1.length > 0 && /\p{Nd}/u.test(c1[c1.length - 1]))))) { c1.push('\n'); f1.push(a); t1.push(b); lineHasSpace = false; }
+    else { c1.push(' '); f1.push(a); t1.push(b); lineHasSpace = true; }
+    k = q;
+  }
+  // Step 6 and 7: Markdown markers, then look-alike letters in mixed words, then the spaces the markers left behind.
+  const alnum = (c: string | undefined) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
+  const c2: string[] = [], f2: number[] = [], t2: number[] = [];
+  for (let k = 0; k < c1.length; k++) {
+    const c = c1[k];
+    if (c === '*' || c === '`') continue;
+    if (c === '~' && (c1[k - 1] === '~' || c1[k + 1] === '~')) continue;
+    if (c === '_') {
+      // A run of underscores is judged once, by the characters on either side of it (linear on a long run).
+      let q = k + 1; while (q < c1.length && c1[q] === '_') q++;
+      if (alnum(c1[k - 1]) && alnum(c1[q])) for (let r = k; r < q; r++) { c2.push('_'); f2.push(f1[r]); t2.push(t1[r]); }
+      k = q - 1;
+      continue;
+    }
+    c2.push(c); f2.push(f1[k]); t2.push(t1[k]);
+  }
+  for (let k = 0; k < c2.length;) {
+    if (!/\p{L}/u.test(c2[k])) { k++; continue; }
+    let q = k, latin = false, look = false;
+    while (q < c2.length && /[\p{L}\p{M}]/u.test(c2[q])) { if (/[A-Za-z]/.test(c2[q])) latin = true; else if (HOMOGLYPH[c2[q]]) look = true; q++; }
+    if (latin && look) for (let r = k; r < q; r++) c2[r] = HOMOGLYPH[c2[r]] ?? c2[r];
+    k = q;
+  }
+  const out: string[] = [], fo: number[] = [], tt: number[] = [];
+  for (let k = 0; k < c2.length; k++) {
+    const c = c2[k];
+    if (c === ' ' && (out.length === 0 || out[out.length - 1] === ' ' || out[out.length - 1] === '\n')) { if (out.length) tt[tt.length - 1] = Math.max(tt[tt.length - 1], t2[k]); continue; }
+    if (c === '\n' && out.length && out[out.length - 1] === ' ') { out[out.length - 1] = '\n'; tt[tt.length - 1] = t2[k]; continue; }
+    out.push(c); fo.push(f2[k]); tt.push(t2[k]);
+  }
+  while (out.length && out[out.length - 1] === ' ') { out.pop(); fo.pop(); tt.pop(); }
+  const s = out.join('');
+  return s === text ? null : { s, from: fo, to: tt };
+}
+
+/** A range of the view as the range of the original it came from. */
+export function backTo(v: TextView, start: number, end: number): { start: number; end: number } {
+  if (v.from.length === 0) return { start: 0, end: 0 };
+  const a = Math.min(Math.max(start, 0), v.from.length - 1);
+  const b = Math.min(Math.max(end - 1, a), v.to.length - 1);
+  return { start: v.from[a], end: v.to[b] };
+}
+
+/**
+ * A rule's findings on the text, on the normalized view above and on the additional reading (text-view-extra.ts), joined, with
+ * offsets mapped back to the original's: each reading only adds, so the
+ * verdict is stricter than any one of them. The additional reading has no pre-check of its own: extraView is null only when its own
+ * transforms change nothing, and it is skipped when it reads the same as the view.
+ *
+ * Nothing any reading finds is ever left out: the view's join of "my blood pressure was 150 over 95" with "pay the
+ * plumber" over-holds the second line, a stated P2, because narrowing that join released wrapped phrases ("I am on" over "the pill").
+ */
+export function withView<T extends { start: number; end: number }>(text: string, rule: (t: string) => T[], opts: { joinLines?: boolean } = {}): T[] {
+  const own = rule(text);
+  const key = (d: T) => JSON.stringify({ ...d });
+  const seen = new Set(own.map(key));
+  const all = [...own];
+  const add = (v: TextView, found: T[]) => {
+    for (const d of found) {
+      const m = { ...d, ...backTo(v, d.start, d.end) };
+      const k = key(m);
+      if (!seen.has(k)) { seen.add(k); all.push(m); }
+    }
+  };
+  const v = normalView(text, opts);
+  if (v) add(v, rule(v.s));
+  const x = extraView(text, opts);
+  if (x && x.s !== (v ? v.s : text)) add(x, rule(x.s));
+  return all.length === own.length ? own : all.sort((a, b) => a.start - b.start || b.end - a.end);
+}
+

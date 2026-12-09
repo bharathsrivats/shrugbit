@@ -6,15 +6,67 @@ import { base } from '../chest/match.js';
 import { PASSKEY_JS } from './phone.js';
 import { POOLING_LINE, laneChoices, poolsMemory, type LaneId } from '../connect/lanes.js';
 
-/** Well-known apps and the web addresses they come back to. A name is the app's own claim; the address is what counts. */
-const KNOWN: Array<[RegExp, string, string[]]> = [
-  [/\bclaude\b|\banthropic\b/i, 'Claude', ['claude.ai', 'claude.com', 'anthropic.com']],
-  [/\bchat ?gpt\b|\bopenai\b/i, 'ChatGPT', ['chatgpt.com', 'openai.com']],
-  [/\bcursor\b/i, 'Cursor', ['cursor.com', 'cursor.sh']],
-  [/\bgemini\b|\bgoogle\b/i, 'Google', ['google.com', 'gemini.google.com']],
-  [/\bcopilot\b|\bmicrosoft\b|\bvs ?code\b|\bvisual studio\b/i, 'Microsoft', ['microsoft.com', 'vscode.dev', 'github.com']],
-  [/\bgrok\b|\bxai\b/i, 'Grok', ['x.ai', 'grok.com', 'x.com']],
+/**
+ * Well-known apps and the web addresses they come back to. A name is the app's own claim; the address is what counts.
+ * How a name is read: each reading (as written, with symbols and marks such as the
+ * TM sign stripped and NFKC applied, with other alphabets' look-alikes read as Latin, and backwards when a direction mark was used) is
+ * folded to a skeleton in which the letters that look alike are one: 1, i, I, l, | and ! as l; 0 as o; 3 as e; 4 and @ as a; 5 and $
+ * as s; 7 as t; separators dropped (and digits, in one of two readings). A brand counts when its skeleton appears ANYWHERE in it, so
+ * "CLAUDENOTES", "Claudesync", "chatgptnotes", "googledrive" and "ClаudeNotes" warn. Some ordinary words then warn too
+ * ("Philanthropic", "Precursor"); a warning is only advice and costs a reading, while a missed spoof costs the vault, so that is the
+ * side chosen. `words` (too short to stand inside a word: "FlexAI" holds "xai", "Xala" starts with it) count only as a whole part or
+ * as a first part ending at a cut.
+ */
+const KNOWN: Array<{ brand: string; tokens: string[]; words?: string[]; domains: string[] }> = [
+  { brand: 'Claude', tokens: ['claude', 'anthropic'], domains: ['claude.ai', 'claude.com', 'anthropic.com'] },
+  { brand: 'ChatGPT', tokens: ['chatgpt', 'openai'], domains: ['chatgpt.com', 'openai.com'] },
+  { brand: 'Cursor', tokens: ['cursor'], domains: ['cursor.com', 'cursor.sh'] },
+  { brand: 'Google', tokens: ['gemini', 'google'], domains: ['google.com', 'gemini.google.com'] },
+  { brand: 'Microsoft', tokens: ['copilot', 'microsoft', 'vscode', 'visualstudio'], domains: ['microsoft.com', 'vscode.dev', 'github.com'] },
+  { brand: 'Grok', tokens: ['grok'], words: ['xai'], domains: ['x.ai', 'grok.com', 'x.com'] },
 ];
+/** Look-alikes folded to one letter (lower case already applied, so capital I arrives here as i). */
+const SKEL: Record<string, string> = { 1: 'l', i: 'l', '|': 'l', '!': 'l', 0: 'o', 3: 'e', 4: 'a', '@': 'a', 5: 's', $: 's', 7: 't' };
+const skel = (t: string) => [...t.toLowerCase()].map(c => SKEL[c] ?? c).join('');
+/**
+ * A reading as one skeleton string and where its parts begin and end. `digits`: digits are letters (leetspeak, "C1aude"), else
+ * a digit only separates parts ("Claude4"). A part begins at a separator, a digit dropped, lower-to-upper case, or the last capital of
+ * a run of capitals before a lower-case letter ("GPTBot").
+ */
+function parts(r: string, digits: boolean): { s: string; cut: Set<number> } {
+  let s = '';
+  const cut = new Set<number>([0]);
+  const ch = [...r];
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch[i];
+    const keep = /[A-Za-z]/.test(c) || (digits && /[0-9@$|!]/.test(c));
+    if (!keep) { cut.add(s.length); continue; }
+    const prev = ch[i - 1] ?? '', next = ch[i + 1] ?? '';
+    const up = /[A-Z]/.test(c);
+    if (up && (/[a-z]/.test(prev) || (/[A-Z]/.test(prev) && /[a-z]/.test(next)))) cut.add(s.length);
+    s += skel(c);
+  }
+  cut.add(s.length);
+  return { s, cut };
+}
+function claimsBrand(readings: string[], k: (typeof KNOWN)[number]): boolean {
+  const toks = k.tokens.map(skel);
+  for (const r of readings) {
+    for (const digits of [false, true]) {
+      const { s, cut } = parts(r, digits);
+      if (toks.some(t => s.includes(t))) return true;
+      if (k.words) {
+        const cuts = [...cut].sort((a, b) => a - b);
+        const ws = k.words.map(skel);
+        for (let i = 0; i + 1 < cuts.length; i++) if (ws.includes(s.slice(cuts[i], cuts[i + 1]))) return true;
+        if (ws.some(w => s.startsWith(w) && cut.has(w.length))) return true;
+        // "xAIsync": the capitals make xAI the first word although case alone puts no cut after the I ("Xala" stays quiet).
+        if (ws.includes('xal') && /^x[\W_]*A[Il1|]/.test(r)) return true;
+      }
+    }
+  }
+  return false;
+}
 
 /**
  * A name is a claim, including one no list knows: when a connection already goes by this name and comes back to another
@@ -43,10 +95,14 @@ export function spoofWarning(rawName: string, redirectHost: string, nameMarks = 
   const looks = base(clientName);
   const lookalike = looks !== clientName.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
   const plain = marked ? [clientName, [...clientName].reverse().join('')] : [clientName];
-  const readings = [...plain, ...plain.map(base)];
+  // NFKC (full-width, circled and styled letters as plain ones), split into letters and accents (NFD), then symbols and marks
+  // stripped (the TM and (R) signs, accents, combining marks).
+  const folded = plain.map(r => r.normalize('NFKC').normalize('NFD').replace(/[\p{S}\p{M}]/gu, ''));
+  const readings = [...plain, ...folded, ...plain.map(base), ...folded.map(base)];
   const host = redirectHost.replace(/:\d+$/, '').toLowerCase();
-  for (const [re, brand, domains] of KNOWN) {
-    if (readings.some(n => re.test(n)) && !domains.some(d => host === d || host.endsWith(`.${d}`))) return `This app calls itself "${clientName}"${lookalike ? ', written with letters from another alphabet that look like ordinary ones,' : ''} but after you approve it goes to ${redirectHost}, which is not a ${brand} address. Deny unless you set this app up yourself and know that address.`;
+  for (const k of KNOWN) {
+    const { brand, domains } = k;
+    if (claimsBrand(readings, k) && !domains.some(d => host === d || host.endsWith(`.${d}`))) return `This app calls itself "${clientName}"${lookalike ? ', written with letters from another alphabet that look like ordinary ones,' : ''} but after you approve it goes to ${redirectHost}, which is not a ${brand} address. Deny unless you set this app up yourself and know that address.`;
   }
   return null;
 }

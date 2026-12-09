@@ -26,6 +26,7 @@ import { readText } from '../src/secure/vault-fs.js';
 import { Sessions, TrustedDevices } from '../src/secure/session.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { PhoneMode, markerFile } from '../src/phone/controller.js';
 import { createPublicEntry, PUBLIC_ROUTES } from '../src/phone/public-entry.js';
 import { faceidFile } from '../src/phone/faceid.js';
@@ -68,7 +69,7 @@ function req(method: string, p: string, o: { to?: number; host?: string; body?: 
   });
 }
 const door = (p: string, body: unknown, origin = PUBLIC) => req('POST', p, { body, origin });
-const mac = (p: string, body: Record<string, unknown> = {}) => req('POST', p, { to: uiPort, host: `127.0.0.1:${uiPort}`, origin: `http://127.0.0.1:${uiPort}`, cookie: uiCookie, body });
+const mac = (p: string, body: Record<string, unknown> = {}) => req('POST', p, { to: uiPort, host: ownHostOf(root, uiPort), origin: ownOriginOf(root, uiPort), cookie: uiCookie, body });
 
 async function startEntry(): Promise<void> {
   entry?.close();

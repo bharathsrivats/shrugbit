@@ -144,7 +144,8 @@ describe('A strong cue a long way before its code', () => {
   it('held from 81 to 240 characters, for strong cues in English and other languages; open past 240', () => {
     for (const cue of ['Backup codes', 'Recovery codes', 'one-time codes', 'Sicherungscodes', 'Códigos de respaldo', 'Kody zapasowe', 'バックアップ コード', 'OTP codes']) {
       for (const n of [81, 100, 160, 239, 240]) { const t = at(cue, n); expect(distance(cue, n), t).toBe(n); expect(heldBySorter(t), `${n}: ${t}`).toBe(true); }
-      for (const n of [241, 300, 500]) { const t = at(cue, n); expect(heldBySorter(t), `${n}: ${t}`).toBe(false); }
+      // 242, not 241: at 241 the gap ends in a doubled space, which every rule now also reads as one, so it is 240.
+      for (const n of [242, 300, 500]) { const t = at(cue, n); expect(heldBySorter(t), `${n}: ${t}`).toBe(false); }
     }
   });
   it('a sentence that ends between the cue and the code stops it past 80 characters', () => {

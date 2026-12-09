@@ -47,7 +47,9 @@ async function never(c: Ctx, g: Grant, act: () => void) {
   expect(after).toContain('roadmap');
   expect(after).not.toContain('HEADING');
 }
-const ROADMAP: Line = ['The roadmap deck has four parts.', 'work', 'projects'];
+// More than six words, with nothing that points back: a six-word line in a paragraph of its own right after a locked one now takes the lock (follow-on.ts),
+// and this line is the control that an everyday line still reads while the heading never opens.
+const ROADMAP: Line = ['The roadmap deck has four parts for the spring review.', 'work', 'projects'];
 
 describe('the three probes', () => {
   it('R5E-1a: deleting the tag the person gave the lines', async () => {

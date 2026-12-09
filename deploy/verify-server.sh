@@ -2,7 +2,7 @@
 # Run this ON the server after setup, then paste its output back. It changes nothing; it checks that the vault is
 # reachable only through HTTPS, that the local services are not on the internet, and that apps are asked to sign in.
 #
-# sh /opt/shrugbit/deploy/verify-server.sh [vault.yourname.com]
+#   sh /opt/shrugbit/deploy/verify-server.sh [vault.yourname.com]
 #
 # Without a name it checks the one in /opt/shrugbit/deploy/.env (the one-paste setup writes it there). It asks no outside
 # service anything: only this server's own address and name. Every line is PASS or FAIL with what was seen; the last

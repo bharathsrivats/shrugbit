@@ -10,13 +10,14 @@ export interface GuardArgs {
   /** A --max-answer-kb value that is not a whole number. A Guard run is refused for it before this is read (guardOptionProblem). */
   badMaxAnswerKb?: string;
   /** `--no-ask`: never ask the person inside the AI app about a new address; hold it for the Guard page. */
-  noAsk?: true;
+  /** true: never ask in the app; false: the person opted in (--ask-in-app). Unset: not asked (F7: an app's own code could answer). */
+  noAsk?: boolean;
   /** `--read-only <tool,tool>`: tools the person says only read; held only for web addresses that carry data. Secrets are checked for them too. */
   readOnlyTools?: string[];
 }
 
 const WITH_VALUE = new Set(['--name', '--allow-areas', '--max-answer-kb', '--read-only']);
-const SWITCHES = new Set(['--allow-media', '--trust-destinations', '--allow-secrets-out', '--no-ask']);
+const SWITCHES = new Set(['--allow-media', '--trust-destinations', '--allow-secrets-out', '--no-ask', '--ask-in-app']);
 
 /**
  * What is wrong with the options of a Guard run, as one sentence, or null (`--max-answer-kb=64`,
@@ -65,6 +66,7 @@ export function parseGuardArgs(before: string[]): GuardArgs {
     } else if (SWITCHES.has(a)) {
       if (a === '--allow-media') out.allowMedia = true;
       else if (a === '--no-ask') out.noAsk = true;
+      else if (a === '--ask-in-app') { if (out.noAsk !== true) out.noAsk = false; }
       else if (a === '--trust-destinations') out.trustDestinations = true;
       else out.allowSecretsOut = true;
     }

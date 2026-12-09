@@ -10,14 +10,15 @@ Alpha software for the Mac. There has been no outside security audit.
 
 - Your notes, the sorting decisions, your tags and answers, the Iron Chest, the profile files, the connections list and every log live in the data folder, `~/.shrugbit` by default. Nothing in it is sent anywhere by Shrugbit on its own.
 - Encryption at rest is a switch you turn on. Until then these are plain files readable by your Mac account. With it on, they are sealed (see [Security](SECURITY.md)).
-- Sorting, search by meaning, drafts and caretaker questions use models on this computer. A model whose name has a cloud part, or whose listing names a remote host, is never used.
+- Sorting, search by meaning, drafts and caretaker questions use models on this computer. On the model server on this computer, a model whose name has a cloud part, or whose listing names a remote host, is never used.
 - The Iron Chest never leaves, in the forms it recognises: not to an app, a model, an export, a log or a board.
 
 ## What can leave, and only how
 
 - **To an AI app you connected.** Sentences you allowed for that app, nothing else. Reads happen over the connector, which listens on this computer only. What an app has received stays with that app; Shrugbit cannot call it back.
 - **Through Guard.** What an AI app sends to a tool server you put behind Guard, after Guard's checks. That server's own traffic is its own.
-- **To a model server on another computer.** Only if you set its address and also an explicit permission. Without the permission it processes nothing. It never receives a note marked private.
+- **To a model server on another computer.** Only if you set its address and also an explicit permission. Without the permission it processes nothing. It never receives a note marked private. The caretaker's suggestions may then use it, and it sees only the waiting sentence and your tag names and descriptions; the caretaker's standing rule works only with the model server on this computer, and acts only with strict filing off.
+- **To your own agent, if you connect one as a caretaker.** It reads the waiting sentences it is allowed to sort, their area and tag guesses, and the preferences you write for it. If that agent runs on a cloud AI company's service, what it reads is sent to that company. See [The caretaker](CARETAKER.md).
 - **To a backup or standby server you rent.** Sealed files only. See below.
 - **To a board you choose (the private market, a preview).** Only when you switch a wish on: a coarse category, a city, a price band and the week, signed as one of many verified people. Not your words.
 - **Through phone access.** Only while you have it on, and only the connector and the sign-in pages it needs.

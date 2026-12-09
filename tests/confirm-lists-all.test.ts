@@ -11,6 +11,7 @@ import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
 import { writeLastImport } from '../src/review/confirm-areas.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 
 describe('a one-tap area lists every line it would file', () => {
@@ -23,7 +24,7 @@ describe('a one-tap area lists every line it would file', () => {
     const p = await freePort();
     const s = createUiServer({ port: p, mcpPort: await freePort(), root, localAuth: true });
     await new Promise<void>(r => s.listen(p, '127.0.0.1', () => r()));
-    const o = `http://localhost:${p}`;
+    const o = ownOriginOf(root, p);
     const call = async (route: string, body: unknown) => { const r = await fetch(`${o}${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: o, Cookie: `${localCookieName(p)}=${readLocalKey(root)}` }, body: JSON.stringify(body) }); return { status: r.status, json: await r.json() as any }; };
     try {
       const a = (await call('/api/import/sorted', { area: 'style' })).json.areas[0];

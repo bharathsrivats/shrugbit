@@ -14,6 +14,7 @@ import { encryptVault } from '../src/secure/vault-fs.js';
 import { createUiServer, lastCheckFile } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
 import { freePort } from './helpers/ports.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-last-check-'));
 const PASS = 'copper lantern orbit meadow sixty';
@@ -32,7 +33,7 @@ let cookie = '';
 function request(method: string, p: string, body?: unknown): Promise<{ status: number; text: string }> {
   return new Promise((resolve, reject) => {
     const data = body === undefined ? undefined : JSON.stringify(body);
-    const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: { Host: `127.0.0.1:${port}`, Cookie: cookie, ...(data ? { 'Content-Type': 'application/json', Origin: `http://127.0.0.1:${port}`, 'Content-Length': String(Buffer.byteLength(data)) } : {}) } }, res => {
+    const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: { Host: ownHostOf(root, port), Cookie: cookie, ...(data ? { 'Content-Type': 'application/json', Origin: ownOriginOf(root, port), 'Content-Length': String(Buffer.byteLength(data)) } : {}) } }, res => {
       let t = ''; res.setEncoding('utf8'); res.on('data', c => { t += c; }); res.on('end', () => resolve({ status: res.statusCode ?? 0, text: t }));
     });
     r.on('error', reject);

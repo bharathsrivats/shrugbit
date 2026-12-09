@@ -23,6 +23,7 @@ import { ConnectionWindow } from '../src/phone/window.js';
 import { createPublicEntry } from '../src/phone/public-entry.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { LIVE_STRIP_POLL_MS } from '../src/ui/live-strip.js';
 import { freePort } from './helpers/ports.js';
 
@@ -55,7 +56,7 @@ beforeEach(async () => {
   ui = createUiServer({ port, mcpPort: await freePort(), root, localAuth: true });
   servers.push(ui);
   await new Promise<void>(r => ui.listen(port, '127.0.0.1', () => r()));
-  origin = `http://localhost:${port}`;
+  origin = ownOriginOf(root, port);
   cookie = `${localCookieName(port)}=${readLocalKey(root)}`;
 });
 afterEach(() => { for (const s of servers) s.close(); fs.rmSync(root, { recursive: true, force: true }); });

@@ -20,6 +20,7 @@ import { analyzeVault } from '../src/sentinel/analyze.js';
 import { recordUser } from '../src/sentinel/state.js';
 import { SUBS } from '../src/context/silo.js';
 import { freePort } from './helpers/ports.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 
 /** File every sentence as Work, the way a person does on the Me page (unsorted sentences reach no app, by design). */
 function fileAsWork(root: string): void {
@@ -40,8 +41,8 @@ function rpc(port: number, token: string, method: string, params: Record<string,
     r.on('error', reject); r.write(body); r.end();
   });
 }
-const get = (port: number, p: string, cookie?: string) => new Promise<{ status: number; text: string }>((resolve, reject) => {
-  http.get({ host: '127.0.0.1', port, path: p, headers: { Host: `127.0.0.1:${port}`, ...(cookie ? { Cookie: cookie } : {}) } }, res => { let t = ''; res.setEncoding('utf8'); res.on('data', c => { t += c; }); res.on('end', () => resolve({ status: res.statusCode ?? 0, text: t })); }).on('error', reject);
+const get = (port: number, p: string, cookie?: string, host?: string) => new Promise<{ status: number; text: string }>((resolve, reject) => {
+  http.get({ host: '127.0.0.1', port, path: p, headers: { Host: host ?? `127.0.0.1:${port}`, ...(cookie ? { Cookie: cookie } : {}) } }, res => { let t = ''; res.setEncoding('utf8'); res.on('data', c => { t += c; }); res.on('end', () => resolve({ status: res.statusCode ?? 0, text: t })); }).on('error', reject);
 });
 
 describe('the workspace list', () => {
@@ -157,14 +158,14 @@ describe('serve --workspace, as a person runs it', () => {
     expect(page.text).not.toContain('Smith Family');
     const key = fs.readFileSync(path.join(w.root, 'local-key'), 'utf8').trim();
     const cookie = `shrugbit_local_${port}=${key}`;
-    page = await get(port, '/', cookie);
+    page = await get(port, '/', cookie, ownHostOf(w.root, port)); // the key is taken on the own host only
     expect(page.status).toBe(200);
     expect(page.text).toContain('Workspace: <b>Smith Family</b>');
     expect(page.text).toMatch(/<title>Smith Family · Shrugbit /);
     // Its notes go to its own folder, not the Personal one.
     const add = await new Promise<number>((resolve, reject) => {
       const body = JSON.stringify({ kind: 'note', text: 'Smith family note, Larkspur marker.', share: 'personal' });
-      const r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/me/add', headers: { Host: `127.0.0.1:${port}`, Origin: `http://127.0.0.1:${port}`, Cookie: cookie, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => { res.resume(); resolve(res.statusCode ?? 0); });
+      const r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/me/add', headers: { Host: ownHostOf(w.root, port), Origin: ownOriginOf(w.root, port), Cookie: cookie, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => { res.resume(); resolve(res.statusCode ?? 0); });
       r.on('error', reject); r.write(body); r.end();
     });
     expect(add).toBe(200);

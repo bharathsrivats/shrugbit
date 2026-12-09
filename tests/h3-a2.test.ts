@@ -47,7 +47,8 @@ describe('H3A-2: a deleted tag\'s ticked lines are held, never passed to the sta
     const origin = `http://127.0.0.1:${port}`;
     const r = await fetch(`${origin}/api/tags/delete`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify({ id: w.t.id }) });
     expect(r.status).toBe(200);
-    expect(await r.json()).toEqual({ ok: true, held: 1 });
+    // A route that keeps less than it was sent now says so in a notice.
+    expect(await r.json()).toEqual({ ok: true, held: 1, notice: expect.stringMatching(/kept private now, read by no app/) });
     expect(w.span().user?.hold).toBe(true);
     expect(w.gate()).not.toBeNull();
   });

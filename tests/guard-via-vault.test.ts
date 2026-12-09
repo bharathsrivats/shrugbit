@@ -9,6 +9,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { addItem } from '../src/context/vault.js';
 import { encryptVault, forgetRoot, lock } from '../src/secure/vault-fs.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
 
 const REPO = path.resolve(import.meta.dirname, '..');
@@ -45,7 +46,7 @@ async function startServer() {
 }
 const api = async (p: string, body: unknown = {}, o: { key?: string | null } = {}) => {
   const key = o.key === null ? '' : (o.key ?? readLocalKey(home) ?? '');
-  const r = await fetch(`http://localhost:${port}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: `http://localhost:${port}`, ...(key ? { Cookie: `${localCookieName(port)}=${key}` } : {}) }, body: JSON.stringify(body) });
+  const r = await fetch(`${ownOriginOf(home, port)}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ownOriginOf(home, port), ...(key ? { Cookie: `${localCookieName(port)}=${key}` } : {}) }, body: JSON.stringify(body) });
   return { status: r.status, json: await r.json().catch(() => ({})) as Record<string, unknown> };
 };
 // The AI app's side of the pipe.
@@ -178,7 +179,7 @@ describe('Guard when the vault does not open by itself', () => {
   }, 60_000);
 
   it('after opening again, what the AI app said it can do still counts: a new address is asked about in the app, as before', async () => {
-    const second = spawn(process.execPath, ['--import', 'tsx', 'src/index.ts', 'guard', '--name', 'Mail two', '--', process.execPath, FAKE], { cwd: REPO, env: env(), stdio: ['pipe', 'pipe', 'inherit'] });
+    const second = spawn(process.execPath, ['--import', 'tsx', 'src/index.ts', 'guard', '--name', 'Mail two', '--ask-in-app', '--', process.execPath, FAKE], { cwd: REPO, env: env(), stdio: ['pipe', 'pipe', 'inherit'] });
     const lines: Array<Record<string, unknown>> = [];
     readline.createInterface({ input: second.stdout! }).on('line', l => lines.push(JSON.parse(l)));
     const say = (m: unknown) => second.stdin!.write(`${JSON.stringify(m)}\n`);

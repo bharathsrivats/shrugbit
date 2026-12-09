@@ -26,6 +26,7 @@ import { connectKit } from '../src/connect/kit.js';
 import { runPage } from './helpers/page-vm.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { freePort } from './helpers/ports.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const dirs: string[] = [];
 let fake: FakeOllama;
@@ -54,6 +55,8 @@ function vault(): string {
   const put = (text: string, share: 'personal' | 'private', silo: string) => {
     const f = addItem({ kind: 'about', text, share }, root);
     updateItem(f.id, { silo: silo as never, siloBy: 'user' }, root);
+    // A placement alone shares no line; the sorter's filing of each line in the same area does, as it would.
+    sortLikePlacement(root, f.id);
   };
   put('I like answers short and plain, with the numbers first.', 'personal', 'style');
   put('Team standup is at 9:30 every weekday.', 'personal', 'work');
@@ -373,7 +376,7 @@ function plainVault(): string {
 }
 function put(root: string, text: string, o: { share?: 'personal' | 'private' | 'public'; silo?: Silo; kind?: 'about' | 'preference' } = {}) {
   const f = addItem({ kind: o.kind ?? 'about', text, share: o.share ?? 'personal' }, root);
-  if (o.silo) updateItem(f.id, { silo: o.silo, siloBy: 'user' }, root);
+  if (o.silo) { updateItem(f.id, { silo: o.silo, siloBy: 'user' }, root); sortLikePlacement(root, f.id); } // And the sorter's filing in the same area
   return f;
 }
 const assistant = () => { const p = getPreset('assistant')!; return { kinds: p.kinds, shares: p.shares, silos: p.silos, mode: p.mode }; };

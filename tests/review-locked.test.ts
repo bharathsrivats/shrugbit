@@ -123,9 +123,10 @@ describe('a close call into a locked area', () => {
   });
 
   it('a close call does not make the rest of its note offer that private area first', async () => {
-    const n = addItem({ kind: 'note', title: 'Apple cake', text: 'Make it in the morning so it can set.\n\nServe with whipped cream.', share: 'personal' }, root);
+    const n = addItem({ kind: 'note', title: 'Apple cake', text: 'Make it in the morning so it can set.\n\nServe with whipped cream and a dusting of cinnamon on top.', share: 'personal' }, root);
     const set = spanOf(n.id, 'so it can set');
     const serve = spanOf(n.id, 'whipped cream');
+    // More than six words, with nothing that points back: a short line right after a locked paragraph now takes its area (follow-on.ts).
     recordModel(root, n.id, [{ key: set.key, silo: 'beliefs', sub: 'religion', flag: 'ok', margin: 0.003, alts: ['beliefs/religion', 'interests/hobbies'] }], { model: 'embed:test', prompt: 'embed-v1' });
     recordModel(root, n.id, [{ key: serve.key, silo: 'interests', sub: 'hobbies', flag: 'ok', margin: 0.001, alts: ['interests/hobbies', 'shopping/wishlist'] }], { model: 'embed:test', prompt: 'embed-v1' });
     const item = (await queue()).find(x => x.key === serve.key)!;

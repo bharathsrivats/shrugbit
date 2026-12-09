@@ -98,13 +98,31 @@ export function areaSig(lines: Array<{ fileId: string; key: string }>): string {
   return createHash('sha256').update(lines.map(l => `${l.fileId}|${l.key}`).sort().join('\n')).digest('hex').slice(0, 16);
 }
 
-/** Every everyday area with offered lines, in the areas' own order, from the notes in `ids`. */
-export function sortedAreas(analyses: FileAnalysis[], ids: ReadonlySet<string>): SortedArea[] {
+/** Words compared as the person would read them: spacing and case do not make another sentence. */
+export const sameWords = (t: string): string => String(t || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+
+/**
+ * The words of every line the person keeps private anywhere: a line they kept private, or any line of a note they made private.
+ * Decisions are kept by note and words, so a copy of a kept-private line in another note (an export imported again, a pasted copy)
+ * has no decision of its own; one "Looks right" must not file it. Only ever leaves lines out of the one-tap
+ * offer: they still wait on the Review page, where the person answers each one.
+ */
+export function keptPrivateWords(analyses: FileAnalysis[]): Set<string> {
+  const out = new Set<string>();
+  for (const a of analyses) for (const s of a.spans) if (a.file.share === 'private' || s.user?.hold) out.add(sameWords(s.text));
+  return out;
+}
+
+/** Every everyday area with offered lines, in the areas' own order, from the notes in `ids`. `alsoPrivate`: words kept private elsewhere (the Trash). */
+export function sortedAreas(analyses: FileAnalysis[], ids: ReadonlySet<string>, alsoPrivate: ReadonlySet<string> = new Set()): SortedArea[] {
   const by = new Map<Silo, AreaLine[]>();
+  const kept = keptPrivateWords(analyses);
   for (const a of analyses) {
     if (!ids.has(a.file.id)) continue;
     for (const s of a.spans) {
       if (!confirmable(a, s)) continue;
+      const w = sameWords(s.text);
+      if (kept.has(w) || alsoPrivate.has(w)) continue;
       const list = by.get(s.silo) ?? [];
       list.push({ fileId: a.file.id, key: s.key, text: s.text, sub: s.sub });
       by.set(s.silo, list);

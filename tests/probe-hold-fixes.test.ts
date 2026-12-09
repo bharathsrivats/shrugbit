@@ -15,7 +15,7 @@ import { KINDS } from '../src/context/doc.js';
 import { SILOS } from '../src/context/silo.js';
 import { PROBE_K, GRANT_K, DATED_K, countRead, countable, probeHolds, allowProbeQuestion, releaseProbeHold } from '../src/connect/probe.js';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { readChain } from '../src/sentinel/chain.js';
 import { sentinelPaths } from '../src/sentinel/state.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
@@ -55,14 +55,14 @@ async function boot(root: string) {
   const port = await freePort();
   const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   servers.push(server); await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-  const origin = `http://localhost:${port}`;
   const cookie = await letBrowserIn(port, root, '/guard'); // own host only; plain localhost gets no cookie
-  const get = (p: string) => raw(port, 'GET', p, { Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
+  const ownHost = ownHostOf(root, port); const origin = ownOriginOf(root, port); // the key is taken on the own host only
+  const get = (p: string) => raw(port, 'GET', p, { Host: ownHost, Cookie: cookie, Accept: 'text/html', 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none' });
   // The Guard page's loosening routes take the owner: the vault passphrase goes with the call, as the page sends
   // it. Pass null for a request with the session cookie alone, which is refused (400, nothing changes).
   const withSecret = (b: unknown, secret: string | null) => secret === null ? b : { ...(b as object), secret };
-  const post = (b: unknown, secret: string | null = PASS) => raw(port, 'POST', '/api/guard/release-probe', { Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin' }, withSecret(b, secret));
-  const postTo = (p: string, b: unknown, secret: string | null = PASS) => raw(port, 'POST', p, { Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin' }, withSecret(b, secret));
+  const post = (b: unknown, secret: string | null = PASS) => raw(port, 'POST', '/api/guard/release-probe', { Host: ownHost, Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin' }, withSecret(b, secret));
+  const postTo = (p: string, b: unknown, secret: string | null = PASS) => raw(port, 'POST', p, { Host: ownHost, Cookie: cookie, Origin: origin, 'Sec-Fetch-Site': 'same-origin' }, withSecret(b, secret));
   return { get, post, postTo, port, origin };
 }
 afterEach(async () => { const s = servers.pop(); await new Promise<void>(r => s ? s.close(() => r()) : r()); });

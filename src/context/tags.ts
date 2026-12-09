@@ -8,12 +8,14 @@
  * `area/t-<slug>`, filed under the area its examples belong to; the sorter learns it from the person's own
  * examples. Stored in tags.json (sealed when the vault is encrypted).
  */
+import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { ensureHome, writePrivate } from '../home.js';
 import { fileInfo, onLock, readTextIfExists, vaultStatus } from '../secure/vault-fs.js';
 import { SILO_INFO, SILOS, SUBS, bucketMatches, isSilo, ruleSilos, type Silo } from './silo.js';
 import { chestHits, refuseChest } from '../chest/chest.js';
+import { withFileLock } from '../sentinel/chain.js';
 
 export interface Tag {
   id: string;
@@ -87,7 +89,7 @@ export const ASK_FLOOR = 0.2;
 
 export interface TapCounts { accepted: number; corrected: number; picked: number }
 export type TapOutcome = keyof TapCounts;
-interface Stored { v: 1; strictness: Strictness; /** Strict filing (sentinel/strict-filing.ts): written only by the person's own request; true or false as written. Missing means the default (STRICT_FILING_DEFAULT). */ strictFiling?: boolean; /** The RX release (sentinel/rx-release.ts): true or false as written; missing, or any other value, reads as off (the holds stay). */ rxRelease?: boolean; /** Never written: set on a read that could not use the file (damaged or odd), so strict filing reads as on (fail closed). */ unreadable?: true; /** Written only when the person turns the zero-question layer off (sentinel/zero-question.ts); missing means on; any other value is read as off. */ zeroQuestion?: false; /** Written only while the whole-note reader is on (sentinel/whole-note.ts); missing means off. Stored as written; whole-note.ts validates it and reads anything odd as off. */ wholeNote?: { rule: string; readers: Array<{ model: string; framing: string }>; /** A fresh token written each time the person turns it on: a filing it stored is read only under the token it was read under. */ g?: string }; /** Ids of tags the person deleted: never given to a new tag, so an old answer or whitelist cannot name it. */ retired?: string[]; /** Written only when the person turns the second opinion off; anything else means on. */ secondOpinion?: false; tags: Array<{ id: string; name: string; description: string; silo: Silo; examples: string[]; created: string; /** Practice sentences written for the tag on this device (weight 1, never shown as the person's own), and what they were written from. */ practice?: string[]; practiceOf?: string; /** Written as true when the person chose or confirmed the area. Only an exact true is confirmed; missing (a tag made before this mark existed, or with the product's proposed area), or any other value, reads as unconfirmed (fail closed). */ areaConfirmed?: unknown }>; /** Sentences you added to a starter tag to teach it what you mean by it. */ teach?: Record<string, string[]>; /** Per tag, the taps on a Review card that taught it: a suggestion accepted, a suggestion corrected to this tag, or a pick with no suggestion. */ taps?: Record<string, TapCounts> }
+interface Stored { v: 1; strictness: Strictness; /** Strict filing (sentinel/strict-filing.ts): written only by the person's own request; true or false as written. Missing means the default (STRICT_FILING_DEFAULT). */ strictFiling?: boolean; /** The RX release (sentinel/rx-release.ts): true or false as written; missing, or any other value, reads as off (the holds stay). */ rxRelease?: boolean; /** Never written: set on a read that could not use the file (damaged or odd), so strict filing reads as on (fail closed). */ unreadable?: true; /** Written only when the person turns the zero-question layer off (sentinel/zero-question.ts); missing means on; any other value is read as off. */ zeroQuestion?: false; /** Written only while the whole-note reader is on (sentinel/whole-note.ts); missing means off. Stored as written; whole-note.ts validates it and reads anything odd as off. */ wholeNote?: { rule: string; readers: Array<{ model: string; framing: string }>; /** A fresh token written each time the person turns it on: a filing it stored is read only under the token it was read under. */ g?: string }; /** Ids of tags the person deleted: never given to a new tag, so an old answer or whitelist cannot name it. */ retired?: string[]; /** Written only when the person turns the second opinion off; anything else means on. */ secondOpinion?: false; tags: Array<{ id: string; name: string; description: string; silo: Silo; examples: string[]; created: string; /** Practice sentences written for the tag on this device (weight 1, never shown as the person's own), and what they were written from. */ practice?: string[]; practiceOf?: string; /** Written as true when the person chose or confirmed the area. Only an exact true is confirmed; missing (a tag made before this mark existed, or with the product's proposed area), or any other value, reads as unconfirmed (fail closed). */ areaConfirmed?: unknown }>; /** Sentences you added to a starter tag to teach it what you mean by it. */ teach?: Record<string, string[]>; /** Per tag, the taps on a Review card that taught it: a suggestion accepted, a suggestion corrected to this tag, or a pick with no suggestion. */ taps?: Record<string, TapCounts>; /** Per tag, the lines a tap taught it, kept apart from the person's own examples (cap 30, newest last), each with the id of the note it came from so that trashing the note removes it. */ lessons?: Record<string, Array<{ t: string; n: string }>> }
 
 const file = (root?: string) => path.join(ensureHome(root).root, 'tags.json');
 
@@ -126,7 +128,7 @@ function read(f: string): Stored {
       // The RX release: only an explicit true or false is kept; anything else is dropped, which reads as off (sentinel/rx-release.ts).
       const rr = (j as { rxRelease?: unknown }).rxRelease;
       const rrRead = rr === true || rr === false ? { rxRelease: rr } : {};
-      return { v: 1, strictness: isStrictness(j.strictness) ? j.strictness : 'strict', ...sfRead, ...rrRead, ...(retired.length ? { retired } : {}), ...(j.secondOpinion === false ? { secondOpinion: false as const } : {}), ...((j as { zeroQuestion?: unknown }).zeroQuestion !== undefined && (j as { zeroQuestion?: unknown }).zeroQuestion !== true ? { zeroQuestion: false as const } : {}), ...wholeNoteStored(j), tags: j.tags.filter(t => isSilo(t.silo)), ...(Object.keys(teach).length ? { teach } : {}), ...tapsStored(j) };
+      return { v: 1, strictness: isStrictness(j.strictness) ? j.strictness : 'strict', ...sfRead, ...rrRead, ...(retired.length ? { retired } : {}), ...(j.secondOpinion === false ? { secondOpinion: false as const } : {}), ...((j as { zeroQuestion?: unknown }).zeroQuestion !== undefined && (j as { zeroQuestion?: unknown }).zeroQuestion !== true ? { zeroQuestion: false as const } : {}), ...wholeNoteStored(j), tags: j.tags.filter(t => isSilo(t.silo)), ...(Object.keys(teach).length ? { teach } : {}), ...tapsStored(j), ...lessonsStored((j as { lessons?: unknown }).lessons) };
     }
     // A file that is there but not in this shape: read as the defaults, and strict filing as on (fail closed).
     if (j !== null) return { v: 1, strictness: 'strict', tags: [], unreadable: true };
@@ -146,6 +148,19 @@ function tapsStored(j: Stored): { taps?: Record<string, TapCounts> } {
     if (c.accepted + c.corrected + c.picked > 0) out[id] = c;
   }
   return Object.keys(out).length ? { taps: out } : {};
+}
+
+const LESSON_CAP = 30;
+/** The taught lines, kept only in their own shape (text and source note id as strings, at most 30 per tag). */
+function lessonsStored(raw: unknown): { lessons?: Record<string, Array<{ t: string; n: string }>> } {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out: Record<string, Array<{ t: string; n: string }>> = {};
+  for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!Array.isArray(v)) continue;
+    const list = v.filter((x): x is { t: string; n: string } => !!x && typeof x === 'object' && typeof (x as { t?: unknown }).t === 'string' && typeof (x as { n?: unknown }).n === 'string').map(x => ({ t: x.t, n: x.n })).slice(-LESSON_CAP);
+    if (list.length) out[id] = list;
+  }
+  return Object.keys(out).length ? { lessons: out } : {};
 }
 
 /** The whole-note reader's stored setting, kept only in its own shape; anything else is dropped, which reads as off. */
@@ -186,6 +201,22 @@ function damagedOnDisk(f: string): boolean {
   return false;
 }
 
+/**
+ * Every read-then-write of tags.json runs under one lock file every Shrugbit process honours (sentinel/chain.ts
+ * withFileLock, as the decisions use), and reads the file fresh inside it, so a second process writing it (a sweep, a second server)
+ * can no longer undo the person's change (strict filing on, a deleted tag, an off setting) with an older copy. Re-entrant in one
+ * process. Not taken within 5 s: the change throws and nothing is written (fail closed).
+ */
+const heldTags = new Set<string>();
+function mutate<R>(root: string | undefined, fn: () => R, limitMs?: number): R {
+  const f = file(root);
+  if (heldTags.has(f)) return fn();
+  return withFileLock(`${f}.lock`, () => {
+    heldTags.add(f);
+    try { memo.delete(f); return fn(); } finally { heldTags.delete(f); }
+  }, 'your tags are being changed by another Shrugbit process; try again', limitMs);
+}
+
 function save(root: string | undefined, s: Stored): void {
   if (damagedOnDisk(file(root))) throw new TagsDamaged();
   // The read-time mark is never written (it would read back as a damaged setting).
@@ -197,6 +228,8 @@ function save(root: string | undefined, s: Stored): void {
 const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36) || 'tag';
 
 export function listTags(root?: string): Tag[] { return tagsOf(load(root)); }
+/** Ids of the person's tags that were deleted (never reused). */
+export function retiredTags(root?: string): string[] { return [...(load(root).retired ?? [])]; }
 
 function tagsOf(s: Stored): Tag[] {
   return [...STARTER_TAGS, ...s.tags.map(t => ({
@@ -210,8 +243,7 @@ export function getStrictness(root?: string): Strictness { return load(root).str
 
 export function setStrictness(s: Strictness, root?: string): void {
   if (!isStrictness(s)) throw new Error('choose strict, balanced or relaxed');
-  const cur = load(root);
-  save(root, { ...cur, strictness: s });
+  mutate(root, () => { const cur = load(root); save(root, { ...cur, strictness: s }); });
 }
 
 /**
@@ -222,8 +254,7 @@ export function setStrictness(s: Strictness, root?: string): void {
 export function getSecondOpinion(root?: string): boolean { return load(root).secondOpinion !== false; }
 
 export function setSecondOpinion(on: boolean, root?: string): void {
-  const { secondOpinion: _drop, ...cur } = load(root);
-  save(root, on ? cur : { ...cur, secondOpinion: false });
+  mutate(root, () => { const { secondOpinion: _drop, ...cur } = load(root); save(root, on ? cur : { ...cur, secondOpinion: false }); });
 }
 
 /**
@@ -234,8 +265,7 @@ export function setSecondOpinion(on: boolean, root?: string): void {
 export function getZeroQuestion(root?: string): boolean { return load(root).zeroQuestion !== false; }
 
 export function setZeroQuestion(on: boolean, root?: string): void {
-  const { zeroQuestion: _drop, ...cur } = load(root);
-  save(root, on ? cur : { ...cur, zeroQuestion: false });
+  mutate(root, () => { const { zeroQuestion: _drop, ...cur } = load(root); save(root, on ? cur : { ...cur, zeroQuestion: false }); });
 }
 
 /**
@@ -251,8 +281,7 @@ export function getStrictFilingRaw(root?: string): 'on' | 'off' | 'unset' | 'dam
 /** The person's own request on the Tags page: on (stricter) or off (the person's loosening). Only an explicit true or false is stored. */
 export function setStrictFiling(on: boolean, root?: string): void {
   if (on !== true && on !== false) throw new Error('choose on or off');
-  const { strictFiling: _drop, ...cur } = load(root);
-  save(root, { ...cur, strictFiling: on });
+  mutate(root, () => { const { strictFiling: _drop, ...cur } = load(root); save(root, { ...cur, strictFiling: on }); });
 }
 
 /**
@@ -268,16 +297,54 @@ export function getRxReleaseRaw(root?: string): 'on' | 'off' | 'unset' | 'damage
 /** Writes the RX release; only an explicit true or false is stored (sentinel/rx-release.ts setRxRelease records it in the Ledger). */
 export function setRxReleaseRaw(on: boolean, root?: string): void {
   if (on !== true && on !== false) throw new Error('choose on or off');
-  const { rxRelease: _drop, ...cur } = load(root);
-  save(root, { ...cur, rxRelease: on });
+  mutate(root, () => { const { rxRelease: _drop, ...cur } = load(root); save(root, { ...cur, rxRelease: on }); });
 }
 
 /** The whole-note reader's stored setting as written (sentinel/whole-note.ts reads it through its own checks), or null when it is off. */
-export function getWholeNoteRaw(root?: string): { rule: string; readers: Array<{ model: string; framing: string }>; g?: string } | null { return load(root).wholeNote ?? null; }
+export function getWholeNoteRaw(root?: string): { rule: string; readers: Array<{ model: string; framing: string }>; g?: string } | null {
+  if (wnForcedOff.has(file(root))) { retryForcedOff(root); if (wnForcedOff.has(file(root))) return null; }
+  return load(root).wholeNote ?? null;
+}
+
+/** Vaults where turning the reader off could not be written. The reader reads as off in this process until a write succeeds (the stricter state). */
+const wnForcedOff = new Map<string, { root: string | undefined; timer: ReturnType<typeof setInterval> | null }>();
+/** Run once the off setting a failed write left pending is saved after all (whole-note.ts takes back the reader's filings; automatic-filing.ts records it). */
+const offSavedHooks: Array<(root: string | undefined) => void> = [];
+export function onWholeNoteOffSaved(fn: (root: string | undefined) => void): void { if (!offSavedHooks.includes(fn)) offSavedHooks.push(fn); }
+
+/**
+ * The in-process pause of F3 is seen only by this process; another Shrugbit process on the same vault (an app's
+ * stdio connection) reads the saved setting. So the off setting is written as soon as the folder can be written again: on the next read
+ * of the setting here, and by a retry every second while the vault folder exists. Once saved, every process reads off, and the hooks run.
+ */
+function retryForcedOff(root: string | undefined): void {
+  const f = file(root);
+  const w = wnForcedOff.get(f);
+  if (!w) return;
+  try {
+    // limit 0: this runs on a timer and on every read of the setting, so it must never block the process waiting for a lock nobody
+    // will free. It tries once and leaves the setting reading as off.
+    mutate(root, () => { const { wholeNote: _drop, ...cur } = load(root); if (_drop !== undefined) save(root, cur); }, 0);
+  } catch { if (!fs.existsSync(path.dirname(f)) && w.timer) { clearInterval(w.timer); w.timer = null; } return; }
+  if (w.timer) clearInterval(w.timer);
+  wnForcedOff.delete(f);
+  for (const h of offSavedHooks) { try { h(root); } catch { /* the setting is off; a hook that fails changes nothing an app reads */ } }
+}
 
 export function setWholeNoteRaw(cfg: { rule: string; readers: Array<{ model: string; framing: string }>; g?: string } | null, root?: string): void {
-  const { wholeNote: _drop, ...cur } = load(root);
-  save(root, cfg ? { ...cur, wholeNote: cfg } : cur);
+  const f = file(root);
+  try { mutate(root, () => { const { wholeNote: _drop, ...cur } = load(root); save(root, cfg ? { ...cur, wholeNote: cfg } : cur); }); }
+  catch (e) {
+    if (cfg === null && !wnForcedOff.has(f)) {
+      const timer = setInterval(() => retryForcedOff(root), 1000);
+      timer.unref?.();
+      wnForcedOff.set(f, { root, timer });
+    }
+    throw e;
+  }
+  const w = wnForcedOff.get(f);
+  if (w?.timer) clearInterval(w.timer);
+  wnForcedOff.delete(f);
 }
 
 /**
@@ -366,6 +433,7 @@ export function createTag(input: { name: string; description: string; silo: Silo
   const examples = input.examples.map(e => e.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 30);
   if (examples.some(e => e.length > 400)) throw new Error('an example is longer than 400 characters');
   for (const e of [name, description, ...examples]) refuseChest(e, 'A tag example', root);
+  return mutate(root, () => {
   const cur = load(root);
   const all = listTags(root);
   if (all.some(t => t.name.toLowerCase() === name.toLowerCase())) throw new Error('you already have a tag with that name');
@@ -377,6 +445,7 @@ export function createTag(input: { name: string; description: string; silo: Silo
   const t = { id, name, description, silo: input.silo, examples, created: new Date().toISOString(), ...(input.proposed === true ? {} : { areaConfirmed: true }) };
   save(root, { ...cur, tags: [...cur.tags, t] });
   return listTags(root).find(x => x.id === id)!;
+  });
 }
 
 /**
@@ -386,6 +455,7 @@ export function createTag(input: { name: string; description: string; silo: Silo
  */
 export function setTagArea(id: string, silo: Silo, root?: string): Tag {
   if (!isSilo(silo)) throw new Error('unknown area');
+  return mutate(root, () => {
   const cur = load(root);
   const t = cur.tags.find(x => x.id === id);
   if (!t) throw new Error('only your own tags have an area to confirm');
@@ -398,15 +468,19 @@ export function setTagArea(id: string, silo: Silo, root?: string): Tag {
     return { ...kept, silo };
   }) });
   return listTags(root).find(x => x.id === id)!;
+  });
 }
 
 export function deleteTag(id: string, root?: string): boolean {
+  return mutate(root, () => {
   const cur = load(root);
   const next = cur.tags.filter(t => t.id !== id);
   if (next.length === cur.tags.length) return false;
   const { [id]: _gone, ...keepTaps } = cur.taps ?? {};
-  save(root, { ...cur, taps: Object.keys(keepTaps).length ? keepTaps : undefined, tags: next, retired: [...new Set([...(cur.retired ?? []), id])] });
+  const { [id]: _lost, ...keepLessons } = cur.lessons ?? {};
+  save(root, { ...cur, taps: Object.keys(keepTaps).length ? keepTaps : undefined, lessons: Object.keys(keepLessons).length ? keepLessons : undefined, tags: next, retired: [...new Set([...(cur.retired ?? []), id])] });
   return true;
+  });
 }
 
 /** The examples the sorter learns custom tags from: the name and description, then each confirmed example. */
@@ -414,6 +488,7 @@ export function customExamples(root?: string): Array<{ text: string; bucket: str
   return load(root).tags.flatMap(t => [
     { text: `${t.name}: ${t.description}`, bucket: `${t.silo}/${t.id}`, weight: 1 },
     ...t.examples.map(e => ({ text: e, bucket: `${t.silo}/${t.id}`, weight: 3 })),
+    ...(load(root).lessons?.[t.id] ?? []).map(l => ({ text: l.t, bucket: `${t.silo}/${t.id}`, weight: 3 })),
   ]);
 }
 
@@ -460,17 +535,20 @@ export function starterTagOfBucket(bucket: string): string {
 }
 
 /** Add sentences to a tag so it learns what you mean by it (a starter tag or one you made). */
-export function teachTag(id: string, examples: string[], root?: string): Tag {
+export function teachTag(id: string, examples: string[], root?: string, out?: { letGo: number }): Tag {
   const clean = examples.map(e => e.replace(/\s+/g, ' ').trim()).filter(Boolean);
   if (clean.some(e => e.length > 400)) throw new Error('an example is longer than 400 characters');
   for (const e of clean) refuseChest(e, 'A tag example', root);
+  return mutate(root, () => {
   const cur = load(root);
   const t = listTags(root).find(x => x.id === id);
   if (!t) throw new Error('no such tag');
-  const merge = (have: string[]) => [...new Set([...have, ...clean])].slice(-30);
+  // (silent-drop class): how many examples the cap of 30 let go, so the page can say it.
+  const merge = (have: string[]) => { const all = [...new Set([...have, ...clean])]; if (out) out.letGo = Math.max(0, all.length - 30); return all.slice(-30); };
   if (t.custom) save(root, { ...cur, tags: cur.tags.map(x => (x.id === id ? { ...x, examples: merge(x.examples) } : x)) });
   else save(root, { ...cur, teach: { ...(cur.teach ?? {}), [id]: merge(cur.teach?.[id] ?? []) } });
   return listTags(root).find(x => x.id === id)!;
+  });
 }
 
 /**
@@ -479,17 +557,46 @@ export function teachTag(id: string, examples: string[], root?: string): Tag {
  * anything that stops the lesson (an unknown tag, a long line, an Iron Chest value, a write that fails) returns false and throws nothing,
  * so the filing the person asked for is never held back. The caller refuses lines with a private sign; this function cannot see them.
  */
-export function learnFromTap(tagId: string, lineText: string, root?: string, outcome: TapOutcome = 'picked'): boolean {
+export function learnFromTap(tagId: string, lineText: string, root?: string, outcome: TapOutcome = 'picked', sourceId?: string): boolean {
   try {
     const text = String(lineText).replace(/\s+/g, ' ').trim();
     if (!text || text.length > 400 || !listTags(root).some(t => t.id === tagId)) return false;
     refuseChest(text, 'A tag example', root);
-    teachTag(tagId, [text], root);
+    // A lesson is kept apart from the person's own examples, with the id of its note (no id, no lesson: it could not be taken back).
+    if (typeof sourceId !== 'string' || !sourceId) return false;
+    return mutate(root, () => {
     const cur = load(root);
+    const mine = cur.lessons?.[tagId] ?? [];
+    const lessons = mine.some(l => l.t === text && l.n === sourceId) ? mine : [...mine, { t: text, n: sourceId }].slice(-LESSON_CAP);
     const have = cur.taps?.[tagId] ?? { accepted: 0, corrected: 0, picked: 0 };
-    save(root, { ...cur, taps: { ...(cur.taps ?? {}), [tagId]: { ...have, [outcome]: have[outcome] + 1 } } });
+    save(root, { ...cur, lessons: { ...(cur.lessons ?? {}), [tagId]: lessons }, taps: { ...(cur.taps ?? {}), [tagId]: { ...have, [outcome]: have[outcome] + 1 } } });
     return true;
+    });
   } catch { return false; }
+}
+
+/** A note went to the trash: the lines it taught leave the tag layer with it (F4). Returns how many were removed. */
+export function forgetLessonsOf(noteId: string, root?: string): number {
+  return forgetLessonsWhere(l => l.n === noteId, root);
+}
+
+/** The taught lines, per tag id (read only), for the check that drops lessons whose source is gone (context/lessons.ts). */
+export function lessonsOf(root?: string): Record<string, Array<{ t: string; n: string }>> { return load(root).lessons ?? {}; }
+
+/** Removes every taught line `drop` says yes to, under the lock, read fresh. Returns how many were removed. */
+export function forgetLessonsWhere(drop: (l: { t: string; n: string; tag: string }) => boolean, root?: string): number {
+  return mutate(root, () => {
+    const cur = load(root);
+    let n = 0;
+    const next: Record<string, Array<{ t: string; n: string }>> = {};
+    for (const [id, list] of Object.entries(cur.lessons ?? {})) {
+      const keep = list.filter(l => !drop({ ...l, tag: id }));
+      n += list.length - keep.length;
+      if (keep.length) next[id] = keep;
+    }
+    if (n) save(root, { ...cur, lessons: Object.keys(next).length ? next : undefined });
+    return n;
+  });
 }
 
 /** The tap record per tag id (read only), for the tags list. */
@@ -504,10 +611,12 @@ export function taught(root?: string): Record<string, string[]> { return load(ro
  */
 export function tagExamples(root?: string): Array<{ text: string; tag: string; weight: number; /** A practice sentence a model wrote (control 298). */ practice?: true }> {
   const teach = load(root).teach ?? {};
+  const lessons = load(root).lessons ?? {};
   const practice = new Map(load(root).tags.map(t => [t.id, Array.isArray(t.practice) ? t.practice.filter((x): x is string => typeof x === 'string') : []]));
   return listTags(root).flatMap(t => [
     { text: `${t.name}: ${t.description}`, tag: t.id, weight: 1 },
     ...(t.custom ? t.examples ?? [] : teach[t.id] ?? []).map(e => ({ text: e, tag: t.id, weight: 3 })),
+    ...(lessons[t.id] ?? []).map(l => ({ text: l.t, tag: t.id, weight: 3 })),
     ...(practice.get(t.id) ?? []).map(e => ({ text: e, tag: t.id, weight: 1, practice: true as const })),
   ]);
 }
@@ -530,6 +639,7 @@ export function practiceDue(root?: string): Tag[] {
  * written for; a tag that changed since is left alone. Returns how many were kept.
  */
 export function setPractice(id: string, sentences: unknown[], root?: string, from?: string): number {
+  return mutate(root, () => {
   const cur = load(root);
   const t = listTags(root).find(x => x.id === id && x.custom);
   if (!t) throw new Error('practice sentences are only for your own tags');
@@ -542,6 +652,7 @@ export function setPractice(id: string, sentences: unknown[], root?: string, fro
     }).slice(0, 30);
   save(root, { ...cur, tags: cur.tags.map(x => (x.id === id ? { ...x, practice: clean, practiceOf: practiceSource(t) } : x)) });
   return clean.length;
+  });
 }
 
 /** A stable fingerprint of everything the tag layer learns from here, so its verdicts can be told stale after any change. */
@@ -551,7 +662,7 @@ const versions = new WeakMap<Stored, string>();
 function versionOf(s: Stored): string {
   let v = versions.get(s);
   if (!v) {
-    v = createHash('sha1').update(JSON.stringify([s.tags.map(t => [t.id, t.name, t.description, t.silo, t.examples, ...(t.practice?.length ? [t.practice] : [])]), s.teach ?? {}])).digest('hex').slice(0, 12);
+    v = createHash('sha1').update(JSON.stringify([s.tags.map(t => [t.id, t.name, t.description, t.silo, t.examples, ...(t.practice?.length ? [t.practice] : [])]), s.teach ?? {}, s.lessons ?? {}])).digest('hex').slice(0, 12);
     versions.set(s, v);
   }
   return v;

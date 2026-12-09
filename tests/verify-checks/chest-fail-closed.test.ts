@@ -16,6 +16,7 @@ import { ensureHome } from '../../src/home.js';
 import { encryptVault, vaultStatus } from '../../src/secure/vault-fs.js';
 import { addChestItem, deleteChestItem } from '../../src/chest/chest.js';
 import { sentinelPaths } from '../../src/sentinel/state.js';
+import { sortLikePlacement } from '../helpers/sort-like-placement.js';
 
 const A = 'Thessaly Quorn';
 const B = 'Ombrevale Juniper';
@@ -38,6 +39,7 @@ function vault(name: string, withChest = true): Vault {
   for (const text of [SA, SB, OTHER]) {
     const f = addItem({ kind: 'about', text, share: 'personal' }, root);
     updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+    sortLikePlacement(root, f.id); // The placement alone no longer shares a line; the sorter's sure filing does
   }
   encryptVault(root, { keychain: false, passphrase: 'a long enough sample passphrase for the chest' });
   const { grant } = createGrant({ vendor: 'Sample app', kinds: ['about'], shares: ['personal'], silos: ['interests'] }, root);

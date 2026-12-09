@@ -1,6 +1,6 @@
 # A server you rent: the convenience tier
 
-**The recommended way to run Shrugbit is on your own Mac.** There the key sits inside the security chip, behind Touch ID. A rented server keeps working with your computer off, and that costs you real protection: whoever controls the machine, the hosting company included, can read your vault while it is open, and a fingerprint guards only the door. [`docs/RISKS.md`](../docs/RISKS.md) lists every risk; setup makes you tick that you read them. Shrugbit comes with no warranty and its creator accepts no liability. You operate this server, and it is your responsibility.
+**The recommended way to run Shrugbit is on your own Mac.** There the key stays on your Mac, in the login Keychain or, with Touch ID set up, in the Mac's security chip. A rented server keeps working with your computer off, and that costs you real protection: whoever controls the machine, the hosting company included, can read your vault while it is open, and a fingerprint guards only the door. The app's Risks page (`/risks`) lists every risk; setup makes you tick that you read them. Shrugbit comes with no warranty and its creator accepts no liability. You operate this server, and it is your responsibility.
 
 You rent one small Linux server and pay the hosting company directly. It runs three things: Shrugbit (your vault), Caddy (the HTTPS front door, with a free certificate) and Ollama (the small local models that sort your notes). Only Caddy faces the internet. Claude, ChatGPT, Cursor and your phone connect to `https://<your server>/mcp`, and you approve each one on a page served by your own vault.
 
@@ -12,7 +12,7 @@ If all you want from a server is a copy of your sealed backups that survives you
 
 What the server is: SSH with keys only (the key is made on your Mac and stays there), rate-limited, one user with no password, no other port open, and no Shrugbit on it unless you turn on standby. It cannot show your vault to anyone, and it cannot run it: **phone mode needs your Mac on, and so do questions to the on-device model.** What it holds is the sealed backup file. The passphrase that opens it never leaves your Mac, so Hetzner holds ciphertext only. What it does not do: it does not keep you safe from losing the Hetzner account or the token (anyone with the token can delete the server), so keep your own backup files too.
 
-**Standby (optional): your apps can still read while your Mac is off.** After the backup server exists, `shrugbit standby on` also keeps a sealed, read-only copy of what each app you add may read, and a small read-only service on the server serves it. The copy opens only when you type a separate standby passphrase on the server's page, for 1 to 12 hours, and then the server forgets the key; it holds no Iron Chest value, no line you keep private and no password-like line. Questions to the on-device model are refused there, because the model runs on your Mac. While the copy is open, whoever controls the server could read it from memory. Written and tested against stand-ins; the real server and the deploy files have not been run (`docs/STANDBY.md`).
+**Standby (optional): your apps can still read while your Mac is off.** After the backup server exists, `shrugbit standby on` also keeps a sealed, read-only copy of what each app you add may read, and a small read-only service on the server serves it. The copy opens only when you type a separate standby passphrase on the server's page, for 1 to 12 hours, and then the server forgets the key; it holds no Iron Chest value, no line you keep private and no password-like line. Questions to the on-device model are refused there, because the model runs on your Mac. While the copy is open, whoever controls the server could read it from memory. Written and tested against stand-ins; the real server and the deploy files have not been run. The rules are in the [specification](../docs/SPEC.md#backup-and-standby-experimental).
 
 1. In the Hetzner Cloud Console, open your project, then Security, API tokens, and make a token with **Read & Write**. Keep the page open; you will paste it once.
 2. Make a backup on your Mac, as always: `shrugbit backup`.
@@ -29,7 +29,7 @@ What the server is: SSH with keys only (the key is made on your Mac and stays th
    Type the server name (shrugbit-vault-ab12) to create it, or press Enter to stop:
    ```
 
-   Nothing is created until you type the name. The token is never taken as an argument or from an environment variable, and is cleared from memory when the command ends. The prices are what Hetzner's API reported at that moment (the example numbers above are made up).
+   Nothing is created until you type the name. The token is never taken as an argument or from an environment variable, and is cleared from memory when the command ends. The prices are what Hetzner's API reported at that moment (the numbers above are an example, not Hetzner's current prices).
 4. Send a backup: `shrugbit backup-server push shrugbit-backup-2026-11-20T09-00-00Z.sbv`. Shrugbit refuses any file that is not a sealed backup, sends it, and checks the server's SHA-256 of the copy against its own before it says "Sent". A copy that does not match is removed from the server and nothing is recorded.
 5. See what it holds: `shrugbit backup-server list`.
 6. Bring one back: `shrugbit backup-server restore <name> --to <new folder>`. The copy is checked by its hash first; the passphrase is asked on your Mac and used only there. Add `--out <file>` to keep the sealed file too.
@@ -98,7 +98,7 @@ Checked by reading the setup files in `tests/deploy-egress.test.ts`; any other h
 | registry.ollama.ai | At setup | The sorting model and, on 4 GB or more, the answer model |
 | Let's Encrypt | At setup, then about every two months | The HTTPS certificate (Caddy) |
 
-The server finds its own name from its own network settings; it asks no outside service for its address. Once running, Shrugbit itself contacts nothing (`scripts/no-telemetry-check.ts`).
+The server finds its own name from its own network settings; it asks no outside service for its address. Once running, Shrugbit itself contacts only the hosts listed in the Privacy page (`docs/PRIVACY.md`, "What Shrugbit connects to"); the setup's own hosts are checked by `tests/deploy-egress.test.ts`.
 
 ## Installing from a copy you carried
 
@@ -173,7 +173,7 @@ Tested on a Mac, with no server and no Docker:
 - After setup (`tests/setup-done-cleanup.test.ts`, 4 tests): the script, extracted the same way, ends at "Ready" and waits in the background; once Shrugbit's setup marker appears, the code file, `/root/Shrugbit-SETUP.txt` and the login text are gone and every console says setup is complete with no code, under sh and dash; with no marker (or an empty answer) the code stays and the wait ends at its limit; a script that stopped never waits.
 - The host list above (`tests/deploy-egress.test.ts`).
 
-**Not tested:** a real boot under cloud-init on any provider; Docker's install from its repository; building the image; Caddy getting a certificate for an sslip.io name; Caddy's forwarded headers as the setup page relies on them; the console text on each provider's web console; Ubuntu's own awk (mawk; the scripts ran with macOS's awk, under sh and dash); Arm servers; a real Claude, ChatGPT or Cursor connecting over the internet. Since this list was written, the route was installed once on a rented server at a private address (18 and 19 November 2026, `bench/book/server-real-2026-11-18.md`). A run at a public address with a public certificate, and a real Claude, ChatGPT or Cursor connecting, are still not done. A first public deployment should walk the four steps above, run `sh /opt/shrugbit/deploy/verify-server.sh`, then connect Claude and ask it something only your vault knows.
+**Not tested:** a real boot under cloud-init on any provider; Docker's install from its repository; building the image; Caddy getting a certificate for an sslip.io name; Caddy's forwarded headers as the setup page relies on them; the console text on each provider's web console; Ubuntu's own awk (mawk; the scripts ran with macOS's awk, under sh and dash); Arm servers; a real Claude, ChatGPT or Cursor connecting over the internet. The route has been installed once on a rented server at a private address; a run at a public address with a public certificate, and a real Claude, ChatGPT or Cursor connecting, have not been done. A first public deployment should walk the four steps above, run `sh /opt/shrugbit/deploy/verify-server.sh`, then connect Claude and ask it something only your vault knows.
 
 ## Open questions
 

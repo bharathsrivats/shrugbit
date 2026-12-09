@@ -14,6 +14,7 @@ import { getDemoCredentials, submitRequest } from '../src/verify/holder.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey } from '../src/secure/local-key.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 const SHOP = 'https://shop.example';
 const shop = newAppKey();
@@ -32,8 +33,8 @@ async function start() {
   const server: http.Server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
   cleanup.push(() => { server.close(); fs.rmSync(root, { recursive: true, force: true }); });
-  const origin = `http://localhost:${port}`;
   const cookie = `shrugbit_local_${port}=${readLocalKey(root)}`;
+  const origin = ownOriginOf(root, port); // the key is taken on the own host only
   const post = async (route: string, body: unknown, c?: string) => {
     const r = await fetch(`${origin}${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin, ...(c ? { Cookie: c } : {}) }, body: JSON.stringify(body) });
     return { status: r.status, body: await r.json().catch(() => ({})) as any };

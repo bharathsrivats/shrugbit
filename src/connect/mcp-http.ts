@@ -1,4 +1,5 @@
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { randomBytes } from 'node:crypto';
@@ -27,6 +28,8 @@ export interface McpHttpOptions {
    * answered every read "Shrugbit is locked. Its owner opens it by signing in at https://<name>.ts.net".
    */
   ownComputer?: boolean;
+  /** Host names the owner declared this server answers at besides its own (`--allow-host`, the host of SHRUGBIT_PUBLIC_URL): behind Caddy or a tunnel. */
+  allowHosts?: string[];
   /** Where the person's own page is served (for the link a proof request hands back). Default: the standard page port. */
   uiUrl?: string;
 }
@@ -111,16 +114,148 @@ function knownDenied(root: string | undefined, detail: string, g: Pick<Grant, 'i
   denied(root, s?.more ? `${detail} (and ${s.more} more just before)` : detail, g);
 }
 
+/**
+ * Admission. Every app's call is answered on the same event loop as the person's own page, and the work of a
+ * call (reading and judging the vault) runs without a pause. 550 calls at once from one app's key held the person's page for 8 to 13 s and
+ * the health probe past 5 s; 16 steady clients on 2,000 notes kept /healthz over 2 s a third of the time. Now:
+ * - the work of an app's call starts one at a time, each start on a later turn of the event loop, so the person's page, /healthz and every
+ * other request that arrived meanwhile are answered between two calls (they never wait behind a whole queue);
+ * - the turns go round the connections in order, so one app's burst does not make another app wait behind all of it;
+ * - one connection may have at most PER_KEY calls in progress, all apps together at most WAITING waiting, and a call that waited
+ * MAX_WAIT_MS for its turn is not started: each such call is refused at once in words ("busy"), with nothing read and nothing shared.
+ * What an answered call contains is not changed: admission only decides when (or whether) the same call runs.
+ */
+export const ADMISSION = { PER_KEY: 16, WAITING: 128, MAX_WAIT_MS: 10_000 };
+export const BUSY_MESSAGE = 'Shrugbit is busy, so nothing was shared. Try again in a moment.';
+interface Turn { at: number; go: (started: boolean) => void }
+const inProgress = new Map<string, number>();
+const turns = new Map<string, Turn[]>();
+let waiting = 0;
+let pumping = false;
+/** Counts of this process's admission, numbers only, in memory: for tests and the load harness (never sent to an app). */
+export const admissionStats = { started: 0, refusedBusy: 0, refusedLate: 0, maxWaitMs: 0 };
+
+function pump(): void {
+  pumping = false;
+  const now = Date.now();
+  for (const [key, q] of turns) {
+    // A call that waited too long is refused now; refusals cost nothing, so they are all made on this turn.
+    while (q.length && now - q[0].at > ADMISSION.MAX_WAIT_MS) { waiting--; admissionStats.refusedLate++; q.shift()!.go(false); }
+    if (!q.length) { turns.delete(key); continue; }
+    const t = q.shift()!;
+    waiting--;
+    // This connection goes to the back of the round.
+    turns.delete(key);
+    if (q.length) turns.set(key, q);
+    admissionStats.started++;
+    admissionStats.maxWaitMs = Math.max(admissionStats.maxWaitMs, now - t.at);
+    t.go(true);
+    break;
+  }
+  if (waiting > 0 && !pumping) { pumping = true; setImmediate(pump); }
+}
+
+/** A place for one call of `key`: false at once when this connection already has PER_KEY calls in progress, or too many wait. */
+// Counted by connection, after the key, its lane and its connection were checked: a revoked key or one used at
+// another lane's address is refused for that reason (401, logged as such), never as "busy". An earlier version refused a key with PER_KEY
+// calls in progress before looking it up again, which said "busy" to a key revoked meanwhile.
+function enter(key: string): boolean {
+  const n = inProgress.get(key) ?? 0;
+  if (n >= ADMISSION.PER_KEY || waiting >= ADMISSION.WAITING) { admissionStats.refusedBusy++; return false; }
+  inProgress.set(key, n + 1);
+  return true;
+}
+function leave(key: string): void {
+  const n = (inProgress.get(key) ?? 1) - 1;
+  if (n <= 0) inProgress.delete(key); else inProgress.set(key, n);
+}
+/** Resolves true when the call may start (on a later turn of the event loop), false when it waited too long. */
+function turn(key: string): Promise<boolean> {
+  return new Promise(go => {
+    const q = turns.get(key) ?? [];
+    q.push({ at: Date.now(), go });
+    turns.set(key, q);
+    waiting++;
+    if (!pumping) { pumping = true; setImmediate(pump); }
+  });
+}
+
+/**
+ * Requests a door in front of this server already checked the Host of (the phone's public door, src/phone/public-entry.ts, hands its
+ * requests to a server that does not listen itself). Any other request is held to this server's own allowed Host list.
+ */
+const doorChecked = new WeakSet<http.IncomingMessage>();
+export function hostCheckedByDoor(req: http.IncomingMessage): void { doorChecked.add(req); }
+
+const LOOPBACK = new Set(['127.0.0.1', 'localhost', '::1']);
+const WILDCARD = new Set(['0.0.0.0', '::', '[::]']);
+/** A host name or address as it appears in a Host header: lower case, an IPv6 address in brackets. */
+const hostForm = (h: string) => { const x = h.trim().toLowerCase(); return x.includes(':') && !x.startsWith('[') ? `[${x}]` : x; };
+/**
+ * The names the owner declared for this server: `--allow-host` (comma-separated), and the host of SHRUGBIT_PUBLIC_URL,
+ * for `shrugbit mcp --http` behind Caddy or a tunnel, which forwards the public name as the Host. A name with a port matches that port only;
+ * a name without one matches it bare or with any port (a rebinding page chooses its own name, not the owner's).
+ */
+function declared(opts: McpHttpOptions): { exact: Set<string>; anyPort: Set<string> } {
+  const exact = new Set<string>(), anyPort = new Set<string>();
+  for (const raw of opts.allowHosts ?? []) {
+    const h = raw.trim().toLowerCase();
+    if (!h) continue;
+    const m = /^(\[[^\]]+\]|[^:]+):(\d+)$/.exec(h);
+    if (m) exact.add(`${hostForm(m[1])}:${m[2]}`); else anyPort.add(hostForm(h));
+  }
+  return { exact, anyPort };
+}
+/** The Host values this server answers, as the page's port does: a DNS-rebinding page sends its own name. */
+function allowedHostsFor(server: http.Server, opts: McpHttpOptions): Set<string> {
+  const out = new Set<string>();
+  const a = server.address();
+  const port = a && typeof a === 'object' ? a.port : null;
+  if (port !== null) {
+    for (const h of ['127.0.0.1', 'localhost', '[::1]']) out.add(`${h}:${port}`);
+    const listen = (opts.host ?? '127.0.0.1').toLowerCase();
+    if (WILDCARD.has(listen)) {
+      // Listening beyond this machine (`shrugbit mcp --http --host 0.0.0.0`): this machine's addresses and names as other machines and
+      // containers call it. Worked out on every request (not kept), so an address gained after a network change is answered at once.
+      for (const list of Object.values(os.networkInterfaces())) for (const i of list ?? []) out.add(`${hostForm(i.address.replace(/%.*$/, ''))}:${port}`);
+      const name = os.hostname().toLowerCase();
+      const short = name.split('.')[0];
+      for (const n of new Set([name, short, `${short}.local`, 'host.docker.internal'])) if (n) out.add(`${n}:${port}`);
+    } else if (!LOOPBACK.has(listen)) out.add(`${hostForm(listen)}:${port}`);
+  }
+  if (opts.publicUrl) { const pub = new URL(opts.publicUrl); out.add(pub.host.toLowerCase()); if (!pub.port) out.add(`${pub.hostname.toLowerCase()}:443`); }
+  return out;
+}
+function hostAllowed(server: http.Server, opts: McpHttpOptions, fixed: Set<string>, host: string): boolean {
+  const h = host.toLowerCase();
+  if (fixed.has(h)) return true;
+  const d = declared(opts);
+  if (d.exact.has(h)) return true;
+  const bare = /^(\[[^\]]+\]|[^:]+)(?::\d+)?$/.exec(h)?.[1];
+  if (bare && d.anyPort.has(bare)) return true;
+  // A wildcard listener's addresses are looked up again now (see allowedHostsFor).
+  return WILDCARD.has((opts.host ?? '').toLowerCase()) && allowedHostsFor(server, opts).has(h);
+}
+
 export function createMcpHttpServer(opts: McpHttpOptions): http.Server {
   const allowedOrigins = new Set(opts.allowedOrigins ?? []);
+  let hosts: Set<string> | null = null;
+  let hostsPort: unknown = undefined;
   // Sessions of connections with several lanes (soft lanes, lanes.ts), in memory only.
   const laneSessions = new LaneSessions();
   // A client that sends its request slowly is cut off: the headers within 10 s, the whole request (at most 1 MB) within 20 s, checked
   // every 2 s. Node's defaults were 60 s and 300 s, checked every 30 s. The answer itself is not timed: a local model may take longer.
-  return keepIdleConnections(http.createServer({ headersTimeout: HEADERS_TIMEOUT_MS, requestTimeout: REQUEST_TIMEOUT_MS, connectionsCheckingInterval: 2_000 }, async (req, res) => {
+  const server = keepIdleConnections(http.createServer({ headersTimeout: HEADERS_TIMEOUT_MS, requestTimeout: REQUEST_TIMEOUT_MS, connectionsCheckingInterval: 2_000 }, async (req, res) => {
     try {
       // Served over the internet (behind the HTTPS proxy): every answer tells the browser to use HTTPS only.
       if (opts.publicUrl) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+      // DNS rebinding guard, as on the page's port: a Host this server does not answer at is refused before anything else.
+      if (!doorChecked.has(req)) {
+        const a = server.address();
+        const port = a && typeof a === 'object' ? a.port : null;
+        if (!hosts || hostsPort !== port) { hosts = allowedHostsFor(server, opts); hostsPort = port; }
+        if (!hostAllowed(server, opts, hosts, String(req.headers.host ?? ''))) { req.resume(); return send(res, 421, { error: 'misdirected request' }); }
+      }
       const url = new URL(req.url ?? '/', 'http://placeholder');
       // `/mcp` as always, or a lane's own address (lanes.ts), judged on the target exactly as sent: nothing tidied first.
       let lane: LaneId | null = null;
@@ -231,8 +366,15 @@ export function createMcpHttpServer(opts: McpHttpOptions): http.Server {
           if (!session) return rpcError(res, 404, id, -32001, 'Session not found: start a new session');
         }
       }
-      // The connection is looked up again by handleMcp: the body may have arrived long after the key was checked.
-      const reply = await handleMcp(msg, { root: opts.root, grant, surface: 'mcp-http', session, fromKey: true, ...(opts.uiUrl ? { uiUrl: opts.uiUrl } : {}), ...(opts.publicUrl && opts.ownComputer ? { phoneOrigin: new URL(opts.publicUrl).origin } : {}) });
+      // Admission (above): a call beyond this connection's share, or one that waited too long, is refused in words, nothing read.
+      const busy = () => { knownDenied(opts.root, 'busy: too many calls at once', grant); return rpcError(res, 503, id, -32003, BUSY_MESSAGE); };
+      if (!enter(grant.id)) { res.setHeader('Retry-After', '5'); return busy(); }
+      let reply: Awaited<ReturnType<typeof handleMcp>>;
+      try {
+        if (!(await turn(grant.id))) { res.setHeader('Retry-After', '5'); return busy(); }
+        // The connection is looked up again by handleMcp: the body may have arrived long after the key was checked.
+        reply = await handleMcp(msg, { root: opts.root, grant, surface: 'mcp-http', session, fromKey: true, ...(opts.uiUrl ? { uiUrl: opts.uiUrl } : {}), ...(opts.publicUrl && opts.ownComputer ? { phoneOrigin: new URL(opts.publicUrl).origin } : {}) });
+      } finally { leave(grant.id); }
       if (reply === null) return send(res, 202);
       if (grant.lanes?.length && era.method === 'initialize' && !era.modern && !reply.error) extra['Mcp-Session-Id'] = laneSessions.create(randomBytes(24).toString('base64url'), grant.id).id;
       // An unknown method is a 404 (with its JSON-RPC error); other errors travel in a 200 as before.
@@ -248,6 +390,7 @@ export function createMcpHttpServer(opts: McpHttpOptions): http.Server {
       return send(res, 500, { error: 'internal error' });
     }
   }));
+  return server;
 }
 
 export function startMcpHttp(opts: McpHttpOptions): Promise<{ server: http.Server; port: number }> {

@@ -26,6 +26,7 @@ import { runStandby } from '../src/standby/command.js';
 import { createUiServer } from '../src/server.js';
 import { LOG_FILE, readsFile } from '../src/standby/log.js';
 import { createStandbyHttp } from '../src/standby/http.js';
+import { resolveClient } from '../src/connect/oauth.js';
 import { buildPack } from '../src/standby/pack.js';
 import { makeBackup, verifyBackup } from '../src/vault/backup.js';
 import { freePort } from './helpers/ports.js';
@@ -362,6 +363,47 @@ describe('the real door: OAuth as the phone uses it, then MCP', () => {
       expectDiskClean(w);
     } finally { srv.close(); core.lock(); }
   });
+  // W6 F3 on the standby door: a code redeemed a second time ends the sign-in its first redemption made.
+  it('a code used twice: the second use is refused and the tokens of the first stop; a code used once keeps working', async () => {
+    const w = await makeWorld();
+    const { server, inDir, outDir, now, slotId } = w;
+    const core = new StandbyCore({ inDir, outDir, now });
+    const publicUrl = 'https://standby.example.test';
+    const srv = createStandbyHttp({ core, publicUrl, stateDir: path.join(server, 'door') });
+    await new Promise<void>(r => srv.listen(3894, '127.0.0.1', () => r()));
+    const req = (method: string, p: string, body?: string, headers: Record<string, string> = {}) => new Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }>((resolve, reject) => {
+      const r = http.request({ host: '127.0.0.1', port: 3894, method, path: p, headers: { Host: 'standby.example.test', ...headers } }, res => { let b = ''; res.on('data', c => { b += c; }); res.on('end', () => resolve({ status: res.statusCode!, headers: res.headers, body: b })); });
+      r.on('error', reject); if (body) r.write(body); r.end();
+    });
+    const formType = { 'Content-Type': 'application/x-www-form-urlencoded' };
+    try {
+      expect((await req('POST', '/open', new URLSearchParams({ passphrase: PASS, hours: '1' }).toString(), { ...formType, Origin: publicUrl })).status).toBe(200);
+      const signIn = async () => {
+        const reg = JSON.parse((await req('POST', '/oauth/register', JSON.stringify({ client_name: 'Example App', redirect_uris: ['https://app.example.test/cb'] }), { 'Content-Type': 'application/json' })).body);
+        const verifier = randomBytes(32).toString('base64url');
+        const q = { response_type: 'code', client_id: reg.client_id, redirect_uri: 'https://app.example.test/cb', code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', state: 's1', resource: `${publicUrl}/mcp` };
+        const step1 = await req('POST', '/oauth/authorize', new URLSearchParams({ ...q, passphrase: PASS, decision: 'allow' }).toString(), { ...formType, Origin: publicUrl });
+        const ticket = /name="ticket" value="([^"]+)"/.exec(step1.body)![1];
+        const ok = await req('POST', '/oauth/authorize', new URLSearchParams({ ...q, ticket, decision: 'allow', slot: slotId }).toString(), { ...formType, Origin: publicUrl });
+        expect(ok.status).toBe(302);
+        const form = new URLSearchParams({ grant_type: 'authorization_code', code: new URL(ok.headers.location!).searchParams.get('code')!, client_id: reg.client_id, redirect_uri: q.redirect_uri, code_verifier: verifier, resource: `${publicUrl}/mcp` }).toString();
+        const first = await req('POST', '/oauth/token', form, formType);
+        expect(first.status).toBe(200);
+        return { form, clientId: reg.client_id as string, tok: JSON.parse(first.body) as { access_token: string; refresh_token: string } };
+      };
+      const ping = (token: string) => req('POST', '/mcp', JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_context', arguments: {} } }), { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` });
+      const a = await signIn();
+      expect((await ping(a.tok.access_token)).status).toBe(200);
+      const again = await req('POST', '/oauth/token', a.form, formType);
+      expect(JSON.parse(again.body).error).toBe('invalid_grant');
+      expect((await ping(a.tok.access_token)).status).toBe(401);
+      const ref = await req('POST', '/oauth/token', new URLSearchParams({ grant_type: 'refresh_token', refresh_token: a.tok.refresh_token, client_id: a.clientId }).toString(), formType);
+      expect(JSON.parse(ref.body).error).toBe('invalid_grant');
+      // Control: another sign-in on the same standby connection, its code used once, keeps reading.
+      const b = await signIn();
+      expect((await ping(b.tok.access_token)).status).toBe(200);
+    } finally { srv.close(); core.lock(); }
+  });
 });
 
 describe('after openings, reads and the log', () => {
@@ -636,15 +678,24 @@ describe('the smaller standby findings (AUD21-6, -7, -8, -9)', () => {
       expect(text).not.toMatch(/removed/i);
     } finally { m.ui.close(); }
   });
-  it('app registration is limited per address, so a flood from one address cannot push out an app that is still approving (AUD21-11, part)', async () => {
+  // W6 F1 registration stores nothing (a signed id), so a flood has nothing to push out and is not counted
+  // (was: 10 an hour per address, which a stranger could fill to keep the owner's app out).
+  it('a flood of registrations from one address cannot push out an app that is still approving, nor keep the owner out (AUD21-11, part)', async () => {
     const w = await makeWorld();
     const core = new StandbyCore({ inDir: w.inDir, outDir: w.outDir, now: w.now });
     const d = await door(w, core);
     const reg = (from: string) => d.req('POST', '/oauth/register', JSON.stringify({ client_name: 'Example App', redirect_uris: ['https://app.example.test/cb'] }), { 'Content-Type': 'application/json', 'X-Forwarded-For': from });
     try {
-      for (let i = 0; i < 10; i++) expect((await reg('203.0.113.50')).status).toBe(201);
-      expect((await reg('203.0.113.50')).status).toBe(429);
+      const first = await reg('203.0.113.50');
+      expect(first.status).toBe(201);
+      const firstId = JSON.parse(first.body).client_id as string;
+      expect(firstId.startsWith('s.')).toBe(true);
+      for (let i = 0; i < 300; i++) expect((await reg('203.0.113.50')).status).toBe(201);
       expect((await reg('198.51.100.60')).status).toBe(201); // another address still registers
+      const oauthFile = path.join(w.server, 'door', 'oauth', 'connect', 'oauth.json');
+      const kept = fs.existsSync(oauthFile) ? JSON.parse(fs.readFileSync(oauthFile, 'utf8')).clients : [];
+      expect(kept, 'the flood stored no app').toEqual([]);
+      expect(await resolveClient(firstId, path.join(w.server, 'door', 'oauth')), 'the first app still resolves').not.toBeNull();
     } finally { d.srv.close(); }
   });
   it('the shared SSH socket lives beside the key in the backup-server folder, never under /tmp (AUD21-9)', () => {

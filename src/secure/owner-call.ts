@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { LOCK_NAME, thisHost } from '../serve-lock.js';
-import { localCookieName, openLink, readLocalKey } from './local-key.js';
+import { localCookieName, openLink, readLocalHost, readLocalKey } from './local-key.js';
 
 export interface Running {
   port: number;
@@ -29,7 +29,8 @@ export interface Running {
   /** When the lock says it was written. */
   started: string | null;
 }
-export interface OwnerAccess { port: number; cookie: string }
+/** `host`: the running Shrugbit's own host with its port, the one Host its key is taken on. */
+export interface OwnerAccess { port: number; cookie: string; host: string }
 
 /** What the run lock of this vault says is running on this computer, or null. Nothing here proves it: see ownerAccess. */
 export function runningShrugbit(root: string): Running | null {
@@ -111,7 +112,14 @@ export async function ranBeforeLock(pid: number, started: string | null, tools: 
 export async function ownerAccess(root: string, running: Running | null = runningShrugbit(root)): Promise<OwnerAccess | null> {
   if (!running || !running.mine || running.pid === null || !(await listensOn(running.pid, running.port)) || !(await ranBeforeLock(running.pid, running.started))) return null;
   const key = readLocalKey(root);
-  return key ? { port: running.port, cookie: `${localCookieName(running.port)}=${key}` } : null;
+  const host = ownHostAt(root, running.port);
+  return key && host ? { port: running.port, cookie: `${localCookieName(running.port)}=${key}`, host } : null;
+}
+
+/** This vault's own host with `port`, the one Host its key is taken on, or null when it has none. */
+export function ownHostAt(root: string, port: number): string | null {
+  const own = readLocalHost(root);
+  return own ? `${own}:${port}` : null;
 }
 
 /** The run lock names another computer than this one's name says now. */
@@ -147,9 +155,13 @@ export async function ownerLink(root: string, next = '/'): Promise<OwnerLink> {
   return { url: openLink(running.port, key, next), port: running.port };
 }
 
-/** A request to the running Shrugbit as its own page makes it. Without a cookie it carries no key (and a Shrugbit refuses it). */
-export function ownerPost(to: { port: number; cookie?: string }, route: string, body: unknown, timeoutMs: number): Promise<Response> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json', Origin: `http://localhost:${to.port}` };
+/**
+ * A request to the running Shrugbit as its own page makes it. Without a cookie it carries no key (and a Shrugbit refuses it). Sent to
+ * 127.0.0.1 with the own host as Host and Origin, the only place the key is taken; without the host it is refused too.
+ */
+export function ownerPost(to: { port: number; cookie?: string; host?: string }, route: string, body: unknown, timeoutMs: number): Promise<Response> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Origin: `http://${to.host ?? `localhost:${to.port}`}` };
+  if (to.host) headers.Host = to.host;
   if (to.cookie) headers.Cookie = to.cookie;
   return localFetch(`http://127.0.0.1:${to.port}${route}`, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
 }

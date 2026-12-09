@@ -13,6 +13,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { addItem } from '../src/context/vault.js';
 import { encryptVault, lock } from '../src/secure/vault-fs.js';
 import { localCookieName, readLocalKey } from '../src/secure/local-key.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { createUiServer } from '../src/server.js';
 import { freePort } from './helpers/ports.js';
 
@@ -34,7 +35,7 @@ let guard: ChildProcess;
 let holdOn: string | null = null;
 let held: Array<() => void> = [];
 const release = () => { holdOn = null; const h = held; held = []; for (const go of h) go(); };
-const api = async (p: string, body: unknown = {}) => { const r = await fetch(`http://localhost:${port}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: `http://localhost:${port}`, Cookie: `${localCookieName(port)}=${readLocalKey(home)}` }, body: JSON.stringify(body) }); return r.status; };
+const api = async (p: string, body: unknown = {}) => { const r = await fetch(`${ownOriginOf(home, port)}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ownOriginOf(home, port), Cookie: `${localCookieName(port)}=${readLocalKey(home)}` }, body: JSON.stringify(body) }); return r.status; };
 let nextId = 1;
 const waiting = new Map<number, (m: Record<string, unknown>) => void>();
 const call = (method: string, params: unknown = {}) => new Promise<string>(res => { const id = nextId++; waiting.set(id, m => res(JSON.stringify(m))); guard.stdin!.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`); });

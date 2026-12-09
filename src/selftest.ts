@@ -25,6 +25,7 @@ import { alnumOf, base, findChest, needleFor, type ChestKind, type Needle } from
 import { generatedAttacks, type Attack, type Kind as AttackKind } from './chest/attack-forms.js';
 import { screenText, type Counts } from './guard/guard-checks.js';
 import { KNOWN_CONFIGS, planWrap } from './guard/wrap.js';
+import { ownHostAt } from './secure/owner-call.js';
 import { endpoint } from './understand/ollama.js';
 import { VERSION } from './version.js';
 
@@ -532,14 +533,19 @@ async function checkStrangers(o: SelftestOptions): Promise<CheckResult> {
   const knock = o.knock ?? knockDefault;
   const me = `http://127.0.0.1:${port}`;
   const host = `127.0.0.1:${port}`;
+  // The key is taken only on Shrugbit's own host: the attempts that carry it knock there, so each is refused by the check
+  // it is about (the Origin, the embedding), not by the host. One more tries it where a program that copied it would: plain 127.0.0.1.
+  const own = ownHostAt(o.root, port) ?? host;
   // Each attempt is one a program or website that is not you could make. A read-only call is used, so a wrong "yes" changes nothing.
   const attempts: Array<{ what: string; req: { method: string; path: string; headers: Record<string, string> }; needsKey?: boolean }> = [
     { what: 'opening Shrugbit\'s page without the browser key', req: { method: 'GET', path: '/', headers: { Host: host, Accept: 'text/html' } } },
     { what: 'calling Shrugbit without the browser key', req: { method: 'POST', path: '/api/ledger/verify', headers: { Host: host, Origin: me, 'Content-Type': 'application/json' } } },
-    { what: 'calling Shrugbit with the key from another website\'s address (a forged Origin)', needsKey: true, req: { method: 'POST', path: '/api/ledger/verify', headers: { Host: host, Origin: 'https://stranger.example', 'Content-Type': 'application/json', Cookie: cookie ?? '' } } },
-    { what: 'a page on another website embedding Shrugbit, with the key', needsKey: true, req: { method: 'GET', path: '/', headers: { Host: host, Cookie: cookie ?? '', 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'no-cors', 'Sec-Fetch-Dest': 'image' } } },
+    { what: 'calling Shrugbit with the key from another website\'s address (a forged Origin)', needsKey: true, req: { method: 'POST', path: '/api/ledger/verify', headers: { Host: own, Origin: 'https://stranger.example', 'Content-Type': 'application/json', Cookie: cookie ?? '' } } },
+    { what: 'a page on another website embedding Shrugbit, with the key', needsKey: true, req: { method: 'GET', path: '/', headers: { Host: own, Cookie: cookie ?? '', 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'no-cors', 'Sec-Fetch-Dest': 'image' } } },
     { what: 'a website pretending to be this computer (DNS rebinding)', needsKey: true, req: { method: 'GET', path: '/', headers: { Host: `stranger.example:${port}`, Cookie: cookie ?? '' } } },
   ];
+  // The forged-Origin call's own headers (the key among them), sent where a copy of the key would be: plain 127.0.0.1, this site's Origin.
+  attempts.splice(3, 0, { what: 'a program on this computer using a copy of the browser key at a plain local address', needsKey: true, req: { method: 'POST', path: '/api/ledger/verify', headers: { ...attempts[2].req.headers, Host: host, Origin: me } } });
   let refused = 0;
   const let_in: string[] = [];
   const unclear: string[] = [];

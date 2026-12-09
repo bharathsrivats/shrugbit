@@ -8,6 +8,8 @@ import { closedRanges } from '../context/closed-words.js';
 import { segment } from '../sentinel/segment.js';
 import { flagSegments, injectionReason, hasHidden } from '../sentinel/detect.js';
 import { detectRanges, hasSecret, secretRanges, type Silo } from '../context/silo.js';
+import { addressViewsOf } from './outgoing-views.js';
+import { hostsInNamedFields, webTargetsIn } from './destination-rules.js';
 import { alnumOf, base, crossingHits, encodedWindows, findChest, joinBudget, shapeHits, type Candidates, type Hit, type Needle } from '../chest/match.js';
 
 export type Why = 'iron-chest' | 'secret' | 'area' | 'instruction' | 'hidden' | 'media';
@@ -500,7 +502,7 @@ export function outgoingHits(v: unknown, needles: Needle[], before: string[] = [
       if (bi[0] && bj[0] && mineP[0]) pairs.push(`${bi[0]} ${bj[0]} ${mineP[0]}`, `${bi[0]}${bj[0]}${mineP[0]}`);
     }
   }
-  const texts = [...parts, ...joinings(v), [...before, mine].join('\n'), [...before, mine].join(''), ...combos.flatMap(c => [c.join(''), c.map(digits).join('')]), ...pairs];
+  const texts = [...parts, ...addressViewsOf(parts), ...joinings(v), [...before, mine].join('\n'), [...before, mine].join(''), ...combos.flatMap(c => [c.join(''), c.map(digits).join('')]), ...pairs];
   const items = new Set<string>();
   // The same text twice (one field, or two messages alike) is read once: it would find the same items.
   for (const t of new Set(texts)) for (const h of findChest(t, needles, 0, candidates)) items.add(h.item);
@@ -518,7 +520,7 @@ export function outgoingShapes(v: unknown, needles: Needle[]): string[] {
   if (m?.method === 'initialize') return [];
   const p = m?.params;
   const vals = valuesOf(p && typeof p === 'object' && 'arguments' in p ? p.arguments : p ?? v);
-  const texts = new Set<string>([...vals, vals.join(' '), vals.join('')]);
+  const texts = new Set<string>([...vals, vals.join(' '), vals.join(''), ...addressViewsOf(vals)]);
   const items = new Set<string>();
   for (const t of texts) for (const i of shapeHits(t, needles)) items.add(i);
   return [...items];
@@ -576,8 +578,132 @@ export const chestStopped = (server: string) => `Shrugbit Guard stopped this: it
 export function outgoingSecrets(args: unknown): string[] {
   const kinds = new Set<string>();
   // The secret rules alone (the others cannot add a kind), and a text that comes up twice read once.
-  for (const t of new Set([...partsOf(args), ...joinings(args)])) for (const d of secretRanges(t)) kinds.add(d.reason);
+  for (const t of outgoingTexts(args)) for (const d of secretRanges(t)) kinds.add(d.reason);
   return [...kinds];
+}
+
+/**
+ * Every text of a value going out, each once: its strings, numbers and field names; the joinings of its pieces;
+ * and what every address in it carries (outgoing-views.ts). The secret and area checks read exactly this set; the Iron Chest and shape
+ * checks read the same strings and address views with their own joinings.
+ */
+export function outgoingTexts(v: unknown): string[] {
+  const parts = partsOf(v);
+  return [...new Set([...parts, ...joinings(v), ...addressViewsOf(parts)])];
+}
+
+/**
+ * The areas of life an outgoing value carries a line from, by the same fixed rules that sort notes and screen answers (detectRanges, and
+ * the words of an area the person closed): no model. Returns the areas found among `areas`, never the text.
+ */
+export function outgoingAreas(v: unknown, areas: Silo[]): Silo[] {
+  if (!areas.length) return [];
+  const found = new Set<Silo>();
+  const hit = (t: string) => {
+    for (const d of detectRanges(t)) if (!d.secret && areas.includes(d.silo)) found.add(d.silo);
+    for (const d of closedRanges(t, areas)) found.add(d.silo);
+  };
+  // Every string of the call at any depth (its name, every params field, the request id; see guard.ts), never refused for depth: the other
+  // checks refuse past MAX_DEPTH and Positive Pay holds what it cannot read, so this one reads everything and never preempts their answers.
+  const { parts, vals } = everyString(v);
+  const texts = new Set<string>(parts);
+  // A line split over two values meets at their edges: each value's first and last 200 characters, joined (not two more copies of a large call).
+  if (vals.length > 1) { const edges = vals.map(x => (x.length > 400 ? `${x.slice(0, 200)}\n${x.slice(-200)}` : x)); texts.add(edges.join('\n')); texts.add(edges.join(' ')); }
+  // Each text read once in each decoded form: NFKC (full-width letters), percent-decoding anywhere, base64
+  // runs, and words joined by underscores or camelCase split apart. Then the address views (path, query, fragment) of every address in it.
+  const views = new Set<string>();
+  const labels = new Set<string>();
+  for (const t of texts) {
+    if (!t || !/[\p{L}]/u.test(t)) continue;
+    const forms = decodedForms(t);
+    for (const d of forms) views.add(d);
+    // Addresses are read in the text as written and as percent-decoded (the forms where a URL keeps its shape), each once per call.
+    for (const d of new Set([t, forms[2] ?? t])) for (const w of webTargetsIn(d)) if (w.url) { for (const x of urlTextsOf(w.url)) views.add(x); labels.add(w.url.hostname); }
+  }
+  for (const h of hostsInNamedFields(v)) labels.add(h);
+  // A line about a person (I, me, my, our...) in the same sentence as an area hit is the person's own, and is held. Without one, the area
+  // rules also fire on code, tests, commit messages and public pages about a subject ("patientDiagnosis", "flags an HIV positive lab
+  // result", cdc.gov/hiv): the review measured 9 of 97 ordinary calls held that way. Only the sentences with such a word are read, so a
+  // large call with none costs a scan, not the area rules.
+  for (const t of views) {
+    if (!PERSON.test(t)) continue;
+    const own = t.split(/(?<=[.!?])\s+|\n+/).filter(s => PERSON.test(s));
+    if (own.length) hit(own.join('\n'));
+  }
+  // A host's labels carry text only as data (F3): "my-diagnosis-is-hiv-positive.host", "hivpositive.host". Read with dots, hyphens and
+  // underscores as spaces, and with area words inside a label set apart, with no person word needed.
+  for (const h of labels) {
+    const spaced = h.replace(/[._-]+/g, ' ');
+    hit(spaced);
+    const apart = spaced.replace(AREA_STEM, ' $& ').replace(/(\p{L})(\p{N})|(\p{N})(\p{L})/gu, '$1$3 $2$4').replace(/\s+/g, ' ').trim();
+    if (apart !== spaced) hit(apart);
+  }
+  return areas.filter(a => found.has(a));
+}
+
+/** A word that makes a sentence about a person: I (as a word, capital), my, me, mine, myself, our, ours, I'm, I've, I'd, I'll, and a clinical note's Dx:, Rx:, Hx:. */
+// "I" in capitals as before; a lower-case "i" with an apostrophe form or before any word, except the loop and test shapes of a variable
+// named i ("for i in", "if i in", "i is", "i and").
+const PERSON = /\b(?:Dx|Rx|Hx)\s*:|\bI(?:['’](?:[Mm]|[Vv][Ee]|[Dd]|[Ll][Ll]))?\b|\bi['’](?:m|ve|d|ll)\b|(?<![Ff]or )\bi(?= +(?!(?:in|is|and|or|not in)\b)[a-z])|\b(?:Im|Ive|IM)\b|\b(?:[Mm][Yy]|[Mm][Ee]|[Mm]ine|[Mm]yself|[Oo]ur|[Oo]urs|MINE|OUR|OURS)\b/;
+/** Words of the locked areas that run together inside a host label with no separator ("hivpositive", "stage2breastcancer"). */
+const AREA_STEM = /hiv|aids|cancer|tumou?r|diagnos[ie]s|diagnosed|positive|hepatitis|diabetes|depression|anxiety|bipolar|pregnan(?:t|cy)|abortion|therapy|chemo|oncolog\w*|herpes|syphilis|insulin|medication|prescription|rehab|overdose|breast|stage|salary|income|mortgage|debt|bankrupt\w*|paycheck|balance|savings|religio(?:n|us)|catholic|muslim|jewish|christian|atheist|gay|lesbian|bisexual|transgender/gi;
+
+const urlMemo = new Map<string, string[]>();
+const urlTextsOf = (u: URL) => { let r = urlMemo.get(u.href); if (!r) { if (urlMemo.size > 20_000) urlMemo.clear(); r = urlTexts(u); urlMemo.set(u.href, r); } return r; };
+/** The path, query, fragment and user name of an address, decoded, with separators as spaces. */
+function urlTexts(u: URL): string[] {
+  const dec = (s: string) => { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch { return s; } };
+  const sp = (s: string) => s.replace(/[/\\._~+=&;,:|!*$'()@-]+/g, ' ').trim();
+  return [u.pathname, u.search.slice(1), u.hash.slice(1), `${u.username} ${u.password}`].map(dec).filter(x => x.trim()).flatMap(x => [x, sp(x)]);
+}
+
+/** A text as written and in each decoded form: NFKC, percent-decoded (to three layers), base64 runs, and joined words split apart. */
+function decodedForms(t: string): string[] {
+  const n = /^[\x00-\x7f]*$/.test(t) ? t : t.normalize('NFKC');
+  let p = n;
+  for (let i = 0; i < 3 && /%[0-9a-f]{2}/i.test(p); i++) { let next: string; try { next = decodeURIComponent(p); } catch { next = p.replace(/%[0-9a-f]{2}/gi, m => String.fromCharCode(parseInt(m.slice(1), 16))); } if (next === p) break; p = next; }
+  // [as written, NFKC, percent-decoded], then the rest.
+  const out = new Set<string>([t]);
+  const order = [t, n, p];
+  out.add(n); out.add(p);
+  if (/[A-Za-z0-9+/_-]{16,}/.test(n)) for (const m of n.matchAll(/[A-Za-z0-9+/_-]{16,}={0,2}/g)) {
+    try {
+      const bytes = Uint8Array.from(atob(m[0].replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '').padEnd(Math.ceil(m[0].replace(/=+$/, '').length / 4) * 4, '=')), c => c.charCodeAt(0));
+      const s = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      if (/^[\p{L}\p{N}\p{P}\p{Zs}\n\t$€£%+<=>^`|~]+$/u.test(s) && /\s/.test(s)) out.add(s.normalize('NFKC'));
+    } catch { /* not base64 text */ }
+  }
+  for (const x of [...out]) if (/[_]|[a-z][A-Z]/.test(x)) out.add(x.replace(/_+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2'));
+  const rest = [...out].filter(x => !order.includes(x));
+  return [...order, ...rest];
+}
+
+/** More pieces than this in one call, and the area check refuses it rather than read on. */
+export const MAX_AREA_PIECES = 1_000_000;
+/** Every string and number of a value, and its field names, at any depth, without recursion: `parts` with the names, `vals` without. */
+function everyString(v: unknown): { parts: string[]; vals: string[] } {
+  const parts: string[] = [], vals: string[] = [];
+  const stack: unknown[] = [v];
+  let seen = 0;
+  while (stack.length) {
+    if (++seen > MAX_AREA_PIECES) throw new Error('too many pieces to check');
+    const x = stack.pop();
+    if (typeof x === 'string') { parts.push(x); vals.push(x); }
+    else if (typeof x === 'number' || typeof x === 'bigint') { parts.push(String(x)); vals.push(String(x)); }
+    else if (Array.isArray(x)) for (let i = x.length - 1; i >= 0; i--) stack.push(x[i]);
+    else if (x && typeof x === 'object') { const e = Object.entries(x as Record<string, unknown>); for (let i = e.length - 1; i >= 0; i--) { stack.push(e[i][1]); parts.push(e[i][0]); } }
+  }
+  return { parts, vals };
+}
+
+/** What the AI app is told when a call is held for a line from an area of life: the areas by name, never the text. */
+export function areaHeld(server: string, areas: Silo[]): string {
+  const names = areas.join(', ');
+  const flag = areas.filter(a => (GUARDED_AREAS as string[]).includes(a));
+  const how = flag.length === areas.length
+    ? `If that is meant, the person can allow ${names} for ${server} with --allow-areas ${flag.join(',')}`
+    : `If that is meant, the person can open ${names} again in Shrugbit${flag.length ? `, or allow ${flag.join(', ')} for ${server} with --allow-areas ${flag.join(',')}` : ''}`;
+  return `Shrugbit Guard is holding this: it would pass a line from the person's ${names} area${areas.length > 1 ? 's' : ''} to ${server} (to send, to save or to look up), and this connection may not carry ${areas.length > 1 ? 'those areas' : 'that area'}, even to an approved address. Nothing was passed on. ${how}, then ask again.`;
 }
 /**
  * Worded for a send and a file write alike (write_file on the official filesystem server was told it "would

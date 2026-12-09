@@ -56,7 +56,11 @@ describe('the review queue offers a note\'s locked area first', () => {
 
   it('a doubtful sentence in a note whose other lines are locked offers that area first, and says why', async () => {
     // "I do not believe anymore." is locked by the rules now; "Jonah knows." means nothing alone, and everything with its note.
-    const key = unsureIn('private', 'I am not Catholic anymore.\n\nJonah knows.', 'Jonah knows.');
+    // A line of six words or fewer after a locked paragraph now takes that lock outright (follow-on across paragraphs),
+    // so "Jonah knows." is held, not doubtful. The doubtful line here is longer and does not point back, so it stays a question.
+    const short = unsureIn('private', 'I am not Catholic anymore.\n\nJonah knows.', 'Jonah knows.');
+    expect((await post('/api/review/list', {})).json.items.find((x: { key: string }) => x.key === short)).toBeUndefined();
+    const key = unsureIn('private 2', 'I am not Catholic anymore.\n\nJonah and I talked for an hour over lunch on Sunday.', 'Jonah and I talked');
     const item = (await post('/api/review/list', {})).json.items.find((x: { key: string }) => x.key === key);
     expect(item.choices[0]).toEqual({ tag: 'beliefs', name: 'Beliefs and background', sensitive: true });
     expect(item.why).toMatch(/Beliefs/);

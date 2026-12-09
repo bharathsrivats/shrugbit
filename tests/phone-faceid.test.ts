@@ -25,6 +25,7 @@ import { resetRateLimits } from '../src/connect/mcp.js';
 import { Sessions, TrustedDevices } from '../src/secure/session.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { PhoneMode, markerFile } from '../src/phone/controller.js';
 import { FACEID_BEGINS_PER_MINUTE, createPublicEntry, PUBLIC_ROUTES } from '../src/phone/public-entry.js';
 import { CHALLENGE_MS, ENROLL_MS, MAX_PHONE_PASSKEYS, faceidFile } from '../src/phone/faceid.js';
@@ -71,7 +72,7 @@ function req(method: string, p: string, o: { to?: number; host?: string; body?: 
 }
 /** A POST from the phone's page: its own address as the Origin. `origin: ''` sends none. */
 const door = (p: string, body: unknown, origin = PUBLIC) => req('POST', p, { body, origin });
-const mac = (p: string, body: Record<string, unknown> = {}) => req('POST', p, { to: uiPort, host: `127.0.0.1:${uiPort}`, origin: `http://127.0.0.1:${uiPort}`, cookie: uiCookie, body });
+const mac = (p: string, body: Record<string, unknown> = {}) => req('POST', p, { to: uiPort, host: ownHostOf(root, uiPort), origin: ownOriginOf(root, uiPort), cookie: uiCookie, body });
 const phoneKey = () => new SoftPasskey(NAME);
 
 async function startEntry(withFaceId = true): Promise<void> {
@@ -300,7 +301,7 @@ describe('the Mac adds and removes a phone, and only the person there can', () =
   it('the Phone page on the Mac shows the setup code and the address to open on the phone; the phone list shows what was added', async () => {
     await fresh();
     await mac('/api/phone/faceid/enroll', { name: 'Kitchen iPad', secret: PASS });
-    const page = await req('GET', '/phone', { to: uiPort, host: `127.0.0.1:${uiPort}`, cookie: uiCookie });
+    const page = await req('GET', '/phone', { to: uiPort, host: ownHostOf(root, uiPort), cookie: uiCookie });
     expect(page.status).toBe(200);
     expect(page.text).toContain('Face ID on your phone');
     expect(page.text).toContain(`${PUBLIC}/oauth/faceid/enroll`);
@@ -308,7 +309,7 @@ describe('the Mac adds and removes a phone, and only the person there can', () =
     pm.faceid.reset();
     const key = phoneKey();
     expect((await enroll(key, 'Pocket')).status).toBe(200);
-    const after = await req('GET', '/phone', { to: uiPort, host: `127.0.0.1:${uiPort}`, cookie: uiCookie });
+    const after = await req('GET', '/phone', { to: uiPort, host: ownHostOf(root, uiPort), cookie: uiCookie });
     expect(after.text).toContain('Pocket');
     expect(after.text).toContain('Remove');
     expect(after.text).toContain('Add Face ID for a phone');

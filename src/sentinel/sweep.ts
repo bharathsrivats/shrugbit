@@ -28,6 +28,7 @@ import { SILO_INFO, strictest } from '../context/silo.js';
 import { loadState, recordModel, recordModelMany, recordTagsMany, type ModelFlag, type ModelItem, type TagItem } from './state.js';
 import { EMBED_SORT_VERSION, buildSorter, contextText, settingsFor, type Flagged, type Labeled } from './embed-sort.js';
 import { INJECTION_EXEMPLARS, SORT_EXEMPLARS, SORT_EXEMPLARS_LATER } from './exemplars.js';
+import { pruneLessons } from '../context/lessons.js';
 import { customExamples, getStrictness, getZeroQuestion, listTags, starterTagOfBucket, tagExamples, tagsVersion, taught } from '../context/tags.js';
 import { loadGrants } from '../connect/grants.js';
 import { TAGGER_VERSION, TAG_THRESHOLDS, ZQ_THRESHOLDS, Tagger, fitRidge, tagPrefix, verdictOver, type TagThresholds, type TrainExample } from './tagger.js';
@@ -263,6 +264,9 @@ const modelText = (a: FileAnalysis, s: SpanView) => { const p = modelPiece(a, s)
 
 export async function sweep(root: string | undefined, opts: SweepOptions = {}): Promise<SweepReport> {
   const t0 = performance.now();
+  // Taught lines whose note, line or decision is gone leave the tag layer before anything learns from it; a removal
+  // that failed earlier (tags.json unusable at the time) is done here once it can be. Needs no model; throws nothing.
+  pruneLessons(root);
   const ep = opts.ep ?? endpoint();
   const models = await discover(ep);
   if (!models.reachable) throw new Error(`Local AI is not available: ${models.error}.${/busy/.test(models.error ?? '') ? ' Try again in a moment.' : ' Open the Ollama app and try again.'}`);

@@ -83,7 +83,8 @@ describe('a batch across notes', () => {
     const a = unsure('Kitchen', ['Buy the Kelvra kettle in steel.'])[0];
     // The same note as a locked line (a rule locks the medication): its waiting line is asked on its own. A paragraph of its own, so the
     // line does not lean on the medication (control 292 holds a line in the same paragraph; the next test).
-    const med = addItem({ kind: 'note', title: 'Errands', text: 'Pick up my sertraline refill.\n\nBuy the Lomira trail shoes.', share: 'personal' }, root);
+    // More than six words, since a short line in the next paragraph now takes the medication's area too (follow-on.ts).
+    const med = addItem({ kind: 'note', title: 'Errands', text: 'Pick up my sertraline refill.\n\nBuy the Lomira trail shoes for the spring hiking season.', share: 'personal' }, root);
     const spans = analyzeVault(root).find(x => x.file.id === med.id)!.spans.filter(s => s.unit !== 'heading');
     const shoes = spans.find(s => /Lomira/.test(s.text))!;
     recordModel(root, med.id, [{ key: shoes.key, silo: 'shopping' as never, sub: 'wishlist', flag: 'ok', margin: 0.001, alts: ['shopping/wishlist'] }], { model: 'embed:test', prompt: 'embed-v1' });

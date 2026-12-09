@@ -4,8 +4,8 @@
 # the release archive (scripts/package-release.sh, what install.sh and the server setup download). Every difference is
 # listed with its cause where it can be told (a time stamp, a folder name, file order, owner, permissions).
 #
-# sh scripts/reproducible-build-check.sh # exit 0 only when all three are identical
-# sh scripts/reproducible-build-check.sh --keep # keep the two copies to look at (the folder is printed)
+#   sh scripts/reproducible-build-check.sh            # exit 0 only when all three are identical
+#   sh scripts/reproducible-build-check.sh --keep     # keep the two copies to look at (the folder is printed)
 #
 # The two copies differ on purpose in what must not matter: folder name and depth, the time of the build (the second runs
 # later), the time zone (UTC+14) and the language (German). Offline: packages come from npm's cache on this computer

@@ -12,7 +12,7 @@
 class Shrugbit < Formula
   desc "Local vault for what AI apps know about you, every read gated and logged"
   homepage "https://github.com/bharathsrivats/shrugbit"
-  url "https://github.com/bharathsrivats/shrugbit/releases/download/v0.1.0/shrugbit-0.1.0.tar.gz"
+  url "https://github.com/bharathsrivats/shrugbit/releases/download/v0.2.0/shrugbit-0.2.0.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "LicenseRef-PolyForm-Strict-1.0.0"
 

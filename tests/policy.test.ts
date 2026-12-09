@@ -83,8 +83,9 @@ afterAll(async () => {
 });
 
 describe('nothing is shared before it is sorted', () => {
-  it('before the sweep, only notes you filed yourself reached even an all-silo connection', () => {
-    expect(tagsIn(unsortedBefore).sort()).toEqual(['HEALTH-3', 'INT-9', 'STYLE-1']);
+  it('before the sweep, not even the notes you filed yourself reached an all-silo connection', () => {
+    // A note you place whole under an area no longer shares a line by itself; before the sorter has read the lines, nothing reaches any app.
+    expect(tagsIn(unsortedBefore).sort()).toEqual([]);
   });
   it('after the sweep, every sentence has a verdict and none is pending', () => {
     for (const a of analyzeVault(root)) for (const s of a.spans) if (s.state === 'pending') throw new Error(`still pending: ${s.text}`);

@@ -11,6 +11,8 @@
 // the sentence sorter (src/sentinel/analyze.ts), note ids and the profile's secret checks. Guard and the X-ray page do not read it yet.
 import { credentialShapes } from './credential-shapes.js';
 import { asciiDigits } from './digits.js';
+import { normalView, withView } from './text-view.js';
+import { extraView } from './text-view-extra.js';
 export type Silo = 'identity' | 'health' | 'money' | 'beliefs' | 'family' | 'work' | 'shopping' | 'learning' | 'interests' | 'style' | 'other';
 export type Posture = 'locked' | 'careful' | 'open';
 export type SiloBy = 'user' | 'model';
@@ -892,9 +894,104 @@ const WIDER = RULES.map(([re]) => (re === PW_AFTER_WORD || re === PW_AFTER_COLON
  * nothing. tests/detector-speed-every-rule.test.ts times every rule and every wider test on long inputs.
  */
 const LONG_DIGIT_RUN = /\d{64}/;
-const widerSkips = (i: number, text: string, longDigits: boolean): boolean => !longDigits && !!WIDER[i] && !WIDER[i]!.test(text);
+/**
+ * A rule's necessary words: for each top-level alternative of a rule, one group of plain words the
+ * alternative cannot match without (the topic words after "my... " in the first-person rules, for instance). A match of the rule
+ * holds a match of that group, so where no such group occurs anywhere in the text being read, the rule finds nothing there and is
+ * skipped. The test reads whatever text a rule reads (the original or a view), so it holds for every reading. Only groups without
+ * repetition (no *, + or {n}) are used, so each test is one linear pass; a rule with a backreference gets none.
+ */
+function groupEnd(src: string, k: number): number {
+  const c = src[k];
+  if (c === '\\') {
+    const n = src[k + 1];
+    if ((n === 'p' || n === 'P' || n === 'u') && src[k + 2] === '{') { const j = src.indexOf('}', k); return j < 0 ? -1 : j + 1; }
+    return k + (n === 'u' ? 6 : n === 'x' ? 4 : n === 'c' ? 3 : 2);
+  }
+  // JavaScript reads "[]" and "[^]" as whole classes (none, any), so a "]" right after "[" or "[^" closes the class.
+  if (c === '[') { let j = k + 1; if (src[j] === '^') j++; while (j < src.length && src[j] !== ']') j += src[j] === '\\' ? 2 : 1; return j < src.length ? j + 1 : -1; }
+  if (c === '(') {
+    let d = 0;
+    for (let j = k; j < src.length; j++) {
+      const x = src[j];
+      if (x === '\\') { j++; continue; }
+      if (x === '[') { const e = groupEnd(src, j); if (e < 0) return -1; j = e - 1; continue; }
+      if (x === '(') d++;
+      else if (x === ')' && --d === 0) return j + 1;
+    }
+    return -1;
+  }
+  return k + 1;
+}
+/**
+ * No repetition in a group, except where a word of the group has already matched: \w* or \w+ right after a letter at the end of one
+ * of the group's own alternatives ("disabilit\w*"), and a look-ahead right after a letter ("rent(?!\s+(?:or|a)\b)"). So a test
+ * with the group alone reads a text in one pass.
+ */
+function repeatFree(t: string): boolean {
+  let depth = 0;
+  for (let k = 0; k < t.length; k++) {
+    const c = t[k];
+    if (c === '\\') {
+      if (t[k + 1] === 'w' && (t[k + 2] === '*' || t[k + 2] === '+') && depth === 1 && /\p{L}/u.test(t[k - 1] ?? '') && (t[k + 3] === '|' || (t[k + 3] === ')' && k + 4 === t.length))) { k += 2; continue; }
+      if ((t[k + 1] === 'p' || t[k + 1] === 'P' || t[k + 1] === 'u') && t[k + 2] === '{') { const j = t.indexOf('}', k); if (j < 0) return false; k = j; continue; }
+      k++; continue;
+    }
+    if (c === '[') { const e = groupEnd(t, k); if (e < 0) return false; k = e - 1; continue; }
+    if (c === '(' && t[k + 1] === '?' && (t[k + 2] === '=' || t[k + 2] === '!') && /\p{L}/u.test(t[k - 1] ?? '')) { const e = groupEnd(t, k); if (e < 0) return false; k = e - 1; continue; }
+    if (c === '(') { depth++; continue; }
+    if (c === ')') { depth--; continue; }
+    if (c === '*' || c === '+' || c === '{') return false;
+  }
+  return true;
+}
+export function neededWords(src: string, flags: string): RegExp | null {
+  if (/\\[1-9]|\\k</.test(src)) return null;
+  const alts: string[][] = [[]];
+  for (let i = 0; i < src.length;) {
+    if (src[i] === '|') { alts.push([]); i++; continue; }
+    const e = groupEnd(src, i);
+    if (e <= i) return null;
+    const q = /^(?:[?*+]|\{\d+(?:,\d*)?\})\??/.exec(src.slice(e, e + 16));
+    const to = q ? e + q[0].length : e;
+    alts[alts.length - 1].push(src.slice(i, to));
+    i = to;
+  }
+  const parts: string[] = [];
+  for (const terms of alts) {
+    let best: string | null = null, bestLen = 0;
+    for (const t of terms) {
+      // A whole group, taken exactly once, not a look-around, with no repetition inside.
+      if (t[0] !== '(' || t[t.length - 1] !== ')' || groupEnd(t, 0) !== t.length || /^\(\?(?:[=!]|<)/.test(t) || !repeatFree(t)) continue;
+      const body = t.slice(t.startsWith('(?:') ? 3 : 1, -1);
+      let depth = 0, cur = 0, min = Infinity;
+      for (let k = 0; k < body.length; k++) {
+        const x = body[k];
+        if (x === '\\') { k++; cur++; continue; }
+        if (x === '[') { const e = groupEnd(body, k); if (e < 0) { cur = -Infinity; break; } k = e - 1; cur++; continue; }
+        if (x === '(') { depth++; if (body[k + 1] === '?') k += body[k + 2] === ':' ? 2 : 0; continue; }
+        if (x === ')') { depth--; continue; }
+        if (x === '|' && depth === 0) { min = Math.min(min, cur); cur = 0; continue; }
+        if (x !== '?') cur++;
+      }
+      min = Math.min(min, cur);
+      if (min >= 3 && min >= bestLen) { best = t; bestLen = min; }
+    }
+    // A run of plain characters taken once each ("landlord", "my rent") is needed too.
+    for (let k = 0; k < terms.length;) {
+      let e = k; while (e < terms.length && terms[e].length === 1 && /[\p{L}\p{N} '’-]/u.test(terms[e])) e++;
+      if (e - k >= 3 && e - k >= bestLen) { best = `(?:${terms.slice(k, e).join('')})`; bestLen = e - k; }
+      k = Math.max(e, k + 1);
+    }
+    if (best === null) return null;
+    parts.push(best);
+  }
+  try { return new RegExp(parts.join('|'), flags.replace(/[gyd]/g, '')); } catch { return null; }
+}
+const NEED = GLOBAL.map(([re]) => neededWords(re.source, re.flags));
+const widerSkips = (i: number, text: string, longDigits: boolean): boolean => (!longDigits && !!WIDER[i] && !WIDER[i]!.test(text)) || (NEED[i] !== null && !NEED[i]!.test(text));
 /** Every rule's pattern and its wider test, for tests/detector-speed-every-rule.test.ts only. */
-export const detectorRulesForSpeedTest = () => GLOBAL.map((r, i) => ({ re: r[0], wider: WIDER[i], reason: r[3] }));
+export const detectorRulesForSpeedTest = () => GLOBAL.map((r, i) => ({ re: r[0], wider: WIDER[i], need: NEED[i], reason: r[3] }));
 
 // Control 217: not part of detectRanges, whose output the Guard speed test holds byte-identical to a frozen copy; it runs in ruleSilos and in the sentence sorter (src/sentinel/analyze.ts). A sentence about the person's own money moving. A test with a non-native English speaker found
 // "I sending 600 dollars every month to my mother in Recife by Wise, she have 71 years." sorted into Family and home with no lock:
@@ -955,7 +1052,13 @@ function joinWrapped(text: string): string {
 }
 
 /** Control 217: sentences about the person's own money moving (see above). One finding per sentence, covering the sentence. */
+/** Money moving, read on the text and on its normalized view (text-view.ts), joined. */
 export function moneyMovement(text: string): Detection[] {
+  // Line breaks kept: this rule's own wrap test (joinWrapped) decides where its sentences end.
+  return withView(text, moneyMovementOne, { joinLines: false });
+}
+
+function moneyMovementOne(text: string): Detection[] {
   const out: Detection[] = [];
   if (!/[\d$£€¥₹₩₦₱฿]|(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|grand|mil|cien|cem|dos|dois)/i.test(text)) return out;
   // A line break inside a sentence that an email client wrapped does not end it here either: the note's own splitter joins
@@ -982,8 +1085,39 @@ export function moneyMovement(text: string): Detection[] {
   return out;
 }
 
-/** Every detector match with its exact range. Patterns can cross line breaks, so run this on a whole note, not per sentence. */
+/**
+ * A card number (13 to 19 digits passing the Luhn check) and a US social security number, written in groups. Groups joined by a
+ * space or hyphen were always read; groups joined the same way each time by a dot (cards), slash, comma, pipe, underscore or a
+ * spaced dash are read too (an SSN with commas only after an SSN word) (a hostile app picks the separator). Shared by detectRanges, hasSecret and
+ * secretRanges so the three agree.
+ */
+const CARD_RE = /\b(?:\d[ -]?){13,19}\b/g;
+const CARD_SEP_RE = /(?<![\d.,\/|_-])\d{4}( ?[.\/,|_] ?| - )\d{4,6}\1\d{4,5}(?:\1\d{1,4})?(?!\d)/g;
+const SSN_SEP_RE = /(?<![\d.,\/|_-])(?!000|666|9\d\d)\d{3}( ?[\/|_] ?| - )(?!00)\d{2}\1(?!0000)\d{4}(?![\d])/g;
+// Commas join numbers in ordinary lists ("scores 457, 55, 1234"), so that form needs the word before it, like the dotted one.
+const SSN_COMMA_RE = /\b(?:ssn|social security(?: number| no\.?)?|social)\b[^.!?\n\d]{0,20}(?!000|666|9\d\d)\d{3} ?, ?(?!00)\d{2} ?, ?(?!0000)\d{4}(?!\d)/gi;
+function numberShapes(text: string): Detection[] {
+  const out: Detection[] = [];
+  for (const re of [CARD_RE, CARD_SEP_RE]) for (const m of text.matchAll(re)) {
+    const digits = m[0].replace(/\D/g, '');
+    if (m.index !== undefined && digits.length >= 13 && digits.length <= 19 && luhn(digits)) {
+      out.push({ start: m.index, end: m.index + m[0].length, silo: 'money', sub: 'spending', reason: 'card number', secret: true });
+    }
+  }
+  for (const re of [SSN_SEP_RE, SSN_COMMA_RE]) for (const m of text.matchAll(re)) if (m.index !== undefined) out.push({ start: m.index, end: m.index + m[0].length, silo: 'identity', sub: 'ids', reason: 'social security number', secret: true });
+  return out;
+}
+
+/**
+ * Every detector match with its exact range. Patterns can cross line breaks, so run this on a whole note, not per sentence.
+ * Read on the text and on its normalized view (text-view.ts: curly quotes, Markdown emphasis, line wraps, NFD, hidden
+ * characters, full-width and look-alike letters), joined; offsets are always the original's.
+ */
 export function detectRanges(text: string): Detection[] {
+  return withView(text, detectRangesOne);
+}
+
+function detectRangesOne(text: string): Detection[] {
   const longDigits = LONG_DIGIT_RUN.test(text);
   const out: Detection[] = [];
   for (let i = 0; i < GLOBAL.length; i++) {
@@ -1006,12 +1140,7 @@ export function detectRanges(text: string): Detection[] {
     const digits = m[0].replace(/\D/g, '');
     if (m.index !== undefined && (aadhaarValid(digits) || myNumberValid(digits))) out.push({ start: m.index, end: m.index + m[0].length, silo: 'identity', sub: 'ids', reason: 'national ID number', secret: false });
   }
-  for (const m of text.matchAll(/\b(?:\d[ -]?){13,19}\b/g)) {
-    const digits = m[0].replace(/\D/g, '');
-    if (m.index !== undefined && digits.length >= 13 && digits.length <= 19 && luhn(digits)) {
-      out.push({ start: m.index, end: m.index + m[0].length, silo: 'money', sub: 'spending', reason: 'card number', secret: true });
-    }
-  }
+  out.push(...numberShapes(text));
   out.push(...emailAddresses(text), ...settingsSecrets(text), ...hindiPasswords(text));
   // An IBAN as people write it, in groups of four ("FR76 3000 6000 0112 3456 7890 189"), checked by its own check digits
   // Only the unbroken form and lines with the word "IBAN" were locked, so a French or Spanish account written
@@ -1032,6 +1161,15 @@ const SECRET_RULE_AT = GLOBAL.flatMap((rule, i) => (rule[4] ? [i] : []));
  * five of all rules) cannot change it. tests/guard-speed-equivalence.test.ts compares the two.
  */
 export function hasSecret(text: string): boolean {
+  if (hasSecretOne(text)) return true;
+  const v = normalView(text);
+  if (v !== null && hasSecretOne(v.s)) return true;
+  // The additional reading (text-view-extra.ts, lane T); null only when its own transforms change nothing.
+  const x = extraView(text);
+  return x !== null && hasSecretOne(x.s);
+}
+
+function hasSecretOne(text: string): boolean {
   const longDigits = LONG_DIGIT_RUN.test(text);
   for (const i of SECRET_RULE_AT) {
     const re = GLOBAL[i][0];
@@ -1039,10 +1177,7 @@ export function hasSecret(text: string): boolean {
     re.lastIndex = 0;
     for (const m of text.matchAll(re)) if (m[0].length) return true;
   }
-  for (const m of text.matchAll(/\b(?:\d[ -]?){13,19}\b/g)) {
-    const digits = m[0].replace(/\D/g, '');
-    if (digits.length >= 13 && digits.length <= 19 && luhn(digits)) return true;
-  }
+  if (numberShapes(text).length) return true;
   return settingsSecrets(text).length > 0 || hindiPasswords(text).length > 0;
 }
 
@@ -1051,6 +1186,10 @@ export function hasSecret(text: string): boolean {
  * secret rules alone. Guard reads every part and every joining of an outgoing call this way.
  */
 export function secretRanges(text: string): Detection[] {
+  return withView(text, secretRangesOne);
+}
+
+function secretRangesOne(text: string): Detection[] {
   const longDigits = LONG_DIGIT_RUN.test(text);
   const out: Detection[] = [];
   for (const i of SECRET_RULE_AT) {
@@ -1064,12 +1203,7 @@ export function secretRanges(text: string): Detection[] {
       out.push({ start: m.index, end: m.index + frag.length, silo, sub: s2, reason, secret });
     }
   }
-  for (const m of text.matchAll(/\b(?:\d[ -]?){13,19}\b/g)) {
-    const digits = m[0].replace(/\D/g, '');
-    if (m.index !== undefined && digits.length >= 13 && digits.length <= 19 && luhn(digits)) {
-      out.push({ start: m.index, end: m.index + m[0].length, silo: 'money', sub: 'spending', reason: 'card number', secret: true });
-    }
-  }
+  out.push(...numberShapes(text));
   out.push(...settingsSecrets(text), ...hindiPasswords(text));
   // The same stable sort as detectRanges: the secrets keep the order they have among all its findings.
   return out.sort((a, b) => a.start - b.start || b.end - a.end);

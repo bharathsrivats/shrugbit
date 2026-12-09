@@ -15,6 +15,7 @@ import { createUiServer } from '../src/server.js';
 import { startMcpHttp } from '../src/connect/mcp-http.js';
 import { resetRateLimits } from '../src/connect/mcp.js';
 import { freePort } from './helpers/ports.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const PASS = 'panic test passphrase long';
 // Every test builds its own vault, grants and servers (beforeEach) and removes them (afterEach), so no test depends on
@@ -43,6 +44,8 @@ beforeEach(async () => {
   tok = {}; ids = {};
   addItem({ kind: 'about', text: 'PANIC-SHARED-1188: favourite fruit is quince.', share: 'personal' }, root);
   for (const f of listContext(root)) updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+  // The placement alone no longer shares a line; the sorter's filing of each line in the same area does, as it would.
+  sortAllLikePlacement(root);
   encryptVault(root, { keychain: false, passphrase: PASS, snapshot: () => null });
   for (const name of ['A', 'B', 'C']) {
     const { grant, token } = createGrant({ vendor: `App ${name}`, kinds: ['about'], shares: ['personal'] }, root);

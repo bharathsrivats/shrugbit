@@ -26,9 +26,11 @@ import { readAccess } from '../src/connect/ledger.js';
 import { sentinelPaths } from '../src/sentinel/state.js';
 import { startMcpHttp } from '../src/connect/mcp-http.js';
 import { ensureLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { runPage } from './helpers/page-vm.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { freePort } from './helpers/ports.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const dirs: string[] = [];
 let fake: FakeOllama;
@@ -61,6 +63,8 @@ function vault(o: { locked?: boolean; chest?: boolean; injection?: boolean } = {
   const put = (text: string, share: 'personal' | 'private', silo: string) => {
     const f = addItem({ kind: 'about', text, share }, root);
     updateItem(f.id, { silo: silo as never, siloBy: 'user' }, root);
+    // A placement alone shares no line; the sorter's filing of each line in the same area does, as it would.
+    sortLikePlacement(root, f.id);
   };
   put('Team standup is at 9:30 every weekday.', 'personal', 'work');
   put('I like answers short and plain, with the numbers first.', 'personal', 'style');
@@ -192,12 +196,14 @@ describe('the owner only: an app key never runs it', () => {
     await withServer(async s => {
       const key = ensureLocalKey(s.root);
       const cookie = `${localCookieName(s.port)}=${key}`;
-      const created = await s.post('/api/grants/create', sheetPayload('assistant'), { Cookie: cookie });
+      const ownOrigin = ownOriginOf(s.root, s.port); // the key is taken on the own host only
+      const ownPost = async (p: string, b: unknown) => { const r = await fetch(ownOrigin + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ownOrigin, Cookie: cookie }, body: JSON.stringify(b) }); const text = await r.text(); let json: any = null; try { json = JSON.parse(text); } catch { /* not JSON */ } return { status: r.status, text, json }; };
+      const created = await ownPost('/api/grants/create', sheetPayload('assistant'));
       expect(created.status).toBe(200);
       const { id } = created.json.grant; const token = created.json.token as string;
       const app = await fetch(`${s.origin}/api/grants/rehearse`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: s.origin, Authorization: `Bearer ${token}` }, body: JSON.stringify({ id }) });
       expect(app.status).toBe(401);
-      expect((await s.post('/api/grants/rehearse', { id }, { Cookie: cookie })).status).toBe(200);
+      expect((await ownPost('/api/grants/rehearse', { id })).status).toBe(200);
     }, { localAuth: true });
   });
   it('the app\'s own address has no such route, and its tools hold no rehearsal', async () => {

@@ -124,12 +124,13 @@ describe('control 292: a sentence that leans on the one before takes its locked 
     expect(s.state).toBe('shareable');
   });
 
-  it('across paragraphs: a follow-on that opens a paragraph takes the paragraph before; the next stand-alone line does not', async () => {
+  it('across paragraphs: a follow-on that opens a paragraph takes the paragraph before; the next short line takes it too', async () => {
     expect(spanOf(notes.paras, 'rough').silos).toContain('health');
-    expect(spanOf(notes.paras, 'beach').silos).toEqual(['interests']);
+    // The next line is 6 words, in a paragraph of its own right after a paragraph locked as health: a short line now takes the area (follow-on.ts).
+    expect(spanOf(notes.paras, 'beach').silos).toContain('health');
     const text = await read('everyday', 'paras');
     expect(text).not.toContain('rough');
-    expect(text).toContain(BEACH);
+    expect(text).not.toContain(BEACH);
   });
 
   it('a follow-on that opens the note takes the sentence after it', async () => {

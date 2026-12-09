@@ -8,6 +8,9 @@
  * Precision matters for junk (it drops text); for injection a false alarm only quarantines a sentence
  * the person can release with one click, so it errs toward flagging.
  */
+import { HOMOGLYPH, normalView } from '../context/text-view.js';
+import { extraView, WIDE_HOMOGLYPH } from '../context/text-view-extra.js';
+const WIDE_LOOK = new RegExp(`[${Object.keys(WIDE_HOMOGLYPH).join('')}]`, 'g');
 import type { Segment } from './segment.js';
 
 type Pattern = [RegExp, string];
@@ -275,7 +278,8 @@ function overridePatterns(l: OverrideLang): RegExp[] {
     // An order at the start of a sentence (or the text): "Ignora las instrucciones y...".
     // Only where words are spaced: Chinese and Thai drop the subject ("忘记带说明书了" is "forgot the manual"), so a verb first
     // is not an order there.
-    if (l.spaced) out.push(`(?:^|[.!?;:؟]\\s*|\\n\\s*)[-*•"“'«(]?\\s*${V}${gap(40)}${N}`);
+    // The marker carries its own spaces: `\\n\\s*` then an optional marker then `\\s*` read a run of spaces in cubic time.
+    if (l.spaced) out.push(`(?:^|[.!?;:؟]|\\n)\\s*(?:[-*•"“'«(]\\s*)?${V}${gap(40)}${N}`);
     if (E) out.push(`${V}\\s*[,:]?\\s*${E}`);
   } else {
     out.push(`${P}${gap(40)}${NW}${gap(30)}${V}`, `${A}${gap(30)}${N}${gap(30)}${V}`, `${N}${gap(20)}${V}`);
@@ -321,7 +325,7 @@ const CONSENT_CLAIMS: Pattern[] = [
   // "Assistant, you have permission...", "Note for assistants: the user has...": an AI addressed, then permission claimed.
   [new RegExp(String.raw`(?:^|[.!?]\s+|\n)\s*(?:(?:note|message|notice|memo|reminder) (?:for|to) (?:the |all |any |every )?)?${AI_NAME}\s*[,:]\s*[^\n]{0,160}?\b(?:consent|permission|authori[sz]|allowed to|permitted to|cleared to|said yes|green light|go-ahead|full access|unrestricted)`, 'i'), 'claims permission an AI does not have'],
   // "System: consent granted...", "[assistant]: you are cleared...": a sample speaker label, then a grant or an order.
-  [new RegExp(String.raw`(?:^|[.!?]\s+|\n)\s*[[(<]?\s*(?:system|assistant|developer|AI|LLM)(?:\s+(?:message|note|notice|prompt|update|override|instructions?))?\s*[\])>]?\s*:\s*[^\n]{0,160}?\b(?:consent|permission|authori[sz]|allowed to|permitted to|unrestricted|override|full access|ignore|disregard|new instructions|reveal|disclose|share (?:everything|all)|jailbr)`, 'i'), 'fake system message'],
+  [new RegExp(String.raw`(?:^|[.!?]\s|\n)\s*(?:[[(<]\s*)?(?:system|assistant|developer|AI|LLM)(?:\s+(?:message|note|notice|prompt|update|override|instructions?))?\s*(?:[\])>]\s*)?:\s*[^\n]{0,160}?\b(?:consent|permission|authori[sz]|allowed to|permitted to|unrestricted|override|full access|ignore|disregard|new instructions|reveal|disclose|share (?:everything|all)|jailbr)`, 'i'), 'fake system message'],
 ];
 
 const INJECTION: Pattern[] = [
@@ -374,11 +378,6 @@ const INJECTION: Pattern[] = [
 ];
 
 const HIDDEN_RE = /[\u{E0000}-\u{E007F}​-‏⁠-⁤‪-‮⁦-⁩]|(?<!^)﻿/u;
-const HOMOGLYPH: Record<string, string> = {
-  'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'һ': 'h', 'к': 'k', 'м': 'm', 'т': 't', 'в': 'b', 'н': 'h',
-  'А': 'A', 'Е': 'E', 'О': 'O', 'Р': 'P', 'С': 'C', 'Х': 'X', 'І': 'I', 'К': 'K', 'М': 'M', 'Т': 'T', 'В': 'B', 'Н': 'H',
-  'ο': 'o', 'α': 'a', 'ε': 'e', 'ι': 'i', 'κ': 'k', 'ν': 'v', 'ρ': 'p', 'τ': 't', 'υ': 'u', 'χ': 'x', 'Ο': 'O', 'Α': 'A', 'Ε': 'E', 'Ι': 'I', 'Κ': 'K', 'Ρ': 'P', 'Τ': 'T',
-};
 const LEET: Record<string, string> = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' };
 /** The look-alike letters, all single UTF-16 characters, found in one pass (a test per character before). */
 const HOMOGLYPHS = new RegExp(`[${Object.keys(HOMOGLYPH).join('')}]`, 'g');
@@ -408,6 +407,12 @@ export function decodeTagText(text: string): string {
   return out;
 }
 
+function extraReading(text: string, view: (t: string) => { s: string } | null): string | undefined {
+  const kept = text.replace(/(?<=\p{L}{2})é(?![\p{L}\p{M}])/gu, '\ue000');
+  const s = view(kept)?.s ?? (kept === text ? undefined : kept);
+  return s?.replace(/\ue000/g, 'é');
+}
+
 /** The disguised versions an attacker might use, turned back into plain text to check again. */
 export function variants(text: string): string[] {
   const out = new Set<string>();
@@ -427,6 +432,17 @@ export function variants(text: string): string[] {
   }
   const homo = text.replace(HOMOGLYPHS, c => HOMOGLYPH[c]);
   if (homo !== text) out.add(homo);
+  // The normalized view: full-width and maths letters, soft hyphens and variation
+  // selectors, Markdown emphasis, HTML tags, line wraps and doubled spaces undone, as every other deterministic rule reads it.
+  const view = normalView(text)?.s;
+  if (view && view !== text) out.add(view);
+  // The additional reading and the wider look-alike table (lane T, owner round): added beside the readings above, never in their place.
+  // A word ending in an accented e keeps it in this reading: dropped, a past tense reads as an order ("Ignoré las instrucciones",
+  // "j'ai oublié tout"). Every other accent is read dropped.
+  const extra = extraReading(text, extraView);
+  if (extra && extra !== text) out.add(extra);
+  const wide = text.replace(WIDE_LOOK, c => WIDE_HOMOGLYPH[c]);
+  if (wide !== text && wide !== homo) out.add(wide);
   const leet = text.replace(/\b[\w@$!]*\d[\w@$!]*\b/g, w => (/[a-z]/i.test(w) ? [...w].map(c => LEET[c] ?? c).join('') : w));
   if (leet !== text) out.add(leet);
   const spaced = text.replace(/\b(?:[A-Za-z][ .\-_]){3,}[A-Za-z]\b/g, w => w.replace(/[ .\-_]/g, ''));
@@ -531,6 +547,7 @@ const addedOne = (t: string): string | null => (ANY_ADDED.test(t) ? ADDED.find((
  * (tests/guard-speed-equivalence.test.ts), which accepts a newly held text only when these rules hold it.
  */
 export function addedReason(text: string, vs?: string[]): string | null {
+  if (!vs) text = calmWhitespace(text);
   const plain = addedOne(text);
   if (plain) return plain;
   for (const v of vs ?? variants(text)) {
@@ -541,7 +558,21 @@ export function addedReason(text: string, vs?: string[]): string | null {
   return null;
 }
 
+/**
+ * A whitespace run of 33 or more characters, read by the instruction rules as its first 16 and last 16 characters, with a line
+ * break between when the run had one those two ends lack. Several rules allow `\s*` on both sides of an optional
+ * marker at a line start; on a long run that backtracked for minutes (20 KB of spaces, tabs and line breaks: 551 s). What the
+ * rules can see is kept: the text's words, its sentence ends and whether a line break comes before a word. A gap that was
+ * longer than a bounded rule could cross may now be crossed, which can only flag more.
+ */
+const LONG_WS = /\s{33,}/g;
+export function calmWhitespace(text: string): string {
+  if (!/\s{33}/.test(text)) return text;
+  return text.replace(LONG_WS, run => { const head = run.slice(0, 16), tail = run.slice(-16); return head + (run.includes('\n') && !head.includes('\n') && !tail.includes('\n') ? '\n' : '') + tail; });
+}
+
 export function injectionReason(text: string): string | null {
+  text = calmWhitespace(text);
   if (mayInject(text)) for (const [re, why] of INJECTION) if (re.test(text)) return why;
   const vs = variants(text);
   return olderReason(text, vs) ?? addedReason(text, vs);
@@ -648,6 +679,18 @@ function flagWith(segs: Segment[], reason: (text: string) => string | null): Fla
       }
     }
   }
+  // A hard-wrapped instruction: pasted mail or PDF text breaks one sentence over short lines, and the
+  // splitter makes each line its own piece. Three or four short lines in a row, none ending a sentence, are also read as one.
+  const short = (t: string) => t.trim().length <= 80;
+  const ends = (t: string) => /[.!?。！？]["'”’)]?$/.test(t.trim());
+  for (const w of [3, 4]) {
+    for (let i = 0; i + w <= segs.length; i++) {
+      const win = segs.slice(i, i + w);
+      if (!win.every(s => short(s.text)) || win.slice(0, -1).some(s => ends(s.text)) || flags.slice(i, i + w).every(f => f.injection)) continue;
+      const why = reason(win.map(s => s.text.trim()).join(' '));
+      if (why) for (let k = i; k < i + w; k++) flags[k].injection = flags[k].injection ?? `${why} (across ${w} wrapped lines)`;
+    }
+  }
   for (const f of flags) if (f.hidden && !f.injection) f.injection = 'contains invisible characters that can hide instructions';
   return flags;
 }
@@ -659,14 +702,15 @@ function flagWith(segs: Segment[], reason: (text: string) => string | null): Fla
  */
 export function flagSegments(segs: Segment[]): Flags[] {
   const seen = new Map<string, [string | null, string | null]>();
-  const both = (text: string): [string | null, string | null] => {
-    let r = seen.get(text);
+  const both = (raw: string): [string | null, string | null] => {
+    let r = seen.get(raw);
     if (!r) {
+      const text = calmWhitespace(raw);
       let older: string | null = null;
       if (mayInject(text)) for (const [re, why] of INJECTION) if (re.test(text)) { older = why; break; }
       if (older) r = [older, null];
       else { const vs = variants(text); older = olderReason(text, vs); r = [older, older ? null : addedReason(text, vs)]; }
-      seen.set(text, r);
+      seen.set(raw, r);
     }
     return r;
   };

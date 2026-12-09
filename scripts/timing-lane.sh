@@ -1,7 +1,7 @@
 #!/bin/sh
 # The timing lane of a release round (a working note kept outside this repository lever 1).
 #
-# sh scripts/timing-lane.sh <out-folder>
+#   sh scripts/timing-lane.sh <out-folder>
 #
 # Runs the files in tests/timing-lane.txt ALONE: one worker, one file at a time, only once no other vitest runs on this Mac and
 # the one-minute load is under SHRUGBIT_TIMING_MAX_LOAD (default 7, the limit ask-oracle-timing.test.ts already uses). Assertions,

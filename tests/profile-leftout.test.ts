@@ -14,7 +14,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { addItem } from '../src/context/vault.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { addChestItem } from '../src/chest/chest.js';
@@ -40,7 +40,7 @@ const prevUrl = process.env.SHRUGBIT_OLLAMA_URL;
 
 const raw = (method: string, p: string, headers: Record<string, string>, body?: unknown) => new Promise<{ status: number; text: string; json: any }>((resolve, reject) => {
   const data = body === undefined ? undefined : JSON.stringify(body);
-  const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: { Host: `localhost:${port}`, ...(data ? { 'Content-Type': 'application/json', 'Content-Length': String(Buffer.byteLength(data)) } : {}), ...headers } }, res => {
+  const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: { Host: ownHostOf(root, port), ...(data ? { 'Content-Type': 'application/json', 'Content-Length': String(Buffer.byteLength(data)) } : {}), ...headers } }, res => {
     let t = ''; res.setEncoding('utf8'); res.on('data', c => { t += c; });
     res.on('end', () => { let j: any = null; try { j = JSON.parse(t); } catch { /* a page */ } resolve({ status: res.statusCode ?? 0, text: t, json: j }); });
   });
@@ -84,7 +84,7 @@ beforeAll(async () => {
   port = await freePort();
   server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-  origin = `http://localhost:${port}`;
+  origin = ownOriginOf(root, port); // the key is taken on the own host only
   cookie = await letBrowserIn(port, root, '/profile'); // own host only; plain localhost gets no cookie
 }, 60_000);
 afterAll(async () => {

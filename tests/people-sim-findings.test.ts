@@ -15,6 +15,7 @@ import { s256 } from '../src/connect/oauth.js';
 import { resetRateLimits } from '../src/connect/mcp.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { PhoneMode, type Prober } from '../src/phone/controller.js';
 import { STANDIN_TAILSCALE } from '../scripts/sim-people/lib.js';
 
@@ -69,7 +70,7 @@ describe('F1 (P2): phone access on a vault that opens from a key file', () => {
     return { status: r.status, header: n => (r.headers[n.toLowerCase()] as string | undefined) ?? null, text: r.text };
   };
   const api = async (route: string, body: Record<string, unknown> = {}) => {
-    const r = await request(uiPort, 'POST', route, { headers: { Origin: `http://127.0.0.1:${uiPort}`, Cookie: cookie }, body });
+    const r = await request(uiPort, 'POST', route, { host: ownHostOf(root, uiPort), headers: { Origin: ownOriginOf(root, uiPort), Cookie: cookie }, body });
     return { status: r.status, json: (() => { try { return JSON.parse(r.text); } catch { return {}; } })() };
   };
 

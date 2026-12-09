@@ -254,7 +254,12 @@ $('add').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target;
   const label = f.label.value;
-  const r = await api('/api/chest/add', { label, kind: f.kind.value, value: f.value.value });
+  // A refusal (encryption off, a password too short, a full chest) is said in red, and what was typed
+  // stays in the form; before, the error was thrown out of this handler and the page showed nothing.
+  let r;
+  try { r = await api('/api/chest/add', { label, kind: f.kind.value, value: f.value.value }); }
+  catch (err) { toast('Not saved: ' + err.message, true); $('chest-problem').hidden = false; $('chest-problem').textContent = 'Not saved: ' + err.message; return; }
+  $('chest-problem').hidden = true;
   f.reset();
   toast('Saved as ' + (KIND_WORDS[r.item.kind] || r.item.kind) + '. Shrugbit blocks it from every app, model and export, in any form its check recognises.' + (r.item.held ? ' ' + r.item.held + ' sentence' + (r.item.held === 1 ? '' : 's') + ' in your notes ' + (r.item.held === 1 ? 'is' : 'are') + ' now held back.' : '') + (r.item.short ? ' It is short: it is caught as written, and in your notes also spelled one character at a time (spaced, hyphenated, dotted), but not in groups of letters, inside a longer run, or in what an agent sends.' : ''));
   await load();

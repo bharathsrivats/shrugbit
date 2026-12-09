@@ -13,6 +13,7 @@ import { addItem, listContext, updateItem } from '../src/context/vault.js';
 import { createGrant, revokeGrant } from '../src/connect/grants.js';
 import { startMcpHttp } from '../src/connect/mcp-http.js';
 import { resetRateLimits } from '../src/connect/mcp.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const td = new TextDecoder();
 const TOKEN = 'sbt_test_token_value';
@@ -77,6 +78,8 @@ describe('the relay, driven by the official MCP client over stdio', () => {
     addItem({ kind: 'about', text: 'PLANTED-RELAY-SHARED: favorite editor is Helix.', share: 'personal' }, root);
     addItem({ kind: 'about', text: 'PLANTED-RELAY-PRIVATE: never leaves.', share: 'private' }, root);
     for (const f of listContext(root)) updateItem(f.id, { silo: 'style', siloBy: 'user' }, root);
+    // The placement alone no longer shares a line; the sorter's filing of each line in the same area does, as it would.
+    sortAllLikePlacement(root);
     const g = createGrant({ vendor: 'Claude Desktop', kinds: ['about'], shares: ['personal'] }, root);
     token = g.token; grantId = g.grant.id;
     const s = await startMcpHttp({ port: 0, root });

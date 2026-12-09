@@ -14,6 +14,7 @@ import { createGrant } from '../src/connect/grants.js';
 import { SILOS, siloRank, type Silo } from '../src/context/silo.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { sqliteSnapshot } from '../src/understand/store.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const tmp = (tag: string) => fs.mkdtempSync(path.join(os.tmpdir(), `shrugbit-sen-${tag}-`));
 const strip = (s: string) => s.replace(/\s+/g, '');
@@ -343,6 +344,8 @@ describe('what an app receives', () => {
     const r3 = tmp('userfile');
     const n = addItem({ kind: 'note', share: 'personal', text: 'Team offsite planning. Need to refill my insulin before the trip.' }, r3);
     updateItem(n.id, { silo: 'work', siloBy: 'user' }, r3);
+    // The placement alone shares no line; the sorter's filing of the first line in the same area does. The insulin line stays unsorted.
+    sortLikePlacement(r3, n.id, { skip: t => /insulin/.test(t) });
     const a = analyzeFile(listContext(r3)[0], r3);
     expect(a.spans[0]).toMatchObject({ silo: 'work', state: 'shareable' });
     expect(a.spans[1]).toMatchObject({ silo: 'health' });

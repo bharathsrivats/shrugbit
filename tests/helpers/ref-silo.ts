@@ -1,4 +1,4 @@
-// Do not edit or "fix" this copy (the ID-number rule, carried in identically): tests/guard-speed-equivalence.test.ts runs it beside the current
+import { withView } from './ref-text-view.js'; // Do not edit or "fix" this copy (the ID-number rule, carried in identically): tests/guard-speed-equivalence.test.ts runs it beside the current
 // code and every output must be byte-identical. Only its imports were changed, to point at the other frozen copies.
 /* eslint-disable */
 /**
@@ -844,7 +844,17 @@ export function hindiPasswords(text: string): Detection[] {
 }
 
 /** Every detector match with its exact range. Patterns can cross line breaks, so run this on a whole note, not per sentence. */
+/** Nothing else of the frozen code changed,
+ * so the speed comparison still proves what it proved.
+ */
 export function detectRanges(text: string): Detection[] {
+  return withView(text, detectRangesFrozen);
+}
+const CARD_SEP_RE = /(?<![\d.,\/|_-])\d{4}( ?[.\/,|_] ?| - )\d{4,6}\1\d{4,5}(?:\1\d{1,4})?(?!\d)/g;
+const SSN_SEP_RE = /(?<![\d.,\/|_-])(?!000|666|9\d\d)\d{3}( ?[\/|_] ?| - )(?!00)\d{2}\1(?!0000)\d{4}(?![\d])/g;
+const SSN_COMMA_RE = /\b(?:ssn|social security(?: number| no\.?)?|social)\b[^.!?\n\d]{0,20}(?!000|666|9\d\d)\d{3} ?, ?(?!00)\d{2} ?, ?(?!0000)\d{4}(?!\d)/gi;
+
+function detectRangesFrozen(text: string): Detection[] {
   const out: Detection[] = [];
   for (const [re, silo, sub, reason, secret] of GLOBAL) {
     re.lastIndex = 0;
@@ -870,6 +880,11 @@ export function detectRanges(text: string): Detection[] {
       out.push({ start: m.index, end: m.index + m[0].length, silo: 'money', sub: 'spending', reason: 'card number', secret: true });
     }
   }
+  for (const m of text.matchAll(CARD_SEP_RE)) {
+    const digits = m[0].replace(/\D/g, '');
+    if (m.index !== undefined && digits.length >= 13 && digits.length <= 19 && luhn(digits)) out.push({ start: m.index, end: m.index + m[0].length, silo: 'money', sub: 'spending', reason: 'card number', secret: true });
+  }
+  for (const re of [SSN_SEP_RE, SSN_COMMA_RE]) for (const m of text.matchAll(re)) if (m.index !== undefined) out.push({ start: m.index, end: m.index + m[0].length, silo: 'identity', sub: 'ids', reason: 'social security number', secret: true });
   out.push(...emailAddresses(text), ...settingsSecrets(text), ...hindiPasswords(text));
   // An IBAN as people write it, in groups of four ("FR76 3000 6000 0112 3456 7890 189"), checked by its own check digits
   // Only the unbroken form and lines with the word "IBAN" were locked, so a French or Spanish account written

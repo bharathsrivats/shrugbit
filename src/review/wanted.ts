@@ -20,6 +20,7 @@ import { grantActive, grantSilos, loadGrants, type Grant } from '../connect/gran
 import { SILO_INFO } from '../context/silo.js';
 import { tokenize } from '../context/tokenize.js';
 import { shrugbitHome } from '../home.js';
+import { modelOnlyLock } from './model-lock.js';
 
 export interface WantedMark { count: number; apps: string[]; last: string; /** The day each app last counted. */ days?: Record<string, string> }
 interface Store { v: 1; lines: Record<string, WantedMark> }
@@ -63,6 +64,8 @@ export function lookedFor(root: string | undefined, grantId: string, query: unkn
  * Only those: a shopping-only app searched seven times for a psychiatric line it
  * could never read, and the line went to the top of the review marked "looked for this (7 times)", pressure to release it.
  * Not sorted yet, a close call into a private area, or a guess outside the app's areas or tags: never marked.
+ * The one exception is a line held only by the sorting model's own locked filing whose runner-up guess is an everyday
+ * area this app may read (model-lock.ts); it is marked so the person is asked, and it stays held until their own tap.
  */
 function waitingFor(g: Grant, analyses: FileAnalysis[]): Array<{ key: string; text: string }> {
   const out: Array<{ key: string; text: string }> = [];
@@ -72,6 +75,10 @@ function waitingFor(g: Grant, analyses: FileAnalysis[]): Array<{ key: string; te
     if (a.file.share === 'private') continue;
     for (const s of a.spans) {
       if (s.unit === 'heading' || s.secret || (s.user && !areaOnlyDecision(s.user))) continue;
+      // Held only by the sorting model's locked filing, and the sorter's next guess is an everyday area this app may read
+      // (model-lock.ts). Marked so the Review page can ask the person; the line stays held from every app until their own tap.
+      const next = !tags ? modelOnlyLock(a, s) : null;
+      if (next && areas.includes(next)) { out.push({ key: s.key, text: s.text }); continue; }
       if (SILO_INFO[s.silo].posture === 'locked' || s.silos.some(x => SILO_INFO[x].posture === 'locked')) continue;
       const why = spanGate(g, s);
       const sortedUnsure = why === 'pending' && s.areaUnsure && !!s.model?.model.startsWith('embed:') && s.silos.every(x => areas.includes(x));

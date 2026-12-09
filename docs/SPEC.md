@@ -48,13 +48,17 @@ Each unit has one state (`src/sentinel/analyze.ts`):
 
 How a unit's buckets are decided, strongest first:
 
-- The person's own decision is final.
+- The person's own decision about a unit is final. The area a person gives a whole note is not a decision about each of its lines (below).
 - Deterministic detectors add every locked bucket they match.
 - A model on this computer MAY add buckets and MAY flag instructions or junk. It MUST NOT remove a bucket added by the person or a detector.
 
 When several buckets apply, the unit carries all of them and a connection MUST allow all of them. There is no majority vote. A heading is delivered only when some content under it is delivered. A line whose area was chosen only by the model, with no rule, filing or tag from the person, waits for the person before an app whose grant is narrower than everything shared may read it.
 
-A sentence that leans on a locked sentence before it ("It was a bad result." after a sentence about a biopsy) takes that sentence's locked areas. A sentence that is not plainly English is read as leaning on what came before (`src/sentinel/follow-on.ts`).
+A sentence that leans on a locked sentence before it ("It was a bad result." after a sentence about a biopsy) takes that sentence's locked areas. The rule reaches across blank lines to the three paragraphs before, within the section: there a sentence takes their locked areas when it points back (it opens with a word such as "It" or "That", says "again", "also" or "the same", or names what it refers to anywhere, such as "the results" or "the bill"), when it is not plainly English, or when it has six words or fewer. A sentence that is not plainly English is read as leaning on what came before (`src/sentinel/follow-on.ts`).
+
+The area a person gives a whole note on the Me page does not share a line by itself. Each line of that note waits until the line sorter has read it, or until the person answers that line. With the model off, those lines wait (`src/sentinel/analyze.ts`).
+
+A line held only because the sorter alone filed it in a locked area is offered on the Review page as a one-line card, with Keep private first, when a connected app that reads by area, not by tags, looked for it and may read the sorter's next guess, which must be an everyday area. Nothing moves until the person answers that line (`src/review/model-lock.ts`).
 
 ## Tags
 
@@ -126,7 +130,9 @@ A starting point (`src/connect/presets.ts`) fills in a grant; the person can cha
 
 A grant exists only after the person approves it: on the Share page, or on the vault's own approval page during an OAuth sign-in, where they confirm with the vault passphrase. Face ID on an enrolled phone can take the place of the passphrase (experimental). Refusing needs no passphrase.
 
-Apps that sign in remotely use OAuth with PKCE (S256 only), dynamic client registration, and discovery metadata (`src/connect/oauth.ts`). Access tokens last one hour; refresh tokens rotate and last thirty days; both are stored only as hashes. Reuse of a refresh token revokes the connection.
+Apps that sign in remotely use OAuth with PKCE (S256 only), dynamic client registration, and discovery metadata (`src/connect/oauth.ts`). Access tokens last one hour; refresh tokens rotate and last thirty days; both are stored only as hashes. Reuse of a refresh token revokes the connection. An authorization code works once; presented again after it was redeemed, it revokes that connection.
+
+Registering an app stores nothing. The client id is the registration itself, signed with a key kept by the vault, checked at every use, and good for at most thirty days. The app is written down only when the person has approved it and its code is redeemed. The approval page warns when an app's name contains the name of a well-known AI app or company on its list.
 
 ### Revoking
 
@@ -170,8 +176,37 @@ A refusal to an app MUST NOT depend on whether the app's guess was right. The sa
 The Iron Chest holds what the person never wants read from it into any app, model or export. It holds at most two hundred items, each with a label only the person sees (`src/chest/chest.ts`).
 
 - It exists only in an encrypted vault. A chest file that cannot be read MUST stop sharing, never become an empty chest.
-- Every sentence, title, heading and import is checked against every item (`src/chest/match.ts`). A match makes the sentence secret: never delivered, never sent to a model, never indexed. A value split across lines holds the whole note.
-- Forms recognised include changed separators, case, full-width and look-alike letters, digits of other scripts, invisible characters, digits as words, reversed text, common encodings (base64, hex, URL, HTML), rot13, leetspeak, a phone number without its country code, rounded amounts and pieces of long values. Short values are recognised in fewer forms. A paraphrase is a different sentence and can pass.
+- Every sentence, title, heading and import is checked against every item (`src/chest/match.ts`). A match makes the sentence secret: never delivered, never sent to a model, never indexed. A value split across lines of one note holds every line that carries a part, also with words between the parts, for number values of eight digits or more. A value split across two notes is not recognised.
+- **Forms recognised.** Listed below, one per line. A form that reads a value out of other characters (numbers or dates in words, month names in other languages, other separators and centuries, Roman numerals, hex, the money forms, letters for digits in an amount, leetspeak both ways) matches only a span that starts and ends at the edge of a token as written, so a value spelled by chance inside a longer id, hash or number is not a hit. The list ends with what is not recognised. A paraphrase is a different sentence and can pass.
+  - Separators: added, removed or changed, any character that is not a letter or digit, Unicode dashes and spaces included ("123-45-6789" as "123 45 6789" or "123–45–6789").
+  - Case: any mix of capitals and small letters.
+  - Compatibility forms: full-width and other compatibility characters ("１２３-４５-６７８９").
+  - Look-alike letters: Cyrillic and Greek letters that look Latin.
+  - Other digit scripts: digits of other scripts (Arabic-Indic, Devanagari, Thai and others).
+  - Invisible characters: invisible and formatting characters inside a value.
+  - Markup: HTML tags or comments between the parts of a value on one line ("415<br>555<br>0142", "type <b>1</b> diabetes").
+  - Digits as words: single digits as words in English, Spanish, French, German, Italian, Portuguese, Dutch or Hindi in Roman letters, alone or mixed with digits, with "double" and "triple"; an Italian, Portuguese or Dutch word only inside a run of two or more digit words of its own language ("due tre quattro", not "due 4721").
+  - Numbers in words: English number words and ordinals read as digits and digits read as them ("twelve ravens at dawn" and "12 ravens at dawn", "seventeenth" and "17th"), in a text or password item of 8 letters and digits or more, in a date and in an address's house number.
+  - Number item: a number item in English words of 1,000 or more, with a decimal part, in `0x` hex or in Roman numerals of five letters or more ("four thousand seven hundred twenty-one", "4721.0", "0x1271", "MMMMDCCXXI" for 4721).
+  - Letters for digits: letters standing in for digits ("l23-45-6789"), up to two fifths of the characters, and up to half in an amount ("l845OO").
+  - Reversed: the value written backwards.
+  - Encodings: base64, hex, URL and HTML encodings.
+  - Rot13: rot13, accents left alone.
+  - Leetspeak: leetspeak, both ways (the second way only where the text is not the value as stored and has a letter) for a value that holds digits itself ("typ3 1 d1ab3t3s" for "type 1 diabetes", "Password-Falcon" for "P4ssw0rd-Falcon").
+  - Phone: a phone number without its country code, or with a trunk 0.
+  - Amount: the amount with separators or cents, with a scale ("184.5k", "18.45 lakh", "18.45 lacs"), in English words, in Indian grouping ("18,45,000"), or rounded to the thousand ("about 184k"); "a hundred ..." for one hundred, a scale after thousands separators ("2,300K"), thousands and the rest ("$184k500", "184 mille 500 euros"), "Mio" and "Mrd", "mil" and "mille" and the "184k500" form only next to a currency sign, word or code ("R$ 500 mil", "500 mil euros"), and French and German number words ("cent quatre-vingt-quatre mille cinq cents euros", "zwei Millionen dreihunderttausend").
+  - Numeric date: a date in numbers with any separator, padded or not, year first or last, day or month first, a two-digit year in any century from 1800 to 2199 (so the stored date's own year decides), 8 digits run together, also inside other characters ("scan_20270314.pdf"), or 6 digits as a token of their own ("140327"), and with the Japanese, Chinese or Korean year, month and day marks ("2027–03–14", "14 3 27", "140327", "2027年3月14日", "2027년 3월 14일").
+  - Written date: a month name in English, Spanish, French, German (with "Mrz"), Portuguese, Dutch, Italian or Russian (Latin or Cyrillic letters), or a Roman-numeral month, joined to the day and year by any separator or none, day or month first, year first or last, or the day and year run together after the month ("14-Mar-2027", "2027 March 14", "Mar 14 '27", "Mar142027", "14 maart 2027", "14 марта 2027", "14.III.2027"); a date in Han numerals or with a Japanese era year (Reiwa, Heisei, Showa: "二〇二七年三月十四日", "令和9年3月14日").
+  - Date in words: the day, the year or the month number said in words ("the fourteenth of March twenty twenty-seven", "the 14th day of March, 2027", "March fourteenth in twenty twenty-seven", "fourteen three twenty twenty-seven").
+  - Birthday: a birth date's day and month with a birthday word ("my birthday is March 14").
+  - First or last four: the first or last four digits of a value of 8 digits or more, with a hint, the count joined by any separator (up to three characters that are not letters or digits: "ending in 6789", "last 4: 6789", "last–4: 6789", "last (4) 6789", "last4digits 6789"), or a mask, apart or joined to the digits ("•••• 6789", "•••-••-6789", "###-###-0142", "…6789", "▪▪▪▪ 6789", "××××6789", "XXXXX6789"); a single x before the digits counts only with a hint word ("ending x6789"), so a phone extension ("x4321") is not read as a tail.
+  - Email: an email with "at" and "dot" written out, in brackets or not, or with a plus tag ("sam at example dot com", "sam+news@example.com").
+  - Address: the house number and street, the number before or after the street with its type, the number in words ("Maple Street 12", "twelve Maple Street"); a distinctive street with its type; a unit with its postal code; a full UK postcode.
+  - Phrase without filler: a text item without its filler words ("seeing divorce lawyer") or without its bracketed part.
+  - Most of a long value: for a password of 12 or more letters and digits, half of it (at least 10); for a text item of 16 or more letters and digits, three quarters of it (at least 12), or, when it has five or more content words, three words of 4 or more letters in a row or two words of 6 or more letters in a row.
+  - Pieces of machine-made values: for a machine-made value of 12 to 100 letters and digits (an ID, account, number, password or text item that is all digits or mixes letters and digits with no run of five letters, or a run of 12 or more digits inside any value; also a value of 16 to 100 characters written all in capitals or all in lower-case hex, with at least 2 digits and no common English word of 5 letters or more), any 8 letters and digits in a row, except the first 8 characters of a valid card number or IBAN, a piece of fewer than 4 different digits, and a piece inside an unbroken run of 16 or more hex characters.
+  - Short values: a password or text item of under 8 letters and digits: unless it has 6 or more digits that are at least two thirds of it, only as written and, in notes, one character at a time with any separators (held in the analysis, never in Guard's outgoing check): not in groups of letters, inside a longer run of single characters, cut short, run into a longer word, rot13, leetspeak, or backwards; an ID or account with letters of under 8: not rot13, leetspeak or backwards.
+  - Not recognised: meaning in other words, the words in another order or form, an initialism, a translation or an irregular form of a verb ("I saw a divorce lawyer", "diabetes type 1", "T1D", "diabetes tipo 1"); "mil", "mille" or "184k500" with no currency cue ("500 mil"); an Italian, Portuguese or Dutch digit word alone beside digits ("due 4721"); digit words in languages other than the eight above ("odin dva tri"); month names in other languages ("14 Mart 2027"), other era years ("14/3/2570"), ISO week, day-of-year and serial dates; approximate magnitudes for a number item ("4.7k", "87.3 million"); leading zeros dropped, or added to a value of under 7 digits ("002134" for 02134); a single "#" or a single x before the last four digits with no hint word; letters standing in for more of a number than the share above; words used as separators ("14 x 03 x 2027"); a date with unpadded parts and no separator at all ("1432027"); a birthday said without one of the birthday words ("turns 40 on March 14"); "@" for the letter a in leetspeak; hundreds and thousands said for an ID (a phone in its national form, "four hundred fifteen five fifty-five ...", is read); a value split across two notes.
 - What an app types is not a copy. An app writes its own search words and questions, and a model on this computer reads them as typed.
 - The last check: every app response, export and board request is checked once more. A match withholds the whole response and logs an incident with the item id and surface, never the value.
 - An amount, number, date or phrase MAY be opened to yes-or-no questions with a public name and a monthly limit shared by all apps. Each needs the person's approval. IDs, accounts, phones, emails, addresses and passwords are never askable.
@@ -181,7 +216,12 @@ The Iron Chest holds what the person never wants read from it into any app, mode
 Guard sits between an AI app and a tool server over stdio (`shrugbit guard --name Mail -- <command>`; `shrugbit guard wrap` edits an app's settings with a backup and an undo). It checks every message in both directions (`src/guard/guard.ts`).
 
 - What comes back: a sentence holding an Iron Chest item, a password or card or ID shape, a locked-area line (unless allowed), an instruction aimed at an AI, or invisible characters is withheld. The rest passes unchanged.
-- What the AI sends: a message holding an Iron Chest item never reaches the server. A send to a destination the person has not approved waits for their yes.
+- What the AI sends: a message holding an Iron Chest item never reaches the server. A call that carries a secret, or a locked-area line the connection may not carry, is held whole, even to an approved address. A send to a destination the person has not approved waits for their yes.
+- Going out, every text of the message is read (the tool's name, every field, the request id), with full-width letters, percent-encoding, base64 runs and words joined by underscores or capitals undone, and with the path, query and host name of every address in it.
+- A locked-area line going out is held when its sentence is about a person (I, I'm, my, me, our, or a clinical note's "Dx:"), by fixed rules and no model, until the person allows that area for the connection. Host name labels are read for area words without that condition.
+- Where a call goes is read by its shape: a web address in any scheme, the user@host:path form, a database or Windows share address, a host after a connecting command, and a bare host only as the whole value of a field named for a destination.
+- The question inside the AI app about a new address is asked only when the person opts in for that server (`--ask-in-app`).
+- **What Guard cannot see.** Guard reads text; it does not run or analyse code. These pass: an address that code builds or takes from elsewhere; a destination split across fields; a bare host in a field whose name does not say destination; text encoded beyond the decoders above (hex, base64 twice, compression, rot13, HTML entities, escapes, spaced or dotted letters, leetspeak); a locked-area line whose own sentence has no first-person word; and lines in a language the rules do not cover.
 - A locked vault, or a chest that cannot be read, refuses every call. Every question gets an answer or an error, never silence.
 - Every call is logged as counts, never text.
 - Guard is not a prompt-injection stopper. A plainly worded instruction inside a tool's answer passes.
@@ -192,7 +232,7 @@ What the person says about themselves becomes files every approved app reads: `a
 
 - A model on this computer sorts the person's words; code checks every item. Iron Chest values and lines that loosen a protection are held before the model reads anything. A default-deny input gate keeps only plain statements by the person about themselves. A second pass can only hold more (`src/profile/clean.ts`, `src/profile/screen.ts`).
 - Nothing is served until the person approves each file, exactly as shown. The compiler is a drafting aid: the person reviews every file.
-- The profile is not filtered by tag, less Iron Chest values and lines that show a closed area. Answers-only connections and lane connections read no profile.
+- The profile is not filtered by tag or by area, less Iron Chest values and lines that show a closed area. Answers-only connections and lane connections read no profile.
 
 ## Notes for one app
 
@@ -241,26 +281,66 @@ A sealed backup can be kept on a server the person rents in their own Hetzner pr
 - The copy opens only when the person types a separate standby passphrase on the server's own page, for between one and twelve hours; then the server forgets the key.
 - Every read is a chained, sealed log entry that the Mac takes back.
 - While open, whoever controls the server can read the copy from its memory.
+- A revoke or a pause reaches the server in about half a minute while the Mac is on. A narrower grant (an area or tag removed, a line kept private, a note removed) reaches it with the next copy, up to fifteen minutes later; if the Mac goes off first, the server keeps the older, wider copy.
 
 ## The caretaker
 
-The caretaker is a model on this computer that suggests a tag for a waiting sentence (`shrugbit helper`; `src/connect/helper.ts`). It is on by default only while a supported model is already installed on the local model server. A stored suggestion changes nothing any connection receives; it only chooses which answer the review page offers first.
+The caretaker is a model on this computer that suggests a tag for a waiting sentence (`shrugbit caretaker suggest`, also reachable under the older name `shrugbit helper`; `src/connect/helper.ts`). It is on by default only while a supported model (`qwen3:14b`, else `qwen3:8b`) is already installed on the local model server; the person may name another (`SHRUGBIT_HELPER_MODEL`). A stored suggestion changes nothing any connection receives unless a standing rule below approves it, and a rule approves nothing while strict filing is on, which is the default. Otherwise a suggestion only chooses which answer the review page offers first.
 
 - A suggestion is kept only when the model says the sorter's guess fits and copies evidence that is whole words of the sentence.
-- A sentence holding an Iron Chest value or a secret, a private note, an instruction to an AI, a closed or locked area, or a sentence the person already decided is not sent to the model.
+- A sentence holding an Iron Chest value or a secret, a private note, an instruction to an AI, a closed area, or a sentence the person already decided is not sent to the model. A sentence in a locked area is sent only if the person allowed it by a typed yes at a terminal.
 - A locked-area suggestion is offered on its own card only, never in a batch.
 - Every question is checked again just before it is asked and before anything is kept.
 - Each run is logged as counts, not words.
+- A suggestion is kept only when the same model, asked what the sentence mentions, lists that tag and nothing else.
 - A card suggests one tag. Check a sentence that is about two things before you approve it.
+- A model that the local model server's name or listing marks as a cloud model MUST NOT be used as the helper. A helper model MUST NOT be downloaded without the person's yes (`shrugbit models install`).
+- On a model server that is not on this computer (allowed only by `SHRUGBIT_REMOTE_MODEL_OK=1`), the helper MUST be given only the waiting sentence and the tag names and checked descriptions: never a private note, a tag's examples, the note's title or the neighbouring sentences.
 
-A private model of the person's own choice can be connected as an additional caretaker (`shrugbit caretaker`). It can only make something stricter or offer cards that wait for the person.
+What the caretaker does as shipped, the experiment toward fewer taps, and how to set it up are in [The caretaker](CARETAKER.md).
+
+### The standing rule (experimental)
+
+A standing rule, granted for one tag, approves the helper's cards for that tag as the person's tap would, and only while strict filing is off (`src/connect/helper-rule.ts`). Its wrong rate has not been measured.
+
+- A rule MUST be granted only by the person: on the app's own page, or by a typed yes at a terminal. A request that carries an app's key MUST be refused.
+- A rule MUST NOT cover a tag in a locked area or a built-in tag, whatever the locked-areas switch says.
+- A rule MUST NOT be granted, and MUST NOT approve anything, unless the vault is encrypted and the model server is on this computer (`127.0.0.1`, `localhost` or `::1`).
+- A rule MUST NOT approve anything while strict filing is on (`src/sentinel/strict-filing.ts`). Strict filing is on by default, and a setting that cannot be read counts as on.
+- The person chooses a bound of 0.5%, 1% (the default) or 2% wrong. A card MUST be approved only at a confidence level whose exact Clopper-Pearson upper limit of the wrong rate, counted on the person's own answers to the helper's cards for all tags together and held to 95% confidence across the five levels together, is at or under the bound. Cards for a sentence whose area the sorter was unsure of MUST be counted in a record of their own. With too few answers, the rule MUST approve nothing.
+- A rule MUST end 30 days after it was granted, and when the helper is turned off. It MUST pause when 2 or more of a tag's last 20 approvals were taken back or changed.
+- Every approval MUST be listed with an undo, and a sentence the person took back MUST NOT be approved by the rule again.
+
+### The caretaker connection (experimental)
+
+A private agent of the person's own choice can be connected as an additional caretaker (`shrugbit caretaker on`, `shrugbit caretaker add`; `src/connect/caretaker.ts`).
+
+- It MUST be an answers-only connection that gets only the four caretaker tools (`caretaker_list_unsorted`, `caretaker_preferences`, `caretaker_set_decision`, `caretaker_health`), and only while its switch is on.
+- It MUST be shown only sentences that pass every check an ordinary read makes, except that they still wait to be sorted, and never a locked area.
+- It MAY make a sentence or a note stricter directly (keep private, make a note private). Every other change MUST be kept as a suggestion that waits for the person.
 
 ## Models and where they run
 
 - Sorting, search by meaning, drafts and caretaker questions use models on this computer through a local model server (default `http://127.0.0.1:11434`).
-- A model whose tag names a cloud part, or whose listing names a remote host, is never used. A model server on another computer processes nothing unless the person sets both its address and an explicit permission, and never receives a note marked private.
+- On the local model server, a model whose tag names a cloud part, or whose listing names a remote host, is never used. A model server on another computer processes nothing unless the person sets both its address and an explicit permission, and never receives a note marked private.
 - A small local model is never the privacy decision. Code wraps it before and after.
 
 ## Failure behaviour
 
 A check that cannot run, a file that cannot be read, a setting that is missing or damaged, or a model that does not answer means refuse or hold back. Nothing shares by default. Only the person loosens.
+
+## Testing the rules
+
+A rule is worth stating only if it can fail a test. Each of the seven rules in one screen has a place to look and a way to try it.
+
+| Rule | Where it is kept | How to try it |
+|---|---|---|
+| 1. Sorted on the Mac | `src/sentinel/analyze.ts` | Run with the network off: sorting still works. `docs/PRIVACY.md` lists every place Shrugbit can open a connection |
+| 2. Every-area delivery | `spanGate`, `src/sentinel/policy.ts` | `npx vitest run tests/audit-filing.test.ts`, and `npx tsx scripts/sim-apps.ts`, where a separate check written by the project grades every reply |
+| 3. Default deny | `src/sentinel/policy.ts` | Add a note, stop the model, ask from a connected app: the unsorted sentence is not returned |
+| 4. Stricter only | `src/sentinel/policy.ts`, `src/guard/guard.ts` | `npx vitest run tests/chest-never-looser.test.ts` |
+| 5. Fail closed | Failure behaviour, above | Remove or damage a setting file in a scratch vault: the check refuses |
+| 6. The matching refusal | `src/chest/`, `src/connect/mcp.ts` | `npx vitest run tests/ask-oracle-twins.test.ts`: twin vaults that differ only in the secret must give identical replies |
+| 7. On the record | `src/sentinel/chain.ts` | `npx vitest run tests/chain-tail-marker-tamper.test.ts`: an edit to the log breaks the chain |
+
+The whole suite is `npx vitest run`. Every rule above is a statement the project can be wrong about, and a counterexample reported under the [security policy](../SECURITY.md) is a defect.

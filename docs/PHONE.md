@@ -23,7 +23,7 @@ A second listener, on this computer only, that Tailscale forwards to. TLS ends o
 
 | Address | Method | When it answers |
 |---|---|---|
-| `/.well-known/oauth-protected-resource` (and `.../mcp`) | GET | Always. Says where to sign in. |
+| `/.well-known/oauth-protected-resource`, `/.well-known/oauth-protected-resource/mcp` | GET | Always. Says where to sign in. |
 | `/.well-known/oauth-authorization-server` | GET | Always. Says how to sign in. |
 | `/oauth/register` | POST | Only within 15 minutes of "Allow a new connection". |
 | `/oauth/authorize` | GET | Only within the 15 minutes, for a registered app. The page names none of your other connections. |
@@ -37,16 +37,16 @@ A second listener, on this computer only, that Tailscale forwards to. TLS ends o
 
 Everything else answers 404 with an empty body: every page of the app, every `/api` call, the setup pages, the browser-key `/open` link (even with the right key), static files, and lookalikes (`/mcp/`, `/MCP`, `/mcpx`, `/.well-known/openid-configuration`, `..` tricks).
 
-The listener (`src/phone/public-entry.ts`) is not the app with a filter in front: it knows only the addresses above and, for a connection made as several lanes, each lane's own address and sign-in document, every one named exactly in its `PUBLIC_ROUTES` list.
+The listener (`src/phone/public-entry.ts`) is not the app with a filter in front: it knows only the addresses above and, for a connection made as several lanes, each lane's own address and sign-in document, every one named exactly in its `PUBLIC_ROUTES` list (32 in all, counting the lane addresses).
 
 ### What a stranger who finds the address can and cannot do
 
-- **Registering leaves nothing behind.** `/oauth/register` stores nothing. The app gets a client id signed with that window's key, which stops working when the window ends. An app is saved only when you approve it with the pairing code and the passphrase or Face ID. A stranger's registrations use up no count.
-- **Face ID gives nothing away.** The approval page is the same whether or not a phone has Face ID: the button is there even when no phone has been added (it then fails, and the passphrase still works). `/oauth/faceid/begin` gives the same answer either way, never names a phone's passkey, and stores nothing, because the challenge is signed, not kept.
+- **Registering leaves nothing behind.** `/oauth/register` stores nothing: the app gets a client id signed with that window's key, which stops working when the window ends. An app is saved only when you approve it with the pairing code and the passphrase or Face ID. A stranger's registrations use up no count.
+- **Face ID gives nothing away.** The approval page is the same whether or not a phone has Face ID: the button is on the page even when no phone has been added (it then fails, and the passphrase still works). `/oauth/faceid/begin` gives the same answer whether or not a phone has Face ID, and never names a phone's passkey. It stores nothing, because the challenge is signed, not kept.
 - **Setting up Face ID needs the code on the Mac.** A wrong code and no waiting setup get the same refusal. The one exception: the fifth wrong code while a setup waits cancels that setup and says so. A phone's name comes back only after the right code.
 - **A dead ask link looks like nothing.** A link that does not work, or a request without one, answers 404 with an empty body whether the switch is on or off. A POST from another origin is refused before its body is read, and a body is waited for at most 5 seconds.
-- **One thing does show.** While the vault is locked, the listed addresses answer 503, so a visitor can tell the vault is locked.
-- **Known limit: delay.** Registration and Face ID begins are each capped at 600 requests a minute for the door as a whole. Someone who keeps more than ten a second arriving can delay your app's registration or Face ID while they keep it up. It clears a minute after they stop, and the passphrase still works throughout.
+- **One thing does show.** When the vault is locked it answers 503 on the listed addresses, so a visitor can tell the vault is locked.
+- **Known limit: delay.** At most 600 registration requests a minute and at most 600 Face ID begins a minute are let through for the door as a whole. Someone who keeps more than ten a second arriving can delay your app's registration or Face ID while they keep it up. It clears a minute after they stop, and the passphrase still works throughout.
 
 ## Controls
 

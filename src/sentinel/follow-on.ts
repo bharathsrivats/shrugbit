@@ -25,6 +25,13 @@ const LEAD_INS = new Set([
 ]);
 /** A reference that a sentence centres on anywhere in it: "Got the results back.", "Same as last time." */
 const CENTRES = /\b(?:the|those|these|that|this)\s+(?:results?|tests?|scans?|news|diagnosis|report|numbers?|readings?|letter|call|outcome|findings?|biopsy|appointment|payment|charge|bill|transfer|statement|check|cheque|loan|thing|same)\b|\b(?:the\s+same|same\s+(?:thing|again|as)|as\s+well|once\s+more)\b|\bagain\b|\balso\b/i;
+/**
+ * The same references that name a thing ("the results", "the biopsy", "the bill"), which point back
+ * wherever they stand in a sentence: "The lab called about the results yesterday." has "the results" as its fifth word of seven and
+ * reached an everyday app after "They did a biopsy on Tuesday.". Only the lock decision (analyze.ts leanOnBefore) reads them anywhere;
+ * the words "again", "also" and "the same" keep the positional rule below. The gap between the two words is bounded.
+ */
+const NAMED_REF = /\b(?:the|those|these|that|this)\s{1,3}(?:results?|tests?|scans?|news|diagnosis|report|numbers?|readings?|letter|call|outcome|findings?|biopsy|appointment|payment|charge|bill|transfer|statement|check|cheque|loan)\b/i;
 /** Common English words. */
 const ENGLISH = new Set([
   'the', 'a', 'an', 'i', 'we', 'you', 'to', 'and', 'of', 'is', 'was', 'were', 'are', 'my', 'our', 'in', 'on', 'for', 'with', 'at', 'it',
@@ -93,7 +100,7 @@ export function pointsBack(text: string): boolean {
  * Why this sentence leans on what came before it, or null when it stands on its own. Plain reasons, shown to the person.
  * Fails toward leaning: anything this reading cannot place counts as leaning.
  */
-export function leansOnBefore(text: string): string | null {
+export function leansOnBefore(text: string, opts: { anywhere?: boolean } = {}): string | null {
   const w = words(text);
   if (!w.length) return null; // no words at all: nothing to say about anything (a row of dashes is left out elsewhere)
   if (!readAsEnglish(text, w)) return NOT_ENGLISH;
@@ -105,6 +112,9 @@ export function leansOnBefore(text: string): string | null {
   // sentence ("Hotel Lakmini called again about the delivery.") it is a detail of a sentence with its own topic.
   const c = CENTRES.exec(text);
   if (c && (w.length <= CENTRE_WORDS || words(text.slice(0, c.index)).length < CENTRE_LEAD)) return `it refers back ("${c[0].toLowerCase()}")`;
+  // For the lock decision only: a reference that names a thing counts anywhere in the sentence. Stricter only.
+  const n = opts.anywhere ? NAMED_REF.exec(text) : null;
+  if (n) return `it refers back ("${n[0].toLowerCase().replace(/\s+/g, ' ')}")`;
   return null;
 }
 
@@ -148,7 +158,7 @@ export interface OwnSort { everyday: boolean; margin?: number; flag?: string }
  * Every reason of leansOnBefore holds here too; past those, the rule reads the sentence's length and the sorter's own filing of it.
  */
 export function followsInParagraph(text: string, sort: OwnSort | null): string | null {
-  const back = leansOnBefore(text);
+  const back = leansOnBefore(text, { anywhere: true });
   if (back) return back;
   const w = words(text);
   if (!w.length) return null;
@@ -157,5 +167,26 @@ export function followsInParagraph(text: string, sort: OwnSort | null): string |
   if (FOLLOW_RULE.mode === 'short') return null;
   if (!ownTopic(text, w)) return 'it names no topic of its own';
   if (!sort?.everyday || sort.flag !== 'ok' || sort.margin === undefined || sort.margin < FOLLOW_RULE.margin) return 'it is not clearly about an everyday topic of its own';
+  return null;
+}
+
+/**
+ * How many paragraphs before a sentence's own the follow-on rule reads, within its section. One
+ * sentence per paragraph is a common way to write a note, and it used to break the rule: "It was a bad result." after a biopsy, with a
+ * blank line between each sentence, reached an everyday app while the same four sentences in one paragraph were held.
+ */
+export const FOLLOW_PARAGRAPHS = 3;
+
+/**
+ * Why a sentence takes the locked areas of one of the FOLLOW_PARAGRAPHS paragraphs before its own, when its own paragraph has no
+ * locked area before it, or null. Every reason of leansOnBefore (a named reference anywhere), and a sentence of SHORT_WORDS words or
+ * fewer, as inside a paragraph ("Stage two.", "I am scared."). A longer sentence with nothing that points back keeps its own areas.
+ */
+export function followsNearParagraph(text: string): string | null {
+  const back = leansOnBefore(text, { anywhere: true });
+  if (back) return back;
+  if (FOLLOW_RULE.mode === 'word') return null;
+  const w = words(text);
+  if (w.length && w.length <= SHORT_WORDS) return 'it is a short line right after a paragraph about a protected subject';
   return null;
 }

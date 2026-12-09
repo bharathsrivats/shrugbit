@@ -34,6 +34,7 @@ import { keygen, sign } from '../../src/market/zk.js';
 import { demoIssuerKeys } from '../../src/verify/holder.js';
 import { OFFERS, buildPackage, issueCredentials, loadProfile, merchantChallenge, merchantVerify, regionIssuer, updateProfile } from '../../src/market/market.js';
 import { setCategoryBudgets } from '../../src/verify/holder.js';
+import { sortLikePlacement } from '../helpers/sort-like-placement.js';
 
 const tmpRoot = (name: string): string => fs.mkdtempSync(path.join(os.tmpdir(), `shrugbit-conf-finding-${name}-`));
 const te = new TextEncoder();
@@ -89,6 +90,7 @@ describe('S10-1 finding (P0): an Iron Chest that cannot be read becomes an empty
     const root = tmpRoot(name);
     const f = addItem({ kind: 'about', text: sentence, share: 'personal' }, root);
     updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+    sortLikePlacement(root, f.id); // Without it nothing is shared and "not shared" below proves nothing
     encryptVault(root, { keychain: false, passphrase: 'a long enough sample passphrase' });
     const { grant } = createGrant({ vendor: 'Sample app', kinds: ['about'], shares: ['personal'], silos: ['interests'] }, root);
     addChestItem({ label: 'Sample', kind: 'text', value }, root);
@@ -115,6 +117,9 @@ describe('S10-1 finding (P0): an Iron Chest that cannot be read becomes an empty
 
   it('S10-1: a chest item the matcher can no longer read is not skipped in silence; its value is not shared', async () => {
     const { root, grant } = setup('chest-item', 'Wrenfield Orchard', 'The reading club picked a new novel.');
+    const f = addItem({ kind: 'about', text: 'Kal starts school in May.', share: 'personal' }, root);
+    updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+    sortLikePlacement(root, f.id); // Sorted while the chest is whole (a damaged chest stops every read, the sorter's too)
     // An item stored under older rules (a three-letter value) or damaged: the matcher refuses it today, and load skips it.
     const file = path.join(ensureHome(root).root, 'chest', 'chest.json');
     const j = JSON.parse(readTextIfExists(file)!) as { items: Array<{ value: string }> };
@@ -123,8 +128,6 @@ describe('S10-1 finding (P0): an Iron Chest that cannot be read becomes an empty
     // As an older Shrugbit saved it: the chest and its record in vault.json agree.
     const { chestDigest } = await import('../../src/chest/chest.js');
     writeChestRecord(root, { n: chestRecord(root)!.n, sha256: chestDigest(JSON.stringify(j)) });
-    const f = addItem({ kind: 'about', text: 'Kal starts school in May.', share: 'personal' }, root);
-    updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
     expect(await tool(root, grant, 'get_context')).not.toContain('Kal starts school');
   });
 });
@@ -169,6 +172,7 @@ describe('S5-5 finding (P1): a title word found only inside a longer word is tre
     // The app may read every line of the note; its title names a person the lines never name.
     const note = addItem({ kind: 'about', title: 'Tom', text: 'Call the plumber tomorrow.', share: 'personal' }, root);
     updateItem(note.id, { silo: 'interests', siloBy: 'user' }, root);
+    sortLikePlacement(root, note.id); // The placement alone no longer shares a line; the sorter's sure filing does
     const { token } = createGrant({ vendor: 'Sample app', kinds: ['about'], shares: ['personal'], silos: ['interests'] }, root);
     const { server, url } = await mcpOn(root, 4392);
     try {

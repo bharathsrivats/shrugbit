@@ -12,7 +12,7 @@ import { addItem } from '../src/context/vault.js';
 import { loadGrants } from '../src/connect/grants.js';
 import { createUiServer } from '../src/server.js';
 import { localKeyFile, readLocalKey } from '../src/secure/local-key.js';
-import { getOpen, ownHostOf, openOnOwnHost, openOnPlainLocalhost } from './helpers/own-host-open.js';
+import { getOpen, ownHostOf, ownOriginOf, openOnOwnHost, openOnPlainLocalhost } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
 
 const NOTE = 'Seen by Dr Quill about Zorblax syndrome.';
@@ -29,7 +29,10 @@ async function start(localAuth: boolean) {
   const origin = `http://localhost:${port}`;
   const get = (p: string, headers: Record<string, string> = {}) => fetch(`${origin}${p}`, { headers, redirect: 'manual' });
   const post = (p: string, body: unknown, headers: Record<string, string> = {}) => fetch(`${origin}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin, ...headers }, body: JSON.stringify(body) });
-  return { root, port, origin, get, post };
+  // A request that carries the key goes to the own host, as a browser's does.
+  const getOwn = (p: string, headers: Record<string, string> = {}) => fetch(`${ownOriginOf(root, port)}${p}`, { headers, redirect: 'manual' });
+  const postOwn = (p: string, body: unknown, headers: Record<string, string> = {}) => fetch(`${ownOriginOf(root, port)}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ownOriginOf(root, port), ...headers }, body: JSON.stringify(body) });
+  return { root, port, origin, get, post, getOwn, postOwn };
 }
 afterAll(() => { for (const s of servers) s.close(); for (const r of roots) fs.rmSync(r, { recursive: true, force: true }); });
 
@@ -92,12 +95,12 @@ describe('the browser key', () => {
     expect(set).toContain('HttpOnly');
     expect(set).toContain('SameSite=Lax');
     cookie = set.split(';')[0];
-    const page = await s.get('/me', { Cookie: cookie });
+    const page = await s.getOwn('/me', { Cookie: cookie });
     expect(page.status).toBe(200);
     expect(await page.text()).toContain('Zorblax');
-    expect((await s.post('/api/grants/create', { vendor: 'Mine', kinds: ['note'], shares: ['personal'] }, { Cookie: cookie })).status).toBe(200);
+    expect((await s.postOwn('/api/grants/create', { vendor: 'Mine', kinds: ['note'], shares: ['personal'] }, { Cookie: cookie })).status).toBe(200);
     // The same key under another Shrugbit's cookie name (another port) does not count.
-    expect((await s.get('/me', { Cookie: `shrugbit_local_${s.port + 1}=${key}` })).status).toBe(401);
+    expect((await s.getOwn('/me', { Cookie: `shrugbit_local_${s.port + 1}=${key}` })).status).toBe(401);
   });
 });
 

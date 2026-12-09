@@ -23,6 +23,7 @@ import { TAG_THRESHOLDS, Tagger, type RidgeModel } from '../src/sentinel/tagger.
 import { GEMMA_EMBED, MXBAI_EMBED, agreedTags, type PairPolicy, type PairRecord, type TagEvidence } from '../src/sentinel/pair.js';
 import { startFakeOllama } from './helpers/fake-ollama.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 import { strictOff } from './helpers/strict-off.js';
 
 const TH = TAG_THRESHOLDS.strict;
@@ -237,8 +238,8 @@ describe('(d) turning it off is the person\'s own act', () => {
     const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
     servers.push(server);
     await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-    const origin = `http://localhost:${port}`;
     const key = readLocalKey(root)!;
+    const origin = ownOriginOf(root, port); // the key is taken on the own host only
     const cookie = `shrugbit_local_${port}=${key}`;
     const post = (p: string, body: unknown, headers: Record<string, string> = {}) => fetch(`${origin}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
     const mine = { Origin: origin, Cookie: cookie };

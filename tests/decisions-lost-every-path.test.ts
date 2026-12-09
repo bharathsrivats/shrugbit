@@ -33,6 +33,7 @@ import { createUiServer } from '../src/server.js';
 import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { setOnDeviceAnswers } from '../src/connect/answers-setting.js';
 import { freePort } from './helpers/ports.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const SCRATCH = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-lost-paths-'));
 const OPEN = 'We walked by the Velmora river on Saturday.';
@@ -72,21 +73,23 @@ async function vault(encrypted: boolean) {
   setOnDeviceAnswers(true, root); // the ask tool is offered only while the setting is on
   // A note the person filed whole, with one sentence they keep private.
   const held = filedWhole(root, `${TITLE} weekend`, `${OPEN}\n\n${HELD}`);
-  recordUser(root, held.id, spanKey(held.id, HELD), { hold: true });
   // Filed whole, with one sentence the person moved to a stricter area.
   const moved = filedWhole(root, 'Garden', `${OPEN2}\n\n${STRICTER}`);
-  recordUser(root, moved.id, spanKey(moved.id, STRICTER), { silo: 'health', sub: 'mental' });
-  // A note nobody filed: the local model sorted its sentence.
-  const sorted = addItem({ kind: 'note', title: 'Errands', text: SORTED, share: 'personal' }, root);
-  recordModel(root, sorted.id, [{ key: spanKey(sorted.id, SORTED), silo: 'interests', sub: 'hobbies', flag: 'ok', margin: 0.9 }], { model: 'test-model', prompt: 'p' });
   // For a connection whitelisted by tag: filed whole, one sentence tagged and one kept private.
   const tag = createTag({ name: 'Walks', description: 'long walks', silo: 'interests', examples: ['a long walk by the mill'] }, root);
   const tagged = filedWhole(root, 'Trails', `${TAGGED}\n\n${TAGHELD}`);
-  recordUser(root, tagged.id, spanKey(tagged.id, TAGGED), { tags: [tag.id] });
-  recordUser(root, tagged.id, spanKey(tagged.id, TAGHELD), { hold: true });
   // Marked public, so the `public` download has something it may carry.
   filedWhole(root, 'Ferry', PUBLIC, 'public');
-
+  // A placement alone shares no line; the sorter's filing of each line in the area it was placed under does, as it would. One
+  // save, the vault's first, so the snapshot holds the filings and the journal holds only the person's decisions below (as in a vault whose sorter has long since run).
+  sortAllLikePlacement(root);
+  recordUser(root, held.id, spanKey(held.id, HELD), { hold: true });
+  recordUser(root, moved.id, spanKey(moved.id, STRICTER), { silo: 'health', sub: 'mental' });
+  recordUser(root, tagged.id, spanKey(tagged.id, TAGGED), { tags: [tag.id] });
+  recordUser(root, tagged.id, spanKey(tagged.id, TAGHELD), { hold: true });
+  // A note nobody filed: the local model sorted its sentence.
+  const sorted = addItem({ kind: 'note', title: 'Errands', text: SORTED, share: 'personal' }, root);
+  recordModel(root, sorted.id, [{ key: spanKey(sorted.id, SORTED), silo: 'interests', sub: 'hobbies', flag: 'ok', margin: 0.9 }], { model: 'test-model', prompt: 'p' });
   const base = { kinds: [...KINDS], shares: ['personal' as const] };
   const area = createGrant({ ...base, vendor: 'By area', silos: ['interests'], allowAnswers: true }, root).grant;
   const bucket = createGrant({ ...base, vendor: 'By bucket', silos: ['interests'], buckets: ['interests/hobbies'], allowAnswers: true }, root).grant;

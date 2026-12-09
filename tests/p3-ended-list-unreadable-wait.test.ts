@@ -16,6 +16,7 @@ vi.mock('../src/connect/grants.js', async orig => {
 import { addItem, listContext, updateItem } from '../src/context/vault.js';
 import { createGrant } from '../src/connect/grants.js';
 import { handleMcp, resetRateLimits } from '../src/connect/mcp.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-p3-bc2-'));
 const oldUrl = process.env.SHRUGBIT_OLLAMA_URL;
@@ -24,6 +25,8 @@ afterAll(() => { if (oldUrl === undefined) delete process.env.SHRUGBIT_OLLAMA_UR
 
 addItem({ kind: 'preference', text: 'Favorite editor is Helix.', share: 'personal' }, root);
 for (const f of listContext(root)) updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+// The placement alone no longer shares a line; the sorter's filing of each line in the same area does, as it would.
+sortAllLikePlacement(root);
 const { grant } = createGrant({ vendor: 'Sample app', kinds: ['preference'], shares: ['personal'] }, root);
 const search = () => handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search', arguments: { query: 'editor' } } }, { root, grant, surface: 'mcp-http', fromKey: true });
 

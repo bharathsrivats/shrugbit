@@ -36,7 +36,7 @@ import { areaOnlyDecision, forgetWholeNote, loadState, recordWholeNote, type Tag
 import { SUBJECT_CHECK_MODELS, OWN_LIFE, askSubjectCheck, ownLifeRequest, parseOwnLife, parseSubjectCheck, subjectCheckPasses, subjectCheckRequest } from './subject-check.js';
 import { cleanTagLines } from '../connect/helper.js';
 import { everydayUnsure } from '../connect/caretaker.js';
-import { listTags, setWholeNoteRaw, tagSilo, tagsVersion } from '../context/tags.js';
+import { listTags, onWholeNoteOffSaved, setWholeNoteRaw, tagSilo, tagsVersion } from '../context/tags.js';
 import { AGREEMENT_RULES, DEFAULT_READERS, DEFAULT_RULE, FRAMINGS, MIN_OLLAMA, RULE_READERS, WHOLE_NOTE_BY, WHOLE_NOTE_MODELS, WHOLE_NOTE_VERSION, checkedConfig, hostileNote, isRule, modelServerVersion, noteHash, readerBlocker, sameWholeNote, versionAtLeast, wholeNoteConfig, wholeNoteGeneration, type Framing, type Reader, type RuleName, type WholeNoteConfig } from './whole-note-config.js';
 import type { PairRecord } from './pair.js';
 import { SILO_INFO, type Silo } from '../context/silo.js';
@@ -78,6 +78,9 @@ function store(root: string | undefined, rule: RuleName, readers?: readonly Read
   // (until then this wrote it on by default).
   return ok;
 }
+
+// When an off setting that failed to save is saved later (tags.ts), what the reader stored is taken back then.
+onWholeNoteOffSaved(root => { forgetWholeNote(root, WHOLE_NOTE_BY); });
 
 /** Turns the reader off and takes back everything it stored, so nothing of it comes back with the setting without a fresh read. */
 export function disableWholeNote(root?: string): void {

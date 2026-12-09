@@ -10,6 +10,7 @@ import { addChestItem, listChest } from '../src/chest/chest.js';
 import { custodyFile, saveCustody } from '../src/secure/custody.js';
 import { localCookieName, readLocalKey } from '../src/secure/local-key.js';
 import { keepEnv } from './helpers/env.js';
+import { ownHostOf } from './helpers/own-host-open.js';
 import { chip, cleanup, hosted, listen, PASS, req, sealedVault, signIn } from './helpers/fix-hosted.js';
 
 const ID = '532-71-9046';
@@ -26,7 +27,7 @@ async function touchIdMac(tag: string) {
   process.env.SHRUGBIT_TOUCHID_HELPER = c.helper;
   saveCustody(root, { v: 1, leaseHours: null, panic: null, salt: 'a'.repeat(43), passkeys: [], enclaves: [{ id: 'e1', blob: 'blob', peer: 'peer', guard: 'fingerprint', created: new Date().toISOString() }] });
   const port = await listen(root, { localAuth: true });
-  const host = `localhost:${port}`;
+  const host = ownHostOf(root, port);
   const cookie = `${localCookieName(port)}=${readLocalKey(root)!}`;
   const call = (p: string, body: unknown) => req(port, 'POST', p, { body, cookie, host, origin: `http://${host}` });
   return { root, c, call };

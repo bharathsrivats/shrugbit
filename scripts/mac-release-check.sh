@@ -1,8 +1,8 @@
 #!/bin/sh
 # What other Macs will say about a built Shrugbit, checked before it is published.
 #
-# sh scripts/mac-release-check.sh build/mac/Shrugbit.app
-# sh scripts/mac-release-check.sh build/mac/Shrugbit.dmg # the disk image, then the app inside it
+#   sh scripts/mac-release-check.sh build/mac/Shrugbit.app
+#   sh scripts/mac-release-check.sh build/mac/Shrugbit.dmg      # the disk image, then the app inside it
 #
 # Every line says PASS or FAIL in plain words; the exit code is 0 only when every line passes. A check that cannot run is
 # a FAIL, never a PASS. It changes nothing and its own commands send nothing: the stapled ticket is read from the file.

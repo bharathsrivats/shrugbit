@@ -48,7 +48,8 @@ export function destinationsIn(v: unknown, out: Destination[] = [], depth = 0): 
  * approval covers. So what Guard cannot read is held, never passed.
  */
 const DOTS = /[\u3002\uff0e\uff61]/g;
-const norm = (t: string) => t.normalize('NFKC').replace(DOTS, '.');
+const ASCII = /^[\x00-\x7f]*$/;
+const norm = (t: string) => (ASCII.test(t) ? t : t.normalize('NFKC').replace(DOTS, '.'));
 export const PLAIN_EMAIL = /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/;
 export const PLAIN_PHONE = /^\+?\d{10,15}$/;
 export const PLAIN_WEB = /^(?:[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}|\[[0-9a-f:]+\]|\d{1,3}(?:\.\d{1,3}){3})$/;
@@ -192,6 +193,12 @@ function embedded(t: string): Destination[] {
   } catch { return []; }
 }
 
+/** The bracketed addresses of a recipient: from the first "<" to the first ">" (so "<eve@x<bob@y>" is read whole), and every inner pair. */
+const bracketed = (p: string): string[] => {
+  const first = /<([^>]*)>/.exec(p)?.[1];
+  return first === undefined ? [] : [...new Set([first, ...[...p.matchAll(/<([^<>]*)>/g)].map(m => m[1])])];
+};
+
 /** A whole message's To, Cc and Bcc lines (plain, or base64 / base64url as Gmail sends it). */
 function messageRecipients(v: string): string[] {
   let text = v;
@@ -202,7 +209,7 @@ function messageRecipients(v: string): string[] {
   const head = text.split(/\r?\n\r?\n/)[0].replace(/\r?\n[ \t]+/g, ' ');
   const out: string[] = [];
   for (const line of head.split(/\r?\n/)) { const m = /^(?:to|cc|bcc|resent-to|resent-cc|resent-bcc)\s*:(.*)$/i.exec(line); if (m) out.push(...m[1].split(/,/)); }
-  return out.map(x => (/<([^>]*)>/.exec(x)?.[1] ?? x).trim()).filter(Boolean);
+  return out.flatMap(x => { const a = bracketed(x); return a.length ? a : [x]; }).map(x => x.trim()).filter(Boolean);
 }
 
 /** One recipient field's text as recipients: "Sam <sam@x.example>, +1 (415) 555-0134; lee@y.example". */
@@ -211,8 +218,9 @@ function recipientsIn(t: string): string[] {
   for (const raw of t.split(/[,;\r\n]+/)) {
     const p = raw.trim();
     if (!p) continue;
-    const angle = /<([^>]*)>/.exec(p);
-    if (angle) out.push(angle[1]);
+    // Every bracketed address counts, and an address written after the last bracket: "Bob <bob@a> <eve@b>" goes to both.
+    const angles = bracketed(p);
+    if (angles.length) out.push(...angles, ...p.slice(p.lastIndexOf('>') + 1).split(/\s+/).filter(x => x.includes('@')));
     else if (/\s/.test(p) && (p.match(/@/g) ?? []).length > 1) out.push(...p.split(/\s+/));
     else out.push(p);
   }
@@ -254,13 +262,300 @@ function wholeTargets(t: string, under: Under): string[] {
   return pieces.length && pieces.length <= 50 && pieces.every(p => wholeAddress(p) || wholeWeb(p) || wholePhone(p)) ? pieces : [];
 }
 
-export function recipientDestinations(v: unknown, under: Under = false, out: Destination[] = [], depth = 0): Destination[] {
+/*
+ * Where a call goes, read by structure. The first
+ * fix guessed hosts from free text by a list of top-level names: it missed real addresses (scp and jdbc forms, one slash, Unicode and
+ * mixed-case hosts, any top-level name an attacker picks) and held ordinary coding work ("Object.is", "configure.ac", "model.pt", a URL
+ * written into code, a local dev server). Now an address counts only when its SHAPE says it is one, never because a dotted word looks like
+ * a host:
+ * - a scheme ("https://", "tcp://", "s3://", "jdbc:mysql://", "https:/" with one slash, "https:" with none, backslashes), parsed by the
+ * WHATWG URL parser, so the host is what a client would connect to (user info dropped, the host after any "@", IDNA, lower case);
+ * - the scp form "user@host:path" (git@host:me/repo.git);
+ * - a bare host, IP or host:port only as the whole value under a field whose name says it is where something goes (host, hostname,
+ * server, url, endpoint, remote, repo, dsn, webhook, to, address...), at any depth, inside objects under text fields too;
+ * - a host after a network command (ssh, curl, nc, ping...) in a command field.
+ * Fields that carry what is said (body, text, message...) count nothing but what a destination-named field inside them names. Fields that
+ * carry code or file content (new_string, patch, source, code...) count only a value that is wholly addresses: writing a URL into a file
+ * is not sending to it. Loopback, localhost and 0.0.0.0 are this computer, not new destinations. Every top-level name counts.
+ */
+const LOCAL_HOST = /^(?:localhost|[a-z0-9.-]*\.localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|0|\[(?:0*:)*:?0*1?\]|\[::\])$/;
+const WEB_SCHEME = /^(?:https?|wss?|ftp)$/i;
+const NOT_A_PLACE = /^(?:mailto|tel|sms|callto|data|javascript|about|blob|urn|cid|mid|news|view-source)$/i;
+const SCHEME_LED = /^((?:[a-z][a-z0-9+.-]{1,30}:)+)(\/\/|\\\\|\/\\|\\\/|\/|\\)?(.*)$/is;
+const SCP = /^([^\s@/:\\'"`]+)@([^\s@/:\\'"`[\]]+|\[[0-9a-f:.]+\]):(?![/\\]{2})(.*)$/i;
+/** A piece shaped like a host and nothing else: letters, digits, dots, hyphens, brackets, a port, then a path, query or fragment. */
+const HOSTISH = /^[\p{L}\p{N}][\p{L}\p{N}._-]*(?:\.[\p{L}\p{N}-]+)+\.?(?::\d{1,5})?(?:[/?#][^\s]*)?$|^\[[0-9a-f:.]+\](?::\d{1,5})?(?:[/?#][^\s]*)?$/iu;
+const TOP_NAME = /^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/;
+const IPV4_HOST = /^\d{1,3}(?:\.\d{1,3}){3}$/;
+const STRIP_LEAD = /^[<("'`{]+/;
+const STRIP_TAIL = /[>)"'`},;.!]+$/;
+
+/** A host as the parser gave it: this computer (null), or one destination. */
+function hostDestination(host: string): Destination | null {
+  let h = host.toLowerCase().replace(/\.$/, '');
+  try { if (!h.startsWith('[')) h = new URL(`${HTTPS}//${h}`).hostname; } catch { /* kept as written */ }
+  h = h.replace(/\.$/, '');
+  if (LOCAL_HOST.test(h)) return null;
+  h = h.replace(/^www\./, '');
+  return PLAIN_WEB.test(h) ? { kind: 'web', value: h } : { kind: 'other', value: cut(h) };
+}
+
+/** One address written by structure, with what it carries, or null. `bare`: a plain host counts (the field's name says where). */
+export interface WebTarget { raw: string; dest: Destination; url: URL | null }
+/** Results kept for the texts and pieces of the calls being checked, so a value read by several checks is parsed once. */
+const MEMO_MAX = 20_000;
+const embedMemo = new Map<string, Destination[]>();
+const addrMemo = new Map<string, WebTarget | null>();
+const textMemo = new Map<string, WebTarget[]>();
+function remember<T>(m: Map<string, T>, k: string, v: T, max: number): T { if (m.size >= max) m.clear(); m.set(k, v); return v; }
+export function structuralAddress(raw: string, bare = false): WebTarget | null {
+  const key = (bare ? '1' : '0') + raw;
+  const had = addrMemo.get(key);
+  if (had !== undefined || addrMemo.has(key)) return had ?? null;
+  return remember(addrMemo, key, readAddress(raw, bare), MEMO_MAX);
+}
+function readAddress(raw: string, bare: boolean): WebTarget | null {
+  const t = norm(raw).trim().replace(STRIP_LEAD, '').replace(/[>)"'`},;!]+$/, '');
+  if (!t) return null;
+  const m = SCHEME_LED.exec(t);
+  const viaScheme = m ? schemeAddress(raw, t, m) : null;
+  if (viaScheme || (m && !bare && !/^[^:]*\.[^:]*:\d/.test(t))) return viaScheme;
+  const unc = UNC_LED.exec(t);
+  if (unc) { const dest = hostDestination(unc[1]); return dest ? { raw, dest, url: null } : null; }
+  return plainAddress(raw, t, bare);
+}
+
+/** A Windows share on another machine: \\host\share. */
+const UNC_LED = /^\\\\([\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+)(?:[\\/]|$)/u;
+
+function schemeAddress(raw: string, t: string, m: RegExpExecArray): WebTarget | null {
+  {
+    const schemes = m[1].slice(0, -1).split(':');
+    const last = schemes[schemes.length - 1];
+    const sep = m[2] ?? '';
+    if (schemes.some(s => NOT_A_PLACE.test(s))) return null;
+    if (!sep && !WEB_SCHEME.test(last)) return null;
+    if (sep && sep.length === 1 && !WEB_SCHEME.test(last)) return null;
+    const rest = m[3].replace(/\\/g, '/');
+    let u: URL;
+    try { u = new URL(`${last.toLowerCase()}://${rest}`); } catch { return rest.trim() ? { raw, dest: { kind: 'other', value: cut(t.toLowerCase()) }, url: null } : null; }
+    if (!u.hostname) return null;
+    if (/^file$/i.test(last) && LOCAL_HOST.test(u.hostname.toLowerCase())) return null;
+    // User info in it (a name, a password, or text before an "@"): kept as written, which no approval of a site covers (as destinationOf).
+    if (u.username || u.password) return { raw, dest: { kind: 'other', value: cut(u.href.toLowerCase()) }, url: u };
+    const dest = hostDestination(u.hostname);
+    return dest ? { raw, dest, url: u } : null;
+  }
+}
+
+function plainAddress(raw: string, t: string, bare: boolean): WebTarget | null {
+  const s = SCP.exec(t);
+  if (s && (s[2].includes('.') || s[2].startsWith('['))) {
+    const dest = hostDestination(s[2]);
+    return dest ? { raw, dest, url: null } : null;
+  }
+  if (!bare) return null;
+  const hp = HOST_PATH.exec(t);
+  if (hp && !/^[a-z]:/i.test(t)) { const dest = hostDestination(hp[1]); return dest ? { raw, dest, url: null } : null; }
+  const piece = t.replace(STRIP_TAIL, '');
+  // An email address is read as one (recipientWalk, wholeAddress), never as its domain's web host as well.
+  if (PLAIN_EMAIL.test(piece.toLowerCase())) return null;
+  const host = piece.includes('@') && !piece.includes('/') ? piece.split('@').pop()! : piece;
+  if (!HOSTISH.test(host)) return null;
+  let u: URL;
+  try { u = new URL(`${HTTPS}//${host}`); } catch { return null; }
+  const h = u.hostname.replace(/\.$/, '');
+  const top = h.split('.').pop() ?? '';
+  if (!(h.startsWith('[') || IPV4_HOST.test(h) || (h.includes('.') && TOP_NAME.test(top)))) return null;
+  const dest = hostDestination(h);
+  return dest ? { raw, dest, url: u } : null;
+}
+
+/** Every address a text names by scheme or scp form, anywhere in it (the places whose views the outgoing checks read). */
+const SCHEME_TOKEN = /(?<![\p{L}\p{N}+.-])(?:[a-z][a-z0-9+.-]{1,30}:)+(?:\/\/|\\\\|\/|\\)?[^\s"'<>`()]+/giu;
+const SCP_TOKEN = /(?<![^\s"'(=])[^\s@/:\\'"`=(]+@[^\s@/:\\'"`[\]]+\.[^\s@/:\\'"`[\]]+:[^\s'"`)]*/gu;
+const UNC_TOKEN = /(?<![^\s"'(=])\\\\[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+(?:\\[^\s"']*)?/gu;
+export function webTargetsIn(text: string): WebTarget[] {
+  const had = textMemo.get(text);
+  if (had) return had;
+  const out: WebTarget[] = [];
+  if (!/[:@\\]/.test(text)) return out;
+  remember(textMemo, text, out, 64);
+  // Each distinct token once: a text that repeats one address thousands of times is read as one target.
+  const seen = new Set<string>();
+  const read = (tok: string) => { if (seen.has(tok)) return; seen.add(tok); const w = structuralAddress(tok); if (w) out.push(w); };
+  for (const m of text.matchAll(SCHEME_TOKEN)) read(m[0]);
+  if (text.includes('@')) for (const m of text.matchAll(SCP_TOKEN)) read(m[0]);
+  if (text.includes('\\\\')) for (const m of text.matchAll(UNC_TOKEN)) read(m[0]);
+  return out;
+}
+
+/** Field names that say where something goes; the last word decides, or the whole name ("connection_string"). */
+const DEST_WORD = /^(?:to|host|hosts|hostname|hostnames|server|servers|url|urls|uri|uris|endpoint|endpoints|remote|remotes|repo|repos|repository|repositories|dsn|dsns|webhook|webhooks|address|addresses|addr|domain|domains|ip|ips|ipv4|ipv6|origin|origins|proxy|proxies|gateway|gateways|broker|brokers|registry|registries|nameserver|nameservers|mirror|mirrors|upstream|upstreams|target|targets|dest|destination|destinations|site|sites|href|link|links|callback|callbacks|relay|relays|peer|peers|smtp|imap|pop3|socket|source|sources|src|feed|feeds|resource|base|baseurl|api|recipient|recipients|forward|channel|dst|location|hook|hooks|page|website|websites|fqdn|fqdns|backend|backends)$/;
+const DEST_NAME = /^(?:host_name|host_names|domain_name|domain_names|server_name|connection_string|conn_string|conn_str|connection_uri|database_url|db_url|db_host|reply_to|send_to|share_with)$/;
+/** Fields that name a person's handle or a place to post: only a value that is wholly a host or an IP counts there. */
+const HANDLE_WORD = /^(?:room|rooms|chat|chats|user|users|account|accounts|handle|handles)$/;
+const isHandleKey = (k: string) => HANDLE_WORD.test(wordsOf(k).at(-1) ?? '');
+export const isDestKey = (k: string) => { const w = wordsOf(k); return DEST_NAME.test(w.join('_')) || DEST_WORD.test(w.at(-1) ?? ''); };
+/** Fields that carry code or a file's content: only a value that is wholly addresses counts there. */
+const CODE_WORD = /^(?:code|source|src|snippet|patch|diff|string|str|text|cell|cells|script|program|expression|expr|sql|query|file|content|contents|line|lines|new|old|replacement|template|html|css|js|json|yaml|yml|toml|xml|markdown|md|regex|pattern)$/;
+const CODE_NAME = /^(?:new_string|old_string|new_str|old_str|file_text|new_text|old_text|new_source|old_source)$/;
+const isCodeKey = (k: string) => { const w = wordsOf(k); return !DEST_NAME.test(w.join('_')) && (CODE_NAME.test(w.join('_')) || CODE_WORD.test(w.at(-1) ?? '')); };
+/** Commands that connect to the host they are given. */
+const NET_COMMAND = /^(?:ssh|scp|sftp|mosh|telnet|nc|ncat|netcat|socat|curl|wget|ftp|lftp|rsync|ping|ping6|dig|nslookup|traceroute|tracepath|mtr|nmap|http|https|xh|httpie|openssl|ldapsearch|mysql|psql|redis-cli|mongo|mongosh|host|getent|aria2c|axel|iwr|irm|invoke-webrequest|invoke-restmethod)$/;
+
+/** Commands that fetch web pages: their hosts are web destinations; any other connecting command reaches its own service (F6). */
+const WEB_COMMAND = /^(?:curl|wget|http|https|xh|httpie|ping|ping6|dig|nslookup|traceroute|tracepath|mtr)$/;
+const NET_COMMAND_IN = new RegExp(`(?:^|[\\s/;&|("'\\\\])(?:${NET_COMMAND.source.slice(4, -2)}|git)["']?(?=\\s)`, 'i');
+/** A command as the shell reads it: quotes and backslash escapes taken out ("curl", c\\url), so the command word is read as run. */
+const shellWords = (t: string) => t.replace(/\\(?=\S)/g, '').replace(/["'`]/g, ' ').split(/\s+/).filter(Boolean);
+/** host:path with no user (rsync, scp, git): a host with a dot, a colon, then a path that is not a port and not "//". */
+const HOST_PATH = /^([\p{L}\p{N}][\p{L}\p{N}-]*(?:\.[\p{L}\p{N}-]+)+):(?!\d+(?:[/?#]|$))(?![/\\]{2})\S*$/u;
+/** A whole IPv4 address written as one number or in hex (curl 3405803785, curl 0xcb007109). */
+const NUMBER_IP = /^(?:\d{8,10}|0x[0-9a-f]{1,8})(?::\d{1,5})?$/i;
+/** bash's /dev/tcp/<host>/<port> and /dev/udp/<host>/<port>: a connection written as a file name. */
+const DEV_NET = /\/dev\/(?:tcp|udp)\/([^/\s'"`]+)\/\d+/g;
+/*
+ * What an approval covers: approving a host covers web traffic to it, http, https, ws and wss on their own ports (80, 443).
+ * Another scheme (ssh, ftp, smb, tcp, a database), another port, the scp form or a connecting command reaches a different service on that
+ * machine, so it is its own destination as well, kept as written ("ftp://host:21", "ssh://host"), which only an exact approval covers.
+ */
+const WEB_SCOPE = /^(?:https?|wss?)$/;
+function scoped(scheme: string, host: string, port: string): Destination | null {
+  const s = scheme.toLowerCase();
+  if (WEB_SCOPE.test(s) && (!port || port === '80' || port === '443')) return null;
+  return { kind: 'other', value: cut(`${s}://${host}${port ? `:${port}` : ''}`) };
+}
+function addTarget(out: Destination[], w: WebTarget | null, scheme?: string) {
+  if (!w) return;
+  out.push(w.dest);
+  if (w.dest.kind === 'web') {
+    const sc = scheme ?? (w.url ? w.url.protocol.replace(/:$/, '') : SCP.test(norm(w.raw).trim()) ? 'ssh' : null);
+    const extra = sc ? scoped(sc, w.dest.value, w.url?.port ?? '') : null;
+    if (extra) out.push(extra);
+  }
+  if (w.url && (w.url.search.length > 1 || w.url.hash.length > 1)) { let e = embedMemo.get(w.url.href); if (!e) e = remember(embedMemo, w.url.href, embedded(w.url.href), MEMO_MAX); out.push(...e); }
+}
+/** The addresses one string names, read as `how` says: under a destination-named field, as code, or as an ordinary value. */
+function addressesOfString(v: string, how: 'dest' | 'code' | 'plain', out: Destination[], bareWhole = false) {
+  const t = norm(v).trim();
+  if (!t || t.length > 1_000_000 && how !== 'plain') return;
+  if (how === 'plain' && localPath(t) && !NET_COMMAND_IN.test(t.replace(/\\(?=\S)/g, ''))) return;
+  // A value read whole (one address from its first character, a space in its user info included) only up to 4 KB: a longer one is text.
+  const whole = t.length <= 4096 && SCHEME_LED.test(t) ? structuralAddress(t, how === 'dest') : null;
+  const pieces = how === 'plain' ? [] : t.split(/[,;\s]+/).filter(Boolean);
+  if (how === 'dest') {
+    addTarget(out, whole);
+    const bare = pieces.length <= 50 && pieces.every(p => HOSTISH.test(p.replace(STRIP_TAIL, '')) || SCHEME_LED.test(p) || SCP.test(p) || PLAIN_EMAIL.test(p.toLowerCase()));
+    for (const p of pieces) addTarget(out, structuralAddress(p, bare));
+    // And what any ordinary field is read for: an address inside a sentence, a host after a command.
+  }
+  if (how === 'code') {
+    // Wholly addresses: one, or a list of them. A URL inside code goes where the code goes, not to that host.
+    const each = pieces.map(p => structuralAddress(p, bareWhole));
+    if (pieces.length <= 50 && each.every(Boolean)) for (const w of each) addTarget(out, w);
+    // A value that is one address from its first character (a space in its user info does not make it code).
+    addTarget(out, whole);
+    return;
+  }
+  if (how === 'plain') addTarget(out, whole);
+  for (const w of webTargetsIn(t)) addTarget(out, w);
+  // A host after a command that connects to it ("ssh host", "nc host 9", "curl host/x"), up to the end of that command.
+  if (t.includes('/dev/')) for (const m of t.matchAll(DEV_NET)) addTarget(out, structuralAddress(m[1], true), 'tcp');
+  if (NET_COMMAND_IN.test(t.includes('\\') ? t.replace(/\\(?=\S)/g, '') : t)) {
+    let after = false;
+    let git = false;
+    let cmd = '';
+    for (const w of shellWords(t)) {
+      if (/^(?:;|&&|\|\||\||&)$/.test(w) || /[;|&]$/.test(w)) { after = false; git = false; continue; }
+      const base = w.replace(/^.*\//, '').toLowerCase();
+      if (NET_COMMAND.test(base)) { after = true; git = false; cmd = base; continue; }
+      // git reaches only the remote it is given by address: user@host:path, host:path or a URL (read above), never its other words.
+      if (base === 'git') { git = true; after = false; continue; }
+      if (git) { const hp = HOST_PATH.exec(w); if (hp) addTarget(out, structuralAddress(hp[1], true), 'ssh'); continue; }
+      if (!after || w.startsWith('-')) continue;
+      if (NUMBER_IP.test(w)) { let u: URL | null = null; try { u = new URL(`${HTTPS}//${w}`); } catch { /* not an address */ } const d = u ? hostDestination(u.hostname) : null; if (d) { out.push(d); if (!WEB_COMMAND.test(cmd)) out.push({ kind: 'other', value: cut(`${cmd}://${d.value}`) }); } continue; }
+      addTarget(out, structuralAddress(w, true), WEB_COMMAND.test(cmd) ? undefined : cmd);
+    }
+  }
+}
+
+/** The destinations a call names by structure, whatever its fields are called (F1, above). */
+export function destinationsAnywhere(v: unknown, how: 'text' | 'code' | 'plain' = 'plain', out: Destination[] = [], depth = 0, dest = false, runs = false, handle = false): Destination[] {
+  if (depth > 32) { out.push(TOO_DEEP); return out; }
+  if (typeof v === 'string' && handle && !dest && how !== 'text') {
+    // A handle field: a value that is wholly one host or IP (no space, not a mail address) names a machine.
+    const t = norm(v).trim();
+    if (t && t.length <= 255 && !/\s/.test(t) && !t.includes('@')) addTarget(out, structuralAddress(t, true));
+  }
+  if (typeof v === 'string') {
+    // A name that says both where and code ("source", "src"): read as code, where a whole value may also be a plain host.
+    if (dest && how === 'code') addressesOfString(v, 'code', out, true);
+    else if (dest) addressesOfString(v, 'dest', out);
+    else if (how !== 'text') addressesOfString(v, how, out);
+  } else if (Array.isArray(v)) {
+    // An argument list that starts with a connecting command (argv: ['curl', 'host']) is read as the command it is.
+    if (how !== 'text' && v.length > 1 && v.length <= 256 && v.every(x => typeof x === 'string') && NET_COMMAND_IN.test(`${v[0]} `)) addressesOfString((v as string[]).join(' '), 'plain', out);
+    for (const x of v) destinationsAnywhere(x, how, out, depth + 1, dest, runs, handle);
+  }
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+    // A field name that is itself an address by structure ("https://host/x": {...}).
+    if (SCHEME_LED.test(k)) addTarget(out, structuralAddress(k));
+    const named = isDestKey(k) && !(fileWhere(k) && typeof x === 'string' && localPath(x));
+    // A tool that runs what it is given: its code fields are read like a command, for a literal URL with a scheme, a
+    // connecting command and /dev/tcp. Guard does not run or analyse the code: an address the code builds is not seen.
+    const next = how === 'text' ? 'text' : isTextKey(k) && !named ? 'text' : how === 'code' || isCodeKey(k) ? (runs ? 'plain' : 'code') : 'plain';
+    // Under a text field, a destination-named field still names where; its own value is read as an address, not as text.
+    destinationsAnywhere(x, next, out, depth + 1, named, runs, isHandleKey(k));
+  }
+  return out;
+}
+
+/** The hosts named as the whole value of destination-named fields, at any depth (their labels are read by the area check, F3). */
+export function hostsInNamedFields(v: unknown, out: string[] = [], depth = 0): string[] {
+  if (depth > 64) return out;
+  if (Array.isArray(v)) for (const x of v) hostsInNamedFields(x, out, depth + 1);
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+    if (typeof x === 'string' && isDestKey(k)) { for (const p of x.split(/[,;\s]+/)) { const w = structuralAddress(p, true); if (w?.dest.kind === 'web') out.push(w.dest.value); } }
+    else hostsInNamedFields(x, out, depth + 1);
+  }
+  return out;
+}
+
+/** Where a sending call goes: the recipient fields read as before, and an address written by structure in any field (F1, above). */
+/** Tools whose name says they run what they are given (a shell, an interpreter, a database): their code fields are read like a command. */
+const RUN_WORD = /^(?:exec|execute|executes|run|runs|eval|evaluate|bash|sh|zsh|shell|powershell|pwsh|python|python3|py|node|js|javascript|ruby|perl|php|sql|command|commands|cmd|terminal|repl|script|scripts)$/;
+const EDIT_WORD = /^(?:edit|edits|editor|write|create|patch|replace|insert|update|save|apply|str|file|files|notebook|cell|doc|docs)$/;
+export function runsCode(tool: string): boolean { const w = wordsOf(tool); return w.some(x => RUN_WORD.test(x)) && !w.some(x => EDIT_WORD.test(x)); }
+/** Mail addresses written anywhere in a text (the tool's own name, a request id): outside the arguments every one is a recipient. */
+const EMAIL_IN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
+/** What a message carries outside a call's arguments (F4): every address by structure and every recipient, as inside, plus a mail address anywhere in a text. */
+export function outsideDestinations(v: unknown): Destination[] {
+  const all = recipientDestinations(v);
+  const walk = (x: unknown, depth: number) => {
+    if (depth > 32) return;
+    if (typeof x === 'string') { if (x.includes('@')) for (const m of norm(x).matchAll(EMAIL_IN)) all.push({ kind: 'email', value: m[0].toLowerCase() }); }
+    else if (Array.isArray(x)) for (const y of x) walk(y, depth + 1);
+    else if (x && typeof x === 'object') for (const [k, y] of Object.entries(x as Record<string, unknown>)) { if (k.includes('@')) walk(k, depth + 1); walk(y, depth + 1); }
+  };
+  walk(v, 0);
+  const seen = new Set<string>();
+  return all.filter(d => { const k = `${d.kind}:${d.value}`; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+export function recipientDestinations(v: unknown, runs = false): Destination[] {
+  const all = [...recipientWalk(v), ...destinationsAnywhere(v, 'plain', [], 0, false, runs)];
+  const seen = new Set<string>();
+  return all.filter(d => { const k = `${d.kind}:${d.value}`; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+function recipientWalk(v: unknown, under: Under = false, out: Destination[] = [], depth = 0): Destination[] {
   if (depth > 32) { out.push(TOO_DEEP); return out; }
   const names = under === true || under === 'file';
   if (typeof v === 'string') {
     const t = v.trim();
     // JSON inside a text field is read by its own keys.
-    if (/^[[{]/.test(t)) { try { recipientDestinations(JSON.parse(t), under, out, depth + 1); } catch { if (names) out.push({ kind: 'other', value: cut(norm(t).toLowerCase()) }); } }
+    if (/^[[{]/.test(t)) { try { recipientWalk(JSON.parse(t), under, out, depth + 1); } catch { if (names) out.push({ kind: 'other', value: cut(norm(t).toLowerCase()) }); } }
     else if (!names) {
       // Whatever the field is called ("user", "owner", a name no list knows): a value that is nothing but addresses is where the call
       // goes ("user", "receiver" and "recipient_list" all passed a new address).
@@ -269,10 +564,10 @@ export function recipientDestinations(v: unknown, under: Under = false, out: Des
     else if (under === 'file' && localPath(t)) { /* a file on this computer, where a file goes: not a destination */ }
     else for (const part of recipientsIn(t)) { const d = destinationOf(part); if (d) out.push(d); if (part.includes('?') || part.includes('#')) out.push(...embedded(part)); }
   } else if (typeof v === 'number' || typeof v === 'bigint') { if (names) { const d = destinationOf(String(v)); if (d) out.push(d); } }
-  else if (Array.isArray(v)) for (const x of v) recipientDestinations(x, under, out, depth + 1);
+  else if (Array.isArray(v)) for (const x of v) recipientWalk(x, under, out, depth + 1);
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
     if (MESSAGE_KEY.test(k) && typeof x === 'string') { for (const r of messageRecipients(x)) { const d = destinationOf(r); if (d) out.push(d); } continue; }
-    recipientDestinations(x, underKey(under, k), out, depth + 1);
+    recipientWalk(x, underKey(under, k), out, depth + 1);
   }
   const seen = new Set<string>();
   return out.filter(d => { const k = `${d.kind}:${d.value}`; if (seen.has(k)) return false; seen.add(k); return true; });

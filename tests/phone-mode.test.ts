@@ -27,6 +27,7 @@ import { endFile } from '../src/phone/end-time.js';
 import { findTailscale } from '../src/phone/tailscale.js';
 import { parseLsof } from '../src/selftest.js';
 import { freePort } from './helpers/ports.js';
+import { ownHostOf } from './helpers/own-host-open.js';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-phone-'));
 const standin = path.join(tmp, 'standin');
@@ -182,7 +183,7 @@ const base = (): PhoneOptions => ({ env: { PATH: standin, HOME: process.env.HOME
 
 /** The page's own call, with the browser key and the page's Origin. */
 async function api(route: string, body: Record<string, unknown> = {}): Promise<{ status: number; json: any }> {
-  const r = await request(uiPort, 'POST', route, { headers: { Origin: `http://127.0.0.1:${uiPort}`, Cookie: cookie }, body });
+  const r = await request(uiPort, 'POST', route, { host: ownHostOf(root, uiPort), headers: { Origin: `http://${ownHostOf(root, uiPort)}`, Cookie: cookie }, body });
   let json: any = {};
   try { json = JSON.parse(r.text); } catch { json = {}; }
   return { status: r.status, json };
@@ -248,7 +249,7 @@ describe('turning it on', () => {
     expect(shares().port).toBe(v.port);
     expect(JSON.parse(fs.readFileSync(markerFile(root), 'utf8'))).toMatchObject({ pid: process.pid, port: v.port, url: PUBLIC });
     // The Phone page shows the address with its copy button and the new buttons.
-    const page = await request(uiPort, 'GET', '/phone', { headers: { Cookie: cookie } });
+    const page = await request(uiPort, 'GET', '/phone', { host: ownHostOf(root, uiPort), headers: { Cookie: cookie } });
     expect(page.status).toBe(200);
     for (const s of [`${PUBLIC}/mcp`, 'data-action="copy"', 'data-action="allow"', 'Allow a new connection', 'data-action="stop"', 'id="awake"', '>Ready<']) expect(page.text, s).toContain(s);
   });
@@ -279,7 +280,7 @@ describe('turning it on', () => {
     // Once one app connected, the next one needs another press.
     expect((await at('GET', `/oauth/authorize?${new URLSearchParams({ ...q, code_challenge: s256(randomBytes(32).toString('base64url')) })}`)).status).toBe(403);
     // The person's log says what happened, in words.
-    const ledger = await request(uiPort, 'GET', '/ledger', { headers: { Cookie: cookie } });
+    const ledger = await request(uiPort, 'GET', '/ledger', { host: ownHostOf(root, uiPort), headers: { Cookie: cookie } });
     expect(ledger.status).toBe(200);
   });
 
@@ -731,7 +732,7 @@ async function startFor(duration?: string): Promise<PhoneView> {
   return v;
 }
 const recordOnDisk = () => JSON.parse(fs.readFileSync(endFile(root), 'utf8')) as { endsAt: number; choice: string; id: string };
-const phonePage = async () => (await request(uiPort, 'GET', '/phone', { headers: { Cookie: cookie } })).text;
+const phonePage = async () => (await request(uiPort, 'GET', '/phone', { host: ownHostOf(root, uiPort), headers: { Cookie: cookie } })).text;
 
 describe('the end time: how long it stays on', () => {
   it('1 hour when nothing is chosen, and each choice sets its own end; "until I stop it" sets none', async () => {
@@ -884,7 +885,7 @@ describe('the end time survives a restart of Shrugbit', () => {
 });
 
 describe('"Keep it on 1 more hour"', () => {
-  const extendAt = (p: number, o: { cookie?: string; origin?: string; method?: string } = {}) => request(p, o.method ?? 'POST', '/api/phone/extend', { headers: { ...(o.origin ? { Origin: o.origin } : {}), Cookie: o.cookie ?? '' }, body: o.method === 'GET' ? undefined : {} });
+  const extendAt = (p: number, o: { cookie?: string; origin?: string; method?: string } = {}) => request(p, o.method ?? 'POST', '/api/phone/extend', { host: ownHostOf(root, p), headers: { ...(o.origin ? { Origin: o.origin } : {}), Cookie: o.cookie ?? '' }, body: o.method === 'GET' ? undefined : {} });
 
   it('adds exactly one hour for the person, and writes the new end to disk', async () => {
     const v = await startFor('1h');

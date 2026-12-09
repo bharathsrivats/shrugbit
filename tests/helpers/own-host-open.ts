@@ -65,3 +65,11 @@ export async function letBrowserInByLink(openUrl: string): Promise<{ plain: Open
   const own = await getOpen(port, u.pathname + u.search, host);
   return { plain, own, cookie: own.cookie };
 }
+
+/**
+ * The browser key is taken only on the own host: a test that sends the key sends it there, as a browser does.
+ * `http://<random>.localhost:<port>`: fetch resolves *.localhost to this computer, and a raw http.request to 127.0.0.1 names it as Host.
+ */
+export function ownOriginOf(root: string, port: number): string {
+  return `http://${ownHostOf(root, port)}`;
+}

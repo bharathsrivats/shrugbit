@@ -776,6 +776,18 @@ export const NAV_JS = `
  * sessionStorage on disk to restore a session. This note sits here, outside the shipped script, so pages that must not name a standby
  * server (the locked page on the internet side, tests/told-wording.test.ts) carry no such word.
  */
+// The notes on the shared page script live here, outside the string, so they are not sent in every page (the Guard
+// page's size budget, tests/guard-page.test.ts). The script itself is unchanged.
+// kind true = an error: announced at once (alert), red, and it stays three times as long, long enough to read twice.
+// kind 'note' = guidance, not a fault (the browser refused the clipboard; here is what to press): the normal look and a polite
+// announcement, but as long on screen as an error, because the person has to read it and then act.
+// The browser says only "Failed to fetch" when Shrugbit is not there to answer (stopped, or the Mac asleep).
+// (silent-drop class): a route that kept less than it was sent says so in `notice`; it is always shown, beside the page's
+// own success toast, and carried across the reload most pages make after a change.
+// Undo (Q8, src/ui/toast.ts): after a change with a true way back, "Moved to the Trash. Undo" for six seconds, held while the pointer
+// or the keyboard is on it, Cmd-Z or Ctrl-Z outside a text field. Most pages reload after a change, so the toast is carried across
+// one reload in this tab: only its few words and a one-time ticket, never a note's words, title or id. A change with no way back
+// gets the same toast without Undo.
 const SHARED_JS = `
 /** After closing the vault: where closing ends the process, wait for it to come back, then show the locked page. */
 async function afterClose(r) {
@@ -787,9 +799,6 @@ async function afterClose(r) {
 }
 const toastEl = document.getElementById('toast');
 function toast(msg, kind) {
-  // kind true = an error: announced at once (alert), red, and it stays three times as long, long enough to read twice.
-  // kind 'note' = guidance, not a fault (the browser refused the clipboard; here is what to press): the normal look and a polite
-  // announcement, but as long on screen as an error, because the person has to read it and then act (T42, 2026-11-12).
   const isError = kind === true;
   toastEl.setAttribute('role', isError ? 'alert' : 'status');
   toastEl.textContent = msg;
@@ -800,19 +809,40 @@ function toast(msg, kind) {
 const NO_ANSWER = ${JSON.stringify(NO_ANSWER)};
 async function api(path, body, extra) {
   let r;
-  // The browser says only "Failed to fetch" when Shrugbit is not there to answer (stopped, or the Mac asleep).
   try { r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shrugbit-Undo': '1', ...(extra || {}) }, body: JSON.stringify(body || {}) }); }
   catch (e) { throw new Error(NO_ANSWER); }
   let j = {};
   try { j = await r.json(); } catch (e) { j = { error: 'unexpected response' }; }
   if (!r.ok) throw new Error(j.error || ('request failed: ' + r.status));
   if (j && j.undo) { try { offerUndo(j.undo, true); } catch (e) { /* the change is made; only its toast is missing */ } }
+  if (j && typeof j.notice === 'string' && j.notice) { try { showNotice(j.notice, true); } catch (e) { toast(j.notice, true); } }
   return j;
 }
-// Undo (Q8, src/ui/toast.ts): after a change with a true way back, "Moved to the Trash. Undo" for six seconds, held while the pointer
-// or the keyboard is on it, Cmd-Z or Ctrl-Z outside a text field. Most pages reload after a change, so the toast is carried across
-// one reload in this tab: only its few words and a one-time ticket, never a note's words, title or id. A change with no way back
-// gets the same toast without Undo.
+const NOTICE_KEY = 'shrugbit-notice';
+function showNotice(msg, fresh) {
+  const text = String(msg).slice(0, 600);
+  if (fresh) { try { sessionStorage.setItem(NOTICE_KEY, JSON.stringify({ at: Date.now(), msg: text })); } catch (e) { /* shown here only */ } }
+  const stack = document.getElementById('toast-stack');
+  if (!stack) { toast(text, true); return null; }
+  const t = document.createElement('div');
+  t.className = 'toast show toast-undo toast-notice';
+  t.setAttribute('role', 'alert');
+  const words = document.createElement('span');
+  words.textContent = text;
+  t.appendChild(words);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'toast-btn'; b.textContent = 'OK';
+  b.addEventListener('click', () => { clearTimeout(t._t); if (t.parentNode) t.parentNode.removeChild(t); try { sessionStorage.removeItem(NOTICE_KEY); } catch (e) { /* gone */ } });
+  t.appendChild(b);
+  stack.appendChild(t);
+  t._t = setTimeout(() => { if (t.parentNode) t.parentNode.removeChild(t); }, 20000);
+  return t;
+}
+try {
+  const n = JSON.parse(sessionStorage.getItem(NOTICE_KEY) || 'null');
+  sessionStorage.removeItem(NOTICE_KEY);
+  if (n && typeof n.msg === 'string' && Date.now() - n.at < 15000) showNotice(n.msg, false);
+} catch (e) { /* nothing carried over */ }
 const UNDO_KEY = 'shrugbit-undo';
 const UNDO_MS = 6000;
 const toastStack = document.getElementById('toast-stack');

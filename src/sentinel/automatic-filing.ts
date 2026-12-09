@@ -13,7 +13,7 @@
  * does not find it on in both vaults (vault/restore-strict.ts) all read as off. Every change is written to the decisions chain (the
  * Ledger page) with the setting; if the record cannot be written, the reader is left off and the request is refused.
  */
-import { getStrictFilingRaw, getSecondOpinion, getStrictness, getZeroQuestion, setSecondOpinion, setStrictFiling, setStrictness, setZeroQuestion } from '../context/tags.js';
+import { onWholeNoteOffSaved, getStrictFilingRaw, getSecondOpinion, getStrictness, getZeroQuestion, setSecondOpinion, setStrictFiling, setStrictness, setZeroQuestion } from '../context/tags.js';
 import { RULE_READERS, modelServerVersion, readerBlocker, wholeNoteConfig, type WholeNoteConfig } from './whole-note-config.js';
 import { disableWholeNote, enableWholeNote } from './whole-note.js';
 import { strictFilingOn } from './strict-filing.js';
@@ -108,6 +108,7 @@ export async function automaticFilingBlocker(ep: Endpoint = endpoint()): Promise
  */
 export function turnOnAutomaticFiling(root?: string): AutomaticFilingView {
   const was = automaticFilingView(root).state;
+  let recorded = false;
   try {
     if (getStrictFilingRaw(root) !== 'on') {
       const sfWas = strictFilingOn(root);
@@ -115,10 +116,14 @@ export function turnOnAutomaticFiling(root?: string): AutomaticFilingView {
       appendDecisionRecord(root, 'strict-filing', { on: true, was: sfWas, by: AUTOMATIC_FILING_RECORD });
     }
     if (rxReleaseOn(root)) setRxRelease(false, root);
-    enableWholeNote(root, { rule: AUTOMATIC_FILING_RULE });
+    // The record first, then the reader. A stop between the two (a kill, a power cut) leaves the reader off with a
+    // record of the request, never the reader on with no record. A failure after the record turns the reader off and records that too.
     appendDecisionRecord(root, AUTOMATIC_FILING_RECORD, { on: true, was, rule: AUTOMATIC_FILING_RULE });
+    recorded = true;
+    enableWholeNote(root, { rule: AUTOMATIC_FILING_RULE });
   } catch (e) {
     try { disableWholeNote(root); } catch { /* a setting that cannot be read is off */ }
+    if (recorded) { try { appendDecisionRecord(root, AUTOMATIC_FILING_RECORD, { on: false, was: 'off', failed: true }); } catch { /* the reader is off either way */ } }
     throw e instanceof Error ? e : new Error(String(e));
   }
   return automaticFilingView(root);
@@ -138,11 +143,12 @@ export function returnToMeasured(root?: string): AutomaticFilingView {
       appendDecisionRecord(root, 'strict-filing', { on: true, was: sfWas, by: AUTOMATIC_FILING_RECORD });
     }
     if (rxReleaseOn(root)) setRxRelease(false, root);
-    if (JSON.stringify(wholeNoteConfig(root)) !== JSON.stringify(measuredSettings().wholeNote)) enableWholeNote(root, { rule: AUTOMATIC_FILING_RULE });
     if (getStrictness(root) !== 'strict') setStrictness('strict', root);
     if (!getSecondOpinion(root)) setSecondOpinion(true, root);
     if (!getZeroQuestion(root)) setZeroQuestion(true, root);
+    // Recorded before the reader's setting is written (the stricter settings above need no record first).
     appendDecisionRecord(root, AUTOMATIC_FILING_RECORD, { on: true, was: 'other', measured: true });
+    if (JSON.stringify(wholeNoteConfig(root)) !== JSON.stringify(measuredSettings().wholeNote)) enableWholeNote(root, { rule: AUTOMATIC_FILING_RULE });
   } catch (e) {
     try { disableWholeNote(root); } catch { /* a setting that cannot be read is off */ }
     throw e instanceof Error ? e : new Error(String(e));
@@ -150,10 +156,16 @@ export function returnToMeasured(root?: string): AutomaticFilingView {
   return automaticFilingView(root);
 }
 
+/** The reader's off setting could not be written (F3): it reads as off in this process, but the saved setting may still say on. */
+export class AutomaticFilingNotSaved extends Error { constructor(cause?: unknown) { super('the off setting could not be saved'); this.name = 'AutomaticFilingNotSaved'; (this as { cause?: unknown }).cause = cause; } }
+
+// An off setting that could not be saved at first and is saved later (tags.ts retries it) is recorded in the Ledger then.
+onWholeNoteOffSaved(root => { appendDecisionRecord(root, AUTOMATIC_FILING_RECORD, { on: false, was: 'on', saved: 'late' }); });
+
 /** Turns it off: the reader off (its filings taken back) and strict filing on, so every everyday line waits for a tap again. Recorded. */
 export function turnOffAutomaticFiling(root?: string): AutomaticFilingView {
   const was = automaticFilingView(root).state;
-  disableWholeNote(root);
+  try { disableWholeNote(root); } catch (e) { throw new AutomaticFilingNotSaved(e); }
   if (getStrictFilingRaw(root) !== 'on') {
     const sfWas = strictFilingOn(root);
     setStrictFiling(true, root);

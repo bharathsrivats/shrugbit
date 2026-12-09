@@ -72,7 +72,7 @@ function req(method: string, target: string, o: { to?: number; host?: string; or
   });
 }
 let rpcId = 0;
-const rpc = (target: string, token: string, method: string, params: Record<string, unknown> = {}, to?: number) => req('POST', target, { to, auth: `Bearer ${token}`, body: { jsonrpc: '2.0', id: ++rpcId, method, params } });
+const rpc = (target: string, token: string, method: string, params: Record<string, unknown> = {}, to?: number, host?: string) => req('POST', target, { to, host, auth: `Bearer ${token}`, body: { jsonrpc: '2.0', id: ++rpcId, method, params } });
 const pair = () => { const v = randomBytes(32).toString('base64url'); return { verifier: v, challenge: s256(v) }; };
 const qs = (q: Record<string, string>) => new URLSearchParams(q).toString();
 
@@ -378,10 +378,11 @@ describe('remote mode (a vault on a server): the same lanes', () => {
     const t = await r('POST', '/oauth/token', { to: uiPort, form: { grant_type: 'authorization_code', code: new URL(d.json().redirect).searchParams.get('code')!, client_id: clientId, redirect_uri: CB, code_verifier: p.verifier, resource: q.resource } });
     expect(t.status, t.text).toBe(200);
     const key = t.json().access_token;
-    const ok = await rpc('/mcp/lane/work', key, 'tools/call', { name: 'get_context', arguments: {} }, mcpPort);
+    // Sent with the remote vault's own Host: its apps' port refuses any other.
+    const ok = await rpc('/mcp/lane/work', key, 'tools/call', { name: 'get_context', arguments: {} }, mcpPort, 'vault.lanes.example');
     expect(ok.status).toBe(200);
     expect(areasIn(ok.text).sort()).toEqual(['style', 'work']);
-    for (const target of ['/mcp', '/mcp/lane/shopping']) expect((await rpc(target, key, 'tools/call', { name: 'get_context', arguments: {} }, mcpPort)).status).toBe(401);
+    for (const target of ['/mcp', '/mcp/lane/shopping']) expect((await rpc(target, key, 'tools/call', { name: 'get_context', arguments: {} }, mcpPort, 'vault.lanes.example')).status).toBe(401);
     expect(loadGrants(remoteRoot).find(g => g.lane === 'work')).toMatchObject({ vendor: 'dots (Work lane)', agent: 'dots' });
   });
 });

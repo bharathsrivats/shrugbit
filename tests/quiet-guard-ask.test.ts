@@ -25,7 +25,8 @@ type M = Record<string, any>;
 const ELICIT = { elicitation: { form: {} } };
 /** The real Guard for a mail server, opened by an app that declares `caps`. */
 function open(root: string, caps: Record<string, unknown> = ELICIT, version = '2025-11-25', name = 'Mail', opts: { noAsk?: boolean } = {}) {
-  const c = new GuardCore({ root, name, ...opts });
+  // Asking in the app is the person's opt-in since 2026-12-08 (F7): these tests are about it, so they opt in.
+  const c = new GuardCore({ root, name, noAsk: false, ...opts });
   c.fromClient({ jsonrpc: '2.0', id: 'i', method: 'initialize', params: { protocolVersion: version, capabilities: caps, clientInfo: { name: 'app', version: '1' } } });
   c.fromServer({ jsonrpc: '2.0', id: 'i', result: { protocolVersion: version, capabilities: { tools: {} }, serverInfo: { name: 'mail', version: '1' } } });
   c.fromClient({ jsonrpc: '2.0', id: 'l', method: 'tools/list', params: {} });
@@ -246,7 +247,7 @@ describe('with the official MCP client, through the command an AI app starts', (
     client.setRequestHandler(ElicitRequestSchema, async req => { asked.push(String((req.params as { message?: string }).message)); return answer(String((req.params as { message?: string }).message)); });
     const input = new PassThrough();
     const output = new PassThrough();
-    const done = runGuard({ root, name: 'Mail', command: process.execPath, args: [FIXTURE], input, output });
+    const done = runGuard({ root, name: 'Mail', noAsk: false, command: process.execPath, args: [FIXTURE], input, output });
     await client.connect(new PipeTransport(input, output));
     await client.listTools();
     return { client, asked, serverGot: () => fs.readFileSync(log, 'utf8'), close: async () => { await client.close(); await done; delete process.env.GUARD_TEST_LOG; } };

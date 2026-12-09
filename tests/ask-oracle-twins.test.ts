@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const matched: string[] = [];
+const spin = (ms: number) => { const t = performance.now(); while (performance.now() - t < ms) { /* busy */ } };
 vi.mock('../src/chest/match.js', async orig => {
   const m = await orig<typeof import('../src/chest/match.js')>();
   return {
@@ -258,22 +259,52 @@ describe('design E repair', () => {
     const A = await twin('A');
     const right = 'Is my diagnosis multiple sclerosis?', wrong = 'Is my diagnosis celiac disease?';
     const { noteAppQuestion } = await import('../src/chest/chest.js');
-    const settle = async (q: string) => {
+    // Two guards. The ORIGINAL one, medians against 1 ms and 5 ms, sees a leak on most but not all calls; it needs a quiet
+    // machine (the timing lane runs this file alone under load 7), and on a busy one it prints TIMING NOT DONE, which the lane counts
+    // as a failure. The EXTRA one reads lower quartiles, where a busy machine adds nothing, and is asserted always. Timer waits are kept
+    // per side in both: a stall that follows only right guesses is half of a pooled list and would not move its median or quartile.
+    const settle = async (q: string, extra: number, stall: number) => {
       for (let i = 0; i < 200; i++) noteAppQuestion(A.root, 'Example App (g)', q)(); // each reply has gone
       // A request arriving meanwhile: how late does a timer set now fire?
       let late = 0; const t1 = performance.now(); const tick = new Promise<void>(r => setTimeout(() => { late = performance.now() - t1; r(); }, 0));
-      const t0 = performance.now(); await settleAppQuestions(); const ms = performance.now() - t0; await tick;
+      if (stall) spin(stall); // a plant only: the loop is held outside the timed settle
+      const t0 = performance.now(); await settleAppQuestions(); if (extra) spin(extra); const ms = performance.now() - t0; await tick;
       return { ms, late };
     };
-    const h: number[] = [], m: number[] = [], lates: number[] = [];
-    for (let i = 0; i < 20; i++) {
-      const a = i % 2 ? await settle(wrong) : await settle(right); const b = i % 2 ? await settle(right) : await settle(wrong);
-      (i % 2 ? m : h).push(a.ms); (i % 2 ? h : m).push(b.ms); lates.push(a.late, b.late);
-    }
-    const med = (xs: number[]) => [...xs].sort((x, y) => x - y)[Math.floor(xs.length / 2)];
-    console.log(`SETTLE right ${med(h).toFixed(2)} ms, wrong ${med(m).toFixed(2)} ms, worst wait of a timer ${Math.max(...lates).toFixed(2)} ms`);
-    expect(Math.abs(med(h) - med(m)), `right ${med(h).toFixed(2)} vs wrong ${med(m).toFixed(2)} ms`).toBeLessThan(1);
-    expect(med(lates)).toBeLessThan(5);
+    type Plant = { extra?: number; stall?: number; share?: number };
+    const measure = async (n: number, plant: Plant = {}) => {
+      const h: number[] = [], m: number[] = [], lateH: number[] = [], lateM: number[] = [];
+      for (let i = 0; i < n; i++) { // the order of right and wrong alternates every sample
+        const on = i % 10 < (plant.share ?? 10); // a plant on this share (of ten) of the right guesses
+        const rightOne = () => settle(right, on ? plant.extra ?? 0 : 0, on ? plant.stall ?? 0 : 0), wrongOne = () => settle(wrong, 0, 0);
+        const first = i % 2 ? await wrongOne() : await rightOne(); const second = i % 2 ? await rightOne() : await wrongOne();
+        const r = i % 2 ? second : first, w = i % 2 ? first : second;
+        h.push(r.ms); m.push(w.ms); lateH.push(r.late); lateM.push(w.late);
+      }
+      return { h, m, lateH, lateM };
+    };
+    type Run = Awaited<ReturnType<typeof measure>>;
+    const q = (xs: number[], p: number) => [...xs].sort((x, y) => x - y)[Math.floor(xs.length * p)];
+    /** What the run breaks at quantile p; an empty list is a pass. */
+    const broken = (x: Run, p: number): string[] => [
+      ...(Math.abs(q(x.h, p) - q(x.m, p)) < 1 ? [] : [`gap: right ${q(x.h, p).toFixed(2)} vs wrong ${q(x.m, p).toFixed(2)} ms`]),
+      ...(q(x.lateH, p) < 5 ? [] : [`timer wait after a right guess ${q(x.lateH, p).toFixed(2)} ms`]),
+      ...(q(x.lateM, p) < 5 ? [] : [`timer wait after a wrong guess ${q(x.lateM, p).toFixed(2)} ms`]),
+    ];
+    const maxLoad = Number(process.env.SHRUGBIT_TIMING_MAX_LOAD ?? 7);
+    const before = os.loadavg()[0];
+    const plain = await measure(20 * 3);
+    const quiet = before <= maxLoad && os.loadavg()[0] <= maxLoad;
+    console.log(`SETTLE median right ${q(plain.h, 0.5).toFixed(2)}, wrong ${q(plain.m, 0.5).toFixed(2)} ms; lower quartile right ${q(plain.h, 0.25).toFixed(2)}, wrong ${q(plain.m, 0.25).toFixed(2)} ms`);
+    expect(broken(plain, 0.25), 'lower quartile of 60 samples a side').toEqual([]);
+    if (quiet) expect(broken(plain, 0.5), 'median of 60 samples a side (quiet machine)').toEqual([]);
+    else console.log(`TIMING NOT DONE: load ${before.toFixed(1)} to ${os.loadavg()[0].toFixed(1)} above ${maxLoad}; the median bound was not judged`);
+    // Power: each planted shape must be seen by the bar meant for it.
+    expect(broken(await measure(20, { extra: 1.5 }), 0.25), 'a constant 1.5 ms leak, lower quartile').not.toEqual([]);
+    expect(broken(await measure(20, { extra: 20, share: 7 }), 0.5), '20 ms on 7 of 10 right guesses, median').not.toEqual([]);
+    const stalled = await measure(20, { stall: 20 });
+    expect(broken(stalled, 0.25).join('; '), 'a 20 ms stall after right guesses only, lower quartile').toContain('timer wait after a right guess');
+    expect(broken(stalled, 0.5).join('; '), 'the same, median').toContain('timer wait after a right guess');
   }, 300_000);
 
   it('b: grouped digits obey the number rule with no item of words in the chest: no model reads them', async () => {
@@ -342,8 +373,9 @@ describe('design E repair', () => {
   it('e: one long question over 2000 readable sentences is vouched in well under a second (linear)', () => {
     const src = vouchSource(Array.from({ length: 2000 }, (_, i) => `word${i % 50} is the thing ${i} of my note about item${i} and more`));
     const q = Array.from({ length: 150 }, (_, i) => `word${i % 50} is`).join(' ');
-    const t0 = performance.now(); vouchedText(q, src); const ms = performance.now() - t0;
-    expect(ms).toBeLessThan(250);
+    // Fastest of 7 runs: a busy machine only adds time, and a quadratic cost shows in every run.
+    const runs = Array.from({ length: 7 }, () => { const t0 = performance.now(); vouchedText(q, src); return performance.now() - t0; });
+    expect(Math.min(...runs)).toBeLessThan(250);
   });
 
   it('f: 100 ordinary questions of one wording with different names never hold an app', async () => {

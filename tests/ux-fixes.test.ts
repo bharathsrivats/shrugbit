@@ -30,6 +30,7 @@ import { getPreset } from '../src/connect/presets.js';
 import { connectKit } from '../src/connect/kit.js';
 import { elementsWith, press, runPage } from './helpers/page-vm.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 const shareHtml = (hosted = false) => renderShare({
   grants: [], access: [], ledger: [], mcpUrl: 'http://127.0.0.1:4401/mcp', projectDir: '/x', home: '/h',
@@ -274,12 +275,12 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-ux-2026-10-27-'));
 let ref = '';
 beforeAll(async () => {
   const port = await freePort();
-  origin = `http://127.0.0.1:${port}`;
   const n = addItem({ kind: 'note', title: 'Weekend climbing', text: 'I climb at the bouldering gym on Saturdays.', share: 'personal' }, root);
   createGrant({ vendor: 'Trip app', kinds: [...KINDS], shares: ['personal'], silos: ['interests', 'other'], days: 30 }, root);
   ref = noteRef(n.id, root);
   server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
+  origin = ownOriginOf(root, port); // the key is taken on the own host only
 });
 afterAll(() => { server.close(); fs.rmSync(root, { recursive: true, force: true }); });
 const get = async (p: string, key = true) => fetch(`${origin}${p}`, { headers: key ? { Cookie: `shrugbit_local_${new URL(origin).port}=${readLocalKey(root)}` } : {} });

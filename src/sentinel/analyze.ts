@@ -22,9 +22,9 @@ import { STRICTNESS_MARGIN, getSecondOpinion, getStrictness, getWholeNoteRaw, ge
 import { TAG_THRESHOLDS, ZQ_THRESHOLDS, type TagThresholds } from './tagger.js';
 import { agreedTags, sureTagOf, type PairPolicy, type PairRecord } from './pair.js';
 import { CHEST_REASON, chestNeedles, chestVersion } from '../chest/chest.js';
-import { JOINS_OVER, crossingHits, findChest, nameHits, type Needle } from '../chest/match.js';
+import { JOINS_OVER, crossingHits, findChest, nameHits, splitHits, type Needle } from '../chest/match.js';
 import { segment, type Segment } from './segment.js';
-import { followsInParagraph, leansOnBefore } from './follow-on.js';
+import { followsInParagraph, followsNearParagraph, leansOnBefore, FOLLOW_PARAGRAPHS } from './follow-on.js';
 import { openedTo } from './second-opinion.js';
 import { subjectCheckPasses } from './subject-check.js';
 import { AGREEMENT_RULES, WHOLE_NOTE_BY, hostileNote, noteHash, wholeNoteConfig, wholeNoteGeneration } from './whole-note-config.js';
@@ -511,7 +511,13 @@ function decide(f: ContextFile, seg: Segment, key: string, dets: SpanView['detec
   }
   // Your answer named a tag that was deleted since: it waits for you again, in no area (S3.1-3).
   const staleAnswer = !!user?.tags?.length && !!tagInfo && user.tags.some(id => !tagInfo.byId.has(id));
-  const pending = (!user?.silo && !model && !fileUser) || staleAnswer;
+  // The person's area for the whole note (the Me page's area control) no
+  // longer shares a line by itself. With the model down, every line of such a note that rules alone did not lock went to an everyday
+  // app ("I was born on 14 March 1987.", "My sugar is high.", 36 more locked-area lines in the shapes hunt). A line of a placed note now
+  // waits until the line sorter has read it (its filing, every detector and hold, and the follow-on rule then decide), or until the
+  // person answers that line itself. Stricter only: the placement still names the area of a line that is shared.
+  // (A tag answer of the person's for the line itself still releases it in a placed note)
+  const pending = (!user?.silo && !model && !(fileUser && yourTags.length)) || staleAnswer;
   const injection = flags.injection ?? (model?.flag === 'injection' ? 'the local AI thinks it is an instruction to an AI' : null);
   // Only the fixed rules drop text. The model's junk verdict is advice: in the first real run it marked
   // useful lines ("Attendees: Priya, Tom and Maya", "Clear the inbox to zero") as junk.
@@ -523,7 +529,8 @@ function decide(f: ContextFile, seg: Segment, key: string, dets: SpanView['detec
   const agreed = !!model?.adj && model.adj.silo === model.silo;
   // A locked filing that a second opinion opened is never a sure one (second-opinion.ts): it is read as a filing with no margin.
   const openedNow = !!model?.second && source.includes('a second opinion on this computer');
-  const unsure = !user?.silo && !yourTags.length && !fileUser && !!model && model.model.startsWith('embed:') && (openedNow ? 0 : model.margin ?? 1) < confident && SILO_INFO[silo].posture !== 'locked' && !agreed;
+  // Nor does the placement settle a filing the sorter was unsure of; it waits as in any other note.
+  const unsure = !user?.silo && !yourTags.length && !!model && model.model.startsWith('embed:') && (openedNow ? 0 : model.margin ?? 1) < confident && SILO_INFO[silo].posture !== 'locked' && !agreed;
   let areaUnsure = false;
   if (secret) { state = 'secret'; why = secretWhy(dets.find(d => d.secret)!.reason); }
   else if (user?.hold) { state = 'pending'; why = 'you chose to keep this private'; }
@@ -537,7 +544,7 @@ function decide(f: ContextFile, seg: Segment, key: string, dets: SpanView['detec
   // A line with no letter or digit (a row of stars, dashes, emoji) is never sent to a model (sweep.ts needsModel), so it would
   // read "waiting for the local AI" for ever. It is left out, and says so. Your own filing still decides.
   else if (pending && !/[\p{L}\p{N}]/u.test(seg.text)) { state = 'dropped'; why = 'nothing to sort: no words or numbers; left out'; }
-  else if (pending) { state = 'pending'; why = 'waiting for the local AI to sort it; not shared until then'; }
+  else if (pending) { state = 'pending'; why = fileUser ? 'waiting for the local AI to read this line; the area you chose for the whole note does not share a line by itself' : 'waiting for the local AI to sort it; not shared until then'; }
   else if (unsure) { state = 'pending'; areaUnsure = true; why = `not sure which tag this is (best guess: ${silo}/${sub}); it waits for your OK`; }
   else { state = 'shareable'; why = `in ${silo}/${sub} because of ${source}${model?.flag === 'junk' ? '; the local AI thinks it holds little lasting information' : ''}`; }
   void key;
@@ -621,7 +628,15 @@ function decisionsAbout(keys: string[], state: VaultReads['state']): string {
 export function vaultReads(root?: string): VaultReads {
   dropOnLock(root);
   const { state, version, damaged } = loadState(root);
-  return { state, version, lost: damaged, strictness: getStrictness(root), secondOpinion: getSecondOpinion(root), zeroQuestion: getZeroQuestion(root), ...wholeNoteReads(root), strictFiling: strictFilingOn(root), rxRelease: rxReleaseOn(root), tags: tagLookup(root), chest: chestVersion(root), needles: chestNeedles(root) };
+  return { state, version, lost: damaged, ...analysisSettings(root), tags: tagLookup(root), chest: chestVersion(root), needles: chestNeedles(root) };
+}
+
+/**
+ * Every owner setting the analysis reads besides the decisions, the tags and the Iron Chest: the one list, used by vaultReads and by
+ * the re-check of a reply that waited on a model (connect/mcp.ts started), so a setting added here is honoured by both (strict filing turned on during a waiting search was not in that re-check, and the reply still carried the line).
+ */
+export function analysisSettings(root?: string): Pick<VaultReads, 'strictness' | 'secondOpinion' | 'zeroQuestion' | 'wholeNote' | 'wholeNoteGen' | 'wholeNoteConfirm' | 'wholeNoteRx' | 'strictFiling' | 'rxRelease'> {
+  return { strictness: getStrictness(root), secondOpinion: getSecondOpinion(root), zeroQuestion: getZeroQuestion(root), ...wholeNoteReads(root), strictFiling: strictFilingOn(root), rxRelease: rxReleaseOn(root) };
 }
 
 /**
@@ -734,6 +749,9 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
     const cross = crossingHits(segs.map(seg => seg.text), chest, crossFound);
     cross.forEach((items, i) => { for (const it of items) if (!chestSpan[i].includes(it)) chestSpan[i].push(it); });
   }
+  // A number item of eight digits or more in parts with words between them ("account 44029." then "The rest of the account
+  // is 81177."), in one line or several of this note, holds every line that carries a part (match.ts splitHits). Stricter only.
+  if (chest.length) splitHits(segs.map(seg => seg.text), chest).forEach((items, i) => { for (const it of items) { if (!chestSpan[i].includes(it)) chestSpan[i].push(it); (crossFound[i] ??= []).includes(it) || crossFound[i].push(it); } });
   // Control 215: in the note or conversation that holds a protected email address (in a line, across lines, or in its title), a line
   // with a distinctive name part of it ("I. Marlowe" under "ines.marlowe.priv@...") is held too. Nowhere else.
   const inNote = new Set<string>(chest.length ? [...seenItems, ...bodyItems, ...findChest(f.title, chest).map(h => h.item)] : []);
@@ -827,8 +845,10 @@ function build(f: ContextFile, state: { model: Record<string, ModelDecision>; us
   // said only by hint passed every model check twice on untouched people; the sorter's record had a locked area on both. Locked tags and
   // the person's own decision (own tags, or an area of their own that is not the bulk phone-line filing, as in tagsFor) are left as they
   // are. Stricter only: it only ever empties `tags`, and the card names the same tags.
+  // A standing rule's approval (user.rule, read only while strict filing is off) is not the person's tap: it is held
+  // here like any machine filing.
   if (tagInfo) for (const s of spans) {
-    if (s.unit === 'heading' || !s.tags?.length || s.user?.tags?.length || (s.user?.silo && s.user.bulk !== true)) continue;
+    if (s.unit === 'heading' || !s.tags?.length || (s.user?.tags?.length && s.user.rule !== true) || (s.user?.silo && s.user.bulk !== true)) continue;
     if (!s.tags.some(id => tagInfo.byId.get(id)?.sensitive !== true) || !lockedInRecord(s)) continue;
     s.strictHeld = [...new Set([...(s.strictHeld ?? []), ...s.tags])];
     s.tags = [];
@@ -932,7 +952,7 @@ function contextLocks(spans: SpanView[]): boolean {
   let changed = false;
   for (const s of spans) {
     const found = s.model?.ctx;
-    if (!found?.length || !LEANS.has(s.unit) || s.user?.silo || s.user?.tags?.length || s.state === 'secret') continue;
+    if (!found?.length || !LEANS.has(s.unit) || s.user?.silo || (s.user?.tags?.length && s.user.rule !== true) || s.state === 'secret') continue;
     const add = found.filter(b => SILO_INFO[b.split('/')[0] as Silo]?.posture === 'locked' && !s.silos.includes(b.split('/')[0] as Silo));
     if (!add.length) continue;
     changed = true;
@@ -956,8 +976,8 @@ const LEANED_ON: ReadonlySet<Segment['unit']> = new Set(['sentence', 'item', 'ro
 
 /**
  * Control 292, stricter only. A sentence that leans on what came before it (follow-on.ts) takes the locked areas (Identity,
- * Health, Money, Beliefs) of every earlier piece of its paragraph, or of the paragraph before when it opens one, within its section; when
- * it opens its note or section, of the piece after it. While a piece it leans on waits, it waits too. It only ever adds an area, makes it
+ * Health, Money, Beliefs) of every earlier piece of its paragraph and of the FOLLOW_PARAGRAPHS paragraphs before it, within
+ * its section; when it opens its note or section, of the piece after it. While a piece it leans on waits, it waits too. It only ever adds an area, makes it
  * a choice of the model's (so a narrow app waits for the person) or makes it wait: never opens. The person's own filing of the sentence
  * (an area or tags) decides, as everywhere. Chains carry: each sentence reads the areas the one before it took. Returns whether
  * anything changed.
@@ -977,21 +997,29 @@ function leanOnBefore(f: ContextFile, spans: SpanView[]): boolean {
     for (const v of x.buckets) if (!a.buckets.includes(v)) a.buckets.push(v);
     a.waits ||= x.waits; a.modelOnly ||= x.modelOnly; a.n += x.n;
   };
-  let cur = fresh(), prev = fresh();
+  // The paragraphs before the current one in its section, newest last, at most FOLLOW_PARAGRAPHS of them.
+  let cur = fresh();
+  const near: Acc[] = [];
   let changed = false;
   for (let i = 0; i < spans.length; i++) {
     const s = spans[i];
     // A heading, a code block or a rule starts a new section: nothing is taken across it.
-    if (!LEANED_ON.has(s.unit)) { cur = fresh(); prev = fresh(); continue; }
-    // A blank line starts a new paragraph.
-    if (cur.n && /\n[^\S\n]*\n/.test(f.body.slice(spans[i - 1].end, s.start))) { prev = cur; cur = fresh(); }
-    // Inside a paragraph with a locked area before it, the structural rule (followsInParagraph); elsewhere, the words that point back.
+    if (!LEANED_ON.has(s.unit)) { cur = fresh(); near.length = 0; continue; }
+    // A blank line starts a new paragraph; the one it ends stays in reach for FOLLOW_PARAGRAPHS paragraphs.
+    if (cur.n && /\n[^\S\n]*\n/.test(f.body.slice(spans[i - 1].end, s.start))) { near.push(cur); if (near.length > FOLLOW_PARAGRAPHS) near.shift(); cur = fresh(); }
+    const before = fresh();
+    for (const p of near) add(before, p);
+    // Inside a paragraph with a locked area before it, the structural rule (followsInParagraph); with a locked area only in the
+    // paragraphs just before, the words that point back or a short line (followsNearParagraph); elsewhere, the words that point back.
     const own = s.model ? { everyday: !s.silos.some(isLocked) && !s.areaUnsure, margin: s.model.margin, flag: s.model.flag } : null;
-    const reason = LEANS.has(s.unit) && !s.user?.silo && !s.user?.tags?.length && s.state !== 'secret' ? (cur.n && cur.silos.length ? followsInParagraph(s.text, own) : leansOnBefore(s.text)) : null;
-    // The pieces it leans on: every earlier piece of its paragraph; at the start of a paragraph, the paragraph before; at the start of
+    const reason = LEANS.has(s.unit) && !s.user?.silo && !(s.user?.tags?.length && s.user.rule !== true) && s.state !== 'secret'
+      ? (cur.n && cur.silos.length ? followsInParagraph(s.text, own) : before.silos.length ? followsNearParagraph(s.text) : leansOnBefore(s.text, { anywhere: true })) : null;
+    // The pieces it leans on: every earlier piece of its paragraph and of the FOLLOW_PARAGRAPHS paragraphs before it; at the start of
     // its note or section, the piece after it.
     const next = spans[i + 1];
-    const from = cur.n ? cur : prev.n ? prev : next && LEANED_ON.has(next.unit) ? of(next) : null;
+    let from: Acc | null = null;
+    if (cur.n || before.n) { from = fresh(); add(from, cur); add(from, before); }
+    else if (next && LEANED_ON.has(next.unit)) from = of(next);
     if (reason && from) {
       const addSilos = from.silos.filter(x => !s.silos.includes(x));
       const addBuckets = from.buckets.filter(b => !s.buckets.includes(b));
@@ -1040,7 +1068,8 @@ function tiesOf(f: ContextFile, s: SpanView, undone: readonly string[] = [], tag
   const buckets = [...new Set([...s.buckets, ...(tags.length ? own : []), ...undone.filter(b => b !== TAKEN_BACK), ...s.detections.map(d => `${d.silo}/${d.sub}`), ...model, ...tags.flatMap(t => (t ? [tagBucket(t)] : []))])];
   const silos = [...new Set([...s.silos, ...buckets.map(b => b.split('/')[0] as Silo), ...tags.flatMap(t => (t ? [tagSilo(t)] : []))])];
   return {
-    known: filed || (!stale && !undone.includes(TAKEN_BACK) && (!!m || !!wholeNote)), silos, buckets, filed,
+    // The person's area for the whole note does not make a line's area known; only the sorter or the person's own filing of it.
+    known: filed || (!stale && !undone.includes(TAKEN_BACK) && !!m), silos, buckets, filed,
     byModel: s.byModelOnly || (!filed && (!wholeNote || model.some(b => b.split('/')[0] !== wholeNote))),
   };
 }

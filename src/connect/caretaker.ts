@@ -27,8 +27,10 @@ import { createHash, randomBytes } from 'node:crypto';
 import { homePaths, writePrivate } from '../home.js';
 import { fileInfo, physicalPath, readText, readTextIfExists, writeText } from '../secure/vault-fs.js';
 import { LOCKED_SILOS, SILO_INFO, isSilo, type Silo } from '../context/silo.js';
-import { DecisionChanged, loadState, recordUser, type UserDecision } from '../sentinel/state.js';
+import { DecisionChanged, loadState, type UserDecision } from '../sentinel/state.js';
+import { OneAnswerRefused, recordAnswers } from '../sentinel/one-answer.js';
 import { withFileLock } from '../sentinel/chain.js';
+import { lockedInRecord } from '../sentinel/hint-hold.js';
 import { fileGate, spanGate } from '../sentinel/policy.js';
 import type { FileAnalysis, SpanView } from '../sentinel/analyze.js';
 import { snapshotVault } from '../understand/retrieve.js';
@@ -213,11 +215,8 @@ export function everydayUnsure(s: SpanView): boolean {
   try {
     const m = s.model;
     if (s.state !== 'pending' || !s.areaUnsure || !m || !m.model.startsWith('embed:') || s.user || s.secret || s.hidden || s.injection || s.junk) return false;
-    const lockedArea = (x: unknown): boolean => { const top = String(x ?? '').split('/')[0]; return !isSilo(top) || SILO_INFO[top as Silo].posture === 'locked'; };
-    const seen: unknown[] = [s.silo, ...s.silos, ...s.buckets, m.silo, ...(m.alts ?? []), ...(m.ctx ?? []), ...s.detections.map(d => d.silo), ...((m as { was?: unknown[] }).was ?? []).map(w => (w && typeof w === 'object' ? (w as { silo?: unknown }).silo : w))];
-    if (m.adj) seen.push(m.adj.silo);
-    if (m.second) seen.push(m.second.of);
-    return !seen.some(lockedArea);
+    // The one test of "a locked area anywhere in the sorter's record" (sentinel/hint-hold.ts), never a copy that can drift.
+    return !lockedInRecord(s);
   } catch { return false; }
 }
 
@@ -314,7 +313,7 @@ function decideNow(g: Grant, id: string, change: Record<string, unknown>, root: 
     record.changes.push(c);
     saveRecord(record, root);
     // And once more under the decisions file's own lock: a decision saved between the look above and this save stands.
-    try { recordUser(root, a.file.id, s.key, after, now, cur => JSON.stringify(strip(cur)) === JSON.stringify(before)); } catch (e) {
+    try { recordAnswers(root, [{ fileId: a.file.id, key: s.key, d: after }], { refuse: 'all', now, still: cur => JSON.stringify(strip(cur)) === JSON.stringify(before) }); } catch (e) {
       if (!(e instanceof DecisionChanged)) throw e;
       saveRecord(was, root);
       return { applied: false, refused: 'the person changed this sentence just now; nothing was changed' };
@@ -380,8 +379,10 @@ function undoNow(id: string, root: string | undefined, now: Date): Answer {
     const s = a.spans.find(x => x.key === c.key);
     // The same decision made again by the person has another time: theirs stands.
     if (!s || !s.user || s.user.at !== c.at || JSON.stringify(strip(s.user)) !== JSON.stringify(c.after)) return { ok: false, why: 'you changed this sentence since; nothing was undone' };
-    try { recordUser(root, c.fileId, c.key!, c.before as Omit<UserDecision, 'at'> | null, now, cur => cur?.at === c.at && JSON.stringify(strip(cur)) === JSON.stringify(c.after)); } catch (e) {
+    try { recordAnswers(root, [{ fileId: c.fileId, key: c.key!, d: c.before as Omit<UserDecision, 'at'> | null }], { refuse: 'all', now, still: cur => cur?.at === c.at && JSON.stringify(strip(cur)) === JSON.stringify(c.after) }); } catch (e) {
       if (e instanceof DecisionChanged) return { ok: false, why: 'you changed this sentence since; nothing was undone' };
+      // The way back would file a sentence whose words appear again in the note with a copy that may be private.
+      if (e instanceof OneAnswerRefused) return { ok: false, why: `${e.message.replace(/ Nothing was filed\.$/, '')} Nothing was undone.` };
       throw e;
     }
   } else {
@@ -492,11 +493,12 @@ function answerNow(id: string, apply: boolean, root: string | undefined, now: Da
     if (!['area', 'tags', 'share-after-all'].includes(s.change.kind)) return { ok: false, why: 'this version of Shrugbit does not know that kind of suggestion; nothing was changed' };
     const still = (cur: UserDecision | null) => JSON.stringify(strip(cur) ?? {}) === JSON.stringify(before);
     try {
-      if (s.change.kind === 'area') recordUser(root, s.fileId, s.key, { ...before, silo: s.change.area, sub: undefined }, now, still);
-      else if (s.change.kind === 'tags') recordUser(root, s.fileId, s.key, { ...before, tags: s.change.tags }, now, still);
-      else if (s.change.kind === 'share-after-all') recordUser(root, s.fileId, s.key, { ...before, release: true }, now, still);
+      const d = s.change.kind === 'area' ? { ...before, silo: s.change.area, sub: undefined } : s.change.kind === 'tags' ? { ...before, tags: s.change.tags } : { ...before, release: true as const };
+      recordAnswers(root, [{ fileId: s.fileId, key: s.key, d }], { refuse: 'all', now, still });
     } catch (e) {
       if (e instanceof DecisionChanged) return { ok: false, why: 'this sentence was changed just now; nothing was changed' };
+      // One answer would also file a copy of the same sentence that may be private.
+      if (e instanceof OneAnswerRefused) return { ok: false, why: `${e.message.replace(/ Nothing was filed\.$/, '')} Nothing was changed.` };
       throw e;
     }
   }

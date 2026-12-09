@@ -23,15 +23,17 @@ describe('the demo asks for the browser key', () => {
     expect(w.openUrl).toContain('/open?k=');
     expect(w.url).not.toContain('k=');
     // The cookie is set on the demo's own host only; plain localhost, where the link starts, gets none.
-    const { own: opened, cookie } = await letBrowserInByLink(w.openUrl);
+    const { plain, own: opened, cookie } = await letBrowserInByLink(w.openUrl);
+    const ownHost = /data-host="([0-9a-f]{32}\.localhost:\d+)"/.exec(plain.body)![1]; // the key is taken on the own host only
+    const ownUrl = new URL(w.url); ownUrl.host = ownHost;
     expect(opened.status).toBe(200);
     expect(cookie.length).toBeGreaterThan(10);
 
-    const page = await fetch(w.url, { headers: { Cookie: cookie } });
+    const page = await fetch(ownUrl, { headers: { Cookie: cookie } });
     expect(page.status).toBe(200);
     expect(await page.text()).toMatch(/Practice vault/);
 
-    const origin = new URL(w.url).origin;
+    const origin = ownUrl.origin;
     const check = await fetch(`${origin}/api/selftest`, { method: 'POST', headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' }, body: '{}' });
     expect(check.status).toBe(200);
     const report = await check.json() as { results: Array<{ id: string; verdict: string; sentence: string }> };
@@ -44,7 +46,9 @@ describe('the demo keeps one host, so the browser key cookie goes with every hop
   it('the practice page address and a shop\'s "prove it" redirect use the same host as the key link', async () => {
     const d = await startWalkthrough();
     try {
-      const keyHost = new URL(d.openUrl).host.split(':')[0];
+      // The key's cookie lives on the own host the key link ends on (taken only there), named by the plain link's page.
+      const { plain } = await letBrowserInByLink(d.openUrl);
+      const keyHost = /data-host="([0-9a-f]{32}\.localhost):\d+"/.exec(plain.body)![1];
       expect(new URL(d.url).hostname, 'the practice page address').toBe(keyHost);
       const shop = `http://127.0.0.1:${d.ports.shops[0]}`;
       const page = await (await fetch(`${shop}/`)).text();

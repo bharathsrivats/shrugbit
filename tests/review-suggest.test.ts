@@ -86,7 +86,8 @@ describe('the suggestion on a waiting sentence', () => {
     const locked = { fileId: n.id, key: sp.key };
     // A note whose other line a rule locks (a medicine): its waiting line offers the private area first, with nothing pre-selected.
     // (Its own paragraph: in the same one it would take the medicine's area, control 292c.)
-    const m = addItem({ kind: 'note', title: 'Morning', text: 'Taking metformin 500mg twice a day.\n\nWater the tomatoes after breakfast.', share: 'personal' }, root);
+    // And a line of more than six words with nothing that points back, since a short one right after it now takes the medicine's area too.
+    const m = addItem({ kind: 'note', title: 'Morning', text: 'Taking metformin 500mg twice a day.\n\nWater the tomatoes in the back garden after breakfast every morning.', share: 'personal' }, root);
     const w = spanOf(m.id, 'tomatoes');
     recordModel(root, m.id, [{ key: w.key, silo: 'interests' as never, sub: 'hobbies', flag: 'ok', margin: 0.004, alts: ['interests/hobbies', 'shopping/groceries'] }], { model: 'embed:test', prompt: 'embed-v1' });
     recordTags(root, m.id, [{ key: w.key, tag: null, top: ['hobbies', 'media'], margin: 0.2, second: 0.25 }], 'sig-near');

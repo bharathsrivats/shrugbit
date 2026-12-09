@@ -281,7 +281,9 @@ describe('the standing rule: off unless the person grants it', () => {
     expect(helperRuleLive(root)(T.garden), 'paused').toBeNull();
     expect(helperRuleView(root).tags.find(t => t.id === T.garden)).toMatchObject({ on: false, paused: true });
     expect(logged(RULE_LOG.pause).map(e => e.data.tag)).toEqual([T.garden]);
-    expect(await appReads()).not.toContain('PAUSE-4');
+    // The paused rule approves nothing. (The ordinary tag sweep may still file and deliver this everyday line in this setup, with
+    // strict filing off, whenever it runs; that is not the rule, so the check is on the rule's own record, not on what the app read.)
+    expect(logged(RULE_LOG.approve).some(e => e.data.key === d.key), 'the paused rule approved PAUSE-4').toBe(false);
     expect(spanOf(d.fileId, 'PAUSE-4').user).toBeNull();
     expect(await appReads(), 'what it approved before stays, and can still be taken back').toContain('PAUSE-3');
     expect(undoHelperRule(c.fileId, c.key, root)).toBe(true);

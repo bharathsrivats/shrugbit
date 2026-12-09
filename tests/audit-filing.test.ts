@@ -286,7 +286,10 @@ describe('The grid offers a copy from another note only under the same check as 
   it('a clear Kids suggestion: the copy in a note with a line kept private is not a tick row of the Kids column', async () => {
     const root = vault('gridcopy');
     const kids = createTag({ name: 'The kids', description: 'Our children, school and their friends.', silo: 'family', examples: ['Picked the kids up from school.'] }, root).id;
-    const C = 'She is doing much better now.';
+    // No opener that points back ("She...") and more than six words. The line sits two paragraphs after the kept-private line, and the
+    // follow-on rule now reads three paragraphs back (follow-on.ts): "She is doing much better now." takes that line's lock, which makes the copy in
+    // that note a stricter card of its own (no tick row, a warning). Stricter, and not what this test measures (the grid's own copy check).
+    const C = 'Our youngest is doing much better now than in the spring.';
     const a = addItem({ kind: 'note', title: 'Kids', text: `We took the kids to the zoo.\n\n${C}`, share: 'personal' }, root).id;
     // The other note's lock here is a line the person chose to keep private: not a firm locked area, so the card keeps its suggestion
     // (the merge drops a suggestion that differs between copies), and only noteShowsLock tells the copy apart.

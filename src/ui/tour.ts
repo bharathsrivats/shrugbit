@@ -124,6 +124,7 @@ handlers.s3 = (el) => busy(el, async () => {
   const r = await api('/api/tour/preview', {});
   show(3, '<span class="good">' + (r.privateAbsent ? 'Your private note is not in it.' : 'Warning: a private note appears in the file.') + '</span> '
     + 'This file holds ' + notes(r.notesIncluded) + '. Left out and kept on this Mac: ' + r.chosenPrivate + ' private' + (r.unreviewed ? ' and ' + r.unreviewed + ' upload' + (r.unreviewed === 1 ? '' : 's') + ' you have not reviewed yet' : '') + '.'
+    + (r.waiting ? '<p class="hint">' + esc(r.waiting) + '</p>' : '')
     + '<pre class="box">' + esc(r.markdown) + '</pre>');
   finish(3);
 });
@@ -131,6 +132,7 @@ handlers.s4 = (el) => busy(el, async () => {
   const r = await api('/api/tour/connect', {});
   show(4, '<span class="good">The app read ' + notes(r.notesRead) + '.</span> '
     + (r.privateLeaked ? '<span class="bad">A private note was included.</span>' : 'Your private note was not included.')
+    + (r.waiting ? ' ' + esc(r.waiting) : '')
     + ' Now cut it off.'
     + '<details><summary>What the app received</summary><pre class="box">' + esc(r.received) + '\\n...</pre><p class="hint">' + r.bytes + ' bytes, fingerprint ' + esc(r.fingerprint) + '. Logged on the Share tab.</p></details>');
   document.querySelector('[data-action=s4b]').disabled = false;

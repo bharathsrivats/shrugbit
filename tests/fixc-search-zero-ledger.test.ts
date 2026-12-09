@@ -13,8 +13,9 @@ import { handleMcp, resetRateLimits } from '../src/connect/mcp.js';
 import { readChain } from '../src/sentinel/chain.js';
 import { sentinelPaths } from '../src/sentinel/state.js';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownOriginOf } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 let root = '';
 let server: http.Server | null = null;
@@ -36,6 +37,8 @@ beforeAll(async () => {
   updateItem(knee.id, { silo: 'health', siloBy: 'user' }, root);
   const style = addItem({ kind: 'note', title: 'Writing style', text: 'Short sentences, plain words.', share: 'personal' }, root);
   updateItem(style.id, { silo: 'style', siloBy: 'user' }, root);
+  // A placement alone shares no line; the sorter's filing of each line in the same area does (the knee note stays in Health).
+  sortAllLikePlacement(root);
   app = createGrant({ vendor: 'Style app', kinds: ['note'], shares: ['personal'], silos: ['style'] }, root).grant;
   const r = await search('stretching knee health');
   zero = r.structuredContent;
@@ -44,7 +47,7 @@ beforeAll(async () => {
   const port = await freePort();
   server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   await new Promise<void>(res => server!.listen(port, '127.0.0.1', () => res()));
-  const origin = `http://localhost:${port}`;
+  const origin = ownOriginOf(root, port);
   const cookie = await letBrowserIn(port, root, '/'); // own host only; plain localhost gets no cookie
   const page = await fetch(`${origin}/ledger`, { headers: { Cookie: cookie }, redirect: 'manual' });
   expect(page.status).toBe(200);

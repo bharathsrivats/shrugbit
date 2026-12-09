@@ -225,10 +225,29 @@ puts "KEPT"`;
 
 // R3-PKG-2: a workflow that runs an action by tag runs whatever the tag points at on the day; the release workflow
 // can write the release, its attestation and an identity token. Every action is pinned to a full commit, its version in a comment.
+//
+// EXPORT RULE: the public tree is made by scripts/clean-export.mjs, which drops the private repository's CI
+// (.github/workflows/, its PRIVATE rule 'CI for the private repository'). A file the export removes cannot be checked there, so this
+// test knows the list. In the private tree (it holds publish/clean-rules/) every listed folder MUST exist and is checked in full; in
+// a tree without it (the export) the folder must be ABSENT, so a half-exported tree fails and nothing is skipped silently. The private
+// tree also proves the list is the export's own: each entry must appear in the export recipe's PRIVATE rules.
+const EXPORT_DROPS = ['.github/workflows'];
+const PRIVATE_TREE = fs.existsSync(path.join(REPO, 'publish', 'clean-rules'));
+describe('the export rule: what the public tree drops', () => {
+  it.skipIf(!PRIVATE_TREE)('every folder this test treats as dropped is one the export recipe really drops (its PRIVATE rules)', () => {
+    const recipe = read('scripts/clean-export.mjs');
+    for (const d of EXPORT_DROPS) expect(recipe, `${d} is not dropped by scripts/clean-export.mjs`).toContain(d.replace(/\//g, '\\/'));
+  });
+  it('a dropped folder is present in the private tree and absent in the exported one', () => {
+    for (const d of EXPORT_DROPS) expect(fs.existsSync(path.join(REPO, d)), `${d} ${PRIVATE_TREE ? 'is missing from the private tree' : 'is in the exported tree'}`).toBe(PRIVATE_TREE);
+  });
+});
+
 describe('the GitHub workflows run actions by commit, not by tag', () => {
   const dir = path.join(REPO, '.github', 'workflows');
-  const files = fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f));
-  it('every uses: line in every workflow names a full 40-character commit, with its version in a trailing comment', () => {
+  // The export drops the folder (EXPORT_DROPS): nothing to read there, and the rule above has already required it to be absent.
+  const files = PRIVATE_TREE ? fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)) : [];
+  it.skipIf(!PRIVATE_TREE)('every uses: line in every workflow names a full 40-character commit, with its version in a trailing comment', () => {
     expect(files.length).toBeGreaterThan(0);
     const bad: string[] = []; let n = 0;
     for (const f of files) {

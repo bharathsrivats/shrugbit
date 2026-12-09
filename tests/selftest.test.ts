@@ -25,6 +25,7 @@ import { appendChained } from '../src/sentinel/chain.js';
 import { sentinelPaths } from '../src/sentinel/state.js';
 import { appConfigs, attackSpellings, formatReport, parseLsof, runSelftest, statedLimit, type SelftestOptions } from '../src/selftest.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 const PASS = 'self test passphrase long enough';
 const roots: string[] = [];
@@ -67,8 +68,9 @@ async function startServer(root: string, localAuth: boolean) {
   const server = createUiServer({ port, mcpPort: port + 1, root, localAuth });
   servers.push(server);
   await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-  const origin = `http://localhost:${port}`;
   const key = localAuth ? readLocalKey(root)! : '';
+  // The key is taken only on the own host: a server with the key on is reached there.
+  const origin = localAuth ? ownOriginOf(root, port) : `http://localhost:${port}`;
   const cookie = localAuth ? `shrugbit_local_${port}=${key}` : '';
   return { port, origin, cookie };
 }
@@ -360,7 +362,7 @@ describe('5. Strangers are not let in', () => {
     const s = await startServer(root, true);
     const r = only(await run({ root, server: { port: s.port, pid: process.pid, cookie: s.cookie } }), 'strangers');
     expect(r.verdict, r.details.join('\n')).toBe('PASS');
-    expect(r.share).toBe('Strangers are not let in: PASS (5 of 5 refused)');
+    expect(r.share).toBe('Strangers are not let in: PASS (6 of 6 refused)');
   });
   it('FAIL: a server that answers without the browser key', async () => {
     const root = tmp('door-open');

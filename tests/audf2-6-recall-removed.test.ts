@@ -17,12 +17,14 @@ import { createGrant, loadGrants, type Grant } from '../src/connect/grants.js';
 import { handleMcp, publicId, resetRateLimits } from '../src/connect/mcp.js';
 import { recallView } from '../src/connect/recall.js';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownOriginOf } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
 import { strictOff } from './helpers/strict-off.js';
 
 const TRASHED = ['Trashed line one: the allotment plot number is twelve.', 'Trashed line two: QUARRY-5521 is the gate word.'];
-const EDITED = ['Kept line: the bus leaves at nine.', 'Edited out line: MARSH-8840 is the locker code.'];
+// 2026-12-08 (control 302): "MARSH-8840 is the locker code." is now held as a code written before its word, so it never left and
+// Recall could not list it; the line names the locker another way and still leaves.
+const EDITED = ['Kept line: the bus leaves at nine.', 'Edited out line: MARSH-8840 is painted on the locker door.'];
 
 let root = '';
 let server: http.Server | null = null;
@@ -56,7 +58,7 @@ beforeAll(async () => {
   const port = await freePort();
   server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   await new Promise<void>(r => server!.listen(port, '127.0.0.1', () => r()));
-  const origin = `http://localhost:${port}`;
+  const origin = ownOriginOf(root, port);
   const cookie = await letBrowserIn(port, root, '/'); // own host only; plain localhost gets no cookie
   page = async () => { const r = await fetch(`${origin}/recall`, { headers: { Cookie: cookie }, redirect: 'manual' }); expect(r.status).toBe(200); return r.text(); };
 });

@@ -313,7 +313,7 @@ const place = () => (placeHere ??= lockPlace());
  * at once; one older than 10 s is taken over in any case. Not taken within 5 s: an error, so the caller fails closed (an
  * app's read whose log line cannot be written is not served).
  */
-export function withFileLock<R>(lock: string, fn: () => R, busy = 'the log is busy in another Shrugbit process; try again'): R {
+export function withFileLock<R>(lock: string, fn: () => R, busy = 'the log is busy in another Shrugbit process; try again', limitMs = 5_000): R {
   const t0 = Date.now();
   // The log's folder may not exist yet: its first entry creates it, as before the lock.
   fs.mkdirSync(path.dirname(lock), { recursive: true, mode: 0o700 });
@@ -346,7 +346,7 @@ export function withFileLock<R>(lock: string, fn: () => R, busy = 'the log is bu
         // Every way round this loop counts against the 5 s limit: a lock that could not be judged
         // (a folder, an unreadable file, a link to nothing) read as "released" on every turn, so the loop never ended, panic never
         // returned and the app it was meant to stop kept reading. Now it waits out the limit and throws: the write does not happen.
-        const over = Date.now() - t0 > 5_000;
+        const over = Date.now() - t0 > limitMs;
         if (seen === 'gone' && !over) continue; // released between two looks: try again at once, removing nothing
         // Taken over only if it is still the very lock judged stale (same holder mark, same time).
         if (seen && seen !== 'gone' && sameLock(lock, seen)) { count.staleTaken++; fs.rmSync(lock, { force: true }); continue; }

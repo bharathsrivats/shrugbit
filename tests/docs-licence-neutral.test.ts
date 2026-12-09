@@ -15,6 +15,8 @@ const LEGAL = new Set([
   'tests/demo-launcher.test.ts', 'tests/docs-licence-neutral.test.ts',
   // The public README and FAQ say in one sentence what the licence is (source available, noncommercial, unchanged) and point at LICENSE.
   'publish/clean/README.md', 'publish/clean/docs/FAQ.md',
+  // In the public tree those two files sit at the top (there is no publish/clean folder there).
+  ...(fs.existsSync(path.join(ROOT, 'publish', 'clean')) ? [] : ['README.md', 'docs/FAQ.md']),
 ]);
 const TEXT = /\.(md|html|ts|mts|mjs|js|sh|yml|yaml|json|command|txt|rb)$/;
 

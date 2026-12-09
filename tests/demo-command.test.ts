@@ -23,8 +23,10 @@ describe('the demo picks its own ports', () => {
     w = await startWalkthrough();
     // The practice page asks for the browser key (tests/demo-key.test.ts); a browser arrives through the key link.
     // The cookie is set on the demo's own host only; plain localhost, where the link starts, gets none.
-    const { cookie } = await letBrowserInByLink(w.openUrl);
-    const page = await fetch(w.url, { headers: { Cookie: cookie } });
+    const { plain, cookie } = await letBrowserInByLink(w.openUrl);
+    const ownHost = /data-host="([0-9a-f]{32}\.localhost:\d+)"/.exec(plain.body)![1]; // the key is taken on the own host only
+    const ownUrl = new URL(w.url); ownUrl.host = ownHost;
+    const page = await fetch(ownUrl, { headers: { Cookie: cookie } });
     expect(page.status).toBe(200);
     const html = await page.text();
     expect(html).toContain('Shrugbit');

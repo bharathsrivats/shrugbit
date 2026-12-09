@@ -20,14 +20,27 @@ describe('One registration count for both internet doors', () => {
     expect(s).toContain('issueStatelessClient(');
   });
 
-  it('the hosted policy: 30 an hour from one address, 300 in all; a new address is not refused because of another', () => {
+  it('the hosted policy since W6 F1 no count, because a registration stores nothing; a stranger\'s flood cannot refuse the owner', () => {
     const l = new RegistrationLimit(HOSTED_REGISTRATIONS);
     const t = 1_800_000_000_000;
-    for (let i = 0; i < 30; i++) { expect(l.allowed('stranger', t)).toBe(true); l.record('stranger', t); }
-    expect(l.allowed('stranger', t)).toBe(false);
+    for (let i = 0; i < 3000; i++) { expect(l.allowed('stranger', t)).toBe(true); l.record('stranger', t); }
     expect(l.allowed('owner', t)).toBe(true);
-    for (let a = 0; a < 9; a++) for (let i = 0; i < 30; i++) l.record(`addr-${a}`, t);
-    expect(l.allowed('owner', t)).toBe(false); // 300 in all
-    expect(l.allowed('owner', t + 3600_000)).toBe(true); // an hour on
+    expect(l.allowed('stranger', t)).toBe(true);
+    // What makes the count unneeded: registerClient writes nothing (tests/fix-hosted.test.ts, F1 signed registration).
+    const o = src('src/connect/oauth.ts');
+    const at = o.indexOf('export function registerClient(');
+    const body = o.slice(at, o.indexOf('\n}\n', at));
+    expect(at).toBeGreaterThan(0);
+    expect(body).toContain('SIGNED_PREFIX');
+    expect(body).not.toMatch(/rememberClient|save\(|clients\.push/);
+  });
+  it('a limit given numbers still counts (the class is kept for any door that needs it)', () => {
+    const l = new RegistrationLimit({ total: 3, perSource: 2 });
+    const t = 1_800_000_000_000;
+    for (let i = 0; i < 2; i++) { expect(l.allowed('a', t)).toBe(true); l.record('a', t); }
+    expect(l.allowed('a', t)).toBe(false);
+    expect(l.allowed('b', t)).toBe(true); l.record('b', t);
+    expect(l.allowed('c', t)).toBe(false);
+    expect(l.allowed('c', t + 3600_000)).toBe(true);
   });
 });

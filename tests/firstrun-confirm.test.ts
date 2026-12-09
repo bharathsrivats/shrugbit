@@ -37,6 +37,7 @@ import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { runPage } from './helpers/page-vm.js';
 import { read, wordsDrawn } from './helpers/html-view.js';
 import { freePort } from './helpers/ports.js';
+import { ownOriginOf } from './helpers/own-host-open.js';
 
 
 // Sample lines. Each one is what a real export holds; the model's area for each is set below, so the test does not depend on a model.
@@ -136,7 +137,7 @@ async function setup(): Promise<void> {
   port = await freePort();
   ui = createUiServer({ port, mcpPort: await freePort(), root, localAuth: true });
   await new Promise<void>(r => ui.listen(port, '127.0.0.1', () => r()));
-  origin = `http://localhost:${port}`;
+  origin = ownOriginOf(root, port);
   cookie = `${localCookieName(port)}=${readLocalKey(root)}`;
 
   // The import, through the page's own routes: a pasted memory list, saved with "let apps I connect read the everyday parts".
@@ -462,7 +463,7 @@ describe('the offer survives a restart (the list of imported notes is kept seale
       const p = await freePort();
       const s2 = createUiServer({ port: p, mcpPort: await freePort(), root: r2, localAuth: true });
       await new Promise<void>(r => s2.listen(p, '127.0.0.1', () => r()));
-      const o = `http://localhost:${p}`;
+      const o = ownOriginOf(r2, p);
       const c = `${localCookieName(p)}=${readLocalKey(r2)}`;
       const call = async (route: string, body: unknown = {}) => { const r = await fetch(`${o}${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: o, Cookie: c }, body: JSON.stringify(body) }); return { status: r.status, json: await r.json() as any }; };
       return { s2, call };

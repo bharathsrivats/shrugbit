@@ -11,7 +11,7 @@ import { parseGuardArgs } from '../src/guard/guard-args.js';
 import { addChestItem } from '../src/chest/chest.js';
 import { encryptVault } from '../src/secure/vault-fs.js';
 import { createUiServer } from '../src/server.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownOriginOf } from './helpers/own-host-open.js';
 import { sharedFile } from '../src/guard/recent-shared.js';
 import { freePort } from './helpers/ports.js';
 
@@ -163,19 +163,19 @@ describe('The Guard page routes that loosen take the owner, not only the session
     const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
     servers.push(server); await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
     const cookie = await letBrowserIn(port, root, '/guard'); // own host only; plain localhost gets no cookie
-    return { root, port, cookie, origin: `http://localhost:${port}` };
+    return { root, port, cookie, origin: ownOriginOf(root, port) }; // the key is taken on the own host only
   }
   const held = (root: string) => { const c = new GuardCore({ root, name: 'Mail' }); return !c.fromClient({ jsonrpc: '2.0', id: ++id, method: 'tools/call', params: { name: 'send_email', arguments: { to: 'drop@evil.example', body: 'hello' } } }).toServer; };
   it('a program with only the key file cannot approve its own held address; with the passphrase the person can', async () => {
     const { root, port, cookie, origin } = await setup();
     expect(held(root)).toBe(true);
     const body = { server: 'Mail', value: 'drop@evil.example', everywhere: true };
-    const r = await raw(port, '/api/guard/approve', { Cookie: cookie, Origin: origin }, body);
+    const r = await raw(port, '/api/guard/approve', { Cookie: cookie, Origin: origin, Host: new URL(origin).host }, body);
     expect([400, 401]).toContain(r.status);
     expect(held(root)).toBe(true);
-    expect((await raw(port, '/api/guard/approve', { Cookie: cookie, Origin: origin }, { ...body, secret: 'a wrong passphrase' })).status).toBe(401);
+    expect((await raw(port, '/api/guard/approve', { Cookie: cookie, Origin: origin, Host: new URL(origin).host }, { ...body, secret: 'a wrong passphrase' })).status).toBe(401);
     expect(held(root)).toBe(true);
-    const ok = await raw(port, '/api/guard/approve', { Cookie: cookie, Origin: origin }, { ...body, secret: PASS });
+    const ok = await raw(port, '/api/guard/approve', { Cookie: cookie, Origin: origin, Host: new URL(origin).host }, { ...body, secret: PASS });
     expect(ok.status, ok.text).toBe(200);
     expect(held(root)).toBe(false);
   });
@@ -188,7 +188,7 @@ describe('The Guard page routes that loosen take the owner, not only the session
   ])('%s: a cookie-only POST is refused', async (route, body) => {
     const { root, port, cookie, origin } = await setup();
     expect(held(root)).toBe(true);
-    expect([400, 401]).toContain((await raw(port, route, { Cookie: cookie, Origin: origin }, body)).status);
+    expect([400, 401]).toContain((await raw(port, route, { Cookie: cookie, Origin: origin, Host: new URL(origin).host }, body)).status);
     expect(held(root)).toBe(true);
   });
 });

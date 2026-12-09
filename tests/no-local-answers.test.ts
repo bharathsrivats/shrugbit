@@ -30,6 +30,7 @@ import { startFakeOllama, type FakeOllama } from './helpers/fake-ollama.js';
 import { runPage } from './helpers/page-vm.js';
 import { keepEnv } from './helpers/env.js';
 import { freePort } from './helpers/ports.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const restoreEnv = keepEnv(['SHRUGBIT_OLLAMA_URL', 'SHRUGBIT_ANSWER_MODE']);
 let fake: FakeOllama;
@@ -319,6 +320,8 @@ describe('search with a model server on another machine, and what the Chest page
     const root = await vault('remote-search');
     // The person filed the note (so an app may read it) and the index covers it.
     for (const f of listContext(root)) updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+    // And the sorter's filing of each line in the same area, which is what clears a line now.
+    sortAllLikePlacement(root);
     await buildIndex(root, { ep });
     const g = createGrant({ vendor: 'Reader', kinds: ['about', 'note'], shares: ['personal'], silos: ['interests'] }, root).grant;
     const search = async (q: string) => (await rpc(root, g, 'tools/call', { name: 'search', arguments: { query: q } })).result;

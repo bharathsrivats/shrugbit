@@ -84,7 +84,8 @@ handlers['approve-ticked'] = async (el) => {
       filed += r.filed; skipped += r.skipped;
     }
     toast('Filed ' + filed + (filed === 1 ? ' line' : ' lines') + ' as ' + c.name + '.' + (skipped ? ' ' + skipped + ' changed meanwhile and still wait for you.' : ''));
-  } catch (err) { toast(err.message, true); }
+  // The groups filed before a failure are said with the failure, never lost.
+  } catch (err) { toast((filed || skipped ? 'Filed ' + filed + ' of ' + lines.length + ' lines before this stopped; the rest still wait for you. ' : '') + err.message, true); }
   if (typeof load === 'function') await load(); else if (gridBox) await drawGrid(gridBox[0], gridBox[1]);
 };
 `;

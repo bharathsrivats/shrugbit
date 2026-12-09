@@ -40,6 +40,7 @@ import { readLocalKey, localCookieName } from '../../src/secure/local-key.js';
 import { ConnectionWindow } from '../../src/phone/window.js';
 import { createPublicEntry } from '../../src/phone/public-entry.js';
 import { freeIn, listenIn, outgoingTripwire, rawRequest, request, type Res } from './helpers.js';
+import { ownHostOf, ownOriginOf } from '../helpers/own-host-open.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-verify-phone-'));
 const PASS = 'copper lantern orbit meadow sixty';
@@ -723,7 +724,7 @@ describe('1g. wrong passphrases are counted apart from the Mac', () => {
     expect((await decide(e, authorizeQuery(id, pair().challenge), PASS)).status).toBe(429);
     expect(vaultStatus(root).unlocked).toBe(true);
     expect(fs.existsSync(path.join(root, '.locked'))).toBe(false);
-    const mac = (m: string, p: string, body?: unknown) => request(uiPort, m, p, { headers: { Host: `127.0.0.1:${uiPort}`, Cookie: uiCookie, Origin: `http://127.0.0.1:${uiPort}` }, body });
+    const mac = (m: string, p: string, body?: unknown) => request(uiPort, m, p, { headers: { Host: ownHostOf(root, uiPort), Cookie: uiCookie, Origin: ownOriginOf(root, uiPort) }, body });
     expect((await mac('GET', '/')).status).toBe(200);
     expect((await mac('GET', '/phone')).status).toBe(200);
     // The Mac's own unlock has no count of its own to use up: a wrong passphrase there, then the right one, both answer.

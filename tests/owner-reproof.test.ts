@@ -153,15 +153,16 @@ describe('Sign-in counts requests whose bodies arrive late', () => {
 });
 
 describe('A stranger cannot use up app registration for everyone', () => {
-  it('one address gets 30 registrations an hour; another address still registers', async () => {
+  // W6 F1 registration stores nothing and is not counted, so there is nothing to use up (was: 30 an hour).
+  it('one address registers 40 times; the owner\'s app, from that same address or another, still registers', async () => {
     const { port } = await hosted('rp-dcr', () => undefined);
     // Registration needs the vault open (it is locked after restart until the owner signs in).
     expect((await signIn(port)).status).toBe(200);
     const reg = (from: string) => req(port, 'POST', '/oauth/register', { origin: null, headers: { 'X-Forwarded-For': from }, body: { client_name: 'Sample app', redirect_uris: ['https://app.example.test/cb'] } });
     const stranger: number[] = [];
-    for (let i = 0; i < 32; i++) stranger.push((await reg('203.0.113.66')).status);
-    expect(stranger.slice(0, 30)).toEqual(Array(30).fill(201));
-    expect(stranger.slice(30).every(x => x === 429)).toBe(true);
+    for (let i = 0; i < 40; i++) stranger.push((await reg('203.0.113.66')).status);
+    expect(stranger).toEqual(Array(40).fill(201));
+    expect((await reg('203.0.113.66')).status, 'the owner\'s new app, from the same shared address').toBe(201);
     expect((await reg('198.51.100.20')).status, 'the owner\'s new app, from another address').toBe(201);
   }, 60_000);
 });
@@ -178,12 +179,12 @@ function lateRegister(port: number, from: string, holdMs: number): Promise<numbe
 }
 
 describe('registration counts requests whose bodies arrive late', () => {
-  it('40 registrations from one address with late bodies: exactly 30 are made', async () => {
+  // W6 F1 no count, so a late body cannot slip past one; each is still read whole and answered (201), none hangs.
+  it('40 registrations from one address with late bodies: all 40 are made, none hangs', async () => {
     const { port } = await hosted('rp-dcr-late', () => undefined);
     expect((await signIn(port)).status).toBe(200);
     const statuses = await Promise.all(Array.from({ length: 40 }, () => lateRegister(port, '203.0.113.77', 800)));
-    expect(statuses.filter(x => x === 201).length).toBe(30);
-    expect(statuses.filter(x => x === 429).length).toBe(10);
+    expect(statuses.filter(x => x === 201).length).toBe(40);
   }, 90_000);
 });
 
@@ -199,19 +200,20 @@ describe('per-address limits count an IPv6 /64 as one address, and an IPv4-mappe
     expect(addressKey('1:2:3::4::5')).toBe('1:2:3::4::5');
     expect(addressKey('::ffff:999.1.1.1')).toBe('::ffff:999.1.1.1');
   });
-  it('registration: 30 an hour for a whole /64, and for an IPv4 address however it is written', async () => {
+  // W6 F1 registration is no longer counted per address; the address key is still used by the passphrase limits.
+  it('registration: a whole /64 and an IPv4 address however written all register (no count to share)', async () => {
     const { port } = await hosted('rp-dcr64', () => undefined);
     expect((await signIn(port)).status).toBe(200);
     const reg = (from: string) => req(port, 'POST', '/oauth/register', { origin: null, headers: { 'X-Forwarded-For': from }, body: { client_name: 'Sample app', redirect_uris: ['https://app.example.test/cb'] } });
     const block: number[] = [];
     for (let i = 1; i <= 30; i++) block.push((await reg(`2001:db8:5:6::${i.toString(16)}`)).status);
     expect(block).toEqual(Array(30).fill(201));
-    expect((await reg('2001:db8:5:6:abcd:1234:5678:9abc')).status, 'another address in the same /64').toBe(429);
+    expect((await reg('2001:db8:5:6:abcd:1234:5678:9abc')).status, 'another address in the same /64').toBe(201);
     expect((await reg('2001:db8:5:7::1')).status, 'the next /64').toBe(201);
     const v4: number[] = [];
     for (let i = 0; i < 30; i++) v4.push((await reg(i % 2 ? '::ffff:198.51.100.40' : '198.51.100.40')).status);
     expect(v4).toEqual(Array(30).fill(201));
-    expect((await reg('::ffff:198.51.100.40')).status, 'the same IPv4 address, written mapped').toBe(429);
+    expect((await reg('::ffff:198.51.100.40')).status, 'the same IPv4 address, written mapped').toBe(201);
   }, 60_000);
 });
 
@@ -223,6 +225,7 @@ import { loadGrants } from '../src/connect/grants.js';
 import { saveCustody, readCustody } from '../src/secure/custody.js';
 import { localCookieName, readLocalKey } from '../src/secure/local-key.js';
 import { chip, listen, sealedVault } from './helpers/fix-hosted.js';
+import { ownHostOf } from './helpers/own-host-open.js';
 
 const GRANT = { vendor: 'Sample app', kinds: ['about', 'preference'], shares: ['personal'], days: 366 };
 const LANE = { agent: 'Sample agent', lane: 'health', open: ['health'] };
@@ -294,7 +297,7 @@ describe('An app key that outlives the session takes the owner again', () => {
   it('a Mac without Touch ID: no new prompt (the session makes the key, as before)', async () => {
     const root = sealedVault('rp-key-local');
     const port = await listen(root, { localAuth: true });
-    const host = `localhost:${port}`;
+    const host = ownHostOf(root, port);
     const cookie = `${localCookieName(port)}=${readLocalKey(root)!}`;
     const g = await req(port, 'POST', '/api/grants/create', { body: GRANT, cookie, host, origin: `http://${host}` });
     expect(g.status).toBe(200);
@@ -310,7 +313,7 @@ describe('An app key that outlives the session takes the owner again', () => {
     try {
       saveCustody(root, { ...readCustody(root, false), enclaves: [{ id: 'e1', blob: 'blob', peer: 'peer', guard: 'fingerprint', created: new Date().toISOString() }] });
       const port = await listen(root, { localAuth: true });
-      const host = `localhost:${port}`;
+      const host = ownHostOf(root, port);
       const cookie = `${localCookieName(port)}=${readLocalKey(root)!}`;
       const call = (p: string, body: unknown) => req(port, 'POST', p, { body, cookie, host, origin: `http://${host}` });
       c.finger('no');

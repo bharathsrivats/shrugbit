@@ -20,7 +20,8 @@
 import { SEED_PREFIXES_EN } from './seed-words.js';
 import { CODE_COLON_CUE_SOURCE, CODE_TOKEN, bareSkips, codeCue, cueIsBare, cueIsWeak, isCodeToken } from './code-cues.js';
 import type { Detection } from './silo.js';
-import { passwordLines } from './password-lines.js';
+import { passwordLinesOne } from './password-lines.js';
+import { withView } from './text-view.js';
 
 const SEED = new Set(SEED_PREFIXES_EN.split(' '));
 
@@ -558,13 +559,21 @@ export function codeLists(text: string, out: Detection[]): void {
   }
 }
 
-/** Every pasted credential found by its shape. All are secrets: in the Iron Chest's sense, never sent to an app. */
+/**
+ * Every pasted credential found by its shape. All are secrets: in the Iron Chest's sense, never sent to an app. Read on the text
+ * and on its normalized view (text-view.ts), joined; offsets are the original's.
+ */
 export function credentialShapes(text: string): Detection[] {
+  // Line breaks kept: several shapes read line by line (tables, two-line logins, code lists).
+  return withView(text, credentialShapesOne, { joinLines: false });
+}
+
+function credentialShapesOne(text: string): Detection[] {
   const out: Detection[] = [];
   loginPairs(text, out);
   afterPasswordWord(text, out);
   nativePasswords(text, out);
-  passwordLines(text, out);
+  passwordLinesOne(text, out);
   seedPhrases(text, out);
   keyValues(text, out);
   settingsNames(text, out);

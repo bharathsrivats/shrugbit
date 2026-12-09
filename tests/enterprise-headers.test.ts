@@ -11,7 +11,7 @@ import http from 'node:http';
 import { addItem } from '../src/context/vault.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey, localCookieName } from '../src/secure/local-key.js';
-import { openOnOwnHost, openOnPlainLocalhost } from './helpers/own-host-open.js';
+import { openOnOwnHost, openOnPlainLocalhost, ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 import { CHECKS, cookieProblems, evaluate, inlineHashes, routesFromSource, scriptProblem, staticPage, type Answer, type Target } from '../scripts/headers-audit.js';
 import { freePort } from './helpers/ports.js';
 
@@ -111,7 +111,7 @@ describe('what holds today, on a real server with the browser key', () => {
   let root = '';
   let cookie = '';
   const ask = (method: string, p: string, headers: Record<string, string>, body?: string) => new Promise<Answer>((resolve, reject) => {
-    const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: { Host: `localhost:${port}`, Cookie: cookie, ...headers } }, res => {
+    const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: { Host: ownHostOf(root, port), Cookie: cookie, ...headers } }, res => {
       const chunks: Buffer[] = []; res.on('data', c => chunks.push(c)); res.on('end', () => resolve({ status: res.statusCode ?? 0, headers: res.headers, body: Buffer.concat(chunks) }));
     });
     r.on('error', reject);
@@ -140,7 +140,7 @@ describe('what holds today, on a real server with the browser key', () => {
   });
   it('API answers, accepted and refused: the same headers, never cached', async () => {
     for (const [p, body] of [['/api/me/add', JSON.stringify({ kind: 'note', text: 'Another line.', share: 'personal' })], ['/api/grants/create', '{}'], ['/api/no-such-call', '{}']]) {
-      const a = await ask('POST', p, { Origin: `http://localhost:${port}`, 'Content-Type': 'application/json' }, body);
+      const a = await ask('POST', p, { Origin: ownOriginOf(root, port), 'Content-Type': 'application/json' }, body);
       const r = evaluate({ label: p, method: 'POST', path: p, personal: true }, a);
       for (const c of CHECKS) expect(['ok', '-'], `${p} ${c}: ${r.verdicts[c].why}`).toContain(r.verdicts[c].v);
     }

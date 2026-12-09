@@ -1,11 +1,11 @@
 #!/bin/sh
 # Build Shrugbit.app: a menu-bar app with its own Node.js and the compiled Shrugbit inside, so nothing has to be installed.
 #
-# sh scripts/build-mac-app.sh # build/mac/Shrugbit.app, signed ad hoc (runs on this Mac only)
-# sh scripts/build-mac-app.sh --dmg # also build/mac/Shrugbit.dmg
-# sh scripts/build-mac-app.sh --release # for other people's Macs: signed with your Developer ID, notarized by Apple,
-# # the ticket stapled to the app and the disk image, then every line of
-# # scripts/mac-release-check.sh must say PASS
+#   sh scripts/build-mac-app.sh              # build/mac/Shrugbit.app, signed ad hoc (runs on this Mac only)
+#   sh scripts/build-mac-app.sh --dmg        # also build/mac/Shrugbit.dmg
+#   sh scripts/build-mac-app.sh --release    # for other people's Macs: signed with your Developer ID, notarized by Apple,
+#                                            # the ticket stapled to the app and the disk image, then every line of
+#                                            # scripts/mac-release-check.sh must say PASS
 #
 # --release needs two things made once (docs/MAC-SIGNING.md has the steps): a "Developer ID Application" certificate in
 # this Mac's keychain, and a notary profile saved with `xcrun notarytool store-credentials shrugbit...`. It uses the only
@@ -126,13 +126,13 @@ EOF
 echo "6/9 Signing ($([ "$ID" = "-" ] && echo "ad hoc, this Mac only" || echo "$ID"), hardened runtime)"
 # Node's entitlements, measured 2026-10-27 by re-signing copies of this app each way and running Node, SQLite, compiled
 # JavaScript, WebAssembly and the whole menu-bar journey (docs/MAC-SIGNING.md, "Why these entitlements"):
-# - allow-jit: needed. Without it Node stops before running a line. allow-unsigned-executable-memory also starts it, but
-# it allows any unsigned executable memory; allow-jit allows only the memory V8 maps for compiled code, so it is the one.
-# - allow-unsigned-executable-memory: not needed once allow-jit is there (everything above passed without it).
-# - disable-library-validation: needed ad hoc only. An ad hoc signature has no team, so the hardened runtime refuses to
-# load the SQLite module into Node ("different Team IDs"). With a Developer ID, the module is signed by the same team as
-# Node, which library validation allows, so a release goes without it; step 7 proves it before anything is notarized.
-# MAC_DISABLE_LIBRARY_VALIDATION=1 puts it back for a Developer ID build, should step 7 ever say otherwise.
+#  - allow-jit: needed. Without it Node stops before running a line. allow-unsigned-executable-memory also starts it, but
+#    it allows any unsigned executable memory; allow-jit allows only the memory V8 maps for compiled code, so it is the one.
+#  - allow-unsigned-executable-memory: not needed once allow-jit is there (everything above passed without it).
+#  - disable-library-validation: needed ad hoc only. An ad hoc signature has no team, so the hardened runtime refuses to
+#    load the SQLite module into Node ("different Team IDs"). With a Developer ID, the module is signed by the same team as
+#    Node, which library validation allows, so a release goes without it; step 7 proves it before anything is notarized.
+#    MAC_DISABLE_LIBRARY_VALIDATION=1 puts it back for a Developer ID build, should step 7 ever say otherwise.
 NODE_ENT="$OUT/node.entitlements.plist"
 LV=""
 if [ "$ID" = "-" ] || [ "${MAC_DISABLE_LIBRARY_VALIDATION:-}" = 1 ]; then LV='  <key>com.apple.security.cs.disable-library-validation</key><true/>'; fi

@@ -25,7 +25,7 @@ import { COPY_JS } from '../src/ui/recall.js';
 import { noteRef } from '../src/ui/ref.js';
 import { createUiServer } from '../src/server.js';
 import { readLocalKey } from '../src/secure/local-key.js';
-import { letBrowserIn } from './helpers/own-host-open.js';
+import { letBrowserIn, ownOriginOf } from './helpers/own-host-open.js';
 import { freePort } from './helpers/ports.js';
 import { strictOff } from './helpers/strict-off.js';
 
@@ -43,7 +43,7 @@ async function serve(root: string) {
   const server = createUiServer({ port, mcpPort: port + 1, root, localAuth: true });
   servers.push(server);
   await new Promise<void>(r => server.listen(port, '127.0.0.1', () => r()));
-  const origin = `http://localhost:${port}`;
+  const origin = ownOriginOf(root, port); // the key is taken on the own host only
   const cookie = await letBrowserIn(port, root, '/'); // own host only; plain localhost gets no cookie
   const get = (p: string, headers: Record<string, string> = { Cookie: cookie }) => fetch(`${origin}${p}`, { headers, redirect: 'manual' });
   return { port, origin, cookie, get };

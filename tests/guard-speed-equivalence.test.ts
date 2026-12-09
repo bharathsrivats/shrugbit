@@ -185,7 +185,13 @@ class Diff {
     const out = this.atLeast(`${label} outgoingHits`, () => OLD.outgoingHits(v, allNeedles, before), () => NEW.outgoingHits(v, allNeedles, before), (o, n) => outgoingVerdict(v, allNeedles, before, o, n));
     this.count(out?.items?.length ? 'outgoing call stopped' : 'outgoing call let through');
     this.atLeast(`${label} outgoingHits bench`, () => OLD.outgoingHits(v, benchNeedles, before), () => NEW.outgoingHits(v, benchNeedles, before), (o, n) => outgoingVerdict(v, benchNeedles, before, o, n));
-    const kinds = this.eq(`${label} outgoingSecrets`, () => OLD.outgoingSecrets(v), () => NEW.outgoingSecrets(v)) as string[];
+    // A secret written into an address's path or query is read since 2026-12-08: more kinds than the reference are accepted only for
+    // a value that holds an address with a scheme, and a kind the reference finds must still be found.
+    const kinds = this.atLeast(`${label} outgoingSecrets`, () => OLD.outgoingSecrets(v), () => NEW.outgoingSecrets(v), (o, n) => {
+      const lost = (o as string[]).filter(k => !(n as string[]).includes(k));
+      if (lost.length) return { verdict: 'LOOSER', why: `secret kinds not found any more: ${lost}` };
+      return /[a-z][a-z0-9+.-]{1,15}:\/\//i.test(JSON.stringify(v)) ? { verdict: 'stricter', why: 'a secret in an address' } : { verdict: 'other', why: 'more secret kinds with no address in the value' };
+    }) as string[];
     this.count(kinds?.length ? 'outgoing call with a secret' : 'outgoing call with no secret');
   }
 }
@@ -370,6 +376,42 @@ describe('Guard after the speed work decides exactly as before', () => {
     }
     expect(OS.detectRanges('1099').some(x => x.silo === 'money')).toBe(true);
     expect(d.mismatches).toEqual([]);
+  });
+
+  it('a short value split around a machine code, and its leetspeak: the same as the reference', () => {
+    let seed = 169;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const from = (set: string, n: number) => Array.from({ length: n }, () => set[Math.floor(rnd() * set.length)]).join('');
+    let compared = 0;
+    const differs: string[] = [];
+    for (let i = 0; i < 400; i++) {
+      const x = from('ghijkmnopqrstuvwxyz', 2 + Math.floor(rnd() * 3)), y = from('ghijklmnopqrstuvwxyz', 2 + Math.floor(rnd() * 4)), d = String(Math.floor(rnd() * 10));
+      const code = from('0123456789abcdef', 14 + Math.floor(rnd() * 40)) + 'a7';
+      const value = `${x}${rnd() < 0.5 ? '1' : '3'}${y}${d}`;
+      const gap = [' ', '', '-', ' a deaf dad '][Math.floor(rnd() * 4)];
+      const text = `${x}${gap}${code}${gap}${y}${d}`;
+      for (const v of [value, value.replace(/1/g, 'l')]) {
+        compared++;
+        const a = JSON.stringify(NM.findChest(text, [NM.needleFor({ id: 'x', kind: 'password', value: v })]));
+        const b = JSON.stringify(OM.findChest(text, [OM.needleFor({ id: 'x', kind: 'password', value: v })]));
+        if (a !== b) differs.push(`${v} | ${text} | new ${a} | ref ${b}`);
+      }
+    }
+    expect(compared).toBe(800);
+    expect(differs.slice(0, 5)).toEqual([]);
+  });
+
+  it('the S14 to S18 forms, the round-3 shapes and seeded word-order sentences: the same as the reference', () => {
+    let seed = 1418;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
+    const vocab = ['type', 'types', 'typed', 'typing', '1', 'one', 'two', '2', 'diabetes', 'diabetic', 'diabetics', 'seeing', 'see', 'lawyer', 'lawyers', 'divorce', 'divorced', 'the', 'a', 'about', 'bipolar', 'disorders', 'disorder', 'filed', 'for', 'bankruptcies', 'T1D', 'tbd', 'classes', 'boxes', 'ties', 'buses', 'mille', 'Mio', 'MMMMDCCXXI', '4721.0', '0x1271', 'marco', 'maart', 'марта', 'III', '14', '2027', '令和9年3月14日', 'quattro', 'een', 'um', 'due', 'otto', 'sei', 'tre', 'twee', '4721', '472910', 'mil', 'euros', '€500', 'R$', '500', '184k500', 'dollars', 'feuille', 'cent', '0,', '99', '**', 'last', '••••', 'invoice'];
+    const texts = Array.from({ length: 600 }, () => Array.from({ length: 2 + Math.floor(rnd() * 9) }, () => pick(vocab)).join(pick([' ', ', ', ' - ', '.'])));
+    const items: Array<[NM.ChestKind, string]> = [['text', 'type 1 diabetes'], ['text', 'seeing a divorce lawyer'], ['text', 'bipolar disorder'], ['text', 'classes boxes ties buses'], ['number', '4721'], ['money', '$184,500'], ['money', '$2,300,000'], ['date', '2027-03-14'], ['phone', '+1 415 555 0142'], ['number', '24721'], ['number', '6472910'], ['money', '$500,000'], ['phone', '+1 415 555 0199']];
+    const nn = items.map(([k, v]) => NM.needleFor({ id: v, kind: k, value: v })), on = items.map(([k, v]) => OM.needleFor({ id: v, kind: k, value: v }));
+    const differs = texts.filter(t => JSON.stringify(NM.findChest(t, nn)) !== JSON.stringify(OM.findChest(t, on)));
+    expect(texts.length).toBe(600);
+    expect(differs.slice(0, 5)).toEqual([]);
   });
 
   it(`${RANDOM_MESSAGES} seeded random and mutated messages`, () => {

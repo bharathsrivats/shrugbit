@@ -89,7 +89,8 @@ import { ASKABLE, CHEST_KINDS, CHEST_REASON, ChestUnavailable, addChestItem, che
 import { bucketMatches } from './context/silo.js';
 import { changeTagArea, deleteOwnTag } from './sentinel/tag-area.js';
 import { grantSilos } from './connect/grants.js';
-import { listContext, addItem, addPaste, importFiles, updateItem, trashItem, listTrash, restoreItem } from './context/vault.js';
+import { listContext, addItem, addPaste, importFiles, updateItem, trashItem, listTrash, restoreItem, splitReport, splitNotice, trashedNotes } from './context/vault.js';
+import { segment } from './sentinel/segment.js';
 import type { Preset } from './context/compose.js';
 import { KINDS, SHARES, type ContextKind, type Share, type Stance } from './context/doc.js';
 import { ConnectionsDamaged, createGrant, grantActive, grantsGettingAsk, loadGrants, pauseAllAtNextOpening, pauseAllGrants, pauseAllGrantsCounted, removeLane, resumeGrantsDetail, RevokeNotSaved, revokeGrant, stoppedHere, updateGrantScope } from './connect/grants.js';
@@ -121,12 +122,15 @@ import { sweep, needsModel, needsReview, needsTags, tagLayerWanted, type SweepRe
 import { pairNotice, suggestedTag } from './sentinel/pair.js';
 import { analyzeFile, analyzeVault, maskSecrets, safeTitle, summarize, tagTickBlock } from './sentinel/analyze.js';
 import { privateSignOf, noteShowsLock, lockedTagOf } from './sentinel/private-sign.js';
+import { ONE_ANSWER_REFUSED, OneAnswerRefused, oneAnswerCoversAll, recordAnswers, refusedAnswers } from './sentinel/one-answer.js';
+import { lockedInRecord } from './sentinel/hint-hold.js';
+import { pruneLessons } from './context/lessons.js';
 import { agreedFill } from './sentinel/card-fill.js';
 import { bringBackNothingToFile, nothingToFileNow } from './sentinel/nothing-to-file.js';
 import { strictFilingView } from './sentinel/strict-filing.js';
-import { AUTOMATIC_FILING_CONFIRM, AUTOMATIC_FILING_RECORD, automaticFilingBlocker, automaticFilingView, returnToMeasured, turnOffAutomaticFiling, turnOnAutomaticFiling } from './sentinel/automatic-filing.js';
-import { CONFIRM_ACTION, UNDO_ACTION, maskLine, oneTapArea, forgetInLastImport, readLastImport, sortedAreas, writeLastImport, type LastImport } from './review/confirm-areas.js';
-import { areaOnlyDecision, loadState, recordUser, recordUserMany, sentinelPaths, appendDecisionRecord } from './sentinel/state.js';
+import { AutomaticFilingNotSaved, AUTOMATIC_FILING_CONFIRM, AUTOMATIC_FILING_RECORD, automaticFilingBlocker, automaticFilingView, returnToMeasured, turnOffAutomaticFiling, turnOnAutomaticFiling } from './sentinel/automatic-filing.js';
+import { CONFIRM_ACTION, UNDO_ACTION, maskLine, sameWords, oneTapArea, forgetInLastImport, readLastImport, sortedAreas, writeLastImport, type LastImport } from './review/confirm-areas.js';
+import { areaOnlyDecision, loadState, recordUser, recordUserMany, sentinelPaths, appendDecisionRecord, spanKey } from './sentinel/state.js';
 import { appendChained, readChain } from './sentinel/chain.js';
 import { ownServerSince, ownServerWords } from './sentinel/own-server.js';
 import type { SortReport } from './understand/silos.js';
@@ -161,6 +165,7 @@ import { ownerNames, setOwnerNames } from './profile/owner.js';
 import { keepIdleConnections } from './keep-alive.js';
 import { hasPracticeMarker, isPracticeVault, openPractice } from './practice.js';
 import { readWanted, settleLooks } from './review/wanted.js';
+import { modelOnlyLock } from './review/model-lock.js';
 import { flushRefused, readRefused } from './review/refused.js';
 import { renderCheck } from './ui/check.js';
 import { runSelftest } from './selftest.js';
@@ -300,6 +305,8 @@ function saved<T>(fn: () => T): T {
 function safe<T>(fn: () => T): T {
   try { return fn(); } catch (e) {
     if (e instanceof HttpError) throw e;
+    // One answer that would also file a private copy of the same sentence: a conflict, said in words, nothing filed.
+    if (e instanceof OneAnswerRefused) throw new HttpError(409, e.message);
     // A tags file that cannot be used whole is refused in its own words, never as a bad request.
     if (e instanceof TagsDamaged) throw e;
     // A vault that closed while this request was on its way is a locked vault (423), not a bad request.
@@ -522,16 +529,36 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
   };
 
   /** Lines whose only decision is an area confirmation, grouped by area and the moment it was made: what one "Looks right" filed. */
+  // A note in the Trash keeps its id and its decisions, and Put back gives both back: its lines count here too, so Undo takes them
+  // back while the note is away and Put back never returns a line that tap filed. A trashed note that cannot be
+  // read is left out, never a reason to refuse the undo of the rest: an undo only ever takes filings back.
   const confirmedCounts = () => {
     const out = new Map<string, Array<{ fileId: string; key: string }>>();
-    for (const a of analyzeVault(root)) for (const sp of a.spans) {
-      const u = sp.user;
-      if (!u || !areaOnlyDecision(u)) continue;
+    const seen = new Set<string>();
+    const add = (fileId: string, key: string, u: Parameters<typeof areaOnlyDecision>[0]) => {
+      if (!u || !areaOnlyDecision(u) || seen.has(key)) return;
+      seen.add(key);
       const k = `${u.area}|${u.at}`;
       const list = out.get(k) ?? [];
-      list.push({ fileId: a.file.id, key: sp.key });
+      list.push({ fileId, key });
       out.set(k, list);
+    };
+    for (const a of analyzeVault(root)) for (const sp of a.spans) add(a.file.id, sp.key, sp.user);
+    const trash = trashedNotes(root);
+    if (trash.notes.length) {
+      const user = loadState(root).state.user;
+      for (const f of trash.notes) for (const seg of segment(f.body)) { const key = spanKey(f.id, seg.text); add(f.id, key, user[key]); }
     }
+    return out;
+  };
+
+  /** The words of lines kept private in notes now in the Trash (confirm-areas.ts keptPrivateWords): their copies are not one-tap filed either. */
+  const trashKeptPrivate = (): Set<string> => {
+    const out = new Set<string>();
+    const trash = trashedNotes(root);
+    if (!trash.notes.length) return out;
+    const user = loadState(root).state.user;
+    for (const f of trash.notes) for (const seg of segment(f.body)) if (f.share === 'private' || user[spanKey(f.id, seg.text)]?.hold) out.add(sameWords(seg.text));
     return out;
   };
 
@@ -551,6 +578,18 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
   const phoneWhere = (title: string, text: string, area: string) => {
     const t = title.trim();
     return t && t !== text.trim() ? `in "${t}", ${area}` : area;
+  };
+
+  // The rules' answer for a note's title, kept while the note is unchanged: worked out afresh for all 2,000 notes on
+  // every Review list, it was most of the list's time (0.5 to 0.8 s) and held the apps' port meanwhile. The rules read only the text, so
+  // the answer is the same; a changed note is a new object, and the same object with another title is worked out again.
+  const titleRules = new WeakMap<object, { title: string; r: ReturnType<typeof ruleSilos> }>();
+  const titleRulesOf = (file: { title: string }) => {
+    const seen = titleRules.get(file);
+    if (seen && seen.title === file.title) return seen.r;
+    const r = ruleSilos(file.title);
+    titleRules.set(file, { title: file.title, r });
+    return r;
   };
 
   const reviewQueueFull = (limit: number) => {
@@ -681,6 +720,10 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       return { tag: first.id, name: first.name, reason };
     };
     const ntfNow = nothingToFileNow(root, vault);
+    // What apps looked for, read before the lines: a line held only by the sorting model's locked filing is put forward when an app given
+    // areas that hold the sorter's runner-up guess looked for it.
+    settleLooks(root);
+    const marks = readWanted(root);
     for (const a of vault) {
       // A note you keep private reaches no app, whatever its sentences carry: nothing in it is worth a question.
       if (a.file.share === 'private') continue;
@@ -691,7 +734,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       const closeCall = (x: SpanView) => !x.user && !!x.model?.model.startsWith('embed:') && x.model.silo === x.silo && (x.model.margin ?? 1) < confident
         && !x.detections.some(d => SILO_INFO[d.silo].posture === 'locked') && !(x.model.adj && SILO_INFO[x.model.adj.silo].posture === 'locked');
       const firm = a.spans.filter(x => x.unit !== 'heading' && x.state !== 'dropped' && x.state !== 'quarantined' && (x.user?.silo || !x.areaUnsure) && LOCKED_SILOS.includes(x.silo) && !closeCall(x));
-      const noteLocked = [...new Set([...firm.map(x => x.silo), ...ruleSilos(a.file.title).silos.filter(s => LOCKED_SILOS.includes(s))])];
+      const noteLocked = [...new Set([...firm.map(x => x.silo), ...titleRulesOf(a.file).silos.filter(s => LOCKED_SILOS.includes(s))])];
       for (const sp of a.spans) {
         // A line filed by the bulk phone-line filing whose tag strict filing holds is asked on its own card, like any held filing.
         if ((sp.user && !(sp.user.bulk === true && sp.strictHeld?.length)) || sp.unit === 'heading') continue;
@@ -700,13 +743,18 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         // (A sentence the person's helper has a card for is listed too: the card is the question, whichever app it serves.)
         // A close call into a locked area: the sorter alone put it there, by a small margin, and no rule, second opinion or answer
         // of yours (for it or its note) says so. Only you can tell them apart, so you are asked, with "Keep private" first.
-        const lockDoubt = !areaDoubt && !tagDoubt && sp.state === 'shareable' && !sp.secret && SILO_INFO[sp.silo].posture === 'locked'
+        const lockDoubtClose = !areaDoubt && !tagDoubt && sp.state === 'shareable' && !sp.secret && SILO_INFO[sp.silo].posture === 'locked'
           && !!sp.model?.model.startsWith('embed:') && sp.model.silo === sp.silo && (sp.model.margin ?? 1) < confident
           && !sp.detections.some(d => SILO_INFO[d.silo].posture === 'locked')
           && !(sp.model.adj && SILO_INFO[sp.model.adj.silo].posture === 'locked')
           && !(a.file.siloBy === 'user' && a.file.silo)
           // Control 292k: only where an answer could reach a connected app (an app given areas, or an app holding a tag it is asked under), or while none is connected.
           && (!active.length || areaApps.length > 0 || askedGuesses(sp.tagTop, sp.tagEvidence).some(t => wanted.has(t)));
+        // Held only by the sorting model's locked filing, by any margin, and looked for by a connected app given areas that
+        // hold the sorter's runner-up guess. Asked like a close call ("Keep private" first), one line per tap; nothing moves until then.
+        const lockNext = !areaDoubt && !tagDoubt && !lockDoubtClose ? modelOnlyLock(a, sp) : null;
+        const lockWanted = !!lockNext && (marks[sp.key]?.apps ?? []).some(id => active.some(g => g.id === id && !g.scope.tags?.length && grantSilos(g).includes(lockNext)));
+        const lockDoubt = lockDoubtClose || lockWanted;
         // A card for every shown, unanswered line the whole-note reader named exactly one tag for and that does not file
         // itself, whatever the app grants, the guess floor or the area-doubt rules say; and for every line strict filing holds (a filing it
         // would have made by itself becomes a one-tap card). Never for a secret, a chest value, an instruction, a left-out or hidden line.
@@ -741,7 +789,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         if (lockDoubt) {
           const next = (sp.model?.alts ?? []).map(b => b.split('/')[0] as Silo).find(s => s !== sp.silo);
           const nextTag = next ? byId.get(tagsOfBucket(`${next}/${SUBS[next][0]}`, tags)[0]?.id ?? '')?.name ?? SILO_INFO[next].label : null;
-          why = `Filed as ${tagName(sp.silo)} on a close call${nextTag ? ` (next guess: ${nextTag})` : ''}. It stays private unless you choose an everyday tag.`;
+          why = lockDoubtClose ? `Filed as ${tagName(sp.silo)} on a close call${nextTag ? ` (next guess: ${nextTag})` : ''}. It stays private unless you choose an everyday tag.`
+            : `Filed as ${tagName(sp.silo)} by Shrugbit's sorting model alone${nextTag ? ` (next guess: ${nextTag})` : ''}, and a connected app looked for it. It stays private unless you choose an everyday tag.`;
         }
         let suggest = suggestFor(sp, lockDoubt, context, choices);
         // The reader's own tag is the suggestion, first (display only; filed only by the person's tap on this card).
@@ -763,7 +812,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const own = (id: string | undefined) => !!id && !!byId.get(id)?.custom;
         if ((pairTop.length && pairTop[0] !== sp.tagTop[0]) || own(sp.tagTop[1]) || own(pairTop[1])) cardShy.add(`${a.file.id}|${sp.key}`);
         if (ntfNow.has(`${a.file.id}|${sp.key}`)) { ntfOut.push({ fileId: a.file.id, key: sp.key, title: a.file.title, text: sp.text.slice(0, 400) }); continue; }
-        out.push({ fileId: a.file.id, key: sp.key, title: a.file.title, text: sp.text.slice(0, 400), kind: lockDoubt ? 'locked' : (tagDoubt || ((readerT || strictT || fillT) && !areaDoubt)) ? 'tag' : 'area', choices, ...(why ? { why } : {}), ...(suggest ? { suggest } : {}), ...(rf.length ? { rf } : {}), ...(sign || suggest?.noBulk ? { oneLine: true as const } : {}), rank: lockDoubt ? 2 : sp.tagTop.length ? 0 : 1 });
+        out.push({ fileId: a.file.id, key: sp.key, title: a.file.title, text: sp.text.slice(0, 400), kind: lockDoubt ? 'locked' : (tagDoubt || ((readerT || strictT || fillT) && !areaDoubt)) ? 'tag' : 'area', choices, ...(why ? { why } : {}), ...(suggest ? { suggest } : {}), ...(rf.length ? { rf } : {}), ...(sign || suggest?.noBulk || lockWanted ? { oneLine: true as const } : {}), rank: lockDoubt ? 2 : sp.tagTop.length ? 0 : 1 });
       }
     }
     // Tag doubts first (an app whitelisted by tag waits on them), then note by note in the order of the notes, so a note's
@@ -820,8 +869,6 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     // What apps looked for comes first: lines an app's search or question matched while they waited for you,
     // most looked-for first, each saying which app. The rest keep their order: answer them whenever you like, or never;
     // until then each stays held as it is now.
-    settleLooks(root);
-    const marks = readWanted(root);
     const appNames = new Map(loadGrants(root).map(g => [g.id, g.vendor]));
     const markOf = (it: Item) => {
       const keys = [it.key, ...(it.lines?.map(l => l.key) ?? []), ...(it.also?.map(a => a.key) ?? [])];
@@ -982,7 +1029,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       for (const key of [it.key, ...(it.lines ?? []).map(l => l.key)]) {
         const sp = byFile.get(f.id)!.byKey.get(key);
         const e = sp ? agreed(sp) : null;
-        if (sp && e && e.tag === it.suggest.tag) candidates.push({ fileId: f.id, key, tag: e.tag, agreedAt: e.at, single: e.single === true, level: cardLevel(byFile.get(f.id)!, sp, e), unsure: !(e.unsure !== true && it.suggest.unsure !== true && !(sp.state === 'pending' && sp.areaUnsure)) });
+        // Never a line the hint hold holds (a locked area anywhere in the sorter's record, or no record): the rule
+        // stands for the person's tap only where a machine filing could stand, and analyze.ts holds such a line against a rule's approval too.
+        if (sp && e && e.tag === it.suggest.tag && !lockedInRecord(sp)) candidates.push({ fileId: f.id, key, tag: e.tag, agreedAt: e.at, single: e.single === true, level: cardLevel(byFile.get(f.id)!, sp, e), unsure: !(e.unsure !== true && it.suggest.unsure !== true && !(sp.state === 'pending' && sp.areaUnsure)) });
       }
     }
     return approveByHelperRule(root, candidates).length;
@@ -1050,26 +1099,29 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
    * Never a line with a sign of a private area, never a heading, never under a locked-area tag; every line is re-read here, not taken
    * from the page. Nothing here can fail the filing: any doubt or error means no lesson.
    */
-  const learnPlan = (lines: ReadonlyArray<{ fileId: string; key: string }>): Array<{ text: string }> => {
+  const learnPlan = (lines: ReadonlyArray<{ fileId: string; key: string }>): Array<{ text: string; fileId: string }> => {
     try {
       const tagsById = new Map(listTags(root).map(t => [t.id, t]));
       const files = new Map<string, ReturnType<typeof analyzeFile> | null>();
-      const out: Array<{ text: string }> = [];
+      const out: Array<{ text: string; fileId: string }> = [];
       for (const l of lines) {
         if (!files.has(l.fileId)) { const f = listContext(root).find(x => x.id === l.fileId); files.set(l.fileId, f ? analyzeFile(f, root) : null); }
         const sp = files.get(l.fileId)?.byKey.get(l.key);
         if (!sp || sp.unit === 'heading' || privateSignOf(sp, tagsById)) continue;
-        out.push({ text: sp.text });
+        // The same test as the hint hold (lockedInRecord, one source of truth): no sorter record, or a locked area anywhere in it, teaches nothing; nor does a reader-named locked tag.
+        if (lockedInRecord(sp) || (sp.readerTag && lockedTagOf(sp.readerTag.tag, tagsById))) continue;
+        out.push({ text: sp.text, fileId: l.fileId });
       }
       return out;
     } catch { return []; }
   };
-  const learnFromTaps = (plan: ReadonlyArray<{ text: string }>, tags: readonly string[], suggested: string | undefined): void => {
+  const learnFromTaps = (plan: ReadonlyArray<{ text: string; fileId: string }>, tags: readonly string[], suggested: string | undefined): void => {
     try {
       const tagsById = new Map(listTags(root).map(t => [t.id, t]));
-      for (const { text } of plan) for (const tag of tags) {
-        if (lockedTagOf(tag, tagsById)) continue;
-        learnFromTap(tag, text, root, suggested === undefined ? 'picked' : tag === suggested ? 'accepted' : 'corrected');
+      // A tap that names any locked-area tag teaches nothing for the line, the everyday tags in it included.
+      if (tags.some(tag => lockedTagOf(tag, tagsById))) return;
+      for (const { text, fileId } of plan) for (const tag of tags) {
+        learnFromTap(tag, text, root, suggested === undefined ? 'picked' : tag === suggested ? 'accepted' : 'corrected', fileId);
       }
     } catch { /* fail closed for learning: no lesson, and the filing stands */ }
   };
@@ -1601,11 +1653,21 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
     note: (id) => { const f = listContext(root).find(x => x.id === id); return f ? { share: f.share, kind: f.kind } : null; },
     decisions: () => ({ ...loadState(root).state.user }) as unknown as Record<string, Record<string, unknown> | null>,
     copiesOf: (fileId, key) => reviewQueueFull(100_000).items.find(x => x.fileId === fileId && x.key === key)?.also?.map(c => ({ fileId: c.fileId, key: c.key })) ?? [],
-    putDecisions: (items) => { safe(() => recordUserMany(root, items as Parameters<typeof recordUserMany>[1])); startSweep(); },
+    putDecisions: (items) => { try { safe(() => recordAnswers(root, items as Parameters<typeof recordUserMany>[1], { refuse: 'all' })); } finally { pruneLessons(root); } startSweep(); },
     fail: (status, message) => new HttpError(status, message),
   });
 
+  /**
+   * The routes that can take away what a taught line stood on (its note, its sharing level or area, the line,
+   * the person's decision on it). After each, every lesson whose source no longer stands is dropped (context/lessons.ts), whatever the
+   * route answered.
+   */
+  const LESSON_ROUTES = new Set(['/api/span/set', '/api/review/decide', '/api/review/decide-batch', '/api/review/keep-note-private', '/api/review/file-phones', '/api/me/share', '/api/me/silo', '/api/me/trash', '/api/tidy/trash', '/api/helper/rule-undo', '/api/import/confirm-undo', '/api/import/confirm-area', '/api/tags/create', '/api/demo/load', '/api/demo/reset']);
   async function api(route: string, body: Record<string, unknown>, sid: string | null = null): Promise<unknown> {
+    try { return await apiRoute(route, body, sid); } finally { if (LESSON_ROUTES.has(route)) pruneLessons(root); }
+  }
+
+  async function apiRoute(route: string, body: Record<string, unknown>, sid: string | null = null): Promise<unknown> {
     if (REPROOF_ROUTES.has(route)) await needYou(body, GUARD_REPROOF_ROUTES.has(route) ? 'Touch ID did not confirm it, so nothing changed.' : route === '/api/backup' ? 'Touch ID did not confirm it, so no backup was made.' : route === '/api/chest/reveal' ? 'Touch ID did not confirm it, so the value stays hidden.' : route === '/api/wishlist/share' ? 'Touch ID did not confirm it, so the wish was not changed and nothing was sent.' : route === '/api/helper/rule' ? 'Touch ID did not confirm it, so the standing rule was not changed.' : 'Touch ID did not confirm it, so no app was connected.', GUARD_REPROOF_ROUTES.has(route));
     // A vault that is not encrypted has no passphrase to ask for, and its files are open to any program of this account anyway: there
     // only Touch ID, where it is on. An encrypted vault: Touch ID where it is on, otherwise the passphrase. A status that cannot be read asks.
@@ -1929,8 +1991,11 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       }
       case '/api/me/paste': {
         soon();
-        const files = safe(() => addPaste({ text: str(body.text, 'text', 200_000), split: body.split === true, share: share(body.share) }, root));
-        return { added: files.length };
+        const text = str(body.text, 'text', 200_000);
+        const files = safe(() => addPaste({ text, split: body.split === true, share: share(body.share) }, root));
+        // Lines a split did not keep are counted and said (`notice`, shown by the page's api).
+        const notice = body.split === true ? splitNotice(splitReport(text.replace(/\r\n?/g, '\n').trim())) : null;
+        return { added: files.length, ...(notice ? { notice } : {}) };
       }
       case '/api/me/upload': {
         soon();
@@ -2012,7 +2077,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         if (only !== null && !isSilo(only)) throw new HttpError(400, 'unknown area');
         const li = importListFailed ? null : readLastImport(root);
         const ready = offerReady(li);
-        const areas = ready ? sortedAreas(analyzeVault(root), new Set(li!.ids)).filter(a => only === null || a.area === only) : [];
+        const areas = ready ? sortedAreas(analyzeVault(root), new Set(li!.ids), trashKeptPrivate()).filter(a => only === null || a.area === only) : [];
         return {
           ready, sorting: sorting.running, error: sorting.error, imported: !!li,
           areas: areas.map(a => ({ area: a.area, label: a.label, count: a.count, examples: a.examples, sig: a.sig, oneTap: a.oneTap, ...(only !== null ? { lines: a.lines.map(l => ({ fileId: l.fileId, key: l.key, text: maskLine(l.text, 300) })) } : {}) })),
@@ -2025,17 +2090,22 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         if (!isSilo(area) || SILO_INFO[area].posture === 'locked') throw new HttpError(400, 'Only an everyday area can be confirmed here.');
         const sig = str(body.sig, 'fingerprint', 64);
         const li = importListFailed ? null : readLastImport(root);
-        const found = offerReady(li) ? sortedAreas(analyzeVault(root), new Set(li!.ids)).find(a => a.area === area) : undefined;
+        const found = offerReady(li) ? sortedAreas(analyzeVault(root), new Set(li!.ids), trashKeptPrivate()).find(a => a.area === area) : undefined;
         // An area that needs care is filed one line at a time; one line names itself, and must be on offer in that area now.
         const asked = Array.isArray(body.lines) ? body.lines.map((l: unknown) => { const o = obj(l); return { fileId: str(o.fileId, 'note', 200), key: str(o.key, 'sentence', 80) }; }) : null;
         if (!oneTapArea(area) && (!asked || asked.length !== 1)) throw new HttpError(400, `Lines in ${SILO_INFO[area].label} are filed one by one on the Review page.`);
         if (asked && asked.length !== 1) throw new HttpError(400, 'send one line');
         if (!found || found.sig !== sig) throw new HttpError(409, 'What Shrugbit sorted into this area changed since you looked, so nothing was filed. Look again.');
-        const take = asked ? found.lines.filter(l => l.fileId === asked[0].fileId && l.key === asked[0].key) : found.lines;
-        if (!take.length) throw new HttpError(409, 'That line is not waiting in this area any more, so nothing was filed. Look again.');
+        const offered = asked ? found.lines.filter(l => l.fileId === asked[0].fileId && l.key === asked[0].key) : found.lines;
+        if (!offered.length) throw new HttpError(409, 'That line is not waiting in this area any more, so nothing was filed. Look again.');
+        // A line whose words appear again in its note with a copy that may be private is not filed by this tap; it is said.
+        const dupOut = refusedAnswers(root, offered.map(l => ({ fileId: l.fileId, key: l.key, d: { area } })));
+        const take = offered.filter((_, i) => !dupOut.has(i));
+        if (!take.length) throw new HttpError(409, ONE_ANSWER_REFUSED);
+        const dupNotice = dupOut.size ? `${dupOut.size} ${dupOut.size === 1 ? 'line was' : 'lines were'} not filed: ${dupOut.size === 1 ? 'its words appear' : 'their words appear'} again in the same note, and one copy may be private. Answer ${dupOut.size === 1 ? 'it' : 'them'} on the note's page.` : null;
         const at = new Date();
         // The area only: the subtopic and any tag stay the model's, so subtopic, lane and tag apps keep waiting.
-        try { recordUserMany(root, take.map(l => ({ fileId: l.fileId, key: l.key, d: { area } })), at); } catch (e) {
+        try { recordAnswers(root, take.map(l => ({ fileId: l.fileId, key: l.key, d: { area } })), { refuse: 'all', now: at }); } catch (e) {
           // The save can fail after the area was stored (its log of decisions refused the line). Nothing stays filed that way.
           const keys = new Set(take.map(l => l.key));
           if (Object.entries(loadState(root).state.user).some(([k, d]) => keys.has(k) && d.area === area && d.at === at.toISOString())) {
@@ -2064,12 +2134,13 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           throw new HttpError(500, `The confirmation could not be written to your log, so it was taken back: ${(e as Error).message}`);
         }
         // No sorting pass is started: a line the person filed needs no model, and the next tap must not wait behind one.
-        return { filed: take.length, area, at: at.toISOString() };
+        return { filed: take.length, area, at: at.toISOString(), ...(dupNotice ? { notice: dupNotice } : {}) };
       }
       case '/api/import/confirmed': {
         // The confirmations the person can still undo, newest first: each one's lines still filed exactly as that tap filed them.
         const counts = confirmedCounts();
-        const items = readAccess(root, 5000).filter(e => e.vendor === 'you' && e.grantId === null && e.action.startsWith(CONFIRM_ACTION) && typeof e.ids[1] === 'string')
+        // The whole log, never its last few thousand entries: an app's own reads must not push a confirmation out of reach.
+        const items = readAccess(root, Number.MAX_SAFE_INTEGER).filter(e => e.vendor === 'you' && e.grantId === null && e.action.startsWith(CONFIRM_ACTION) && typeof e.ids[1] === 'string')
           .map(e => { const label = e.action.slice(CONFIRM_ACTION.length); const area = SILOS.find(x => SILO_INFO[x].label === label); return area ? { area, label, at: e.ids[1], count: counts.get(`${area}|${e.ids[1]}`)?.length ?? 0 } : null; })
           .filter((x): x is { area: Silo; label: string; at: string; count: number } => !!x && x.count > 0);
         return { items };
@@ -2080,7 +2151,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const area = str(body.area, 'area', 20);
         const at = str(body.at, 'time', 40);
         if (!isSilo(area)) throw new HttpError(400, 'unknown area');
-        const logged = readAccess(root, 5000).some(e => e.vendor === 'you' && e.grantId === null && e.action === `${CONFIRM_ACTION}${SILO_INFO[area].label}` && e.ids[1] === at);
+        const logged = readAccess(root, Number.MAX_SAFE_INTEGER).some(e => e.vendor === 'you' && e.grantId === null && e.action === `${CONFIRM_ACTION}${SILO_INFO[area].label}` && e.ids[1] === at);
         const lines = logged ? confirmedCounts().get(`${area}|${at}`) ?? [] : [];
         if (!lines.length) throw new HttpError(404, 'Nothing from that confirmation is left to undo.');
         safe(() => recordUserMany(root, lines.map(l => ({ ...l, d: null }))));
@@ -2244,7 +2315,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const siloRaw = body.silo === undefined || body.silo === '' ? undefined : str(body.silo, 'silo', 20);
         if (siloRaw !== undefined && !isSilo(siloRaw)) throw new HttpError(400, 'unknown silo');
         const sub = body.sub === undefined || body.sub === '' ? undefined : str(body.sub, 'bucket', 50);
-        safe(() => recordUser(root, fileId, key, { ...(siloRaw ? { silo: siloRaw as Silo } : {}), ...(sub ? { sub } : {}), ...(body.release === true ? { release: true } : {}) }));
+        // The answer covers every copy of this sentence in the note; refused (409, nothing filed) when one may be private.
+        safe(() => recordAnswers(root, [{ fileId, key, d: { ...(siloRaw ? { silo: siloRaw as Silo } : {}), ...(sub ? { sub } : {}), ...(body.release === true ? { release: true } : {}) } }], { refuse: 'all' }));
         const after = analyzeFile(listContext(root).find(x => x.id === fileId)!, root).byKey.get(key)!;
         return { silo: after.silo, bucket: after.bucket, state: after.state, why: after.why };
       }
@@ -2489,6 +2561,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         return { suggestions: out, mode: r.mode, fallback: r.fallback ?? null };
       }
       case '/api/tags/create': {
+        // (silent-drop class): what the caps and the checks below did not keep is said in `notice`.
+        const sentTicks = Array.isArray(body.confirmed) ? body.confirmed.length : 0;
+        const sentTyped = (Array.isArray(body.examples) ? body.examples : []).filter((e: unknown) => typeof e === 'string').length;
         const confirmed = (Array.isArray(body.confirmed) ? body.confirmed : []).slice(0, 30).map((c: unknown) => { const o = obj(c); return { fileId: str(o.fileId, 'note', 200), key: str(o.key, 'sentence', 80) }; });
         const files = new Map(listContext(root).map(f => [f.id, f]));
         const spans = confirmed.map((c: { fileId: string; key: string }) => { const f = files.get(c.fileId); return f ? { f, s: analyzeFile(f, root).byKey.get(c.key) } : null; }).filter((x: unknown): x is { f: ContextFile; s: SpanView } => !!x && !!(x as { s?: SpanView }).s);
@@ -2502,15 +2577,24 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         // Into a tag of an everyday area, never a line with any sign of a private area (the shared definition,
         // sentinel/private-sign.ts); a tag of a locked area keeps decision D24's rule (a line locked in another locked area is skipped).
         const tickTags = new Map(listTags(root).map(t => [t.id, t]));
-        const allowed = spans.filter(x => tagTickBlock(x.s, chosen) === null && (SILO_INFO[chosen].posture === 'locked' || !privateSignOf(x.s, tickTags)));
+        const signOk = spans.filter(x => tagTickBlock(x.s, chosen) === null && (SILO_INFO[chosen].posture === 'locked' || !privateSignOf(x.s, tickTags)));
+        // A ticked line whose words appear again in its note with a copy that may be private is not filed by the tick.
+        const dupOut = refusedAnswers(root, signOk.map(x => ({ fileId: x.f.id, key: x.s.key, d: { silo: chosen } })));
+        const allowed = signOk.filter((_, i) => !dupOut.has(i));
         // An area the product proposed files nothing by itself until the person confirms or changes it (/api/tags/area).
         const tag = safe(() => createTag({ name: str(body.name, 'name', 40), description: str(body.description ?? '', 'description', 200), silo: chosen, examples: [...allowed.map(x => x.s.text), ...typed], proposed: !picked }, root));
-        try { saved(() => recordUserMany(root, allowed.map(x => ({ fileId: x.f.id, key: x.s.key, d: { silo: chosen, sub: tag.id } })))); } catch (e) {
+        try { saved(() => recordAnswers(root, allowed.map(x => ({ fileId: x.f.id, key: x.s.key, d: { silo: chosen, sub: tag.id } })), { refuse: 'all' })); } catch (e) {
           try { deleteTag(tag.id, root); } catch { /* it stays, with no line filed under it */ } // "nothing was changed" includes the tag
           throw e;
         }
         startSweep({ resortAll: true });
-        return { tag, confirmed: allowed.length, skipped: spans.length - allowed.length };
+        const said: string[] = [];
+        if (sentTyped > typed.length) said.push(`Only the first ${typed.length} of the ${sentTyped} example sentences you typed were kept.`);
+        if (sentTicks > confirmed.length) said.push(`Only the first ${confirmed.length} of the ${sentTicks} lines you ticked were read; file the others on the Review page.`);
+        if (confirmed.length > spans.length) said.push(`${confirmed.length - spans.length} ticked ${confirmed.length - spans.length === 1 ? 'line was' : 'lines were'} no longer in your notes and ${confirmed.length - spans.length === 1 ? 'was' : 'were'} not filed.`);
+        if (spans.length > signOk.length) said.push(`${spans.length - signOk.length} ticked ${spans.length - signOk.length === 1 ? 'line was' : 'lines were'} not filed under the tag: ${spans.length - signOk.length === 1 ? 'it is' : 'they are'} kept private or in a protected area.`);
+        if (dupOut.size) said.push(`${dupOut.size} ticked ${dupOut.size === 1 ? 'line was' : 'lines were'} not filed under the tag: ${dupOut.size === 1 ? 'its words appear' : 'their words appear'} again in the same note, and one copy may be private.`);
+        return { tag, confirmed: allowed.length, skipped: spans.length - allowed.length, ...(said.length ? { notice: said.join(' ') } : {}) };
       }
       case '/api/tags/area': {
         // The person's one tap on a tag's area, to confirm the proposal or change it. 
@@ -2525,12 +2609,18 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       }
       case '/api/tags/teach': {
         // Sentences you give a tag (starter or your own) teach it what you mean by it.
-        const examples = (Array.isArray(body.examples) ? body.examples : []).filter((e: unknown): e is string => typeof e === 'string').slice(0, 30);
+        const sent = (Array.isArray(body.examples) ? body.examples : []).filter((e: unknown): e is string => typeof e === 'string');
+        const examples = sent.slice(0, 30);
         if (!examples.length) throw new HttpError(400, 'type at least one example sentence');
-        const t = safe(() => teachTag(str(body.id, 'tag', 60), examples, root));
+        const kept = { letGo: 0 };
+        const t = safe(() => teachTag(str(body.id, 'tag', 60), examples, root, kept));
         // Teaching changes only the tag layer (its signature), not the area sorter: re-tag, do not re-sort areas.
         startSweep();
-        return { tag: t };
+        // (silent-drop class): a tag keeps its last 30 examples; what was not read or was let go is said.
+        const said: string[] = [];
+        if (sent.length > examples.length) said.push(`Only the first ${examples.length} of the ${sent.length} sentences were read.`);
+        if (kept.letGo > 0) said.push(`A tag keeps its last 30 examples, so ${kept.letGo} older ${kept.letGo === 1 ? 'example was' : 'examples were'} let go.`);
+        return { tag: t, ...(said.length ? { notice: said.join(' ') } : {}) };
       }
       case '/api/tags/delete': {
         // The lines the person ticked into the tag are kept private first (never left to the area's starter tag), and
@@ -2538,7 +2628,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const r = safe(() => deleteOwnTag(root, str(body.id, 'tag', 60)));
         if (!r.deleted) throw new HttpError(404, 'no such tag');
         startSweep({ resortAll: true });
-        return { ok: true, held: r.held };
+        // (silent-drop class): the lines kept private are said, so the person files them again.
+        return { ok: true, held: r.held, ...(r.held > 0 ? { notice: `${r.held} ${r.held === 1 ? 'line' : 'lines'} you had filed under this tag ${r.held === 1 ? 'is' : 'are'} kept private now, read by no app. File ${r.held === 1 ? 'it' : 'them'} again on the Review page.` } : {}) };
       }
       case '/api/tags/strictness': {
         safe(() => setStrictness(str(body.value, 'strictness', 20) as Strictness, root));
@@ -2596,7 +2687,10 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           catch { throw new HttpError(503, 'Shrugbit could not change and record this setting, so automatic filing is off. Nothing else changed.'); }
         } else {
           try { turnOffAutomaticFiling(root); }
-          catch { throw new HttpError(503, 'Shrugbit turned automatic filing off but could not record the change in your Ledger.'); }
+          catch (e) {
+            if (e instanceof AutomaticFilingNotSaved) throw new HttpError(503, 'Shrugbit could not save the change. Automatic filing is paused in this window, and Shrugbit keeps trying to save it off; until that works, an app connected through another Shrugbit process may still get lines it filed, and it may start again if Shrugbit restarts. Make room or fix the folder, then turn it off again.');
+            throw new HttpError(503, 'Shrugbit turned automatic filing off but could not record the change in your Ledger.');
+          }
         }
         startSweep({});
         return tagsView();
@@ -2662,7 +2756,7 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           const hold = body.hold === true;
           if (hold ? body.tags !== undefined : !(Array.isArray(body.tags) && body.tags.length === 1 && body.tags[0] === card.choice.tag)) throw new HttpError(400, 'a quick start card is filed under its own tag, or kept private');
           const cards = helperCardsOf(asked, hold ? null : [card.choice.tag]);
-          safe(() => recordUserMany(root, asked.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d: hold ? { hold: true } : { tags: [card.choice.tag] } }))));
+          safe(() => recordAnswers(root, asked.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d: hold ? { hold: true } : { tags: [card.choice.tag] } })), { refuse: 'all' }));
           noteHelperCards(root, cards);
           startSweep();
           return { filed: asked.length, left: reviewQueue(1000).length };
@@ -2672,12 +2766,16 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           if (body.hold === true || body.tags !== undefined) throw new HttpError(400, 'send either a suggested tag or tags, not both');
           const col = reviewGrid().columns.find(c => c.approve && c.tag === tag);
           const ok = new Set((col?.lines ?? []).map(l => `${l.fileId}|${l.key}`));
-          const take = asked.filter((a: { fileId: string; key: string }) => ok.has(`${a.fileId}|${a.key}`));
+          const inColumn = asked.filter((a: { fileId: string; key: string }) => ok.has(`${a.fileId}|${a.key}`));
+          // A ticked line whose words appear again in its note with a copy that may be private is skipped and keeps waiting.
+          const dupOut = refusedAnswers(root, inColumn.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d: { tags: [tag] } })));
+          const take = inColumn.filter((_: unknown, i: number) => !dupOut.has(i));
           const cards = helperCardsOf(take, [tag]);
-          if (take.length) { const plan = learnPlan(take); safe(() => recordUserMany(root, take.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d: { tags: [tag] } })))); learnFromTaps(plan, [tag], tag); }
+          // One tap on a column approves many machine suggestions at once; it teaches nothing (a lesson comes only from a tap on one line).
+          if (take.length) safe(() => recordAnswers(root, take.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d: { tags: [tag] } })), { refuse: 'all' }));
           noteHelperCards(root, cards);
           startSweep();
-          return { filed: take.length, skipped: asked.length - take.length };
+          return { filed: take.length, skipped: asked.length - take.length, ...(dupOut.size ? { notice: `${dupOut.size} ticked ${dupOut.size === 1 ? 'line was' : 'lines were'} not filed: ${dupOut.size === 1 ? 'its words appear' : 'their words appear'} again in the same note, and one copy may be private. Answer ${dupOut.size === 1 ? 'it' : 'them'} on its own card.` } : {}) };
         }
         const together = reviewQueueFull(1000).batches.find(b => asked.every((a: { fileId: string; key: string }) => b.lines.some(l => l.fileId === a.fileId && l.key === a.key)));
         if (!together) throw new HttpError(409, 'Those lines no longer wait together. Answer them one by one.');
@@ -2690,9 +2788,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           d = { tags: chosen };
         }
         const cards = helperCardsOf(asked, d && Array.isArray(d.tags) ? d.tags : null);
-        const plan = learnPlan(asked);
-        safe(() => recordUserMany(root, asked.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d }))));
-        if (d && Array.isArray(d.tags)) learnFromTaps(plan, d.tags, undefined);
+        // An answer for several lines together teaches nothing (a lesson comes only from a tap on one line).
+        safe(() => recordAnswers(root, asked.map((a: { fileId: string; key: string }) => ({ fileId: a.fileId, key: a.key, d })), { refuse: 'all' }));
         noteHelperCards(root, cards);
         startSweep();
         return { filed: asked.length, left: reviewQueue(1000).length };
@@ -2700,12 +2797,15 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
       case '/api/review/file-phones': {
         // Only lines that qualify right now are filed, each in the area the sorter put it in: what the page sent is a request.
         const asked = new Set((Array.isArray(body.lines) ? body.lines : []).slice(0, 1000).map((l: unknown) => { const o = obj(l); return `${str(o.fileId, 'note', 200)}|${str(o.key, 'sentence', 80)}`; }));
-        const lines = phoneOnlyLines().filter(x => asked.has(`${x.fileId}|${x.key}`));
+        const askedLines = phoneOnlyLines().filter(x => asked.has(`${x.fileId}|${x.key}`));
+        // A phone line whose words appear again in its note with a copy that may be private is not filed; it is said.
+        const dupOut = refusedAnswers(root, askedLines.map(x => ({ fileId: x.fileId, key: x.key, d: { silo: x.silo } })));
+        const lines = askedLines.filter((_, i) => !dupOut.has(i));
         // Marked as a bulk answer (state.ts UserDecision.bulk): with strict filing on, the tag such an area stands for waits for a tap on the
         // line's own card (analyze.ts tagsFor, the strict-filing choke point); apps given areas read it as before.
-        if (lines.length) safe(() => recordUserMany(root, lines.map(x => ({ fileId: x.fileId, key: x.key, d: { silo: x.silo, sub: x.sub, bulk: true as const } }))));
+        if (lines.length) safe(() => recordAnswers(root, lines.map(x => ({ fileId: x.fileId, key: x.key, d: { silo: x.silo, sub: x.sub, bulk: true as const } })), { refuse: 'all' }));
         startSweep();
-        return { filed: lines.length };
+        return { filed: lines.length, ...(dupOut.size ? { notice: `${dupOut.size} ${dupOut.size === 1 ? 'line was' : 'lines were'} not filed: ${dupOut.size === 1 ? 'its words appear' : 'their words appear'} again in the same note, and one copy may be private. Answer ${dupOut.size === 1 ? 'it' : 'them'} on the note's page.` } : {}) };
       }
       case '/api/review/nothing-to-file/back': {
         // One tap brings a "nothing to file" line back as a normal card. Nothing is filed; only the person's page may ask.
@@ -2752,10 +2852,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         // the plain one: refused under a tag or an area; "Keep private" still covers it.
         if (body.hold !== true) {
           const tagsById = new Map(listTags(root).map(t => [t.id, t]));
-          for (const k of keys) {
-            const occ = analysis.spans.filter(s => s.key === k && s.unit !== 'heading');
-            if (occ.length > 1 && (occ.some(s => privateSignOf(s, tagsById)) || noteShowsLock(analysis))) throw new HttpError(409, 'This sentence appears more than once in the note, and one copy may be private. Keep it private, or edit the note so each copy can be answered on its own. Nothing was filed.');
-          }
+          // The shared rule (sentinel/one-answer.ts), the same one every other writer of an answer uses.
+          if (keys.some(k => !oneAnswerCoversAll(analysis, k, tagsById))) throw new HttpError(409, ONE_ANSWER_REFUSED);
         }
         // The copies of this line in other notes that its question stood for (and said so): the same answer for each. F3:
         // never a copy that shows a sign of a private area, or whose note shows a lock anywhere; each such copy comes back as its own card.
@@ -2771,15 +2869,16 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           const chosen = body.tags.filter((t: unknown): t is string => typeof t === 'string');
           if (!chosen.length || chosen.length > 3 || chosen.some((t: string) => !known.has(t))) throw new HttpError(400, 'unknown tag');
           mustWait();
-          const plan = learnPlan(keys.map(k => ({ fileId, key: k })));
-          safe(() => recordUserMany(root, all({ tags: chosen })));
+          // Only a tap that answers one line teaches; a card standing for several lines (a batch) teaches nothing.
+          const plan = keys.length === 1 ? learnPlan(keys.map(k => ({ fileId, key: k }))) : [];
+          safe(() => recordAnswers(root, all({ tags: chosen }), { refuse: 'all' }));
           learnFromTaps(plan, chosen, here?.suggest?.tag);
         } else {
           const bucket = str(body.bucket, 'tag', 60);
           if (!isBucket(bucket)) throw new HttpError(400, 'unknown tag');
           mustWait();
           const [silo, sub] = bucket.split('/') as [Silo, string];
-          safe(() => recordUserMany(root, all({ silo, sub })));
+          safe(() => recordAnswers(root, all({ silo, sub }), { refuse: 'all' }));
         }
         noteHelperCards(root, cards);
         startSweep();
@@ -2789,7 +2888,10 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         return { names: ownerNames(root) };
       case '/api/owner/set': {
         const names = typeof body.names === 'string' ? body.names.split(',') : [];
-        return { names: safe(() => setOwnerNames(names.slice(0, 10), root)) };
+        // (silent-drop class): every name typed is read (up to 1,000 entries); more than three different names is refused
+        // with a plain sentence (setOwnerNames), never cut to the first ten in silence.
+        if (names.length > 1000) throw new HttpError(400, 'give at most three names');
+        return { names: safe(() => setOwnerNames(names, root)) };
       }
       case '/api/tidy/list': {
         // Copies, one-offs that have passed, and notes with nothing lasting: offered, never removed without the person.
@@ -2881,17 +2983,23 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
         const grantId = str(body.grantId, 'connection', 40);
         const grant = loadGrants(root).find(g => g.id === grantId);
         if (!grant) throw new HttpError(404, 'not found');
-        const lines = (Array.isArray(body.lines) ? body.lines : []).filter((x): x is string => typeof x === 'string').map(x => x.trim()).filter(Boolean).slice(0, 50);
+        const sentLines = (Array.isArray(body.lines) ? body.lines : []).filter((x): x is string => typeof x === 'string').map(x => x.trim()).filter(Boolean);
+        const lines = sentLines.slice(0, 50);
         if (lines.length === 0) throw new HttpError(400, 'choose at least one line');
         const level = body.share === 'private' ? 'private' : 'personal';
-        let added = 0;
+        let added = 0, long = 0;
         for (const text of lines) {
-          if (text.length > 300) continue;
+          if (text.length > 300) { long++; continue; }
           const clean = text.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '');
           addItem({ kind: inferKind('', {}, clean), text: clean, share: level, source: `slice:${grant.vendor}`.slice(0, 60) }, root);
           added++;
         }
-        return { added };
+        // (silent-drop class): lines past the first 50, lines over 300 characters and a share level other than asked are said.
+        const said: string[] = [];
+        if (sentLines.length > lines.length) said.push(`Only the first 50 of the ${sentLines.length} lines were read.`);
+        if (long) said.push(`${long} ${long === 1 ? 'line is' : 'lines are'} over 300 characters and ${long === 1 ? 'was' : 'were'} not copied.`);
+        if (typeof body.share === 'string' && body.share !== level) said.push(`They were saved as ${level}, not ${body.share.slice(0, 20)}.`);
+        return { added, ...(said.length ? { notice: said.join(' ') } : {}) };
       }
       case '/api/tour/add': {
         madeUp();
@@ -3347,7 +3455,9 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           res.end(keyPage('Opening Shrugbit', `One moment. If nothing happens, <a href="${next.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">continue</a>.`, { host: ownHost!, to: next }));
           return;
         }
-        if (!hasLocalKey(req, opts.port, localKey)) {
+        // The key counts only on the own host: a browser sends it nowhere else, so the same key with Host
+        // localhost:<port>, 127.0.0.1:<port> or [::1]:<port> is a program that copied it, and is refused like no key at all.
+        if ((req.headers.host ?? '').toLowerCase() !== ownHost || !hasLocalKey(req, opts.port, localKey)) {
           if (req.method === 'GET' && !url.pathname.startsWith('/api/')) {
             // No script and no own-host name on any page for a browser without the key: it says how to get in, nothing more.
             const stale = (req.headers.host ?? '').toLowerCase() !== ownHost && /(?:^|;\s*)shrugbit_local_/.test(req.headers.cookie ?? '');
@@ -3495,8 +3605,8 @@ export function createUiServer(opts: { port: number; mcpPort: number; root?: str
           return;
         }
         if (req.method === 'POST' && url.pathname === '/oauth/register') {
-          // Counted per address as well as in all: one stranger's 30 registrations an hour, with no
-          // credential, stopped the owner connecting any new app. Now one address gets 30 an hour (as everyone together did before); all together, 300.
+          // Registration counts nothing and stores nothing: the client id is the registration itself, signed, and an app is kept
+          // only after the owner approves it, so no stranger can use up a limit and stop the owner connecting a new app.
           const source = requestSource(req);
           if (!registrations.allowed(source, Date.now())) return json(res, 429, { error: 'too_many_requests', error_description: 'too many registrations; try again later' });
           let body: Record<string, unknown>;

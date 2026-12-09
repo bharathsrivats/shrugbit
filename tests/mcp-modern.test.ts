@@ -8,6 +8,7 @@ import { addItem, listContext, updateItem } from '../src/context/vault.js';
 import { createGrant } from '../src/connect/grants.js';
 import { startMcpHttp } from '../src/connect/mcp-http.js';
 import { resetRateLimits } from '../src/connect/mcp.js';
+import { sortAllLikePlacement } from './helpers/sort-like-placement.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-mcp-modern-'));
 let server: http.Server;
@@ -20,6 +21,8 @@ beforeAll(async () => {
   resetRateLimits();
   addItem({ kind: 'about', text: 'MODERN-PLANTED-7781: favorite editor is Helix.', share: 'personal' }, root);
   for (const f of listContext(root)) updateItem(f.id, { silo: 'interests', siloBy: 'user' }, root);
+  // The placement alone no longer shares a line; the sorter's filing of each line in the same area does, as it would.
+  sortAllLikePlacement(root);
   token = createGrant({ vendor: 'Modern client', kinds: ['about'], shares: ['personal'] }, root).token;
   const s = await startMcpHttp({ port: 0, root });
   server = s.server;

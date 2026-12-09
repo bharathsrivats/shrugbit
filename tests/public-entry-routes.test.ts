@@ -30,6 +30,7 @@ import { ConnectionWindow, WINDOW_MS } from '../src/phone/window.js';
 import { PUBLIC_ROUTES, REGISTER_REQUESTS_PER_MINUTE, TOKEN_REQUESTS_PER_MINUTE, createPublicEntry } from '../src/phone/public-entry.js';
 import { passphraseOpens } from '../src/phone/passphrase-check.js';
 import { freePort } from './helpers/ports.js';
+import { ownHostOf, ownOriginOf } from './helpers/own-host-open.js';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrugbit-public-entry-'));
 const PASS = 'copper lantern orbit meadow sixty';
@@ -445,10 +446,10 @@ describe('guessing the passphrase', () => {
   it('none of it locks the owner out of Shrugbit on the Mac: the vault stays open and the app answers', async () => {
     expect(vaultStatus(root).unlocked).toBe(true);
     expect(fs.existsSync(path.join(root, '.locked'))).toBe(false);
-    const get = (p: string) => new Promise<number>((res, rej) => http.get({ host: '127.0.0.1', port: uiPort, path: p, headers: { Host: `127.0.0.1:${uiPort}`, Cookie: uiCookie } }, r => { r.resume(); res(r.statusCode ?? 0); }).on('error', rej));
+    const get = (p: string) => new Promise<number>((res, rej) => http.get({ host: '127.0.0.1', port: uiPort, path: p, headers: { Host: ownHostOf(root, uiPort), Cookie: uiCookie } }, r => { r.resume(); res(r.statusCode ?? 0); }).on('error', rej));
     expect(await get('/')).toBe(200);
     expect(await get('/chest')).toBe(200);
-    const unlock = await req('POST', '/api/vault/unlock', { to: uiPort, host: `127.0.0.1:${uiPort}`, origin: `http://127.0.0.1:${uiPort}`, cookie: uiCookie, body: { secret: PASS } });
+    const unlock = await req('POST', '/api/vault/unlock', { to: uiPort, host: ownHostOf(root, uiPort), origin: ownOriginOf(root, uiPort), cookie: uiCookie, body: { secret: PASS } });
     expect(unlock.status).toBe(200);
   });
 

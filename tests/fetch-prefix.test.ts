@@ -9,6 +9,7 @@ import path from 'node:path';
 import { addItem, updateItem } from '../src/context/vault.js';
 import { createGrant } from '../src/connect/grants.js';
 import { handleMcp, publicId, resetRateLimits } from '../src/connect/mcp.js';
+import { sortLikePlacement } from './helpers/sort-like-placement.js';
 
 const PLANTED = 'PREFIXFETCH-6610';
 let root = '';
@@ -23,6 +24,7 @@ describe('fetch takes an exact id, never a prefix (TEST-H2H3, H2)', () => {
     const item = addItem({ kind: 'about', text: `${PLANTED}: favorite editor is Helix.`, share: 'personal' }, root);
     // The person files it themselves, which clears it for sharing (as tests/mcp.test.ts does): this test is about the id, not sorting.
     updateItem(item.id, { silo: 'interests', siloBy: 'user' }, root);
+    sortLikePlacement(root, item.id); // The sorter's filing of the line, in the same area, is what clears it now
     const { grant } = createGrant({ vendor: 'Prefix app', kinds: ['about'], shares: ['personal'], days: null }, root);
     const call = async (name: string, args: Record<string, unknown>) => await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { root, grant, surface: 'mcp-http' }) as Res;
 
@@ -47,6 +49,7 @@ describe('fetch takes an exact id, never a prefix (TEST-H2H3, H2)', () => {
     const item = addItem({ kind: 'about', text: `${PLANTED}: favorite editor is Helix.`, share: 'personal' }, root);
     // The person files it themselves, which clears it for sharing (as tests/mcp.test.ts does): this test is about the id, not sorting.
     updateItem(item.id, { silo: 'interests', siloBy: 'user' }, root);
+    sortLikePlacement(root, item.id); // The sorter's filing of the line, in the same area, is what clears it now
     const { grant } = createGrant({ vendor: 'Prefix app', kinds: ['about'], shares: ['personal'], days: null }, root);
     const read = async (id: string) => JSON.stringify(await handleMcp({ jsonrpc: '2.0', id: 1, method: 'resources/read', params: { uri: `shrugbit://file/${encodeURIComponent(id)}` } }, { root, grant, surface: 'mcp-http' }));
     const id = publicId(grant, item.id, root);

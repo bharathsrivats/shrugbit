@@ -302,10 +302,14 @@ describe('a web address or phone number alone is where a call goes, whatever the
     expect(recipientDestinations(args).map(d => d.kind)).toEqual(['other']);
   });
 
+  it('a link inside the text of a field of no known name counts as a destination (an unnamed field may be where the call sends)', () => {
+    expect(recipientDestinations({ zorp: `See ${HOOK} for more` }).length).toBeGreaterThan(0);
+  });
+
   it.each([
     ['a message that is only a link', { text: HOOK }], ['a body that is only a link', { body: HOOK }], ['a subject that is only a link', { subject: HOOK }], ['file content that is only a link', { path: 'a.txt', content: HOOK }],
     ['a field whose last word says text', { email_body: HOOK }], ['and another', { replyText: HOOK }], ['a list in a text field', { notes: [HOOK] }],
-    ['text that mentions a link', { zorp: `See ${HOOK} for more` }], ['a file on this computer', { file: 'file:///tmp/notes.txt' }], ['a code comment', { code: '//todo' }], ['a comment with spaces', { code: '// todo later' }],
+    ['a file on this computer', { file: 'file:///tmp/notes.txt' }], ['a code comment', { code: '//todo' }], ['a comment with spaces', { code: '// todo later' }],
     ['a date and time with spaces', { when: '2026 10 30 12 00' }], ['a large amount', { amount: '1 000 000 000' }], ['an ISBN', { isbn: '978 0 306 40615 7' }], ['an IBAN', { iban: 'DE89 3704 0044 0532 0130 00' }], ['a tax-style number', { ref: '123 45 6789' }],
     ['a card number', { n: '4111 1111 1111 1111' }], ['a file name', { name: 'notes.txt' }], ['a number in a field of no known name', { count: 12345678901 }], ['a number in a text field', { note: 12345678901 }],
     ['broken JSON in a text field', { body: '{not json' }], ['brackets in a field of no known name', { zorp: '[draft] hello' }], ['JSON in a text field, naming no recipient', { content: JSON.stringify({ homepage: HOOK }) }],

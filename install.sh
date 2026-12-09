@@ -13,10 +13,10 @@
 # files from nodejs.org).
 #
 # Usage:
-# sh install.sh # from the folder this script is in (a checkout)
-# sh install.sh --from shrugbit-0.1.0.tar.gz # from a local archive
-# sh install.sh --from https://.../shrugbit-0.1.0.tar.gz --sha256 <64 hex characters>
-# SHRUGBIT_INSTALL_DIR=/path/to/dir sh install.sh # somewhere other than ~/Shrugbit
+#   sh install.sh                                    # from the folder this script is in (a checkout)
+#   sh install.sh --from shrugbit-0.1.0.tar.gz          # from a local archive
+#   sh install.sh --from https://.../shrugbit-0.1.0.tar.gz --sha256 <64 hex characters>
+#   SHRUGBIT_INSTALL_DIR=/path/to/dir sh install.sh     # somewhere other than ~/Shrugbit
 set -eu
 
 say() { printf '%s\n' "$*"; }
@@ -130,9 +130,9 @@ fi
 # Then exactly one package script runs, on purpose: better-sqlite3's install step ("prebuild-install || node-gyp rebuild"), which
 # fetches the SQLite module's prebuilt file from the package's GitHub release, or else builds it from source. That file is loaded
 # into the process that holds the open vault, and prebuild-install checks no checksum, so its result is checked here:
-# - this computer has a line in packaging/native-sha256.txt (package version, platform, processor, Node ABI): the file is kept
-# only when its SHA-256 is the recorded one; any other file is deleted and the install stops;
-# - it has no line: the module is built from its source here, with the download switched off.
+#   - this computer has a line in packaging/native-sha256.txt (package version, platform, processor, Node ABI): the file is kept
+#     only when its SHA-256 is the recorded one; any other file is deleted and the install stops;
+#   - it has no line: the module is built from its source here, with the download switched off.
 # Settings from the environment that would move where the file comes from (a download host or mirror, a download address, a folder
 # of prebuilt files, another platform or Node) are dropped for this step.
 cd "$BUILD"

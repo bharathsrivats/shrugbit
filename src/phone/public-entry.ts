@@ -35,6 +35,7 @@ import { LANE_METADATA_PATHS, LANE_PATHS, laneMetadataPath, laneOfMetadataPath, 
 import { appendAccess } from '../connect/ledger.js';
 import { ConnectionsDamaged, authenticate, grantActive, loadGrants } from '../connect/grants.js';
 import { keepIdleConnections } from '../keep-alive.js';
+import { hostCheckedByDoor } from '../connect/mcp-http.js';
 import { renderConsent, renderOAuthError, sameNameWarning } from '../ui/oauth.js';
 import { renderAskLink, renderFaceIdEnroll, renderPublicClosed } from '../ui/phone.js';
 import { steadyNow } from '../secure/steady-clock.js';
@@ -225,6 +226,8 @@ export function createPublicEntry(o: PublicEntryOptions): http.Server {
           const meta = lane ? laneMetadataPath(lane) : '/.well-known/oauth-protected-resource';
           return json(res, 401, { error: 'unauthorized' }, { 'WWW-Authenticate': `Bearer resource_metadata="${origin}${meta}"${/^Bearer\s+\S/i.test(auth) ? ', error="invalid_token"' : ''}` });
         }
+        // This door checked the Host above (rightHost); the server it hands to does not listen, so it has no port to check against.
+        hostCheckedByDoor(req);
         o.mcp.emit('request', req, res);
         return;
       }

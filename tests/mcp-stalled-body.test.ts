@@ -60,7 +60,7 @@ async function stalled(port: number, token: string, msg: unknown, during: () => 
   sock.on('data', d => { out += d; });
   const closed = new Promise<void>(r => { sock.on('close', () => r()); sock.on('error', () => r()); });
   await new Promise<void>(r => sock.once('connect', () => r()));
-  sock.write(`POST /mcp HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer ${token}\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n`);
+  sock.write(`POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nAuthorization: Bearer ${token}\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n`);
   await checked;
   during();
   sock.write(body);
@@ -155,7 +155,7 @@ describe('the MCP HTTP server cuts off a client that sends slowly', () => {
     sock.on('data', d => { out += d; });
     const closed = new Promise<void>(r => { sock.on('close', () => r()); sock.on('error', () => r()); });
     await new Promise<void>(r => sock.once('connect', () => r()));
-    sock.write(`POST /mcp HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer ${token}\r\nContent-Type: application/json\r\nContent-Length: 50\r\n\r\n{"jsonrpc"`);
+    sock.write(`POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nAuthorization: Bearer ${token}\r\nContent-Type: application/json\r\nContent-Length: 50\r\n\r\n{"jsonrpc"`);
     await Promise.race([closed, sleep(40_000)]);
     const took = Date.now() - t0;
     sock.destroy();

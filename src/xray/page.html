@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="See what your ChatGPT, Claude or Gemini history holds. Everything is read and counted inside this page, on your device. Nothing is sent anywhere.">
+<title>Shrugbit X-ray: what your AI history holds</title>
+<link rel="icon" href="data:,">
+<style>__STYLE__</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Shrugbit<small>X-ray</small></div>
+    <nav aria-label="Sections">
+      <a href="#drop-section">Check my export</a>
+      <a href="#check">Check this page</a>
+      <a href="#next">What next</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>See what your AI history holds.</h1>
+      <p class="lead">Drop in the export you downloaded from ChatGPT, Claude or Gemini. This page counts the passwords, ID numbers, health and money details, beliefs and hidden instructions in what you wrote. It reads the file on your device and keeps nothing.</p>
+      <p class="offline"><strong>Turn off Wi-Fi now if you like: this page never sends anything</strong></p>
+      <p class="netstate" id="netstate"></p>
+    </section>
+
+    <section id="drop-section" aria-labelledby="drop-title">
+      <h2 id="drop-title" class="vh">Check my export</h2>
+      <button type="button" id="drop" class="dropzone">
+        <span class="dz-main">Drop your export here</span>
+        <span class="dz-sub">or press to choose the .zip you downloaded. The conversations.json from inside it works too.</span>
+      </button>
+      <input id="file-in" class="vh" type="file" multiple accept=".zip,.json,.html,.htm,.md,.markdown,.txt" tabindex="-1" aria-hidden="true">
+      <details class="where">
+        <summary>Where do I get my export?</summary>
+        <dl class="rows">
+          <dt>ChatGPT</dt><dd>Settings, Data controls, Export data. A download link arrives by email.</dd>
+          <dt>Claude</dt><dd>Settings, Privacy, Export data. A download link arrives by email.</dd>
+          <dt>Gemini</dt><dd>Google Takeout, My Activity, only Gemini Apps, format JSON.</dd>
+        </dl>
+      </details>
+      <div id="status" class="status" role="status" aria-live="polite">If nothing happens when you drop your file, this browser is too old or has JavaScript turned off. Try a recent Chrome, Edge, Firefox or Safari (2023 or later). Nothing was sent anywhere.</div>
+    </section>
+
+    <section id="results" hidden aria-labelledby="results-title">
+      <div class="eyebrow">Your result, computed on this device</div>
+      <h2 id="results-title"></h2>
+      <p class="intro" id="summary"></p>
+      <ul class="cats" id="cats"></ul>
+      <p class="fine" id="rest"></p>
+      <details class="notes" id="notes-box" hidden>
+        <summary>Notes from reading the file</summary>
+        <ul id="notes"></ul>
+      </details>
+
+      <div class="cardbox">
+        <h3>Summary card</h3>
+        <p class="fine">Counts and fixed words only: not one word from your export. Made on this device.</p>
+        <img id="card-img" alt="Summary card with counts only">
+        <div class="row">
+          <!--standalone--><button type="button" class="btn primary" id="save-card">Save card as image</button><!--/standalone-->
+          <!--artifact--><button type="button" class="btn primary" id="save-card" hidden>Save card as image</button><!--/artifact-->
+          <button type="button" class="btn" id="copy-counts">Copy the counts</button>
+          <button type="button" class="btn" id="again">Check another file</button>
+        </div>
+        <p class="fine" id="card-note" aria-live="polite"></p>
+        <textarea id="counts-text" class="counts-text" readonly rows="9" hidden aria-label="The counts, to copy"></textarea>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-title">
+      <div class="eyebrow">What next</div>
+      <h2 id="next-title">Keep the useful parts. Lock the rest.</h2>
+      <p class="intro">Shrugbit keeps what AI apps know about you on your own computer. This page only counts. Shrugbit sorts your notes sentence by sentence, asks you about the lines it is unsure of, keeps the passwords and hidden instructions it recognises away from every app, and lets each AI app read only the parts of your life you allow.</p>
+      <p class="muted">Want the rest? The practice playground and the Guard playground are one step back, where you found this page. By design this page names no outside address at all, so it cannot send you, or your export, anywhere.</p>
+    </section>
+
+    <section id="check" aria-labelledby="check-title">
+      <div class="eyebrow">Check this page</div>
+      <h2 id="check-title">You do not have to trust us. Check.</h2>
+      <!--standalone--><details>
+        <summary>Turn off the network</summary>
+        <p>Save this page (File, Save Page As), turn off Wi-Fi, open the saved file and drop your export in. Everything works the same, because nothing here needs the network.</p>
+      </details>
+      <details>
+        <summary>Read the page's own rules</summary>
+        <p>The first lines of this page set a security policy your browser enforces: it allows no connections (connect-src 'none'), no outside scripts, styles, fonts, images or frames (default-src 'none'), and no form sending (form-action 'none'). The only code allowed to run is the code inside this one file, pinned by its fingerprint. View the page source to read it.</p>
+      </details>
+      <details>
+        <summary>Watch the network</summary>
+        <p>Open your browser's developer tools, go to the Network tab, then drop your export. Nothing is requested.</p>
+      </details>
+<!--/standalone--><!--artifact--><details>
+        <summary>Turn off the network</summary>
+        <p>Once this page has loaded, turn off Wi-Fi and drop your export in. Everything works the same, because nothing here needs the network.</p>
+      </details>
+      <details>
+        <summary>Whose rules apply here</summary>
+        <p>This copy is shown inside a viewer, so the viewer's security rules apply, not this page's own. The page's code has no way to send anything: it makes no network requests, stores nothing and opens no other page. The standalone copy of this page also locks itself with its own policy, which allows no connections at all and only its own code to run.</p>
+      </details>
+      <details>
+        <summary>Watch the network</summary>
+        <p>Open your browser's developer tools, go to the Network tab, then drop your export. This page requests nothing; the viewer around it may make requests of its own, which this page does not control.</p>
+      </details>
+<!--/artifact-->      <details>
+        <summary>What happens to my file</summary>
+        <p>The page reads it into memory, counts, and shows you the result. It does not store it: no cookies, no local storage. Close the tab and it is gone.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Shrugbit X-ray. Everything on this page ran in your browser.</span>
+    <span>__VERSION__</span>
+  </footer>
+</div>
+<script>__SCRIPT__</script>
+</body>
+</html>

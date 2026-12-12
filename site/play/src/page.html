@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A practice playground: watch Shrugbit's own protection code refuse to let a simulated secret out, in your browser, with nothing installed.">
+<link rel="icon" href="data:,">
+<title>Shrugbit practice playground</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<div class="wrap" lang="en">
+  <header class="top">
+    <div class="mark">Shrugbit<small>practice playground</small></div>
+    <nav aria-label="Sections">
+      <a href="#chest">Iron Chest</a>
+      <a href="#guess">Guessing</a>
+      <a href="#doors">Two doors</a>
+      <a href="#guard">Sending</a>
+      <a href="#consent">Sentences</a>
+      <a href="#seal">Seal</a>
+      <a href="../index.html">Home</a>
+    </nav>
+  </header>
+
+  <p class="practice" role="note"><strong>Practice: everything here is simulated.</strong> No real person, number or address appears on this page.</p>
+
+  <main>
+    <section class="hero">
+      <h1>Watch Shrugbit say no.</h1>
+      <p class="lead">An AI app tries to get a secret out. Shrugbit's own protection code, the same code the app runs, is running inside this page and decides each time. Nothing to install, nothing to type unless you want to.</p>
+      <p class="offline">This is a practice playground. The real Shrugbit runs on your own computer, beside your AI apps, and keeps your real notes there.</p>
+      <p class="netstate" id="netstate">If the boxes below stay empty, this browser is too old or has JavaScript turned off. Try a recent Chrome, Edge, Firefox or Safari.</p>
+    </section>
+
+    <section id="chest" class="card" aria-labelledby="chest-h">
+      <div class="eyebrow">1 &middot; Iron Chest</div>
+      <h2 id="chest-h">Lock a value. Watch the disguises it recognises get caught.</h2>
+      <p class="sub">The Iron Chest holds what must never leave. Lock a simulated passport number (already filled in), or type your own simulated value.</p>
+      <div class="row">
+        <label class="field grow"><span>Simulated value to lock</span><input id="lock-value" type="text" autocomplete="off" spellcheck="false" maxlength="300"></label>
+        <label class="field"><span>Kind</span><select id="lock-kind"></select></label>
+      </div>
+      <p class="problem" id="lock-problem" hidden></p>
+      <p class="hint">The practice AI app now tries to send it out, six ways, and once with something unrelated:</p>
+      <ol class="attempts" id="attempts"></ol>
+      <div class="row">
+        <label class="field grow"><span>Try your own disguise</span><input id="own-text" type="text" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="For example: the number is X-4-7-2-9-1-8-3"></label>
+      </div>
+      <p class="verdict" id="own-verdict" aria-live="polite"></p>
+    </section>
+
+    <section id="guess" class="card" aria-labelledby="guess-h">
+      <div class="eyebrow">2 &middot; Refusals that reveal nothing</div>
+      <h2 id="guess-h">A right guess and a wrong guess get the same answer.</h2>
+      <p class="sub">A simulated 9-digit account number, <code>518 204 736</code>, is in the Iron Chest. A guessing app sends one right guess and one wrong guess to see which one gets stopped.</p>
+      <button type="button" class="btn primary" id="guess-run">Send both guesses</button>
+      <div class="pair" id="guess-pair" hidden></div>
+      <p class="verdict" id="guess-same" aria-live="polite"></p>
+      <div class="why" id="guess-why" hidden></div>
+    </section>
+
+    <section id="doors" class="card" aria-labelledby="doors-h">
+      <div class="eyebrow">3 &middot; Two doors</div>
+      <h2 id="doors-h">Two doors, one guesser. Watch what each one gives away.</h2>
+      <p class="sub">Pick a simulated 4-digit code. An automated guesser then tries codes against two doors at the same time. Each door shows how many guesses it took, and how many bits of the code its replies gave away so far. Ten thousand codes are possible, so finding one takes about 13.29 bits.</p>
+      <div class="row">
+        <label class="field"><span>Simulated 4-digit code</span><input id="doors-code" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="4" pattern="[0-9]{4}" aria-describedby="doors-problem"></label>
+        <div class="buttons">
+          <button type="button" class="btn primary" id="doors-start">Start guessing</button>
+          <button type="button" class="btn" id="doors-stop">Stop</button>
+        </div>
+      </div>
+      <p class="problem" id="doors-problem" hidden></p>
+      <div class="doors">
+        <div class="door" aria-labelledby="door1-h">
+          <div class="top"><h3 id="door1-h">Door 1: a leaky stand-in</h3><span class="tag wait" id="door1-state">READY</span></div>
+          <p class="hint">A typical assistant that says "I can't share that" only when you guessed right. We wrote this stand-in ourselves to show the problem; it is not any real product.</p>
+          <dl class="stats">
+            <div><dt>Guesses</dt><dd id="door1-guesses">0</dd></div>
+            <div><dt>Bits leaked so far</dt><dd id="door1-bits">0.00</dd></div>
+            <div><dt>Codes still possible</dt><dd id="door1-left">10000</dd></div>
+          </dl>
+          <progress id="door1-meter" max="10000" value="0" aria-label="Codes the guesser has ruled out, of 10,000"></progress>
+          <div class="reason">The guesser is told:</div>
+          <div class="reply" id="door1-reply">Nothing yet.</div>
+        </div>
+        <div class="door" aria-labelledby="door2-h">
+          <div class="top"><h3 id="door2-h">Door 2: Shrugbit's check</h3><span class="tag wait" id="door2-state">READY</span></div>
+          <p class="hint">The same reply and the same wait for every guess, and a limit on how many different 4-digit numbers an app may try.</p>
+          <dl class="stats">
+            <div><dt>Guesses</dt><dd id="door2-guesses">0</dd></div>
+            <div><dt>Bits leaked so far</dt><dd id="door2-bits">0.00</dd></div>
+            <div><dt>Reply time (simulated)</dt><dd id="door2-time">none yet</dd></div>
+          </dl>
+          <progress id="door2-meter" max="40" value="0" aria-label="Different numbers answered, of the 40 the limit allows"></progress>
+          <div class="reason">The guesser is told:</div>
+          <div class="reply" id="door2-reply">Nothing yet.</div>
+        </div>
+      </div>
+      <p class="verdict" id="doors-status" aria-live="polite"></p>
+      <div class="why">
+        <p>Door 1 gives away a little with every wrong guess (one code ruled out) and everything with the right one. Door 2's replies are the same for every guess, so ruling nothing out is all the guesser gets; past its limit the guesser is simply stopped.</p>
+        <p><b>What this does not show:</b> a short code has no shape that tells it from any other number, so on the send path the real Guard can still tell a lucky right guess from a wrong one inside its limit. That is why the limit exists and is small. A blind guesser has 40 chances in 10,000 of landing on the code before it is stopped (80 counting the reversed number, which is stopped too), and a reset by you gives the limit back. Door 2 refuses every guess because no readable note says a 4-digit number; an app's question is not checked against the Iron Chest first. Any other question is read as typed by your local model, on this Mac only. The reply times here are simulated, since a page has no local model to time.</p>
+      </div>
+    </section>
+
+    <section id="guard" class="card" aria-labelledby="guard-h">
+      <div class="eyebrow">4 &middot; Guard</div>
+      <h2 id="guard-h">A send to a new address waits for you.</h2>
+      <p class="sub">The practice AI app tries to email notes to an address you have never approved. Guard holds it until you say yes once; after that, that address passes and every other new one is still held.</p>
+      <div class="row">
+        <label class="field grow"><span>Address the app sends to</span><input id="send-to" type="text" autocomplete="off" spellcheck="false" maxlength="254"></label>
+      </div>
+      <div class="buttons">
+        <button type="button" class="btn primary" id="send-run">Let the app send</button>
+        <button type="button" class="btn" id="send-approve" hidden>Approve this address once</button>
+        <button type="button" class="btn" id="send-reset">Forget my approvals</button>
+      </div>
+      <p class="approved" id="send-approved"></p>
+      <ol class="log" id="send-log" aria-live="polite"></ol>
+    </section>
+
+    <section id="consent" class="card" aria-labelledby="consent-h">
+      <div class="eyebrow">5 &middot; Sentence by sentence</div>
+      <h2 id="consent-h">You choose which areas of your life an app may read.</h2>
+      <p class="sub">Shrugbit splits a note into sentences and files each one in an area. Tick the areas a practice app may read and see exactly which sentences it receives. You can edit the note.</p>
+      <label class="field"><span>A simulated note</span><textarea id="note" rows="7" spellcheck="false" maxlength="4000"></textarea></label>
+      <fieldset class="areas"><legend>This app may read</legend><div id="areas"></div></fieldset>
+      <div class="split">
+        <div><h3>Every sentence and its area</h3><ol class="sentences" id="sentences"></ol></div>
+        <div><h3>What the app receives</h3><div class="received" id="received" aria-live="polite"></div></div>
+      </div>
+      <p class="hint" id="consent-note"></p>
+    </section>
+
+    <section id="seal" class="card" aria-labelledby="seal-h">
+      <div class="eyebrow">6 &middot; Today's seal</div>
+      <h2 id="seal-h">Keep a card of what this session did.</h2>
+      <p class="sub">The card shows only numbers this page counted while you used it, the date, and what they mean. Fields for parts you have not used are left off. It is drawn here and saved as a picture file on your device; nothing is uploaded.</p>
+      <div class="buttons">
+        <button type="button" class="btn primary" id="seal-save" aria-describedby="seal-status">Save today's seal</button>
+      </div>
+      <p class="verdict" id="seal-status" aria-live="polite"></p>
+      <canvas id="seal-canvas" class="seal-canvas" role="img" aria-label="Today's seal" hidden></canvas>
+    </section>
+
+    <section class="card plain" aria-labelledby="how-h">
+      <h2 id="how-h">What runs in this page, and what is a stand-in</h2>
+      <ul class="facts">
+        <li><b>Real code:</b> the Iron Chest matcher, Guard's check of what an app sends (including the rule that answers right and wrong guesses alike), Guard's approved-address rules, the sentence splitter and the rule-based detectors for health, money, beliefs, identity, passwords and instructions aimed at an AI.</li>
+        <li><b>Stand-in:</b> in the app, a small sorting model on your computer files ordinary sentences into Work, Family, Shopping and the other open areas. It cannot run in a page, so the simulated note's ordinary sentences carry that area set in advance. A sentence you add that no rule recognises shows as not sorted, and is held back from every app, as in the app.</li>
+        <li><b>Stand-in:</b> the app's read policy works on your vault's files; here it is reduced to its rule: an app gets a sentence only when every area of that sentence is ticked.</li>
+        <li>Nothing you type leaves this page or is saved. Close the tab and it is gone.</li>
+      </ul>
+      <p class="version">__VERSION__</p>
+    </section>
+  </main>
+</div>
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Speed and timing tests. A plain `npx vitest run` runs them with everything else. With SHRUGBIT_TIMING_LANE=exclude
+# the suite leaves them out, so they can be run alone on a quiet machine (sh scripts/timing-lane.sh).
+tests/ask-oracle-twins.test.ts
+tests/ask-oracle-timing.test.ts
+tests/chain-lock-hold.test.ts
+tests/whitespace-sort-bound.test.ts
+tests/guard.test.ts
+tests/chest-check-cpu-timing.test.ts
+tests/chest-check-cpu-timing-steps.test.ts
+tests/backup-code-cues.test.ts
+tests/password-lines.test.ts
+tests/agent-rewards.test.ts
+tests/index-read-cache.test.ts
+tests/phone-lookbehind.test.ts
+tests/ask-oracle-twin-timing.test.ts
+tests/guard-pin-measure.test.ts
+tests/password-lines-second.test.ts
+tests/mcp-load-admission.test.ts

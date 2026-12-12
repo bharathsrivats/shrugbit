@@ -1,0 +1,18 @@
+# The prebuilt SQLite module that install.sh and packaging/homebrew/shrugbit.rb accept: the SHA-256 of
+# node_modules/better-sqlite3/build/Release/better_sqlite3.node, one line per package version, platform, processor and
+# Node ABI. The module is loaded into the process that holds the open vault, so a file whose SHA-256 is not on its line
+# here is deleted and the install stops. A computer with no line here builds the module from its source instead, with the
+# download switched off (that build needs a C++ compiler and Python, and reads Node's header files from nodejs.org).
+#
+# To add a line for another computer: install there with a line missing (so the module is built from source), or take the
+# file from the package's own GitHub release, and print the line with these two commands, run in the built folder:
+#   node -p 'let v; try { v = require("./node_modules/better-sqlite3/package.json").version } catch { v = require("./package-lock.json").packages["node_modules/better-sqlite3"].version }; [v, process.platform === "linux" && !process.report.getReport().header.glibcVersionRuntime ? "linuxmusl" : process.platform, process.arch, process.versions.modules].join(" ")'
+#   shasum -a 256 node_modules/better-sqlite3/build/Release/better_sqlite3.node
+# A new better-sqlite3 version in package-lock.json needs new lines; until it has them, every computer builds from source.
+#
+# Recorded lines (where each one came from is said above it).
+# The file the package's install step fetched on 2026-08-20 into a Mac with Node 22 (ABI 127); the same SHA-256
+# as the file inside the cached release download better-sqlite3-v11.10.0-node-v127-darwin-arm64.tar.gz.
+#
+# version platform arch abi sha256
+11.10.0 darwin arm64 127 56614c9ed32228ef2c498281bb288e0586ba37c81987cdcbce35d4011bd32fe8

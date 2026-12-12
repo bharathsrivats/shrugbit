@@ -1,0 +1,15 @@
+name: An idea
+description: Something Shrugbit could do for you.
+labels: [idea]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What are you trying to get done?
+      description: The job, not the feature ("my doctor should see my medication list and nothing else").
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: What must stay private while doing it?

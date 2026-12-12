@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="See what Shrugbit Guard lets an AI read from your mail and where it lets an AI agent send. Shrugbit's own checking code runs inside this page. Nothing you type is sent or saved.">
+<title>Shrugbit Guard playground</title>
+<link rel="icon" href="data:,">
+<style>__STYLE__</style>
+</head>
+<body>
+<div class="wrap" lang="en">
+  <header class="top">
+    <div class="mark">Shrugbit<small>Guard playground</small></div>
+    <nav aria-label="Sections">
+      <a href="#try">Try it</a>
+      <a href="#send">Sending</a>
+      <a href="#check">Check this page</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>See what your AI gets to read.</h1>
+      <p class="lead">AI apps read your mail and files through tools. Shrugbit Guard sits between the tool and the AI, on your computer, and checks every sentence before the AI sees it. Change the list, change the email, and watch what your AI would receive.</p>
+      <ol class="flow" aria-label="Where Guard sits">
+        <li><b>Tool</b><span>your mail, files, drive</span></li>
+        <li class="guard"><b>Shrugbit Guard</b><span>on your computer</span></li>
+        <li><b>Your AI app</b><span>reads what is left</span></li>
+      </ol>
+      <p class="offline"><strong>Shrugbit's own checking code runs inside this page. Nothing you type is sent or saved.</strong></p>
+      <p class="netstate" id="netstate">If the boxes below stay empty, this browser is too old or has JavaScript turned off. Try a recent Chrome, Edge, Firefox or Safari.</p>
+    </section>
+
+    <section id="try" class="panels" aria-label="Try it">
+      <div class="panel" id="panel-list">
+        <div class="eyebrow">1 &middot; Your rules</div>
+        <h2>Your never-share list</h2>
+        <p class="hint">Anything on this list is withheld before it reaches your AI: typed, spaced, spelled out or encoded. A password or phrase of under 8 letters and digits is caught only as typed. These are simulated examples: change them or add your own.</p>
+        <ol class="items" id="items" aria-label="Never-share items"></ol>
+        <button type="button" class="btn small" id="add-item">Add an item</button>
+        <fieldset class="areas">
+          <legend>Areas of life this tool may read</legend>
+          <label class="switch"><input type="checkbox" id="allow-health" aria-label="Let this tool read health"> Let this tool read <b>health</b></label>
+          <label class="switch"><input type="checkbox" id="allow-money" aria-label="Let this tool read money"> Let this tool read <b>money</b></label>
+          <label class="switch"><input type="checkbox" id="allow-beliefs" aria-label="Let this tool read beliefs"> Let this tool read <b>beliefs</b></label>
+          <p class="hint">Off unless you switch them on, for each tool you connect.</p>
+        </fieldset>
+      </div>
+
+      <div class="panel" id="panel-in">
+        <div class="eyebrow">2 &middot; The tool answers</div>
+        <h2>What a tool returns to your AI</h2>
+        <div class="chips" id="examples" role="group" aria-label="Examples to try"></div>
+        <p class="hint" id="example-note"></p>
+        <label class="vh" for="input">The text the tool returns</label>
+        <textarea id="input" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </div>
+
+      <div class="panel out" id="panel-out">
+        <div class="eyebrow">3 &middot; Guard checks it</div>
+        <h2>What your AI receives</h2>
+        <p class="summary" id="summary" role="status" aria-live="polite"></p>
+        <div class="received" id="received" aria-label="What your AI receives"></div>
+        <details class="exact">
+          <summary>The exact text, as your AI gets it</summary>
+          <pre id="exact"></pre>
+        </details>
+        <div class="cardbox">
+          <h3>Share what Guard did</h3>
+          <p class="hint">Counts and fixed words only: not one word from the boxes. Made on this device.</p>
+          <canvas id="card-canvas" width="1200" height="630" role="img" aria-label="Summary card with counts only"></canvas>
+          <div class="row">
+            <!--standalone--><button type="button" class="btn small primary" id="save-card">Save card as image</button><!--/standalone-->
+            <!--artifact--><button type="button" class="btn small primary" id="save-card" hidden>Save card as image</button><!--/artifact-->
+            <button type="button" class="btn small" id="copy-counts">Copy the counts</button>
+          </div>
+          <p class="hint" id="card-note" aria-live="polite"></p>
+          <textarea id="counts-text" class="counts-text" readonly rows="9" hidden aria-label="The counts, to copy"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="send" aria-labelledby="send-title">
+      <div class="eyebrow">Positive Pay for agents</div>
+      <h2 id="send-title">Your agent wants to send</h2>
+      <p class="intro">A bank holds a payment to a new payee until you confirm it. Guard does the same for an AI agent: a message to an address you have not approved is held, and nothing is sent. Anything on your never-share list, in a form Guard recognises, is stopped when your agent tries to send it out through its tools, wherever it is going.</p>
+      <div class="send">
+        <div class="send-form">
+          <div class="chips" id="send-examples" role="group" aria-label="Things an agent might try"></div>
+          <label for="send-tool">Tool the agent calls</label>
+          <input id="send-tool" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <label for="send-to">To</label>
+          <input id="send-to" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <label for="send-message">Message</label>
+          <input id="send-message" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+        </div>
+        <div class="send-side">
+          <div class="verdict" id="send-result" role="status" aria-live="polite"></div>
+          <div class="approved">
+            <h3>Approved addresses for Mail</h3>
+            <ul id="approved"></ul>
+            <p class="hint">Kept in this page's memory only, and forgotten when you close it. In Shrugbit the list is kept in your encrypted vault.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="check" aria-labelledby="check-title">
+      <div class="eyebrow">Check this page</div>
+      <h2 id="check-title">You do not have to trust us. Check.</h2>
+      <details>
+        <summary>Is this the real Guard?</summary>
+        <p>It is the same checking code. The functions that screen a tool's answer, the Iron Chest matcher behind your never-share list, and the rules for where an agent may send are Shrugbit's own, compiled for the browser. Shrugbit's tests run this page's script and the app's Guard on the same inputs and require the same result. What the page leaves out is everything around those checks: your vault, the logs, and a connection to a real tool.</p>
+      </details>
+      <!--standalone--><details>
+        <summary>Turn off the network</summary>
+        <p>Save this page (File, Save Page As), turn off Wi-Fi and open the saved file. Everything works the same, because nothing here needs the network.</p>
+      </details>
+      <details>
+        <summary>Read the page's own rules</summary>
+        <p>The first lines of this page set a security policy your browser enforces: it allows no connections (connect-src 'none'), no outside scripts, styles, fonts, images or frames (default-src 'none'), and no form sending (form-action 'none'). The only code allowed to run is the code inside this one file, pinned by its fingerprint. View the page source to read it.</p>
+      </details>
+<!--/standalone--><!--artifact--><details>
+        <summary>Turn off the network</summary>
+        <p>Once this page has loaded, turn off Wi-Fi. Everything keeps working, because nothing here needs the network.</p>
+      </details>
+      <details>
+        <summary>Whose rules apply here</summary>
+        <p>This copy is shown inside a viewer, so the viewer's security rules apply, not this page's own. The page's code has no way to send anything: it makes no network requests, stores nothing and opens no other page. The standalone copy of this page also locks itself with its own policy, which allows no connections at all and only its own code to run.</p>
+      </details>
+<!--/artifact-->      <details>
+        <summary>What happens to what I type</summary>
+        <p>It stays in this page's memory while the page is open. Nothing is stored: no cookies, no local storage. Close the page and it is gone.</p>
+      </details>
+      <details>
+        <summary>What this page does not show</summary>
+        <p>The real Guard does more than this page shows. It checks every field of a tool's answer, not one text; it withholds pictures and files it cannot read unless you allow them; it remembers the last few messages an agent sent, so a number sent in pieces is still stopped (this page judges each send on its own); and it refuses everything while your vault is locked.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Shrugbit Guard playground. Everything on this page ran in your browser.</span>
+    <span>__VERSION__</span>
+  </footer>
+</div>
+<script>__SCRIPT__</script>
+</body>
+</html>

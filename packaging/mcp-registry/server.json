@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bharathsrivats/shrugbit",
+  "title": "Shrugbit",
+  "description": "A local vault for what AI apps know about you: every read gated sentence by sentence and logged",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/bharathsrivats/shrugbit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{host}/mcp",
+      "variables": {
+        "host": {
+          "description": "The name of your own Shrugbit server (deploy/README.md), for example 49-12-34-56.sslip.io. Apps sign in on a page your vault serves",
+          "isRequired": true
+        }
+      }
+    }
+  ]
+}
